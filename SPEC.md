@@ -3,7 +3,7 @@
 The single place for every rule Mr. Ahmed Oqab has settled for his three sites. Read this before
 building anything new for him. When he adds a rule, add it here in the same pass.
 
-Last updated: 11 Dec 2026 (vocab v1.17, hub/g3 v1.7, Practice engine v1.11)
+Last updated: 11 Dec 2026 (vocab v1.20, hub/g3 v1.7, Practice engine v1.12)
 
 ## 1. The sites
 
@@ -192,3 +192,28 @@ Built-in sets: G7 Comparatives & Superlatives (ADVANCED 1, 2), G7 Reality TV and
 ## Files
 - Live: https://oqab-games.oneapp.dev/ (main) and https://ahmedokap2.github.io/oqab-games/ (backup)
 - Source of the current build: index_v4.html in this folder; repo ahmedokap2/oqab-games.
+
+## 13. Conventions settled on 11 December 2026 (second sweep)
+
+- **One version string.** Every page carries `vX.Y · DD Mon YYYY` and nothing else. No separate
+  "Edition" or "Studio edition" numbers: the footer, the print report, the teacher panel and the app
+  stamp all show the same string.
+- **One teacher password.** The home page panel and the vocabulary panel accept the same teacher code.
+  The code is checked against a salted hash; the plain code is never written into a page. The vocabulary
+  panel opened with the code shows the device view (learners saved on that device); the teacher account
+  password loads the cloud class rosters.
+- **Guest mode is never blocked.** A guest who returns to the app always gets the newest guest record
+  automatically. The multi-tab save lockout only ever applies to a named learner, and any message about a
+  stuck record must say why it is stuck.
+- **Recent results fill as you go.** A started activity appears in Recent results straight away as
+  "In progress", fills in with each answer, and is replaced by the finished result. A skipped or
+  abandoned activity is marked unfinished.
+- **The board is not predictable.** Board numbers still read 1 to 30 in order, but the questions behind
+  them are shuffled, so the next question cannot be guessed. Quick Fire already shuffles.
+- **A skipped challenge is not an answer.** Skipping a physical challenge marks the tile played, never
+  answered: the end screen reports answered questions and skipped challenges separately.
+- **Help is one tap.** Help sits in the header on phones (never behind a More menu), and the Practice
+  carries a short How to play.
+- **A reading set says so.** A set that tests a textbook text carries a note on its setup screen naming
+  the text and summarising it, so a class can play without the book in hand.
+- **The Team Game follows the unit.** The board opens on the unit the student has selected in the app.
