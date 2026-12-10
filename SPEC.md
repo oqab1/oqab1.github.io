@@ -3,7 +3,7 @@
 The single place for every rule Mr. Ahmed Oqab has settled for his three sites. Read this before
 building anything new for him. When he adds a rule, add it here in the same pass.
 
-Last updated: 11 Dec 2026 (vocab v1.17, hub/g3 v1.7, Practice engine v1.10)
+Last updated: 11 Dec 2026 (vocab v1.17, hub/g3 v1.7, Practice engine v1.11)
 
 ## 1. The sites
 
@@ -64,10 +64,15 @@ The explanation states the meaning or the rule in plain words. It never just rep
 
 ## 6. Power-up arithmetic
 
-**A power-up is earned, never given.** When a surprise tile comes up, the team gets the question first.
-- Correct answer: the team earns the power-up and may use it, and the question's normal points are added.
-- Wrong answer: no power-up, no points from it, and the power-up goes back into the pool so it can appear
-  on a later unanswered question. The team that answered wrong can never take the power-up for that question.
+**A power-up is earned, never given.**
+- The board looks ordinary. Nothing marks a surprise tile before the question, so no team knows which
+  tiles hold a power-up.
+- The power-up is revealed in the centre of the screen only after the team answers correctly, with a
+  clear line such as "Team A earned Steal!". The power-up is then theirs to use.
+- Wrong answer: nothing appears. No power-up, no points from it, and it goes back into the pool for a
+  later unanswered question. The team that answered wrong can never take it for that question.
+- The same power-up never lands on two questions in a row, so there is always a gap and students wait
+  to see whether one arrives.
 This holds for every game and for any new game built later.
 
 - Steal takes the question's points (15) from the team he picks. That team may go below zero.
