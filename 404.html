@@ -22,8 +22,8 @@ body{margin:0;font-family:'Bree Serif',Georgia,serif;color:var(--ink);background
 a.card{display:block;text-decoration:none;color:inherit;background:#fffdf7;border-radius:.9rem;box-shadow:0 3px 10px rgba(0,0,0,.18);padding:1rem;text-align:center;transition:transform .12s ease,box-shadow .12s ease}
 a.card:hover,a.card:focus{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.25)}
 a.card b{display:block;font-size:1.15rem;margin-bottom:.15rem}
-a.card span{color:#5f5648;font-size:.95rem}
-a.card .go{display:inline-block;margin-top:.7rem;background:var(--blue);color:#fff;border-radius:.5rem;padding:.5rem 1.2rem;font-size:1rem}
+a.card span.desc{display:block;color:#5f5648;font-size:.95rem;line-height:1.45}
+a.card .go{display:inline-block;margin-top:.8rem;background:var(--blue);color:#fff;border-radius:.5rem;padding:.5rem 1.2rem;font-size:1rem}
 a.card.games .go{background:var(--teal)}
 a.card.vocab .go{background:var(--pink)}
 footer{text-align:center;color:#6d6455;font-size:.9rem;padding:0 .9rem 2rem;line-height:1.7}
@@ -42,17 +42,17 @@ footer .ver{display:block;font-size:.72rem;letter-spacing:.05em;margin-top:.2rem
   <p class="lead">This page is not here. The link may be old, or the address may have a typing mistake.</p>
   <a class="card games" href="/oqab-games/">
     <b>Oqab Practice</b>
-    <span>Question sets for review, or played as a team quiz.</span>
+    <span class="desc">Question sets for review, or played as a team quiz.</span>
     <span class="go">Open practice</span>
   </a>
   <a class="card vocab" href="/english-vocabulary/">
     <b>Oqab Vocabulary</b>
-    <span>300 words in 15 units: study, practice and assessment.</span>
+    <span class="desc">300 words in 15 units: study, practice and assessment.</span>
     <span class="go">Open vocabulary</span>
   </a>
   <a class="card" href="/">
     <b>Home</b>
-    <span>Back to the main page.</span>
+    <span class="desc">Back to the main page.</span>
     <span class="go">Go home</span>
   </a>
 </main>
