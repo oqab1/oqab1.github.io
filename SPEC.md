@@ -3,7 +3,7 @@
 The single place for every rule Mr. Ahmed Oqab has settled for his three sites. Read this before
 building anything new for him. When he adds a rule, add it here in the same pass.
 
-Last updated: 11 Dec 2026 (vocab v1.15, hub/g3 v1.6, Practice engine v1.7)
+Last updated: 11 Dec 2026 (vocab v1.17, hub/g3 v1.7, Practice engine v1.10)
 
 ## 1. The sites
 
@@ -63,6 +63,12 @@ The explanation states the meaning or the rule in plain words. It never just rep
   review screen. Disabled buttons do not fade the answer colours.
 
 ## 6. Power-up arithmetic
+
+**A power-up is earned, never given.** When a surprise tile comes up, the team gets the question first.
+- Correct answer: the team earns the power-up and may use it, and the question's normal points are added.
+- Wrong answer: no power-up, no points from it, and the power-up goes back into the pool so it can appear
+  on a later unanswered question. The team that answered wrong can never take the power-up for that question.
+This holds for every game and for any new game built later.
 
 - Steal takes the question's points (15) from the team he picks. That team may go below zero.
 - Swap moves 10 marks between the answering team and the team he picks. It takes only what that
