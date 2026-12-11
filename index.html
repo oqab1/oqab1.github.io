@@ -195,7 +195,7 @@ footer .mapfoot a:hover{background:#ddd6fb}
   function get(path){return fetch(HUB+path,{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){return (d&&typeof d.value==='number')?d.value:0}).catch(function(){return 0})}
   function show(n){if(!n)return;document.getElementById('vcount').textContent=n.toLocaleString('en-US');document.getElementById('visits').hidden=false}
   var mine=fetch(HUB+'/hit/oqab-hub/visits',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){return (d&&typeof d.value==='number')?d.value:0}).catch(function(){return 0});
-  Promise.all([mine,get('/get/oqab-games/dashboard'),get('/get/ahmedokap2-vocab/visits')]).then(function(v){show(v[0]+v[1]+v[2])});
+  Promise.all([mine,get('/get/oqab-games/dashboard'),get('/get/ahmedokap2-vocab/visits'),get('/get/oqab-map/visits'),get('/get/oqab-skill-practice/visits')]).then(function(v){show(v[0]+v[1]+v[2]+v[3]+v[4])});
 })();
 </script>
 <script>

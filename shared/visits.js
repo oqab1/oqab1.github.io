@@ -1,8 +1,9 @@
 /* Site visits pill — shared by every section of oqab1.github.io.
-   Same counter, same script and same look as the hub: one visit per page load is
-   added to oqab-hub/visits, and the number shown is the site total the hub shows
-   (hub + practice + vocabulary). A new section only needs this script tag; it
-   mounts itself after the section hero, or into #siteVisits when the page has one. */
+   Each section has its own counter: the mount point carries data-counter="oqab-map"
+   (or oqab-skill-practice, ...), and the pill adds one visit to that counter and shows
+   that section's own number. The hub shows the total across all sections.
+   A new section only needs this script tag plus its data-counter; with no mount point
+   the script mounts itself after the section hero. */
 (function () {
   var HUB = 'https://abacus.jasoncameron.dev';
 
@@ -15,6 +16,7 @@
 
   function mount() {
     var el = document.getElementById('siteVisits');
+    var key = (el && el.getAttribute('data-counter')) || 'oqab-hub';
     if (!el) {
       el = document.createElement('div');
       el.id = 'siteVisits';
@@ -27,14 +29,11 @@
     el.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 5c-5 0-9 4.5-9 7s4 7 9 7 9-4.5 9-7-4-7-9-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>' +
       '<b id="vcount">0</b><span class="vl">visits</span>';
 
-    var hit = num('/hit/oqab-hub/visits');
-    Promise.all([hit, num('/get/oqab-games/dashboard'), num('/get/ahmedokap2-vocab/visits')])
-      .then(function (v) {
-        var total = v[0] + v[1] + v[2];
-        if (!total) return;
-        document.getElementById('vcount').textContent = total.toLocaleString('en-US');
-        el.hidden = false;
-      });
+    num('/hit/' + key + '/visits').then(function (own) {
+      if (!own) return;
+      document.getElementById('vcount').textContent = own.toLocaleString('en-US');
+      el.hidden = false;
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
