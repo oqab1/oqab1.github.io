@@ -83,16 +83,7 @@ border-radius:.5rem;padding:.5rem 1rem;font-size:.98rem}
 @media(max-width:380px){.tbtn{padding:0;justify-content:center}.tbtn .tbtn-lbl{display:none}}
 .tbtn-lbl{font-size:.78rem;font-weight:700;letter-spacing:.02em;white-space:nowrap}
 
-.snum{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;align-items:center;margin:1rem auto 0;max-width:26rem}
-.snum label{color:#cfe0f7;font-size:.95rem;width:100%;text-align:center}
-.snum label span{opacity:.7}
-.snum input{font:inherit;font-size:1rem;padding:.45rem .7rem;border-radius:.5rem;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;width:9rem;text-align:center;text-transform:uppercase;letter-spacing:.06em}
-.snum input::placeholder{color:rgba(255,255,255,.55)}
-.snum button{font:inherit;font-size:.95rem;padding:.45rem 1rem;border-radius:.5rem;border:0;background:var(--yellow);color:#2b2b2b;cursor:pointer}
-.snum-note{width:100%;text-align:center;color:#9fb6d4;font-size:.8rem;margin:.15rem 0 0}
-.snum.saved input{background:rgba(47,179,106,.25);border-color:#2fb36a}
 </style>
-<script data-goatcounter="https://oqab1.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header class='hero'>
@@ -100,12 +91,6 @@ border-radius:.5rem;padding:.5rem 1rem;font-size:.98rem}
   <h1>Mr. Ahmed Oqab</h1>
   <p>English Language Arts</p>
   <div class='visits' id='visits' hidden><b id='vcount'>0</b> visits</div>
-  <form class='snum' id='snum-form' autocomplete='off'>
-    <label for='snum'>Your student number <span>(optional)</span></label>
-    <input id='snum' name='snum' type='text' inputmode='text' placeholder='S123456' maxlength='10' aria-describedby='snum-note'>
-    <button type='submit'>Save</button>
-    <p class='snum-note' id='snum-note'>Only your number, so your teacher knows you visited. No names.</p>
-  </form>
   <button class='tbtn' id='tbtn' type='button' aria-label='Teacher panel' title='Teacher'><svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true' focusable='false'><path fill='currentColor' d='M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-3.3 0-7 1.7-7 4v1h14v-1c0-2.3-3.7-4-7-4z'/></svg><span class='tbtn-lbl'>Teacher</span></button>
 </header>
 <main class='wrap'>
@@ -214,30 +199,5 @@ border-radius:.5rem;padding:.5rem 1rem;font-size:.98rem}
 })();
 </script>
 
-<script>
-(function(){
-  var K='oq_snum', form=document.getElementById('snum-form'), input=document.getElementById('snum'), note=document.getElementById('snum-note');
-  if(!form) return;
-  try{var saved=localStorage.getItem(K); if(saved){input.value=saved; form.classList.add('saved'); note.textContent='Saved: '+saved+' — type another number to change it.';}}catch(e){}
-  function track(n){
-    send({path:'/s/'+n, title:'Student '+n});
-  }
-  function send(o,tries){
-    tries=tries||0;
-    try{ if(window.goatcounter&&window.goatcounter.count){ window.goatcounter.count(o); return; } }catch(e){}
-    if(tries<20) setTimeout(function(){ send(o,tries+1); },250);
-  }
-  form.addEventListener('submit',function(ev){
-    ev.preventDefault();
-    var v=(input.value||'').trim().toUpperCase().replace(/\s+/g,'');
-    if(!/^S?\d{3,8}$/.test(v)){ note.textContent='Write your number like S123456.'; return; }
-    if(v.charAt(0)!=='S') v='S'+v;
-    try{ localStorage.setItem(K,v); }catch(e){}
-    form.classList.add('saved');
-    note.textContent='Saved: '+v+' — thanks!';
-    track(v);
-  });
-})();
-</script>
 </body>
 </html>
