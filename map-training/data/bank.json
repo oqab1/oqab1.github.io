@@ -1,0 +1,262 @@
+{
+ "bank_version": "3.0-batches-01-06",
+ "placeholder": false,
+ "note": "Complete MVP bank: 240 items, Reading 120 and Language Usage 120, 10 per skill per band, bands B and C.",
+ "item_format": "spec-8.1",
+ "batches": [
+  {
+   "file": "data/items/batch-01-language-band-b.json",
+   "items": 40,
+   "cells": [
+    {
+     "subject": "language",
+     "skill": "grammar",
+     "band": "B",
+     "count": 10
+    },
+    {
+     "subject": "language",
+     "skill": "mechanics-punctuation",
+     "band": "B",
+     "count": 10
+    },
+    {
+     "subject": "language",
+     "skill": "mechanics-spelling",
+     "band": "B",
+     "count": 10
+    },
+    {
+     "subject": "language",
+     "skill": "sentences",
+     "band": "B",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "file": "data/items/batch-02-language-band-c.json",
+   "items": 40,
+   "cells": [
+    {
+     "subject": "language",
+     "skill": "grammar",
+     "band": "C",
+     "count": 10
+    },
+    {
+     "subject": "language",
+     "skill": "mechanics-punctuation",
+     "band": "C",
+     "count": 10
+    },
+    {
+     "subject": "language",
+     "skill": "mechanics-spelling",
+     "band": "C",
+     "count": 10
+    },
+    {
+     "subject": "language",
+     "skill": "sentences",
+     "band": "C",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "file": "data/items/batch-03-language-writing.json",
+   "items": 40,
+   "cells": [
+    {
+     "subject": "language",
+     "skill": "writing-organisation",
+     "band": "B",
+     "count": 10
+    },
+    {
+     "subject": "language",
+     "skill": "writing-organisation",
+     "band": "C",
+     "count": 10
+    },
+    {
+     "subject": "language",
+     "skill": "writing-revision",
+     "band": "B",
+     "count": 10
+    },
+    {
+     "subject": "language",
+     "skill": "writing-revision",
+     "band": "C",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "file": "data/items/batch-04-reading-band-b.json",
+   "items": 40,
+   "cells": [
+    {
+     "subject": "reading",
+     "skill": "info-central-idea",
+     "band": "B",
+     "count": 5
+    },
+    {
+     "subject": "reading",
+     "skill": "info-inference",
+     "band": "B",
+     "count": 5
+    },
+    {
+     "subject": "reading",
+     "skill": "literary-craft",
+     "band": "B",
+     "count": 5
+    },
+    {
+     "subject": "reading",
+     "skill": "literary-theme",
+     "band": "B",
+     "count": 5
+    },
+    {
+     "subject": "reading",
+     "skill": "vocab-context",
+     "band": "B",
+     "count": 10
+    },
+    {
+     "subject": "reading",
+     "skill": "word-parts",
+     "band": "B",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "file": "data/items/batch-05-reading-band-c.json",
+   "items": 40,
+   "cells": [
+    {
+     "subject": "reading",
+     "skill": "info-central-idea",
+     "band": "C",
+     "count": 5
+    },
+    {
+     "subject": "reading",
+     "skill": "info-inference",
+     "band": "C",
+     "count": 5
+    },
+    {
+     "subject": "reading",
+     "skill": "literary-craft",
+     "band": "C",
+     "count": 5
+    },
+    {
+     "subject": "reading",
+     "skill": "literary-theme",
+     "band": "C",
+     "count": 5
+    },
+    {
+     "subject": "reading",
+     "skill": "vocab-context",
+     "band": "C",
+     "count": 10
+    },
+    {
+     "subject": "reading",
+     "skill": "word-parts",
+     "band": "C",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "file": "data/items/batch-06-reading-completion.json",
+   "items": 40,
+   "cells": [
+    {
+     "subject": "reading",
+     "skill": "info-central-idea",
+     "band": "B",
+     "count": 5
+    },
+    {
+     "subject": "reading",
+     "skill": "info-central-idea",
+     "band": "C",
+     "count": 5
+    },
+    {
+     "subject": "reading",
+     "skill": "info-inference",
+     "band": "B",
+     "count": 5
+    },
+    {
+     "subject": "reading",
+     "skill": "info-inference",
+     "band": "C",
+     "count": 5
+    },
+    {
+     "subject": "reading",
+     "skill": "literary-craft",
+     "band": "B",
+     "count": 5
+    },
+    {
+     "subject": "reading",
+     "skill": "literary-craft",
+     "band": "C",
+     "count": 5
+    },
+    {
+     "subject": "reading",
+     "skill": "literary-theme",
+     "band": "B",
+     "count": 5
+    },
+    {
+     "subject": "reading",
+     "skill": "literary-theme",
+     "band": "C",
+     "count": 5
+    }
+   ]
+  }
+ ],
+ "passages": [
+  "data/passages/pass-b-bee-dance.json",
+  "data/passages/pass-b-borrowed-ladder.json",
+  "data/passages/pass-b-first-flight.json",
+  "data/passages/pass-b-goalkeeper.json",
+  "data/passages/pass-b-kite.json",
+  "data/passages/pass-b-leaves.json",
+  "data/passages/pass-b-mangroves.json",
+  "data/passages/pass-b-morning-market.json",
+  "data/passages/pass-b-rain-gardens.json",
+  "data/passages/pass-b-seed-jar.json",
+  "data/passages/pass-b-two-plantings.json",
+  "data/passages/pass-b-water-clock.json",
+  "data/passages/pass-c-bridges.json",
+  "data/passages/pass-c-falconer.json",
+  "data/passages/pass-c-fog-nets.json",
+  "data/passages/pass-c-last-ferry.json",
+  "data/passages/pass-c-lighthouse.json",
+  "data/passages/pass-c-mapmaker.json",
+  "data/passages/pass-c-orchard.json",
+  "data/passages/pass-c-returned-wallet.json",
+  "data/passages/pass-c-sound-walls.json",
+  "data/passages/pass-c-sun-wind.json",
+  "data/passages/pass-c-tides.json",
+  "data/passages/pass-c-volcanoes.json"
+ ]
+}

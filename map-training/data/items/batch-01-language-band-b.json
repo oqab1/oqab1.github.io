@@ -1,0 +1,1086 @@
+{
+ "batch": "batch-01-language-band-b",
+ "version": 2,
+ "items": [
+  {
+   "id": "map-l-grammar-b-001",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "subject-verb-agreement",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word to complete the sentence: The box of pencils ___ on the teacher's desk.",
+   "options": [
+    "are",
+    "were",
+    "is",
+    "have been"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The correct answer is 'is.'",
+    "evidence_or_rule": "The subject is 'box,' which is singular, so it needs the singular verb 'is.'",
+    "distractor_note": "'Are' is tempting because 'pencils' is plural, but 'pencils' is not the subject.",
+    "strategy": "Cross out the words between the subject and the verb, then check if the subject is singular or plural."
+   },
+   "parallel_group": "grammar-b-001-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechspell-b-001",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "confused-their-there",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word to complete the sentence: The students left ___ bags near the classroom door.",
+   "options": [
+    "there",
+    "they're",
+    "theirs",
+    "their"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The correct answer is 'their.'",
+    "evidence_or_rule": "The bags belong to the students, so we need the ownership word 'their.'",
+    "distractor_note": "'There' shows a place, and 'they're' means 'they are.'",
+    "strategy": "If something belongs to them, use 'their.'"
+   },
+   "parallel_group": "mechspell-b-001-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-sentences-b-001",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "complete-sentence",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which choice is a complete sentence?",
+   "options": [
+    "Running quickly to the bus stop.",
+    "The boys ran to the bus stop.",
+    "The boys running to the bus stop.",
+    "Because the bus was late."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The correct answer is 'The boys ran to the bus stop.'",
+    "evidence_or_rule": "A complete sentence needs a subject and a verb that shows a finished action.",
+    "distractor_note": "'The boys running to the bus stop' has a subject but no complete verb.",
+    "strategy": "Check every choice for who or what, plus a verb that can stand alone."
+   },
+   "parallel_group": "sentences-b-001-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechpunct-b-001",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "capitalization-proper-noun",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence uses capital letters correctly?",
+   "options": [
+    "We visited the nile river in egypt last summer.",
+    "We visited the Nile River in Egypt last summer.",
+    "We visited the Nile river in egypt last Summer.",
+    "We really Visited the Nile River in Egypt Last Summer."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The correct answer capitalizes Nile River and Egypt.",
+    "evidence_or_rule": "Names of specific places, like rivers and countries, begin with capital letters.",
+    "distractor_note": "Seasons like summer are not capitalized, so 'last Summer' is wrong.",
+    "strategy": "Capitalize names of people, places, and organizations, not common nouns."
+   },
+   "parallel_group": "mechpunct-b-001-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-grammar-b-002",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "pronoun-case",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence uses the pronoun correctly?",
+   "options": [
+    "Omar and me finished the science project early.",
+    "Omar and myself finished the science project early.",
+    "Omar and I finished the science project early.",
+    "Omar and mine finished the science project early."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The correct answer is 'Omar and I finished the science project early.'",
+    "evidence_or_rule": "The pronoun is part of the subject doing the action, so use the subject pronoun 'I.'",
+    "distractor_note": "'Omar and me' sounds common in speech, but 'me' receives an action; it does not do one. 'Myself' needs 'I' earlier in the sentence.",
+    "strategy": "Remove the other person and test it alone: 'I finished' sounds right, 'me finished' does not."
+   },
+   "parallel_group": "grammar-b-002-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechpunct-b-002",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "comma-series",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence uses commas correctly?",
+   "options": [
+    "We bought apples oranges, and bananas at the busy market.",
+    "We bought apples, oranges, and bananas at the market.",
+    "We bought apples, oranges, and, bananas at the market.",
+    "We bought apples, oranges and bananas, at the market."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The correct answer puts commas between all three items in the list.",
+    "evidence_or_rule": "In a list of three or more, commas separate each item, including before 'and.'",
+    "distractor_note": "The first choice is missing the comma after 'apples,' and the last choice wrongly puts a comma before 'at the market.'",
+    "strategy": "Count the list items and put a comma between each pair; do not add a comma after the list ends."
+   },
+   "parallel_group": "mechpunct-b-002-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-sentences-b-002",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "run-on-correction",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which choice corrects the run-on sentence? 'The rain stopped we went outside to play.'",
+   "options": [
+    "The rain stopped, we went outside to play.",
+    "When the rain stopped. We went outside to play.",
+    "The rain stopped because we went outside to play in the yard.",
+    "The rain stopped. We went outside to play."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The correct answer splits the run-on into two sentences.",
+    "evidence_or_rule": "Two complete thoughts joined with no punctuation make a run-on; a period fixes it.",
+    "distractor_note": "Adding only a comma leaves a comma splice, and the 'because' choice reverses the cause: playing outside did not stop the rain.",
+    "strategy": "If both sides can stand alone as sentences, separate them with a period or a joining word."
+   },
+   "parallel_group": "sentences-b-002-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechspell-b-002",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "confused-your-youre",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word to complete the sentence: ___ doing a great job on this project.",
+   "options": [
+    "Your",
+    "You're",
+    "Yourself",
+    "Yours"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The correct answer is 'You're.'",
+    "evidence_or_rule": "'You're' means 'you are,' which fits: you are doing a great job.",
+    "distractor_note": "'Your' and 'yours' show ownership, so neither can stand before the verb 'doing' here.",
+    "strategy": "Expand it: if 'you are' works, choose 'you're.'"
+   },
+   "parallel_group": "mechspell-b-002-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-sentences-b-003",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "parallel-structure",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which revision makes this sentence parallel? 'He enjoys reading, drawing, and to swim.'",
+   "options": [
+    "He enjoys reading, drawing, and to swim in the pool.",
+    "He enjoys to read, drawing, and swimming in the pool.",
+    "He enjoys reading, drawing, and swimming.",
+    "He enjoys read, drawing, and swimming in the pool."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The correct revision is 'He enjoys reading, drawing, and swimming.'",
+    "evidence_or_rule": "Items in a list must match in form: reading, drawing, and swimming all end in -ing.",
+    "distractor_note": "Keeping 'to swim' breaks the pattern even though its meaning is clear.",
+    "strategy": "Read the list aloud and make every item wear the same ending."
+   },
+   "parallel_group": "sentences-b-003-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechpunct-b-003",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "apostrophe-possessive",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence has an apostrophe error?",
+   "options": [
+    "He opened one book, and the book's pages were filled with colorful maps.",
+    "Sami's notebook is full of neat drawings and notes.",
+    "The teacher's desk stands near the classroom door.",
+    "He opened one book; the books pages were filled with maps."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The sentence with the error is the one with 'the books pages.'",
+    "evidence_or_rule": "One book owns the pages, so the possessive needs an apostrophe: 'the book's pages.'",
+    "distractor_note": "'Sami's notebook' and 'the teacher's desk' look similar but are correct: one owner takes 's.",
+    "strategy": "Ask: does something belong to someone? If yes, check for the apostrophe."
+   },
+   "parallel_group": "mechpunct-b-003-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-grammar-b-003",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "verb-tense",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word to complete the sentence: Yesterday, the team ___ two goals in the final minutes.",
+   "options": [
+    "scores",
+    "scoring",
+    "score",
+    "scored"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The correct answer is 'scored.'",
+    "evidence_or_rule": "'Yesterday' shows the action already happened, so the verb must be in the past tense.",
+    "distractor_note": "'Scores' is present tense, which clashes with the time word 'yesterday.'",
+    "strategy": "Look for time words like yesterday or last week; they tell you which tense to use."
+   },
+   "parallel_group": "grammar-b-003-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechspell-b-003",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "spelling-ie-ei",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence contains a spelling error?",
+   "options": [
+    "I believe the answer is in the back of the book.",
+    "Please receive this note from the school office.",
+    "We will recieve our report cards next week.",
+    "The ceiling in the hall is very high above us."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The sentence with the error spells it 'recieve.'",
+    "evidence_or_rule": "The pattern is 'i before e, except after c': believe has ie, but receive and ceiling have ei after c.",
+    "distractor_note": "'Believe' looks like it might follow the same order as 'receive,' but only words after c flip to ei here.",
+    "strategy": "Say the rhyme: i before e, except after c, then check the letter before the pair."
+   },
+   "parallel_group": "mechspell-b-003-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-sentences-b-004",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "modifier-placement",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence is written correctly?",
+   "options": [
+    "Running to school, the backpack bounced on his back.",
+    "Running to school, Ahmed carried his backpack.",
+    "Running to school, the school gate came into view for Ahmed.",
+    "Running to school, Ahmed's backpack bounced on his back."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The correct answer names Ahmed as the one running.",
+    "evidence_or_rule": "An opening -ing phrase must describe the subject that follows it, and Ahmed is the runner.",
+    "distractor_note": "In the backpack choices, the backpack seems to be running; in the gate choice, the gate seems to be running.",
+    "strategy": "After an opening phrase, ask 'who is doing this?' and check the next noun."
+   },
+   "parallel_group": "sentences-b-004-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechspell-b-004",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "confused-than-then",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence uses the wrong word?",
+   "options": [
+    "This route is shorter than the one we took early yesterday.",
+    "Karim is taller than his older brother by a little.",
+    "This route is shorter then the one we took yesterday.",
+    "The new bus is faster than the old one on this road."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The sentence with the wrong word uses 'then' after 'shorter.'",
+    "evidence_or_rule": "'Than' is used when comparing two things, like the two routes.",
+    "distractor_note": "The other sentences also compare with 'than,' so they are correct even though they look almost the same.",
+    "strategy": "Comparisons with -er or 'more' almost always need 'than'; 'then' shows time order."
+   },
+   "parallel_group": "mechspell-b-004-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-grammar-b-004",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "adverb-use",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word to complete the sentence: The runner moved ___ across the track.",
+   "options": [
+    "quick",
+    "quickness",
+    "quickly",
+    "quickest"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The correct answer is 'quickly.'",
+    "evidence_or_rule": "The word describes how the runner moved, so it must be an adverb ending in -ly.",
+    "distractor_note": "'Quick' is an adjective; it describes a noun, not the action 'moved.'",
+    "strategy": "Ask 'how?' about the verb; the answer usually needs an adverb."
+   },
+   "parallel_group": "grammar-b-004-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechpunct-b-004",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "end-punctuation",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence ends with the correct punctuation?",
+   "options": [
+    "What time does the library open in the morning.",
+    "What time does the library open?",
+    "What time does the library open!",
+    "What time does the library open"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The correct answer ends with a question mark.",
+    "evidence_or_rule": "The sentence asks a question, so it must end with a question mark.",
+    "distractor_note": "A period would make it a statement, but the words clearly ask something; leaving off the end mark is also an error.",
+    "strategy": "If the sentence expects an answer, end it with a question mark."
+   },
+   "parallel_group": "mechpunct-b-004-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-grammar-b-005",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "comparative-adjective",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word to complete the sentence: This puzzle is ___ than the one we finished last week.",
+   "options": [
+    "harder",
+    "more harder",
+    "hardest",
+    "most hard"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The correct answer is 'harder.'",
+    "evidence_or_rule": "We compare two puzzles, and short adjectives add -er for comparisons.",
+    "distractor_note": "'More harder' uses two comparison forms at once, which is never correct.",
+    "strategy": "When you see 'than,' think comparison: use -er or 'more,' but never both."
+   },
+   "parallel_group": "grammar-b-005-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechspell-b-005",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "confused-affect-effect",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word to complete the sentence: Regular practice has a positive ___ on reading speed.",
+   "options": [
+    "effect",
+    "affect",
+    "effects",
+    "affects"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The correct answer is 'effect.'",
+    "evidence_or_rule": "After 'a positive,' we need a noun, and 'effect' is the noun meaning result.",
+    "distractor_note": "'Affect' is usually a verb meaning to influence something.",
+    "strategy": "Remember RAVEN: Remember, Affect Verb, Effect Noun."
+   },
+   "parallel_group": "mechspell-b-005-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-sentences-b-005",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "independent-clause",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which choice is an independent clause?",
+   "options": [
+    "when the bell rang for lunch",
+    "the students opened their books",
+    "the students opening their books quietly",
+    "because the lesson was interesting"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The correct answer can stand alone as a sentence.",
+    "evidence_or_rule": "An independent clause has a subject and a complete verb and expresses a complete thought.",
+    "distractor_note": "'The students opening their books quietly' has a subject but no complete verb, so it cannot stand alone.",
+    "strategy": "Cover the choice and ask: does this make sense by itself?"
+   },
+   "parallel_group": "sentences-b-005-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechpunct-b-005",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "dialogue-punctuation",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence punctuates the dialogue correctly?",
+   "options": [
+    "\"Please open your books,\" said the teacher.",
+    "\"Please open your books\" said the teacher.",
+    "\"Please open your books.\" said the teacher quietly.",
+    "\"Please open your books\" Said the teacher."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The correct answer uses a comma inside the quotation marks.",
+    "evidence_or_rule": "When a quote is followed by 'said,' a comma goes inside the closing quotation mark.",
+    "distractor_note": "A period inside the quote does not work when 'said the teacher' follows.",
+    "strategy": "Look at what follows the quote: 'said' usually means a comma inside."
+   },
+   "parallel_group": "mechpunct-b-005-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-grammar-b-006",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "subject-verb-agreement",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence has a subject-verb agreement error?",
+   "options": [
+    "Each of the students have a notebook for the lesson.",
+    "Each of the students has a notebook for the lesson today.",
+    "Every student in the class has a notebook for the lesson.",
+    "Each boy in the group has a notebook for the lesson."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The sentence with the error is 'Each of the students have a notebook.'",
+    "evidence_or_rule": "'Each' is singular, so it takes the singular verb 'has,' not 'have.'",
+    "distractor_note": "'Students' is plural and makes 'have' tempting, but the real subject is 'each.'",
+    "strategy": "Words like each, every, and one are singular even when a plural noun follows them."
+   },
+   "parallel_group": "grammar-b-006-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechpunct-b-006",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "comma-city-country",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence punctuates the place name correctly?",
+   "options": [
+    "Our class trip goes to Jeddah Saudi Arabia, early next month.",
+    "Our class trip goes to Jeddah Saudi Arabia next month.",
+    "Our class trip goes to, Jeddah, Saudi Arabia next month.",
+    "Our class trip goes to Jeddah, Saudi Arabia, next month."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The correct answer sets off the country with commas on both sides.",
+    "evidence_or_rule": "A city and country in the middle of a sentence need a comma after the city and after the country.",
+    "distractor_note": "Two choices are missing the comma after 'Jeddah,' and one wrongly puts a comma after 'to.'",
+    "strategy": "Treat the city-country pair like a sandwich: comma before the country and comma after it."
+   },
+   "parallel_group": "mechpunct-b-006-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-sentences-b-006",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "sentence-combining",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "What is the best way to combine these sentences? 'The library was quiet. We could concentrate on our homework.'",
+   "options": [
+    "The library was quiet, we could concentrate on our homework.",
+    "The library was quiet because we could concentrate on our homework that morning.",
+    "The library was quiet, but we could concentrate on our homework.",
+    "Because the library was quiet, we could concentrate on our homework."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The correct answer uses 'because' to show the reason.",
+    "evidence_or_rule": "The quiet library is the reason they could concentrate, so 'because' connects them correctly.",
+    "distractor_note": "'But' shows contrast, yet concentrating is the result of the quiet, not a contrast; the 'quiet because we could concentrate' choice reverses cause and result.",
+    "strategy": "Decide which idea is the cause and which is the result before combining."
+   },
+   "parallel_group": "sentences-b-006-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechspell-b-006",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "spelling-doubling-consonant",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "In which sentence is a word spelled incorrectly?",
+   "options": [
+    "The boys were running across the field after lunch.",
+    "He stopped at the gate to tie his shoelace.",
+    "Karim was swiming in the pool during the lesson.",
+    "They planned a trip to the science museum."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The sentence with the error spells it 'swiming.'",
+    "evidence_or_rule": "Swim ends in one vowel plus one consonant, so double the m before -ing: swimming. The same rule gives running, stopped, and planned.",
+    "distractor_note": "'Running' and 'planned' might look like they have extra letters, but the doubled consonant is exactly what the rule requires.",
+    "strategy": "Short word, one vowel, one final consonant: double the consonant before -ing or -ed."
+   },
+   "parallel_group": "mechspell-b-006-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-sentences-b-007",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "fragment-correction",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which choice fixes this fragment? 'After the long football match.'",
+   "options": [
+    "After the long football match the players, rested in the shade.",
+    "After the long football match, the players rested.",
+    "The players after the long football match in the stadium.",
+    "After the long football match ended, the players resting."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The correct answer adds a complete main clause.",
+    "evidence_or_rule": "'After the long football match' is only a phrase; adding 'the players rested' completes it.",
+    "distractor_note": "'The players resting' still has no complete verb, so that choice remains a fragment even with 'ended' in it.",
+    "strategy": "A fragment starting with 'after' needs a main clause with a complete verb."
+   },
+   "parallel_group": "sentences-b-007-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechpunct-b-007",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "comma-date",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence writes the date correctly?",
+   "options": [
+    "The test is on March 5, 2026, in the morning.",
+    "The test is on March 5 2026, in the morning.",
+    "The test is on March, 5 2026 in the morning.",
+    "The test is on March 5 2026 in the early morning."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The correct answer has commas after the day and after the year.",
+    "evidence_or_rule": "In a full date inside a sentence, a comma separates the day from the year, and another comma follows the year.",
+    "distractor_note": "Every other choice is missing the comma between the day and the year, and one also wrongly puts a comma after 'March.'",
+    "strategy": "Remember the date sandwich: month day, year, then continue the sentence."
+   },
+   "parallel_group": "mechpunct-b-007-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-grammar-b-007",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "past-participle",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word to complete the sentence: The bridge was ___ by engineers over two years.",
+   "options": [
+    "build",
+    "built",
+    "building",
+    "builds"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The correct answer is 'built.'",
+    "evidence_or_rule": "After 'was,' a passive sentence needs the past participle, which is 'built.'",
+    "distractor_note": "'Building' is tempting because it also follows 'was' in sentences like 'was building,' but 'by engineers' shows the bridge received the action.",
+    "strategy": "When you see 'was' or 'were' plus 'by,' look for the past participle form."
+   },
+   "parallel_group": "grammar-b-007-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechspell-b-007",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "spelling-silent-e-ing",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence has one word spelled incorrectly?",
+   "options": [
+    "He is writeing a story about a brave sailor.",
+    "We are making a model bridge in science class today.",
+    "They are coming to school early this morning.",
+    "Omar is riding his bicycle to the park."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The sentence with the error spells it 'writeing.'",
+    "evidence_or_rule": "Drop the silent e before adding -ing: write becomes writing, just as make becomes making and ride becomes riding.",
+    "distractor_note": "'Making' and 'riding' have already dropped the e, so they are correct even though the base words end in e.",
+    "strategy": "Base word ends in silent e? Drop the e, then add -ing."
+   },
+   "parallel_group": "mechspell-b-007-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-sentences-b-008",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "parallel-structure",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word to complete the sentence: The coach told us to run, jump, and ___ every morning.",
+   "options": [
+    "stretch",
+    "stretching",
+    "stretches",
+    "stretched"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The correct answer is 'stretch.'",
+    "evidence_or_rule": "After 'to,' the list uses base verbs: run, jump, and stretch.",
+    "distractor_note": "'Stretching' breaks the matching pattern of the other two verbs.",
+    "strategy": "Match the form of the first item in the list all the way through."
+   },
+   "parallel_group": "sentences-b-008-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechspell-b-008",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "spelling-y-to-i",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Read the sentences. Which one has a spelling error?",
+   "options": [
+    "He tried hard to finish the difficult puzzle.",
+    "The boys carried the boxes into the classroom.",
+    "Omar studyed for the test all evening.",
+    "They hurried to catch the bus this morning."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The sentence with the error spells it 'studyed.'",
+    "evidence_or_rule": "When a word ends in a consonant plus y, change the y to i before -ed: study becomes studied, like tried, carried, and hurried.",
+    "distractor_note": "'Tried' and 'carried' already show the y changed to i, so they are spelled correctly.",
+    "strategy": "Consonant plus y at the end: change y to i, then add the ending."
+   },
+   "parallel_group": "mechspell-b-008-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-grammar-b-008",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "preposition-time",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word to complete the sentence: The meeting starts ___ noon in the main hall.",
+   "options": [
+    "on",
+    "at",
+    "in",
+    "during"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The correct answer is 'at.'",
+    "evidence_or_rule": "We use 'at' with exact clock times, and noon is an exact time of day.",
+    "distractor_note": "'In' works for months and years, but not for a specific time like noon.",
+    "strategy": "Remember: at + exact time, on + day, in + month or year."
+   },
+   "parallel_group": "grammar-b-008-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechpunct-b-008",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "apostrophe-contraction",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word to complete the sentence: ___ going to rain this afternoon, so take an umbrella.",
+   "options": [
+    "Its",
+    "Its'",
+    "It'll",
+    "It's"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The correct answer is 'It's.'",
+    "evidence_or_rule": "'It's' is short for 'it is,' which fits: it is going to rain.",
+    "distractor_note": "'Its' without an apostrophe shows ownership, and 'it'll' means 'it will,' which cannot be followed by 'going' here.",
+    "strategy": "Expand the word: if 'it is' makes sense, use 'it's.'"
+   },
+   "parallel_group": "mechpunct-b-008-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-grammar-b-009",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "conjunction",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word to complete the sentence: Karim practiced reading every day, ___ his reading speed improved.",
+   "options": [
+    "so",
+    "but",
+    "yet",
+    "for"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The correct answer is 'so.'",
+    "evidence_or_rule": "The second part is the result of the first, and 'so' shows a result.",
+    "distractor_note": "'But' and 'yet' show contrast, yet improving is not opposite to practicing; 'for' would give a reason and reverses the logic.",
+    "strategy": "Ask how the two parts connect: cause and result usually need 'so.'"
+   },
+   "parallel_group": "grammar-b-009-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechspell-b-009",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "spelling-common-word",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which word is spelled correctly?",
+   "options": [
+    "seperate",
+    "sepparate",
+    "seperete",
+    "separate"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The correct answer is 'separate.'",
+    "evidence_or_rule": "'Separate' is spelled with 'para' in the middle: sep-a-rate, with one p.",
+    "distractor_note": "'Seperate' is a common mistake because the middle vowel sounds weak, and 'sepparate' wrongly doubles the p.",
+    "strategy": "Remember: there is 'a rat' in sep-a-rat-e."
+   },
+   "parallel_group": "mechspell-b-009-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-sentences-b-009",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "modifier-placement",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence clearly means the dog was tired?",
+   "options": [
+    "Tired after the long walk, Ahmed watched the dog sleep quietly.",
+    "Ahmed watched the dog sleep after the long walk from the garden gate.",
+    "Tired after the long walk, the dog slept in its bed.",
+    "Ahmed, tired after the long walk, watched the dog in the garden."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The correct answer puts the tired phrase right before the dog.",
+    "evidence_or_rule": "An opening phrase describes the noun that follows it, so 'tired after the long walk' must come before 'the dog.'",
+    "distractor_note": "In the Ahmed choices, the opening phrase makes Ahmed the tired one, not the dog.",
+    "strategy": "After an opening phrase, ask 'who does this describe?' and check the next noun."
+   },
+   "parallel_group": "sentences-b-009-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechpunct-b-009",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "capitalization-title",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which title is capitalized correctly?",
+   "options": [
+    "The secret Of The Old lighthouse by the sea",
+    "the Secret of the old Lighthouse",
+    "The Secret of the Old Lighthouse",
+    "the secret of the old lighthouse"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The correct answer capitalizes the important words in the title.",
+    "evidence_or_rule": "In titles, capitalize main words but not small words like 'of' and 'the' in the middle.",
+    "distractor_note": "One choice wrongly capitalizes 'Of' and 'The.'",
+    "strategy": "Capitalize nouns and verbs in titles; keep small joining words lowercase."
+   },
+   "parallel_group": "mechpunct-b-009-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-grammar-b-010",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "irregular-plural",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence has a grammar error?",
+   "options": [
+    "The farmer counted the sheep in the field at sunset.",
+    "One sheep was standing near the wooden gate.",
+    "Two sheep stood beside the water trough.",
+    "The sheeps were resting under the big tree."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The sentence with the error uses 'sheeps.'",
+    "evidence_or_rule": "'Sheep' is an irregular noun that stays the same in singular and plural, so 'two sheep' and 'the sheep' are both correct.",
+    "distractor_note": "'Two sheep' looks like it needs an -s, but English never adds -s to 'sheep.'",
+    "strategy": "Learn the tricky plurals by heart: sheep, deer, and fish often stay unchanged."
+   },
+   "parallel_group": "grammar-b-010-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechpunct-b-010",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "comma-introductory-phrase",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence has a comma error?",
+   "options": [
+    "After the long lesson we took, a short break outside.",
+    "After the long lesson, we took a short break.",
+    "Before the match started, the coach spoke to us.",
+    "When the bell rang, the students left the room quietly."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The sentence with the error puts the comma after 'took.'",
+    "evidence_or_rule": "An introductory phrase like 'After the long lesson' is followed by a comma; a comma never separates a verb from its object.",
+    "distractor_note": "The other sentences put the comma right after the opening phrase, which is correct.",
+    "strategy": "Find where the opening phrase ends and the main sentence begins; the comma goes there."
+   },
+   "parallel_group": "mechpunct-b-010-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-sentences-b-010",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "subordinating-conjunction",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word to complete the sentence: ___ he was tired, Yusuf finished all his homework.",
+   "options": [
+    "Although",
+    "Because",
+    "Unless",
+    "In spite of"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The correct answer is 'Although.'",
+    "evidence_or_rule": "Finishing homework while tired is surprising, and 'although' shows that contrast before a full clause.",
+    "distractor_note": "'Because' would mean tiredness caused him to finish, and 'in spite of' cannot be followed by a full clause like 'he was tired.'",
+    "strategy": "Ask whether the two ideas agree or clash; clashing ideas need 'although.'"
+   },
+   "parallel_group": "sentences-b-010-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechspell-b-010",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "confused-lose-loose",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word to complete the sentence: Hold the rail so that you do not ___ your balance on the stairs.",
+   "options": [
+    "loose",
+    "lost",
+    "looses",
+    "lose"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The correct answer is 'lose.'",
+    "evidence_or_rule": "'Lose' means to fail to keep something, like your balance on the stairs.",
+    "distractor_note": "'Loose' means not tight, like a loose shirt, and 'lost' is the past form, which cannot follow 'do not.'",
+    "strategy": "Lose has one 'o' because it lost the other one."
+   },
+   "parallel_group": "mechspell-b-010-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  }
+ ]
+}

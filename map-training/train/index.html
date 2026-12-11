@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training session | MAP Training</title>
+<meta name="description" content="A 10-question MAP-style training session: immediate explanations after every answer, a similar question to retry after a mistake, and a short summary at the end.">
+<meta name="author" content="Mr. Ahmed Oqab">
+<link rel="canonical" href="https://oqab1.github.io/map-training/train/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/map-training/assets/map.css">
+</head>
+<body class="map-page">
+<header class="mt-top">
+  <a class="mt-home" href="/">&larr; Home</a>
+  <div class="mt-name">MAP Training <span>· تدريب MAP</span></div>
+  <div class="mt-scale">
+    <button id="fminus" type="button" aria-label="Smaller text">A&minus;</button>
+    <button id="fplus" type="button" aria-label="Larger text">A+</button>
+  </div>
+</header>
+<nav class="mt-sub" aria-label="MAP Training sections">
+  <a href="/map-training/" aria-current="page">Start Training</a>
+  <a href="/map-training/skills/">My Progress</a>
+  <a href="/map-training/mock/">Mock Test</a>
+  <a class="what" href="/map-training/what-is-map/">؟ What is MAP?</a>
+</nav>
+
+<main class="mt-wrap">
+  <div id="screen"></div>
+</main>
+
+<footer class="mt-foot">
+  <p class="disc">Unofficial practice. MAP&reg; and MAP Growth&trade; are trademarks of HMH Education Company / NWEA. This site is not affiliated with, sponsored, or endorsed by NWEA/HMH. All questions are original.</p>
+  <p><a class="whatlink" href="/map-training/what-is-map/">What is MAP? · ما هو اختبار MAP؟</a></p>
+  <p>Created by <b>Mr. Ahmed Oqab</b>
+    <span class="wa-row">
+      <a class="wa" href="https://wa.me/966599840950" target="_blank" rel="noopener" aria-label="WhatsApp Saudi Arabia, +966 59 984 0950" title="WhatsApp Saudi Arabia"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.23-.17-.48-.29z"/></svg><span class="cc" aria-hidden="true">SA</span></a>
+      <a class="wa" href="https://wa.me/201154348709" target="_blank" rel="noopener" aria-label="WhatsApp Egypt, +20 11 5434 8709" title="WhatsApp Egypt"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.23-.17-.48-.29z"/></svg><span class="cc" aria-hidden="true">EG</span></a>
+    </span>
+  </p>
+  <span class="ver">v0.1 · 12 Dec 2026</span>
+</footer>
+
+<script src="/map-training/assets/map-engine.js"></script>
+<script src="/map-training/assets/map-ui.js"></script>
+<script>
+(function () {
+  MAP.ui.init();
+  var profile = MAP.store.load();
+  var screen = document.getElementById('screen');
+  var params = new URLSearchParams(location.search);
+  var subject = params.get('subject');
+  if (['reading', 'language', 'mixed'].indexOf(subject) < 0) subject = null;
+
+  var S = {
+    plan: [], idx: 0, answers: [], sessionId: 's' + Date.now(),
+    passages: {}, answered: false, retryItem: null, shownAt: 0, retryUsed: 0, startAt: Date.now()
+  };
+
+  MAP.bank.init().then(function () {
+    setup();
+  });
+
+  function setup() {
+    var chips = [['reading', 'Reading'], ['language', 'Language Usage'], ['mixed', 'Mixed']];
+    screen.innerHTML =
+      '<section class="card">' +
+      '<h2>Start a training session</h2>' +
+      '<p class="lead">Ten questions, about 15 minutes. Every answer gets an explanation, and a mistake gets a similar question to try straight away.</p>' +
+      '<div class="row" id="subjectRow">' + chips.map(function (c) {
+        return '<button type="button" class="' + ((subject || 'mixed') === c[0] ? '' : 'ghost') + '" data-sub="' + c[0] + '">' + c[1] + '</button>';
+      }).join('') + '</div>' +
+      '<h2 style="margin-top:1.2rem">Where each skill starts</h2>' +
+      '<div class="bands" id="bandRows"></div>' +
+      '<p class="muted small">Bands move with your answers: three correct in a row and the skill moves up; three misses and it moves down with a short reminder.</p>' +
+      '<p class="muted small">A session is 10 questions and takes about 15 minutes.</p>' +
+      '<div class="row"><button type="button" class="big" id="go">Start the session</button></div>' +
+      '</section>';
+
+    function drawBands() {
+      var skills = MAP.SKILLS.filter(function (s) { return !subject || subject === 'mixed' || s.subject === subject; });
+      document.getElementById('bandRows').innerHTML = MAP.ui.bandRows(profile, skills);
+    }
+    drawBands();
+    screen.querySelectorAll('[data-sub]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        subject = b.getAttribute('data-sub');
+        screen.querySelectorAll('[data-sub]').forEach(function (x) { x.className = 'ghost'; });
+        b.className = '';
+        drawBands();
+      });
+    });
+    document.getElementById('go').addEventListener('click', start);
+  }
+
+  function start() {
+    screen.innerHTML = '<section class="card"><p>Building the session…</p></section>';
+    MAP.session.build(profile, { subject: subject || 'mixed' }).then(function (plan) {
+      if (!plan.length) {
+        screen.innerHTML = '<section class="card"><p>No questions are loaded in the bank yet.</p></section>';
+        return;
+      }
+      S.plan = plan; S.idx = 0; S.answers = []; S.startAt = Date.now();
+      render();
+    });
+  }
+
+  function passageFor(item) {
+    if (!item.passage_id) return Promise.resolve(null);
+    if (S.passages[item.passage_id]) return Promise.resolve(S.passages[item.passage_id]);
+    return MAP.bank.loadPassage(item.passage_id).then(function (p) { S.passages[item.passage_id] = p; return p; });
+  }
+
+  function roleLabel(role) {
+    return { 'warm-up': 'Warm-up review', practice: 'Practice', stretch: 'Stretch', mixed: 'Mixed practice' }[role] || 'Practice';
+  }
+
+  function render() {
+    var step = S.plan[S.idx];
+    var item = step.item;
+    S.answered = false; S.retryItem = null; S.shownAt = Date.now();
+    passageFor(item).then(function (p) {
+      var sk = MAP.skill(item.skill);
+      var pct = Math.round((S.idx / S.plan.length) * 100);
+      screen.innerHTML =
+        '<section class="card">' +
+        '<div class="qbar"><span class="tag">Question ' + (S.idx + 1) + ' of ' + S.plan.length + '</span>' +
+        '<span class="tag warn">' + roleLabel(step.role) + '</span>' +
+        '<span class="tag band">' + MAP.esc(sk.name) + ' · Band ' + item.band + '</span></div>' +
+        '<div class="progress"><i style="width:' + pct + '%"></i></div>' +
+        '<div id="qbody">' + (p ? MAP.ui.passage(p) : '') +
+        '<p class="stem">' + MAP.esc(item.stem) + '</p>' + MAP.ui.options(item, {}) + '</div>' +
+        '<div id="fbwrap"></div>' +
+        '</section>';
+      var opts = screen.querySelectorAll('.opt');
+      opts.forEach(function (b) {
+        b.addEventListener('click', function () { answer(parseInt(b.getAttribute('data-i'), 10), false); });
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  function answer(chosen, isRetry) {
+    if (S.answered) return;
+    S.answered = true;
+    var step = S.plan[S.idx];
+    var item = isRetry ? S.retryItem : step.item;
+    var correct = chosen === item.correct_index;
+    var slow = (Date.now() - S.shownAt) > 3000;
+
+    var res = MAP.adaptive.record(profile, item, correct, { sessionId: S.sessionId, retry: isRetry });
+    if (!isRetry) S.answers.push({ item: item, correct: correct, role: step.role, ms: Date.now() - S.shownAt });
+    MAP.store.save(profile);
+
+    var body = document.getElementById('qbody');
+    body.innerHTML = body.innerHTML.replace('<div class="opts"', '<div class="opts"');
+    body.querySelector('.opts').outerHTML = MAP.ui.options(item, { reveal: true, chosen: chosen, disabled: true });
+
+    var moved = '';
+    if (res.moved === 'up') moved = '<p class="small"><b>Band up:</b> this skill moves to Band ' + res.band + '.</p>';
+    if (res.moved === 'down') moved = '<p class="small"><b>Short reminder first:</b> this skill drops to Band ' + res.band + ' so the steps are smaller.</p>';
+
+    var actions = '';
+    if (!correct && !isRetry) {
+      actions = '<button type="button" class="ghost" id="retry">Try a similar question</button>';
+    }
+    actions += '<button type="button" id="next">' + (S.idx + 1 < S.plan.length ? 'Next question' : 'Finish the session') + '</button>';
+
+    document.getElementById('fbwrap').innerHTML =
+      MAP.ui.feedback(item, chosen, correct) + moved +
+      ((correct || slow || !item.passage_id) ? '' : '<p class="small muted">That was quick. Read the whole passage before choosing.</p>') +
+      '<div class="next">' + actions + '</div>';
+
+    var next = document.getElementById('next');
+    next.addEventListener('click', function () {
+      S.idx++;
+      if (S.idx < S.plan.length) render(); else reflect();
+    });
+    var retry = document.getElementById('retry');
+    if (retry) retry.addEventListener('click', function () {
+      retry.disabled = true;
+      MAP.pick.parallel(profile, item, {}).then(function (other) {
+        if (!other) {
+          retry.outerHTML = '<span class="small muted">No similar item in the bank yet.</span>';
+          return;
+        }
+        S.retryItem = other; S.answered = false; S.shownAt = Date.now();
+        passageFor(other).then(function (p) {
+          document.getElementById('qbody').innerHTML =
+            '<div class="notice"><b>Similar question.</b> Same skill, new wording.</div>' +
+            (p ? MAP.ui.passage(p) : '') +
+            '<p class="stem">' + MAP.esc(other.stem) + '</p>' + MAP.ui.options(other, {});
+          document.getElementById('fbwrap').innerHTML = '';
+          document.querySelectorAll('#qbody .opt').forEach(function (b) {
+            b.addEventListener('click', function () { answer(parseInt(b.getAttribute('data-i'), 10), true); });
+          });
+        });
+      });
+    });
+  }
+
+  function reflect() {
+    screen.innerHTML =
+      '<section class="card">' +
+      '<h2>One quick question</h2>' +
+      '<p class="lead">What helped you most in this session?</p>' +
+      '<div class="row" id="reflectRow">' +
+      '<button type="button" class="ghost" data-r="evidence">Finding evidence in the text</button>' +
+      '<button type="button" class="ghost" data-r="careful">Reading the question carefully</button>' +
+      '<button type="button" class="ghost" data-r="options">Checking every option</button>' +
+      '</div></section>';
+    screen.querySelectorAll('[data-r]').forEach(function (b) {
+      b.addEventListener('click', function () { summary(b.getAttribute('data-r')); });
+    });
+  }
+
+  function summary(reflection) {
+    var sum = MAP.session.summary(S.answers);
+    var firstAttempts = S.answers.length;
+    var strength = sum.strength ? sum.strength.skill.name : '—';
+    var target = sum.target ? sum.target.skill.name : '—';
+    var nextBand = MAP.band(MAP.adaptive.currentBand(profile, sum.target ? sum.target.skill.id : MAP.SKILLS[0].id));
+    profile.sessions.push({
+      id: S.sessionId, kind: 'training', subject: subject || 'mixed',
+      startedAt: new Date(S.startAt).toISOString(), endedAt: new Date().toISOString(),
+      answered: firstAttempts, correct: sum.correct, reflection: reflection
+    });
+    if (profile.sessions.length > 200) profile.sessions = profile.sessions.slice(-200);
+    MAP.store.save(profile);
+
+    screen.innerHTML =
+      '<section class="card">' +
+      '<h2>Session summary</h2>' +
+      '<div class="stat"><span>Correct on first try</span><b>' + sum.correct + ' of ' + firstAttempts + ' (' + sum.pct + '%)</b></div>' +
+      '<div class="stat"><span>One strength</span><b>' + MAP.esc(strength) + '</b></div>' +
+      '<div class="stat"><span>One target</span><b>' + MAP.esc(target) + '</b></div>' +
+      '<div class="stat"><span>Next step</span><b>Another 10 questions, with ' + MAP.esc(target) + ' at Band ' + nextBand.id + '</b></div>' +
+      '<div class="stat"><span>Review queue</span><b>' + MAP.review.dueCount(profile) + ' skill(s) due</b></div>' +
+      '<div class="stat"><span>Practice points</span><b>' + profile.xp + '</b></div>' +
+      '<p class="muted small">Points are private to this device. There is no leaderboard.</p>' +
+      '<div class="row"><a href="/map-training/train/"><button type="button">Another session</button></a>' +
+      '<a href="/map-training/skills/"><button type="button" class="ghost">See my progress</button></a></div>' +
+      '</section>' +
+      '<section class="card"><h2>This session, skill by skill</h2>' +
+      sum.rows.map(function (r) {
+        return '<div class="stat"><span>' + MAP.esc(r.skill.name) + '<span class="sar2">' + MAP.esc(r.skill.ar) + '</span></span><b>' + r.correct + ' of ' + r.total + '</b></div>';
+      }).join('') + '</section>';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+})();
+</script>
+</body>
+</html>

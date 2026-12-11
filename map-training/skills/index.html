@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My progress | MAP Training</title>
+<meta name="description" content="The 12-skill map for MAP Training: what is not started, learning, secure or mastered, the band each skill sits at, the answers behind it and the review queue.">
+<meta name="author" content="Mr. Ahmed Oqab">
+<link rel="canonical" href="https://oqab1.github.io/map-training/skills/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/map-training/assets/map.css">
+</head>
+<body class="map-page">
+<header class="mt-top">
+  <a class="mt-home" href="/">&larr; Home</a>
+  <div class="mt-name">MAP Training <span>· تدريب MAP</span></div>
+  <div class="mt-scale">
+    <button id="fminus" type="button" aria-label="Smaller text">A&minus;</button>
+    <button id="fplus" type="button" aria-label="Larger text">A+</button>
+  </div>
+</header>
+<nav class="mt-sub" aria-label="MAP Training sections">
+  <a href="/map-training/">Start Training</a>
+  <a href="/map-training/skills/" aria-current="page">My Progress</a>
+  <a href="/map-training/mock/">Mock Test</a>
+  <a class="what" href="/map-training/what-is-map/">؟ What is MAP?</a>
+</nav>
+
+<main class="mt-wrap">
+  <section class="card">
+    <h2>My progress</h2>
+    <p>Progress is saved on this device only. Mastery states: <b>Learning</b> after the first answers, <b>Secure</b> after three correct in a row across two sessions, <b>Mastered</b> after a similar question is answered correctly a day or more later.</p>
+    <div id="overview"></div>
+  </section>
+
+  <section class="card">
+    <h2>Reading</h2>
+    <div class="skills" id="readingSkills"></div>
+  </section>
+
+  <section class="card">
+    <h2>Language Usage</h2>
+    <div class="skills" id="languageSkills"></div>
+  </section>
+
+  <section class="card" id="sessionsCard">
+    <h2>Recent sessions</h2>
+    <div id="sessions"></div>
+  </section>
+
+  <section class="card">
+    <h2>Review queue</h2>
+    <p>Skills you missed come back as similar questions: after about a day, then a week, then three weeks.</p>
+    <div id="review"></div>
+    <div class="row"><a href="/map-training/train/"><button type="button">Start a session</button></a>
+      <a href="/map-training/diagnostic/"><button type="button" class="ghost">Retake the diagnostic</button></a>
+      <span class="sp"></span>
+      <button type="button" class="ghost" id="reset">Clear progress on this device</button>
+    </div>
+  </section>
+</main>
+
+<footer class="mt-foot">
+  <p class="disc">Unofficial practice. MAP&reg; and MAP Growth&trade; are trademarks of HMH Education Company / NWEA. This site is not affiliated with, sponsored, or endorsed by NWEA/HMH. All questions are original.</p>
+  <p><a class="whatlink" href="/map-training/what-is-map/">What is MAP? · ما هو اختبار MAP؟</a></p>
+  <p>Created by <b>Mr. Ahmed Oqab</b>
+    <span class="wa-row">
+      <a class="wa" href="https://wa.me/966599840950" target="_blank" rel="noopener" aria-label="WhatsApp Saudi Arabia, +966 59 984 0950" title="WhatsApp Saudi Arabia"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.23-.17-.48-.29z"/></svg><span class="cc" aria-hidden="true">SA</span></a>
+      <a class="wa" href="https://wa.me/201154348709" target="_blank" rel="noopener" aria-label="WhatsApp Egypt, +20 11 5434 8709" title="WhatsApp Egypt"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.23-.17-.48-.29z"/></svg><span class="cc" aria-hidden="true">EG</span></a>
+    </span>
+  </p>
+  <span class="ver">v0.1 · 12 Dec 2026</span>
+</footer>
+
+<script src="/map-training/assets/map-engine.js"></script>
+<script src="/map-training/assets/map-ui.js"></script>
+<script>
+(function () {
+  MAP.ui.init();
+  var profile = MAP.store.load();
+  var bankNote = '';
+
+  function draw() {
+    var totalAnswers = profile.history.length;
+    var mastered = 0, secure = 0, learning = 0;
+    MAP.SKILLS.forEach(function (sk) {
+      var s = MAP.skillState(profile, sk.id);
+      if (s.state === 'mastered') mastered++;
+      else if (s.state === 'secure') secure++;
+      else if (s.state === 'learning') learning++;
+    });
+    var d = profile.diagnostic;
+    document.getElementById('overview').innerHTML =
+      '<div class="stat"><span>Answers recorded</span><b>' + totalAnswers + '</b></div>' +
+      '<div class="stat"><span>Skills mastered</span><b>' + mastered + ' of 12</b></div>' +
+      '<div class="stat"><span>Skills secure</span><b>' + secure + '</b></div>' +
+      '<div class="stat"><span>Skills learning</span><b>' + learning + '</b></div>' +
+      '<div class="stat"><span>Review due</span><b>' + MAP.review.dueCount(profile) + '</b></div>' +
+      '<div class="stat"><span>Practice points</span><b>' + profile.xp + '</b></div>' +
+      (d ? '<div class="stat"><span>Diagnostic</span><b>Reading Band ' + d.reading.band + ' · Language Band ' + d.language.band + ' (' + MAP.fmtDate(d.at) + ')</b></div>' : '<div class="stat"><span>Diagnostic</span><b>Not taken yet</b></div>');
+
+    document.getElementById('readingSkills').innerHTML = MAP.SKILLS.filter(function (s) { return s.subject === 'reading'; })
+      .map(function (sk) { return MAP.ui.skillCard(profile, sk); }).join('');
+    document.getElementById('languageSkills').innerHTML = MAP.SKILLS.filter(function (s) { return s.subject === 'language'; })
+      .map(function (sk) { return MAP.ui.skillCard(profile, sk); }).join('');
+
+    var sess = profile.sessions.slice(-6).reverse();
+    document.getElementById('sessions').innerHTML = sess.length
+      ? sess.map(function (s) {
+          return '<div class="stat"><span>' + MAP.fmtDate(s.endedAt) + ' · ' + (s.subject === 'mixed' ? 'Mixed' : s.subject === 'reading' ? 'Reading' : 'Language') + '</span><b>' + s.correct + ' of ' + s.answered + '</b></div>';
+        }).join('')
+      : '<p class="muted">No sessions yet. A session is 10 questions and takes about 15 minutes.</p>';
+
+    var due = MAP.review.due(profile);
+    document.getElementById('review').innerHTML = due.length
+      ? due.map(function (r) { return '<div class="stat"><span>' + MAP.esc(MAP.skill(r.skill).name) + '<span class="sar2">' + MAP.esc(MAP.skill(r.skill).ar) + '</span></span><b>Due ' + MAP.fmtDate(r.dueAt) + '</b></div>'; }).join('')
+      : '<p class="muted">Nothing due today.</p>';
+  }
+
+  document.getElementById('reset').addEventListener('click', function () {
+    if (!confirm('Clear all MAP Training progress on this device? This cannot be undone.')) return;
+    profile = MAP.store.reset();
+    draw();
+  });
+
+  draw();
+})();
+</script>
+</body>
+</html>

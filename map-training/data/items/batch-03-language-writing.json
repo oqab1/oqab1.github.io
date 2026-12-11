@@ -1,0 +1,1086 @@
+{
+ "batch": "batch-03-language-writing",
+ "version": 2,
+ "items": [
+  {
+   "id": "map-l-writing-organisation-b-001",
+   "subject": "language",
+   "skill": "writing-organisation",
+   "subskill": "concluding-sentence",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence best concludes a paragraph about the benefits of reading every day?",
+   "options": [
+    "Some students prefer stories, while others prefer books about animals and nature.",
+    "My cousin read a very long book during the summer break last year.",
+    "Reading daily builds knowledge, vocabulary, and confidence.",
+    "You should choose a book that matches your reading level and interests."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "This sentence restates the main idea about daily reading and its benefits.",
+    "evidence_or_rule": "A concluding sentence wraps up the main idea without adding a new topic.",
+    "distractor_note": "The advice about choosing a book is tempting because it is useful, but it adds a new point instead of wrapping up the benefits of daily reading.",
+    "strategy": "A good conclusion echoes the main idea in fresh words; it does not add advice, an anecdote, or a new preference."
+   },
+   "parallel_group": "writing-organisation-b-001-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-organisation-b-002",
+   "subject": "language",
+   "skill": "writing-organisation",
+   "subskill": "irrelevant-sentence",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence does not belong in a paragraph about how to plant a tree?",
+   "options": [
+    "Trees can grow taller than houses over many years.",
+    "Dig a hole wider than the roots of the young tree.",
+    "Place the tree in the hole and cover the roots with soil.",
+    "Water the tree well after planting it in the ground."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "How tall trees grow is not a step in planting one.",
+    "evidence_or_rule": "In a how-to paragraph, every sentence should be a step or a needed detail.",
+    "distractor_note": "The watering sentence is tempting to cut, but watering is an important final step.",
+    "strategy": "Check each sentence against the paragraph's purpose and remove the outsider."
+   },
+   "parallel_group": "writing-organisation-b-002-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-organisation-c-001",
+   "subject": "language",
+   "skill": "writing-organisation",
+   "subskill": "cohesion-order",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which order of sentences makes the clearest paragraph? (1) As a result, the river flooded the fields. (2) Heavy rain fell for three days. (3) Farmers moved their animals to higher ground.",
+   "options": [
+    "1, 2, 3 in that order",
+    "3, 2, 1 in that order",
+    "2, 3, 1 in that order",
+    "2, 1, 3 in that order"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The rain came first, then the flood it caused, then the farmers' response.",
+    "evidence_or_rule": "Clear paragraphs follow cause, effect, and response in time order.",
+    "distractor_note": "Starting with the flood is tempting, but 'as a result' needs its cause before it.",
+    "strategy": "Signal words like 'as a result' must come after the cause they point to."
+   },
+   "parallel_group": "writing-organisation-c-001-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-organisation-c-002",
+   "subject": "language",
+   "skill": "writing-organisation",
+   "subskill": "transitions",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which transition best completes the sentence? The new bridge shortened travel time. ____, it created jobs for local workers.",
+   "options": [
+    "Nevertheless",
+    "Moreover",
+    "Therefore",
+    "In contrast"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "'Moreover' adds a second benefit of the bridge to the first one.",
+    "evidence_or_rule": "Use 'moreover' or 'furthermore' to add a point in the same direction.",
+    "distractor_note": "\"Therefore\" is tempting, but creating jobs was not caused by the shorter travel time; it is a second, separate benefit, so an adding word is needed.",
+    "strategy": "Decide whether the second point adds, contrasts, or results before choosing."
+   },
+   "parallel_group": "writing-organisation-c-002-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-organisation-b-003",
+   "subject": "language",
+   "skill": "writing-organisation",
+   "subskill": "topic-sentence",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence is the best topic sentence for a paragraph about how bees help farms?",
+   "options": [
+    "Bees have wings and can fly very fast over the fields near the farm.",
+    "Bees help farms by carrying pollen from flower to flower.",
+    "One bee visited a flower near the farm gate early yesterday morning.",
+    "Honey is sweet, and many people like to eat it on warm bread."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "This sentence states the paragraph's main idea, that bees help farms through pollination.",
+    "evidence_or_rule": "A topic sentence announces the main idea that the rest of the paragraph will explain.",
+    "distractor_note": "The honey sentence is tempting, but it is about taste, not how bees help farms.",
+    "strategy": "Check that every detail in the paragraph could fit under the topic sentence."
+   },
+   "parallel_group": "writing-organisation-b-003-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-organisation-b-004",
+   "subject": "language",
+   "skill": "writing-organisation",
+   "subskill": "topic-sentence",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence is the best topic sentence for a paragraph about staying safe while cycling?",
+   "options": [
+    "Wearing bright clothes helps drivers see cyclists clearly on the road.",
+    "My own bicycle has a small bell that rings loudly when I press it.",
+    "Last year, our whole class rode bicycles together to the park nearby.",
+    "Cyclists stay safe by wearing a helmet and obeying traffic rules."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "This sentence gives the main idea, safety while cycling, and previews the paragraph's points.",
+    "evidence_or_rule": "A topic sentence states the main idea and often hints at the supporting details.",
+    "distractor_note": "The bright-clothes sentence is tempting because it is about safety, but it gives only one detail; a topic sentence must announce the whole paragraph, not one tip.",
+    "strategy": "Pick the sentence the other sentences would explain or prove."
+   },
+   "parallel_group": "writing-organisation-b-004-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-organisation-c-003",
+   "subject": "language",
+   "skill": "writing-organisation",
+   "subskill": "relevant-evidence",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "A writer claims that the town's new library is popular. Which sentence best supports the claim?",
+   "options": [
+    "More than two thousand people visited the library in its first month.",
+    "The new library building has large windows and a wide, welcoming entrance.",
+    "Libraries lend books and magazines, and some of them also lend films.",
+    "The mayor spoke at the opening ceremony of the new town library."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "A high visitor count directly proves the library is popular.",
+    "evidence_or_rule": "Strong evidence uses specific facts or numbers that prove the claim.",
+    "distractor_note": "The mayor sentence is tempting, but one speech does not show that many people use the library.",
+    "strategy": "Look for numbers or results that measure the claim directly."
+   },
+   "parallel_group": "writing-organisation-c-003-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-revision-b-001",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "precise-language",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which word best replaces the vague word 'thing' in this sentence? Omar used a thing to measure the angle of the ramp.",
+   "options": [
+    "ruler",
+    "compass",
+    "protractor",
+    "thermometer"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "A protractor is the exact tool used to measure angles.",
+    "evidence_or_rule": "Precise language names the exact object instead of a vague word like \"thing.\"",
+    "distractor_note": "\"Compass\" is tempting because it is also a mathematics tool, but a compass draws circles or shows direction; it does not measure an angle.",
+    "strategy": "Ask what job the object does in the sentence, then choose the tool that does that job."
+   },
+   "parallel_group": "writing-revision-b-001-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-organisation-b-005",
+   "subject": "language",
+   "skill": "writing-organisation",
+   "subskill": "irrelevant-sentence",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence does not belong in a paragraph of tips for saving water at school?",
+   "options": [
+    "Our school uses water for drinking and washing.",
+    "Turn off the faucet while you brush your teeth.",
+    "Fix leaking pipes as soon as you notice them.",
+    "Use a bucket instead of a hose to wash the yard."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Using water for drinking and washing describes water use, but it does not tell how to save water.",
+    "evidence_or_rule": "Every sentence in a paragraph must support the same main idea.",
+    "distractor_note": "The bucket sentence is tempting to remove, but it gives a real way to save water, so it belongs in the paragraph.",
+    "strategy": "Name the paragraph's purpose, then remove the sentence that is only about the topic, not the purpose."
+   },
+   "parallel_group": "writing-organisation-b-005-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-organisation-c-004",
+   "subject": "language",
+   "skill": "writing-organisation",
+   "subskill": "transitions-contrast",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which transition best completes the sentence? Solar panels cost a lot to install. ____, they save money on electricity over time.",
+   "options": [
+    "Consequently",
+    "For example",
+    "Nevertheless",
+    "In addition to this"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "'Nevertheless' shows that the savings are true despite the high cost.",
+    "evidence_or_rule": "Use 'nevertheless' when the second point stands despite the first.",
+    "distractor_note": "'In addition' is tempting, but cost and savings pull in opposite directions.",
+    "strategy": "When the second idea survives an obstacle in the first, choose 'nevertheless.'"
+   },
+   "parallel_group": "writing-organisation-c-004-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-revision-b-002",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "concision",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence says the same thing in the fewest clear words? Due to the fact that it was raining, the match was delayed.",
+   "options": [
+    "Due to the fact that rain was falling down, the match was delayed.",
+    "Because it was raining, the match was delayed.",
+    "Because of the rain that was falling, the match was delayed for a while.",
+    "The match was delayed due to the fact that it was raining outside."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "'Because' replaces the wordy phrase 'due to the fact that' without changing the meaning.",
+    "evidence_or_rule": "Concise writing cuts filler phrases like 'due to the fact that' and 'falling down.'",
+    "distractor_note": "The longest choice is tempting because it sounds formal, but it repeats words that add nothing.",
+    "strategy": "Cross out words that add no meaning, then check that the shorter sentence still says everything."
+   },
+   "parallel_group": "writing-revision-b-002-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-organisation-b-006",
+   "subject": "language",
+   "skill": "writing-organisation",
+   "subskill": "transitions-contrast",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Choose the transition that best shows the contrast between the two ideas. The desert is hot during the day. ____, nights there can be very cold.",
+   "options": [
+    "Therefore",
+    "For instance",
+    "Similarly",
+    "However"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "'However' signals the contrast between hot days and cold nights.",
+    "evidence_or_rule": "Use 'however' when the second idea is opposite or surprising.",
+    "distractor_note": "\"Similarly\" is tempting if you only notice that both sentences describe the desert, but hot days and cold nights are opposites, not similarities.",
+    "strategy": "If the ideas pull in opposite directions, choose a contrast transition."
+   },
+   "parallel_group": "writing-organisation-b-006-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-revision-b-003",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "sentence-combining",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence best combines these two sentences? The library was quiet. The library was full of students reading.",
+   "options": [
+    "Because it was full of students reading, the library was quiet.",
+    "The library was quiet, so students reading filled it completely.",
+    "Although the library was quiet, it was full of students reading.",
+    "The library was quiet and full of students reading."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Joining the two descriptions with \"and\" keeps both ideas without adding a relationship the original sentences do not state.",
+    "evidence_or_rule": "Combine sentences that describe the same subject by joining the describing phrases, and do not invent a cause or contrast.",
+    "distractor_note": "The \"because\" version is tempting, but the original sentences never say the students caused the quiet; adding that cause changes the meaning.",
+    "strategy": "Match the joining word to the meaning already there: \"and\" adds, \"but\" contrasts, \"because\" explains a stated cause."
+   },
+   "parallel_group": "writing-revision-b-003-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-organisation-c-005",
+   "subject": "language",
+   "skill": "writing-organisation",
+   "subskill": "irrelevant-sentence",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence does not belong in a paragraph arguing that the school should plant more trees?",
+   "options": [
+    "Trees shade the yard and make outdoor lessons more comfortable.",
+    "The school was built twenty years ago near a busy road.",
+    "Tree roots help hold the soil during heavy rain.",
+    "Planting trees gives students a living science project."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The age and location of the school do not support planting more trees.",
+    "evidence_or_rule": "Every sentence in an argument paragraph must support the claim.",
+    "distractor_note": "The science project sentence is tempting to remove, but it is a real benefit of planting trees.",
+    "strategy": "Test each sentence: does it give a reason for the claim, or is it just background?"
+   },
+   "parallel_group": "writing-organisation-c-005-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-organisation-b-007",
+   "subject": "language",
+   "skill": "writing-organisation",
+   "subskill": "transitions",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which transition best completes the sentence? The team practiced every day. ____, they won the final match.",
+   "options": [
+    "For example",
+    "On the other hand",
+    "As a result",
+    "Similarly"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Daily practice led to winning, so 'as a result' shows the effect.",
+    "evidence_or_rule": "Use 'as a result' when the second sentence happens because of the first.",
+    "distractor_note": "\"Similarly\" is tempting because both sentences are about the team, but winning happened because of the practice; it is a result, not a similarity.",
+    "strategy": "Ask how the sentences connect: cause and effect needs a result transition."
+   },
+   "parallel_group": "writing-organisation-b-007-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-organisation-c-006",
+   "subject": "language",
+   "skill": "writing-organisation",
+   "subskill": "concluding-sentence",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence best concludes an essay arguing that students should learn first aid?",
+   "options": [
+    "Teaching first aid gives students the skill and confidence to help in emergencies.",
+    "First aid kits usually contain bandages, gloves, antiseptic wipes, tape, and scissors.",
+    "Some emergencies happen at home, and others happen at school or outside.",
+    "A doctor visited our school last term to talk to students about health."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "This sentence restates the claim and its benefit, closing the argument.",
+    "evidence_or_rule": "A conclusion restates the position and why it matters, without new evidence.",
+    "distractor_note": "The first aid kit sentence is tempting, but listing contents is a detail, not a conclusion.",
+    "strategy": "End by echoing your claim, not by adding a new fact."
+   },
+   "parallel_group": "writing-organisation-c-006-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-organisation-c-007",
+   "subject": "language",
+   "skill": "writing-organisation",
+   "subskill": "topic-sentence",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence is the best topic sentence for a paragraph explaining why wetlands matter and previewing the points it will explain?",
+   "options": [
+    "Wetlands are places where the land is covered by shallow water most of the year.",
+    "A wetland near our town has tall green reeds and many small frogs.",
+    "Wetlands filter water, shelter wildlife, and reduce flooding.",
+    "Maps often show wetland areas using blue and green colors and symbols."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "This sentence states why wetlands matter and lists the three points the paragraph will explain.",
+    "evidence_or_rule": "A strong topic sentence gives the main idea and previews the supporting points.",
+    "distractor_note": "The definition sentence is tempting, but it says what wetlands are, not why they matter.",
+    "strategy": "Match the topic sentence to the paragraph's purpose, not just its subject."
+   },
+   "parallel_group": "writing-organisation-c-007-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-organisation-b-008",
+   "subject": "language",
+   "skill": "writing-organisation",
+   "subskill": "relevant-evidence",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "A student claims that exercise helps students concentrate. Which sentence best supports the claim?",
+   "options": [
+    "Many students wear comfortable sports shoes during exercise lessons at school.",
+    "Exercise can be done indoors in the hall or outdoors in the yard.",
+    "The school field is large enough for several classes to use at once.",
+    "After morning exercise, students worked faster and made fewer mistakes."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Faster work with fewer mistakes is direct evidence of better concentration.",
+    "evidence_or_rule": "Supporting evidence must prove the claim, not just mention the same topic.",
+    "distractor_note": "The sports shoes sentence is tempting because it mentions exercise, but it proves nothing about concentration.",
+    "strategy": "Ask: does this sentence show the claim is true, or only talk about the topic?"
+   },
+   "parallel_group": "writing-organisation-b-008-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-organisation-c-008",
+   "subject": "language",
+   "skill": "writing-organisation",
+   "subskill": "transitions-cause",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which transition best completes the sentence? The factory released waste into the river. ____, fish numbers fell sharply within a year.",
+   "options": [
+    "Meanwhile, at the same time",
+    "Consequently",
+    "In contrast to this",
+    "For example, in one case"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "'Consequently' shows the falling fish numbers were the effect of the waste.",
+    "evidence_or_rule": "Use 'consequently' or 'as a result' for a direct effect of an earlier action.",
+    "distractor_note": "'Meanwhile' is tempting, but the fish decline happened because of the waste, not just at the same time.",
+    "strategy": "If sentence two happened because of sentence one, choose a cause-and-effect transition."
+   },
+   "parallel_group": "writing-organisation-c-008-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-revision-c-001",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "clarity",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence is clearest? Walking to school, the rain soaked Yusuf's jacket.",
+   "options": [
+    "Walking to school, Yusuf got his jacket soaked by the rain.",
+    "Walking to school, Yusuf's jacket was soaked by the falling rain.",
+    "The rain soaked Yusuf's jacket while walking to school in the morning.",
+    "Yusuf's jacket, walking to school, was soaked by the rain outside."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Yusuf, not the rain, was walking to school, so his name must come right after the opening phrase.",
+    "evidence_or_rule": "An opening phrase must describe the noun that follows it, or the sentence becomes confusing.",
+    "distractor_note": "Putting 'jacket' after the phrase is tempting, but a jacket cannot walk to school.",
+    "strategy": "After an opening phrase, ask who is doing that action and put that person next."
+   },
+   "parallel_group": "writing-revision-c-001-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-revision-c-002",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "precise-language",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which word best replaces 'big' to describe the change precisely? Building the bridge caused a big change in trade between the two towns.",
+   "options": [
+    "dramatic",
+    "slight",
+    "temporary",
+    "routine"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "\"Dramatic\" shows the change was large and important, which \"big\" does not explain clearly.",
+    "evidence_or_rule": "A precise adjective tells the reader what kind of change happened and preserves the size meant by \"big.\"",
+    "distractor_note": "\"Temporary\" is tempting because it is a precise word, but it describes how long the change lasted, not how large it was; \"slight\" means the opposite of big.",
+    "strategy": "Check that the precise word still carries the original meaning, not a different detail such as time."
+   },
+   "parallel_group": "writing-revision-c-002-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-revision-b-004",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "clarity",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence is clearest? After putting the seeds in the soil, the watering began by Sami.",
+   "options": [
+    "After the seeds were put in the soil by Sami, the watering began.",
+    "After putting the seeds in the soil, Sami began watering them.",
+    "The watering began by Sami after putting the seeds in the soil.",
+    "After putting them in the soil, the seeds were watered by Sami."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The clear sentence names Sami as the person who put the seeds in and watered them.",
+    "evidence_or_rule": "A sentence is clear when the reader knows exactly who does each action.",
+    "distractor_note": "The passive version is tempting, but 'the watering began' hides who is watering.",
+    "strategy": "Check that the person doing the action is named, not hidden."
+   },
+   "parallel_group": "writing-revision-b-004-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-organisation-c-009",
+   "subject": "language",
+   "skill": "writing-organisation",
+   "subskill": "relevant-evidence",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "A writer claims that regular sleep improves memory. Which sentence best supports the claim?",
+   "options": [
+    "Sleep is important for the health, energy, and mood of people of all ages everywhere.",
+    "Many students go to bed much later than usual during school holidays.",
+    "Dreams often happen during the deepest and quietest stage of sleep.",
+    "Students who slept eight hours remembered more words than those who slept five."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Comparing the two groups shows directly that more sleep improved memory.",
+    "evidence_or_rule": "The strongest evidence compares results and measures the claim.",
+    "distractor_note": "The holidays sentence is tempting, but bedtime habits do not prove anything about memory.",
+    "strategy": "Choose evidence that measures the exact thing the claim is about."
+   },
+   "parallel_group": "writing-organisation-c-009-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-revision-b-005",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "concision",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence says the same thing in the fewest clear words? The students returned back to the classroom after lunch.",
+   "options": [
+    "The students returned back again to the classroom after lunch ended.",
+    "After lunch, the students went back and returned to the classroom.",
+    "The students returned to the classroom after lunch.",
+    "The students returned to the classroom again after lunch was over."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "'Returned' already means went back, so 'back' is an extra word.",
+    "evidence_or_rule": "Concise writing removes words whose meaning is already inside another word.",
+    "distractor_note": "Keeping 'back' is tempting because people say it, but it repeats the meaning of 'returned.'",
+    "strategy": "Look for pairs like 'returned back' or 'repeat again' and cut the repeated word."
+   },
+   "parallel_group": "writing-revision-b-005-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-revision-c-003",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "precise-language",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which revision uses the most precise language? The scientist looked at the results and said they were good.",
+   "options": [
+    "The scientist examined the results and called them disappointing.",
+    "The scientist memorized the results and called them promising.",
+    "The scientist looked at the results and said they were really very good.",
+    "The scientist examined the results and called them promising."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "\"Examined\" and \"promising\" say exactly what the scientist did and what the results suggested, unlike \"looked\" and \"good.\"",
+    "evidence_or_rule": "Precise verbs and adjectives replace vague words like 'looked,' 'said,' and 'good.'",
+    "distractor_note": "The \"disappointing\" version is tempting because it is precise, but it reverses the meaning of \"good\"; precise language must keep the original meaning.",
+    "strategy": "Replace general words with exact ones instead of adding 'very' or 'really.'"
+   },
+   "parallel_group": "writing-revision-c-003-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-revision-c-004",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "concision",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence is the most concise without losing meaning? At this point in time, the team is in the process of preparing for the final.",
+   "options": [
+    "At this point in time, the team is preparing for the final match.",
+    "The team is preparing for the match.",
+    "The team is preparing for the final.",
+    "Currently, at this time, the team is preparing for the final game."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Cutting 'at this point in time' and 'in the process of' leaves a clear, direct sentence.",
+    "evidence_or_rule": "Wordy phrases like 'at this point in time' can usually be deleted or replaced with 'now.'",
+    "distractor_note": "\"The team is preparing for the match\" is tempting because it is short, but it loses the key detail that the match is the final; the shortest sentence is not best if it drops meaning.",
+    "strategy": "Delete filler phrases, then check that every important detail from the original is still there."
+   },
+   "parallel_group": "writing-revision-c-004-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-organisation-b-009",
+   "subject": "language",
+   "skill": "writing-organisation",
+   "subskill": "transitions-example",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which transition best completes the sentence? Many animals store food for winter. ____, squirrels bury nuts in the ground.",
+   "options": [
+    "For example",
+    "In conclusion",
+    "On the contrary",
+    "As a result of this"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Burying nuts is one example of an animal storing food for winter.",
+    "evidence_or_rule": "Use 'for example' when a specific case illustrates a general statement.",
+    "distractor_note": "'As a result' is tempting, but the squirrel's action is an example, not an effect.",
+    "strategy": "General statement followed by one case means you need an example transition."
+   },
+   "parallel_group": "writing-organisation-b-009-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-revision-b-006",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "clarity",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence is clearest? The coach told the player that he had won the award.",
+   "options": [
+    "The coach told the player that he himself had won the award then.",
+    "The coach told the player, \"You have won the award.\"",
+    "He told the player that he had won the award, the coach said.",
+    "The player was told by the coach that he had won the award too."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Quoting the coach's exact words, \"You have won the award,\" makes it clear the player won the award, not the coach.",
+    "evidence_or_rule": "Clear writing avoids a pronoun like \"he\" when two people could fit the pronoun; direct quotation removes the doubt.",
+    "distractor_note": "Adding \"himself\" is tempting, but it still does not show which man \"he\" refers to.",
+    "strategy": "When a pronoun could point to two people, rewrite so only one person fits."
+   },
+   "parallel_group": "writing-revision-b-006-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-revision-c-005",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "sentence-combining",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence best combines these two sentences to show contrast? The desert looks empty. The desert supports many plants and animals.",
+   "options": [
+    "The desert looks empty, and the desert supports many plants and animals living there.",
+    "Although the desert looks empty, it supports many plants and animals.",
+    "The desert looks empty because the desert supports many plants and animals in it.",
+    "The desert looks empty, so the desert supports many plants and animals as a result."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "'Although' shows the surprising contrast between looking empty and supporting life.",
+    "evidence_or_rule": "Use 'although' when the second idea is surprising after the first.",
+    "distractor_note": "The 'and' version is tempting, but it hides the contrast the writer wants to stress.",
+    "strategy": "Decide the relationship first: contrast needs 'although' or 'but,' not 'and.'"
+   },
+   "parallel_group": "writing-revision-c-005-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-organisation-b-010",
+   "subject": "language",
+   "skill": "writing-organisation",
+   "subskill": "transitions-sequence",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which transition best completes the sentence? First, wash the rice. ____, add water and cover the pot.",
+   "options": [
+    "Next",
+    "However",
+    "Instead of that",
+    "In conclusion"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "'Next' shows the second step in a sequence of instructions.",
+    "evidence_or_rule": "Sequence transitions like 'first,' 'next,' and 'finally' show the order of steps.",
+    "distractor_note": "'In conclusion' is tempting, but the instructions are not finished yet.",
+    "strategy": "Look for order words in the passage and continue the same pattern."
+   },
+   "parallel_group": "writing-organisation-b-010-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-revision-c-006",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "concision",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence is the most concise without losing meaning? The reason why the experiment failed was because the water was too cold.",
+   "options": [
+    "The reason the experiment failed was because the water was too cold.",
+    "The experiment failed due to the fact that the water was too cold.",
+    "The experiment failed because the water was too cold.",
+    "Because the water was too cold, that is why the experiment failed."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "'Because' alone gives the reason, so 'the reason why' and 'was because' are extra words.",
+    "evidence_or_rule": "Concise writing avoids double signals like 'the reason why' with 'because.'",
+    "distractor_note": "Keeping 'the reason' is tempting, but it repeats what 'because' already tells the reader.",
+    "strategy": "When a sentence signals the same thing twice, cut one signal."
+   },
+   "parallel_group": "writing-revision-c-006-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-revision-b-007",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "sentence-combining",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence best combines these two sentences? The soup was hot. The soup was delicious.",
+   "options": [
+    "The soup was hot because it was delicious to everyone at lunch.",
+    "Although the soup was hot, it was delicious to everyone at lunch.",
+    "The soup was hotter than it was delicious to everyone at lunch.",
+    "The soup was hot and delicious."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Joining \"hot\" and \"delicious\" with \"and\" combines the ideas without repeating \"the soup was\" or adding a new relationship.",
+    "evidence_or_rule": "When sentences repeat the same subject and verb, keep them once and join the describing words.",
+    "distractor_note": "The \"although\" version is tempting, but hot and delicious do not contrast, and the \"because\" version invents a cause; neither relationship is in the original sentences.",
+    "strategy": "Check that the joining word shows only the relationship the original sentences actually state."
+   },
+   "parallel_group": "writing-revision-b-007-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-revision-b-008",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "concision",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence is the most concise while keeping it clearly the writer's opinion? In my opinion, I think that the new garden is a good idea.",
+   "options": [
+    "In my opinion, I think the new garden is a very good idea indeed.",
+    "I think that in my opinion the new garden is a good idea for us.",
+    "I think the new garden is a good idea.",
+    "The new garden is a good idea."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Keeping 'I think' preserves the opinion, while removing 'in my opinion' cuts the repeated phrase.",
+    "evidence_or_rule": "Concise writing says each idea once, not twice in different words.",
+    "distractor_note": "\"The new garden is a good idea\" is tempting because it is the shortest, but it drops \"I think\" and turns an opinion into a plain fact, so it loses meaning.",
+    "strategy": "If two phrases mean the same thing, delete one and reread the sentence."
+   },
+   "parallel_group": "writing-revision-b-008-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-revision-b-009",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "sentence-combining",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence best combines these two sentences? The falcon is fast. The falcon can dive toward its prey.",
+   "options": [
+    "Although the falcon is fast, it can dive toward its prey.",
+    "The falcon is fast and can dive toward its prey.",
+    "The falcon is faster when it dives toward its prey in the air.",
+    "The falcon can dive toward its prey, so it is fast in the air."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The combined sentence joins the two ideas with \"and\" and removes the repeated subject without changing the meaning.",
+    "evidence_or_rule": "When two sentences share a subject, combine the verbs with \"and\" instead of repeating the subject or adding a new relationship.",
+    "distractor_note": "The \"although\" version is tempting, but being fast and diving do not contrast; the \"faster when\" version adds a comparison the original never makes.",
+    "strategy": "Keep both ideas, remove repetition, and do not add contrast, cause, or comparison that was not stated."
+   },
+   "parallel_group": "writing-revision-b-009-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-organisation-c-010",
+   "subject": "language",
+   "skill": "writing-organisation",
+   "subskill": "topic-sentence",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence is the best topic sentence for an essay arguing that schools should teach coding?",
+   "options": [
+    "Coding uses computers, and computers are now common in almost every school in the country.",
+    "Some students enjoy playing games that involve coding challenges and puzzles.",
+    "A famous programmer once said that writing coding is a little like magic.",
+    "Schools should teach coding because it builds problem-solving skills for many careers."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "This sentence states the position and gives the main reason the essay will defend.",
+    "evidence_or_rule": "An argument topic sentence states a claim and previews the reasoning behind it.",
+    "distractor_note": "The games sentence is tempting, but enjoying games does not argue that schools should teach coding.",
+    "strategy": "In an argument, the topic sentence must take a side, not just mention the topic."
+   },
+   "parallel_group": "writing-organisation-c-010-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-revision-c-007",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "sentence-combining",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence best combines these ideas into one clear sentence using the fewest words? The dam was built in 1970. The dam controls flooding. The dam provides water for farms.",
+   "options": [
+    "Built in 1970, the dam controls flooding and provides water for farms.",
+    "The dam was built in 1970, and the dam controls flooding, and the dam provides water for farms.",
+    "The dam, which was built in 1970, controls flooding, and it also provides water for farms nearby.",
+    "Because the dam was built in 1970, it controls flooding and provides water for the farms around it."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The opening phrase gives the date, and 'and' joins the two jobs of the dam without repeating the subject.",
+    "evidence_or_rule": "Strong combining uses a phrase for background detail and joins equal verbs with 'and.'",
+    "distractor_note": "The 'because' version is tempting, but the building date is not the cause of the dam's jobs.",
+    "strategy": "Sort the ideas: background detail becomes a phrase, main actions stay as verbs."
+   },
+   "parallel_group": "writing-revision-c-007-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-revision-b-010",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "precise-language",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which verb best replaces 'went' to show exactly how the boy moved? The boy went across the finish line and raised his arms.",
+   "options": [
+    "sprinted",
+    "jogged",
+    "staggered",
+    "limped"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "\"Sprinted\" shows fast running, which matches crossing a finish line and raising his arms.",
+    "evidence_or_rule": "A precise verb shows exactly how an action happened instead of a general verb like \"went.\"",
+    "distractor_note": "\"Jogged\" is tempting because it is also running, but jogging is slow and steady; it does not match a finish-line effort with raised arms.",
+    "strategy": "Picture the action and its speed, then pick the verb that matches the picture exactly."
+   },
+   "parallel_group": "writing-revision-b-010-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-revision-c-008",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "sentence-combining",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence best combines these two sentences to show cause and effect? The bridge was closed for repairs. Drivers had to use a longer route.",
+   "options": [
+    "The bridge was closed for repairs, and drivers had to use a longer route to get home.",
+    "The bridge was closed for repairs, but drivers had to use a longer route instead.",
+    "Although the bridge was closed for repairs, drivers had to use a longer route.",
+    "Because the bridge was closed for repairs, drivers had to use a longer route."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "'Because' shows the closed bridge caused drivers to take the longer route.",
+    "evidence_or_rule": "Use 'because' or 'since' when one idea causes the other.",
+    "distractor_note": "The 'although' version is tempting, but a longer route is expected, not surprising, after a closure.",
+    "strategy": "Ask whether the second idea is a cause, a contrast, or a surprise before choosing the connector."
+   },
+   "parallel_group": "writing-revision-c-008-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-revision-c-009",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "concision",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence is the most concise without losing meaning? Each and every student must bring their own notebook to class.",
+   "options": [
+    "Each and every student must bring their own notebook to class every day.",
+    "Every student must bring their own notebook to class.",
+    "Every single student must bring their own notebook to class each morning.",
+    "Each student must bring their own personal notebook to class every day."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "\"Every\" covers \"each and every,\" and keeping \"their own\" preserves the original meaning.",
+    "evidence_or_rule": "Concise writing cuts doubled words and long phrases that add no new meaning.",
+    "distractor_note": "Keeping \"each\" alone is tempting, but \"their own personal\" and \"every day\" still repeat or add ideas that were not in the original.",
+    "strategy": "Hunt for doubled words like 'each and every' and keep only one."
+   },
+   "parallel_group": "writing-revision-c-009-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-writing-revision-c-010",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "clarity",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence is clearest and most concise? The report that the students wrote about the river was praised by the teacher for its careful measurements.",
+   "options": [
+    "The report about the river that the students wrote was praised for its careful measurements by the teacher.",
+    "For its careful measurements, the report that the students wrote about the river was praised by the teacher.",
+    "The teacher praised the students' river report for its careful measurements.",
+    "The students wrote a report about the river, and it was praised by the teacher for its careful measurements."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Putting the teacher first and using 'students' river report' removes the long chain of clauses.",
+    "evidence_or_rule": "Clear sentences put the doer early and cut stacked 'that' clauses.",
+    "distractor_note": "The last choice is tempting and clear, but it splits the praise into a second clause and is less direct.",
+    "strategy": "Move the doer to the front and turn long clauses into short phrases."
+   },
+   "parallel_group": "writing-revision-c-010-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

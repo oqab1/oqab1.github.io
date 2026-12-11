@@ -1,0 +1,1086 @@
+{
+ "batch": "batch-02-language-band-c",
+ "version": 2,
+ "items": [
+  {
+   "id": "map-l-grammar-c-001",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "agreement-neither-nor",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word to complete the sentence: Neither the coach nor the players ___ aware that practice had been moved to the indoor court.",
+   "options": [
+    "was",
+    "were",
+    "is",
+    "has been"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The correct answer is 'were.'",
+    "evidence_or_rule": "With 'neither...nor,' the verb agrees with the nearer subject, 'players,' which is plural, so 'were' is correct.",
+    "distractor_note": "'Was' is tempting because 'coach' is singular, but the nearer subject controls the verb.",
+    "strategy": "In a neither/nor sentence, look at the subject closest to the verb."
+   },
+   "parallel_group": "grammar-c-001-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-sentences-c-001",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "parallel-structure-gerunds",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word to complete the sentence: On weekends, Sami enjoys sketching buildings, photographing birds, and ___ along the river path.",
+   "options": [
+    "to cycle",
+    "cycle",
+    "cycling",
+    "for cycling"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The correct answer is 'cycling.'",
+    "evidence_or_rule": "The list after 'enjoys' uses gerunds, so the third item must also be a gerund: 'cycling.'",
+    "distractor_note": "'To cycle' is tempting because an infinitive can follow many verbs, but it breaks the parallel pattern set by 'sketching' and 'photographing.'",
+    "strategy": "In a list, make every item the same grammatical shape as the first one."
+   },
+   "parallel_group": "sentences-c-001-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechanics-punctuation-c-001",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "semicolon-conjunctive-adverb",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence uses punctuation correctly?",
+   "options": [
+    "The experiment failed twice; however, the team tried a third design.",
+    "The experiment failed twice, however, the team tried a third design anyway.",
+    "The experiment failed twice; however, tried a third design in the laboratory.",
+    "The experiment failed twice, however; the team tried a third design."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The correct answer is 'The experiment failed twice; however, the team tried a third design.'",
+    "evidence_or_rule": "A semicolon before 'however' and a comma after it correctly join the two complete sentences.",
+    "distractor_note": "The second choice is tempting because 'however' is set off by commas, but a comma before 'however' is too weak to join two complete sentences, so it is a comma splice.",
+    "strategy": "When however joins two sentences, put a semicolon before it and a comma after it."
+   },
+   "parallel_group": "mechanics-punctuation-c-001-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechanics-spelling-c-001",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "spelling-ie-ei",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which word follows the ie/ei spelling rule correctly?",
+   "options": [
+    "recieve",
+    "beleive",
+    "acheivement",
+    "receive"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The correct answer is 'receive.'",
+    "evidence_or_rule": "'Receive' follows the ie/ei rule: after the letter c, the spelling is 'ei,' giving r-e-c-e-i-v-e.",
+    "distractor_note": "'Recieve' is tempting because 'i before e' is the half of the rule students remember, but the rule reverses after c.",
+    "strategy": "Remember the full rule: i before e, except after c."
+   },
+   "parallel_group": "mechanics-spelling-c-001-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-sentences-c-002",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "dangling-modifier",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence is written correctly?",
+   "options": [
+    "Walking to school, the rain soaked my shoes and my bag.",
+    "The rain, walking to school, soaked my shoes completely.",
+    "Walking to school, I was soaked by the rain on the way.",
+    "My shoes were soaked, walking to school in the heavy rain."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The correct answer is 'Walking to school, I was soaked by the rain on the way.'",
+    "evidence_or_rule": "The opening phrase 'Walking to school' must describe the subject that follows it, and only 'I' can walk.",
+    "distractor_note": "In the first choice the rain seems to be walking, which is the dangling-modifier error.",
+    "strategy": "Ask who is doing the action in the opening phrase, then check the next noun."
+   },
+   "parallel_group": "sentences-c-002-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechanics-punctuation-c-002",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "colon-list",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence uses a colon correctly?",
+   "options": [
+    "Bring the following items: a notebook, a ruler, and a calculator.",
+    "You will need: a notebook, a ruler, and a calculator for class tomorrow.",
+    "Bring a notebook, a ruler, and a calculator: to class tomorrow morning.",
+    "Bring the following items; a notebook, a ruler, and a calculator."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The correct answer is 'Bring the following items: a notebook, a ruler, and a calculator.'",
+    "evidence_or_rule": "A colon follows a complete sentence and introduces the list that follows it.",
+    "distractor_note": "'You will need: a notebook...' is tempting because a list follows, but the colon interrupts the verb 'need' and its objects, which a colon must never do.",
+    "strategy": "The words before a colon should form a complete sentence on their own."
+   },
+   "parallel_group": "mechanics-punctuation-c-002-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechanics-spelling-c-002",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "confused-compliment-complement",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word to complete the sentence: The dark blue curtains ___ the light walls of the reading room perfectly.",
+   "options": [
+    "compliment",
+    "complements",
+    "complimenting",
+    "complement"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The correct answer is 'complement.'",
+    "evidence_or_rule": "'Complement' means to complete or go well with something, as the curtains do with the walls.",
+    "distractor_note": "'Compliment' is praise; curtains cannot praise a wall.",
+    "strategy": "Complement completes; compliment praises."
+   },
+   "parallel_group": "mechanics-spelling-c-002-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-grammar-c-002",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "relative-pronoun-whose",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence uses a relative pronoun correctly?",
+   "options": [
+    "The engineer who bridge design won the national award visited our school on Monday.",
+    "The engineer whose bridge design won the national award visited our school on Monday.",
+    "The engineer whom bridge design won the national award visited our school on Monday.",
+    "The engineer which bridge design won the national award visited our school on Monday morning."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The correct answer is the sentence with 'whose bridge design.'",
+    "evidence_or_rule": "'Whose' is the possessive relative pronoun: the bridge design belongs to the engineer, so 'whose' must come before 'design.'",
+    "distractor_note": "'Who' is tempting because the engineer is a person, but 'who' cannot show possession before a noun; 'whom' is an object form and 'which' is not used for people.",
+    "strategy": "If the blank sits before a noun that belongs to someone, test 'whose' first."
+   },
+   "parallel_group": "grammar-c-002-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechanics-punctuation-c-003",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "apostrophe-plural-possessive",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence uses an apostrophe correctly?",
+   "options": [
+    "All the students' projects were displayed in the main hall.",
+    "All the student's projects were displayed in the main hall.",
+    "All the students projects were displayed in the main hall.",
+    "All the students's projects were displayed in the main hall."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The correct answer is 'All the students' projects were displayed in the main hall.'",
+    "evidence_or_rule": "The projects belong to many students, so the plural possessive 'students'' with the apostrophe after the s is correct.",
+    "distractor_note": "'Student's' is tempting because it is a real possessive form, but it means one student, which clashes with 'all the' and the many projects on display.",
+    "strategy": "Decide first whether the owner is singular or plural, then place the apostrophe."
+   },
+   "parallel_group": "mechanics-punctuation-c-003-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechanics-spelling-c-003",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "spelling-doubling-consonant",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence uses correct spelling?",
+   "options": [
+    "The team is planing a trip to the science museum next month.",
+    "The bus stoped suddenly when the road turned sharply downhill.",
+    "The students were runing laps around the track before practice.",
+    "The team is planning a trip to the science museum."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The correct answer is 'The team is planning a trip to the science museum.'",
+    "evidence_or_rule": "When a short verb ends in one vowel plus one consonant, the consonant doubles before -ing: plan becomes planning.",
+    "distractor_note": "'Planing' is the strongest distractor because it is a real word, but it means shaving wood smooth; the trip sentence needs 'planning' with a double n.",
+    "strategy": "Check the ending before adding -ing: one vowel plus one consonant usually means double the consonant."
+   },
+   "parallel_group": "mechanics-spelling-c-003-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-grammar-c-003",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "past-perfect-tense",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence uses verb tenses correctly?",
+   "options": [
+    "By the time the bus finally arrived, the students have finished their experiment and packed away the equipment.",
+    "By the time the bus finally arrived, the students had finished their experiment and packed away the equipment.",
+    "By the time the bus finally arrived, the students will have finished their experiment and packed away the equipment.",
+    "By the time the bus finally arrived, the students are finishing their experiment and packed away the equipment."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The correct answer is the sentence with 'had finished.'",
+    "evidence_or_rule": "The finishing happened before another past event, the bus arriving, so the earlier action takes the past perfect, 'had finished.'",
+    "distractor_note": "'Have finished' is the strongest distractor because it is a perfect tense, but it is present perfect and cannot mark an action completed before a past moment.",
+    "strategy": "Find the later past event first; the action before it needs 'had' plus the participle."
+   },
+   "parallel_group": "grammar-c-003-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-sentences-c-003",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "semicolon-correction",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which choice correctly fixes the run-on sentence: The library was crowded we found seats near the window anyway.",
+   "options": [
+    "The library was crowded, we found seats near the window anyway.",
+    "The library was crowded however, we found seats near the window anyway.",
+    "The library was crowded; we found seats near the window anyway.",
+    "The library was crowded; and we found seats near the window anyway."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The correct answer is 'The library was crowded; we found seats near the window anyway.'",
+    "evidence_or_rule": "Two complete sentences can be joined with a semicolon when no conjunction is used.",
+    "distractor_note": "A comma alone between two complete sentences creates a comma splice, and adding 'however' after the comma does not fix it; a semicolon must not be followed by 'and.'",
+    "strategy": "If both sides can stand alone, use a period, a semicolon, or a comma plus a conjunction - never a comma alone."
+   },
+   "parallel_group": "sentences-c-003-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechanics-spelling-c-004",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "confused-advice-advise",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word to complete the sentence: Before the contest, our coach gave us useful ___ about pacing ourselves.",
+   "options": [
+    "advise",
+    "advised",
+    "advising",
+    "advice"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The correct answer is 'advice.'",
+    "evidence_or_rule": "'Advice' is the noun meaning guidance, which is what the coach gave.",
+    "distractor_note": "'Advise' is the verb; the sentence needs a noun after 'useful.'",
+    "strategy": "Advice is the thing; advise is the action."
+   },
+   "parallel_group": "mechanics-spelling-c-004-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-grammar-c-004",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "conditional-verb",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct words to complete the sentence: If the ice on the lake melts earlier this year, the water level ___ sooner than usual.",
+   "options": [
+    "would rise",
+    "will rise",
+    "would have risen",
+    "had risen"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The correct answer is 'will rise.'",
+    "evidence_or_rule": "A real future condition with 'if' plus the present tense takes 'will' plus the base verb in the result clause.",
+    "distractor_note": "'Would rise' is tempting because conditionals often use 'would,' but 'would' belongs to unreal conditions; this condition is real and possible.",
+    "strategy": "Match the two halves: if + present usually pairs with will + verb; if + past pairs with would + verb."
+   },
+   "parallel_group": "grammar-c-004-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-sentences-c-004",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "dependent-clause",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence contains a dependent clause?",
+   "options": [
+    "The team practiced after school every single day this week.",
+    "The players carried the equipment to the indoor court.",
+    "Because the field was wet, practice moved indoors today.",
+    "Practice ended early, and everyone went home happy."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The correct answer is 'Because the field was wet, practice moved indoors today.'",
+    "evidence_or_rule": "'Because the field was wet' cannot stand alone, so it is a dependent clause.",
+    "distractor_note": "The first choice has a prepositional phrase, 'after school,' not a clause with its own subject and verb.",
+    "strategy": "A dependent clause has a subject and verb but still leaves you waiting for more."
+   },
+   "parallel_group": "sentences-c-004-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechanics-punctuation-c-004",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "dialogue-punctuation",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence punctuates the dialogue correctly?",
+   "options": [
+    "\"We should test the bridge again,\" said Yusuf, \"before the contest.\"",
+    "\"We should test the bridge again\" said Yusuf, \"before the contest.\"",
+    "\"We should test the bridge again,\" said Yusuf \"before the contest.\"",
+    "\"We should test the bridge again\", said Yusuf, \"before the contest begins today.\""
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The correct answer is the sentence with a comma inside the closing quotation mark: 'again,\" said Yusuf, \"before the contest.\"'",
+    "evidence_or_rule": "In American English, a comma inside the closing quotation mark separates the spoken words from 'said Yusuf,' and a second comma follows 'Yusuf' before the speech resumes.",
+    "distractor_note": "The last choice is tempting because the comma is present, but it sits outside the quotation mark; American punctuation places it inside.",
+    "strategy": "In interrupted dialogue, keep the comma inside the quotation marks and add one after the speaker tag."
+   },
+   "parallel_group": "mechanics-punctuation-c-004-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-grammar-c-005",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "subjunctive-mood",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word to complete the sentence: The coach demanded that every player ___ at the field thirty minutes before the match.",
+   "options": [
+    "is",
+    "be",
+    "are",
+    "was"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The correct answer is 'be.'",
+    "evidence_or_rule": "After 'demanded that,' formal English uses the base form 'be' for every subject.",
+    "distractor_note": "'Is' sounds natural in everyday speech, but the subjunctive after 'demanded that' requires 'be.'",
+    "strategy": "After verbs like insist, suggest, and demand with 'that,' use the plain base verb."
+   },
+   "parallel_group": "grammar-c-005-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-sentences-c-005",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "prepositional-phrase",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which choice is a prepositional phrase?",
+   "options": [
+    "across the narrow river",
+    "crossing the narrow river carefully",
+    "to cross the narrow river",
+    "the river flows quickly"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The correct answer is 'across the narrow river.'",
+    "evidence_or_rule": "'Across the narrow river' begins with the preposition 'across' and ends with its object, 'river,' with no verb of its own.",
+    "distractor_note": "'Crossing the narrow river carefully' is the strongest distractor because it describes the same scene, but 'crossing' makes it a participial phrase, and 'to cross' makes the third choice an infinitive phrase.",
+    "strategy": "A prepositional phrase starts with a word like across, under, or beside and contains no verb form."
+   },
+   "parallel_group": "sentences-c-005-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechanics-punctuation-c-005",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "nonrestrictive-clause-commas",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence uses commas correctly around extra information?",
+   "options": [
+    "Our coach, who trained in Cairo led the warm-up exercises early this morning.",
+    "Our coach who trained in Cairo, led the warm-up exercises this morning.",
+    "Our coach, who trained in Cairo, led the warm-up exercises this morning.",
+    "Our coach; who trained in Cairo, led the warm-up exercises this morning."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The correct answer is 'Our coach, who trained in Cairo, led the warm-up exercises this morning.'",
+    "evidence_or_rule": "The clause 'who trained in Cairo' adds extra information about the coach, so a pair of commas sets it off on both sides.",
+    "distractor_note": "Leaving out either comma of the pair is tempting when reading quickly, but a single comma either strands the clause or separates the subject from its verb 'led.'",
+    "strategy": "Extra-information clauses need a comma before and after them; test by lifting the clause out."
+   },
+   "parallel_group": "mechanics-punctuation-c-005-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechanics-spelling-c-005",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "confused-council-counsel",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence uses the word correctly?",
+   "options": [
+    "The lawyer gave the student council about choosing his courses.",
+    "Please council the new students about the school rules today.",
+    "The town counsel met last night to vote on the new library.",
+    "The student council voted to spend the fund on new shelves."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The correct answer is 'The student council voted to spend the fund on new library shelves.'",
+    "evidence_or_rule": "A 'council' is a group that meets and votes, like the student council; 'counsel' means advice or to advise.",
+    "distractor_note": "The town 'counsel' sentence is tempting because a lawyer can be called counsel, but a body that meets and votes is a council.",
+    "strategy": "A council is a committee that votes; counsel is advice or the act of advising."
+   },
+   "parallel_group": "mechanics-spelling-c-005-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-sentences-c-006",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "correlative-parallelism",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence uses 'not only ... but also' correctly?",
+   "options": [
+    "The new library is not only larger than the old one but also better equipped for group work.",
+    "The new library is not only larger than the old one but also equipping better for group work.",
+    "The new library is not only larger than the old one but also to equip better for group work.",
+    "The new library is not only larger than the old one but also more better equipped for group work."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The correct answer is the sentence ending 'but also better equipped for group work.'",
+    "evidence_or_rule": "'Not only larger' pairs with 'but also better equipped': both sides of the correlative pair use the same adjective pattern.",
+    "distractor_note": "'Equipping better' is tempting because it keeps an -ing form students have just seen in lists, but it breaks the parallel adjective structure set up by 'larger.'",
+    "strategy": "With not only/but also, check that the words after each part match in form."
+   },
+   "parallel_group": "sentences-c-006-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechanics-punctuation-c-006",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "capitalization-course-title",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence uses capital letters correctly?",
+   "options": [
+    "Next term, I will take History 101 and a Science Class at school today.",
+    "Next term, I will take history 101 and a Science class at school.",
+    "Next term, I will take History 101 and a science class at school.",
+    "Next Term, I will take History 101 and a science class at school."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The correct answer is 'Next term, I will take History 101 and a science class at school.'",
+    "evidence_or_rule": "A specific course title with a number, 'History 101,' is capitalized, while general words like 'term' and 'science class' stay lowercase.",
+    "distractor_note": "Capitalizing 'Science Class' is tempting because science is a school subject, but without a course number it names a general subject, not an exact course title.",
+    "strategy": "Capitalize exact course titles with numbers, not general subjects or ordinary time words."
+   },
+   "parallel_group": "mechanics-punctuation-c-006-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechanics-spelling-c-006",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "confused-imminent-eminent",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word to complete the sentence: Dark clouds and a rising wind showed that a storm was ___.",
+   "options": [
+    "eminent",
+    "immanent",
+    "imminence",
+    "imminent"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The correct answer is 'imminent.'",
+    "evidence_or_rule": "'Imminent' means about to happen, which describes the approaching storm.",
+    "distractor_note": "'Eminent' is tempting because it sounds almost the same, but it means famous and respected and usually describes a person; 'imminence' is the noun form and cannot follow 'was' here.",
+    "strategy": "Imminent storms are incoming; eminent people are important."
+   },
+   "parallel_group": "mechanics-spelling-c-006-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-grammar-c-006",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "gerund-after-preposition",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word to complete the sentence: After the workshop, Tariq became interested in ___ small robots from recycled parts.",
+   "options": [
+    "to build",
+    "building",
+    "build",
+    "for building"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The correct answer is 'building.'",
+    "evidence_or_rule": "A preposition such as 'in' is followed by a gerund, the -ing form used as a noun, so 'interested in building' is correct.",
+    "distractor_note": "'To build' is tempting because 'interested' is often followed by an infinitive in other patterns, but here the preposition 'in' comes first and requires the gerund.",
+    "strategy": "After a preposition, choose the -ing form of the verb."
+   },
+   "parallel_group": "grammar-c-006-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechanics-punctuation-c-007",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "comma-introductory-participle",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence uses a comma correctly?",
+   "options": [
+    "Carrying the heavy toolbox Adam climbed the stairs slowly this morning.",
+    "Carrying the heavy toolbox, Adam, climbed the stairs slowly this morning.",
+    "Carrying the heavy toolbox, Adam climbed the stairs slowly this morning.",
+    "Carrying the heavy toolbox, Adam climbed, the stairs slowly this morning."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The correct answer is 'Carrying the heavy toolbox, Adam climbed the stairs slowly this morning.'",
+    "evidence_or_rule": "A comma separates the introductory participial phrase 'Carrying the heavy toolbox' from the main clause that follows it.",
+    "distractor_note": "The second choice is tempting because it contains the needed comma, but its extra comma separates the subject 'Adam' from the verb 'climbed.'",
+    "strategy": "Put one comma after an opening phrase that describes the subject, and none between subject and verb."
+   },
+   "parallel_group": "mechanics-punctuation-c-007-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechanics-spelling-c-007",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "confused-allusion-illusion",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word to complete the sentence: The poem makes an ___ to an old sailor's tale about a lighthouse.",
+   "options": [
+    "illusion",
+    "collusion",
+    "elusion",
+    "allusion"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The correct answer is 'allusion.'",
+    "evidence_or_rule": "An 'allusion' is an indirect reference to something, here the old sailor's tale.",
+    "distractor_note": "An 'illusion' is tempting because it sounds similar, but it is a false appearance or trick of the senses, not a reference in a poem.",
+    "strategy": "An allusion refers to something; an illusion deceives the eye."
+   },
+   "parallel_group": "mechanics-spelling-c-007-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-grammar-c-007",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "comparative-form",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence contains an error in comparison?",
+   "options": [
+    "Of the two trails to the waterfall, the northern one is shorter but much steeper.",
+    "The northern trail is more shorter than the southern trail.",
+    "Of the three trails to the waterfall, the northern one is the steepest of them all.",
+    "The southern trail is less steep than the northern one, but it is longer."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The correct answer is the sentence with 'more shorter.'",
+    "evidence_or_rule": "'More shorter' doubles the comparison: a comparative is formed with either '-er' or 'more,' never both together.",
+    "distractor_note": "The third sentence is tempting because 'steepest' looks extreme, but three trails are being compared, so the superlative is correct there.",
+    "strategy": "Count what is compared: two things take the comparative, three or more take the superlative, and never double the marker."
+   },
+   "parallel_group": "grammar-c-007-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-sentences-c-007",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "misplaced-modifier-only",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence clearly means that Omar read one book and nothing else last week?",
+   "options": [
+    "Omar read only one book last week at home.",
+    "Omar read one book last week at home only on Friday evening.",
+    "Only Omar read one book last week at home.",
+    "Omar read one book last week only at home in the evening."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The correct answer is 'Omar read only one book last week at home.'",
+    "evidence_or_rule": "'Only' must sit next to 'one book,' the thing being limited, to give that meaning.",
+    "distractor_note": "The second choice puts 'only' before 'on Friday evening,' so it limits the day, not the number of books Omar read.",
+    "strategy": "Place 'only' directly before the word it limits."
+   },
+   "parallel_group": "sentences-c-007-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechanics-spelling-c-008",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "spelling-silent-e-suffix",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word to complete the sentence: The whole team was ___ for a clear morning on the day of the final match.",
+   "options": [
+    "hopeing",
+    "hopping",
+    "hopefull",
+    "hoping"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The correct answer is 'hoping.'",
+    "evidence_or_rule": "A verb ending in a silent e drops the e before -ing: hope becomes hoping.",
+    "distractor_note": "'Hopping' is the strongest distractor because doubling is a real spelling rule, but it belongs to hop and would mean the team was jumping; 'hopeing' wrongly keeps the silent e.",
+    "strategy": "Before -ing, drop a silent e; double the consonant only after a single short vowel, as in hopping."
+   },
+   "parallel_group": "mechanics-spelling-c-008-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-grammar-c-008",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "linking-verb-adjective",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word to complete the sentence: After an hour in the oven, the bread smells ___ and looks golden brown.",
+   "options": [
+    "deliciously",
+    "deliciousness",
+    "delicious",
+    "more deliciously"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The correct answer is 'delicious.'",
+    "evidence_or_rule": "'Smells' is a linking verb here, so it takes an adjective, 'delicious,' describing the bread.",
+    "distractor_note": "'Deliciously' is an adverb; it would describe how an action is done, not the bread.",
+    "strategy": "After linking verbs like smell, taste, and look, use an adjective."
+   },
+   "parallel_group": "grammar-c-008-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-sentences-c-008",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "sentence-combining-relative",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which choice best combines these sentences? The museum opened last year. It displays inventions from the region.",
+   "options": [
+    "The museum, which opened last year, displays inventions from the region.",
+    "The museum displays inventions from the region, it opened last year.",
+    "The museum, opened last year, it displays inventions from the region.",
+    "Opening last year, inventions from the region are displayed by the museum."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The correct answer is 'The museum, which opened last year, displays inventions from the region.'",
+    "evidence_or_rule": "The relative clause 'which opened last year' adds the detail smoothly inside one complete sentence.",
+    "distractor_note": "The second choice joins two complete sentences with only a comma, a comma splice.",
+    "strategy": "Use a relative clause to tuck a detail into a sentence without breaking it."
+   },
+   "parallel_group": "sentences-c-008-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechanics-punctuation-c-008",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "hyphen-compound-modifier",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence uses hyphens correctly?",
+   "options": [
+    "The well known author spoke to the students yesterday.",
+    "The well-known author spoke to the students yesterday.",
+    "The well known-author spoke to the students yesterday.",
+    "The well-known-author spoke to the students yesterday morning."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The correct answer is 'The well-known author spoke to the students yesterday.'",
+    "evidence_or_rule": "'Well-known' works as one adjective before 'author,' so it is hyphenated.",
+    "distractor_note": "Without the hyphen, 'well' and 'known' read as separate words before the noun.",
+    "strategy": "Hyphenate two words that act as a single adjective before a noun."
+   },
+   "parallel_group": "mechanics-punctuation-c-008-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-grammar-c-009",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "pronoun-case-object",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which revision corrects the pronoun error in this sentence? At the ceremony, the principal presented the science award to Khalid and I.",
+   "options": [
+    "At the ceremony, the principal presented the science award to Khalid and myself.",
+    "At the ceremony, the principal presented the science award to Khalid and mine.",
+    "At the ceremony, the principal presented the science award to Khalid and me.",
+    "At the ceremony, the principal presented the science award to I and Khalid."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The correct answer is the revision ending 'to Khalid and me.'",
+    "evidence_or_rule": "The pronoun is an object of the preposition 'to,' so the object form 'me' is required, even in a compound object.",
+    "distractor_note": "'Myself' is the strongest distractor because it sounds formal, but a reflexive pronoun needs the speaker as the subject of the same clause, which is not the case here.",
+    "strategy": "Test a compound pronoun by dropping the other name: 'presented the award to me,' never 'to I' or 'to myself.'"
+   },
+   "parallel_group": "grammar-c-009-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-sentences-c-009",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "compound-sentence",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which choice is a compound sentence?",
+   "options": [
+    "Although the sky was completely clear, the wind felt cold.",
+    "The sky was clear, but the wind felt cold all morning.",
+    "The clear sky and the cold wind surprised the hikers.",
+    "Shivering in the cold wind under a clear sky."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The correct answer is 'The sky was clear, but the wind felt cold all morning.'",
+    "evidence_or_rule": "Two independent clauses joined by a comma and 'but' make a compound sentence.",
+    "distractor_note": "The first choice is complex, with a dependent clause beginning 'Although.'",
+    "strategy": "Count the independent clauses: two of them joined properly means compound."
+   },
+   "parallel_group": "sentences-c-009-pg",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechanics-punctuation-c-009",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "quotation-marks-short-work",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence punctuates the title correctly?",
+   "options": [
+    "We read the short story \"The Last Lighthouse\" in class today.",
+    "We read the novel \"The Long Voyage Home\" in class today.",
+    "We read the short story The Last Lighthouse in class today.",
+    "We read the short story \"The Last Lighthouse,\" in class today."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The correct answer is the sentence with the short-story title in quotation marks: '\"The Last Lighthouse.\"'",
+    "evidence_or_rule": "Titles of short works such as short stories go inside quotation marks, while titles of long works such as novels are italicized or underlined instead.",
+    "distractor_note": "The novel in quotation marks is tempting because it follows the same pattern, but quotation marks are reserved for short works, not whole books.",
+    "strategy": "Short works take quotation marks; long works take italics or underlining."
+   },
+   "parallel_group": "mechanics-punctuation-c-009-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechanics-spelling-c-009",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "spelling-suffix-y-to-i",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Read the sentence: The students worked quietly, carefully, and happilly during the science test. Which word in the sentence is spelled incorrectly?",
+   "options": [
+    "quietly",
+    "carefully",
+    "during",
+    "happilly"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The correct answer is 'happilly.'",
+    "evidence_or_rule": "When an adjective ends in a consonant plus y, the y changes to i before -ly: happy becomes happily, with one l from the suffix.",
+    "distractor_note": "'Carefully' is tempting because it also contains a double letter, but it is spelled correctly: careful plus -ly keeps both l's.",
+    "strategy": "Change consonant + y to i before adding -ly, as in happy to happily and easy to easily."
+   },
+   "parallel_group": "mechanics-spelling-c-009-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-sentences-c-010",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "fragment-correction",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which choice correctly fixes this fragment? The students in the robotics club after the final bell.",
+   "options": [
+    "The students in the robotics club after the final bell rang loudly.",
+    "After the final bell, the students in the robotics club met.",
+    "The students, in the robotics club, after the final bell.",
+    "In the robotics club after the final bell, the students."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The correct answer is 'After the final bell, the students in the robotics club met.'",
+    "evidence_or_rule": "The corrected sentence adds the verb 'met,' giving the subject a complete predicate.",
+    "distractor_note": "The first choice adds 'rang' to the bell, but the students still have no verb.",
+    "strategy": "A fragment usually lacks a verb for its subject; find and add it."
+   },
+   "parallel_group": "sentences-c-010-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechanics-punctuation-c-010",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "comma-direct-address",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence uses commas correctly with direct address?",
+   "options": [
+    "Please pass the map Bilal before we leave the camp later this evening.",
+    "Please pass the map, Bilal before we leave the camp this evening.",
+    "Please pass the map Bilal, before we leave the camp this evening.",
+    "Please pass the map, Bilal, before we leave the camp this evening."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The correct answer is 'Please pass the map, Bilal, before we leave the camp this evening.'",
+    "evidence_or_rule": "A pair of commas sets off 'Bilal,' the person being spoken to directly, from the rest of the sentence.",
+    "distractor_note": "Using only the first comma is tempting because it marks where the name begins, but direct address in the middle of a sentence needs a comma on both sides of the name.",
+    "strategy": "Set off the name of the person addressed with commas on both sides when it falls mid-sentence."
+   },
+   "parallel_group": "mechanics-punctuation-c-010-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-mechanics-spelling-c-010",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "spelling-common-word",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which word is spelled correctly?",
+   "options": [
+    "occassion",
+    "embarass",
+    "definitely",
+    "neccessarily"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The correct answer is 'definitely.'",
+    "evidence_or_rule": "'Definitely' is spelled with 'finite' in the middle: de-finite-ly.",
+    "distractor_note": "'Necessary' is tempting, but it has one c and double s, not the reverse.",
+    "strategy": "Look for a smaller known word inside the longer one."
+   },
+   "parallel_group": "mechanics-spelling-c-010-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-l-grammar-c-010",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "agreement-the-number-of",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence shows correct subject-verb agreement?",
+   "options": [
+    "The number of students joining the astronomy club has doubled since September.",
+    "A number of students joining the astronomy club has doubled since September.",
+    "The number of students joining the astronomy club have doubled since September.",
+    "A number of students joining the astronomy club is joining this term."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The correct answer is 'The number of students joining the astronomy club has doubled since September.'",
+    "evidence_or_rule": "'The number' is a singular subject, so it takes the singular verb 'has,' even though 'students' next to it is plural.",
+    "distractor_note": "'Have doubled' is tempting because 'students' attracts a plural verb, but 'students' is inside a prepositional phrase and is not the subject; note that 'a number of students' would take a plural verb.",
+    "strategy": "Cover the phrase after 'of' and check the true subject: 'the number has,' but 'a number of students have.'"
+   },
+   "parallel_group": "grammar-c-010-pg",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  }
+ ]
+}
