@@ -267,3 +267,15 @@ Built as a folder in this repo at `/map-training/`, so it sits under the same Pa
   no leaderboard, no student data leaves the device.
 - **Not touched:** the Grade 3 page, the visit counter and its script, class 7G.
 - **Version:** the section starts at v0.1 · 12 Dec 2026. The hub is v1.8 · 12 Dec 2026.
+
+## 16. Visit counter (12 December 2026)
+
+One counter for the whole site: `oqab-hub/visits` on abacus, shown as the site total the hub shows
+(hub + practice + vocabulary). The look is the soft cream pill with the eye icon and the number in
+navy (variant 2, chosen by Ahmed on 12 Dec 2026).
+
+- The hub keeps its own inline counter script and now uses the same pill look.
+- Every section includes **`/shared/visits.js`**. The script adds the visit, reads the same three
+  counters and mounts the pill after the section hero (or into `#siteVisits` when the page has one).
+  A new section gets the counter with that one script tag; no copy-paste.
+- Never create a second counter and never change the counter's settings.

@@ -36,6 +36,12 @@ button.gold{background:var(--gold);color:#2b2b2b}
 button.big{font-size:1.15rem;padding:.9rem 1.5rem;min-height:3.4rem}
 .ar{direction:rtl;text-align:right;font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.95}
 
+.visits{display:flex;align-items:center;gap:.45rem;width:max-content;margin:.9rem auto 0;background:#f3eee2;
+  border:1px solid #cfc3ab;color:#6d6455;border-radius:2rem;padding:.45rem 1.15rem;font-size:1rem;
+  box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.visits b{color:#0b2545;font-weight:600}
+.visits .vl{font-size:.95rem}
+
 /* ---------- top bar + sub-nav ---------- */
 .mt-top{
   background:var(--navy);color:#fff;display:flex;align-items:center;gap:.6rem;
