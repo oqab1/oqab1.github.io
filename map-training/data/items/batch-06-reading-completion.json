@@ -1,0 +1,1086 @@
+{
+ "batch": "batch-06-reading-completion",
+ "version": 1,
+ "items": [
+  {
+   "id": "map-r-literary-theme-b-006",
+   "subject": "reading",
+   "skill": "literary-theme",
+   "subskill": "theme-statement",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": "pass-b-seed-jar",
+   "stem": "What lesson does Bilal learn in the story?",
+   "options": [
+    "Good things often need patience instead of hurry.",
+    "Advice from older people should always be followed without question.",
+    "Watering plants twice every day is the fastest way to make them grow tall.",
+    "Planting more seeds at once always produces a bigger harvest in the end."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Good things often need patience instead of hurry.",
+    "evidence_or_rule": "Bilal stops digging and hurrying, waits, and the tomatoes grow; the story says helping is not the same as hurrying.",
+    "distractor_note": "Watering twice a day was part of his impatient plan, not the lesson.",
+    "strategy": "Follow what the character changes by the end of the story."
+   },
+   "parallel_group": "literary-theme-b-006",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-literary-theme-b-007",
+   "subject": "reading",
+   "skill": "literary-theme",
+   "subskill": "character-change",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": "pass-b-seed-jar",
+   "stem": "How does Bilal change from the beginning to the end of the story?",
+   "options": [
+    "He becomes less eager to plant and lets his grandfather do the work.",
+    "He learns to check the seeds often so he can fix problems early.",
+    "He becomes patient and careful with the plants.",
+    "He learns to plant every seed he owns in a single long row."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "He becomes patient and careful with the plants.",
+    "evidence_or_rule": "At first he plants everything and digs up seeds; later he waters once, waits, and saves seeds for next year.",
+    "distractor_note": "He does not give up; he keeps caring for the garden until tomatoes appear.",
+    "strategy": "Compare the character's first actions with the last actions."
+   },
+   "parallel_group": "literary-theme-b-007",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-literary-craft-b-006",
+   "subject": "reading",
+   "skill": "literary-craft",
+   "subskill": "figurative-language",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": "pass-b-seed-jar",
+   "stem": "The phrase \"small green loops pushed through the soil\" mainly helps the reader picture",
+   "options": [
+    "rain bending the young plants toward the wet soil after a storm.",
+    "young sprouts bending as they first appear.",
+    "seeds swelling underground before their roots break open.",
+    "weeds curling through the soil beside the young plants."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "young sprouts bending as they first appear.",
+    "evidence_or_rule": "New sprouts bend like loops as they push out of the soil.",
+    "distractor_note": "Weeds are mentioned later, but the loops are the young plants themselves.",
+    "strategy": "Picture the exact image the words create."
+   },
+   "parallel_group": "literary-craft-b-006",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-literary-craft-b-007",
+   "subject": "reading",
+   "skill": "literary-craft",
+   "subskill": "dialogue-purpose",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": "pass-b-seed-jar",
+   "stem": "Why does the author include the grandfather's line, \"A seed works where you cannot see it\"?",
+   "options": [
+    "To explain why seeds must stay hidden until the rain arrives.",
+    "To warn Bilal that some of his seeds will never grow at all.",
+    "To suggest Bilal should check the seeds more gently each day.",
+    "To hint that growth can happen even when it is not visible."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "To hint that growth can happen even when it is not visible.",
+    "evidence_or_rule": "The line comes after Bilal digs up seeds to check them, teaching him unseen growth is still happening.",
+    "distractor_note": "Darkness is not the point; the seeds later grow in open soil and rain.",
+    "strategy": "Ask what idea a line of dialogue teaches the character."
+   },
+   "parallel_group": "literary-craft-b-007",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-literary-theme-c-006",
+   "subject": "reading",
+   "skill": "literary-theme",
+   "subskill": "theme-statement",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-last-ferry",
+   "stem": "Which statement best expresses a theme of the story?",
+   "options": [
+    "People should keep doing familiar work even after it is no longer needed.",
+    "Keeping old routines matters more than accepting new ways of travel.",
+    "People should finish familiar routines before starting something new.",
+    "A duty is complete only when those who rely on you are cared for."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "A duty is complete only when those who rely on you are cared for.",
+    "evidence_or_rule": "Samir makes the final crossing for the farmer and decides a job ends when the last person counting on him is home.",
+    "distractor_note": "Samir keeps his pride; the bridge ending his job is not shown as removing it.",
+    "strategy": "Look for the idea the ending asks the reader to carry away."
+   },
+   "parallel_group": "literary-theme-c-006",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-literary-theme-c-007",
+   "subject": "reading",
+   "skill": "literary-theme",
+   "subskill": "character-motivation",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-last-ferry",
+   "stem": "Why does Samir refuse to leave early?",
+   "options": [
+    "He wants one last crossing to say goodbye to the river he worked on.",
+    "He believes the waiting farmer deserves the promised crossing.",
+    "He hopes the farmer will ask the captain to keep the ferry running.",
+    "He hopes the captain will give him a job on the new bridge."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "He believes the waiting farmer deserves the promised crossing.",
+    "evidence_or_rule": "Samir points to the farmer trusting the posted schedule and says, \"Then we go and get him.\"",
+    "distractor_note": "The text says no inspector would check again, so fear of inspection is not his reason.",
+    "strategy": "Use the character's own words to find motivation."
+   },
+   "parallel_group": "literary-theme-c-007",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-literary-craft-c-006",
+   "subject": "reading",
+   "skill": "literary-craft",
+   "subskill": "symbolism-detail",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-last-ferry",
+   "stem": "The detail that Samir polishes the brass rail \"though no inspector would ever check it again\" mainly shows that",
+   "options": [
+    "he takes pride in doing his work properly.",
+    "he has not yet accepted that the ferry service is ending that day.",
+    "he is avoiding thinking about what work he will do next instead.",
+    "he is trying to delay the final crossing as long as possible."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "he takes pride in doing his work properly.",
+    "evidence_or_rule": "He does the task carefully even with nobody checking, which reveals his pride and standards.",
+    "distractor_note": "The ferry is ending that day, so he does not expect it to keep running.",
+    "strategy": "Ask what a small action reveals about character."
+   },
+   "parallel_group": "literary-craft-c-006",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-literary-craft-c-007",
+   "subject": "reading",
+   "skill": "literary-craft",
+   "subskill": "structure-ending",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-last-ferry",
+   "stem": "How does the final sentence contribute to the story?",
+   "options": [
+    "It explains why Samir chose to work on the ferry for forty years.",
+    "It shows Samir is sad that the ferry will never cross the river again.",
+    "It states the lesson Samir has reached through his actions.",
+    "It hints that Samir will work on the new bridge in the future."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "It states the lesson Samir has reached through his actions.",
+    "evidence_or_rule": "The last sentence sums up Samir's decision about when a job is truly finished.",
+    "distractor_note": "No new problem appears; the story closes with his reflection.",
+    "strategy": "Check whether an ending resolves, explains, or introduces."
+   },
+   "parallel_group": "literary-craft-c-007",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-info-central-idea-b-006",
+   "subject": "reading",
+   "skill": "info-central-idea",
+   "subskill": "central-idea",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": "pass-b-bee-dance",
+   "stem": "Which sentence best states what the passage mainly teaches about honeybees?",
+   "options": [
+    "Honeybees communicate mainly by touching each other with their antennae.",
+    "Bees travel farther when flowers near the hive run out of nectar.",
+    "A bee's dance can tell other bees where food is.",
+    "A bee's dance warns the colony about dangers near the flowers."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "A bee's dance can tell other bees where food is.",
+    "evidence_or_rule": "Every paragraph explains how the dance shares direction and distance of flowers.",
+    "distractor_note": "The figure-eight is the dance path, not the shape of honeycomb cells.",
+    "strategy": "Choose the idea that all paragraphs support."
+   },
+   "parallel_group": "info-central-idea-b-006",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-info-central-idea-b-007",
+   "subject": "reading",
+   "skill": "info-central-idea",
+   "subskill": "supporting-detail",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": "pass-b-bee-dance",
+   "stem": "Which detail from the passage shows that the dance signals distance?",
+   "options": [
+    "A longer waggle means the flowers are farther away.",
+    "The bee walks in a figure-eight shape on the honeycomb.",
+    "Bees leave the hive after watching the dancer perform.",
+    "Other bees touch the dancer with their antennae while watching."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "A longer waggle means the flowers are farther away.",
+    "evidence_or_rule": "The passage directly links waggle length to how far the flowers are.",
+    "distractor_note": "Touching with antennae shows bees watch, not how distance is signaled.",
+    "strategy": "Match the detail to the exact idea in the question."
+   },
+   "parallel_group": "info-central-idea-b-007",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-info-inference-b-006",
+   "subject": "reading",
+   "skill": "info-inference",
+   "subskill": "inference",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": "pass-b-bee-dance",
+   "stem": "Based on the passage, why is the waggle dance useful to the colony?",
+   "options": [
+    "It helps bees remember the route they flew to reach the flowers.",
+    "It shows young bees which flowers contain the most nectar of all.",
+    "It tells the bees when to return to the hive before dark.",
+    "It lets many bees find food that only one bee discovered."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "It lets many bees find food that only one bee discovered.",
+    "evidence_or_rule": "One bee's discovery guides the whole colony to the flowers.",
+    "distractor_note": "The dance is about food location, not building or warning.",
+    "strategy": "Combine details to explain the benefit."
+   },
+   "parallel_group": "info-inference-b-006",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-info-inference-b-007",
+   "subject": "reading",
+   "skill": "info-inference",
+   "subskill": "text-structure",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": "pass-b-bee-dance",
+   "stem": "How is the passage mostly organized?",
+   "options": [
+    "It compares the bee dance with other ways animals communicate.",
+    "It describes a process and explains what each part means.",
+    "It presents a problem bees face and then gives a solution for it.",
+    "It explains how bees choose which flowers to visit each morning."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "It describes a process and explains what each part means.",
+    "evidence_or_rule": "The passage describes the dance step by step and explains direction and distance signals.",
+    "distractor_note": "Only one kind of bee behavior is described; there is no comparison of bee types.",
+    "strategy": "Name the pattern the whole passage follows."
+   },
+   "parallel_group": "info-inference-b-007",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-info-central-idea-c-006",
+   "subject": "reading",
+   "skill": "info-central-idea",
+   "subskill": "central-idea",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-tides",
+   "stem": "The passage mainly explains that tides are caused by",
+   "options": [
+    "Tide tables are the best way for coastal towns to plan daily work.",
+    "Gravity from the Moon, helped by the Sun, causes the tides.",
+    "The Moon's gravity affects only the side of Earth facing toward it.",
+    "Wind pushes seawater onto beaches twice every single day."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Gravity from the Moon, helped by the Sun, causes the tides.",
+    "evidence_or_rule": "The passage explains the Moon's pull, the two bulges, and the Sun's smaller effect.",
+    "distractor_note": "The passage explicitly says tides are not caused by wind.",
+    "strategy": "Pick the idea covering the whole passage, not one detail."
+   },
+   "parallel_group": "info-central-idea-c-006",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-info-central-idea-c-007",
+   "subject": "reading",
+   "skill": "info-central-idea",
+   "subskill": "summary",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-tides",
+   "stem": "Which sentence best summarizes the passage?",
+   "options": [
+    "The Sun's gravity is stronger than the Moon's because it is much larger and hotter.",
+    "Tide tables allow sailors to predict the sea many years in advance.",
+    "High tides happen only when the Sun and Moon line up with Earth.",
+    "The Moon's gravity creates two ocean bulges that Earth rotates through."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The Moon's gravity creates two ocean bulges that Earth rotates through.",
+    "evidence_or_rule": "This captures the main mechanism: two bulges and Earth's rotation through them.",
+    "distractor_note": "Tide tables are a closing detail, not the main explanation.",
+    "strategy": "A summary keeps the main mechanism and drops side details."
+   },
+   "parallel_group": "info-central-idea-c-007",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-info-inference-c-006",
+   "subject": "reading",
+   "skill": "info-inference",
+   "subskill": "inference",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-tides",
+   "stem": "A coast has an especially high tide one morning. Based on the passage, what is the most likely reason?",
+   "options": [
+    "Strong wind pushed extra water toward the shore all night long.",
+    "Earth rotated more slowly, keeping the coast in the bulge longer.",
+    "The Sun, Moon, and Earth were lined up, combining their pulls.",
+    "The Sun and Moon pulled at right angles, weakening each other's pull."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The Sun, Moon, and Earth were lined up, combining their pulls.",
+    "evidence_or_rule": "When the three bodies line up, their pulls combine and tides are especially high and low.",
+    "distractor_note": "Wind is ruled out as the cause of tides in the first paragraph.",
+    "strategy": "Apply the passage's rule to the new situation."
+   },
+   "parallel_group": "info-inference-c-006",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-info-inference-c-007",
+   "subject": "reading",
+   "skill": "info-inference",
+   "subskill": "author-purpose",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-tides",
+   "stem": "Why does the author mention tide tables at the end?",
+   "options": [
+    "To show that tides are regular enough to predict far ahead.",
+    "To explain why tide tables must be updated every few years or so.",
+    "To show the Sun's pull also matters when tides are predicted ahead.",
+    "To suggest that tides follow a pattern too complex to predict well."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "To show that tides are regular enough to predict far ahead.",
+    "evidence_or_rule": "Tables predicting movements years in advance show how regular tides are.",
+    "distractor_note": "The author never argues against depending on the Moon.",
+    "strategy": "Ask what the final detail proves about the topic."
+   },
+   "parallel_group": "info-inference-c-007",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-literary-theme-b-008",
+   "subject": "reading",
+   "skill": "literary-theme",
+   "subskill": "theme-statement",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": "pass-b-morning-market",
+   "stem": "What feeling about the market does the poem mostly express?",
+   "options": [
+    "The quiet start of the market day is something to enjoy.",
+    "Market work is pleasant only when the whole family helps together.",
+    "The market's smells and sounds are its most important features.",
+    "The market is best when it is loud and crowded at noon."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The quiet start of the market day is something to enjoy.",
+    "evidence_or_rule": "The boy loves best the quiet side and the first small sounds of the opening day.",
+    "distractor_note": "Noon is described as loud, but the poem favors the gentle morning.",
+    "strategy": "Follow the speaker's strongest feeling words."
+   },
+   "parallel_group": "literary-theme-b-008",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-literary-theme-b-009",
+   "subject": "reading",
+   "skill": "literary-theme",
+   "subskill": "point-of-view",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": "pass-b-morning-market",
+   "stem": "The poem is told from the point of view of",
+   "options": [
+    "the boy's father, who owns the stall in the lane.",
+    "an observer describing the market and the boy.",
+    "the baker lifting trays of bread in the morning light.",
+    "a spice seller arranging sacks of cinnamon and clove."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "an observer describing the market and the boy.",
+    "evidence_or_rule": "The speaker describes the boy from outside, including what the boy loves best.",
+    "distractor_note": "The boy is described in third person, not speaking as 'I.'",
+    "strategy": "Check whether the narrator is inside or outside the scene."
+   },
+   "parallel_group": "literary-theme-b-009",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-literary-craft-b-008",
+   "subject": "reading",
+   "skill": "literary-craft",
+   "subskill": "figurative-language",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": "pass-b-morning-market",
+   "stem": "The line \"smells ... drift like ribbons\" helps the reader imagine that the smells",
+   "options": [
+    "spread through the lane and mix with the early morning light.",
+    "grow stronger as more of the market stalls open for the day.",
+    "hang in the still air above the spice seller's open sacks.",
+    "move slowly and gracefully through the air."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "move slowly and gracefully through the air.",
+    "evidence_or_rule": "Comparing smells to ribbons suggests slow, graceful drifting movement.",
+    "distractor_note": "Ribbons here describe movement, not literal cloth tied to awnings.",
+    "strategy": "Ask what quality the comparison highlights."
+   },
+   "parallel_group": "literary-craft-b-008",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-literary-theme-c-008",
+   "subject": "reading",
+   "skill": "literary-theme",
+   "subskill": "theme-statement",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-falconer",
+   "stem": "Tariq's experience with the falcon best supports which idea?",
+   "options": [
+    "Training an animal is mostly a matter of keeping a daily routine.",
+    "An expert's advice should be followed exactly, without any question.",
+    "Patience can build trust that force cannot.",
+    "Older trainers understand animals better than younger trainers do."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Patience can build trust that force cannot.",
+    "evidence_or_rule": "Tariq slows down, waits nine days, and earns the falcon's trust without force.",
+    "distractor_note": "The falcon does learn, returning to his glove at his whistle.",
+    "strategy": "Match the theme to the change the story rewards."
+   },
+   "parallel_group": "literary-theme-c-008",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-literary-theme-c-009",
+   "subject": "reading",
+   "skill": "literary-theme",
+   "subskill": "character-change",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-falconer",
+   "stem": "How does Tariq change during the story?",
+   "options": [
+    "He becomes more confident about giving the falcon commands.",
+    "He becomes able to make the falcon obey by moving faster.",
+    "He learns to value trust and patience over quick results.",
+    "He learns to rely on his uncle's advice in every decision he makes."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "He learns to value trust and patience over quick results.",
+    "evidence_or_rule": "He begins expecting hunting in a week and ends measuring progress by trust, not speed.",
+    "distractor_note": "Moving quickly frightened the bird; slowing down worked.",
+    "strategy": "Compare his first expectation with his final understanding."
+   },
+   "parallel_group": "literary-theme-c-009",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-literary-craft-c-008",
+   "subject": "reading",
+   "skill": "literary-craft",
+   "subskill": "figurative-language",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-falconer",
+   "stem": "The uncle's statement \"The bird is reading you\" mainly means that the falcon",
+   "options": [
+    "has learned to expect food whenever Tariq approaches the perch.",
+    "is waiting to see whether Tariq will offer food or step back.",
+    "is deciding whether Tariq is offering it the right kind of food.",
+    "is studying Tariq's movements and mood."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "is studying Tariq's movements and mood.",
+    "evidence_or_rule": "The bird reacts to quick movements, so 'reading' means watching and judging Tariq.",
+    "distractor_note": "Falcons cannot read writing; the phrase is figurative.",
+    "strategy": "Interpret figurative lines by the behavior around them."
+   },
+   "parallel_group": "literary-craft-c-008",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-info-central-idea-b-008",
+   "subject": "reading",
+   "skill": "info-central-idea",
+   "subskill": "central-idea",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": "pass-b-leaves",
+   "stem": "Which statement captures the passage's main point about autumn leaves?",
+   "options": [
+    "Leaves change color and fall as trees prepare for winter.",
+    "Fallen leaves return nutrients that the trees will need in spring.",
+    "Autumn leaves turn red only when nights are cold and days are sunny.",
+    "Chlorophyll protects the leaves from cold nights during autumn."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Leaves change color and fall as trees prepare for winter.",
+    "evidence_or_rule": "The passage explains color change and leaf fall as winter preparation.",
+    "distractor_note": "Red pigment is one detail, not the whole passage's idea.",
+    "strategy": "Choose the idea every paragraph connects to."
+   },
+   "parallel_group": "info-central-idea-b-008",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-info-central-idea-b-009",
+   "subject": "reading",
+   "skill": "info-central-idea",
+   "subskill": "supporting-detail",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": "pass-b-leaves",
+   "stem": "Which detail explains why yellow and orange colors appear in autumn?",
+   "options": [
+    "Trees make new yellow pigments during cold autumn nights.",
+    "Those pigments were already in the leaf, hidden by green chlorophyll.",
+    "Rain washes the green color out of leaves during heavy autumn storms each year.",
+    "Cooler autumn air bleaches the green pigment out of the leaves."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Those pigments were already in the leaf, hidden by green chlorophyll.",
+    "evidence_or_rule": "Yellows and oranges were present all along but covered by stronger green.",
+    "distractor_note": "New autumn pigments produce reds and purples, not yellows and oranges.",
+    "strategy": "Separate details that sound alike but explain different colors."
+   },
+   "parallel_group": "info-central-idea-b-009",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-info-inference-b-008",
+   "subject": "reading",
+   "skill": "info-inference",
+   "subskill": "inference",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": "pass-b-leaves",
+   "stem": "Based on the passage, dropping leaves helps a tree in winter mainly because it",
+   "options": [
+    "lets the tree store more food in its roots for spring growth.",
+    "saves water that the roots cannot easily replace.",
+    "protects the tree's branches from losing heat in cold weather.",
+    "allows sunlight to reach the tree trunk during the short days."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "saves water that the roots cannot easily replace.",
+    "evidence_or_rule": "The passage says dropping leaves helps the tree save water in winter.",
+    "distractor_note": "New leaves come in spring, not during the coldest weeks.",
+    "strategy": "Find the benefit the passage states directly."
+   },
+   "parallel_group": "info-inference-b-008",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-info-central-idea-c-008",
+   "subject": "reading",
+   "skill": "info-central-idea",
+   "subskill": "central-idea",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-sound-walls",
+   "stem": "What does the author most want the reader to understand about indoor spaces?",
+   "options": [
+    "Materials that absorb sound make indoor spaces clearer and calmer.",
+    "Quiet rooms depend mostly on how the people inside them choose to behave.",
+    "Hard surfaces are useful in spaces where sound should carry far.",
+    "The best indoor spaces remove as much echo as they possibly can."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Materials that absorb sound make indoor spaces clearer and calmer.",
+    "evidence_or_rule": "The passage contrasts reflecting surfaces with absorbing materials and their effects.",
+    "distractor_note": "The opening says the difference is the walls, not the people.",
+    "strategy": "Pick the idea the examples all demonstrate."
+   },
+   "parallel_group": "info-central-idea-c-008",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-info-central-idea-c-009",
+   "subject": "reading",
+   "skill": "info-central-idea",
+   "subskill": "supporting-detail",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-sound-walls",
+   "stem": "Which detail from the passage explains how soft materials reduce echo?",
+   "options": [
+    "Engineers calculate how long sound should linger in a space.",
+    "A concert hall keeps some echo to make music feel rich.",
+    "Porous materials trap sound and turn its energy into heat.",
+    "Sound waves bounce off concrete and glass around a room."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Porous materials trap sound and turn its energy into heat.",
+    "evidence_or_rule": "Trapping sound in air pockets and converting it to heat explains reduced echo.",
+    "distractor_note": "Bouncing off hard surfaces explains echo, not its reduction.",
+    "strategy": "Match the detail to the mechanism asked about."
+   },
+   "parallel_group": "info-central-idea-c-009",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-info-inference-c-008",
+   "subject": "reading",
+   "skill": "info-inference",
+   "subskill": "inference",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-sound-walls",
+   "stem": "Based on the passage, a classroom where students struggle to understand the teacher most likely has",
+   "options": [
+    "a design that keeps echo short so words stay clear.",
+    "too many bookshelves filled with books along its walls.",
+    "curtains that trap too much sound energy as heat.",
+    "hard surfaces that reflect sound and blur speech."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "hard surfaces that reflect sound and blur speech.",
+    "evidence_or_rule": "Hard smooth surfaces reflect sound, blurring speech and building noise.",
+    "distractor_note": "Bookshelves absorb sound, which would help clarity, not hurt it.",
+    "strategy": "Apply the passage's cause-and-effect to the new case."
+   },
+   "parallel_group": "info-inference-c-008",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-literary-theme-b-010",
+   "subject": "reading",
+   "skill": "literary-theme",
+   "subskill": "theme-statement",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": "pass-b-borrowed-ladder",
+   "stem": "Yusuf's actions and their result suggest that",
+   "options": [
+    "Neighbors appreciate it when borrowed tools are returned quickly.",
+    "Neighbors who lend tools expect help with repairs in return.",
+    "Small repair jobs are easier when you borrow the right tools.",
+    "Honesty about a problem can build trust between people."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Honesty about a problem can build trust between people.",
+    "evidence_or_rule": "Yusuf mentions the loose rung honestly, and Salim lends gladly afterward because of it.",
+    "distractor_note": "No argument happens; the honesty prevents one.",
+    "strategy": "Look at what the ending says Yusuf gained."
+   },
+   "parallel_group": "literary-theme-b-010",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-literary-craft-b-009",
+   "subject": "reading",
+   "skill": "literary-craft",
+   "subskill": "figurative-language",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": "pass-b-borrowed-ladder",
+   "stem": "The sentence \"It had carried his honesty up to his neighbor's door\" mainly means that",
+   "options": [
+    "Salim was impressed by how carefully Yusuf carried the ladder.",
+    "Yusuf carried the ladder and his tools to Salim's house.",
+    "returning the ladder gave Yusuf a chance to be honest.",
+    "the ladder was strong enough to hold Yusuf's weight safely."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "returning the ladder gave Yusuf a chance to be honest.",
+    "evidence_or_rule": "The ladder is figuratively linked to Yusuf's honest report and the trust it brought back.",
+    "distractor_note": "Carrying the ladder literally is not the point of the sentence.",
+    "strategy": "Ask what abstract idea the image stands for."
+   },
+   "parallel_group": "literary-craft-b-009",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-literary-craft-b-010",
+   "subject": "reading",
+   "skill": "literary-craft",
+   "subskill": "structure",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": "pass-b-borrowed-ladder",
+   "stem": "Why does the author end the story with Yusuf borrowing tools often?",
+   "options": [
+    "To explain in detail how to tighten a loose rung with new screws and tools.",
+    "To show that the honesty led to a lasting, trusting relationship.",
+    "To show that Yusuf will need Salim's help with future repairs.",
+    "To suggest that Salim simply enjoys lending tools to neighbors."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "To show that the honesty led to a lasting, trusting relationship.",
+    "evidence_or_rule": "Salim lending gladly afterward shows the trust lasted beyond one day.",
+    "distractor_note": "The repair steps were shown earlier, not in the ending.",
+    "strategy": "An ending often shows the result of the main event."
+   },
+   "parallel_group": "literary-craft-b-010",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-literary-theme-c-010",
+   "subject": "reading",
+   "skill": "literary-theme",
+   "subskill": "theme-statement",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-returned-wallet",
+   "stem": "Karim's experience best supports which idea?",
+   "options": [
+    "Doing the right thing can bring peace even when it costs you.",
+    "Returning lost property is worthwhile only when the owner is grateful.",
+    "Imagining another person's feelings makes hard choices easy to make.",
+    "People should return lost money only when someone might see them."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Doing the right thing can bring peace even when it costs you.",
+    "evidence_or_rule": "Karim returns money he needs and ends at peace, not thinking about his shoes.",
+    "distractor_note": "The story treats keeping the money as wrong, not as a fair reward.",
+    "strategy": "Weigh the cost to the character against the ending feeling."
+   },
+   "parallel_group": "literary-theme-c-010",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-literary-craft-c-009",
+   "subject": "reading",
+   "skill": "literary-craft",
+   "subskill": "character-motivation",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-returned-wallet",
+   "stem": "What most directly causes Karim to return the wallet?",
+   "options": [
+    "He imagines the owner's worry when he sees the photograph.",
+    "The driver notices him holding it and immediately asks for it back at once.",
+    "He realizes the banknotes are not enough for new shoes.",
+    "He fears the old man will telephone his home that evening."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "He imagines the owner's worry when he sees the photograph.",
+    "evidence_or_rule": "Looking at the photograph, Karim imagines the grandfather patting his pockets in worry.",
+    "distractor_note": "Nobody saw him pick it up, so the driver did not prompt him.",
+    "strategy": "Find the moment the character's decision turns."
+   },
+   "parallel_group": "literary-craft-c-009",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-literary-craft-c-010",
+   "subject": "reading",
+   "skill": "literary-craft",
+   "subskill": "symbolism-detail",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-returned-wallet",
+   "stem": "The repeated detail of Karim's shoes with holes mainly serves to show",
+   "options": [
+    "how poor the old man in the photograph must have been.",
+    "that Karim will buy new shoes with the reward money.",
+    "why Karim rides the bus instead of walking to school every single morning.",
+    "that Karim has a real reason to be tempted by the money."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "that Karim has a real reason to be tempted by the money.",
+    "evidence_or_rule": "The holes show his need, making returning the money a genuine sacrifice.",
+    "distractor_note": "No reward money is given or expected in the story.",
+    "strategy": "Ask why the author repeats a detail."
+   },
+   "parallel_group": "literary-craft-c-010",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-info-inference-b-009",
+   "subject": "reading",
+   "skill": "info-inference",
+   "subskill": "comparing-texts",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": "pass-b-two-plantings",
+   "stem": "How are the two texts alike?",
+   "options": [
+    "Both describe workers watering trees from trucks in summer.",
+    "Both describe trees that need care while they are young.",
+    "Both explain why pavement covers the ground in cities.",
+    "Both say large fruit trees grow best beside busy streets."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Both describe trees that need care while they are young.",
+    "evidence_or_rule": "City trees are watered by trucks and village trees from wells; both need care when young.",
+    "distractor_note": "Pavement is mentioned only in Text 1 about the city.",
+    "strategy": "Find an idea present in both texts, not just one."
+   },
+   "parallel_group": "info-inference-b-009",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-info-inference-b-010",
+   "subject": "reading",
+   "skill": "info-inference",
+   "subskill": "comparing-texts",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": "pass-b-two-plantings",
+   "stem": "How does tree planting in the village differ from tree planting in the city?",
+   "options": [
+    "Village trees are smaller because pavement limits their roots.",
+    "City trees give fruit while village trees only give shade.",
+    "Village trees grow in open soil where roots can spread.",
+    "City families water young trees from wells near their homes."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Village trees grow in open soil where roots can spread.",
+    "evidence_or_rule": "Text 2 says open soil lets roots spread so large trees grow well, unlike paved city ground.",
+    "distractor_note": "Small trees limited by pavement describes the city, not the village.",
+    "strategy": "Check which text each detail belongs to."
+   },
+   "parallel_group": "info-inference-b-010",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-info-central-idea-b-010",
+   "subject": "reading",
+   "skill": "info-central-idea",
+   "subskill": "central-idea",
+   "band": "B",
+   "type": "mcq",
+   "passage_id": "pass-b-two-plantings",
+   "stem": "What is the main idea of both texts together?",
+   "options": [
+    "City sidewalks need more shade than village homes do in summer.",
+    "Watering young trees is the hardest part of planting them anywhere.",
+    "People plant trees for benefits, adapting to their surroundings.",
+    "Trees should only be planted where roots have plenty of room."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "People plant trees for benefits, adapting to their surroundings.",
+    "evidence_or_rule": "Both texts show benefits of trees and methods adapted to city or village conditions.",
+    "distractor_note": "City planting still happens despite limited room, so 'only' is too strong.",
+    "strategy": "Combine both texts into one covering idea."
+   },
+   "parallel_group": "info-central-idea-b-010",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-info-inference-c-009",
+   "subject": "reading",
+   "skill": "info-inference",
+   "subskill": "comparing-texts",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-sun-wind",
+   "stem": "Based on both texts, why might a town use solar panels and wind turbines together?",
+   "options": [
+    "Both stop working at night, so together they save energy.",
+    "Each produces power at times when the other is weak.",
+    "Turbines produce extra power that panels can store in batteries.",
+    "Solar panels work best on coasts where wind is strongest."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Each produces power at times when the other is weak.",
+    "evidence_or_rule": "Solar peaks at midday while wind often blows at night and in winter, so they complement each other.",
+    "distractor_note": "Wind turbines can work at night; they do not stop like solar panels.",
+    "strategy": "Combine each text's strength and weakness."
+   },
+   "parallel_group": "info-inference-c-009",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-info-inference-c-010",
+   "subject": "reading",
+   "skill": "info-inference",
+   "subskill": "comparing-texts",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-sun-wind",
+   "stem": "How do the two technologies differ in maintenance?",
+   "options": [
+    "Solar panels wear out quickly, while turbines never need repairs.",
+    "Panels must be cleaned often, while turbines must be repainted yearly.",
+    "Panels need regular inspection, while turbines need spare parts nearby.",
+    "Turbines have moving parts needing upkeep; panels have none."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Turbines have moving parts needing upkeep; panels have none.",
+    "evidence_or_rule": "Text 1 says panels have no moving parts to wear out; Text 2 says turbines require regular maintenance.",
+    "distractor_note": "Batteries and grid connection relate to solar timing, not maintenance difference.",
+    "strategy": "Match each claim to its text before choosing."
+   },
+   "parallel_group": "info-inference-c-010",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-info-central-idea-c-010",
+   "subject": "reading",
+   "skill": "info-central-idea",
+   "subskill": "central-idea",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-sun-wind",
+   "stem": "What is the main idea of both texts together?",
+   "options": [
+    "Each clean energy source has strengths and limits to consider.",
+    "Sunny regions should never build wind turbines on their coasts.",
+    "Wind turbines are always a better choice than solar panels.",
+    "Batteries are the most important part of any power system."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Each clean energy source has strengths and limits to consider.",
+    "evidence_or_rule": "Both texts present advantages and weaknesses of one source each.",
+    "distractor_note": "Neither text claims one source is always better.",
+    "strategy": "A combined main idea must fit both texts fairly."
+   },
+   "parallel_group": "info-central-idea-c-010",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

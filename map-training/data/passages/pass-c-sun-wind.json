@@ -1,0 +1,9 @@
+{
+ "id": "pass-c-sun-wind",
+ "title": "Power from Sun and Wind",
+ "genre": "informational",
+ "band": "C",
+ "word_count": 206,
+ "text": "Text 1: Solar Panels\nSolar panels convert sunlight directly into electricity, with no moving parts to wear out. They work best in sunny regions and produce the most power at midday, when demand for cooling is often highest. Their weakness is timing: output falls on cloudy days and stops at night, so buildings using solar power usually need batteries or a connection to the wider grid. Panels can sit on rooftops, so they often generate power exactly where it is used, reducing losses from long transmission lines. Their cost has also fallen sharply, making them practical for homes, schools, and small businesses.\n\nText 2: Wind Turbines\nWind turbines use spinning blades to turn a generator. A single large turbine can power hundreds of homes, and wind often blows strongly at night and in winter, when solar output is low. However, turbines need steady wind, so they suit coasts and open plains better than sheltered valleys. They also require regular maintenance because their moving parts face constant stress. Modern turbines can adjust blade angles to capture more wind or protect themselves during storms. Because they stand tall, they are visible from far away, which some communities welcome as a sign of clean energy and others find intrusive.",
+ "tier_group": "batch6-pass-c-sun-wind"
+}

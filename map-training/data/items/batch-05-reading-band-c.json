@@ -1,0 +1,1086 @@
+{
+ "batch": "batch-05-reading-band-c",
+ "version": 2,
+ "items": [
+  {
+   "id": "map-r-vocab-context-c-001",
+   "subject": "reading",
+   "skill": "vocab-context",
+   "subskill": "antonyms",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Meticulous means careful about small details. Which phrase is closest in meaning to the opposite of meticulous?",
+   "options": [
+    "careless about small details",
+    "thorough in checking every detail",
+    "precise in every measurement taken",
+    "cautious before making a decision"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The opposite of meticulous is careless about small details.",
+    "evidence_or_rule": "Meticulous means careful about small details, so its opposite ignores or overlooks them.",
+    "distractor_note": "Thorough in checking every detail is a synonym of meticulous, not its opposite.",
+    "strategy": "First decide whether the question asks for a synonym or an antonym, then sort the options by meaning."
+   },
+   "parallel_group": "r-vocab-context-c-001",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-word-parts-c-001",
+   "subject": "reading",
+   "skill": "word-parts",
+   "subskill": "roots",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which word shares the root chron, meaning \"time,\" with chronology?",
+   "options": [
+    "geology",
+    "biology",
+    "chronicle",
+    "technology"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Chronicle shares the root chron, meaning time; a chronicle records events in time order.",
+    "evidence_or_rule": "Chronology and chronicle both contain chron, the root meaning time.",
+    "distractor_note": "Technology ends in -ology like chronology, but it does not contain the time root chron.",
+    "strategy": "Look for the shared root itself, not just a shared ending."
+   },
+   "parallel_group": "r-word-parts-c-001",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-literary-theme-c-001",
+   "subject": "reading",
+   "skill": "literary-theme",
+   "subskill": "character-change",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-lighthouse",
+   "stem": "In \"The Keeper's Notebook,\" how does Sami change from the first evening to the morning after the storm?",
+   "options": [
+    "He becomes confident he can predict every storm exactly.",
+    "He learns that quiet observation can prepare him for danger.",
+    "He decides the lamp matters less than writing in the notebook.",
+    "He trusts Rashid's notebook more than his own observations."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Sami learns that quiet observation can prepare him for danger.",
+    "evidence_or_rule": "His quiet notes help him recognize the silence and dark line before the storm, and in the morning he opens the notebook with new respect.",
+    "distractor_note": "He does not claim exact prediction; he says he thinks a storm is coming and Rashid checks the sky.",
+    "strategy": "Track what the character believes at the start and what he understands at the end."
+   },
+   "parallel_group": "r-literary-theme-c-001",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-literary-craft-c-001",
+   "subject": "reading",
+   "skill": "literary-craft",
+   "subskill": "structure",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-lighthouse",
+   "stem": "Why does the author include Sami's three uneventful evenings before the storm?",
+   "options": [
+    "to show Sami was already skilled at reading signs of weather",
+    "to explain why fishing boats needed the lamp during storms",
+    "to suggest Rashid wanted to test whether Sami would obey orders",
+    "to show that the notebook later helps him notice a pattern"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The uneventful evenings show how the notebook helps Sami notice a pattern.",
+    "evidence_or_rule": "Because Sami recorded ordinary nights, he can compare them with the silence and dark line that appeared before rough weather twice before.",
+    "distractor_note": "Testing obedience is possible, but the evenings matter because the records are later compared, not because Sami obeyed.",
+    "strategy": "Ask what a quiet early scene makes possible later in the story."
+   },
+   "parallel_group": "r-literary-craft-c-001",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-literary-theme-c-002",
+   "subject": "reading",
+   "skill": "literary-theme",
+   "subskill": "inference",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-lighthouse",
+   "stem": "What can the reader infer about Keeper Rashid?",
+   "options": [
+    "He believes storms can be predicted exactly.",
+    "He wants Sami to work without guidance.",
+    "He values preparation more than excitement.",
+    "He thinks notebooks matter more than the lamp."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Keeper Rashid values preparation more than excitement.",
+    "evidence_or_rule": "He insists on nightly records even when nothing happens and acts quickly on Sami's warning.",
+    "distractor_note": "He never claims exact prediction; he studies the sky before deciding.",
+    "strategy": "Infer a trait from repeated actions, not from one line alone."
+   },
+   "parallel_group": "r-literary-theme-c-002",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-literary-craft-c-002",
+   "subject": "reading",
+   "skill": "literary-craft",
+   "subskill": "figurative-language",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-lighthouse",
+   "stem": "The phrase \"the quiet pages had not been empty at all\" mainly suggests that the notebook entries",
+   "options": [
+    "contained useful knowledge Sami had not recognized",
+    "were valuable mainly because Rashid would inspect them later",
+    "proved that storms had been approaching on every quiet night",
+    "described dangers Sami had seen but chosen to ignore"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The entries contained useful knowledge Sami had not recognized.",
+    "evidence_or_rule": "The pages seemed boring, yet they taught him the signs that warned of rough weather; the passage says they had been teaching him how to notice.",
+    "distractor_note": "Nothing says Rashid would inspect the pages; their value was what they taught Sami himself.",
+    "strategy": "Look past the literal words to what the object did for the character."
+   },
+   "parallel_group": "r-literary-craft-c-002",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-vocab-context-c-002",
+   "subject": "reading",
+   "skill": "vocab-context",
+   "subskill": "shades-of-meaning",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which word best describes a look that is angry and unfriendly, rather than merely curious?",
+   "options": [
+    "glance",
+    "gaze",
+    "glimpse",
+    "glare"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "A glare is an angry, unfriendly look.",
+    "evidence_or_rule": "Glance and glimpse are brief looks, and a gaze is a steady look without anger.",
+    "distractor_note": "A gaze is steady and strong, but it does not by itself show anger.",
+    "strategy": "With shade-of-meaning words, ask what feeling each word adds."
+   },
+   "parallel_group": "r-vocab-context-c-002",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-word-parts-c-002",
+   "subject": "reading",
+   "skill": "word-parts",
+   "subskill": "roots",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "The root dict means say or tell. What does contradict mean?",
+   "options": [
+    "to write a story about a journey",
+    "to say the opposite of something",
+    "to speak quietly so others cannot hear",
+    "to repeat the same words many times"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "To contradict is to say the opposite of something.",
+    "evidence_or_rule": "The prefix contra- means against, and dict means say, so contradict means say against.",
+    "distractor_note": "Repeating words is related to saying, but it lacks the idea of opposition.",
+    "strategy": "Combine the prefix and root meanings to build the definition."
+   },
+   "parallel_group": "r-word-parts-c-002",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-vocab-context-c-003",
+   "subject": "reading",
+   "skill": "vocab-context",
+   "subskill": "meaning-from-clues",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "The instructions were ambiguous, so two students followed them in completely different ways and both believed they were correct. What does ambiguous mean?",
+   "options": [
+    "not yet decided by the people in charge",
+    "open to more than one meaning",
+    "difficult because it uses technical terms",
+    "clear, but unpopular with most students"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Ambiguous means open to more than one meaning.",
+    "evidence_or_rule": "Two students followed the instructions in completely different ways and both believed they were correct.",
+    "distractor_note": "Not yet decided describes a decision, but the problem here is that the wording itself allows two readings.",
+    "strategy": "Use the result in the sentence to work backward to the word's meaning."
+   },
+   "parallel_group": "r-vocab-context-c-003",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-info-central-idea-c-001",
+   "subject": "reading",
+   "skill": "info-central-idea",
+   "subskill": "central-idea",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-bridges",
+   "stem": "Which statement best expresses the central idea of \"How a Suspension Bridge Carries Its Load\"?",
+   "options": [
+    "Suspension bridges are elegant because their curves carry no force.",
+    "Wide crossings need bridges that flex, even without anchors.",
+    "Inspecting cables is the main reason suspension bridges are built.",
+    "Its design directs forces safely while allowing movement."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The design directs forces safely while allowing some movement.",
+    "evidence_or_rule": "The passage traces weight through hangers, cables, towers, and anchors, then explains controlled flexibility and maintenance.",
+    "distractor_note": "Flexing matters, but the passage says the lightness depends on anchors and towers, so bridges cannot do without them.",
+    "strategy": "Choose the idea that covers the whole passage, not one detail."
+   },
+   "parallel_group": "r-info-central-idea-c-001",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-info-inference-c-001",
+   "subject": "reading",
+   "skill": "info-inference",
+   "subskill": "inference",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-bridges",
+   "stem": "Based on the passage, why are cable inspections especially important?",
+   "options": [
+    "A weak section can shift extra strain to other parts.",
+    "Corrosion usually begins in the towers rather than cables.",
+    "Wind gusts twist decks only when cables are inspected.",
+    "Stiffening trusses can replace the need for main cables."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "A weak section can shift extra strain to other parts.",
+    "evidence_or_rule": "The passage says a hidden weakness in one cable section can place extra strain on others.",
+    "distractor_note": "Trusses stiffen the deck, but the passage never says they replace the main cables that carry the load.",
+    "strategy": "Connect a stated cause with its likely effect."
+   },
+   "parallel_group": "r-info-inference-c-001",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-info-central-idea-c-002",
+   "subject": "reading",
+   "skill": "info-central-idea",
+   "subskill": "supporting-detail",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-bridges",
+   "stem": "Which detail best supports the idea that suspension bridges suit wide crossings?",
+   "options": [
+    "Engineers regularly inspect the cables for hidden corrosion.",
+    "The main cables curve over tall towers.",
+    "The deck hangs, so ships can pass below.",
+    "Trusses are placed beneath the deck."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The hanging deck lets ships pass below on wide crossings.",
+    "evidence_or_rule": "Without many piers in the middle, the waterway stays open for ships and floodwater.",
+    "distractor_note": "Cable inspection supports safety and maintenance, not suitability for wide crossings.",
+    "strategy": "Match the detail to the exact idea in the question."
+   },
+   "parallel_group": "r-info-central-idea-c-002",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-info-inference-c-002",
+   "subject": "reading",
+   "skill": "info-inference",
+   "subskill": "author-purpose",
+   "band": "C",
+   "type": "evidence",
+   "passage_id": "pass-c-bridges",
+   "stem": "The author most likely includes wind tunnels to show that engineers",
+   "options": [
+    "prefer models because real bridges cannot be inspected",
+    "add trusses only after a bridge twists in a storm",
+    "design decks to resist every force without moving",
+    "test how flexibility behaves in strong wind"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Engineers test how flexibility behaves in strong wind.",
+    "evidence_or_rule": "Models are tested in wind tunnels and trusses are added so gusts do not twist the deck dangerously.",
+    "distractor_note": "Trusses are added to control twisting before it happens, not only after a bridge twists in a storm.",
+    "strategy": "Ask what problem the mentioned tool helps solve."
+   },
+   "parallel_group": "r-info-inference-c-002",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-word-parts-c-003",
+   "subject": "reading",
+   "skill": "word-parts",
+   "subskill": "suffixes",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which word is built from flex (bend) + -ible (able to be) + -ity (quality) to name the quality of being able to bend?",
+   "options": [
+    "flexible",
+    "flexibility",
+    "flexibly",
+    "inflexibility"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Flexibility names the quality of being able to bend.",
+    "evidence_or_rule": "Flex means bend, -ible means able to be, and -ity turns the word into the name of a quality.",
+    "distractor_note": "Inflexibility adds in-, meaning not, so it names the opposite quality.",
+    "strategy": "Build the word part by part and check what job the ending does."
+   },
+   "parallel_group": "r-word-parts-c-003",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-vocab-context-c-004",
+   "subject": "reading",
+   "skill": "vocab-context",
+   "subskill": "meaning-from-clues",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "After weeks of drought, the reservoir had diminished so much that boats rested on cracked mud far from the water's edge. What does diminished mean?",
+   "options": [
+    "become clean and clear",
+    "moved to a new place",
+    "become much smaller",
+    "filled with rainwater"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Diminished means become much smaller.",
+    "evidence_or_rule": "Boats resting on mud show that the water level had dropped greatly.",
+    "distractor_note": "Filled with rainwater is the opposite of what the cracked mud shows.",
+    "strategy": "Picture the scene and ask what change must have happened."
+   },
+   "parallel_group": "r-vocab-context-c-004",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-vocab-context-c-005",
+   "subject": "reading",
+   "skill": "vocab-context",
+   "subskill": "shades-of-meaning",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence uses reluctant correctly?",
+   "options": [
+    "He felt reluctant and hesitated at the pool's edge.",
+    "He gave a reluctant answer, speaking confidently and at length.",
+    "The reluctant swimmer dove in eagerly at the first signal.",
+    "His reluctant agreement came quickly and enthusiastically."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Reluctant means unwilling or hesitant, as in hesitating at the edge.",
+    "evidence_or_rule": "Hesitation shows unwillingness, which is the core meaning of reluctant.",
+    "distractor_note": "Speaking confidently and at length shows willingness, the opposite of reluctant.",
+    "strategy": "Test each sentence against the feeling the word carries."
+   },
+   "parallel_group": "r-vocab-context-c-005",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-literary-theme-c-003",
+   "subject": "reading",
+   "skill": "literary-theme",
+   "subskill": "theme",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-mapmaker",
+   "stem": "What is the theme of \"The Road Not on the Map\"?",
+   "options": [
+    "A traveler should never trust another person's advice.",
+    "Exact knowledge should also stay open to learning.",
+    "A map becomes useless as soon as a road is blocked.",
+    "Local knowledge matters only when printed maps are exact."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Exact knowledge should also stay open to learning.",
+    "evidence_or_rule": "Bilal keeps his precise map but adds the shepherd's path, and the elder says it now tells the truth twice.",
+    "distractor_note": "Local knowledge helped precisely when the printed road failed, not only when the map was exact.",
+    "strategy": "State the lesson the ending confirms, not just an event."
+   },
+   "parallel_group": "r-literary-theme-c-003",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-literary-craft-c-003",
+   "subject": "reading",
+   "skill": "literary-craft",
+   "subskill": "author-craft",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-mapmaker",
+   "stem": "Bilal stares at his map \"as if the paper might apologize.\" This detail mainly shows that he",
+   "options": [
+    "expects the shepherd to apologize for the blocked road",
+    "has already decided to follow the shepherd's path",
+    "wants his uncle to redraw the map before he continues",
+    "blames the map because reality does not match it"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "He blames the map because reality does not match it.",
+    "evidence_or_rule": "The landslide makes his trusted map incomplete, and he reacts as if the paper itself were at fault.",
+    "distractor_note": "He has not yet decided to follow the shepherd; at this moment he still trusts maps more than people.",
+    "strategy": "Ask what emotion a playful comparison reveals."
+   },
+   "parallel_group": "r-literary-craft-c-003",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-literary-theme-c-004",
+   "subject": "reading",
+   "skill": "literary-theme",
+   "subskill": "character",
+   "band": "C",
+   "type": "evidence",
+   "passage_id": "pass-c-mapmaker",
+   "stem": "Which sentence best shows that Bilal has changed by the end of \"The Road Not on the Map\"?",
+   "options": [
+    "\"The road is marked,\" he said.",
+    "He folded the map carefully before leaving the shop that morning.",
+    "He left space in the margin of his notebook.",
+    "The village elder studied the printed map."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Leaving space in the margin shows Bilal has changed.",
+    "evidence_or_rule": "At the end he expects to learn more, unlike the boy who refused a guide.",
+    "distractor_note": "Saying the road is marked shows his early overconfidence, not change.",
+    "strategy": "Compare the character's final action with his first attitude."
+   },
+   "parallel_group": "r-literary-theme-c-004",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-word-parts-c-004",
+   "subject": "reading",
+   "skill": "word-parts",
+   "subskill": "prefixes",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "The prefix inter- means between. What does interact mean?",
+   "options": [
+    "to act on or influence each other",
+    "to act completely alone without any help from others",
+    "to stop an action before it ends",
+    "to repeat an action many times"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "To interact is to act on or influence each other.",
+    "evidence_or_rule": "Inter- means between, so interacting happens between people or things.",
+    "distractor_note": "Acting alone has no between element, so it cannot fit inter-.",
+    "strategy": "Let the prefix narrow the meaning before choosing."
+   },
+   "parallel_group": "r-word-parts-c-004",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-vocab-context-c-006",
+   "subject": "reading",
+   "skill": "vocab-context",
+   "subskill": "meaning-from-clues",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "The coach was candid with the team: he praised their effort but told them plainly that their passing had been careless. What does candid mean?",
+   "options": [
+    "angry and unfair",
+    "quiet and shy",
+    "proud and boastful",
+    "honest and direct"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Candid means honest and direct.",
+    "evidence_or_rule": "He praises effort yet plainly names the weakness, without hiding it.",
+    "distractor_note": "Angry and unfair does not fit, because his praise is balanced and fair.",
+    "strategy": "Look for both parts of the example: praise plus plain criticism."
+   },
+   "parallel_group": "r-vocab-context-c-006",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-info-central-idea-c-003",
+   "subject": "reading",
+   "skill": "info-central-idea",
+   "subskill": "central-idea",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-volcanoes",
+   "stem": "What is the central idea of \"Listening to a Volcano\"?",
+   "options": [
+    "Scientists can stop eruptions completely by measuring gases.",
+    "Earthquakes are the only reliable sign of an eruption.",
+    "Combining warning signals can give people time to act.",
+    "Satellites have replaced all ground instruments."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Combining several warning signals can give people time to act.",
+    "evidence_or_rule": "Seismic, swelling, and gas data are compared so officials can prepare before ash falls.",
+    "distractor_note": "The passage says listening cannot stop a volcano, only create time to act.",
+    "strategy": "Pick the idea that joins all sections of the passage."
+   },
+   "parallel_group": "r-info-central-idea-c-003",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-info-central-idea-c-004",
+   "subject": "reading",
+   "skill": "info-central-idea",
+   "subskill": "summary",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-volcanoes",
+   "stem": "Which sentence best summarizes the third paragraph of \"Listening to a Volcano\"?",
+   "options": [
+    "No single signal is certain, so teams look for a growing pattern.",
+    "Gas readings are useful only when rain changes them.",
+    "Small earthquakes matter more than swelling or gas changes.",
+    "Comparing data over time can prove an eruption is certain by itself."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "No single signal is certain, so teams look for a growing pattern.",
+    "evidence_or_rule": "The paragraph warns that rain can change gas readings and small earthquakes sometimes stop, so several kinds of data are compared over time.",
+    "distractor_note": "Comparing data builds a pattern, but the paragraph says no single signal proves an eruption is certain.",
+    "strategy": "A summary keeps the paragraph's main point and drops side details."
+   },
+   "parallel_group": "r-info-central-idea-c-004",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-info-inference-c-003",
+   "subject": "reading",
+   "skill": "info-inference",
+   "subskill": "inference",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-volcanoes",
+   "stem": "If tremors increase, the ground swells, and sulfur dioxide rises together, scientists would most likely",
+   "options": [
+    "wait for ash to fall before warning people near the volcano",
+    "conclude that danger may be growing",
+    "treat each signal as proof that an eruption is certain",
+    "assume rain explains the pattern unless tremors stop"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Scientists would conclude that danger may be growing.",
+    "evidence_or_rule": "Three strengthening signals together form the growing pattern the passage says monitoring teams watch for.",
+    "distractor_note": "Each signal alone is not proof; the passage stresses that no single signal proves an eruption is certain.",
+    "strategy": "Combine separate clues instead of treating each one alone."
+   },
+   "parallel_group": "r-info-inference-c-003",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-word-parts-c-005",
+   "subject": "reading",
+   "skill": "word-parts",
+   "subskill": "roots",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Therm means heat and -meter means measure. What does thermometer mean?",
+   "options": [
+    "a container that keeps food cold for several days",
+    "a device that produces heat for a building",
+    "an instrument that measures temperature",
+    "a tool that measures time during experiments"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "A thermometer is an instrument that measures temperature.",
+    "evidence_or_rule": "Therm means heat and -meter means measure, so a thermometer measures heat level, or temperature.",
+    "distractor_note": "A device that produces heat uses the heat idea but ignores -meter, which means measure.",
+    "strategy": "Combine both parts of the word; one part alone is not enough."
+   },
+   "parallel_group": "r-word-parts-c-005",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-vocab-context-c-007",
+   "subject": "reading",
+   "skill": "vocab-context",
+   "subskill": "shades-of-meaning",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "The engineers called the design tentative because they expected to revise it after wind tests. Which word could replace tentative with the most precise meaning?",
+   "options": [
+    "temporary for a short time",
+    "uncertain in the engineers' minds",
+    "flexible enough to bend safely",
+    "provisional, not final"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Provisional is the most precise replacement because the design is not final and may be revised.",
+    "evidence_or_rule": "The engineers expected to revise the design after wind tests, so it was subject to change, not merely short-lived.",
+    "distractor_note": "Temporary also fits the time idea, but it does not capture that the design awaits revision and approval.",
+    "strategy": "When two words fit, choose the one that matches the exact reason given in the sentence."
+   },
+   "parallel_group": "r-vocab-context-c-007",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-word-parts-c-006",
+   "subject": "reading",
+   "skill": "word-parts",
+   "subskill": "prefixes",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "\"Regular practice was beneficial because it helped the team improve.\" In beneficial, the prefix bene- most likely means",
+   "options": [
+    "bad or wrong",
+    "good or well",
+    "between or among",
+    "under or below"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The prefix bene- means good or well.",
+    "evidence_or_rule": "Something beneficial helps and improves, so bene- carries a good meaning.",
+    "distractor_note": "Bad or wrong is the meaning of mal-, as in malfunction, the opposite of bene-.",
+    "strategy": "Infer an unfamiliar prefix from whether the whole word's effect is positive or negative."
+   },
+   "parallel_group": "r-word-parts-c-006",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-literary-craft-c-004",
+   "subject": "reading",
+   "skill": "literary-craft",
+   "subskill": "structure",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-orchard",
+   "stem": "How is \"The Orchard in Four Seasons\" organized?",
+   "options": [
+    "by following the orchard through the year",
+    "by comparing Kareem's views with Grandfather's views",
+    "by showing a problem, then how Kareem solves it alone",
+    "by moving from Kareem's childhood to his old age"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The story follows the orchard through the year.",
+    "evidence_or_rule": "Spring, summer, autumn, and winter appear in order, each season teaching Kareem something about waiting.",
+    "distractor_note": "Kareem and Grandfather do talk in each season, but the organizing pattern is the order of the seasons.",
+    "strategy": "Notice the order of time markers to name the structure."
+   },
+   "parallel_group": "r-literary-craft-c-004",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-literary-theme-c-005",
+   "subject": "reading",
+   "skill": "literary-theme",
+   "subskill": "theme",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-orchard",
+   "stem": "What lesson does Kareem learn?",
+   "options": [
+    "Fruit should be picked before birds can reach any of it.",
+    "Winter means a tree has finished living.",
+    "Grandfather's advice works only in the autumn season.",
+    "Good things often require patient waiting."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Kareem learns that good things often require patient waiting.",
+    "evidence_or_rule": "He bites a sour early apple, later waits for ripe fruit, and finally accepts that winter is resting, not ending.",
+    "distractor_note": "He leaves the highest apples for the birds, as Grandfather taught him, so picking before birds is the opposite of the lesson.",
+    "strategy": "Follow the character's mistakes and final understanding."
+   },
+   "parallel_group": "r-literary-theme-c-005",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-literary-craft-c-005",
+   "subject": "reading",
+   "skill": "literary-craft",
+   "subskill": "figurative-language",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-orchard",
+   "stem": "Bees moving \"like sparks of gold\" mainly creates an image of bees that are",
+   "options": [
+    "moving so fast that the blossoms cannot be seen clearly",
+    "bright and lively among the blossoms",
+    "gathering gold-colored pollen from every branch",
+    "dangerous to the trees because they carry heat"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The image shows bees bright and lively among the blossoms.",
+    "evidence_or_rule": "Sparks of gold suggest small, shining movement through the white spring branches.",
+    "distractor_note": "Gold describes how the bees look in the light, not pollen they are gathering from every branch.",
+    "strategy": "Ask what quality the comparison borrows, not what it literally is."
+   },
+   "parallel_group": "r-literary-craft-c-005",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-vocab-context-c-008",
+   "subject": "reading",
+   "skill": "vocab-context",
+   "subskill": "shades-of-meaning",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "A low murmur rose from the crowd as people discussed the news quietly. In this sentence, murmur is closest in meaning to",
+   "options": [
+    "a low, indistinct sound",
+    "a clear public announcement made to everyone",
+    "a sudden shout of surprise",
+    "a secret told quietly to one person"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "In this sentence, a murmur is a low, indistinct sound.",
+    "evidence_or_rule": "The crowd discussed the news quietly, producing a low sound rather than clear speech.",
+    "distractor_note": "A secret told to one person is a whisper; a murmur is the blended sound of many quiet voices.",
+    "strategy": "Use who is making the sound and how clear it is to separate near-synonyms."
+   },
+   "parallel_group": "r-vocab-context-c-008",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-word-parts-c-007",
+   "subject": "reading",
+   "skill": "word-parts",
+   "subskill": "roots",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which word combines manu, meaning \"hand,\" with scrib, meaning \"write\"?",
+   "options": [
+    "inscription",
+    "prescription",
+    "manuscript",
+    "description"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Manuscript combines manu (hand) with scrib (write).",
+    "evidence_or_rule": "A manuscript is a handwritten or typed document, built from hand + write.",
+    "distractor_note": "Prescription also contains scrib, but its first part does not mean hand.",
+    "strategy": "Check both parts of the word, not only the familiar root."
+   },
+   "parallel_group": "r-word-parts-c-007",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-info-inference-c-004",
+   "subject": "reading",
+   "skill": "info-inference",
+   "subskill": "purpose",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-fog-nets",
+   "stem": "Why does the author mention torn mesh and clogged pipes?",
+   "options": [
+    "to suggest fog nets work only where rain is already common",
+    "to show the system still needs maintenance",
+    "to explain why storage tanks must hold hundreds of liters",
+    "to argue that fuel-powered systems are easier to maintain"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The author shows the system still needs maintenance.",
+    "evidence_or_rule": "Even a simple, fuel-free system with few moving parts must have torn mesh and clogged pipes repaired.",
+    "distractor_note": "The passage says the nets work where rain is rare and fog is frequent, the opposite of needing common rain.",
+    "strategy": "A limitation detail usually balances an advantage."
+   },
+   "parallel_group": "r-info-inference-c-004",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-info-central-idea-c-005",
+   "subject": "reading",
+   "skill": "info-central-idea",
+   "subskill": "central-idea",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": "pass-c-fog-nets",
+   "stem": "Which statement best states the main idea of \"Harvesting Fog on Dry Hills\"?",
+   "options": [
+    "Fog nets work best where calm, dry weeks are common.",
+    "Communities should replace wells with nets on high ground.",
+    "Careful observation matters more than wind or fog thickness.",
+    "Fog nets can supplement water where fog is frequent."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Fog nets can supplement water where fog is frequent, within clear limits.",
+    "evidence_or_rule": "The passage explains collection, benefits, and limits: in dry, calm weeks nets collect almost nothing, so backup sources are still needed.",
+    "distractor_note": "Replacing wells goes too far; the passage says villages still need wells, conservation, or delivered water as backup.",
+    "strategy": "Include both the benefit and the limit in a central idea."
+   },
+   "parallel_group": "r-info-central-idea-c-005",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-info-inference-c-005",
+   "subject": "reading",
+   "skill": "info-inference",
+   "subskill": "evidence",
+   "band": "C",
+   "type": "evidence",
+   "passage_id": "pass-c-fog-nets",
+   "stem": "Which sentence best supports the idea that fog harvesting cannot be a village's only water source?",
+   "options": [
+    "\"Pipes then carry the water to storage tanks.\"",
+    "\"A well-positioned net can gather hundreds of liters.\"",
+    "\"During dry, calm weeks, the nets may collect almost nothing.\"",
+    "\"Because the system uses no fuel and has few moving parts, it is relatively inexpensive to maintain.\""
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Dry, calm weeks with almost no collection show a backup is needed.",
+    "evidence_or_rule": "If nets can collect almost nothing for weeks, villages still need another source.",
+    "distractor_note": "Gathering hundreds of liters supports usefulness, not the need for backup.",
+    "strategy": "Find the sentence that directly proves the exact claim."
+   },
+   "parallel_group": "r-info-inference-c-005",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-vocab-context-c-009",
+   "subject": "reading",
+   "skill": "vocab-context",
+   "subskill": "shades-of-meaning",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence uses obscure to mean \"hard to understand\"?",
+   "options": [
+    "The instructions were obscure, so students read them twice.",
+    "The village was obscure, and few travelers had ever heard of it.",
+    "The corner was obscure because no light reached it.",
+    "The writer was obscure until his book became well known."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The instructions sentence uses obscure to mean hard to understand.",
+    "evidence_or_rule": "Students had to read the instructions twice because their meaning was unclear.",
+    "distractor_note": "The village sentence uses obscure in its other sense, little known, not hard to understand.",
+    "strategy": "Some words have several senses; match the sentence to the exact sense named in the question."
+   },
+   "parallel_group": "r-vocab-context-c-009",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-word-parts-c-008",
+   "subject": "reading",
+   "skill": "word-parts",
+   "subskill": "prefixes",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "The prefix mal- means bad or wrong. What does malfunction mean?",
+   "options": [
+    "to work much faster than anyone expected it to",
+    "to be repaired by an expert",
+    "to be used for many purposes",
+    "to work incorrectly or fail to work"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "To malfunction is to work incorrectly or fail to work.",
+    "evidence_or_rule": "Mal- means bad, and function means work, so the thing works badly.",
+    "distractor_note": "Working faster is not bad working; it lacks the wrongness of mal-.",
+    "strategy": "Let a negative prefix warn you the meaning is negative."
+   },
+   "parallel_group": "r-word-parts-c-008",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-vocab-context-c-010",
+   "subject": "reading",
+   "skill": "vocab-context",
+   "subskill": "meaning-from-clues",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "His argument was profound, making the class reconsider ideas they had accepted for years. What does profound mean?",
+   "options": [
+    "short and very easy to repeat to others",
+    "loud enough for everyone",
+    "deep and thought-provoking",
+    "based only on a guess"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Profound means deep and thought-provoking.",
+    "evidence_or_rule": "It made students reconsider long-held ideas, which shows depth.",
+    "distractor_note": "Short and easy would not cause deep reconsideration.",
+    "strategy": "Ask what effect the thing had on people."
+   },
+   "parallel_group": "r-vocab-context-c-010",
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-word-parts-c-009",
+   "subject": "reading",
+   "skill": "word-parts",
+   "subskill": "suffixes",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Geo means Earth and -logy means study. Which word names a person who studies Earth?",
+   "options": [
+    "geology",
+    "geologist",
+    "geographic",
+    "geothermal"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "A geologist is a person who studies Earth.",
+    "evidence_or_rule": "Geo means Earth, and the ending -ist names the person who studies it.",
+    "distractor_note": "Geology names the study itself, not the person who does the studying.",
+    "strategy": "Decide whether the question asks for a subject, a person, or a describing word."
+   },
+   "parallel_group": "r-word-parts-c-009",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  },
+  {
+   "id": "map-r-word-parts-c-010",
+   "subject": "reading",
+   "skill": "word-parts",
+   "subskill": "prefixes",
+   "band": "C",
+   "type": "mcq",
+   "passage_id": null,
+   "stem": "Sub- means under and terra means earth or ground. What does subterranean mean?",
+   "options": [
+    "existing under the ground",
+    "traveling under the surface of the ocean",
+    "spreading across the surface of the land",
+    "built high above the ground on towers"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Subterranean means existing under the ground.",
+    "evidence_or_rule": "Sub- means under and terra means earth or ground, so subterranean means under the ground.",
+    "distractor_note": "Traveling under the ocean uses sub- correctly but replaces terra, ground, with water.",
+    "strategy": "Combine the prefix and the root; both must match."
+   },
+   "parallel_group": "r-word-parts-c-010",
+   "cultural_checked": true,
+   "version": 2,
+   "status": "draft"
+  }
+ ]
+}

@@ -244,3 +244,26 @@ Built-in sets: G7 Comparatives & Superlatives (ADVANCED 1, 2), G7 Reality TV and
   "Welcome." the first time a student sets a PIN, "Welcome back." on later sign-ins. The card below
   carries only the Start and Not me buttons, never a second "Signed in as" line.
 
+
+
+## 15. MAP Training section (12 December 2026)
+
+Built as a folder in this repo at `/map-training/`, so it sits under the same Pages site as the hub.
+
+- **Pages:** `/map-training/` (section home), `/what-is-map/` (bilingual parent guide, Arabic default
+  with an English toggle), `/diagnostic/` (24 items), `/skills/` (12-skill map and progress),
+  `/train/` (10-item session), `/mock/` (next phase, not open).
+- **Naming:** "MAP Training" / "MAP-style practice" only. The full unofficial-practice disclaimer
+  sits in the footer of every page and on the explainer page. No NWEA logo, no copied items.
+- **Language:** questions and explanations are English only. The explainer page and the parent
+  block on the section home are bilingual, Arabic first.
+- **Data:** `data/bank.json` lists batch files; each batch is 40 items in the spec 8.1 format. The
+  MVP bank is 240 items (10 per skill per band, bands B and C). Bands A and D exist in the engine
+  and ship empty. See `map-training/data/README.md`.
+- **Placeholder:** the build ships one placeholder batch of 24 items so the screens can be seen
+  working. `bank.json` sets `placeholder: true` and the app shows a banner until the real batch
+  lands.
+- **Storage:** progress is on the device (`localStorage`, key `oqab-map-profile-v1`). No accounts,
+  no leaderboard, no student data leaves the device.
+- **Not touched:** the Grade 3 page, the visit counter and its script, class 7G.
+- **Version:** the section starts at v0.1 · 12 Dec 2026. The hub is v1.8 · 12 Dec 2026.
