@@ -3,7 +3,7 @@
 The single place for every rule Mr. Ahmed Oqab has settled for his three sites. Read this before
 building anything new for him. When he adds a rule, add it here in the same pass.
 
-Last updated: 11 Dec 2026 (vocab v1.20, hub/g3 v1.7, Practice engine v1.12)
+Last updated: 11 Dec 2026 (vocab v1.26, hub/g3 v1.7, Practice engine v1.12)
 
 ## 1. The sites
 
@@ -235,3 +235,8 @@ Built-in sets: G7 Comparatives & Superlatives (ADVANCED 1, 2), G7 Reality TV and
   their next sign-in that the PIN was changed or reset.
 - **Honest limit.** A PIN stops a classmate who only knows an S number. It is not real authentication:
   the student account's email and password are both derived from the S number in the page source.
+- **The step names itself.** The heading and the line under it always name the step on screen. After a
+  correct PIN the heading reads `Signed in <first name>` and the line under it is the greeting:
+  "Welcome." the first time a student sets a PIN, "Welcome back." on later sign-ins. The card below
+  carries only the Start and Not me buttons, never a second "Signed in as" line.
+
