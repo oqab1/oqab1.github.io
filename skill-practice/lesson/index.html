@@ -52,6 +52,7 @@
 <script>
 (function(){
   MAP.ui.init();
+  var esc=MAP.esc;
   var id=new URLSearchParams(location.search).get('skill');
   var i=0, L=null;
   SP.load().then(function(){ return SP.lesson.load(id); }).then(function(l){
@@ -59,29 +60,67 @@
     if(!L){ document.getElementById('lesson').innerHTML='<section class="card"><h2>Lesson coming soon</h2><p>This skill\'s lesson has not arrived yet.</p><p><a href="/skill-practice/map/">Back to the skill map</a></p></section>'; return; }
     draw();
   });
+
+  function steps(list){
+    if(!list||!list.length) return '';
+    return '<ol class="lsteps">'+list.map(function(x){
+      return '<li>'+esc(String(x).replace(/^\s*\d+[.)]\s*/,''))+'</li>';
+    }).join('')+'</ol>';
+  }
+  function body(c){
+    if(c.type==='goal'){
+      return (c.text?'<p>'+esc(c.text)+'</p>':'')+(c.goal_en?'<p class="goal"><b>Goal:</b> '+esc(c.goal_en)+'</p>':'');
+    }
+    if(c.type==='rule'){
+      return (c.hint?'<p class="hint"><b>Remember:</b> '+esc(c.hint)+'</p>':'')+steps(c.steps);
+    }
+    if(c.type==='example'){
+      var ex=c.explanation||{};
+      return '<p class="goal"><b>'+esc(c.question||'')+'</b></p>'+steps(c.steps)+
+        (ex.answer?'<p class="answer"><b>Answer:</b> '+esc(ex.answer)+'</p>':'')+
+        (ex.strategy?'<p class="hint"><b>Next time:</b> '+esc(ex.strategy)+'</p>':'');
+    }
+    if(c.type==='try-it'){
+      return '<p class="goal">'+esc(c.question||'')+'</p>'+MAP.ui.options(c,{})+
+        (c.hint?'<p class="hint"><b>Hint:</b> '+esc(c.hint)+'</p>':'')+'<div id="fb"></div>';
+    }
+    if(c.type==='practice-entry'){
+      return (c.text?'<p>'+esc(c.text)+'</p>':'')+(c.button?'<p class="answer"><b>'+esc(c.button)+'</b></p>':'');
+    }
+    return c.text?'<p>'+esc(c.text)+'</p>':'';
+  }
+
   function draw(){
     var c=L.cards[i];
-    var body='';
-    if(c.type==='rule'){ body='<p>'+c.steps.map(function(s){return '• '+s;}).join('<br>')+'</p>'; }
-    else if(c.type==='example'){ body='<p class="goal"><b>'+c.question+'</b><br>'+c.ask+'</p><p>'+c.steps.map(function(s){return s;}).join('<br>')+'</p>'; }
-    else if(c.type==='trap'){ body='<p class="goal">'+c.question+'</p><p>'+c.note+'</p>'; }
-    else if(c.type==='try-it'){ body='<p>'+c.question+'</p>'+MAP.ui.options({options:c.options,correct_index:c.correct},{})+'<div id="fb"></div>'; }
-    document.getElementById('lesson').innerHTML='<section class="lessoncard"><div class="step">LESSON · '+L.goal_en+'</div><h2>'+c.title+'</h2>'+body+
-      '<div class="dots">'+L.cards.map(function(_,k){return '<i class="'+(k<=i?'on':'')+'"></i>';}).join('')+'</div>'+
-      '<div class="row"><button type="button" class="ghost" id="prev" '+(i?'':'disabled')+'>Back</button><span class="sp"></span><button type="button" id="next">'+(i<L.cards.length-1?'Next':'Start practice')+'</button></div>'+
-      (i<L.cards.length-1?'':'<p class="muted small">Lesson done. Ten questions now.</p>')+'</section>';
-    var next=document.getElementById('next');
-    next.addEventListener('click',function(){
-      if(i<L.cards.length-1){ i++; draw(); } else location.href='/skill-practice/practice/?skill='+id;
+    var last=(i===L.cards.length-1);
+    var nextLabel = last ? 'Start practice' : (c.type==='practice-entry' ? (c.button||'Start practice') : 'Next');
+    document.getElementById('lesson').innerHTML=
+      '<section class="lessoncard">'+
+        '<div class="eyebrow">LESSON &middot; '+esc(L.goal_en)+'</div>'+
+        '<h2>'+esc(c.title||'')+'</h2>'+
+        body(c)+
+        '<div class="dots" aria-hidden="true">'+L.cards.map(function(_,k){return '<i class="'+(k<=i?'on':'')+'"></i>';}).join('')+'</div>'+
+        '<div class="row"><button type="button" class="ghost" id="prev" '+(i?'':'disabled')+'>Back</button><span class="sp"></span>'+
+        '<button type="button" id="next">'+esc(nextLabel)+'</button></div>'+
+      '</section>';
+
+    document.getElementById('next').addEventListener('click',function(){
+      if(!last){ i++; draw(); window.scrollTo(0,0); } else location.href='/skill-practice/practice/?skill='+encodeURIComponent(id);
     });
-    var prev=document.getElementById('prev'); if(prev) prev.addEventListener('click',function(){ if(i){i--;draw();} });
+    var prev=document.getElementById('prev');
+    if(prev) prev.addEventListener('click',function(){ if(i){ i--; draw(); window.scrollTo(0,0); } });
+
     if(c.type==='try-it'){
-      var opts=document.querySelectorAll('.opt');
-      opts.forEach(function(b){ b.addEventListener('click',function(){
-        var k=parseInt(b.getAttribute('data-i'),10);
-        document.querySelector('.opts').outerHTML=MAP.ui.options({options:c.options,correct_index:c.correct},{reveal:true,chosen:k,disabled:true});
-        document.getElementById('fb').innerHTML=MAP.ui.feedback({options:c.options,correct_index:c.correct,explanation:{answer:c.options[c.correct],evidence_or_rule:c.explain,distractor_note:'',strategy:''}},k,k===c.correct);
-      });});
+      document.querySelectorAll('.opt').forEach(function(b){
+        b.addEventListener('click',function(){
+          var k=parseInt(b.getAttribute('data-i'),10);
+          var opts=document.querySelector('.opts');
+          if(opts) opts.outerHTML=MAP.ui.options(c,{reveal:true,chosen:k,disabled:true});
+          document.getElementById('fb').innerHTML=MAP.ui.feedback(
+            {options:c.options,correct_index:c.correct_index,explanation:c.explanation||{}},
+            k, k===c.correct_index);
+        });
+      });
     }
   }
 })();

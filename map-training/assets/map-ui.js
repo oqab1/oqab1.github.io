@@ -43,6 +43,29 @@
       return html;
     },
 
+    /* Which option does a single distractor note talk about? Explicit data wins;
+       otherwise match the note's own words against each wrong option. -1 when unsure. */
+    noteTarget: function (item, note) {
+      if (typeof item.distractor_index === 'number') return item.distractor_index;
+      if (!note) return -1;
+      var STOP = { a: 1, an: 1, the: 1, is: 1, it: 1, its: 1, of: 1, to: 1, in: 1, on: 1, and: 1, or: 1, but: 1, not: 1, be: 1, can: 1, do: 1, does: 1, so: 1, if: 1, at: 1, as: 1, by: 1, he: 1, she: 1, we: 1, you: 1, they: 1, his: 1, her: 1, this: 1, that: 1, with: 1, for: 1, from: 1, was: 1, are: 1, were: 1 };
+      var words = function (s) {
+        return (String(s || '').toLowerCase().match(/[a-z']+/g) || []).filter(function (w) { return !STOP[w]; })
+          .map(function (w) { return w.length > 5 ? w.slice(0, 5) : w; });   /* rough stem: practising / practice / practised */
+      };
+      var nw = words(note);
+      var best = -1, bestScore = 0;
+      (item.options || []).forEach(function (o, i) {
+        if (i === item.correct_index) return;
+        var ow = words(o);
+        if (!ow.length) return;
+        var hit = ow.filter(function (w) { return nw.indexOf(w) >= 0; }).length;
+        var score = hit / ow.length;
+        if (score > bestScore) { bestScore = score; best = i; }
+      });
+      return bestScore >= 0.5 ? best : -1;
+    },
+
     feedback: function (item, chosen, correct) {
       var ex = item.explanation || {};
       var h = '<div class="fb ' + (correct ? 'right' : 'wrong') + '" role="status">';
@@ -51,10 +74,22 @@
         h += '<p class="en"><b>Why:</b> ' + MAP.esc(ex.evidence_or_rule || '') + '</p>';
         if (ex.strategy) h += '<p class="en"><b>Next time:</b> ' + MAP.esc(ex.strategy) + '</p>';
       } else {
-        h += '<h3>Not this one. You picked: ' + MAP.esc(item.options[chosen]) + '</h3>';
-        h += '<p class="en"><b>Why it is wrong:</b> ' + MAP.esc(ex.distractor_note || '') + '</p>';
+        var pick = item.options[chosen] || '';
+        var notes = ex.option_notes || item.option_notes || null;
+        var own = notes ? (notes[chosen] || notes[String(chosen)]) : null;
+        var target = own ? chosen : MAP.ui.noteTarget(item, ex.distractor_note);
+        if (!own && target === chosen) own = ex.distractor_note;
+        h += '<h3>Not this one. You picked: ' + MAP.esc(pick) + '</h3>';
+        h += own
+          ? '<p class="en"><b>Why your choice is wrong:</b> ' + MAP.esc(own) + '</p>'
+          : '<p class="en"><b>Why your choice is wrong:</b> it does not fit the evidence in the question, so it cannot be the best answer.</p>';
         h += '<p class="en"><b>Correct answer:</b> ' + MAP.esc(item.options[item.correct_index]) + '</p>';
         h += '<p class="en"><b>Why:</b> ' + MAP.esc(ex.evidence_or_rule || '') + '</p>';
+        if (!own && ex.distractor_note) {
+          h += target >= 0
+            ? '<p class="en"><b>Why the tempting answer (' + MAP.esc(item.options[target]) + ') fails:</b> ' + MAP.esc(ex.distractor_note) + '</p>'
+            : '<p class="en"><b>Why the tempting wrong answer fails:</b> ' + MAP.esc(ex.distractor_note) + '</p>';
+        }
         if (ex.strategy) h += '<p class="en"><b>Next time:</b> ' + MAP.esc(ex.strategy) + '</p>';
       }
       h += '</div>';
