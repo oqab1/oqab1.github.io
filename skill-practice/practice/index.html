@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice | Oqab Skill Practice</title>
+<meta name="description" content="Ten questions on one micro-skill with an explanation after every answer and a Mastery Meter that never falls below a locked milestone.">
+<meta name="author" content="Mr. Ahmed Oqab">
+<link rel="canonical" href="https://oqab1.github.io/skill-practice/practice/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/map-training/assets/map.css">
+<link rel="stylesheet" href="/skill-practice/assets/sp.css">
+</head>
+<body class="map-page">
+<header class="mt-top">
+  <a class="mt-home" href="/">&larr; Home</a>
+  <div class="mt-name">Skill Practice</div>
+  <div class="mt-scale"><button id="fminus" type="button" aria-label="Smaller text">A&minus;</button><button id="fplus" type="button" aria-label="Larger text">A+</button></div>
+</header>
+<nav class="mt-sub" aria-label="Skill Practice sections">
+  <a href="/skill-practice/" >Start</a>
+  <a href="/skill-practice/map/" aria-current="page">Skill Map</a>
+  <a href="/skill-practice/progress/" >My Progress</a>
+  <a href="/skill-practice/parents/" >For Parents</a>
+  <a class="what" href="/map-training/">MAP Training</a>
+</nav>
+
+
+<main class="mt-wrap"><div id="screen"></div></main>
+
+
+<footer class="mt-foot">
+  <p class="disc">Original practice. Not affiliated with, sponsored, or endorsed by NWEA/HMH or IXL. All lessons and questions are original.</p>
+  <p><a class="whatlink" href="/map-training/">MAP Training &rarr;</a> · <a class="whatlink" href="/map-training/what-is-map/">What is MAP?</a></p>
+  <p>Created by <b>Mr. Ahmed Oqab</b>
+    <span class="wa-row">
+      <a class="wa" href="https://wa.me/966599840950" target="_blank" rel="noopener" aria-label="WhatsApp Saudi Arabia, +966 59 984 0950"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/></svg><span class="cc">SA</span></a>
+      <a class="wa" href="https://wa.me/201154348709" target="_blank" rel="noopener" aria-label="WhatsApp Egypt, +20 11 5434 8709"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/></svg><span class="cc">EG</span></a>
+    </span>
+  </p>
+  <span class="ver">v0.1 · 12 Dec 2026</span>
+</footer>
+<script src="/map-training/assets/map-engine.js"></script>
+<script src="/map-training/assets/map-ui.js"></script>
+<script src="/skill-practice/assets/sp-engine.js"></script>
+
+
+<script>
+(function(){
+  MAP.ui.init();
+  var p=SP.store();
+  var id=new URLSearchParams(location.search).get('skill');
+  var S={plan:[],i:0,answers:[],answered:false,retry:null,shownAt:0};
+  var screen=document.getElementById('screen');
+  SP.load().then(function(){
+    var s=SP.skill(id)||SP.data.skills[0];
+    var st=SP.state(p,s.id);
+    screen.innerHTML='<section class="card"><h2>'+s.name+'</h2><p class="ar">'+s.ar+'</p>'+
+      '<div class="stat"><span>Mastery Meter</span><b>'+st.meter+'/100</b></div>'+
+      '<div class="stat"><span>Answers so far</span><b>'+st.attempts+'</b></div>'+
+      '<div class="row"><button type="button" class="big" id="go">Start 10 questions</button></div></section>';
+    document.getElementById('go').addEventListener('click',start);
+  });
+  function start(){
+    SP.session.build(id,p).then(function(plan){
+      if(!plan.length){ screen.innerHTML='<section class="card"><p>No questions loaded for this skill yet.</p><p><a href="/skill-practice/map/">Back to the skill map</a></p></section>'; return; }
+      S.plan=plan;S.i=0;S.answers=[];render();
+    });
+  }
+  function render(){
+    var it=S.plan[S.i].item; S.answered=false;S.retry=null;S.shownAt=Date.now();
+    var st=SP.state(p,id);
+    screen.innerHTML='<section class="card"><div class="qbar"><span class="tag">Question '+(S.i+1)+' of '+S.plan.length+'</span>'+
+      '<span class="tag band">Level '+(it.level||2)+'</span><span class="sp"></span><span class="muted small">Meter '+st.meter+'/100</span></div>'+
+      '<div class="progress"><i style="width:'+Math.round(S.i/S.plan.length*100)+'%"></i></div>'+
+      '<div id="qbody"><p class="stem">'+MAP.esc(it.stem)+'</p>'+MAP.ui.options(it,{})+'</div><div id="fb"></div></section>';
+    document.querySelectorAll('.opt').forEach(function(b){ b.addEventListener('click',function(){ answer(parseInt(b.getAttribute('data-i'),10),false); }); });
+  }
+  function answer(chosen,isRetry){
+    if(S.answered) return; S.answered=true;
+    var it=isRetry?S.retry:S.plan[S.i].item;
+    var correct=chosen===it.correct_index;
+    var st=SP.state(p,id);
+    SP.meter.record(st,correct,it.level||2);
+    if(!isRetry) S.answers.push({item:it,correct:correct});
+    SP.save(p);
+    document.querySelector('.opts').outerHTML=MAP.ui.options(it,{reveal:true,chosen:chosen,disabled:true});
+    var moved='';
+    if(st.locked===60||st.locked===80) moved='<p class="small"><b>Milestone locked:</b> '+st.locked+' — the meter never falls below it.</p>';
+    var actions=(!correct&&!isRetry?'<button type="button" class="ghost" id="retry">Try a similar question</button>':'')+
+      '<button type="button" id="next">'+(S.i+1<S.plan.length?'Next question':'Finish')+'</button>';
+    document.getElementById('fb').innerHTML=MAP.ui.feedback(it,chosen,correct)+moved+'<div class="next">'+actions+'</div>';
+    document.getElementById('next').addEventListener('click',function(){ S.i++; if(S.i<S.plan.length) render(); else summary(); });
+    var r=document.getElementById('retry');
+    if(r) r.addEventListener('click',function(){
+      r.disabled=true;
+      var other=S.plan.filter(function(x){return x.item.id!==it.id && x.item.id!==(S.retry&&S.retry.id);})[0];
+      if(!other){ r.outerHTML='<span class="small muted">No similar question yet.</span>'; return; }
+      S.retry=other.item; S.answered=false; S.shownAt=Date.now();
+      document.getElementById('qbody').innerHTML='<div class="notice"><b>Similar question.</b> Same skill, new wording.</div><p class="stem">'+MAP.esc(S.retry.stem)+'</p>'+MAP.ui.options(S.retry,{});
+      document.getElementById('fb').innerHTML='';
+      document.querySelectorAll('.opt').forEach(function(b){ b.addEventListener('click',function(){ answer(parseInt(b.getAttribute('data-i'),10),true); }); });
+    });
+  }
+  function summary(){
+    var st=SP.state(p,id);
+    var correct=S.answers.filter(function(a){return a.correct;}).length;
+    screen.innerHTML='<section class="card"><h2>Session done</h2>'+
+      '<div class="stat"><span>Correct first try</span><b>'+correct+' of '+S.answers.length+'</b></div>'+
+      '<div class="stat"><span>Mastery Meter</span><b>'+st.meter+'/100 ('+SP.meter.label(st.meter).en+')</b></div>'+
+      '<div class="stat"><span>Next review</span><b>'+(st.due?MAP.fmtDate(st.due):'—')+'</b></div>'+
+      '<p class="muted small">80 is a good stopping point. 100 needs a correct check a day or more later.</p>'+
+      '<div class="row"><a href="/skill-practice/practice/?skill='+id+'"><button type="button">Practise again</button></a>'+
+      '<a href="/skill-practice/map/"><button type="button" class="ghost">Skill map</button></a></div></section>';
+  }
+})();
+</script>

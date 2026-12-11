@@ -1,0 +1,143 @@
+{
+ "bands": "B-C",
+ "cards": [
+  {
+   "goal_en": "I can use contrast and inference clues in a sentence to work out what a new word means.",
+   "text": "Sometimes a sentence does not define a hard word. Instead, it shows the opposite, or gives you clues to figure it out.",
+   "title": "Your goal",
+   "type": "goal"
+  },
+  {
+   "hint": "Contrast clues flip the meaning. Inference clues make you think like a detective.",
+   "steps": [
+    "1. Contrast clues show the opposite. Watch for unlike, but, however, while, and instead.",
+    "2. Inference clues are hints around the word: actions, results, and reasons.",
+    "3. Cover the new word. For contrast, flip the other side. For inference, ask: what must this word mean?",
+    "4. Put your meaning back into the sentence. If the whole sentence makes sense, you have it."
+   ],
+   "title": "The strategy: flip it or figure it out",
+   "type": "rule"
+  },
+  {
+   "correct_index": 2,
+   "explanation": {
+    "answer": "calm and peaceful",
+    "distractor_note": "Quiet is close, but tranquil describes the calm feeling, not only low noise.",
+    "evidence_or_rule": "Unlike contrasts tranquil with noisy, and reading without disturbance confirms calm.",
+    "strategy": "Flip noisy, then check the rest of the sentence."
+   },
+   "options": [
+    "full of old books",
+    "open all day long",
+    "calm and peaceful",
+    "near the busy market"
+   ],
+   "question": "Unlike the noisy market outside, the library was tranquil, and students read without any disturbance. What does tranquil mean?",
+   "steps": [
+    "Step 1: Find the signal word. Unlike tells you a contrast is coming.",
+    "Step 2: One side is the noisy market. The library is the opposite.",
+    "Step 3: Flip noisy: tranquil must mean calm and peaceful.",
+    "Step 4: Test it: students read without disturbance in a calm library. The sentence makes sense."
+   ],
+   "title": "Worked example 1: a contrast clue",
+   "type": "example"
+  },
+  {
+   "correct_index": 0,
+   "explanation": {
+    "answer": "shy and frightened",
+    "distractor_note": "Small describes size; hiding shows the puppy felt shy and frightened.",
+    "evidence_or_rule": "Hiding behind the chair and shaking show timid means shy and easily frightened.",
+    "strategy": "Follow the actions; they reveal the feeling."
+   },
+   "hint": "The puppy hid and shook. How did it feel?",
+   "options": [
+    "shy and frightened",
+    "small and very young",
+    "hungry and very thirsty",
+    "playful and very noisy"
+   ],
+   "question": "The timid puppy hid behind a chair and shook whenever a visitor came near. What does timid mean?",
+   "title": "Try it 1",
+   "type": "try-it"
+  },
+  {
+   "correct_index": 3,
+   "explanation": {
+    "answer": "new and recent",
+    "distractor_note": "Tall describes the building's height, not its age.",
+    "evidence_or_rule": "But contrasts modern with the ancient castle, so modern means new and recent.",
+    "strategy": "Flip ancient to get modern."
+   },
+   "hint": "The castle is ancient. The building is the opposite.",
+   "options": [
+    "made of glass",
+    "tall and bright",
+    "built in a city",
+    "new and recent"
+   ],
+   "question": "The castle is ancient, but the office building beside it is modern and opened last year. What does modern mean?",
+   "title": "Try it 2",
+   "type": "try-it"
+  },
+  {
+   "correct_index": 1,
+   "explanation": {
+    "answer": "sharp, bad taste",
+    "distractor_note": "Healthy may be true of medicine, but making a face points to taste.",
+    "evidence_or_rule": "Sami made a face and reached for water, showing the taste was sharp and unpleasant.",
+    "strategy": "Ask what caused the reaction in the sentence."
+   },
+   "options": [
+    "good for his health",
+    "sharp, bad taste",
+    "given by a doctor",
+    "taken with cold water"
+   ],
+   "question": "The medicine was bitter, so Sami made a face and quickly reached for a glass of water. What does bitter mean?",
+   "steps": [
+    "Step 1: There is no definition here, so look for inference clues.",
+    "Step 2: The trap: choosing good for his health. That might be true, but the sentence never says it.",
+    "Step 3: Ask why Sami made a face and reached for water. The taste was sharp and unpleasant.",
+    "Step 4: Test it: the medicine tasted sharp and unpleasant, so he reached for water. It fits."
+   ],
+   "title": "Worked example 2: the common trap",
+   "type": "example"
+  },
+  {
+   "correct_index": 2,
+   "explanation": {
+    "answer": "stiff, not bending",
+    "distractor_note": "Made of wood describes material; the contrast is about bending.",
+    "evidence_or_rule": "But contrasts rigid with the ruler that bends easily, so rigid means stiff.",
+    "strategy": "Flip bends easily to get rigid."
+   },
+   "hint": "One ruler bends easily. The other is the opposite.",
+   "options": [
+    "made of light wood",
+    "long and very straight",
+    "stiff, not bending",
+    "used for measuring lines"
+   ],
+   "question": "This ruler bends easily, but the rigid one does not bend at all. What does rigid mean?",
+   "title": "Try it 3: practice level",
+   "type": "try-it"
+  },
+  {
+   "button": "Start practice",
+   "text": "In practice you will meet contrast clues, inference clues, synonyms, antonyms, and precise-word choices. Flip the opposite, or follow the clues, then test your meaning in the sentence.",
+   "title": "You are ready to practice",
+   "type": "practice-entry"
+  }
+ ],
+ "estimated_minutes": 5,
+ "goal_en": "I can use contrast and inference clues in a sentence to work out what a new word means.",
+ "id": "sp-lesson-ctx-clues-contrast-inference",
+ "map_skill": 1,
+ "micro_skill": "ctx-clues-contrast-inference",
+ "section": "skill-practice",
+ "skill_name_en": "Determine word meaning from contrast and inference clues",
+ "status": "draft",
+ "unit": "R1",
+ "version": 1
+}

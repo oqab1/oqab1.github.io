@@ -1,0 +1,130 @@
+/* Oqab Skill Practice engine — 48 micro-skills, Mastery Meter, session builder.
+   Reuses the MAP Training profile (same localStorage key) so both sections share progress. */
+(function () {
+  var SP = (window.SP = window.SP || {});
+  SP.ROOT = '/skill-practice/';
+  SP.VERSION = 'v0.1 · 12 Dec 2026';
+
+  SP.load = function () {
+    if (SP.data) return Promise.resolve(SP.data);
+    return fetch(SP.ROOT + 'data/skills.json', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { SP.data = d; return d; })
+      .catch(function () { SP.data = { units: [], skills: [] }; return SP.data; });
+  };
+  SP.skill = function (id) { return (SP.data.skills || []).filter(function (s) { return s.id === id; })[0]; };
+  SP.unit = function (id) { return (SP.data.units || []).filter(function (u) { return u.id === id; })[0]; };
+
+  /* progress lives in the MAP profile under `micro`, so one store serves both sections */
+  SP.store = function () {
+    var p = MAP.store.load();
+    if (!p.micro) p.micro = {};
+    return p;
+  };
+  SP.state = function (p, id) {
+    if (!p.micro[id]) p.micro[id] = { meter: 0, state: 'new', attempts: 0, correct: 0, level: 2, locked: 0, last: null, due: null, masteredAt: null, reached95: null };
+    return p.micro[id];
+  };
+  SP.save = function (p) { MAP.store.save(p); };
+
+  SP.meter = {
+    MILESTONES: [60, 80, 100],
+    label: function (m) {
+      if (m >= 100) return { en: 'Mastered', cls: 'ok' };
+      if (m >= 80) return { en: 'Secure', cls: 'ok' };
+      if (m >= 60) return { en: 'Learning well', cls: 'warn' };
+      if (m > 0) return { en: 'Learning', cls: 'warn' };
+      return { en: 'Not started', cls: 'new' };
+    },
+    /* a miss never costs more than a correct answer gains, and never breaks a locked milestone */
+    record: function (st, correct, level) {
+      level = level || 2;
+      var gain = [4, 6, 8][level - 1] || 6;
+      var loss = Math.min(gain, [2, 3, 4][level - 1] || 3);
+      st.attempts++; if (correct) st.correct++;
+      if (correct) st.meter = Math.min(100, st.meter + gain);
+      else st.meter = Math.max(st.locked, st.meter - loss);
+      [60, 80].forEach(function (m) { if (st.meter >= m && st.locked < m) st.locked = m; });
+      if (st.meter >= 95 && !st.reached95) st.reached95 = new Date().toISOString();
+      if (st.meter >= 100) {
+        var ok = st.reached95 && (Date.now() - new Date(st.reached95).getTime() >= 86400000);
+        if (!ok) st.meter = 99; /* mastery waits for the delayed check */
+        else { st.state = 'mastered'; st.masteredAt = st.masteredAt || new Date().toISOString(); }
+      }
+      if (st.state !== 'mastered') st.state = st.meter >= 80 ? 'secure' : st.meter >= 60 ? 'learning-well' : st.meter > 0 ? 'learning' : 'new';
+      st.last = new Date().toISOString();
+      if (!correct) { st.due = new Date(Date.now() + 86400000).toISOString(); }
+      return st;
+    }
+  };
+
+  SP.bank = {
+    cache: {},
+    load: function (skillId) {
+      if (SP.bank.cache[skillId]) return Promise.resolve(SP.bank.cache[skillId]);
+      return fetch(SP.ROOT + 'data/items/' + skillId + '.json', { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('no items'); return r.json(); })
+        .then(function (d) { SP.bank.cache[skillId] = d.items || []; return SP.bank.cache[skillId]; })
+        .catch(function () { SP.bank.cache[skillId] = []; return []; });
+    }
+  };
+  SP.lesson = {
+    load: function (skillId) {
+      return fetch(SP.ROOT + 'data/lessons/' + skillId + '.json', { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('no lesson'); return r.json(); })
+        .catch(function () { return null; });
+    }
+  };
+
+  SP.session = {
+    LENGTH: 10,
+    build: function (skillId, p) {
+      return SP.bank.load(skillId).then(function (items) {
+        var st = SP.state(p, skillId);
+        var lvl = st.level || 2;
+        var order = items.slice().sort(function (a, b) {
+          return Math.abs((a.level || 2) - lvl) - Math.abs((b.level || 2) - lvl);
+        });
+        return order.slice(0, SP.session.LENGTH).map(function (it) { return { item: it, level: it.level || 2 }; });
+      });
+    }
+  };
+
+  SP.recommend = function (p) {
+    var out = [];
+    var d = p.diagnostic;
+    if (d && d.next5) {
+      d.next5.forEach(function (sk) {
+        var first = (SP.data.skills || []).filter(function (s) { return s.map_skill === sk.n && s.starred; })[0];
+        if (first && !out.some(function (x) { return x.id === first.id; })) out.push({ skill: first, why: 'Your MAP diagnostic put ' + sk.name + ' in the next five' });
+      });
+    }
+    (SP.data.skills || []).forEach(function (s) {
+      var st = p.micro && p.micro[s.id];
+      if (st && st.due && new Date(st.due) <= new Date() && out.length < 5 && !out.some(function (x) { return x.id === s.id; }))
+        out.push({ skill: s, why: 'Review due: you missed this one earlier' });
+    });
+    if (!out.length) {
+      (SP.data.skills || []).filter(function (s) { return s.starred; }).slice(0, 5).forEach(function (s) {
+        out.push({ skill: s, why: 'Start here: first skill in ' + s.unit });
+      });
+    }
+    return out.slice(0, 5);
+  };
+
+  SP.ring = function (pct, size) {
+    size = size || 46;
+    var r = (size - 8) / 2, c = 2 * Math.PI * r, off = c * (1 - Math.min(100, pct) / 100);
+    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '" aria-hidden="true">' +
+      '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="#e2d9c8" stroke-width="6"/>' +
+      '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="#4a3fa8" stroke-width="6" stroke-linecap="round" stroke-dasharray="' + c + '" stroke-dashoffset="' + off + '" transform="rotate(-90 ' + size / 2 + ' ' + size / 2 + ')"/></svg>';
+  };
+
+  SP.unitProgress = function (p, unitId) {
+    var list = (SP.data.skills || []).filter(function (s) { return s.unit === unitId && s.starred; });
+    if (!list.length) return 0;
+    var sum = 0;
+    list.forEach(function (s) { var st = p.micro && p.micro[s.id]; sum += st ? st.meter : 0; });
+    return Math.round(sum / list.length);
+  };
+})();

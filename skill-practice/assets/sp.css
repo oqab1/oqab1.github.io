@@ -1,0 +1,46 @@
+/* Oqab Skill Practice — section styles on top of /map-training/assets/map.css */
+:root{--sp:#4a3fa8;--sp-dark:#37307f}
+.units{display:grid;gap:.8rem;margin-top:1rem}
+@media(min-width:700px){.units{grid-template-columns:1fr 1fr}}
+.unit{background:var(--card);border-radius:.8rem;box-shadow:0 2px 8px rgba(0,0,0,.12);padding:.9rem;display:flex;gap:.8rem;align-items:center;text-decoration:none;color:inherit}
+.unit:hover{box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.unit .ring{flex:none}
+.unit .ut{flex:1;min-width:0}
+.unit .un{font-size:.78rem;color:var(--muted);letter-spacing:.06em}
+.unit .uname{font-size:1.05rem;font-weight:700;color:var(--navy);line-height:1.3}
+.unit .uar{font-family:"Cairo",sans-serif;direction:rtl;text-align:right;color:var(--muted);font-size:.92rem}
+.unit .umeta{font-size:.85rem;color:var(--muted);margin-top:.2rem}
+
+.skills{display:grid;gap:.55rem;margin-top:.8rem}
+.skrow{display:flex;gap:.7rem;align-items:center;background:var(--card);border-radius:.65rem;box-shadow:0 1px 5px rgba(0,0,0,.1);padding:.7rem .8rem;text-decoration:none;color:inherit}
+.skrow:hover{box-shadow:0 4px 12px rgba(0,0,0,.16)}
+.skrow.locked{opacity:.62}
+.skrow .skn{flex:1;min-width:0}
+.skrow .skname{font-weight:700;color:var(--navy);line-height:1.3}
+.skrow .skar{font-family:"Cairo",sans-serif;direction:rtl;text-align:right;color:var(--muted);font-size:.9rem}
+.skrow .skmeta{font-size:.82rem;color:var(--muted);margin-top:.15rem}
+.meter{height:.6rem;background:#e6dfd1;border-radius:1rem;overflow:hidden;margin-top:.35rem}
+.meter>i{display:block;height:100%;background:var(--sp);width:0}
+.meter b{display:none}
+.meterwrap{min-width:7rem}
+.meterlab{font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;gap:.5rem}
+.star{display:inline-block;background:#fff3c4;color:#7a5b00;border-radius:1rem;padding:.05rem .45rem;font-size:.75rem}
+
+.recs{display:grid;gap:.6rem;margin-top:.9rem}
+.rec{display:flex;gap:.7rem;align-items:center;background:var(--card);border-radius:.7rem;box-shadow:0 2px 7px rgba(0,0,0,.12);padding:.75rem .85rem;text-decoration:none;color:inherit;border-left:5px solid var(--gold)}
+.rec .rt{flex:1}
+.rec .rn{font-weight:700;color:var(--navy)}
+.rec .rw{font-size:.88rem;color:var(--muted);margin-top:.1rem}
+
+.lessoncard{background:var(--card);border-radius:.9rem;box-shadow:0 3px 10px rgba(0,0,0,.14);padding:1rem;margin-top:1rem}
+.lessoncard .step{font-size:.8rem;letter-spacing:.06em;color:var(--muted)}
+.lessoncard h2{margin:.2rem 0 .5rem;color:var(--navy);font-size:1.25rem}
+.lessoncard p{font-size:1.05rem;line-height:1.7;margin:.4rem 0}
+.lessoncard .goal{background:#eef6ff;border-right:5px solid var(--sp);border-radius:.4rem;padding:.6rem .8rem}
+.dots{display:flex;gap:.35rem;margin-top:.8rem}
+.dots i{width:.7rem;height:.7rem;border-radius:50%;background:#d8cfbd;display:block}
+.dots i.on{background:var(--sp)}
+
+.meterbig{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.meterbig .num{font-size:2.2rem;color:var(--navy);font-weight:700;line-height:1}
+.meterbig .lbl{font-size:.9rem;color:var(--muted)}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson | Oqab Skill Practice</title>
+<meta name="description" content="A five-minute interactive lesson: the rule, a worked example, a try-it check and a common trap.">
+<meta name="author" content="Mr. Ahmed Oqab">
+<link rel="canonical" href="https://oqab1.github.io/skill-practice/lesson/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/map-training/assets/map.css">
+<link rel="stylesheet" href="/skill-practice/assets/sp.css">
+</head>
+<body class="map-page">
+<header class="mt-top">
+  <a class="mt-home" href="/">&larr; Home</a>
+  <div class="mt-name">Skill Practice</div>
+  <div class="mt-scale"><button id="fminus" type="button" aria-label="Smaller text">A&minus;</button><button id="fplus" type="button" aria-label="Larger text">A+</button></div>
+</header>
+<nav class="mt-sub" aria-label="Skill Practice sections">
+  <a href="/skill-practice/" >Start</a>
+  <a href="/skill-practice/map/" aria-current="page">Skill Map</a>
+  <a href="/skill-practice/progress/" >My Progress</a>
+  <a href="/skill-practice/parents/" >For Parents</a>
+  <a class="what" href="/map-training/">MAP Training</a>
+</nav>
+
+
+<main class="mt-wrap">
+  <div id="lesson"></div>
+</main>
+
+
+<footer class="mt-foot">
+  <p class="disc">Original practice. Not affiliated with, sponsored, or endorsed by NWEA/HMH or IXL. All lessons and questions are original.</p>
+  <p><a class="whatlink" href="/map-training/">MAP Training &rarr;</a> · <a class="whatlink" href="/map-training/what-is-map/">What is MAP?</a></p>
+  <p>Created by <b>Mr. Ahmed Oqab</b>
+    <span class="wa-row">
+      <a class="wa" href="https://wa.me/966599840950" target="_blank" rel="noopener" aria-label="WhatsApp Saudi Arabia, +966 59 984 0950"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/></svg><span class="cc">SA</span></a>
+      <a class="wa" href="https://wa.me/201154348709" target="_blank" rel="noopener" aria-label="WhatsApp Egypt, +20 11 5434 8709"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/></svg><span class="cc">EG</span></a>
+    </span>
+  </p>
+  <span class="ver">v0.1 · 12 Dec 2026</span>
+</footer>
+<script src="/map-training/assets/map-engine.js"></script>
+<script src="/map-training/assets/map-ui.js"></script>
+<script src="/skill-practice/assets/sp-engine.js"></script>
+
+
+<script>
+(function(){
+  MAP.ui.init();
+  var id=new URLSearchParams(location.search).get('skill');
+  var i=0, L=null;
+  SP.load().then(function(){ return SP.lesson.load(id); }).then(function(l){
+    L=l;
+    if(!L){ document.getElementById('lesson').innerHTML='<section class="card"><h2>Lesson coming soon</h2><p>This skill\'s lesson has not arrived yet.</p><p><a href="/skill-practice/map/">Back to the skill map</a></p></section>'; return; }
+    draw();
+  });
+  function draw(){
+    var c=L.cards[i];
+    var body='';
+    if(c.type==='rule'){ body='<p>'+c.steps.map(function(s){return '• '+s;}).join('<br>')+'</p>'; }
+    else if(c.type==='example'){ body='<p class="goal"><b>'+c.question+'</b><br>'+c.ask+'</p><p>'+c.steps.map(function(s){return s;}).join('<br>')+'</p>'; }
+    else if(c.type==='trap'){ body='<p class="goal">'+c.question+'</p><p>'+c.note+'</p>'; }
+    else if(c.type==='try-it'){ body='<p>'+c.question+'</p>'+MAP.ui.options({options:c.options,correct_index:c.correct},{})+'<div id="fb"></div>'; }
+    document.getElementById('lesson').innerHTML='<section class="lessoncard"><div class="step">LESSON · '+L.goal_en+'</div><h2>'+c.title+'</h2>'+body+
+      '<div class="dots">'+L.cards.map(function(_,k){return '<i class="'+(k<=i?'on':'')+'"></i>';}).join('')+'</div>'+
+      '<div class="row"><button type="button" class="ghost" id="prev" '+(i?'':'disabled')+'>Back</button><span class="sp"></span><button type="button" id="next">'+(i<L.cards.length-1?'Next':'Start practice')+'</button></div>'+
+      (i<L.cards.length-1?'':'<p class="muted small">Lesson done. Ten questions now.</p>')+'</section>';
+    var next=document.getElementById('next');
+    next.addEventListener('click',function(){
+      if(i<L.cards.length-1){ i++; draw(); } else location.href='/skill-practice/practice/?skill='+id;
+    });
+    var prev=document.getElementById('prev'); if(prev) prev.addEventListener('click',function(){ if(i){i--;draw();} });
+    if(c.type==='try-it'){
+      var opts=document.querySelectorAll('.opt');
+      opts.forEach(function(b){ b.addEventListener('click',function(){
+        var k=parseInt(b.getAttribute('data-i'),10);
+        document.querySelector('.opts').outerHTML=MAP.ui.options({options:c.options,correct_index:c.correct},{reveal:true,chosen:k,disabled:true});
+        document.getElementById('fb').innerHTML=MAP.ui.feedback({options:c.options,correct_index:c.correct,explanation:{answer:c.options[c.correct],evidence_or_rule:c.explain,distractor_note:'',strategy:''}},k,k===c.correct);
+      });});
+    }
+  }
+})();
+</script>

@@ -1,0 +1,534 @@
+{
+ "units": [
+  {
+   "id": "R1",
+   "subject": "Reading",
+   "name": "Vocabulary in context",
+   "map_skill": 1
+  },
+  {
+   "id": "R2",
+   "subject": "Reading",
+   "name": "Word parts",
+   "map_skill": 2
+  },
+  {
+   "id": "R3",
+   "subject": "Reading",
+   "name": "Literary text",
+   "map_skill": 3
+  },
+  {
+   "id": "R4",
+   "subject": "Reading",
+   "name": "Informational text",
+   "map_skill": 6
+  },
+  {
+   "id": "L1",
+   "subject": "Language Usage",
+   "name": "Grammar foundations",
+   "map_skill": 7
+  },
+  {
+   "id": "L2",
+   "subject": "Language Usage",
+   "name": "Sentences",
+   "map_skill": 8
+  },
+  {
+   "id": "L3",
+   "subject": "Language Usage",
+   "name": "Mechanics",
+   "map_skill": 9
+  },
+  {
+   "id": "L4",
+   "subject": "Language Usage",
+   "name": "Writing revision and organisation",
+   "map_skill": 11
+  }
+ ],
+ "skills": [
+  {
+   "id": "ctx-clues-definition-example",
+   "n": 1,
+   "unit": "R1",
+   "name": "Determine word meaning from context clues",
+   "bands": "B–C",
+   "map_skill": 1,
+   "starred": true,
+   "ready": true
+  },
+  {
+   "id": "ctx-clues-contrast-inference",
+   "n": 2,
+   "unit": "R1",
+   "name": "Use contrast and inference clues for meaning",
+   "bands": "B–C",
+   "map_skill": 1,
+   "starred": true,
+   "ready": true
+  },
+  {
+   "id": "shades-of-meaning-choose-the-precise-word",
+   "n": 3,
+   "unit": "R1",
+   "name": "Shades of meaning: choose the precise word",
+   "bands": "B–D",
+   "map_skill": 1,
+   "starred": false,
+   "ready": false
+  },
+  {
+   "id": "synonyms-and-antonyms-in-context",
+   "n": 4,
+   "unit": "R1",
+   "name": "Synonyms and antonyms in context",
+   "bands": "A–C",
+   "map_skill": 1,
+   "starred": false,
+   "ready": false
+  },
+  {
+   "id": "figurative-idioms-context",
+   "n": 5,
+   "unit": "R1",
+   "name": "Figurative meanings of words and phrases",
+   "bands": "B–C",
+   "map_skill": 1,
+   "starred": true,
+   "ready": true
+  },
+  {
+   "id": "academic-vocabulary-in-informational-text",
+   "n": 6,
+   "unit": "R1",
+   "name": "Academic vocabulary in informational text",
+   "bands": "C–D",
+   "map_skill": 1,
+   "starred": false,
+   "ready": false
+  },
+  {
+   "id": "prefixes-un-re-pre-dis-mis",
+   "n": 7,
+   "unit": "R2",
+   "name": "Prefixes: un-, re-, pre-, dis-, mis-",
+   "bands": "A–B",
+   "map_skill": 2,
+   "starred": true,
+   "ready": true
+  },
+  {
+   "id": "suffixes-ful-less-ness-ment-ly",
+   "n": 8,
+   "unit": "R2",
+   "name": "Suffixes: -ful, -less, -ness, -ment, -ly",
+   "bands": "A–B",
+   "map_skill": 2,
+   "starred": true,
+   "ready": true
+  },
+  {
+   "id": "greek-latin-roots-1",
+   "n": 9,
+   "unit": "R2",
+   "name": "Greek and Latin roots I",
+   "bands": "B–C",
+   "map_skill": 2,
+   "starred": true,
+   "ready": true
+  },
+  {
+   "id": "greek-and-latin-roots-ii",
+   "n": 10,
+   "unit": "R2",
+   "name": "Greek and Latin roots II",
+   "bands": "C–D",
+   "map_skill": 2,
+   "starred": false,
+   "ready": false
+  },
+  {
+   "id": "combine-word-parts-to-build-words",
+   "n": 11,
+   "unit": "R2",
+   "name": "Combine word parts to build words",
+   "bands": "B–C",
+   "map_skill": 2,
+   "starred": false,
+   "ready": false
+  },
+  {
+   "id": "word-families-and-related-words",
+   "n": 12,
+   "unit": "R2",
+   "name": "Word families and related words",
+   "bands": "B–C",
+   "map_skill": 2,
+   "starred": false,
+   "ready": false
+  },
+  {
+   "id": "determine-the-theme-of-a-short-story",
+   "n": 13,
+   "unit": "R3",
+   "name": "Determine the theme of a short story",
+   "bands": "B–C",
+   "map_skill": 3,
+   "starred": true,
+   "ready": false
+  },
+  {
+   "id": "character-traits-and-motivations",
+   "n": 14,
+   "unit": "R3",
+   "name": "Character traits and motivations",
+   "bands": "B–C",
+   "map_skill": 3,
+   "starred": true,
+   "ready": false
+  },
+  {
+   "id": "plot-conflict-climax-resolution",
+   "n": 15,
+   "unit": "R3",
+   "name": "Plot: conflict, climax, resolution",
+   "bands": "A–C",
+   "map_skill": 3,
+   "starred": false,
+   "ready": false
+  },
+  {
+   "id": "point-of-view-and-narrator",
+   "n": 16,
+   "unit": "R3",
+   "name": "Point of view and narrator",
+   "bands": "B–C",
+   "map_skill": 3,
+   "starred": false,
+   "ready": false
+  },
+  {
+   "id": "figurative-language-simile-metaphor",
+   "n": 17,
+   "unit": "R3",
+   "name": "Figurative language: simile, metaphor",
+   "bands": "B–C",
+   "map_skill": 4,
+   "starred": true,
+   "ready": false
+  },
+  {
+   "id": "author-s-craft-word-choice-and-tone",
+   "n": 18,
+   "unit": "R3",
+   "name": "Author's craft: word choice and tone",
+   "bands": "C–D",
+   "map_skill": 4,
+   "starred": false,
+   "ready": false
+  },
+  {
+   "id": "central-idea-and-supporting-details",
+   "n": 19,
+   "unit": "R4",
+   "name": "Central idea and supporting details",
+   "bands": "B–C",
+   "map_skill": 5,
+   "starred": true,
+   "ready": false
+  },
+  {
+   "id": "summarize-informational-text",
+   "n": 20,
+   "unit": "R4",
+   "name": "Summarize informational text",
+   "bands": "B–C",
+   "map_skill": 5,
+   "starred": true,
+   "ready": false
+  },
+  {
+   "id": "draw-inferences-and-cite-evidence",
+   "n": 21,
+   "unit": "R4",
+   "name": "Draw inferences and cite evidence",
+   "bands": "B–D",
+   "map_skill": 6,
+   "starred": true,
+   "ready": false
+  },
+  {
+   "id": "author-s-purpose-and-point-of-view",
+   "n": 22,
+   "unit": "R4",
+   "name": "Author's purpose and point of view",
+   "bands": "B–C",
+   "map_skill": 6,
+   "starred": false,
+   "ready": false
+  },
+  {
+   "id": "text-structure-cause-compare-problem",
+   "n": 23,
+   "unit": "R4",
+   "name": "Text structure: cause, compare, problem",
+   "bands": "B–C",
+   "map_skill": 6,
+   "starred": false,
+   "ready": false
+  },
+  {
+   "id": "compare-two-texts-on-the-same-topic",
+   "n": 24,
+   "unit": "R4",
+   "name": "Compare two texts on the same topic",
+   "bands": "C–D",
+   "map_skill": 6,
+   "starred": false,
+   "ready": false
+  },
+  {
+   "id": "parts-of-speech-in-sentences",
+   "n": 25,
+   "unit": "L1",
+   "name": "Parts of speech in sentences",
+   "bands": "A–B",
+   "map_skill": 7,
+   "starred": true,
+   "ready": false
+  },
+  {
+   "id": "subject-verb-agreement",
+   "n": 26,
+   "unit": "L1",
+   "name": "Subject-verb agreement",
+   "bands": "B–C",
+   "map_skill": 7,
+   "starred": true,
+   "ready": false
+  },
+  {
+   "id": "verb-tense-simple-and-perfect",
+   "n": 27,
+   "unit": "L1",
+   "name": "Verb tense: simple and perfect",
+   "bands": "B–C",
+   "map_skill": 7,
+   "starred": true,
+   "ready": false
+  },
+  {
+   "id": "pronouns-and-antecedents",
+   "n": 28,
+   "unit": "L1",
+   "name": "Pronouns and antecedents",
+   "bands": "B–C",
+   "map_skill": 7,
+   "starred": false,
+   "ready": false
+  },
+  {
+   "id": "adjectives-and-adverbs",
+   "n": 29,
+   "unit": "L1",
+   "name": "Adjectives and adverbs",
+   "bands": "B–C",
+   "map_skill": 7,
+   "starred": false,
+   "ready": false
+  },
+  {
+   "id": "articles-and-proper-adjectives",
+   "n": 30,
+   "unit": "L1",
+   "name": "Articles and proper adjectives",
+   "bands": "A–C",
+   "map_skill": 7,
+   "starred": false,
+   "ready": false
+  },
+  {
+   "id": "complete-sentences-fragments-run-ons",
+   "n": 31,
+   "unit": "L2",
+   "name": "Complete sentences, fragments, run-ons",
+   "bands": "B–C",
+   "map_skill": 8,
+   "starred": true,
+   "ready": false
+  },
+  {
+   "id": "phrases-and-clauses",
+   "n": 32,
+   "unit": "L2",
+   "name": "Phrases and clauses",
+   "bands": "B–C",
+   "map_skill": 8,
+   "starred": true,
+   "ready": false
+  },
+  {
+   "id": "parallel-structure",
+   "n": 33,
+   "unit": "L2",
+   "name": "Parallel structure",
+   "bands": "C–D",
+   "map_skill": 8,
+   "starred": false,
+   "ready": false
+  },
+  {
+   "id": "misplaced-and-dangling-modifiers",
+   "n": 34,
+   "unit": "L2",
+   "name": "Misplaced and dangling modifiers",
+   "bands": "C–D",
+   "map_skill": 8,
+   "starred": false,
+   "ready": false
+  },
+  {
+   "id": "combining-sentences-with-conjunctions",
+   "n": 35,
+   "unit": "L2",
+   "name": "Combining sentences with conjunctions",
+   "bands": "B–C",
+   "map_skill": 8,
+   "starred": true,
+   "ready": false
+  },
+  {
+   "id": "sentence-variety-and-length-control",
+   "n": 36,
+   "unit": "L2",
+   "name": "Sentence variety and length control",
+   "bands": "C–D",
+   "map_skill": 8,
+   "starred": false,
+   "ready": false
+  },
+  {
+   "id": "commas-lists-compounds-introductions",
+   "n": 37,
+   "unit": "L3",
+   "name": "Commas: lists, compounds, introductions",
+   "bands": "B–C",
+   "map_skill": 9,
+   "starred": true,
+   "ready": false
+  },
+  {
+   "id": "apostrophes-possessives-and-contractions",
+   "n": 38,
+   "unit": "L3",
+   "name": "Apostrophes: possessives and contractions",
+   "bands": "A–C",
+   "map_skill": 9,
+   "starred": true,
+   "ready": false
+  },
+  {
+   "id": "capitalization-rules",
+   "n": 39,
+   "unit": "L3",
+   "name": "Capitalization rules",
+   "bands": "A–B",
+   "map_skill": 9,
+   "starred": false,
+   "ready": false
+  },
+  {
+   "id": "semicolons-colons-and-dashes",
+   "n": 40,
+   "unit": "L3",
+   "name": "Semicolons, colons, and dashes",
+   "bands": "C–D",
+   "map_skill": 9,
+   "starred": false,
+   "ready": false
+  },
+  {
+   "id": "commonly-confused-words",
+   "n": 41,
+   "unit": "L3",
+   "name": "Commonly confused words",
+   "bands": "B–C",
+   "map_skill": 10,
+   "starred": true,
+   "ready": false
+  },
+  {
+   "id": "spelling-patterns-and-suffix-rules",
+   "n": 42,
+   "unit": "L3",
+   "name": "Spelling patterns and suffix rules",
+   "bands": "B–C",
+   "map_skill": 10,
+   "starred": false,
+   "ready": false
+  },
+  {
+   "id": "revise-for-clarity-and-concision",
+   "n": 43,
+   "unit": "L4",
+   "name": "Revise for clarity and concision",
+   "bands": "B–C",
+   "map_skill": 11,
+   "starred": true,
+   "ready": false
+  },
+  {
+   "id": "stronger-verbs-and-precise-words",
+   "n": 44,
+   "unit": "L4",
+   "name": "Stronger verbs and precise words",
+   "bands": "B–C",
+   "map_skill": 11,
+   "starred": true,
+   "ready": false
+  },
+  {
+   "id": "transitions-and-cohesion",
+   "n": 45,
+   "unit": "L4",
+   "name": "Transitions and cohesion",
+   "bands": "B–C",
+   "map_skill": 12,
+   "starred": true,
+   "ready": false
+  },
+  {
+   "id": "topic-and-concluding-sentences",
+   "n": 46,
+   "unit": "L4",
+   "name": "Topic and concluding sentences",
+   "bands": "B–C",
+   "map_skill": 12,
+   "starred": false,
+   "ready": false
+  },
+  {
+   "id": "relevant-evidence-keep-cut-order",
+   "n": 47,
+   "unit": "L4",
+   "name": "Relevant evidence: keep, cut, order",
+   "bands": "C–D",
+   "map_skill": 12,
+   "starred": false,
+   "ready": false
+  },
+  {
+   "id": "formal-and-informal-tone",
+   "n": 48,
+   "unit": "L4",
+   "name": "Formal and informal tone",
+   "bands": "C–D",
+   "map_skill": 12,
+   "starred": false,
+   "ready": false
+  }
+ ]
+}

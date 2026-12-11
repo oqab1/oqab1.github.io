@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oqab Skill Practice | MAP-linked skill lessons and practice · Mr. Ahmed Oqab</title>
+<meta name="description" content="Oqab Skill Practice: 48 micro-skills in 8 units, each with a five-minute lesson and ten questions with an explanation after every answer. Free, no login.">
+<meta name="author" content="Mr. Ahmed Oqab">
+<link rel="canonical" href="https://oqab1.github.io/skill-practice/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/map-training/assets/map.css">
+<link rel="stylesheet" href="/skill-practice/assets/sp.css">
+</head>
+<body class="map-page">
+<header class="mt-top">
+  <a class="mt-home" href="/">&larr; Home</a>
+  <div class="mt-name">Skill Practice</div>
+  <div class="mt-scale"><button id="fminus" type="button" aria-label="Smaller text">A&minus;</button><button id="fplus" type="button" aria-label="Larger text">A+</button></div>
+</header>
+<nav class="mt-sub" aria-label="Skill Practice sections">
+  <a href="/skill-practice/" aria-current="page">Start</a>
+  <a href="/skill-practice/map/" >Skill Map</a>
+  <a href="/skill-practice/progress/" >My Progress</a>
+  <a href="/skill-practice/parents/" >For Parents</a>
+  <a class="what" href="/map-training/">MAP Training</a>
+</nav>
+
+<main class="mt-wrap">
+  <section class="mt-hero">
+    <h1>Oqab Skill Practice</h1>
+    <p class="sub">One skill at a time: a 5-minute lesson, then 10 questions with an explanation after every answer.</p>
+    
+  </section>
+  <div id="siteVisits" data-counter="oqab-skill-practice"></div>
+  <p class="disc-short">48 micro-skills across 8 units. 24 are open now; the rest arrive with their lessons. Free, no login.</p>
+  <div id="recs"></div>
+  <section class="card">
+    <h2>The 8 units</h2>
+    <p>Each unit groups the micro-skills that feed one MAP skill. Open a unit to see its skills and your meter.</p>
+    <div class="units" id="units"></div>
+  </section>
+  <section class="parent" id="parentBlock">
+    <h2>For parents</h2>
+    <p>Skill Practice splits Reading and Language Usage into 48 small skills. Each skill opens with a five-minute lesson, then ten questions with an explanation straight after every answer.</p>
+    <ul>
+      <li>The Mastery Meter runs from 0 to 100, and the 60 and 80 marks never fall once reached.</li>
+      <li>Full mastery needs a check at least a day later, so the skill is remembered, not just answered once.</li>
+      <li>Progress is saved on this device only and appears on My Progress.</li>
+    </ul>
+    <p><a href="/skill-practice/parents/">Parent report &rarr;</a> · <a href="/map-training/what-is-map/">What is the MAP test? &rarr;</a></p>
+  </section>
+</main>
+
+<footer class="mt-foot">
+  <p class="disc">Original practice. Not affiliated with, sponsored, or endorsed by NWEA/HMH or IXL. All lessons and questions are original.</p>
+  <p><a class="whatlink" href="/map-training/">MAP Training &rarr;</a> · <a class="whatlink" href="/map-training/what-is-map/">What is MAP?</a></p>
+  <p>Created by <b>Mr. Ahmed Oqab</b>
+    <span class="wa-row">
+      <a class="wa" href="https://wa.me/966599840950" target="_blank" rel="noopener" aria-label="WhatsApp Saudi Arabia, +966 59 984 0950"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/></svg><span class="cc">SA</span></a>
+      <a class="wa" href="https://wa.me/201154348709" target="_blank" rel="noopener" aria-label="WhatsApp Egypt, +20 11 5434 8709"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/></svg><span class="cc">EG</span></a>
+    </span>
+  </p>
+  <span class="ver">v0.1 · 12 Dec 2026</span>
+</footer>
+<script src="/map-training/assets/map-engine.js"></script>
+<script src="/map-training/assets/map-ui.js"></script>
+<script src="/skill-practice/assets/sp-engine.js"></script>
+
+<script src="/shared/visits.js"></script>
+<script>
+(function(){
+  MAP.ui.init();
+  var p=SP.store();
+  SP.load().then(function(){
+    var recs=SP.recommend(p);
+    document.getElementById('recs').innerHTML='<section class="card"><h2>Recommended for you</h2><div class="recs">'+
+      recs.map(function(r){return '<a class="rec" href="/skill-practice/skill/?skill='+r.skill.id+'"><div class="rt"><div class="rn">'+r.skill.name+'<span class="sar2">'+r.skill.ar+'</span></div><div class="rw">'+r.why+'</div></div><span class="tag">Open</span></a>';}).join('')+
+      '</div></section>';
+    document.getElementById('units').innerHTML=SP.data.units.map(function(u){
+      var pct=SP.unitProgress(p,u.id);
+      var list=SP.data.skills.filter(function(s){return s.unit===u.id;});
+      var open=list.filter(function(s){return s.starred;}).length;
+      return '<a class="unit" href="/skill-practice/unit/?unit='+u.id+'"><span class="ring">'+SP.ring(pct)+'</span><div class="ut"><div class="un">'+u.id+' · '+u.subject.toUpperCase()+'</div><div class="uname">'+u.name+'</div><div class="uar">'+u.ar+'</div><div class="umeta">'+open+' open now · '+list.length+' skills · '+pct+'%</div></div></a>';
+    }).join('');
+  });
+})();
+</script>
+
+</body>
+</html>

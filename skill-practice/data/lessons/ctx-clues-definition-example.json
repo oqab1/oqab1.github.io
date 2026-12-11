@@ -1,0 +1,143 @@
+{
+ "bands": "B-C",
+ "cards": [
+  {
+   "goal_en": "I can use definition and example clues in a sentence to work out what a new word means.",
+   "text": "Writers often hide the meaning of a hard word inside the same sentence. Today you will learn to find it.",
+   "title": "Your goal",
+   "type": "goal"
+  },
+  {
+   "hint": "Definition clues tell you the meaning. Example clues show you the meaning.",
+   "steps": [
+    "1. Definition clues restate the meaning. Watch for words like which means, that is, or, and commas around a simpler phrase.",
+    "2. Example clues show cases of the word. Watch for such as, for example, and including.",
+    "3. Cover the new word. Read the clue and say the meaning in your own words.",
+    "4. Put your meaning back into the sentence. If the sentence still makes sense, you have it."
+   ],
+   "title": "The strategy: hunt for two kinds of clues",
+   "type": "rule"
+  },
+  {
+   "correct_index": 1,
+   "explanation": {
+    "answer": "active at night",
+    "distractor_note": "Silent flight is a real owl fact, but it is not the clue in this sentence.",
+    "evidence_or_rule": "The phrase after which means defines nocturnal directly.",
+    "strategy": "Trust the clue in the sentence, not facts you already know."
+   },
+   "options": [
+    "able to fly silently",
+    "active at night",
+    "covered in soft feathers",
+    "hunting small animals"
+   ],
+   "question": "Owls are nocturnal, which means they are active at night and sleep during the day. What does nocturnal mean?",
+   "steps": [
+    "Step 1: Find the clue words. Which means signals a definition is coming.",
+    "Step 2: Read the definition: active at night and sleep during the day.",
+    "Step 3: Cover nocturnal and test: Owls are active at night. The sentence makes sense.",
+    "Step 4: Flying silently and soft feathers are true about owls, but the sentence never says them. The clue decides."
+   ],
+   "title": "Worked example 1: a definition clue",
+   "type": "example"
+  },
+  {
+   "correct_index": 2,
+   "explanation": {
+    "answer": "very dry",
+    "distractor_note": "Deserts are often hot and sandy, but the clue is about dryness.",
+    "evidence_or_rule": "Or very dry defines arid, and almost no rain confirms it.",
+    "strategy": "Words after or often give a simpler meaning."
+   },
+   "hint": "Look at the words after or. They restate the meaning.",
+   "options": [
+    "very hot",
+    "full of sand",
+    "very dry",
+    "hard to cross"
+   ],
+   "question": "The desert is arid, or very dry, with almost no rain all year. What does arid mean?",
+   "title": "Try it 1",
+   "type": "try-it"
+  },
+  {
+   "correct_index": 3,
+   "explanation": {
+    "answer": "machines that carry people or things",
+    "distractor_note": "Drivers use vehicles, but drivers are people, not the machines in the examples.",
+    "evidence_or_rule": "Buses and trucks both carry people or supplies, so vehicles are carrying machines.",
+    "strategy": "Name what all the examples have in common; that is the meaning."
+   },
+   "hint": "Buses and trucks are examples. What do they have in common?",
+   "options": [
+    "buildings where students learn",
+    "roads that connect towns",
+    "drivers who work for schools",
+    "machines that carry people or things"
+   ],
+   "question": "The school bought new vehicles, such as buses and small trucks, to carry students and supplies. What does vehicles mean?",
+   "title": "Try it 2",
+   "type": "try-it"
+  },
+  {
+   "correct_index": 0,
+   "explanation": {
+    "answer": "objects made by people long ago",
+    "distractor_note": "Clay pots are only one example, so that choice is too narrow.",
+    "evidence_or_rule": "All three examples are human-made objects from the past.",
+    "strategy": "Never choose one example as the meaning. Choose what all examples share."
+   },
+   "options": [
+    "objects made by people long ago",
+    "clay pots used for cooking",
+    "buildings that hold old things",
+    "coins made of metal"
+   ],
+   "question": "The museum displayed artifacts, such as clay pots, stone tools, and old coins. What does artifacts mean?",
+   "steps": [
+    "Step 1: Such as signals examples: clay pots, stone tools, old coins.",
+    "Step 2: The trap: picking one example, like clay pots, as the meaning. That is too narrow.",
+    "Step 3: Ask what all three examples share: people made them long ago.",
+    "Step 4: Test it: The museum displayed objects made by people long ago. It fits every example."
+   ],
+   "title": "Worked example 2: the common trap",
+   "type": "example"
+  },
+  {
+   "correct_index": 2,
+   "explanation": {
+    "answer": "giving the wrong idea",
+    "evidence_or_rule": "Gave visitors the wrong idea defines misleading directly.",
+    "distractor_note": "Bright colors describe how a sign looks, not whether it misleads.",
+    "strategy": "Use the definition after that is, then test it in the sentence."
+   },
+   "hint": "That is signals a definition. Read what follows it.",
+   "options": [
+    "written in bright colors",
+    "placed beside the road",
+    "giving the wrong idea",
+    "easy to read from far away"
+   ],
+   "question": "The sign was misleading, that is, it gave visitors the wrong idea about which way to go. What does misleading mean?",
+   "title": "Try it 3: practice level",
+   "type": "try-it"
+  },
+  {
+   "button": "Start practice",
+   "text": "In practice you will meet definition clues, example clues, synonyms, antonyms, and precise-word choices. Cover the new word, find the clue, say the meaning, then test it in the sentence.",
+   "title": "You are ready to practice",
+   "type": "practice-entry"
+  }
+ ],
+ "estimated_minutes": 5,
+ "goal_en": "I can use definition and example clues in a sentence to work out what a new word means.",
+ "id": "sp-lesson-ctx-clues-definition-example",
+ "map_skill": 1,
+ "micro_skill": "ctx-clues-definition-example",
+ "section": "skill-practice",
+ "skill_name_en": "Determine word meaning from context clues (definition/example clues)",
+ "status": "draft",
+ "unit": "R1",
+ "version": 1
+}

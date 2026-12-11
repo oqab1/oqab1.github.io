@@ -1,0 +1,143 @@
+{
+ "id": "sp-lesson-prefixes-un-re-pre-dis-mis",
+ "section": "skill-practice",
+ "unit": "R2",
+ "micro_skill": "prefixes-un-re-pre-dis-mis",
+ "map_skill": 2,
+ "bands": "A-B",
+ "skill_name_en": "Prefixes: un-, re-, pre-, dis-, mis-",
+ "goal_en": "I can use the prefixes un-, re-, pre-, dis-, and mis- to work out what a new word means.",
+ "estimated_minutes": 5,
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "goal_en": "I can use the prefixes un-, re-, pre-, dis-, and mis- to work out what a new word means.",
+   "text": "A prefix is a small part added to the front of a word. It changes the meaning in a way you can predict."
+  },
+  {
+   "type": "rule",
+   "title": "The strategy: split, translate, test",
+   "steps": [
+    "1. Split the word: prefix + base word. Misread = mis- + read.",
+    "2. Translate the prefix: un- = not or undo, re- = again, pre- = before, dis- = not or opposite, mis- = wrongly or badly.",
+    "3. Join the meanings: mis- + read = read wrongly.",
+    "4. Test your meaning in the sentence. If the sentence still makes sense, you have it."
+   ],
+   "hint": "Five prefixes to remember: un- not, re- again, pre- before, dis- opposite, mis- wrongly."
+  },
+  {
+   "type": "example",
+   "title": "Worked example 1: re- means again",
+   "question": "Yusuf reread the instructions before he started the experiment. What does reread mean?",
+   "options": [
+    "read before others",
+    "read again",
+    "read wrongly",
+    "not read at all"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Step 1: Split the word: re- + read.",
+    "Step 2: Re- means again.",
+    "Step 3: Join them: read again.",
+    "Step 4: Test it: Yusuf read the instructions again before starting. It makes sense."
+   ],
+   "explanation": {
+    "answer": "read again",
+    "evidence_or_rule": "Re- means again, so reread means read again.",
+    "distractor_note": "Reading wrongly would be misread, with mis-, not re-.",
+    "strategy": "Translate the prefix first, then join it to the base word."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 1",
+   "question": "The boys felt unhappy when rain stopped their football match. What does unhappy mean?",
+   "options": [
+    "happy again",
+    "happy before the match",
+    "not happy",
+    "happy in the wrong way"
+   ],
+   "correct_index": 2,
+   "hint": "Un- means not. Put not in front of happy.",
+   "explanation": {
+    "answer": "not happy",
+    "evidence_or_rule": "Un- means not, so unhappy means not happy.",
+    "distractor_note": "Happy again would need re-, not un-.",
+    "strategy": "Read un- words as not + base word."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 2",
+   "question": "The class took a pretest before the unit began. What is a pretest?",
+   "options": [
+    "a test taken before learning",
+    "a test taken a second time",
+    "a test with wrong answers",
+    "a test that is not fair"
+   ],
+   "correct_index": 0,
+   "hint": "Pre- means before. Before what?",
+   "explanation": {
+    "answer": "a test taken before learning",
+    "evidence_or_rule": "Pre- means before, so a pretest comes before the unit.",
+    "distractor_note": "A second test would be a retest, with re-.",
+    "strategy": "Pre- is about time: before the main event."
+   }
+  },
+  {
+   "type": "example",
+   "title": "Worked example 2: the common trap",
+   "question": "The word understand begins with the letters un, but un- is not a prefix here. Why not?",
+   "options": [
+    "Because un- only works with verbs",
+    "Because derstand is not a base word",
+    "Because understand is too long",
+    "Because un- means again here"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Step 1: Try to split it: un- + derstand.",
+    "Step 2: The trap: derstand is not a real base word, so there is no prefix to translate.",
+    "Step 3: A real prefix leaves a real base word behind, like un- + happy or mis- + read.",
+    "Step 4: If the part left over is not a word, read the whole word as one piece."
+   ],
+   "explanation": {
+    "answer": "Because derstand is not a base word",
+    "evidence_or_rule": "A prefix must leave a real base word; derstand is not one.",
+    "distractor_note": "Un- works with verbs too, as in untie and unlock.",
+    "strategy": "After splitting, check that the base word is real."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 3: practice level",
+   "question": "Do not misjudge the quiet student; he knows the answers but speaks softly. What does misjudge mean?",
+   "options": [
+    "judge before others",
+    "judge a second time",
+    "not judge at all",
+    "judge wrongly"
+   ],
+   "correct_index": 3,
+   "hint": "Mis- means wrongly or badly.",
+   "explanation": {
+    "answer": "judge wrongly",
+    "evidence_or_rule": "Mis- means wrongly, so misjudge means judge in a wrong way.",
+    "distractor_note": "Judging a second time would be rejudge, with re-.",
+    "strategy": "Mis- is the prefix of mistakes."
+   }
+  },
+  {
+   "type": "practice-entry",
+   "title": "You are ready to practice",
+   "button": "Start practice",
+   "text": "In practice you will split words, build words, choose the word that fits, and make opposites. Split, translate the prefix, then test your meaning in the sentence."
+  }
+ ]
+}

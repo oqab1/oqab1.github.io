@@ -79,7 +79,8 @@
         '<div class="sar">' + MAP.esc(sk.ar) + '</div>' +
         '<div class="smeta"><span class="tag ' + st.cls + '">' + st.en + '</span>' +
         (band ? '<span class="tag band">Band ' + band.id + ' · ' + MAP.esc(band.name) + '</span>' : '') +
-        '<span class="attempts">' + attempts + '</span></div>' +
+        '<span class="attempts">' + attempts + '</span>' +
+        '<a class="small" style="margin-left:auto" href="/skill-practice/map/">Train this skill &rarr;</a></div>' +
         '</article>';
     },
 

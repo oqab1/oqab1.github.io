@@ -1,0 +1,144 @@
+{
+ "id": "sp-lesson-greek-latin-roots-1",
+ "section": "skill-practice",
+ "unit": "R2",
+ "micro_skill": "greek-latin-roots-1",
+ "skill_name_en": "Greek and Latin roots I (port, dict, spect, struct)",
+ "map_skill": 2,
+ "bands": "B-C",
+ "estimated_minutes": 5,
+ "goal_en": "I can use the roots port, dict, spect, and struct to work out what new words mean.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "goal_en": "I can use the roots port, dict, spect, and struct to work out what new words mean.",
+   "text": "Four small roots hide inside hundreds of English words. Learn them once, and new words start to explain themselves."
+  },
+  {
+   "type": "rule",
+   "title": "The strategy: four roots to know",
+   "hint": "Port carries, dict says, spect looks, struct builds.",
+   "steps": [
+    "1. port means carry: portable, export, import, support, reporter.",
+    "2. dict means say or tell: predict, dictate, dictionary, verdict.",
+    "3. spect means look: spectator, spectacle, perspective, respect.",
+    "4. struct means build: structure, construct, construction, restructure.",
+    "5. Split the word: prefix + root + ending. Then check the meaning in the sentence."
+   ]
+  },
+  {
+   "type": "example",
+   "title": "Worked example 1: split the word",
+   "question": "The box is portable, so one student can carry it to the lab. What does portable mean?",
+   "options": [
+    "hard to open",
+    "made of wood",
+    "easy to carry",
+    "full of tools"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "Step 1: Find the root. Portable contains port, which means carry.",
+    "Step 2: The ending -able means able to be. Carry + able to be = able to be carried.",
+    "Step 3: Check the sentence: one student can carry it. The meaning fits.",
+    "Step 4: Hard to open and full of tools might describe a box, but the root points to carrying."
+   ],
+   "explanation": {
+    "answer": "easy to carry",
+    "evidence_or_rule": "Port means carry and -able means able to be, and the sentence says one student can carry it.",
+    "distractor_note": "Full of tools describes contents, not whether the box can be carried.",
+    "strategy": "Split the word into root and ending, then test it in the sentence."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 1",
+   "question": "Before the match, the coach tried to predict the result. What does predict mean?",
+   "options": [
+    "watch from the stands",
+    "say what will happen",
+    "carry the equipment",
+    "build a new team"
+   ],
+   "correct_index": 1,
+   "hint": "Pre- means before. Dict means say.",
+   "explanation": {
+    "answer": "say what will happen",
+    "evidence_or_rule": "Pre- (before) + dict (say) means say before it happens.",
+    "distractor_note": "Watching is spect, not dict.",
+    "strategy": "Add the prefix meaning to the root meaning."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 2",
+   "question": "Which word shares the root spect, meaning look, with spectator?",
+   "options": [
+    "structure",
+    "dictation",
+    "portable",
+    "spectacle"
+   ],
+   "correct_index": 3,
+   "hint": "Look for spect inside the word, and check it is about looking.",
+   "explanation": {
+    "answer": "spectacle",
+    "evidence_or_rule": "Spectacle and spectator both contain spect, meaning look.",
+    "distractor_note": "Structure contains struct, meaning build.",
+    "strategy": "Same root letters and same core meaning must both match."
+   }
+  },
+  {
+   "type": "example",
+   "title": "Worked example 2: the common trap",
+   "question": "The country exports dates to many markets abroad. What does exports mean here?",
+   "options": [
+    "carries goods in to buy",
+    "says prices out loud",
+    "builds farms abroad",
+    "carries goods out to sell"
+   ],
+   "correct_index": 3,
+   "steps": [
+    "Step 1: Find the root. Exports contains port, which means carry. So far, so good.",
+    "Step 2: The trap: stopping at carry. The prefix ex- means out, and it changes the direction.",
+    "Step 3: Ex- (out) + port (carry) = carry out. Abroad confirms goods are leaving.",
+    "Step 4: Carries goods in is import, the opposite prefix. Always read the prefix too."
+   ],
+   "explanation": {
+    "answer": "carries goods out to sell",
+    "evidence_or_rule": "Ex- means out and port means carry, and the dates go to markets abroad.",
+    "distractor_note": "Carries goods in is import; im- and ex- point in opposite directions.",
+    "strategy": "Never stop at the root. The prefix can reverse the meaning."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 3: practice level",
+   "question": "Workers will reconstruct the old bridge so buses can cross safely again. What does reconstruct mean?",
+   "options": [
+    "look at closely",
+    "build again",
+    "paint a new color",
+    "carry across"
+   ],
+   "correct_index": 1,
+   "hint": "Re- means again. Struct means build.",
+   "explanation": {
+    "answer": "build again",
+    "evidence_or_rule": "Re- (again) + struct (build) gives reconstruct, and safely again confirms it.",
+    "distractor_note": "Carry across is transport, built on port, not struct.",
+    "strategy": "Split, add the parts, then check the sentence clue."
+   }
+  },
+  {
+   "type": "practice-entry",
+   "title": "Ready to practice",
+   "text": "In practice you will meet these four roots in new words: root meanings, words in sentences, building words from parts, choosing the word that fits, and finding words that share a root. Split every word, read the prefix, and check the sentence.",
+   "button": "Start practice"
+  }
+ ]
+}
