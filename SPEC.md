@@ -3,7 +3,7 @@
 The single place for every rule Mr. Ahmed Oqab has settled for his three sites. Read this before
 building anything new for him. When he adds a rule, add it here in the same pass.
 
-Last updated: 11 Dec 2026 (vocab v1.26, hub/g3 v1.7, Practice engine v1.12)
+Last updated: 11 Dec 2026 (vocab v1.27, hub/g3 v1.7, Practice engine v1.13)
 
 ## 1. The sites
 
@@ -217,6 +217,10 @@ Built-in sets: G7 Comparatives & Superlatives (ADVANCED 1, 2), G7 Reality TV and
 - **A reading set says so.** A set that tests a textbook text carries a note on its setup screen naming
   the text and summarising it, so a class can play without the book in hand.
 - **The Team Game follows the unit.** The board opens on the unit the student has selected in the app.
+
+- **British English is the standard.** New and edited text uses British spelling (behaviour,
+  colour, programme, centre). A reading text reproduced from a book keeps the book’s own spelling.
+  Existing questions are not rewritten just for spelling.
 
 ## 14. Student PIN in the vocabulary app (11 December 2026)
 
