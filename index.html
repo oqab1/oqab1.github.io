@@ -220,7 +220,7 @@ border-radius:.5rem;padding:.5rem 1rem;font-size:.98rem}
   if(!form) return;
   try{var saved=localStorage.getItem(K); if(saved){input.value=saved; form.classList.add('saved'); note.textContent='Saved: '+saved+' — type another number to change it.';}}catch(e){}
   function track(n){
-    try{ if(window.goatcounter&&window.goatcounter.count){ window.goatcounter.count({path:'/s/'+n, title:'Student '+n, event:true}); } }catch(e){}
+    try{ if(window.goatcounter&&window.goatcounter.count){ window.goatcounter.count({path:'/s/'+n, title:'Student '+n}); } }catch(e){}
   }
   form.addEventListener('submit',function(ev){
     ev.preventDefault();
