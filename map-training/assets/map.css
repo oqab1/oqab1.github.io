@@ -43,15 +43,15 @@ button.big{font-size:1.15rem;padding:.9rem 1.5rem;min-height:3.4rem}
 }
 .mt-top .mt-home{
   color:#cfe0f7;text-decoration:none;font-size:1rem;display:inline-flex;align-items:center;
-  gap:.35rem;padding:.45rem .55rem;border-radius:.5rem;min-height:2.6rem;white-space:nowrap;
+  gap:.35rem;padding:.45rem .55rem;border-radius:.5rem;min-height:3rem;white-space:nowrap;
 }
 .mt-top .mt-home:hover{background:rgba(255,255,255,.12);color:#fff}
 .mt-top .mt-name{flex:1;min-width:0;font-size:1.15rem;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mt-top .mt-name span{color:#a9c3ea;font-size:.85rem;font-family:"Cairo",sans-serif}
-.mt-scale{display:flex;gap:.3rem;flex:none}
+.mt-scale{display:flex;gap:.3rem;flex:none;direction:ltr}
 .mt-scale button{
   background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;
-  min-height:2.4rem;min-width:2.4rem;padding:0 .55rem;border-radius:.5rem;font-size:.95rem;
+  min-height:3rem;min-width:3rem;padding:0 .6rem;border-radius:.5rem;font-size:1rem;
 }
 .mt-scale button:hover{background:rgba(255,255,255,.26)}
 .mt-sub{
@@ -59,7 +59,7 @@ button.big{font-size:1.15rem;padding:.9rem 1.5rem;min-height:3.4rem}
 }
 .mt-sub a{
   color:#dbe7ff;text-decoration:none;font-size:.98rem;padding:.55rem .8rem;border-radius:.5rem;
-  white-space:nowrap;min-height:2.6rem;display:inline-flex;align-items:center;
+  white-space:nowrap;min-height:3rem;display:inline-flex;align-items:center;
 }
 .mt-sub a:hover{background:rgba(255,255,255,.12);color:#fff}
 .mt-sub a[aria-current="page"]{background:#fff;color:var(--navy);font-weight:700}

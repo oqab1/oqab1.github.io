@@ -121,6 +121,10 @@
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
         b.className = on ? 'langbtn on' : 'langbtn';
       }
+      if (document.body && document.body.getAttribute('data-langpage') === 'bilingual') {
+        document.documentElement.lang = l === 'ar' ? 'ar' : 'en';
+        document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+      }
       var label = document.getElementById('langToggle');
       if (label) label.setAttribute('aria-label', l === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
     },
