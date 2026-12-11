@@ -171,14 +171,14 @@
    "ready": false
   },
   {
-   "id": "determine-the-theme-of-a-short-story",
+   "id": "theme-short-story",
    "n": 13,
    "unit": "R3",
    "name": "Determine the theme of a short story",
    "bands": "B–C",
    "map_skill": 3,
    "starred": true,
-   "ready": false
+   "ready": true
   },
   {
    "id": "character-traits-and-motivations",
@@ -211,14 +211,14 @@
    "ready": false
   },
   {
-   "id": "figurative-language-simile-metaphor",
+   "id": "figurative-language-simile-metaphor-personification",
    "n": 17,
    "unit": "R3",
    "name": "Figurative language: simile, metaphor",
    "bands": "B–C",
    "map_skill": 4,
    "starred": true,
-   "ready": false
+   "ready": true
   },
   {
    "id": "author-s-craft-word-choice-and-tone",

@@ -1,0 +1,143 @@
+{
+ "bands": "B-C",
+ "cards": [
+  {
+   "goal_en": "I can tell a simile, a metaphor, and personification apart, and explain what each one means.",
+   "text": "Writers paint pictures with words. Today you will learn the three most common word-pictures and how to read them.",
+   "title": "Your goal",
+   "type": "goal"
+  },
+  {
+   "hint": "Like or as means simile. Direct renaming means metaphor. A human action means personification.",
+   "steps": [
+    "1. Simile: compares two things using like or as. Example: as brave as a lion.",
+    "2. Metaphor: calls one thing another thing directly, with no like or as. Example: he is a lion in defense.",
+    "3. Personification: gives a human action or feeling to a thing or idea. Example: the wind sang.",
+    "4. Then ask what the picture means: what quality do the two sides share?"
+   ],
+   "title": "The strategy: three word-pictures",
+   "type": "rule"
+  },
+  {
+   "correct_index": 2,
+   "explanation": {
+    "answer": "a simile",
+    "distractor_note": "A metaphor would drop the word like: the road was a ribbon.",
+    "evidence_or_rule": "The road is compared to a ribbon using like, so it is a simile.",
+    "strategy": "Find like or as first; it is the fastest clue."
+   },
+   "options": [
+    "a metaphor",
+    "personification",
+    "a simile",
+    "a literal statement"
+   ],
+   "question": "Read the sentence: \"The road wound through the hills like a ribbon.\" What kind of figurative language is this?",
+   "steps": [
+    "Step 1: Two different things are compared: a road and a ribbon.",
+    "Step 2: The word like joins them, so it is a simile.",
+    "Step 3: The shared quality is shape: long, thin, and curving.",
+    "Step 4: No human action is given to the road, so it is not personification."
+   ],
+   "title": "Worked example 1: spotting a simile",
+   "type": "example"
+  },
+  {
+   "correct_index": 0,
+   "explanation": {
+    "answer": "personification",
+    "distractor_note": "Nothing is compared with like or as, so it cannot be a simile.",
+    "evidence_or_rule": "Dancing is a human action given to the flames.",
+    "strategy": "Ask: is a thing doing something only people do?"
+   },
+   "hint": "Can flames really dance? Who usually dances?",
+   "options": [
+    "personification",
+    "a simile",
+    "a metaphor",
+    "a literal statement"
+   ],
+   "question": "Read the sentence: \"The flames danced in the fireplace.\" What kind of figurative language is this?",
+   "title": "Try it 1",
+   "type": "try-it"
+  },
+  {
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The exam felt very hard to get through.",
+    "distractor_note": "No real mountain stands in the school; mountain pictures difficulty.",
+    "evidence_or_rule": "Climbing a mountain is slow, steep, and tiring, like the exam felt.",
+    "strategy": "Ask what the picture feels like, not what it literally is."
+   },
+   "hint": "What is climbing a mountain like: easy or hard?",
+   "options": [
+    "The exam room was on a mountain.",
+    "Students climbed stairs to the exam.",
+    "The exam had questions about mountains.",
+    "The exam felt very hard to get through."
+   ],
+   "question": "Read the sentence: \"The final exam was a mountain to climb.\" What does the metaphor mean?",
+   "title": "Try it 2",
+   "type": "try-it"
+  },
+  {
+   "correct_index": 1,
+   "explanation": {
+    "answer": "a metaphor",
+    "distractor_note": "Like here means enjoy, not a comparison, so it is not a simile.",
+    "evidence_or_rule": "He is called a rock directly, with no comparison word joining two things.",
+    "strategy": "Check what like is doing: comparing, or meaning enjoy?"
+   },
+   "options": [
+    "a simile",
+    "a metaphor",
+    "personification",
+    "a literal statement"
+   ],
+   "question": "Read the sentence: \"I like our captain because he is a rock in defense.\" What kind of figurative language is this?",
+   "steps": [
+    "Step 1: The trap is the word like at the start.",
+    "Step 2: That like means enjoy; it does not compare two things.",
+    "Step 3: The real picture is he is a rock: one thing called another directly.",
+    "Step 4: Direct renaming with no comparison word is a metaphor."
+   ],
+   "title": "Worked example 2: the common trap",
+   "type": "example"
+  },
+  {
+   "correct_index": 2,
+   "explanation": {
+    "answer": "It makes the house sound alive and unwelcoming.",
+    "distractor_note": "The groaning is the old wood moving, not a person inside.",
+    "evidence_or_rule": "Groaning is a human sound, so the house feels alive and unfriendly.",
+    "strategy": "Name the human action, then name the mood it creates."
+   },
+   "hint": "Who usually groans? What mood does groaning create?",
+   "options": [
+    "It proves the house was very old.",
+    "It tells readers the house was empty.",
+    "It makes the house sound alive and unwelcoming.",
+    "It shows the wind was blowing hard outside."
+   ],
+   "question": "Read the sentence: \"The old house groaned in the wind.\" How does the personification affect the reader?",
+   "title": "Try it 3: practice level",
+   "type": "try-it"
+  },
+  {
+   "button": "Start practice",
+   "text": "In practice you will identify similes, metaphors, and personification, explain what each picture means, and choose the sentence that uses each one. First find the picture, then ask what quality it shares.",
+   "title": "You are ready to practice",
+   "type": "practice-entry"
+  }
+ ],
+ "estimated_minutes": 5,
+ "goal_en": "I can tell a simile, a metaphor, and personification apart, and explain what each one means.",
+ "id": "sp-lesson-figurative-language",
+ "map_skill": 4,
+ "micro_skill": "figurative-language-simile-metaphor-personification",
+ "section": "skill-practice",
+ "skill_name_en": "Figurative language: simile, metaphor, personification",
+ "status": "draft",
+ "unit": "R3",
+ "version": 1
+}

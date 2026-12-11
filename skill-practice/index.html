@@ -34,7 +34,7 @@
     
   </section>
   <div id="siteVisits" data-counter="oqab-skill-practice"></div>
-  <p class="disc-short">48 micro-skills across 8 units. 24 are open now; the rest arrive with their lessons. Free, no login.</p>
+  <p class="disc-short">48 micro-skills across 8 units. The skills with their lesson and questions are open now; the rest show Coming soon. Free, no login.</p>
   <div id="recs"></div>
   <section class="card">
     <h2>The 8 units</h2>
@@ -76,13 +76,13 @@
   SP.load().then(function(){
     var recs=SP.recommend(p);
     document.getElementById('recs').innerHTML='<section class="card"><h2>Recommended for you</h2><div class="recs">'+
-      recs.map(function(r){return '<a class="rec" href="/skill-practice/skill/?skill='+r.skill.id+'"><div class="rt"><div class="rn">'+r.skill.name+'<span class="sar2">'+r.skill.ar+'</span></div><div class="rw">'+r.why+'</div></div><span class="tag">Open</span></a>';}).join('')+
+      recs.map(function(r){return '<a class="rec" href="/skill-practice/skill/?skill='+r.skill.id+'"><div class="rt"><div class="rn">'+r.skill.name+'</div><div class="rw">'+r.why+'</div></div><span class="tag">Open</span></a>';}).join('')+
       '</div></section>';
     document.getElementById('units').innerHTML=SP.data.units.map(function(u){
       var pct=SP.unitProgress(p,u.id);
       var list=SP.data.skills.filter(function(s){return s.unit===u.id;});
-      var open=list.filter(function(s){return s.starred;}).length;
-      return '<a class="unit" href="/skill-practice/unit/?unit='+u.id+'"><span class="ring">'+SP.ring(pct)+'</span><div class="ut"><div class="un">'+u.id+' · '+u.subject.toUpperCase()+'</div><div class="uname">'+u.name+'</div><div class="uar">'+u.ar+'</div><div class="umeta">'+open+' open now · '+list.length+' skills · '+pct+'%</div></div></a>';
+      var open=list.filter(function(s){return s.ready;}).length;
+      return '<a class="unit" href="/skill-practice/unit/?unit='+u.id+'"><span class="ring">'+SP.ring(pct)+'</span><div class="ut"><div class="un">'+u.id+' · '+u.subject.toUpperCase()+'</div><div class="uname">'+u.name+'</div><div class="umeta">'+open+' open now · '+list.length+' skills · '+pct+'%</div></div></a>';
     }).join('');
   });
 })();

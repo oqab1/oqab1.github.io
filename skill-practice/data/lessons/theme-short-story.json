@@ -1,0 +1,144 @@
+{
+ "id": "sp-lesson-theme-short-story",
+ "section": "skill-practice",
+ "unit": "R3",
+ "micro_skill": "theme-short-story",
+ "map_skill": 3,
+ "skill_name_en": "Determine the theme of a short story",
+ "bands": "B-C",
+ "estimated_minutes": 5,
+ "goal_en": "I can find the theme of a short story: the lesson about life that the story teaches.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "goal_en": "I can find the theme of a short story: the lesson about life that the story teaches.",
+   "text": "Every good story teaches something. Today you will learn to find that lesson and prove it with details from the story."
+  },
+  {
+   "type": "rule",
+   "title": "The strategy: follow the change",
+   "hint": "Theme is a lesson, topic is a subject, summary is what happened.",
+   "steps": [
+    "1. Ask: what problem does the main character face, and how does he change by the end?",
+    "2. The theme is the lesson inside that change. Say it as a full sentence about life, like: Honesty matters even when it is hard.",
+    "3. Do not confuse theme with topic. Topic is one or two words, like friendship or a lost dog. Theme is the message about that topic.",
+    "4. Do not choose a summary. If the choice only retells events in order, it is not the theme.",
+    "5. Prove it: find one detail where the character lives the lesson. If no detail supports a choice, cross it out."
+   ]
+  },
+  {
+   "type": "example",
+   "title": "Worked example 1: finding the lesson",
+   "question": "Read the story. Then answer.\n\nEvery day, Mazen rushed his homework so he could play. His marks kept falling. One evening, his father sat with him and they made a list: homework first, then play. Mazen followed the list for two weeks. His marks rose, and he still had time to play every day.\n\nWhat is the theme of the story?",
+   "options": [
+    "Homework is the most important thing in life.",
+    "Planning your time helps you work and rest well.",
+    "Fathers should always sit with their sons at night.",
+    "Playing every day makes marks fall quickly."
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Step 1: The problem: rushing homework, falling marks. The change: Mazen plans, marks rise, play remains.",
+    "Step 2: Say the lesson as a sentence about life: planning time helps with work and rest.",
+    "Step 3: Homework is most important goes too far; the story keeps play in his day.",
+    "Step 4: Prove it with a detail: the list, homework first, then play, worked for two weeks."
+   ],
+   "explanation": {
+    "answer": "Planning your time helps you work and rest well.",
+    "evidence_or_rule": "The list lets Mazen finish homework, raise his marks, and still play daily.",
+    "distractor_note": "Homework above everything is too extreme; the story protects play time too.",
+    "strategy": "Match the theme to the character's change from start to end."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 1",
+   "hint": "Look at what the boy does after he feels afraid.",
+   "question": "Read the story. Then answer.\n\nSami was afraid to read aloud in class. His teacher let him practice one paragraph at home each night. After two weeks, Sami read a whole page in class without stopping. He still felt nervous, but he smiled when he finished.\n\nWhat is the theme of the story?",
+   "options": [
+    "Reading aloud is easy for every student in the whole class.",
+    "Teachers should never ask nervous students to read aloud in class.",
+    "Small practice steps can build courage.",
+    "Nervous students should stay silent and never read in class."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Small practice steps can build courage.",
+    "evidence_or_rule": "Nightly paragraph practice leads Sami to read a full page in class.",
+    "distractor_note": "Reading is not easy for Sami; he is still nervous at the end.",
+    "strategy": "Find the small repeated action that causes the change."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 2: theme or topic?",
+   "hint": "A theme is a full message. A topic is just a subject.",
+   "question": "Read the story. Then answer.\n\nTwo friends, Adam and Jad, built a model bridge for the science fair. Adam wanted to finish fast; Jad wanted to test every joint. They argued, then agreed to test the bridge together. It held the heaviest weight in class.\n\nWhich choice states a theme, not just a topic?",
+   "options": [
+    "Two friends build a model bridge together for the school science fair.",
+    "Working through disagreement can make a team stronger.",
+    "Model bridges must hold very heavy weights to win science prizes.",
+    "Adam and Jad are students who sit in the same classroom."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Working through disagreement can make a team stronger.",
+    "evidence_or_rule": "After arguing, the friends agree to test together and their bridge wins.",
+    "distractor_note": "Building a bridge names the subject; it teaches no lesson.",
+    "strategy": "Cross out choices that only name what the story is about."
+   }
+  },
+  {
+   "type": "example",
+   "title": "Worked example 2: the common trap",
+   "question": "Read the story. Then answer.\n\nWhen the class garden dried out, everyone blamed the hot sun. Only Nabil checked the hose and found it kinked, stopping the water. He straightened it, watered the beds, and the plants recovered within days.\n\nWhat is the theme of the story?",
+   "options": [
+    "Nabil checks the kinked hose and waters all the garden beds.",
+    "The hot sun is the main danger to gardens during the summer.",
+    "Looking for the real cause beats blaming.",
+    "Class gardens need plenty of water every single day to stay alive."
+   ],
+   "correct_index": 2,
+   "steps": [
+    "Step 1: The trap is the first choice. It is true, but it only retells what Nabil did. That is summary.",
+    "Step 2: The change: blame and waiting become checking and fixing.",
+    "Step 3: Say the lesson: finding the real cause beats blaming.",
+    "Step 4: Prove it: the kinked hose was the cause, and fixing it saved the plants."
+   ],
+   "explanation": {
+    "answer": "Looking for the real cause beats blaming.",
+    "evidence_or_rule": "While others blame the sun, Nabil finds and fixes the kinked hose.",
+    "distractor_note": "Checking the hose retells an event; a theme must state the lesson.",
+    "strategy": "True is not enough. A theme must teach something about life."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 3: practice level",
+   "hint": "Which detail shows the lesson being lived, not just the happy ending?",
+   "question": "Read the story. Then answer.\n\nKarim promised to help his neighbor carry boxes on Saturday, but his friends invited him to a match at the same time. Karim kept his promise first, then joined the match late. His neighbor thanked him, and his friends saved him a place.\n\nWhich detail best supports the theme that keeping promises builds trust?",
+   "options": [
+    "His friends invited Karim to play in a match on Saturday afternoon.",
+    "Karim helped his neighbor first.",
+    "The match was played later that afternoon at the school field.",
+    "The neighbor had several heavy boxes to carry that Saturday."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Karim helped his neighbor first.",
+    "evidence_or_rule": "Choosing the promise first, despite the match, shows promise-keeping in action.",
+    "distractor_note": "Carrying boxes is part of it, but the order shows the hard choice he made.",
+    "strategy": "For support questions, choose the detail where the character chooses the lesson."
+   }
+  },
+  {
+   "type": "practice-entry",
+   "title": "You are ready to practice",
+   "text": "In practice you will read short stories and choose the theme, find supporting details, and tell theme apart from topic and summary. Follow the character's change, say the lesson in a full sentence, then prove it with a detail.",
+   "button": "Start practice"
+  }
+ ]
+}

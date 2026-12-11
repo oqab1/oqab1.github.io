@@ -68,6 +68,16 @@
         .catch(function () { SP.bank.cache[skillId] = []; return []; });
     }
   };
+  SP.passages = {};
+  SP.passage = function (id) {
+    if (!id) return Promise.resolve(null);
+    if (SP.passages[id]) return Promise.resolve(SP.passages[id]);
+    return fetch(SP.ROOT + 'data/passages/' + id + '.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('no passage'); return r.json(); })
+      .then(function (p) { SP.passages[id] = p; return p; })
+      .catch(function () { return null; });
+  };
+
   SP.lesson = {
     load: function (skillId) {
       return fetch(SP.ROOT + 'data/lessons/' + skillId + '.json', { cache: 'no-store' })

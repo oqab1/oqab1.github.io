@@ -30,7 +30,7 @@
 <main class="mt-wrap">
   <section class="card">
     <h2>Skill map</h2>
-    <p>48 micro-skills in 8 units. The 24 marked <span class="star">★ open now</span> have their lessons and questions; the rest show as Coming soon until their content arrives.</p>
+    <p>48 micro-skills in 8 units. Skills with their lesson and questions are open now and marked <span class="star">★ open now</span>; the rest show as Coming soon until their content arrives.</p>
     <div id="mapUnits"></div>
   </section>
 </main>
@@ -57,11 +57,11 @@
   SP.load().then(function(){
     document.getElementById('mapUnits').innerHTML=SP.data.units.map(function(u){
       var list=SP.data.skills.filter(function(s){return s.unit===u.id;});
-      return '<h3 style="margin:1.1rem 0 .2rem;color:#0b2545">'+u.id+' · '+u.name+' <span class="sar2">'+u.ar+'</span></h3>'+
+      return '<h3 style="margin:1.1rem 0 .2rem;color:#0b2545">'+u.id+' · '+u.name+' </h3>'+
         '<div class="skills">'+list.map(function(s){
           var st=p.micro&&p.micro[s.id]||{meter:0,attempts:0,state:'new'};
           var lab=SP.meter.label(st.meter);
-          var inner='<div class="skn"><div class="skname">'+s.name+(s.starred?' <span class="star">★ open now</span>':'')+'</div><div class="skar">'+s.ar+'</div>'+
+          var inner='<div class="skn"><div class="skname">'+s.name+(s.ready?' <span class="star">★ open now</span>':'')+'</div>'+
             '<div class="skmeta">MAP skill '+s.map_skill+' · Bands '+s.bands+' · '+st.attempts+' answers</div></div>'+
             '<div class="meterwrap"><div class="meterlab"><span>'+lab.en+'</span><span>'+st.meter+'/100</span></div><div class="meter"><i style="width:'+st.meter+'%"></i></div></div>';
           return s.ready

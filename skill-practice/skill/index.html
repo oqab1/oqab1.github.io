@@ -63,7 +63,7 @@
   SP.load().then(function(){
     var s=SP.skill(id)||SP.data.skills[0];
     var st=SP.state(p,s.id); var lab=SP.meter.label(st.meter); var u=SP.unit(s.unit);
-    document.getElementById('head').innerHTML='<div class="tag">'+u.id+' · '+u.name+'</div><h2 style="margin:.5rem 0 .2rem">'+s.name+'</h2><p class="ar" style="margin:0">'+s.ar+'</p>';
+    document.getElementById('head').innerHTML='<div class="tag">'+u.id+' · '+u.name+'</div><h2 style="margin:.5rem 0 .2rem">'+s.name+'</h2>';
     document.getElementById('meter').innerHTML='<div><div class="num">'+st.meter+'</div><div class="lbl">Mastery Meter</div></div>'+
       '<div style="flex:1;min-width:12rem"><div class="meter"><i style="width:'+st.meter+'%"></i></div>'+
       '<div class="meterlab"><span>'+lab.en+'</span><span>60 Learning well · 80 Secure · 100 Mastered</span></div></div>';

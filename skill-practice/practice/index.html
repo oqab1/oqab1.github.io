@@ -57,7 +57,7 @@
   SP.load().then(function(){
     var s=SP.skill(id)||SP.data.skills[0];
     var st=SP.state(p,s.id);
-    screen.innerHTML='<section class="card"><h2>'+s.name+'</h2><p class="ar">'+s.ar+'</p>'+
+    screen.innerHTML='<section class="card"><h2>'+s.name+'</h2>'+
       '<div class="stat"><span>Mastery Meter</span><b>'+st.meter+'/100</b></div>'+
       '<div class="stat"><span>Answers so far</span><b>'+st.attempts+'</b></div>'+
       '<div class="row"><button type="button" class="big" id="go">Start 10 questions</button></div></section>';
@@ -72,11 +72,13 @@
   function render(){
     var it=S.plan[S.i].item; S.answered=false;S.retry=null;S.shownAt=Date.now();
     var st=SP.state(p,id);
+    SP.passage(it.passage_id).then(function(pas){
     screen.innerHTML='<section class="card"><div class="qbar"><span class="tag">Question '+(S.i+1)+' of '+S.plan.length+'</span>'+
       '<span class="tag band">Level '+(it.level||2)+'</span><span class="sp"></span><span class="muted small">Meter '+st.meter+'/100</span></div>'+
       '<div class="progress"><i style="width:'+Math.round(S.i/S.plan.length*100)+'%"></i></div>'+
-      '<div id="qbody"><p class="stem">'+MAP.esc(it.stem)+'</p>'+MAP.ui.options(it,{})+'</div><div id="fb"></div></section>';
+      '<div id="qbody">'+(pas?MAP.ui.passage(pas):'')+'<p class="stem">'+MAP.esc(it.stem)+'</p>'+MAP.ui.options(it,{})+'</div><div id="fb"></div></section>';
     document.querySelectorAll('.opt').forEach(function(b){ b.addEventListener('click',function(){ answer(parseInt(b.getAttribute('data-i'),10),false); }); });
+    });
   }
   function answer(chosen,isRetry){
     if(S.answered) return; S.answered=true;

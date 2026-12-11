@@ -70,7 +70,7 @@
       '<div class="stat"><span>Mastered (100)</span><b>'+mastered+'</b></div>'+
       '<div class="units">'+SP.data.units.map(function(u){var pct=SP.unitProgress(p,u.id);return '<a class="unit" href="/skill-practice/unit/?unit='+u.id+'"><span class="ring">'+SP.ring(pct)+'</span><div class="ut"><div class="un">'+u.id+'</div><div class="uname">'+u.name+'</div><div class="umeta">'+pct+'%</div></div></a>';}).join('')+'</div>';
     var due=SP.data.skills.filter(function(s){var st=p.micro&&p.micro[s.id]; return st&&st.due&&new Date(st.due)<=new Date();});
-    document.getElementById('due').innerHTML=due.length?due.map(function(s){return '<div class="stat"><span>'+s.name+'<span class="sar2">'+s.ar+'</span></span><b>Review</b></div>';}).join(''):'<p class="muted">Nothing due today.</p>';
+    document.getElementById('due').innerHTML=due.length?due.map(function(s){return '<div class="stat"><span>'+s.name+'</span><b>Review</b></div>';}).join(''):'<p class="muted">Nothing due today.</p>';
   });
 })();
 </script>
