@@ -44,7 +44,11 @@ USER_AGENT = "Mozilla/5.0 (compatible; oqab-seo-check/1.0; +https://oqab1.github
 
 
 def site_url(prefix, filename):
-    return ORIGIN + prefix + ("" if filename == "index.html" else filename)
+    if filename == "index.html":
+        return ORIGIN + prefix
+    if filename.endswith("/index.html"):
+        return ORIGIN + prefix + filename[: -len("index.html")]
+    return ORIGIN + prefix + filename
 
 
 def public_pages():
@@ -53,18 +57,27 @@ def public_pages():
         if not os.path.isdir(directory):
             print("warning: %s is not checked out, skipping it" % directory)
             continue
-        names = sorted(os.listdir(directory))
-        if "index.html" in names:  # the home page of each site comes first
-            names.remove("index.html")
-            names.insert(0, "index.html")
-        for name in names:
-            if not name.endswith(".html") or name in SKIP_FILES:
-                continue
-            html = open(os.path.join(directory, name), encoding="utf-8", errors="replace").read()
-            if NOINDEX.search(html):
-                print("skipping noindex page: %s" % name)
-                continue
-            pages.append(site_url(prefix, name))
+        found = []
+        for root, dirs, files in os.walk(directory):
+            # never walk into the other repositories or VCS folders
+            dirs[:] = sorted(d for d in dirs if d not in (".git", "_other", "node_modules"))
+            for name in sorted(files):
+                if not name.endswith(".html") or name in SKIP_FILES:
+                    continue
+                full = os.path.join(root, name)
+                rel = os.path.relpath(full, directory).replace(os.sep, "/")
+                html = open(full, encoding="utf-8", errors="replace").read()
+                if NOINDEX.search(html):
+                    print("skipping noindex page: %s" % rel)
+                    continue
+                found.append(rel)
+        # the home page of each site comes first, then alphabetical
+        found.sort(key=lambda rel: (rel.count("/"), rel))
+        if "index.html" in found:
+            found.remove("index.html")
+            found.insert(0, "index.html")
+        for rel in found:
+            pages.append(site_url(prefix, rel))
     return pages
 
 
