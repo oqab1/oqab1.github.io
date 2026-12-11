@@ -217,3 +217,21 @@ Built-in sets: G7 Comparatives & Superlatives (ADVANCED 1, 2), G7 Reality TV and
 - **A reading set says so.** A set that tests a textbook text carries a note on its setup screen naming
   the text and summarising it, so a class can play without the book in hand.
 - **The Team Game follows the unit.** The board opens on the unit the student has selected in the app.
+
+## 14. Student PIN in the vocabulary app (11 December 2026)
+
+- **Sign-in order.** Class and S number, then a 4-digit PIN. The app signs the student's own account in
+  first, because the class roster is not readable to anonymous visitors, then checks the roster and the
+  class, then asks for the PIN. The record opens only after the PIN is accepted.
+- **First sign-in.** The student chooses a 4-digit PIN and types it twice. Every later sign-in asks for it.
+- **Wrong PIN.** The record does not open. After five wrong tries on one device the app makes the student
+  wait, and the wait doubles each further miss (30 seconds, then 60, up to 5 minutes). There is no
+  permanent lockout; clearing it is a reload after the wait.
+- **Where the PIN lives.** One document per student in the `pins` collection:
+  `{sid, pin, version, updatedAt, by, reset}`. Readable by that student and the teacher only, written by
+  that student or the teacher, and `version` goes up by one on every change.
+- **Teacher side.** The cloud teacher panel has a PIN column and a Change button on each row. Type a new
+  4-digit PIN, or leave the box empty to reset it so the student chooses a new one. The student is told at
+  their next sign-in that the PIN was changed or reset.
+- **Honest limit.** A PIN stops a classmate who only knows an S number. It is not real authentication:
+  the student account's email and password are both derived from the S number in the page source.
