@@ -60,7 +60,7 @@
       return '<h3 style="margin:1.1rem 0 .2rem;color:#0b2545">'+u.id+' · '+u.name+' </h3>'+
         '<div class="skills">'+list.map(function(s){
           var st=p.micro&&p.micro[s.id]||{meter:0,attempts:0,state:'new'};
-          var lab=SP.meter.label(st.meter);
+          var lab=SP.meter.label(st.meter,st.attempts);
           var inner='<div class="skn"><div class="skname">'+s.name+(s.ready?' <span class="star">★ open now</span>':'')+'</div>'+
             '<div class="skmeta">MAP '+s.map_skill+' · Bands '+s.bands+(s.ready?' · '+st.attempts+' answers':'')+'</div></div>';
           var meter='<div class="meterwrap"><div class="meterlab"><span>'+lab.en+'</span><span>'+st.meter+'/100</span></div><div class="meter"><i style="width:'+st.meter+'%"></i></div></div>';

@@ -56,7 +56,7 @@
     document.getElementById('unitHead').innerHTML='<h2>'+u.id+' · '+u.name+'</h2><p class="muted small">Feeds MAP skill '+u.map_skill+'.</p>';
     document.getElementById('unitSkills').innerHTML='<div class="skills">'+SP.data.skills.filter(function(s){return s.unit===u.id;}).map(function(s){
       var st=p.micro&&p.micro[s.id]||{meter:0,attempts:0};
-      var lab=SP.meter.label(st.meter);
+      var lab=SP.meter.label(st.meter,st.attempts);
       var inner='<div class="skn"><div class="skname">'+s.name+(s.starred?' <span class="star">★</span>':'')+'</div>'+
         '<div class="skmeta">Bands '+s.bands+(s.ready?' · '+st.attempts+' answers':'')+'</div></div>';
       var meter='<div class="meterwrap"><div class="meterlab"><span>'+lab.en+'</span><span>'+st.meter+'/100</span></div><div class="meter"><i style="width:'+st.meter+'%"></i></div></div>';

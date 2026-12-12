@@ -62,7 +62,7 @@
   var id=new URLSearchParams(location.search).get('skill');
   SP.load().then(function(){
     var s=SP.skill(id)||SP.data.skills[0];
-    var st=SP.state(p,s.id); var lab=SP.meter.label(st.meter); var u=SP.unit(s.unit);
+    var st=SP.state(p,s.id); var lab=SP.meter.label(st.meter,st.attempts); var u=SP.unit(s.unit);
     document.getElementById('head').innerHTML='<div class="tag">'+u.id+' · '+u.name+'</div><h2 style="margin:.5rem 0 .2rem">'+s.name+'</h2>';
     document.getElementById('meter').innerHTML='<div><div class="num">'+st.meter+'</div><div class="lbl">Mastery Meter</div></div>'+
       '<div class="metercol"><div class="meter"><i style="width:'+st.meter+'%"></i></div>'+

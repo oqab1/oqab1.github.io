@@ -78,6 +78,7 @@
       '<div class="progress"><i style="width:'+Math.round(S.i/S.plan.length*100)+'%"></i></div>'+
       '<div id="qbody">'+(pas?MAP.ui.passage(pas):'')+'<p class="stem">'+MAP.esc(it.stem)+'</p>'+MAP.ui.options(it,{})+'</div><div id="fb"></div></section>';
     document.querySelectorAll('.opt').forEach(function(b){ b.addEventListener('click',function(){ answer(parseInt(b.getAttribute('data-i'),10),false); }); });
+    passageCue();
     });
   }
   function answer(chosen,isRetry){
@@ -85,7 +86,7 @@
     var it=isRetry?S.retry:S.plan[S.i].item;
     var correct=chosen===it.correct_index;
     var st=SP.state(p,id);
-    SP.meter.record(st,correct,it.level||2);
+    SP.meter.record(st,correct,it.level||2,{retry:isRetry});
     if(!isRetry) S.answers.push({item:it,correct:correct});
     SP.save(p);
     document.querySelector('.opts').outerHTML=MAP.ui.options(it,{reveal:true,chosen:chosen,disabled:true});
@@ -101,21 +102,51 @@
       var other=S.plan.filter(function(x){return x.item.id!==it.id && x.item.id!==(S.retry&&S.retry.id);})[0];
       if(!other){ r.outerHTML='<span class="small muted">No similar question yet.</span>'; return; }
       S.retry=other.item; S.answered=false; S.shownAt=Date.now();
-      document.getElementById('qbody').innerHTML='<div class="notice"><b>Similar question.</b> Same skill, new wording.</div><p class="stem">'+MAP.esc(S.retry.stem)+'</p>'+MAP.ui.options(S.retry,{});
-      document.getElementById('fb').innerHTML='';
-      document.querySelectorAll('.opt').forEach(function(b){ b.addEventListener('click',function(){ answer(parseInt(b.getAttribute('data-i'),10),true); }); });
+      SP.passage(S.retry.passage_id).then(function(pas){
+        document.getElementById('qbody').innerHTML='<div class="notice"><b>Similar question.</b> Same skill, new wording.</div>'+(pas?MAP.ui.passage(pas):'')+'<p class="stem">'+MAP.esc(S.retry.stem)+'</p>'+MAP.ui.options(S.retry,{});
+        document.getElementById('fb').innerHTML='';
+        document.querySelectorAll('.opt').forEach(function(b){ b.addEventListener('click',function(){ answer(parseInt(b.getAttribute('data-i'),10),true); }); });
+        passageCue();
+      });
     });
   }
   function summary(){
     var st=SP.state(p,id);
+    var sk=SP.skill(id)||{name:id};
     var correct=S.answers.filter(function(a){return a.correct;}).length;
+    var missed=S.answers.filter(function(a){return !a.correct;});
+    var review=missed.length
+      ? '<section class="card"><h2>Review these</h2><p class="muted small">The questions you missed, with the right answer and the rule.</p>'+
+        '<ul class="missed">'+missed.map(function(a){
+          var it=a.item, ex=it.explanation||{};
+          return '<li><div class="mq">'+MAP.esc(it.stem)+'</div>'+
+            '<div class="ma"><b>Correct:</b> '+MAP.esc(it.options[it.correct_index])+'</div>'+
+            (ex.evidence_or_rule?'<div class="mr">'+MAP.esc(ex.evidence_or_rule)+'</div>':'')+'</li>';
+        }).join('')+'</ul>'+
+        '<p class="small"><a href="/skill-practice/lesson/?skill='+id+'">Open the lesson for this skill</a></p></section>'
+      : '<section class="card"><h2>Review</h2><p>No missed questions in this session. Good work.</p></section>';
     screen.innerHTML='<section class="card"><h2>Session done</h2>'+
+      '<p class="skillname">'+MAP.esc(sk.name)+'</p>'+
       '<div class="stat"><span>Correct first try</span><b>'+correct+' of '+S.answers.length+'</b></div>'+
-      '<div class="stat"><span>Mastery Meter</span><b>'+st.meter+'/100 ('+SP.meter.label(st.meter).en+')</b></div>'+
+      '<div class="stat"><span>Mastery Meter</span><b>'+st.meter+'/100 ('+SP.meter.label(st.meter,st.attempts).en+')</b></div>'+
       '<div class="stat"><span>Next review</span><b>'+(st.due?MAP.fmtDate(st.due):'—')+'</b></div>'+
       '<p class="muted small">80 is a good stopping point. 100 needs a correct check a day or more later.</p>'+
       '<div class="row"><a class="btn" href="/skill-practice/practice/?skill='+id+'">Practice again</a>'+
-      '<a href="/skill-practice/map/"><button type="button" class="ghost">Skill map</button></a></div></section>';
+      '<a class="btn ghost" href="/skill-practice/lesson/?skill='+id+'">Lesson</a>'+
+      '<a class="btn ghost" href="/skill-practice/map/">Skill map</a></div></section>'+review;
+  }
+
+  /* if the passage is tall enough to push the question off screen, say so */
+  function passageCue(){
+    var pas=document.querySelector('.passage'), stem=document.querySelector('.stem');
+    if(!pas||!stem||pas.querySelector('.pas-cue')) return;
+    var top=stem.getBoundingClientRect().top+window.pageYOffset;
+    if(top>window.innerHeight-40){
+      var cue=document.createElement('p');
+      cue.className='pas-cue';
+      cue.innerHTML='Question below <span aria-hidden="true">&darr;</span>';
+      pas.appendChild(cue);
+    }
   }
 })();
 </script>

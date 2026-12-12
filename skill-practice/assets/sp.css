@@ -70,3 +70,15 @@ a.btn:hover{filter:brightness(.95)}
   .meterbig .metercol{margin-top:.55rem}
   .meterbig .meterlab{flex-wrap:wrap;gap:.15rem .5rem}
 }
+/* the question line is the question: keep it visually separate from any paragraph above it */
+.mt-wrap .stem{font-weight:700;color:var(--navy)}
+.passage .pas-cue{position:sticky;bottom:.55rem;margin:.8rem 0 0;padding:.5rem .7rem;border-radius:.45rem;
+  background:#f6ecd2;border:1px solid #dcc99a;font-weight:700;color:#3a2f86;font-size:.96rem;text-align:center;
+  box-shadow:0 2px 8px rgba(0,0,0,.14)}
+.skillname{margin:-.2rem 0 .7rem;font-weight:700;color:var(--muted);font-size:1rem}
+.missed{list-style:none;margin:.6rem 0 0;padding:0}
+.missed li{border-top:1px solid #e6dfd1;padding:.7rem 0}
+.missed li:first-child{border-top:0;padding-top:.2rem}
+.missed .mq{font-weight:700;color:var(--navy);line-height:1.5}
+.missed .ma{margin-top:.3rem;font-size:.98rem}
+.missed .mr{margin-top:.25rem;font-size:.95rem;color:var(--muted);line-height:1.55}

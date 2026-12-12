@@ -63,7 +63,7 @@
       '<div class="stat"><span>MAP review due</span><b>'+MAP.review.dueCount(p)+'</b></div>'+
       '<p><a href="/map-training/skills/">Open the MAP skill map &rarr;</a></p>';
     var secure=0,mastered=0,started=0;
-    SP.data.skills.forEach(function(s){var st=p.micro&&p.micro[s.id]; if(st){ if(st.meter>0)started++; if(st.meter>=80&&st.meter<100)secure++; if(st.meter>=100)mastered++;}});
+    SP.data.skills.forEach(function(s){var st=p.micro&&p.micro[s.id]; if(st){ if(st.attempts>0)started++; if(st.meter>=80&&st.meter<100)secure++; if(st.meter>=100)mastered++;}});
     document.getElementById('spBlock').innerHTML=
       '<div class="stat"><span>Skills started</span><b>'+started+' of 48</b></div>'+
       '<div class="stat"><span>Secure (80+)</span><b>'+secure+'</b></div>'+

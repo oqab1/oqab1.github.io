@@ -29,16 +29,19 @@
 
   SP.meter = {
     MILESTONES: [60, 80, 100],
-    label: function (m) {
+    label: function (m, attempts) {
       if (m >= 100) return { en: 'Mastered', cls: 'ok' };
       if (m >= 80) return { en: 'Secure', cls: 'ok' };
       if (m >= 60) return { en: 'Learning well', cls: 'warn' };
       if (m > 0) return { en: 'Learning', cls: 'warn' };
+      if (attempts > 0) return { en: 'Started', cls: 'new' };
       return { en: 'Not started', cls: 'new' };
     },
     /* a miss never costs more than a correct answer gains, and never breaks a locked milestone */
-    record: function (st, correct, level) {
+    record: function (st, correct, level, opts) {
       level = level || 2;
+      opts = opts || {};
+      var wasMastered = st.state === 'mastered';
       var gain = [4, 6, 8][level - 1] || 6;
       var loss = Math.min(gain, [2, 3, 4][level - 1] || 3);
       st.attempts++; if (correct) st.correct++;
@@ -54,6 +57,15 @@
       if (st.state !== 'mastered') st.state = st.meter >= 80 ? 'secure' : st.meter >= 60 ? 'learning-well' : st.meter > 0 ? 'learning' : 'new';
       st.last = new Date().toISOString();
       if (!correct) { st.due = new Date(Date.now() + 86400000).toISOString(); }
+      if (opts.retry) {
+        /* a retry counts and earns normal credit, but a retry alone never completes mastery:
+           mastery still needs a correct check a day or more after reaching 95. */
+        if (st.meter >= 100) st.meter = 99;
+        if (!wasMastered) {
+          st.state = st.meter >= 80 ? 'secure' : st.meter >= 60 ? 'learning-well' : st.meter > 0 ? 'learning' : 'new';
+          st.masteredAt = null;
+        }
+      }
       return st;
     }
   };
