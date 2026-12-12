@@ -81,11 +81,8 @@ footer a{color:var(--green)}
   </div>
 </header>
 <main class="wrap" id="app" aria-live="polite"></main>
-<footer>
-  <p>Created by <b>Mr. Ahmed Oqab</b></p>
-  <p><a href="/privacy/" id="privacyLink">إشعار الخصوصية</a></p>
-  <span class="ver" style="display:block;font-size:.72rem;letter-spacing:.05em;margin-top:.3rem;opacity:.8">v0.1 &middot; 12 Dec 2026</span>
-</footer>
+<div data-oqfooter></div>
+<script src="/shared/footer.js"></script>
 <script src="/shared/firebase-config.js"></script>
 <script src="/shared/account.js"></script>
 <script>
@@ -101,7 +98,7 @@ footer a{color:var(--green)}
     M.lang(l);
     document.documentElement.lang=l; document.documentElement.dir=(l==='ar'?'rtl':'ltr');
     document.getElementById('pageTitle').textContent=(l==='ar'?'حساب الطالب':'Student account');
-    document.getElementById('privacyLink').textContent=M.t('privacy');
+    var pl=document.getElementById('privacyLink'); if(pl) pl.textContent=M.t('privacy');
     Array.prototype.forEach.call(document.querySelectorAll('.langswitch button'),function(b){
       b.setAttribute('aria-pressed',b.getAttribute('data-lang')===l?'true':'false');
     });
