@@ -120,11 +120,14 @@
     location.reload();
   });
 
-  if (window.OQAccount && OQAccount.ready) {
-    OQAccount.ready().then(startPage).catch(startPage);
-  } else {
-    startPage();
+  // the account module is loaded at the end of the body, so wait for it before
+  // deciding which identity's saved state this page may read
+  function bootPage() {
+    if (window.OQAccount && OQAccount.ready) OQAccount.ready().then(startPage).catch(startPage);
+    else startPage();
   }
+  if (document.readyState === 'complete') bootPage();
+  else window.addEventListener('load', bootPage, { once: true });
 
   function setup() {
     var chips = [['reading', 'Reading'], ['language', 'Language Usage'], ['mixed', 'Mixed']];
