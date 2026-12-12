@@ -66,6 +66,13 @@
   G.load().then(function(){ return G.lessonPack.load(id); }).then(function(l){
     L=l;
     var meta=G.lesson(id); META=meta;
+    if(!meta){
+      document.title='Lesson not found | Oqab Grammar – Grade 7';
+      document.getElementById('lesson').innerHTML='<section class="card"><h2>Lesson not found</h2>'+
+        '<p>There is no lesson with this address. The address may be mistyped or copied from somewhere else.</p>'+
+        '<p><a href="/grammar-grade-7/#units">See all 15 units</a></p></section>';
+      return;
+    }
     if(!L){ document.getElementById('lesson').innerHTML='<section class="card"><h2>Lesson coming soon</h2><p>This lesson has not arrived yet.</p><p><a href="/grammar-grade-7/#units">Back to the units</a></p></section>'; return; }
     document.title=((meta&&meta.name)||'Lesson')+' | Oqab Grammar – Grade 7';
     focusMode(true,(meta&&meta.short)||(meta&&meta.name)||'Grammar');
