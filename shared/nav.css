@@ -173,3 +173,10 @@ html.dark .oqfoot-ver,html[data-theme=dark] .oqfoot-ver{opacity:1;color:#f6f2ea}
 .oqfoot-word .oqbrand-e{color:#86610f}
 .oqfoot-credit,.oqfoot-ver{color:#4f4738}
 .oqfoot-ver{opacity:1}
+
+/* ---- the footer follows the navy surface on the Practice app's game screens ---- */
+body.play .oqfoot,body.mode-bg .oqfoot{color:#d9d3c6}
+body.play .oqfoot-word,body.mode-bg .oqfoot-word{color:#f6f2ea}
+body.play .oqfoot-word .oqbrand-e,body.mode-bg .oqfoot-word .oqbrand-e{color:#e6c46a}
+body.play .oqfoot-credit,body.play .oqfoot-ver,body.mode-bg .oqfoot-credit,body.mode-bg .oqfoot-ver{color:#f6f2ea;opacity:1}
+body.play .oqfoot a,body.mode-bg .oqfoot a{color:#9fd8bd}
