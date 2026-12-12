@@ -73,6 +73,23 @@
   }
   function touch() { try { localStorage.setItem(IDLE_KEY, String(Date.now())); } catch (e) {} }
 
+  // Read the teacher document, retrying a failed read. A read that never gets an
+  // answer is a network problem, not a refusal, so it reports ok:false and the
+  // caller keeps the session instead of signing the account out.
+  function readTeacherDoc(uid, attempt) {
+    var tries = attempt || 0;
+    return db.collection('teachers').doc(uid).get().then(function (d) {
+      var v = d.exists ? d.data() : null;
+      return { ok: true, active: !!(v && v.active), name: (v && v.name) || '' };
+    }).catch(function (err) {
+      if (tries < 2) {
+        return new Promise(function (res) { setTimeout(res, 400 * (tries + 1)); })
+          .then(function () { return readTeacherDoc(uid, tries + 1); });
+      }
+      return { ok: false, error: err };
+    });
+  }
+
   function refresh(user) {
     if (!user) {
       state = { signedIn: false, isTeacher: false, email: '', uid: '', name: '', ready: true, error: '' };
@@ -80,14 +97,21 @@
       return Promise.resolve(state);
     }
     state.signedIn = true; state.email = user.email || ''; state.uid = user.uid;
-    return user.getIdTokenResult().then(function (tok) {
-      var claim = !!(tok && tok.claims && tok.claims.teacher === true);
-      if (claim) return { active: true, name: 'Teacher' };
-      return db.collection('teachers').doc(user.uid).get().then(function (d) {
-        var v = d.exists ? d.data() : null;
-        return { active: !!(v && v.active), name: (v && v.name) || '' };
-      }).catch(function () { return { active: false, name: '' }; });
+    var claim = user.getIdTokenResult().then(function (tok) {
+      return !!(tok && tok.claims && tok.claims.teacher === true);
+    }).catch(function () { return false; });
+    return claim.then(function (isClaimed) {
+      if (isClaimed) return { ok: true, active: true, name: 'Teacher' };
+      return readTeacherDoc(user.uid, 0);
     }).then(function (res) {
+      if (!res.ok) {
+        state.isTeacher = false;
+        state.name = '';
+        state.ready = true;
+        state.error = 'Could not check your teacher access just now. Check your connection and try again.';
+        emit();
+        return state;
+      }
       state.isTeacher = !!res.active;
       state.name = res.name || '';
       state.ready = true;
@@ -132,7 +156,7 @@
     }).then(function (cred) {
       return refresh(cred.user);
     }).then(function (s) {
-      if (!s.isTeacher) throw new Error('This account is not a teacher on this site.');
+      if (!s.isTeacher) throw new Error(s.error || 'This account is not a teacher on this site.');
       touch();
       return s;
     });
