@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l37-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 37,
+   "type": "mcq",
+   "shape": "choose-affirmative",
+   "stem": "I didn't see ___ at the park.",
+   "options": [
+    "anyone",
+    "nobody",
+    "no one",
+    "nothing"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "anyone",
+    "evidence_or_rule": "Didn't is already negative, so use the affirmative anyone.",
+    "distractor_note": "Nobody, no one, and nothing add a second negative.",
+    "strategy": "Count the negatives: only one is needed."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l37-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 37,
+   "type": "mcq",
+   "shape": "choose-affirmative",
+   "stem": "He can't find his keys ___.",
+   "options": [
+    "nowhere else",
+    "anywhere",
+    "nothing",
+    "nobody"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "anywhere",
+    "evidence_or_rule": "Can't is negative, so anywhere is the affirmative choice.",
+    "distractor_note": "Nowhere would create a double negative.",
+    "strategy": "Pair can't with anywhere."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l37-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 37,
+   "type": "mcq",
+   "shape": "choose-affirmative",
+   "stem": "No one ___ wants to miss the school trip.",
+   "options": [
+    "never",
+    "nothing",
+    "ever",
+    "nowhere"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "ever",
+    "evidence_or_rule": "No one is negative, so use the affirmative ever.",
+    "distractor_note": "Never would create a double negative.",
+    "strategy": "One negative word is enough."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l37-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 37,
+   "type": "mcq",
+   "shape": "choose-affirmative",
+   "stem": "Don't bring ___ food into the library.",
+   "options": [
+    "no",
+    "none",
+    "nothing",
+    "any"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "any",
+    "evidence_or_rule": "Don't is negative, so use the affirmative any.",
+    "distractor_note": "No, none, and nothing add another negative.",
+    "strategy": "After don't, choose any."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l37-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 37,
+   "type": "mcq",
+   "shape": "fix-double-negative",
+   "stem": "Which sentence correctly fixes 'I didn't do nothing'?",
+   "options": [
+    "I didn't do nothing at all today.",
+    "I didn't never do anything today.",
+    "I did not do nothing at all.",
+    "I didn't do anything."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "I didn't do anything.",
+    "evidence_or_rule": "Didn't stays negative and anything is affirmative.",
+    "distractor_note": "The other choices keep two negative words.",
+    "strategy": "Remove or replace one negative."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l37-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 37,
+   "type": "mcq",
+   "shape": "fix-double-negative",
+   "stem": "Which sentence correctly fixes 'Nobody can't help today'?",
+   "options": [
+    "Nobody can't help anyone today.",
+    "Nobody never can help today.",
+    "Nobody can help today.",
+    "No one can't help us today."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Nobody can help today.",
+    "evidence_or_rule": "Nobody is the one negative; can is affirmative.",
+    "distractor_note": "Can't and never add a second negative.",
+    "strategy": "Keep only nobody as the negative."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l37-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 37,
+   "type": "mcq",
+   "shape": "fix-double-negative",
+   "stem": "Which sentence correctly fixes 'He hardly never misses practice'?",
+   "options": [
+    "He hardly never misses any practice.",
+    "He hardly ever misses practice.",
+    "He doesn't hardly ever miss practice.",
+    "He never hardly misses any practice."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "He hardly ever misses practice.",
+    "evidence_or_rule": "Hardly is negative, so pair it with ever.",
+    "distractor_note": "Never and doesn't add another negative.",
+    "strategy": "Hardly goes with ever."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l37-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 37,
+   "type": "mcq",
+   "shape": "fix-double-negative",
+   "stem": "Which sentence correctly fixes 'We don't need no help'?",
+   "options": [
+    "We don't need any help.",
+    "We don't need no help at all today.",
+    "We don't never need any help.",
+    "We need no any help from anyone."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "We don't need any help.",
+    "evidence_or_rule": "Don't is negative and any is affirmative.",
+    "distractor_note": "No and never create double negatives.",
+    "strategy": "Replace no with any."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l37-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 37,
+   "type": "mcq",
+   "shape": "identify-negative",
+   "stem": "Which word is negative in 'Nobody answered the question in class'?",
+   "options": [
+    "answered",
+    "Nobody",
+    "question",
+    "in class today"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Nobody",
+    "evidence_or_rule": "Nobody expresses the idea of no.",
+    "distractor_note": "The other words do not express a negative idea.",
+    "strategy": "Look for a no-word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l37-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 37,
+   "type": "mcq",
+   "shape": "identify-negative",
+   "stem": "Which word is affirmative?",
+   "options": [
+    "nobody",
+    "nothing",
+    "nowhere",
+    "anybody"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "anybody",
+    "evidence_or_rule": "Anybody is an affirmative opposite of nobody.",
+    "distractor_note": "Nobody, nothing, and nowhere are negative.",
+    "strategy": "Affirmative words show the idea of yes."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l37-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 37,
+   "type": "mcq",
+   "shape": "identify-negative",
+   "stem": "Which sentence has a double negative?",
+   "options": [
+    "He can't find nothing in his bag.",
+    "He can't find anything in his bag.",
+    "He found nothing in his school bag.",
+    "He can find something in his bag."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "He can't find nothing in his bag.",
+    "evidence_or_rule": "Can't and nothing are two negatives together.",
+    "distractor_note": "The other sentences have at most one negative.",
+    "strategy": "Count the negative words."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l37-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 37,
+   "type": "mcq",
+   "shape": "identify-negative",
+   "stem": "In the contraction can't, which word gives the negative meaning?",
+   "options": [
+    "can only",
+    "the apostrophe mark",
+    "not",
+    "the final letter t"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "not",
+    "evidence_or_rule": "Can't is can + not, and not is the negative word.",
+    "distractor_note": "Can alone is affirmative; punctuation has no meaning.",
+    "strategy": "Expand the contraction."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l37-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 37,
+   "type": "mcq",
+   "shape": "contraction",
+   "stem": "What is the contraction for 'is not'?",
+   "options": [
+    "is'nt",
+    "isnt'",
+    "isn't",
+    "is not'"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "isn't",
+    "evidence_or_rule": "Is + not becomes isn't, with the apostrophe for the missing o.",
+    "distractor_note": "The apostrophe must replace the missing letter in not.",
+    "strategy": "Check where the letter is missing."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l37-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 37,
+   "type": "mcq",
+   "shape": "contraction",
+   "stem": "What is the contraction for 'will not'?",
+   "options": [
+    "won't",
+    "willn't",
+    "wont'",
+    "will'nt"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "won't",
+    "evidence_or_rule": "Will + not has the special contraction won't.",
+    "distractor_note": "Willn't is not the standard contraction.",
+    "strategy": "Remember won't as a special form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l37-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 37,
+   "type": "mcq",
+   "shape": "contraction",
+   "stem": "What is the contraction for 'can not'?",
+   "options": [
+    "cannot'",
+    "can'nt",
+    "cant'",
+    "can't"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "can't",
+    "evidence_or_rule": "Can + not becomes can't.",
+    "distractor_note": "The apostrophe replaces the missing letters of not.",
+    "strategy": "Expand and check the spelling."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l37-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 37,
+   "type": "mcq",
+   "shape": "contraction",
+   "stem": "What is the contraction for 'do not'?",
+   "options": [
+    "do'nt",
+    "don't",
+    "dont'",
+    "does'nt"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "don't",
+    "evidence_or_rule": "Do + not becomes don't.",
+    "distractor_note": "The apostrophe replaces the o in not.",
+    "strategy": "Check the apostrophe position."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l37-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 37,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is correct?",
+   "options": [
+    "I can't find it nowhere in the room.",
+    "I cannot find it nowhere at all.",
+    "I can't never find it anywhere.",
+    "I can't find it anywhere."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "I can't find it anywhere.",
+    "evidence_or_rule": "Can't is the only negative and anywhere is affirmative.",
+    "distractor_note": "Nowhere and never add second negatives.",
+    "strategy": "Count to one negative only."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l37-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 37,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is correct?",
+   "options": [
+    "Nobody didn't see anything wrong today.",
+    "Nobody saw anything wrong.",
+    "Nobody saw nothing wrong at all.",
+    "No one didn't see anything wrong."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Nobody saw anything wrong.",
+    "evidence_or_rule": "Nobody is negative and anything is affirmative.",
+    "distractor_note": "Didn't and nothing create double negatives.",
+    "strategy": "Keep one negative word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l37-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 37,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is correct?",
+   "options": [
+    "He hardly never makes any mistakes.",
+    "He doesn't hardly ever make mistakes.",
+    "He hardly ever makes mistakes.",
+    "He never hardly makes any mistakes."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "He hardly ever makes mistakes.",
+    "evidence_or_rule": "Hardly pairs with the affirmative ever.",
+    "distractor_note": "Never and doesn't add another negative.",
+    "strategy": "Hardly is already negative."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l37-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 37,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is correct?",
+   "options": [
+    "We shouldn't ever skip checking our work.",
+    "We shouldn't never skip checking our work.",
+    "We shouldn't skip nothing in our work.",
+    "We should never not check our work."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "We shouldn't ever skip checking our work.",
+    "evidence_or_rule": "Shouldn't is negative and ever is affirmative.",
+    "distractor_note": "Never, nothing, and not add second negatives.",
+    "strategy": "One negative carries the meaning."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

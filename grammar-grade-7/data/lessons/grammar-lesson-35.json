@@ -1,0 +1,154 @@
+{
+ "id": "grammar-lesson-35",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 5",
+ "lesson_number": 35,
+ "title": "Adverbs: Comparative and Superlative",
+ "book_page": 131,
+ "estimated_minutes": 5,
+ "goal_en": "I can use comparative and superlative adverbs to compare two actions or more than two actions.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your Goal",
+   "text": "I can use comparative and superlative adverbs to compare two actions or more than two actions.",
+   "goal_en": "I can use comparative and superlative adverbs to compare two actions or more than two actions."
+  },
+  {
+   "type": "rule",
+   "title": "The Rule",
+   "text": "The comparative form of an adverb compares two actions; the superlative compares more than two. Short adverbs use -er and -est. Long adverbs use more and most. Irregular forms include well-better-best, badly-worse-worst, little-less-least, far (distance) farther-farthest, and far (degree) further-furthest. Less and least form the negative comparative and superlative. Never use more, most, less, or least before an adverb already ending in -er or -est.",
+   "steps": [
+    "Count what is compared: two means comparative; more than two means superlative.",
+    "Check whether the adverb is short, long, or irregular.",
+    "Use -er/-est, more/most, or the irregular form.",
+    "Use less/least for the negative form, with no double comparison."
+   ],
+   "hint": "Two or more than two? Short, long, or irregular?"
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 1",
+   "question": "Omar ran ___ than Ali in the race. (fast)",
+   "options": [
+    "fastest",
+    "faster",
+    "more fast",
+    "fast"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Than shows two runners are compared.",
+    "Fast is short, so add -er.",
+    "The comparative is faster."
+   ],
+   "explanation": {
+    "answer": "faster",
+    "evidence_or_rule": "Fast is a short adverb, so its comparative is faster, used for two runners.",
+    "distractor_note": "Fastest is for more than two; more fast and plain fast are incorrect here.",
+    "strategy": "Than signals a comparison of two."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 2",
+   "question": "Of the three boys, Sami spoke ___. (quietly)",
+   "options": [
+    "most quietly",
+    "more quietly",
+    "quietliest",
+    "quietly"
+   ],
+   "correct_index": 0,
+   "steps": [
+    "Three boys are compared, so use the superlative.",
+    "Quietly is long, so use most.",
+    "The superlative is most quietly."
+   ],
+   "explanation": {
+    "answer": "most quietly",
+    "evidence_or_rule": "Quietly is a long adverb, so its superlative is most quietly, used for three boys.",
+    "distractor_note": "More quietly compares two; quietliest is not a correct form.",
+    "strategy": "Of the three signals the superlative."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 1",
+   "question": "He played ___ today than yesterday. (well)",
+   "options": [
+    "best",
+    "more well",
+    "better",
+    "weller"
+   ],
+   "correct_index": 2,
+   "hint": "Well does not take -er or more.",
+   "explanation": {
+    "answer": "better",
+    "evidence_or_rule": "Well is irregular: well, better, best. Than requires the comparative better.",
+    "distractor_note": "Best is the superlative; more well and weller are incorrect.",
+    "strategy": "Remember the irregular set for well."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 2",
+   "question": "Of the four runners, who arrived ___? (early)",
+   "options": [
+    "earliest",
+    "earlier",
+    "most early",
+    "early"
+   ],
+   "correct_index": 0,
+   "hint": "Four runners are compared.",
+   "explanation": {
+    "answer": "earliest",
+    "evidence_or_rule": "Early is a short adverb, so its superlative is earliest for four runners.",
+    "distractor_note": "Earlier compares two; most early is incorrect for this short adverb.",
+    "strategy": "More than two means superlative."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 3",
+   "question": "He answered ___ eagerly than Omar. (negative comparative of eagerly)",
+   "options": [
+    "least eagerly",
+    "less eagerly",
+    "more eagerly",
+    "eagerlyer"
+   ],
+   "correct_index": 1,
+   "hint": "Negative comparative, comparing two boys.",
+   "explanation": {
+    "answer": "less eagerly",
+    "evidence_or_rule": "Less forms the negative comparative before a long adverb.",
+    "distractor_note": "Least is the negative superlative; more eagerly is positive, not negative.",
+    "strategy": "Negative comparative uses less."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common Trap",
+   "text": "Trap: do not use more, most, less, or least before an adverb that already ends in -er or -est. Say faster, not more faster.",
+   "question": "Which sentence is correct?",
+   "options": [
+    "He ran faster than his friend.",
+    "He ran more faster than his friend yesterday.",
+    "He ran most fastest of the three boys.",
+    "He ran fastly than his friend in the race."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "He ran faster than his friend.",
+    "evidence_or_rule": "Faster already ends in -er, so do not add more.",
+    "distractor_note": "More faster and most fastest are double comparisons; fastly is not the adverb form here.",
+    "strategy": "Use either -er or more, never both."
+   }
+  }
+ ]
+}

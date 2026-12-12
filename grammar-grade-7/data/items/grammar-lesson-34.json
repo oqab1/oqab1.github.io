@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l34-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 34,
+   "type": "mcq",
+   "shape": "identify-intensifier",
+   "stem": "Which word is the intensifier in 'The science quiz was extremely difficult for the class'?",
+   "options": [
+    "science",
+    "difficult",
+    "extremely",
+    "quiz"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "extremely",
+    "evidence_or_rule": "Extremely intensifies the adjective difficult.",
+    "distractor_note": "Science and quiz are nouns; difficult is the word being intensified.",
+    "strategy": "Ask how difficult it was."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l34-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 34,
+   "type": "mcq",
+   "shape": "identify-intensifier",
+   "stem": "Which word is the intensifier in 'Omar ran very quickly in the final race'?",
+   "options": [
+    "very",
+    "quickly",
+    "final",
+    "race"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "very",
+    "evidence_or_rule": "Very intensifies the adverb quickly.",
+    "distractor_note": "Quickly is the adverb being intensified; final is an adjective and race is a noun.",
+    "strategy": "Ask how quickly Omar ran."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l34-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 34,
+   "type": "mcq",
+   "shape": "identify-intensifier",
+   "stem": "Which word is the intensifier in 'The answer is almost correct, so check one step'?",
+   "options": [
+    "answer",
+    "correct",
+    "check",
+    "almost"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "almost",
+    "evidence_or_rule": "Almost intensifies the adjective correct.",
+    "distractor_note": "Answer is a noun, correct is the adjective, and check is a verb.",
+    "strategy": "Ask how correct the answer is."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l34-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 34,
+   "type": "mcq",
+   "shape": "identify-intensifier",
+   "stem": "Which word is the intensifier in 'We heard such loud cheering at the match'?",
+   "options": [
+    "loud",
+    "such",
+    "cheering",
+    "match"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "such",
+    "evidence_or_rule": "Such intensifies the adjective loud.",
+    "distractor_note": "Loud is the adjective being intensified; cheering and match are nouns.",
+    "strategy": "Find the adjective whose strength is emphasized."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l34-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 34,
+   "type": "mcq",
+   "shape": "word-modified",
+   "stem": "In 'The box is rather heavy to carry,' rather modifies ___.",
+   "options": [
+    "box",
+    "heavy",
+    "carry",
+    "is"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "heavy",
+    "evidence_or_rule": "Rather intensifies the adjective heavy.",
+    "distractor_note": "Box is a noun, carry is a verb, and is is a linking verb.",
+    "strategy": "Ask: how heavy is the box?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l34-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 34,
+   "type": "mcq",
+   "shape": "word-modified",
+   "stem": "In 'He finished the puzzle quite quickly today,' quite modifies ___.",
+   "options": [
+    "puzzle",
+    "finished",
+    "today",
+    "quickly"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "quickly",
+    "evidence_or_rule": "Quite intensifies the adverb quickly.",
+    "distractor_note": "Puzzle is a noun and finished is the verb; today tells when.",
+    "strategy": "Ask: how quickly did he finish?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l34-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 34,
+   "type": "mcq",
+   "shape": "word-modified",
+   "stem": "In 'The soup is too hot to eat now,' too modifies ___.",
+   "options": [
+    "hot",
+    "soup",
+    "eat",
+    "now"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "hot",
+    "evidence_or_rule": "Too intensifies the adjective hot.",
+    "distractor_note": "Soup is a noun and eat is a verb; now tells when.",
+    "strategy": "Ask: how hot is the soup?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l34-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 34,
+   "type": "mcq",
+   "shape": "word-modified",
+   "stem": "In 'Ali was really proud of his science project,' really modifies ___.",
+   "options": [
+    "project",
+    "science",
+    "proud",
+    "was"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "proud",
+    "evidence_or_rule": "Really intensifies the adjective proud.",
+    "distractor_note": "Project and science are nouns here; was is a linking verb.",
+    "strategy": "Ask: how proud was Ali?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l34-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 34,
+   "type": "mcq",
+   "shape": "modified-word-type",
+   "stem": "In 'The road was somewhat slippery after rain,' somewhat modifies an ___.",
+   "options": [
+    "adverb",
+    "preposition",
+    "verb",
+    "adjective"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "adjective",
+    "evidence_or_rule": "Somewhat intensifies slippery, an adjective.",
+    "distractor_note": "Slippery describes the road, so it is not an adverb, preposition, or verb.",
+    "strategy": "Decide the job of slippery first."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l34-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 34,
+   "type": "mcq",
+   "shape": "modified-word-type",
+   "stem": "In 'He spoke rather quietly during the lesson,' rather modifies an ___.",
+   "options": [
+    "adjective",
+    "adverb",
+    "preposition",
+    "noun"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "adverb",
+    "evidence_or_rule": "Rather intensifies quietly, an adverb.",
+    "distractor_note": "Quietly describes spoke, so it is an adverb.",
+    "strategy": "Decide the job of quietly first."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l34-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 34,
+   "type": "mcq",
+   "shape": "modified-word-type",
+   "stem": "In 'The test seemed quite fair to everyone,' quite modifies an ___.",
+   "options": [
+    "adverb",
+    "conjunction",
+    "adjective",
+    "verb"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "adjective",
+    "evidence_or_rule": "Quite intensifies fair, an adjective.",
+    "distractor_note": "Fair describes the test; it is not an adverb, conjunction, or verb.",
+    "strategy": "Decide the job of fair first."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l34-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 34,
+   "type": "mcq",
+   "shape": "modified-word-type",
+   "stem": "In 'The team played really well today,' really modifies an ___.",
+   "options": [
+    "adverb",
+    "adjective",
+    "preposition",
+    "noun"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "adverb",
+    "evidence_or_rule": "Really intensifies well, an adverb.",
+    "distractor_note": "Well describes played; it is not an adjective, preposition, or noun here.",
+    "strategy": "Decide the job of well first."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l34-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 34,
+   "type": "mcq",
+   "shape": "choose-intensifier",
+   "stem": "The bag is ___ heavy to lift alone, so ask for help.",
+   "options": [
+    "too",
+    "very",
+    "quite",
+    "rather"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "too",
+    "evidence_or_rule": "Too + heavy + to lift shows more weight than one boy can lift.",
+    "distractor_note": "Very, quite, and rather do not form the too ... to structure.",
+    "strategy": "Look for the to-phrase after the adjective."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l34-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 34,
+   "type": "mcq",
+   "shape": "choose-intensifier",
+   "stem": "He is ___ finished with his homework; only one question remains.",
+   "options": [
+    "extremely",
+    "very",
+    "almost",
+    "too"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "almost",
+    "evidence_or_rule": "Almost finished means nearly, but not completely, finished.",
+    "distractor_note": "Extremely, very, and too do not show that only a little remains.",
+    "strategy": "Use the clue about one question remaining."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l34-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 34,
+   "type": "mcq",
+   "shape": "choose-intensifier",
+   "stem": "The box was ___ heavy that two boys carried it together.",
+   "options": [
+    "very",
+    "so",
+    "too",
+    "quite"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "so",
+    "evidence_or_rule": "So + heavy + that gives a result.",
+    "distractor_note": "Very, too, and quite do not complete the so ... that structure.",
+    "strategy": "Notice the word that after the adjective."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l34-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 34,
+   "type": "mcq",
+   "shape": "choose-intensifier",
+   "stem": "It was ___ a bright morning that we played outside early.",
+   "options": [
+    "very",
+    "too",
+    "quite",
+    "such"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "such",
+    "evidence_or_rule": "Such + a + bright + morning + that gives a result.",
+    "distractor_note": "Very, too, and quite cannot be used before a bright morning in this structure.",
+    "strategy": "Notice a + adjective + noun after the blank."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l34-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 34,
+   "type": "mcq",
+   "shape": "not-intensifier",
+   "stem": "Which word is NOT a common intensifier?",
+   "options": [
+    "extremely",
+    "somewhat",
+    "quickly",
+    "rather"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "quickly",
+    "evidence_or_rule": "Quickly tells how an action is done; it does not intensify an adjective or adverb here.",
+    "distractor_note": "Extremely, somewhat, and rather are common intensifiers.",
+    "strategy": "Check which word cannot strengthen an adjective."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l34-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 34,
+   "type": "mcq",
+   "shape": "sentence-use",
+   "stem": "Which sentence uses an intensifier to modify an adverb?",
+   "options": [
+    "The tall boy answered in class today.",
+    "The lesson was quite interesting today.",
+    "We practiced soccer after school yesterday.",
+    "He answered very politely in class."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "He answered very politely in class.",
+    "evidence_or_rule": "Very intensifies politely, an adverb.",
+    "distractor_note": "Quite modifies the adjective interesting; the other sentences have no intensifier modifying an adverb.",
+    "strategy": "Find an intensifier before a how-word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l34-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 34,
+   "type": "mcq",
+   "shape": "sentence-use",
+   "stem": "Which sentence uses an intensifier to modify an adjective?",
+   "options": [
+    "He built the science model very carefully yesterday.",
+    "The science model was really impressive.",
+    "The boys carried the heavy boxes upstairs.",
+    "Our class visited the science lab last week."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The science model was really impressive.",
+    "evidence_or_rule": "Really intensifies impressive, an adjective.",
+    "distractor_note": "Very modifies the adverb carefully; the other sentences have no intensifier.",
+    "strategy": "Find an intensifier before a describing word for a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l34-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 34,
+   "type": "mcq",
+   "shape": "meaning",
+   "stem": "In 'I am somewhat unclear about the directions,' somewhat unclear means ___.",
+   "options": [
+    "a little unclear",
+    "completely clear and certain",
+    "not unclear at all",
+    "clear in every detail"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "a little unclear",
+    "evidence_or_rule": "Somewhat means to some degree, so somewhat unclear means a little unclear.",
+    "distractor_note": "The other choices mean fully clear, the opposite of the sentence.",
+    "strategy": "Think about degree: somewhat is weaker than very."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

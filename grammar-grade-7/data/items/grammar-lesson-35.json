@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l35-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 35,
+   "type": "mcq",
+   "shape": "choose-form",
+   "stem": "Omar ran ___ than Ali in the race. (fast)",
+   "options": [
+    "fastest",
+    "faster",
+    "more fast",
+    "fast"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "faster",
+    "evidence_or_rule": "Fast is short, so the comparative for two runners is faster.",
+    "distractor_note": "Fastest is for more than two; more fast and plain fast are incorrect.",
+    "strategy": "Than means compare two."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l35-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 35,
+   "type": "mcq",
+   "shape": "choose-form",
+   "stem": "Of the three boys, Sami arrived ___. (early)",
+   "options": [
+    "earlier",
+    "more early",
+    "early",
+    "earliest"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "earliest",
+    "evidence_or_rule": "Early is short, so the superlative for three boys is earliest.",
+    "distractor_note": "Earlier compares two; more early is incorrect here.",
+    "strategy": "Of the three means superlative."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l35-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 35,
+   "type": "mcq",
+   "shape": "choose-form",
+   "stem": "He spoke ___ than his partner during the activity. (quietly)",
+   "options": [
+    "more quietly",
+    "most quietly",
+    "quietlier",
+    "quietly"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "more quietly",
+    "evidence_or_rule": "Quietly is long, so the comparative is more quietly.",
+    "distractor_note": "Most quietly is the superlative; quietlier is not correct.",
+    "strategy": "Long adverb plus than means more."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l35-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 35,
+   "type": "mcq",
+   "shape": "choose-form",
+   "stem": "Of all the students, he listened ___. (carefully)",
+   "options": [
+    "more carefully",
+    "carefulliest",
+    "most carefully",
+    "carefully"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "most carefully",
+    "evidence_or_rule": "Carefully is long, so the superlative is most carefully.",
+    "distractor_note": "More carefully compares two; carefulliest is not correct.",
+    "strategy": "Of all means superlative with most."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l35-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 35,
+   "type": "mcq",
+   "shape": "irregular-form",
+   "stem": "He played ___ today than yesterday. (well)",
+   "options": [
+    "best",
+    "more well",
+    "better",
+    "weller"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "better",
+    "evidence_or_rule": "Well is irregular: well, better, best.",
+    "distractor_note": "Best is superlative; more well and weller are incorrect.",
+    "strategy": "Than needs the comparative of well."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l35-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 35,
+   "type": "mcq",
+   "shape": "irregular-form",
+   "stem": "Of the three games, we played ___ in the last one. (badly)",
+   "options": [
+    "worst",
+    "worse",
+    "most badly",
+    "badliest"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "worst",
+    "evidence_or_rule": "Badly is irregular: badly, worse, worst.",
+    "distractor_note": "Worse compares two; most badly and badliest are incorrect.",
+    "strategy": "Three games need the superlative of badly."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l35-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 35,
+   "type": "mcq",
+   "shape": "irregular-form",
+   "stem": "He slept ___ than his brother last night. (little, amount)",
+   "options": [
+    "least",
+    "more little",
+    "littler",
+    "less"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "less",
+    "evidence_or_rule": "Little (amount) is irregular: little, less, least.",
+    "distractor_note": "Least is superlative; more little and littler are incorrect here.",
+    "strategy": "Than needs the comparative of little."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l35-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 35,
+   "type": "mcq",
+   "shape": "irregular-form",
+   "stem": "Our school is ___ from home than the library is. (far, distance)",
+   "options": [
+    "farthest",
+    "farther",
+    "further",
+    "more far"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "farther",
+    "evidence_or_rule": "For distance, far becomes farther in the comparative.",
+    "distractor_note": "Farthest is superlative; further is for degree; more far is incorrect.",
+    "strategy": "Distance plus than means farther."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l35-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 35,
+   "type": "mcq",
+   "shape": "irregular-form",
+   "stem": "That idea is ___ from the truth of all. (far, degree)",
+   "options": [
+    "furthest",
+    "farthest",
+    "most far",
+    "further"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "furthest",
+    "evidence_or_rule": "For degree, far becomes furthest in the superlative.",
+    "distractor_note": "Farthest is for distance; further compares two; most far is incorrect.",
+    "strategy": "Degree plus of all means furthest."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l35-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 35,
+   "type": "mcq",
+   "shape": "negative-form",
+   "stem": "He answered ___ eagerly than Omar. (negative comparative of eagerly)",
+   "options": [
+    "least eagerly",
+    "more eagerly",
+    "less eagerly",
+    "eagerlyer"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "less eagerly",
+    "evidence_or_rule": "Less forms the negative comparative before eagerly.",
+    "distractor_note": "Least is negative superlative; more eagerly is positive.",
+    "strategy": "Negative plus than means less."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l35-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 35,
+   "type": "mcq",
+   "shape": "negative-form",
+   "stem": "Of the four boys, he spoke ___. (negative superlative of confidently)",
+   "options": [
+    "less confidently than Omar",
+    "least confidently",
+    "most confidently",
+    "confidently"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "least confidently",
+    "evidence_or_rule": "Least forms the negative superlative before confidently.",
+    "distractor_note": "Less ... than compares two; most confidently is positive.",
+    "strategy": "Negative plus of the four means least."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l35-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 35,
+   "type": "mcq",
+   "shape": "negative-form",
+   "stem": "This machine runs ___ often than that one. (negative comparative of often)",
+   "options": [
+    "least often",
+    "more often",
+    "oftenest",
+    "less often"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "less often",
+    "evidence_or_rule": "Less forms the negative comparative before often.",
+    "distractor_note": "Least is superlative; more often is positive; oftenest is incorrect.",
+    "strategy": "Negative plus than means less."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l35-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 35,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is correct?",
+   "options": [
+    "He ran more faster than his friend yesterday.",
+    "He ran most fastest of the three boys.",
+    "He ran fastly than his friend in the race.",
+    "He ran faster than his friend."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "He ran faster than his friend.",
+    "evidence_or_rule": "Faster already ends in -er, so more is not added.",
+    "distractor_note": "More faster and most fastest are double comparisons; fastly is incorrect.",
+    "strategy": "Never combine more or most with -er or -est."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l35-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 35,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is correct?",
+   "options": [
+    "Of the three boys, he arrived most earliest today.",
+    "Of the three, he arrived earliest.",
+    "Of the three boys, he arrived more early today.",
+    "Of the three boys, he arrived earlyer today."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Of the three, he arrived earliest.",
+    "evidence_or_rule": "Earliest is the correct superlative of early.",
+    "distractor_note": "Most earliest is a double superlative; more early and earlyer are incorrect.",
+    "strategy": "Short adverb, three boys: use -est only."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l35-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 35,
+   "type": "mcq",
+   "shape": "two-or-more",
+   "stem": "Between the two runners, who ran ___? (fast)",
+   "options": [
+    "fastest",
+    "most fast",
+    "faster",
+    "fast"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "faster",
+    "evidence_or_rule": "Two runners need the comparative faster.",
+    "distractor_note": "Fastest and most fast are for more than two or incorrect; fast is the base form.",
+    "strategy": "Between the two means comparative."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l35-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 35,
+   "type": "mcq",
+   "shape": "two-or-more",
+   "stem": "Of all five runners, who ran ___? (fast)",
+   "options": [
+    "fastest",
+    "faster",
+    "more fast",
+    "fast"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "fastest",
+    "evidence_or_rule": "Five runners need the superlative fastest.",
+    "distractor_note": "Faster compares two; more fast and plain fast are incorrect.",
+    "strategy": "Of all five means superlative."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l35-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 35,
+   "type": "mcq",
+   "shape": "choose-form",
+   "stem": "The teacher explained the lesson ___ today than yesterday. (clearly)",
+   "options": [
+    "most clearly",
+    "more clearly",
+    "clearlier",
+    "clearly"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "more clearly",
+    "evidence_or_rule": "Clearly is long, so the comparative is more clearly.",
+    "distractor_note": "Most clearly is superlative; clearlier is not correct.",
+    "strategy": "Long adverb plus than means more."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l35-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 35,
+   "type": "mcq",
+   "shape": "choose-form",
+   "stem": "Of the three buses, ours came ___. (late)",
+   "options": [
+    "latest",
+    "later",
+    "most late",
+    "late"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "latest",
+    "evidence_or_rule": "Late is short, so the superlative is latest.",
+    "distractor_note": "Later compares two; most late is incorrect for this short adverb.",
+    "strategy": "Three buses need -est."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l35-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 35,
+   "type": "mcq",
+   "shape": "irregular-form",
+   "stem": "Of all the players, he played ___. (well)",
+   "options": [
+    "better",
+    "most well",
+    "wellest",
+    "best"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "best",
+    "evidence_or_rule": "Well is irregular: well, better, best.",
+    "distractor_note": "Better compares two; most well and wellest are incorrect.",
+    "strategy": "Of all needs the superlative of well."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l35-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 35,
+   "type": "mcq",
+   "shape": "incorrect-sentence",
+   "stem": "Which sentence uses an adverb form incorrectly?",
+   "options": [
+    "He spoke more quietly than Omar during class.",
+    "Of the three boys, Sami spoke most quietly.",
+    "He spoke more quieter than Omar.",
+    "Sami spoke quietly during the science lesson."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "He spoke more quieter than Omar.",
+    "evidence_or_rule": "More quieter is a double comparative; quietly needs more quietly.",
+    "distractor_note": "The other sentences use more quietly, most quietly, and quietly correctly.",
+    "strategy": "Look for more plus an -er form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

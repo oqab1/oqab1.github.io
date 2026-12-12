@@ -1,0 +1,151 @@
+{
+ "id": "grammar-lesson-31",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 5",
+ "lesson_number": 31,
+ "title": "More Comparative and Superlative Adjectives",
+ "book_page": 123,
+ "estimated_minutes": 5,
+ "goal_en": "I can compare with longer adjectives using more and most, use less and least for negative comparisons, and avoid double comparisons.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Today's goal",
+   "text": "I can compare with longer adjectives using more and most, use less and least for negative comparisons, and avoid double comparisons."
+  },
+  {
+   "type": "rule",
+   "title": "Longer adjectives: more, most, less, least",
+   "text": "Most one-syllable and some two-syllable adjectives take -er and -est. But most adjectives with two or more syllables form the comparative with more and the superlative with most. Longer adjectives also use less and least for negative comparisons.",
+   "steps": [
+    "Step 1: Count the syllables. A longer adjective (two or more syllables) usually takes more or most.",
+    "Step 2: Comparing two: more + adjective + than. Comparing a whole group: the most + adjective.",
+    "Step 3: Negative comparison of two: less + adjective + than. Negative superlative: the least + adjective.",
+    "Step 4: Never double up: do not use more, most, less, or least before an adjective that already ends in -er or -est."
+   ],
+   "hint": "Long adjective? Reach for more, most, less, or least — and use only one marker."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example",
+   "question": "The desert trip was ___ than the mountain trip. (exciting)",
+   "options": [
+    "most exciting",
+    "excitinger",
+    "more exciting",
+    "exciting"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "Exciting has three syllables, so it does not take -er.",
+    "Two trips are compared, so use more + exciting."
+   ],
+   "explanation": {
+    "answer": "more exciting",
+    "evidence_or_rule": "Exciting is a longer adjective comparing two trips, so use more exciting.",
+    "distractor_note": "'Most exciting' is the superlative; long adjectives do not take -er.",
+    "strategy": "Syllables first, then count what is compared."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example",
+   "question": "That is the ___ chair in the reading room. (comfortable)",
+   "options": [
+    "more comfortable",
+    "most comfortable",
+    "comfortablest",
+    "most comfortablest"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Comfortable is a long adjective, so it takes most, not -est.",
+    "One chair is compared with all chairs in the room: the most comfortable."
+   ],
+   "explanation": {
+    "answer": "most comfortable",
+    "evidence_or_rule": "A long adjective compared with a whole group takes the most: most comfortable.",
+    "distractor_note": "'More comfortable' compares two chairs; 'most comfortablest' is a double comparison.",
+    "strategy": "'The' plus a long adjective means most."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "The final match was the ___ game of the season. (exciting)",
+   "options": [
+    "most exciting",
+    "more exciting",
+    "excitinger",
+    "most excitinger"
+   ],
+   "correct_index": 0,
+   "hint": "One game is compared with the whole season.",
+   "explanation": {
+    "answer": "most exciting",
+    "evidence_or_rule": "Exciting is a longer adjective, and the whole season is the group, so use the most exciting.",
+    "distractor_note": "'More exciting' compares two games; adding -er to exciting is wrong.",
+    "strategy": "Whole group plus long adjective means most."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "This bicycle is ___ than that one. (expensive)",
+   "options": [
+    "least expensive",
+    "less expensive",
+    "most expensive",
+    "expensiver"
+   ],
+   "correct_index": 1,
+   "hint": "The meaning is negative and only two bicycles are compared.",
+   "explanation": {
+    "answer": "less expensive",
+    "evidence_or_rule": "Less forms the negative comparative: less expensive than.",
+    "distractor_note": "'Least expensive' is the negative superlative; 'most expensive' says the opposite.",
+    "strategy": "Negative plus 'than' means less."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Choose the correct replacement: 'The new road is more wider than the old road.'",
+   "options": [
+    "more wider",
+    "widest",
+    "most widest",
+    "wider"
+   ],
+   "correct_index": 3,
+   "hint": "Wide is a short adjective. It needs only one comparison marker.",
+   "explanation": {
+    "answer": "wider",
+    "evidence_or_rule": "Wide takes -er only: wider. Never use more before an -er form.",
+    "distractor_note": "'More wider' is a double comparison; 'widest' is superlative.",
+    "strategy": "One marker is enough: -er or more, never both."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common trap: double comparisons",
+   "text": "Do not use more, most, less, or least before an adjective that already ends in -er or -est. Say 'the tallest', never 'the most tallest'.",
+   "question": "Choose the correct replacement: 'He is the most tallest player on the team.'",
+   "options": [
+    "tallest",
+    "most tallest",
+    "taller",
+    "more taller"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "tallest",
+    "evidence_or_rule": "Tall is a short adjective, so its superlative is tallest, with no most before it.",
+    "distractor_note": "'Most tallest' and 'more taller' are double comparisons; 'taller' compares two players.",
+    "strategy": "One marker is enough: -est or most, never both."
+   }
+  }
+ ]
+}

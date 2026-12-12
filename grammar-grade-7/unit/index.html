@@ -55,8 +55,9 @@
     document.title='Unit '+u.n+' · '+u.name+' | Oqab Grammar – Grade 7';
     var nm=document.querySelector('.mt-top .mt-name'); if(nm) nm.textContent='Unit '+u.n;
     var list=u.lessons||[];
+    var openCount=list.filter(function(l){return l.ready;}).length;
     document.getElementById('unitHead').innerHTML='<h2>Unit '+u.n+' · '+MAP.esc(u.name)+'</h2>'+
-      '<p class="muted small">Grade 7 grammar · '+(u.open?(list.length?list.length+' lessons':'Lessons are on the way'):'Coming soon')+'</p>';
+      '<p class="muted small">Grade 7 grammar · '+(u.open?(list.length?(openCount?openCount+' of '+list.length+' lessons open':list.length+' lessons, content on the way'):'Lessons are on the way'):'Coming soon')+'</p>';
     if(!u.open){
       document.getElementById('unitLessons').innerHTML='<section class="card"><div class="gempty"><b>Coming soon.</b> Unit '+u.n+' opens after Units 1–5. <a href="/grammar-grade-7/#units">Back to the units</a></div></section>';
       return;
@@ -68,6 +69,11 @@
     document.getElementById('unitLessons').innerHTML='<section class="card"><h2>Lessons</h2><div class="glessons">'+
       list.map(function(l){
         var st=G.state(p,l.id);
+        if(!l.ready){
+          return '<div class="glesson soon"><span class="ln">'+(l.n||'&check;')+'</span><div class="lt">'+
+            '<div class="lname">'+MAP.esc(l.name)+'</div>'+
+            '<div class="lmeta">'+(l.review?'Unit review · on the way':'On the way')+'</div></div></div>';
+        }
         var lab=G.meter.label(st.meter,st.attempts).en;
         return '<a class="glesson" href="/grammar-grade-7/lesson/?lesson='+l.id+'">'+
           '<span class="ln">'+l.n+'</span><div class="lt"><div class="lname">'+MAP.esc(l.name)+'</div>'+

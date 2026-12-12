@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l30-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 30,
+   "type": "mcq",
+   "shape": "complete-sentence",
+   "stem": "Our school gym is ___ than the library hall. (big)",
+   "options": [
+    "biggest",
+    "bigger",
+    "big",
+    "biggest of all"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "bigger",
+    "evidence_or_rule": "Two places are compared, so use the comparative: big + -er, with the final g doubled: bigger.",
+    "distractor_note": "'Biggest' is the superlative for more than two; 'big' does not compare.",
+    "strategy": "Look for 'than' — it signals a comparison of two."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l30-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 30,
+   "type": "mcq",
+   "shape": "complete-sentence",
+   "stem": "Of all the players on the team, Omar is the ___. (tall)",
+   "options": [
+    "taller",
+    "tall",
+    "tallist",
+    "tallest"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "tallest",
+    "evidence_or_rule": "More than two players are compared, so use 'the' + tall + -est: tallest.",
+    "distractor_note": "'Taller' compares only two; 'tallist' is a misspelling.",
+    "strategy": "'Of all' and 'the' point to the superlative."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l30-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 30,
+   "type": "mcq",
+   "shape": "complete-sentence",
+   "stem": "The train is ___ than the bus on this route. (fast)",
+   "options": [
+    "faster",
+    "fastest",
+    "fast",
+    "fastly"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "faster",
+    "evidence_or_rule": "Two vehicles are compared, so use fast + -er: faster.",
+    "distractor_note": "'Fastest' is for more than two; 'fast' makes no comparison.",
+    "strategy": "'Than' tells you two things are being compared."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l30-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 30,
+   "type": "mcq",
+   "shape": "complete-sentence",
+   "stem": "This is the ___ box in the storeroom. (small)",
+   "options": [
+    "smaller",
+    "small",
+    "smallest",
+    "smallist"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "smallest",
+    "evidence_or_rule": "One box is compared with all the others, so use 'the' + small + -est: smallest.",
+    "distractor_note": "'Smaller' compares two boxes; 'smallist' is misspelled.",
+    "strategy": "'The' plus a whole group means superlative."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l30-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 30,
+   "type": "mcq",
+   "shape": "choose-irregular-form",
+   "stem": "Karim's second drawing is ___ than his first one. (good)",
+   "options": [
+    "best",
+    "gooder",
+    "better",
+    "good"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "better",
+    "evidence_or_rule": "Good is irregular: good, better, best. Two drawings need the comparative, better.",
+    "distractor_note": "'Best' is the superlative; 'gooder' is not a word.",
+    "strategy": "Memorize the irregular set: good, better, best."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l30-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 30,
+   "type": "mcq",
+   "shape": "choose-irregular-form",
+   "stem": "That was the ___ storm of the whole year. (bad)",
+   "options": [
+    "worst",
+    "worse",
+    "baddest",
+    "bad"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "worst",
+    "evidence_or_rule": "Bad is irregular: bad, worse, worst. Comparing with the whole year needs the superlative, worst.",
+    "distractor_note": "'Worse' compares two; 'baddest' is not the standard form.",
+    "strategy": "Memorize: bad, worse, worst."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l30-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 30,
+   "type": "mcq",
+   "shape": "choose-irregular-form",
+   "stem": "Yusuf collected ___ stamps than his brother did. (many)",
+   "options": [
+    "most",
+    "many",
+    "manier",
+    "more"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "more",
+    "evidence_or_rule": "Many is irregular: many, more, most. Two collections need the comparative, more.",
+    "distractor_note": "'Most' is the superlative; 'manier' is not a word.",
+    "strategy": "Memorize: many, more, most."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l30-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 30,
+   "type": "mcq",
+   "shape": "choose-irregular-form",
+   "stem": "This bottle holds ___ water than that bottle. (little)",
+   "options": [
+    "least",
+    "less",
+    "little",
+    "littler"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "less",
+    "evidence_or_rule": "Little for an amount is irregular: little, less, least. Two bottles need the comparative, less.",
+    "distractor_note": "'Least' is the superlative; 'littler' is not used for amounts.",
+    "strategy": "Memorize: little, less, least for amounts."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l30-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 30,
+   "type": "mcq",
+   "shape": "choose-correct-sentence",
+   "stem": "Which sentence is correct?",
+   "options": [
+    "Today is colder than yesterday.",
+    "Today is coldest than yesterday.",
+    "Today is cold than yesterday.",
+    "Today is more colder than yesterday."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Today is colder than yesterday.",
+    "evidence_or_rule": "Two days are compared, so cold takes -er: colder than.",
+    "distractor_note": "'Coldest' is superlative and cannot go with 'than' here; the base form 'cold' does not compare.",
+    "strategy": "Find 'than' first, then choose the -er form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l30-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 30,
+   "type": "mcq",
+   "shape": "choose-correct-sentence",
+   "stem": "Which sentence is correct?",
+   "options": [
+    "This well is the deeper in the village.",
+    "This well is the deep in the village.",
+    "This well is the deepest in the village.",
+    "This well is the most deepest in the village."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "This well is the deepest in the village.",
+    "evidence_or_rule": "One well is compared with all wells in the village, so use 'the' + deep + -est: deepest.",
+    "distractor_note": "'Deeper' compares two wells; 'deep' does not compare.",
+    "strategy": "A whole group ('in the village') needs the superlative."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l30-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 30,
+   "type": "mcq",
+   "shape": "identify-form",
+   "stem": "Read the sentence: 'The river is wider near the bridge.' Which word is the comparative adjective?",
+   "options": [
+    "widest",
+    "wider",
+    "river",
+    "bridge"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "wider",
+    "evidence_or_rule": "Wider compares the river's width in two places, so it is the comparative form of wide.",
+    "distractor_note": "'Widest' would be the superlative; 'river' and 'bridge' are nouns.",
+    "strategy": "Look for the adjective ending in -er."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l30-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 30,
+   "type": "mcq",
+   "shape": "identify-form",
+   "stem": "Read the sentence: 'The eagle built the highest nest on the cliff.' Which word is the superlative adjective?",
+   "options": [
+    "higher",
+    "the eagle",
+    "the nest",
+    "highest"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "highest",
+    "evidence_or_rule": "Highest compares the nest with all the others, so it is the superlative form of high.",
+    "distractor_note": "'Higher' is the comparative; 'eagle' and 'nest' are nouns.",
+    "strategy": "'The' plus -est marks the superlative."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l30-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 30,
+   "type": "mcq",
+   "shape": "identify-form",
+   "stem": "Read the sentence: 'Our team played its best game of the season.' Which word is the superlative adjective?",
+   "options": [
+    "better",
+    "team",
+    "game",
+    "best"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "best",
+    "evidence_or_rule": "Best is the irregular superlative of good, comparing this game with all games of the season.",
+    "distractor_note": "'Better' is the comparative; 'team' and 'game' are nouns.",
+    "strategy": "Recall good, better, best — the last one is superlative."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l30-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 30,
+   "type": "mcq",
+   "shape": "correct-the-error",
+   "stem": "Choose the correct replacement for the underlined word: 'This road is longest than that road.'",
+   "options": [
+    "long",
+    "longer",
+    "longest",
+    "most long"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "longer",
+    "evidence_or_rule": "Two roads are compared with 'than', so use the comparative: longer.",
+    "distractor_note": "'Longest' is superlative; 'long' does not compare.",
+    "strategy": "'Than' after the blank means comparative."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l30-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 30,
+   "type": "mcq",
+   "shape": "correct-the-error",
+   "stem": "Choose the correct replacement for the underlined word: 'He is the better player in the whole school.'",
+   "options": [
+    "gooder",
+    "better",
+    "best",
+    "good"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "best",
+    "evidence_or_rule": "The whole school means more than two players, so use the irregular superlative of good: best.",
+    "distractor_note": "'Better' compares two players; 'gooder' is not a word.",
+    "strategy": "Check the size of the group before choosing."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l30-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 30,
+   "type": "mcq",
+   "shape": "complete-sentence",
+   "stem": "Steel is ___ than wood for building bridges. (strong)",
+   "options": [
+    "stronger",
+    "strongest",
+    "strong",
+    "stronglier"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "stronger",
+    "evidence_or_rule": "Two materials are compared, so use strong + -er: stronger.",
+    "distractor_note": "'Strongest' is for more than two; 'strong' does not compare.",
+    "strategy": "'Than' signals the comparative."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l30-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 30,
+   "type": "mcq",
+   "shape": "complete-sentence",
+   "stem": "Sami is the ___ boy in his class. (young)",
+   "options": [
+    "youngest",
+    "younger",
+    "young",
+    "youngist"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "youngest",
+    "evidence_or_rule": "Sami is compared with the whole class, so use 'the' + young + -est: youngest.",
+    "distractor_note": "'Younger' compares two boys; 'youngist' is misspelled.",
+    "strategy": "'The' plus a whole class means superlative."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l30-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 30,
+   "type": "mcq",
+   "shape": "choose-correct-sentence",
+   "stem": "Which sentence is correct?",
+   "options": [
+    "We had the more rain in April.",
+    "We had the muchest rain in April.",
+    "We had the many rain in April.",
+    "We had the most rain in April."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "We had the most rain in April.",
+    "evidence_or_rule": "Much is irregular: much, more, most. April is compared with all months, so use the superlative, most.",
+    "distractor_note": "'More' compares two amounts; 'muchest' is not a word.",
+    "strategy": "Memorize: much, more, most."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l30-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 30,
+   "type": "mcq",
+   "shape": "choose-irregular-form",
+   "stem": "The new tank holds ___ water than the old tank. (much)",
+   "options": [
+    "most",
+    "more",
+    "much",
+    "mucher"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "more",
+    "evidence_or_rule": "Much is irregular: much, more, most. Two tanks need the comparative, more.",
+    "distractor_note": "'Most' is the superlative; 'mucher' is not a word.",
+    "strategy": "Memorize: much, more, most."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l30-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 30,
+   "type": "mcq",
+   "shape": "complete-sentence",
+   "stem": "The plane flew ___ than the clouds for a while. (low)",
+   "options": [
+    "lowest",
+    "low",
+    "lower",
+    "lowly"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "lower",
+    "evidence_or_rule": "Two heights are compared, so use low + -er: lower.",
+    "distractor_note": "'Lowest' is for more than two; 'lowly' is a different word.",
+    "strategy": "'Than' signals the comparative."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l31-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 31,
+   "type": "mcq",
+   "shape": "complete-sentence",
+   "stem": "Football is ___ than chess at our school. (popular)",
+   "options": [
+    "most popular",
+    "popularer",
+    "more popular",
+    "popular"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "more popular",
+    "evidence_or_rule": "Popular has three syllables, so its comparative uses more: more popular.",
+    "distractor_note": "'Most popular' is the superlative; long adjectives do not take -er here.",
+    "strategy": "Count the syllables: three or more usually means more or most."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l31-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 31,
+   "type": "mcq",
+   "shape": "complete-sentence",
+   "stem": "Mr. Adel is the ___ worker in the workshop. (careful)",
+   "options": [
+    "most careful",
+    "more careful",
+    "carefulest",
+    "most carefulest"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "most careful",
+    "evidence_or_rule": "Careful forms its superlative with most: the most careful worker of all.",
+    "distractor_note": "'More careful' compares two; 'most carefulest' is a double comparison.",
+    "strategy": "'The' plus a whole group means most, not more."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l31-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 31,
+   "type": "mcq",
+   "shape": "complete-sentence",
+   "stem": "A map is ___ than a guess on a long trip. (useful)",
+   "options": [
+    "most useful",
+    "usefuller",
+    "useful",
+    "more useful"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "more useful",
+    "evidence_or_rule": "Useful forms its comparative with more: more useful.",
+    "distractor_note": "'Most useful' is the superlative; 'useful' alone does not compare.",
+    "strategy": "Two things plus a longer adjective means more."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l31-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 31,
+   "type": "mcq",
+   "shape": "complete-sentence",
+   "stem": "That was the ___ science lesson of the term. (interesting)",
+   "options": [
+    "more interesting",
+    "most interesting",
+    "interestingest",
+    "most interestingest"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "most interesting",
+    "evidence_or_rule": "Interesting has four syllables, so its superlative uses most: the most interesting.",
+    "distractor_note": "'More interesting' compares two lessons; adding -est to interesting is wrong.",
+    "strategy": "Long adjective plus 'the' means most."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l31-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 31,
+   "type": "mcq",
+   "shape": "negative-comparison",
+   "stem": "The new poster is ___ than the old one. (colorful)",
+   "options": [
+    "more colorful",
+    "less colorful",
+    "least colorful",
+    "colorfuler"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "less colorful",
+    "evidence_or_rule": "Less forms the negative comparative of a longer adjective: less colorful than.",
+    "distractor_note": "'Least colorful' is the negative superlative; 'more colorful' says the opposite.",
+    "strategy": "'Than' with a negative meaning means less."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l31-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 31,
+   "type": "mcq",
+   "shape": "negative-comparison",
+   "stem": "Of the three plans, this one is the ___. (expensive)",
+   "options": [
+    "less expensive",
+    "most expensive",
+    "least expensivest",
+    "least expensive"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "least expensive",
+    "evidence_or_rule": "Least forms the negative superlative: the least expensive of the three plans.",
+    "distractor_note": "'Less expensive' compares two plans; 'most expensive' says the opposite.",
+    "strategy": "'Of the three' plus 'the' means least or most."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l31-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 31,
+   "type": "mcq",
+   "shape": "fix-double-comparison",
+   "stem": "Choose the correct replacement for the underlined words: 'The small box is more lighter than the big box.'",
+   "options": [
+    "lighter",
+    "more lighter",
+    "most lightest",
+    "light"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "lighter",
+    "evidence_or_rule": "Light is a short adjective, so it takes -er only: lighter. Never use more before an -er form.",
+    "distractor_note": "'More lighter' is a double comparison; 'most lightest' is also doubled.",
+    "strategy": "One comparison marker is enough: -er or more, never both."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l31-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 31,
+   "type": "mcq",
+   "shape": "fix-double-comparison",
+   "stem": "Choose the correct replacement for the underlined words: 'He is the most fastest runner on the team.'",
+   "options": [
+    "most fastest",
+    "faster",
+    "fastest",
+    "fast"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "fastest",
+    "evidence_or_rule": "Fast is a short adjective, so its superlative is fastest. Never use most before an -est form.",
+    "distractor_note": "'Most fastest' is a double comparison; 'faster' compares only two runners.",
+    "strategy": "One comparison marker is enough: -est or most, never both."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l31-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 31,
+   "type": "mcq",
+   "shape": "choose-correct-sentence",
+   "stem": "Which sentence is correct?",
+   "options": [
+    "This book is most exciting than that one.",
+    "This book is excitinger than that one.",
+    "This book is more excitinger than that one.",
+    "This book is more exciting than that one."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "This book is more exciting than that one.",
+    "evidence_or_rule": "Exciting is a longer adjective comparing two books, so use more exciting than.",
+    "distractor_note": "'Most' cannot go with 'than' here; long adjectives do not take -er.",
+    "strategy": "Two things plus a long adjective means more."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l31-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 31,
+   "type": "mcq",
+   "shape": "choose-correct-sentence",
+   "stem": "Which sentence is correct?",
+   "options": [
+    "It was the more wonderful day of the camp.",
+    "It was the most wonderful day of the camp.",
+    "It was the wonderfulest day of the camp.",
+    "It was the most wonderfulest day of the camp."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "It was the most wonderful day of the camp.",
+    "evidence_or_rule": "Wonderful is a longer adjective, and one day is compared with all camp days, so use the most wonderful.",
+    "distractor_note": "'More wonderful' compares two days; 'most wonderfulest' is a double comparison.",
+    "strategy": "A whole group plus a long adjective means most."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l31-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 31,
+   "type": "mcq",
+   "shape": "identify-form",
+   "stem": "Read the sentence: 'The second bridge is more modern than the first.' Which words form the comparative?",
+   "options": [
+    "more modern",
+    "most modern",
+    "second bridge",
+    "first bridge"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "more modern",
+    "evidence_or_rule": "More modern compares two bridges, so it is the comparative form of modern.",
+    "distractor_note": "'Most modern' is the superlative; the bridge phrases are nouns.",
+    "strategy": "Look for more plus the adjective before 'than'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l31-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 31,
+   "type": "mcq",
+   "shape": "identify-form",
+   "stem": "Read the sentence: 'The museum has the most valuable coin in the city.' Which words form the superlative?",
+   "options": [
+    "more valuable",
+    "the museum",
+    "most valuable",
+    "the city"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "most valuable",
+    "evidence_or_rule": "Most valuable compares the coin with all coins in the city, so it is the superlative.",
+    "distractor_note": "'More valuable' compares two coins; the other options name places.",
+    "strategy": "Look for 'the most' plus the adjective."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l31-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 31,
+   "type": "mcq",
+   "shape": "identify-form",
+   "stem": "Read the sentence: 'This fabric is less comfortable than cotton.' Which words form the negative comparative?",
+   "options": [
+    "more comfortable",
+    "this fabric",
+    "less comfortable",
+    "cotton cloth"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "less comfortable",
+    "evidence_or_rule": "Less comfortable is the negative comparative, comparing two fabrics with 'than'.",
+    "distractor_note": "'More comfortable' is the positive comparative; the other options are nouns.",
+    "strategy": "Less plus an adjective plus 'than' is the negative comparative."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l31-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 31,
+   "type": "mcq",
+   "shape": "complete-sentence",
+   "stem": "The last question was ___ than the first one. (difficult)",
+   "options": [
+    "most difficult",
+    "difficulter",
+    "difficult",
+    "more difficult"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "more difficult",
+    "evidence_or_rule": "Difficult has three syllables, so its comparative uses more: more difficult.",
+    "distractor_note": "'Most difficult' is the superlative; long adjectives do not take -er.",
+    "strategy": "Count syllables, then check for 'than'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l31-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 31,
+   "type": "mcq",
+   "shape": "complete-sentence",
+   "stem": "Mr. Sami is the ___ man in the neighborhood. (generous)",
+   "options": [
+    "more generous",
+    "most generous",
+    "generousest",
+    "most generousest"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "most generous",
+    "evidence_or_rule": "Generous has three syllables, and one man is compared with the whole neighborhood, so use the most generous.",
+    "distractor_note": "'More generous' compares two men; 'most generousest' is a double comparison.",
+    "strategy": "Whole group plus long adjective means most."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l31-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 31,
+   "type": "mcq",
+   "shape": "negative-comparison",
+   "stem": "This road is ___ to me than the main road. (familiar)",
+   "options": [
+    "less familiar",
+    "least familiar",
+    "more familiar",
+    "familiarer"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "less familiar",
+    "evidence_or_rule": "Less forms the negative comparative of familiar: less familiar than.",
+    "distractor_note": "'Least familiar' is the negative superlative; 'more familiar' says the opposite.",
+    "strategy": "Negative meaning plus 'than' means less."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l31-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 31,
+   "type": "mcq",
+   "shape": "fix-double-comparison",
+   "stem": "Choose the correct replacement for the underlined words: 'Winter nights are more colder than autumn nights.'",
+   "options": [
+    "colder",
+    "more colder",
+    "coldest",
+    "most coldest"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "colder",
+    "evidence_or_rule": "Cold is a short adjective, so it takes -er only: colder. Never use more before an -er form.",
+    "distractor_note": "'More colder' is a double comparison; 'coldest' is superlative and cannot go with 'than'.",
+    "strategy": "One comparison marker is enough."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l31-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 31,
+   "type": "mcq",
+   "shape": "choose-correct-sentence",
+   "stem": "Which sentence is correct?",
+   "options": [
+    "The new building is least traditional than the old building.",
+    "The new building is less traditionaller than the old building.",
+    "The new building is less traditional than the old building.",
+    "The new building is traditionaler than the old building."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The new building is less traditional than the old building.",
+    "evidence_or_rule": "Traditional is a long adjective, so its negative comparative is less traditional than.",
+    "distractor_note": "'Least' cannot go with 'than' here; long adjectives do not take -er.",
+    "strategy": "Negative meaning plus two things means less."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l31-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 31,
+   "type": "mcq",
+   "shape": "complete-sentence",
+   "stem": "Water is the ___ resource for the farm. (important)",
+   "options": [
+    "more important",
+    "importantest",
+    "most importantest",
+    "most important"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "most important",
+    "evidence_or_rule": "Important has three syllables, and water is compared with all resources, so use the most important.",
+    "distractor_note": "'More important' compares two resources; 'most importantest' is a double comparison.",
+    "strategy": "'The' plus a long adjective means most."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l31-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 31,
+   "type": "mcq",
+   "shape": "complete-sentence",
+   "stem": "A checklist is ___ than memory alone. (helpful)",
+   "options": [
+    "most helpful",
+    "more helpful",
+    "helpfuller",
+    "helpful"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "more helpful",
+    "evidence_or_rule": "Helpful forms its comparative with more: more helpful than.",
+    "distractor_note": "'Most helpful' is the superlative; 'helpful' alone does not compare.",
+    "strategy": "Two things plus this adjective means more."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

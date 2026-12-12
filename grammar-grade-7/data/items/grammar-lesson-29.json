@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l29-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 29,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "He bought ___ apple for lunch; any apple was fine. Which article completes the sentence?",
+   "options": [
+    "the",
+    "a",
+    "this",
+    "an"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "an",
+    "evidence_or_rule": "A and an are indefinite articles for one of a general group. 'Apple' begins with a vowel sound, so use 'an'.",
+    "distractor_note": "'A' fits consonant sounds, and 'the' or 'this' would point to a specific apple.",
+    "strategy": "General or specific first, then listen to the first sound."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l29-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 29,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "He hopes to study at ___ university one day. Which article completes the sentence?",
+   "options": [
+    "an",
+    "a",
+    "the",
+    "this"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "a",
+    "evidence_or_rule": "'University' begins with a consonant 'yoo' sound, so the indefinite article is 'a'.",
+    "distractor_note": "'An' matches the letter u but not its sound, and 'the' or 'this' would point to a specific university.",
+    "strategy": "Say the word aloud and listen to its first sound."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l29-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 29,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The coach opened a box of balls. Which word is the definite article?",
+   "options": [
+    "The",
+    "coach",
+    "opened",
+    "box"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The",
+    "evidence_or_rule": "'The' is the definite article; it identifies a specific person, here the coach.",
+    "distractor_note": "'Coach' and 'box' are nouns, 'opened' is the action, and 'a' in the sentence is an indefinite article.",
+    "strategy": "The definite article is always the word 'the'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l29-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 29,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses a proper adjective correctly?",
+   "options": [
+    "We ate mexican food at lunch today.",
+    "We ate Mexico food at lunch today.",
+    "We ate Mexican food at lunch.",
+    "We ate mexicans food at lunch."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "We ate Mexican food at lunch.",
+    "evidence_or_rule": "Proper adjectives are formed from proper nouns and always begin with a capital letter. Mexico becomes Mexican.",
+    "distractor_note": "The lowercase form breaks the capital rule, 'Mexico' is the noun itself, and 'mexicans' is not the adjective form.",
+    "strategy": "Check the form and the capital letter."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l29-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 29,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which word is NOT a proper adjective?",
+   "options": [
+    "German",
+    "wooden",
+    "Egyptian",
+    "Japanese"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "wooden",
+    "evidence_or_rule": "Proper adjectives are formed from proper nouns and are capitalized. 'Wooden' comes from the common noun 'wood' and is not capitalized.",
+    "distractor_note": "'German', 'Egyptian', and 'Japanese' are formed from Germany, Egypt, and Japan, so they are proper adjectives.",
+    "strategy": "Ask whether the adjective comes from a proper noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l29-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 29,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "A car from Germany. Which revision uses a proper adjective?",
+   "options": [
+    "a Germany car",
+    "a german car",
+    "a Germanian car",
+    "a German car"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "a German car",
+    "evidence_or_rule": "Germany becomes German with the -an ending, and the proper adjective is capitalized: a German car.",
+    "distractor_note": "'Germany' is the noun, the lowercase form breaks the capital rule, and 'Germanian' is not the correct form.",
+    "strategy": "Form the adjective with its ending, then capitalize it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l29-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 29,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "We waited for ___ hour; it felt very long. Which article completes the sentence?",
+   "options": [
+    "a",
+    "the",
+    "an",
+    "this"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "an",
+    "evidence_or_rule": "'Hour' begins with a vowel sound because the h is silent, so the indefinite article is 'an'.",
+    "distractor_note": "'A' matches the letter h but not the sound, and 'the' or 'this' would point to a specific hour.",
+    "strategy": "Listen to the first sound, not the first letter."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l29-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 29,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Please pass ___ salt on the table. Which article completes the sentence?",
+   "options": [
+    "the",
+    "a",
+    "an",
+    "any"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "the",
+    "evidence_or_rule": "'The' is the definite article; it points to the specific salt on the table.",
+    "distractor_note": "'A', 'an', and 'any' point to a general amount, not the specific salt in front of us.",
+    "strategy": "Ask whether the noun is specific or general."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l29-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 29,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Yesterday, the Canadian team won the match. Which word is the proper adjective?",
+   "options": [
+    "team",
+    "yesterday",
+    "Canadian",
+    "match"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Canadian",
+    "evidence_or_rule": "A proper adjective is formed from a proper noun and is capitalized. 'Canadian' comes from Canada and describes the team.",
+    "distractor_note": "'Team' and 'match' are nouns, and 'yesterday' tells when the match happened.",
+    "strategy": "Look for the capitalized describing word before a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l29-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 29,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is correct?",
+   "options": [
+    "An engineer designed the bridge.",
+    "A engineer designed the bridge.",
+    "The engineer designed an bridge.",
+    "An engineers designed the bridge."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "An engineer designed the bridge.",
+    "evidence_or_rule": "'Engineer' begins with a vowel sound, so it takes 'an', and 'bridge' begins with a consonant sound, so it takes 'the' as the specific bridge.",
+    "distractor_note": "'A engineer' and 'an bridge' match the wrong sounds, and 'an engineers' pairs a singular article with a plural noun.",
+    "strategy": "Check the sound after each article."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l29-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 29,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which phrase does NOT use an article correctly?",
+   "options": [
+    "a science book",
+    "an egg sandwich",
+    "the bright sun",
+    "an uniform"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "an uniform",
+    "evidence_or_rule": "'Uniform' begins with a consonant 'yoo' sound, so it takes 'a', not 'an'.",
+    "distractor_note": "'Book' begins with a consonant sound, 'egg' with a vowel sound, and 'the' correctly points to the specific sun.",
+    "strategy": "Say each noun aloud and check its first sound."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l29-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 29,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "Food from Italy. Which revision uses a proper adjective?",
+   "options": [
+    "Italy food",
+    "Italian food",
+    "italy food",
+    "Italish food"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Italian food",
+    "evidence_or_rule": "Italy becomes Italian with the -ian ending, and the proper adjective is capitalized.",
+    "distractor_note": "'Italy' and 'italy' are the noun, not the adjective, and 'Italish' is not the correct form.",
+    "strategy": "Use the -ian ending and a capital letter."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l29-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 29,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "Omar is ___ excellent player. Which article completes the sentence?",
+   "options": [
+    "an",
+    "a",
+    "the",
+    "this"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "an",
+    "evidence_or_rule": "'Excellent' begins with a vowel sound, so the indefinite article before it is 'an'.",
+    "distractor_note": "'A' fits consonant sounds, and 'the' or 'this' would point to one specific player already known.",
+    "strategy": "Listen to the sound of the word right after the article."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l29-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 29,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Which word correctly completes the phrase '___ tea' for tea from China?",
+   "options": [
+    "China",
+    "Chinish",
+    "Chinese",
+    "chinese"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Chinese",
+    "evidence_or_rule": "China becomes Chinese with the -ese ending, and a proper adjective is always capitalized.",
+    "distractor_note": "'China' is the noun, 'Chinish' is not the correct form, and the lowercase form breaks the capital rule.",
+    "strategy": "Check the -ese ending and the capital letter."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l29-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 29,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "A farmer planted the seeds. Which word is an indefinite article?",
+   "options": [
+    "farmer",
+    "A",
+    "planted",
+    "seeds"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "A",
+    "evidence_or_rule": "'A' is an indefinite article; it points to one farmer from a general group, not a specific farmer.",
+    "distractor_note": "'Farmer' and 'seeds' are nouns, 'planted' is the action, and 'the' in the sentence is the definite article.",
+    "strategy": "Indefinite articles are 'a' and 'an'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l29-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 29,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is correct?",
+   "options": [
+    "We saw a African elephant.",
+    "We saw an african elephant.",
+    "We saw the Africa elephant.",
+    "We saw an African elephant."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "We saw an African elephant.",
+    "evidence_or_rule": "'African' is a proper adjective formed from Africa with the -an ending, so it is capitalized, and it begins with a vowel sound, so it takes 'an'.",
+    "distractor_note": "'A African' matches the wrong sound, the lowercase form breaks the capital rule, and 'Africa' is the noun, not the adjective.",
+    "strategy": "Check the article sound, the ending, and the capital."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l29-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 29,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which word is NOT an article?",
+   "options": [
+    "a",
+    "few",
+    "an",
+    "the"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "few",
+    "evidence_or_rule": "The articles are a, an, and the. 'Few' is not one of them.",
+    "distractor_note": "'A' and 'an' are the indefinite articles, and 'the' is the definite article.",
+    "strategy": "Remember the full set: a, an, the."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l29-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 29,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "Bring a notebook. Which revision refers to a specific notebook?",
+   "options": [
+    "Bring a notebook to class tomorrow.",
+    "Bring an notebook to class tomorrow.",
+    "Bring any notebook to class tomorrow.",
+    "Bring the notebook on my desk."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Bring the notebook on my desk.",
+    "evidence_or_rule": "'The' is the definite article; it points to a specific notebook, the one on the desk.",
+    "distractor_note": "'A' and 'any' point to a general notebook, and 'an notebook' also matches the wrong sound.",
+    "strategy": "To make a noun specific, use 'the'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l29-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 29,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "France is ___ European country. Which article completes the sentence?",
+   "options": [
+    "a",
+    "an",
+    "the",
+    "this"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "a",
+    "evidence_or_rule": "'European' begins with a consonant 'yoo' sound, so the indefinite article is 'a', even though the first letter is a vowel letter.",
+    "distractor_note": "'An' matches the letter e but not its sound, and 'the' or 'this' would point to one specific country already named.",
+    "strategy": "Say 'European' aloud and listen to its first sound."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l29-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 29,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Which word correctly completes the phrase '___ flag' for a flag from Sweden?",
+   "options": [
+    "Sweden",
+    "Swedese",
+    "Swedish",
+    "swedish"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Swedish",
+    "evidence_or_rule": "Sweden becomes Swedish with the -ish ending, and a proper adjective always begins with a capital letter.",
+    "distractor_note": "'Sweden' is the noun, 'Swedese' is not the correct form, and the lowercase form breaks the capital rule.",
+    "strategy": "Check the -ish ending and the capital letter."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

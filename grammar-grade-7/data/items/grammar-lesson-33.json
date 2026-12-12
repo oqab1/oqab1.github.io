@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l33-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 33,
+   "type": "mcq",
+   "shape": "identify-adverb",
+   "stem": "Which word is an adverb in 'The runner finished the race quickly'?",
+   "options": [
+    "runner",
+    "quickly",
+    "race",
+    "finished"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "quickly",
+    "evidence_or_rule": "Quickly modifies the verb finished and tells how.",
+    "distractor_note": "Runner and race are nouns; finished is the verb.",
+    "strategy": "Ask how the action was done."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l33-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 33,
+   "type": "mcq",
+   "shape": "identify-adverb",
+   "stem": "Which word is an adverb in 'We will start the experiment soon'?",
+   "options": [
+    "experiment",
+    "start",
+    "soon",
+    "will"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "soon",
+    "evidence_or_rule": "Soon is an adverb telling when, even without -ly.",
+    "distractor_note": "Experiment is a noun and start is a verb.",
+    "strategy": "Adverbs can tell when, not only end in -ly."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l33-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 33,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "In 'He spoke quietly in the library,' quietly tells ___.",
+   "options": [
+    "when",
+    "where",
+    "how many",
+    "how"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "how",
+    "evidence_or_rule": "Quietly describes how he spoke.",
+    "distractor_note": "It gives no time, place, or number.",
+    "strategy": "Ask: how did he speak?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l33-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 33,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "In 'The team practiced yesterday,' yesterday tells ___.",
+   "options": [
+    "how",
+    "when",
+    "where",
+    "what kind"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "when",
+    "evidence_or_rule": "Yesterday tells when the team practiced.",
+    "distractor_note": "It does not describe manner, place, or kind.",
+    "strategy": "Time words answer when."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l33-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 33,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The goalkeeper moved ___ to stop the ball.",
+   "options": [
+    "quick",
+    "quickest",
+    "quickness",
+    "quickly"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "quickly",
+    "evidence_or_rule": "An adverb, quickly, modifies the verb moved.",
+    "distractor_note": "Quick and quickest are adjectives; quickness is a noun.",
+    "strategy": "A verb usually needs an adverb to describe it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l33-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 33,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "Please place the books ___ on the table.",
+   "options": [
+    "here",
+    "hear",
+    "heard",
+    "hearing"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "here",
+    "evidence_or_rule": "Here is an adverb telling where.",
+    "distractor_note": "Hear and heard are verbs; hearing is not a place word.",
+    "strategy": "Where should the books go? Here."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l33-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 33,
+   "type": "mcq",
+   "shape": "identify-function",
+   "stem": "In 'The water is very cold,' very modifies ___.",
+   "options": [
+    "water",
+    "is",
+    "cold",
+    "the"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "cold",
+    "evidence_or_rule": "Very modifies the adjective cold.",
+    "distractor_note": "Water is a noun and is is a verb.",
+    "strategy": "An adverb can modify an adjective."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l33-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 33,
+   "type": "mcq",
+   "shape": "identify-function",
+   "stem": "In 'He ran rather fast,' rather modifies ___.",
+   "options": [
+    "ran",
+    "fast",
+    "he",
+    "rather fastly"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "fast",
+    "evidence_or_rule": "Rather modifies the adverb fast.",
+    "distractor_note": "Ran is the verb that fast modifies.",
+    "strategy": "An adverb can modify another adverb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l33-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 33,
+   "type": "mcq",
+   "shape": "choose-word",
+   "stem": "Which word is usually an adjective, not an adverb?",
+   "options": [
+    "often",
+    "friendly",
+    "soon",
+    "everywhere"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "friendly",
+    "evidence_or_rule": "Friendly is usually an adjective, despite ending in -ly.",
+    "distractor_note": "Often, soon, and everywhere are adverbs without -ly.",
+    "strategy": "Do not trust -ly alone; check the word's job."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l33-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 33,
+   "type": "mcq",
+   "shape": "choose-word",
+   "stem": "Which word is an adverb that does not end in -ly?",
+   "options": [
+    "lonely",
+    "lively",
+    "kindly",
+    "often"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "often",
+    "evidence_or_rule": "Often is an adverb without -ly.",
+    "distractor_note": "Lonely, lively, and kindly are usually adjectives.",
+    "strategy": "Remember the non -ly adverbs list."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l33-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 33,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses an adverb correctly?",
+   "options": [
+    "He writes neat in his notebook.",
+    "He writes neater notebook.",
+    "He writes neatness in his notebook.",
+    "He writes neatly in his notebook."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "He writes neatly in his notebook.",
+    "evidence_or_rule": "Neatly modifies the verb writes and tells how.",
+    "distractor_note": "Neat is an adjective and neatness is a noun.",
+    "strategy": "Describe the verb with an adverb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l33-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 33,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence means the boys worked with effort?",
+   "options": [
+    "The boys worked hard on the project.",
+    "The boys worked hardly on the project.",
+    "The boys worked hardness on the project.",
+    "The boys worked harder project."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The boys worked hard on the project.",
+    "evidence_or_rule": "Hard is an adverb here; it does not need -ly.",
+    "distractor_note": "Hardly changes the meaning, and hardness is a noun.",
+    "strategy": "Hard can be an adverb meaning with effort."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l33-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 33,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "In 'Look everywhere for the missing key,' everywhere tells ___.",
+   "options": [
+    "when",
+    "how",
+    "where",
+    "how often"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "where",
+    "evidence_or_rule": "Everywhere tells where to look.",
+    "distractor_note": "It gives place, not time or manner.",
+    "strategy": "Place words answer where."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l33-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 33,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "We ___ play soccer after school on Fridays.",
+   "options": [
+    "usual",
+    "usually",
+    "usualness",
+    "use"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "usually",
+    "evidence_or_rule": "Usually is an adverb modifying play.",
+    "distractor_note": "Usual is an adjective; usualness is a noun.",
+    "strategy": "How often do we play? Usually."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l33-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 33,
+   "type": "mcq",
+   "shape": "identify-adverb",
+   "stem": "Which word is an adverb in 'The sun shone brightly over the field'?",
+   "options": [
+    "sun",
+    "brightness",
+    "brightly",
+    "shone"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "brightly",
+    "evidence_or_rule": "Brightly modifies shone and tells how.",
+    "distractor_note": "Sun and brightness are nouns; shone is the verb.",
+    "strategy": "Find the word describing the verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l33-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 33,
+   "type": "mcq",
+   "shape": "choose-word",
+   "stem": "Choose the adverb: 'The train arrived ___ at the station.'",
+   "options": [
+    "late",
+    "lateness",
+    "laterly",
+    "lately station"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "late",
+    "evidence_or_rule": "Late can be an adverb telling when the train arrived.",
+    "distractor_note": "Lateness is a noun; the other forms are not correct here.",
+    "strategy": "Some adverbs do not end in -ly."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l33-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 33,
+   "type": "mcq",
+   "shape": "identify-function",
+   "stem": "In 'He answered very politely,' very modifies ___.",
+   "options": [
+    "answered",
+    "he",
+    "politely",
+    "answered politely"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "politely",
+    "evidence_or_rule": "Very modifies the adverb politely.",
+    "distractor_note": "Politely, not very, directly modifies answered.",
+    "strategy": "Stack check: very -> politely -> answered."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l33-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 33,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which question does an adverb modifying a verb NOT answer in this lesson?",
+   "options": [
+    "How often?",
+    "When?",
+    "Where?",
+    "Which one?"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Which one?",
+    "evidence_or_rule": "Adverbs modifying verbs tell how, when, or where.",
+    "distractor_note": "Which one is answered by demonstrative adjectives.",
+    "strategy": "Remember the three questions: how, when, where."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l33-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 33,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "After the game, the players rested ___.",
+   "options": [
+    "afterward",
+    "afterwardsly",
+    "after",
+    "afterwardness"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "afterward",
+    "evidence_or_rule": "Afterward is an adverb telling when they rested.",
+    "distractor_note": "The other forms are not standard adverbs here.",
+    "strategy": "Afterward is in the non -ly adverb list."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l33-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 33,
+   "type": "mcq",
+   "shape": "error-correction",
+   "stem": "Fix the error: 'He solved the puzzle easy.'",
+   "options": [
+    "He solved the puzzle easily.",
+    "He solved the puzzle easiness.",
+    "He solved the puzzle easier puzzle.",
+    "He solved easy the puzzle."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "He solved the puzzle easily.",
+    "evidence_or_rule": "Easily is the adverb modifying solved.",
+    "distractor_note": "Easiness is a noun, and the others break the sentence.",
+    "strategy": "Change the adjective easy to the adverb easily."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

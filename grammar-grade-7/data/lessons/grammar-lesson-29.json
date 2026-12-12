@@ -1,0 +1,154 @@
+{
+ "id": "grammar-lesson-29",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 5",
+ "lesson_number": 29,
+ "title": "Articles and Proper Adjectives",
+ "book_page": 119,
+ "estimated_minutes": 5,
+ "goal_en": "I can choose a, an, or the correctly and form proper adjectives with a capital letter.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can choose a, an, or the correctly and form proper adjectives with a capital letter."
+  },
+  {
+   "type": "rule",
+   "title": "The rule",
+   "text": "A, an, and the are articles, a special group of adjectives. Proper adjectives are formed from proper nouns and always begin with a capital letter.",
+   "steps": [
+    "Use a before a word beginning with a consonant sound: a fountain, a uniform (it begins with a 'yoo' sound).",
+    "Use an before a word beginning with a vowel sound: an orchard, an envelope.",
+    "A and an are indefinite articles: they point to one of a general group, not a specific one.",
+    "The is the definite article: it points to a specific person, place, thing, or idea.",
+    "Form proper adjectives from proper nouns, often with -an, -ian, -ese, or -ish (German, Egyptian, Japanese, British), and always capitalize them."
+   ],
+   "hint": "Listen to the first sound, not just the first letter. Then ask: general one, or a specific one?"
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 1",
+   "question": "Omar needs ___ umbrella; any umbrella will do. Which article completes the sentence?",
+   "options": [
+    "a",
+    "the",
+    "this",
+    "an"
+   ],
+   "correct_index": 3,
+   "steps": [
+    "'Any umbrella will do' means one of a general group, so use an indefinite article: a or an.",
+    "Listen to the first sound of 'umbrella': it is a vowel sound.",
+    "Before a vowel sound, use 'an'."
+   ],
+   "explanation": {
+    "answer": "an",
+    "evidence_or_rule": "A and an are indefinite articles for one of a general group. 'An' is used before a word beginning with a vowel sound, as in 'an umbrella'.",
+    "distractor_note": "'A' fits consonant sounds, and 'the' and 'this' point to a specific umbrella, but the sentence says any umbrella will do.",
+    "strategy": "Decide general or specific first, then listen to the first sound."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 2",
+   "question": "Which phrase correctly uses a proper adjective for food from Japan?",
+   "options": [
+    "japanese food",
+    "Japanese food",
+    "Japan food",
+    "Japanian food"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Start with the proper noun: Japan.",
+    "Form the proper adjective with the -ese ending: Japanese.",
+    "Capitalize it, because proper adjectives always begin with a capital letter."
+   ],
+   "explanation": {
+    "answer": "Japanese food",
+    "evidence_or_rule": "Proper adjectives are formed from proper nouns and always begin with a capital letter. Japan becomes Japanese with the -ese ending.",
+    "distractor_note": "The lowercase form breaks the capital-letter rule, 'Japan' is the noun itself, and 'Japanian' is not the correct form.",
+    "strategy": "Form the adjective, then check the capital letter."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "He hopes to study at ___ university one day; he has not chosen one yet. Which article completes the sentence?",
+   "options": [
+    "an",
+    "a",
+    "the",
+    "this"
+   ],
+   "correct_index": 1,
+   "hint": "Listen to the first sound of 'university'. It begins with a 'yoo' sound.",
+   "explanation": {
+    "answer": "a",
+    "evidence_or_rule": "'University' begins with a consonant 'yoo' sound, so the indefinite article is 'a', as in 'a union'.",
+    "distractor_note": "'An' is for vowel sounds, and 'the' or 'this' would point to a specific university, but he has not chosen one.",
+    "strategy": "Say the word aloud and listen to its first sound."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Please close ___ door of our classroom; it is open. Which article completes the sentence?",
+   "options": [
+    "a",
+    "an",
+    "the",
+    "any"
+   ],
+   "correct_index": 2,
+   "hint": "The sentence points to one specific door.",
+   "explanation": {
+    "answer": "the",
+    "evidence_or_rule": "'The' is the definite article; it identifies a specific thing, here the door of our classroom.",
+    "distractor_note": "'A', 'an', and 'any' point to a general door, not the specific classroom door.",
+    "strategy": "Ask: is it a specific one or any one?"
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Which phrase correctly uses a proper adjective for a museum from Egypt?",
+   "options": [
+    "egyptian museum",
+    "Egypt museum",
+    "Egyptian museum",
+    "Egyptish museum"
+   ],
+   "correct_index": 2,
+   "hint": "Many proper adjectives end in -ian, and all of them are capitalized.",
+   "explanation": {
+    "answer": "Egyptian museum",
+    "evidence_or_rule": "Egypt becomes Egyptian with the -ian ending, and a proper adjective always begins with a capital letter.",
+    "distractor_note": "The lowercase form breaks the capital rule, 'Egypt' is the noun, and 'Egyptish' is not the correct form.",
+    "strategy": "Check the ending and the capital letter."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common trap: listen to the sound, not the letter",
+   "text": "Choosing a or an depends on the first sound of the next word, not its first letter. 'Uniform' starts with the letter u but a 'yoo' consonant sound, so it takes 'a'.",
+   "question": "The team bought ___ uniform for each player; any uniform in the right size was fine. Which article completes the sentence?",
+   "options": [
+    "a",
+    "an",
+    "the",
+    "this"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "a",
+    "evidence_or_rule": "'Uniform' begins with a consonant 'yoo' sound, so the indefinite article is 'a', even though the first letter is a vowel letter.",
+    "distractor_note": "'An' matches the letter u but not its sound, and 'the' or 'this' would point to a specific uniform.",
+    "strategy": "Say the word aloud before you choose a or an."
+   }
+  }
+ ]
+}

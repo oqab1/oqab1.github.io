@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l28-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 28,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The narrow bridge crossed the river. Which word is an adjective?",
+   "options": [
+    "narrow",
+    "bridge",
+    "crossed",
+    "river"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "narrow",
+    "evidence_or_rule": "An adjective describes a noun. 'Narrow' describes the bridge and comes before it.",
+    "distractor_note": "'Bridge' and 'river' are nouns, and 'crossed' is the action.",
+    "strategy": "Find the noun, then ask what kind it is."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l28-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 28,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "The lake looked ___ at sunrise. Choose the predicate adjective that completes the sentence.",
+   "options": [
+    "calmly",
+    "calm",
+    "calms",
+    "calmingly"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "calm",
+    "evidence_or_rule": "A predicate adjective follows a linking verb and describes the subject. 'Looked' links 'lake' to 'calm'.",
+    "distractor_note": "'Calmly' and 'calmingly' are adverbs, and 'calms' is a verb form; none can describe the lake after 'looked'.",
+    "strategy": "After a linking verb, choose a describing word, not an -ly word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l28-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 28,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "___ students solved the puzzle together. Choose the adjective that tells how many.",
+   "options": [
+    "Solve",
+    "Quickly",
+    "Twelve",
+    "Students"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Twelve",
+    "evidence_or_rule": "An adjective can tell the number of a noun. 'Twelve' tells how many students solved the puzzle.",
+    "distractor_note": "'Solve' is a verb, 'quickly' describes an action, and 'students' repeats the noun.",
+    "strategy": "Ask 'how many students?'"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l28-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 28,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses a predicate adjective correctly?",
+   "options": [
+    "The boys were quickly after the long practice.",
+    "The soup is smell very delicious today.",
+    "The trail seems steepness near the top.",
+    "The players felt tired after practice."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The players felt tired after practice.",
+    "evidence_or_rule": "A predicate adjective follows a linking verb and describes the subject. 'Tired' follows 'felt' and describes the players.",
+    "distractor_note": "'Quickly' is an adverb, 'is smell' is not a correct verb form, and 'steepness' is a noun, not an adjective.",
+    "strategy": "Check that the word after the linking verb describes the subject."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l28-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 28,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "The tall player scored several quick points. Which word is NOT an adjective?",
+   "options": [
+    "tall",
+    "quick",
+    "scored",
+    "several"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "scored",
+    "evidence_or_rule": "'Tall', 'several', and 'quick' are adjectives describing the player and the points. 'Scored' shows the action, so it is a verb, not an adjective.",
+    "distractor_note": "'Several' may look like a number word only, but adjectives can tell how many, so it counts as an adjective here.",
+    "strategy": "Check each word's job: describing or action?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l28-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 28,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The dog chased the ball. Which revision adds an adjective describing 'ball'?",
+   "options": [
+    "The dog chased the red ball.",
+    "The dog quickly chased the ball.",
+    "The dog chased the ball outside.",
+    "Yesterday the dog chased the ball."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The dog chased the red ball.",
+    "evidence_or_rule": "An adjective describes a noun. 'Red' comes before 'ball' and tells its color.",
+    "distractor_note": "'Quickly', 'outside', and 'yesterday' tell how, where, or when; none describes the ball.",
+    "strategy": "Look for a describing word placed before the noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l28-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 28,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The new library is quiet. Which word is the predicate adjective?",
+   "options": [
+    "new",
+    "library",
+    "is",
+    "quiet"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "quiet",
+    "evidence_or_rule": "A predicate adjective follows a linking verb and modifies the subject. 'Quiet' follows 'is' and describes the library.",
+    "distractor_note": "'New' is an adjective, but it comes before 'library', so it is not a predicate adjective. 'Is' is the linking verb.",
+    "strategy": "Look after the linking verb, not before the noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l28-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 28,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the present participle adjective: The ___ faucet dripped all night.",
+   "options": [
+    "leak",
+    "leaking",
+    "leakage",
+    "leaked"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "leaking",
+    "evidence_or_rule": "A present participle is formed by adding -ing to a verb and can be used as an adjective. 'Leaking' describes the faucet.",
+    "distractor_note": "'Leak' and 'leakage' are not -ing forms, and 'leaked' is a past form, not a present participle.",
+    "strategy": "For a present participle, look for the -ing form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l28-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 28,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "Choose the past participle adjective: The ___ branches covered the road after the storm.",
+   "options": [
+    "fall",
+    "fallen",
+    "falls",
+    "falling"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "fallen",
+    "evidence_or_rule": "A past participle used as an adjective describes the branches. 'Fallen' shows their condition after the storm.",
+    "distractor_note": "'Fall' and 'falls' are verb forms, and 'falling' is a present participle, not a past participle.",
+    "strategy": "The storm is over, so choose the form showing a completed condition."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l28-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 28,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses a participle adjective correctly?",
+   "options": [
+    "The excitingly game ended late.",
+    "The game was excite for the fans.",
+    "The fans watched an excite game.",
+    "The exciting game ended late."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The exciting game ended late.",
+    "evidence_or_rule": "A present participle ends in -ing and can describe a noun. 'Exciting' describes the game.",
+    "distractor_note": "'Excitingly' is an adverb form, and 'excite' is a verb, so it cannot describe 'game' in those sentences.",
+    "strategy": "Check that the -ing word sits before the noun it describes."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l28-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 28,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which word is NOT an adjective?",
+   "options": [
+    "quickly",
+    "wooden",
+    "careful",
+    "bright"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "quickly",
+    "evidence_or_rule": "Adjectives describe nouns. 'Quickly' describes how an action is done, so it is an adverb, not an adjective.",
+    "distractor_note": "'Wooden', 'careful', and 'bright' can all describe a noun, as in a wooden box or a bright light.",
+    "strategy": "Test each word before a noun: a ___ box."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l28-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 28,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The mountain is high. Which revision places the adjective directly before the noun it describes?",
+   "options": [
+    "The mountain is very high above the small town today.",
+    "High is the mountain above the town today.",
+    "The high mountain rises above the town.",
+    "The mountain rises high above the town."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The high mountain rises above the town.",
+    "evidence_or_rule": "Most adjectives come before the words they modify. In the revision, 'high' comes directly before 'mountain'.",
+    "distractor_note": "In the first sentence 'high' still follows the linking verb, and in the last sentence 'high' tells where it rises, not describing the mountain directly.",
+    "strategy": "Find the version where the adjective touches the noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l28-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 28,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Rough waves rocked the small boat. Which noun does 'rough' describe?",
+   "options": [
+    "boat",
+    "rocked",
+    "small",
+    "waves"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "waves",
+    "evidence_or_rule": "An adjective usually comes before the noun it modifies. 'Rough' comes before 'waves' and describes them.",
+    "distractor_note": "'Small' describes the boat, and 'rocked' is the action; neither is described by 'rough'.",
+    "strategy": "Look at the noun right after the adjective."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l28-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 28,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "The bread smelled ___. Choose the predicate adjective that completes the sentence.",
+   "options": [
+    "freshly",
+    "freshness",
+    "fresh",
+    "freshens"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "fresh",
+    "evidence_or_rule": "A predicate adjective follows a linking verb and describes the subject. 'Fresh' describes the bread after 'smelled'.",
+    "distractor_note": "'Freshly' is an adverb, 'freshness' is a noun, and 'freshens' is a verb form.",
+    "strategy": "After a linking verb, choose the plain describing word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l28-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 28,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The ___ sandpaper smoothed the wood. Choose the adjective that tells the texture.",
+   "options": [
+    "roughs",
+    "rough",
+    "roughly",
+    "roughness"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "rough",
+    "evidence_or_rule": "An adjective can tell the texture of a noun. 'Rough' describes the sandpaper and comes before it.",
+    "distractor_note": "'Roughly' describes an action, 'roughness' is a noun, and 'roughs' is not an adjective form.",
+    "strategy": "Ask what the sandpaper feels like."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l28-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 28,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is correct?",
+   "options": [
+    "The tired runner rested.",
+    "The runner was tiredly.",
+    "The tiredly runner rested.",
+    "The runner rested tiredly on."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The tired runner rested.",
+    "evidence_or_rule": "'Tired' is a past participle used as an adjective describing the runner, placed before the noun.",
+    "distractor_note": "'Tiredly' is an adverb form and cannot describe 'runner'; the last sentence is incomplete.",
+    "strategy": "An adjective describing a person goes before the noun or after a linking verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l28-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 28,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which sentence does NOT contain a predicate adjective?",
+   "options": [
+    "The tall tower stood near the river.",
+    "The old tower is tall and strong.",
+    "The old tower seems strong in the wind.",
+    "The old tower became famous over time."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The tall tower stood near the river.",
+    "evidence_or_rule": "A predicate adjective follows a linking verb. In the first sentence, 'tall' comes before 'tower' and 'stood' is an action verb, so there is no predicate adjective.",
+    "distractor_note": "In the other sentences, 'tall', 'strong', and 'famous' follow the linking verbs 'is', 'seems', and 'became'.",
+    "strategy": "Look for a linking verb plus a describing word after it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l28-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 28,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The soup tastes. Which revision adds a predicate adjective?",
+   "options": [
+    "The soup tastes quickly today.",
+    "The soup in the large bowl tastes.",
+    "The soup tastes delicious.",
+    "The soup tastes in the kitchen."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The soup tastes delicious.",
+    "evidence_or_rule": "A predicate adjective follows a linking verb and describes the subject. 'Delicious' follows 'tastes' and describes the soup.",
+    "distractor_note": "'Quickly' is an adverb, 'large' describes the bowl, and 'in the kitchen' tells where; none describes the soup after the verb.",
+    "strategy": "Add a describing word right after the linking verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l28-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 28,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Yesterday, the loud noise was annoying. Which word is a present participle used as a predicate adjective?",
+   "options": [
+    "yesterday",
+    "annoying",
+    "loud",
+    "noise"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "annoying",
+    "evidence_or_rule": "A present participle ends in -ing. 'Annoying' follows the linking verb 'was' and describes the noise, so it is a predicate adjective.",
+    "distractor_note": "'Loud' is an adjective before 'noise', not a participle; 'yesterday' tells when and 'noise' is the subject.",
+    "strategy": "Look for the -ing word after the linking verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l28-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 28,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the past participle adjective: The gate was ___ during the storm.",
+   "options": [
+    "damage",
+    "damages",
+    "damaging",
+    "damaged"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "damaged",
+    "evidence_or_rule": "A past participle usually ends in -ed and can be a predicate adjective. 'Damaged' follows 'was' and describes the gate.",
+    "distractor_note": "'Damage' and 'damages' are not past participles, and 'damaging' is a present participle.",
+    "strategy": "For a past participle after 'was', look for the -ed form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

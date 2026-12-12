@@ -1,0 +1,154 @@
+{
+ "id": "grammar-lesson-32",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 5",
+ "lesson_number": 32,
+ "title": "Demonstratives",
+ "book_page": 125,
+ "estimated_minutes": 5,
+ "goal_en": "I can choose this, that, these, and those by number and distance, and tell demonstrative adjectives from demonstrative pronouns.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your Goal",
+   "text": "I can choose this, that, these, and those by number and distance, and tell demonstrative adjectives from demonstrative pronouns.",
+   "goal_en": "I can choose this, that, these, and those by number and distance, and tell demonstrative adjectives from demonstrative pronouns."
+  },
+  {
+   "type": "rule",
+   "title": "The Rule",
+   "text": "Demonstratives point out people, places, or things. This and these are close; that and those are distant. This and that are singular; these and those are plural. Before a noun, a demonstrative is an adjective; standing in place of a noun, it is a pronoun. Do not add here or there, and do not use them before a noun.",
+   "steps": [
+    "Count: one = this/that; more than one = these/those.",
+    "Check distance: close = this/these; far = that/those.",
+    "Look after it: noun follows = adjective; no noun = pronoun.",
+    "Never add here/there or use them before a noun."
+   ],
+   "hint": "One or many? Close or far? That gives you the word."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 1",
+   "question": "___ books in my bag are for science class.",
+   "options": [
+    "That",
+    "These",
+    "This",
+    "Those"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Books is plural, so rule out this and that.",
+    "In my bag means close by, so rule out those.",
+    "These is plural and close."
+   ],
+   "explanation": {
+    "answer": "These",
+    "evidence_or_rule": "These describes plural nouns close by.",
+    "distractor_note": "That and this are singular; those means farther away.",
+    "strategy": "Count first, then check distance."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 2",
+   "question": "In 'That is a tall tower,' the word That is a ___.",
+   "options": [
+    "demonstrative adjective",
+    "interrogative adjective",
+    "demonstrative pronoun",
+    "object pronoun"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "That points out one distant tower.",
+    "No noun follows that; it stands in place of a noun.",
+    "So it is a demonstrative pronoun."
+   ],
+   "explanation": {
+    "answer": "demonstrative pronoun",
+    "evidence_or_rule": "A demonstrative that replaces a noun is a pronoun.",
+    "distractor_note": "It is not an adjective because no noun follows it.",
+    "strategy": "Check what comes right after the demonstrative."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 1",
+   "question": "___ star far away looks very bright.",
+   "options": [
+    "These",
+    "Those",
+    "That",
+    "This"
+   ],
+   "correct_index": 2,
+   "hint": "One star, far away.",
+   "explanation": {
+    "answer": "That",
+    "evidence_or_rule": "That describes one distant noun.",
+    "distractor_note": "These and those are plural; this means close by.",
+    "strategy": "One plus far equals that."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 2",
+   "question": "Please hand me ___ markers in my hand.",
+   "options": [
+    "those",
+    "these",
+    "this",
+    "that"
+   ],
+   "correct_index": 1,
+   "hint": "Markers is plural and close.",
+   "explanation": {
+    "answer": "these",
+    "evidence_or_rule": "These describes plural nouns close by.",
+    "distractor_note": "Those means farther away; this and that are singular.",
+    "strategy": "Plural plus close equals these."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 3",
+   "question": "In 'These are our team uniforms,' These is a ___.",
+   "options": [
+    "demonstrative pronoun",
+    "demonstrative adjective",
+    "possessive adjective",
+    "object pronoun"
+   ],
+   "correct_index": 0,
+   "hint": "Does a noun follow These?",
+   "explanation": {
+    "answer": "demonstrative pronoun",
+    "evidence_or_rule": "These replaces a noun and stands alone as subject.",
+    "distractor_note": "No noun follows it, so it is not an adjective.",
+    "strategy": "No following noun means pronoun."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common Trap: them and here/there",
+   "text": "Do not say 'them books' or 'this here book' or 'that there book.' Use those books, this book, and that book. The demonstrative already shows distance.",
+   "question": "Which sentence is correct?",
+   "options": [
+    "Them shoes by the door are mine.",
+    "These here shoes by the door are mine.",
+    "These shoes by the door are mine.",
+    "This shoes by the door are mine."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "These shoes by the door are mine.",
+    "evidence_or_rule": "These correctly describes plural close shoes with no extra here.",
+    "distractor_note": "Them is wrong before a noun, here is not added, and this is singular.",
+    "strategy": "Drop them and here; match number and distance."
+   }
+  }
+ ]
+}

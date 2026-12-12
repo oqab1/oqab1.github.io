@@ -1,0 +1,154 @@
+{
+ "id": "grammar-lesson-33",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 5",
+ "lesson_number": 33,
+ "title": "Adverbs",
+ "book_page": 127,
+ "estimated_minutes": 5,
+ "goal_en": "I can find adverbs and tell whether they modify a verb, an adjective, or another adverb, and whether they tell how, when, or where.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your Goal",
+   "text": "I can find adverbs and tell whether they modify a verb, an adjective, or another adverb, and whether they tell how, when, or where.",
+   "goal_en": "I can find adverbs and tell whether they modify a verb, an adjective, or another adverb, and whether they tell how, when, or where."
+  },
+  {
+   "type": "rule",
+   "title": "The Rule",
+   "text": "An adverb modifies a verb, an adjective, or another adverb. With a verb, it may tell how, when, or where. Many adverbs end in -ly, but friendly, lively, kindly, and lonely are usually adjectives. Some adverbs have no -ly: afterward, sometimes, later, often, soon, here, there, everywhere, not, fast, hard, long, and straight.",
+   "steps": [
+    "Find the describing word.",
+    "Ask what it modifies: verb, adjective, or adverb?",
+    "If it modifies a verb, ask how, when, or where.",
+    "Do not trust -ly alone; check the word's job."
+   ],
+   "hint": "How, when, or where? And what word does it describe?"
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 1",
+   "question": "In 'The boy waited patiently for his turn,' patiently modifies ___.",
+   "options": [
+    "the boy",
+    "waited",
+    "turn",
+    "his"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Patiently tells how the boy waited.",
+    "Waited is the verb.",
+    "So patiently modifies waited."
+   ],
+   "explanation": {
+    "answer": "waited",
+    "evidence_or_rule": "Patiently is an adverb modifying the verb waited.",
+    "distractor_note": "Boy and turn are nouns; his shows possession.",
+    "strategy": "Ask: how did he wait?"
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 2",
+   "question": "In 'The test was rather easy,' rather modifies ___.",
+   "options": [
+    "test",
+    "was",
+    "easy",
+    "the"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "Easy is an adjective describing the test.",
+    "Rather tells how easy it was.",
+    "So rather modifies the adjective easy."
+   ],
+   "explanation": {
+    "answer": "easy",
+    "evidence_or_rule": "An adverb can modify an adjective; rather modifies easy.",
+    "distractor_note": "Test is a noun and was is a linking verb.",
+    "strategy": "Find the adjective being described."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 1",
+   "question": "Which word is an adverb in 'We often practice reading in class'?",
+   "options": [
+    "often",
+    "practice",
+    "reading",
+    "class"
+   ],
+   "correct_index": 0,
+   "hint": "It tells how often, with no -ly.",
+   "explanation": {
+    "answer": "often",
+    "evidence_or_rule": "Often is an adverb telling how often we practice.",
+    "distractor_note": "Practice and reading are verb forms; class is a noun.",
+    "strategy": "Look for how, when, or where words."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 2",
+   "question": "The students listened ___ to the science lesson.",
+   "options": [
+    "careful",
+    "carefully",
+    "carefulness",
+    "care"
+   ],
+   "correct_index": 1,
+   "hint": "Describe the verb listened.",
+   "explanation": {
+    "answer": "carefully",
+    "evidence_or_rule": "Carefully is an adverb modifying listened.",
+    "distractor_note": "Careful is an adjective; carefulness and care are nouns.",
+    "strategy": "A verb needs an adverb here."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 3",
+   "question": "In 'He arrived early for practice,' early tells ___.",
+   "options": [
+    "how",
+    "where",
+    "when",
+    "which one"
+   ],
+   "correct_index": 2,
+   "hint": "Early is about time.",
+   "explanation": {
+    "answer": "when",
+    "evidence_or_rule": "Early tells when he arrived.",
+    "distractor_note": "It gives time, not manner, place, or choice.",
+    "strategy": "Time words answer when."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common Trap: -ly Is Not Always an Adverb",
+   "text": "Friendly, lively, kindly, and lonely usually work as adjectives, even though they end in -ly. And often, soon, fast, and hard can be adverbs with no -ly at all. Always check the word's job.",
+   "question": "Which word is usually an adjective?",
+   "options": [
+    "often",
+    "soon",
+    "friendly",
+    "everywhere"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "friendly",
+    "evidence_or_rule": "Friendly is usually an adjective despite ending in -ly.",
+    "distractor_note": "Often, soon, and everywhere are adverbs without -ly.",
+    "strategy": "Check the job, not just the ending."
+   }
+  }
+ ]
+}
