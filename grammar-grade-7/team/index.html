@@ -685,7 +685,7 @@ function showHelp(){
    '<p style="margin:.3rem 0"><b>1. Pick a set and a mode.</b> Board: teams take turns choosing a number. Quick Fire: questions come one after another and the turn moves to the next team.</p>'+
    '<p style="margin:.3rem 0"><b>2. Teams.</b> Up to 10. Tap a name to rename it. The turn moves round the teams.</p>'+
    '<p style="margin:.3rem 0"><b>3. Scoring.</b> A correct answer is +15 for the team. A wrong answer is -15. Every question shows why the right answer is right.</p>'+
-   '<p style="margin:.3rem 0"><b>4. Power-ups.</b> Some tiles hide one, and nothing on the board gives it away. Answer correctly and it is revealed in the centre: Steal, Swap or Freeze, yours to use. Answer wrong and nothing happens: the power-up goes back for a later question.</p>'+
+   '<p style="margin:.3rem 0"><b>4. Power-ups.</b> Some tiles hide one, and nothing on the board gives it away. Answer correctly and it is revealed in the center: Steal, Swap or Freeze, yours to use. Answer wrong and nothing happens: the power-up goes back for a later question.</p>'+
    '<p style="margin:.3rem 0"><b>5. Challenges.</b> A few tiles are physical challenges worth +15. Do it or skip it; a skipped challenge is not counted as an answered question.</p>'+
    '<p style="margin:.3rem 0"><b>6. Timer.</b> Optional. Turn it off if the class needs thinking time.</p>'+
    '<p style="margin:.3rem 0"><b>7. Results.</b> The board ranks the teams once every question has been played. Ending early shows the score so far and declares no winner.</p>'+
@@ -729,8 +729,8 @@ document.addEventListener('click',e=>{
     case 'chal-skip':{session.used[cur.i]='skip';finishTurn(false,'Challenge skipped');break}
     case 'sp-target':{const tt=session.teams;const qq=gameById(session.gid).qs[cur.i];const s=qq.p||15;tt[i].score-=s;tt[cur.to].score+=s;finishTurn(false,cur.spMsg+' \u00b7 stole '+s+' from '+tt[i].name+' ('+tt[i].score+' now)');break}
     case 'sp-cancel':{const gg2=gameById(session.gid);const base2=(gg2&&gg2.qs[cur.i].p)||15;const t2=session.teams;
-      if(cur.sp==='swap'){t2[cur.to].score+=base2;finishTurn(false,t2[cur.to].name+' +'+base2+' (swap cancelled)')}
-      else finishTurn(false,'Power-up cancelled');
+      if(cur.sp==='swap'){t2[cur.to].score+=base2;finishTurn(false,t2[cur.to].name+' +'+base2+' (swap canceled)')}
+      else finishTurn(false,'Power-up canceled');
       break}
     case 'sp-swap':{const tt=session.teams;const take=Math.min(SWAPMARKS,Math.max(0,tt[i].score));tt[i].score-=take;tt[cur.to].score+=take;finishTurn(false,take>0?tt[cur.to].name+' swapped '+take+' marks with '+tt[i].name+' ('+tt[i].name+' '+tt[i].score+')':tt[i].name+' had no marks to swap, so nothing moved');break}
     case 'sp-freeze':{session.frozen=session.frozen||{};session.frozen[i]=true;finishTurn(false,cur.spMsg+' \u00b7 '+session.teams[i].name+' loses the next turn');break}

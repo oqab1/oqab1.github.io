@@ -218,9 +218,9 @@ Built-in sets: G7 Comparatives & Superlatives (ADVANCED 1, 2), G7 Reality TV and
   the text and summarising it, so a class can play without the book in hand.
 - **The Team Game follows the unit.** The board opens on the unit the student has selected in the app.
 
-- **British English is the standard.** New and edited text uses British spelling (behaviour,
-  colour, programme, centre). A reading text reproduced from a book keeps the book’s own spelling.
-  Existing questions are not rewritten just for spelling.
+- **American English is the standard.** New and edited text uses American spelling (behavior,
+  color, program, center). A reading text reproduced from a book keeps the book’s own spelling.
+  Spelling is the only change applied to existing questions.
 
 ## 14. Student PIN in the vocabulary app (11 December 2026)
 
