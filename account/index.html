@@ -93,7 +93,7 @@ footer a{color:var(--green)}
   var app=document.getElementById('app');
   var M=window.OQAccount;
   var LANG_KEY='oqab-acct-lang';
-  var lang=(function(){try{return localStorage.getItem(LANG_KEY)==='en'?'en':'ar'}catch(e){return 'ar'}})();
+  var lang=(function(){try{return localStorage.getItem(LANG_KEY)==='ar'?'ar':'en'}catch(e){return 'en'}})();
   var pendingMerge=false;
 
   function setLang(l){
