@@ -865,7 +865,27 @@
   };
 
   /* ---------- class students: code + class code + PIN ---------- */
+  /* Which path verifies the class PIN: 'function' (custom token) or 'browser'
+     (Firebase Auth password check plus a class-code check in the browser).
+     One config value decides, so switching later touches nothing else. */
+  M.pinMode = function () {
+    var c = window.OQ_ACCOUNT_CONFIG || {};
+    return c.pinMode === 'browser' ? 'browser' : 'function';
+  };
+
   M.signInClass = function (code, classCode, pin) {
+    if (M.pinMode() === 'browser') {
+      return M.ready().then(function () {
+        var b = state.backend;
+        if (!b) { var e0 = new Error('no-config'); e0.code = 'no-config'; throw e0; }
+        return b.joinClass(classCode).then(function (cls) {
+          return b.signIn(String(code || '').trim(), String(pin || '').trim()).then(function (u) {
+            if (u.classId && cls && u.classId !== cls.classId) { var e1 = new Error('wrong-class'); e1.code = 'wrong-class'; throw e1; }
+            return afterSignIn(u);
+          });
+        });
+      });
+    }
     return M.ready().then(function () {
       var payload = { code: String(code || '').trim(), classCode: String(classCode || '').trim(), pin: String(pin || '').trim() };
       if (!payload.code || !payload.classCode || !/^\d{6}$/.test(payload.pin)) {
@@ -912,18 +932,22 @@
       }
       return fb().then(function (a) {
         var email = recovery || authEmailFor(username);
-        return a.dbMod.getDoc(a.dbMod.doc(a.db, 'usernames', username)).then(function (snap) {
-          if (snap.exists()) { var e = new Error('taken'); e.code = 'taken'; throw e; }
-          return a.authMod.createUserWithEmailAndPassword(a.auth, email, password);
-        }).then(function (cred) {
+        return a.authMod.createUserWithEmailAndPassword(a.auth, email, password).then(function (cred) {
           var uid = cred.user.uid, now = new Date().toISOString();
           var doc = {
             username: username, public: true, role: 'student', displayName: (o.displayName || '').slice(0, 40),
             recoveryEmail: recovery || '', createdAt: now, lastSeenAt: now,
             consent: { version: '2026-12-12', at: now, by: 'parent-or-student' }
           };
+          /* the handle is claimed by creating the document: Firestore refuses the
+             create when the name is taken, and the half-made account is removed */
           return a.dbMod.setDoc(a.dbMod.doc(a.db, 'users', uid), doc)
-            .then(function () { return a.dbMod.setDoc(a.dbMod.doc(a.db, 'usernames', username), { uid: uid, email: email, createdAt: now }); })
+            .then(function () { return a.dbMod.setDoc(a.dbMod.doc(a.db, 'usernames', username), { uid: uid, createdAt: now }); })
+            .catch(function (err) {
+              return a.authMod.deleteUser(cred.user).catch(function () {}).then(function () {
+                var e = new Error('taken'); e.code = 'taken'; throw e;
+              });
+            })
             .then(function () { return loadUserDoc(a, uid); });
         });
       }).then(function (u) { return afterSignIn(u); });
@@ -940,13 +964,15 @@
           .then(function (j) { try { localStorage.setItem('oqm-session', JSON.stringify(j.user)); } catch (e) {} return afterSignIn(j.user); });
       }
       return fb().then(function (a) {
-        var emailP = looksEmail(id) ? Promise.resolve(id) : a.dbMod.getDoc(a.dbMod.doc(a.db, 'usernames', normUser(id))).then(function (snap) {
-          if (!snap.exists()) { var e = new Error('wrong'); e.code = 'wrong'; throw e; }
-          var d = snap.data() || {};
-          return d.email || authEmailFor(normUser(id));
+        if (looksEmail(id)) {
+          return a.authMod.signInWithEmailAndPassword(a.auth, id, String(password || ''))
+            .then(function (cred) { return loadUserDoc(a, cred.user.uid); });
+        }
+        var call = a.fnMod.httpsCallable(a.fns, 'publicSignIn');
+        return call({ username: normUser(id), password: String(password || '') }).then(function (res) {
+          var d = res.data || {};
+          return a.authMod.signInWithCustomToken(a.auth, d.token).then(function () { return loadUserDoc(a, d.uid); });
         });
-        return emailP.then(function (email) { return a.authMod.signInWithEmailAndPassword(a.auth, email, String(password || '')); })
-          .then(function (cred) { return loadUserDoc(a, cred.user.uid); });
       }).then(function (u) { return afterSignIn(u); });
     });
   };
@@ -961,15 +987,11 @@
         }).then(function (r) { return r.json().then(function (j) { if (!r.ok) { var e = new Error(j.error || 'netErr'); e.code = j.error || 'netErr'; throw e; } return j; }); });
       }
       return fb().then(function (a) {
-        var emailP = looksEmail(id) ? Promise.resolve(id) : a.dbMod.getDoc(a.dbMod.doc(a.db, 'usernames', normUser(id))).then(function (snap) {
-          if (!snap.exists()) { var e = new Error('wrong'); e.code = 'wrong'; throw e; }
-          var d = snap.data() || {};
-          if (!d.email || String(d.email).indexOf('@' + PUBLIC_DOMAIN) > 0) { var e2 = new Error('no-recovery'); e2.code = 'no-recovery'; throw e2; }
-          return d.email;
-        });
-        return emailP.then(function (email) {
-          return a.authMod.sendPasswordResetEmail(a.auth, email).then(function () { return { sent: true, email: email }; });
-        });
+        if (looksEmail(id)) {
+          return a.authMod.sendPasswordResetEmail(a.auth, id).then(function () { return { sent: true }; });
+        }
+        var call = a.fnMod.httpsCallable(a.fns, 'requestPasswordReset');
+        return call({ username: normUser(id) }).then(function () { return { sent: true }; });
       });
     });
   };

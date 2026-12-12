@@ -214,12 +214,12 @@ service cloud.firestore {
     // A signed-out student reads exactly one document to find the email behind
     // their own username; listing is never allowed.
     match /usernames/{username} {
-      allow get: if true;
-      allow list: if isTeacher();
+      // no email and no readable lookup: the functions resolve a username on the
+      // server, so a stranger who guesses a handle learns nothing from Firestore.
+      allow get, list: if isTeacher();
       allow create: if signedIn()
         && request.resource.data.uid == request.auth.uid
-        && request.resource.data.keys().hasOnly(['uid', 'email', 'createdAt'])
-        && request.resource.data.email is string
+        && request.resource.data.keys().hasOnly(['uid', 'createdAt'])
         && request.resource.data.createdAt is string
         && username.matches('^[a-z0-9][a-z0-9._-]{2,19}$');
       allow update, delete: if isTeacher();

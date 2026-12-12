@@ -87,3 +87,49 @@ exports.classSignIn = onCall({ region: REGION, enforceAppCheck: false }, async (
     displayName: (userSnap.exists && userSnap.get('displayName')) || ''
   };
 });
+
+/* ---------- public accounts ----------
+   The username-to-account lookup never leaves the server: the function does the
+   password check itself and returns a custom token, so a stranger who guesses a
+   handle learns nothing, not even an email address. */
+function idtool(path, body) {
+  const url = 'https://identitytoolkit.googleapis.com/v1/' + path + '?key=' + encodeURIComponent(API_KEY);
+  return fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+}
+
+exports.publicSignIn = onCall({ region: REGION, enforceAppCheck: false }, async (req) => {
+  const username = norm(req.data && req.data.username);
+  const password = String((req.data && req.data.password) || '');
+  if (!/^[a-z0-9][a-z0-9._-]{2,19}$/.test(username) || !password) throw new HttpsError('invalid-argument', 'need-username-password');
+
+  const db = admin.firestore();
+  const uSnap = await db.doc('usernames/' + username).get();
+  if (!uSnap.exists) throw new HttpsError('permission-denied', 'wrong');
+  const uid = uSnap.get('uid');
+
+  /* the account's auth email lives only in Firebase Auth, never in a readable document */
+  let user;
+  try { user = await admin.auth().getUser(uid); } catch (e) { throw new HttpsError('permission-denied', 'wrong'); }
+
+  const res = await idtool('accounts:signInWithPassword', { email: user.email, password, returnSecureToken: true });
+  if (!res.ok) throw new HttpsError('permission-denied', 'wrong');
+
+  const token = await admin.auth().createCustomToken(uid, { role: 'student', public: true });
+  return { token, uid };
+});
+
+/* Sends the reset mail to the address on the account. Returns only that it was sent. */
+exports.requestPasswordReset = onCall({ region: REGION, enforceAppCheck: false }, async (req) => {
+  const username = norm(req.data && req.data.username);
+  if (!/^[a-z0-9][a-z0-9._-]{2,19}$/.test(username)) throw new HttpsError('invalid-argument', 'need-username');
+
+  const db = admin.firestore();
+  const uSnap = await db.doc('usernames/' + username).get();
+  if (!uSnap.exists) throw new HttpsError('not-found', 'no-account');
+  let user;
+  try { user = await admin.auth().getUser(uSnap.get('uid')); } catch (e) { throw new HttpsError('not-found', 'no-account'); }
+
+  const res = await idtool('accounts:sendOobCode', { requestType: 'PASSWORD_RESET', email: user.email });
+  if (!res.ok) throw new HttpsError('internal', 'reset-failed');
+  return { sent: true };
+});
