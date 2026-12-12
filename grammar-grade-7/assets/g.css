@@ -112,3 +112,12 @@ body.focus .hbar{display:block}
 .glesson.soon{background:#f7f2e6;box-shadow:none;border:1px dashed #c9bda3;color:#6d6455}
 .glesson.soon .ln{background:#efe8da;color:#6d6455}
 .glesson.soon .lname{color:#5d5648;font-weight:600}
+
+/* ---------- solo / team choice at the start of every lesson, review and set ---------- */
+.choice{display:grid;gap:.6rem;margin:.7rem 0 .4rem}
+@media(min-width:520px){.choice{grid-template-columns:1fr 1fr}}
+.choice .big{min-height:3.6rem;font-size:1.15rem}
+a.big.teamlink{display:inline-flex;align-items:center;justify-content:center;background:var(--teal,#1a9fb7);
+  color:#fff;border-radius:.5rem;padding:.9rem 1.5rem;min-height:3.6rem;text-decoration:none;font-size:1.15rem}
+a.big.teamlink:hover{filter:brightness(1.07)}
+a.big.teamlink:focus-visible{outline:3px solid var(--gold,#ffc800);outline-offset:2px}
