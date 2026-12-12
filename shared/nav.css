@@ -169,3 +169,7 @@ html.dark .oqfoot-word,html[data-theme=dark] .oqfoot-word,.oq-brand-on-dark .oqf
 html.dark .oqfoot-word .oqbrand-e,html[data-theme=dark] .oqfoot-word .oqbrand-e,.oq-brand-on-dark .oqfoot-word .oqbrand-e{color:#e6c46a}
 html.dark .oqfoot a,html[data-theme=dark] .oqfoot a{color:#9fd8bd}
 html.dark .oqfoot-ver,html[data-theme=dark] .oqfoot-ver{opacity:1;color:#f6f2ea}
+/* light-surface footer: the gold and the small print hold their contrast on cream */
+.oqfoot-word .oqbrand-e{color:#86610f}
+.oqfoot-credit,.oqfoot-ver{color:#4f4738}
+.oqfoot-ver{opacity:1}
