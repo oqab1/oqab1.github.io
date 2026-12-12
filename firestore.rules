@@ -210,6 +210,21 @@ service cloud.firestore {
       allow delete: if isTeacher();
     }
 
+    // ---- public usernames: one document per handle, so a username stays unique.
+    // A signed-out student reads exactly one document to find the email behind
+    // their own username; listing is never allowed.
+    match /usernames/{username} {
+      allow get: if true;
+      allow list: if isTeacher();
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'email', 'createdAt'])
+        && request.resource.data.email is string
+        && request.resource.data.createdAt is string
+        && username.matches('^[a-z0-9][a-z0-9._-]{2,19}$');
+      allow update, delete: if isTeacher();
+    }
+
     // ---- everything else ----
     match /{document=**} {
       allow read, write: if false;

@@ -791,3 +791,186 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go);
   else go();
 })();
+
+/* Part 3: one account for the whole site.
+   Class students sign in with code + class code + PIN, verified by the classSignIn
+   function which returns a custom token. Public accounts sign up with a username and
+   password, an optional recovery email and parent consent. Either way there is one
+   Firebase user and one session, so every section that loads this file is already
+   signed in. Guest mode is untouched: nothing here runs until someone chooses to
+   sign in. */
+(function () {
+  'use strict';
+  var M = window.OQAccount, state = M.state;
+  var SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
+  var PUBLIC_DOMAIN = 'public.oqab.invalid';
+  var FN_REGION = 'europe-west1';
+  var api = null;
+
+  function fb() {
+    if (api) return Promise.resolve(api);
+    var cfg = window.OQ_FIREBASE_CONFIG;
+    return Promise.all([
+      import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js'),
+      import(SDK + 'firebase-firestore.js'), import(SDK + 'firebase-functions.js')
+    ]).then(function (mods) {
+      var app = mods[0].getApps && mods[0].getApps().length ? mods[0].getApp() : mods[0].initializeApp(cfg);
+      api = {
+        authMod: mods[1], dbMod: mods[2], fnMod: mods[3], app: app,
+        auth: mods[1].getAuth(app), db: mods[2].getFirestore(app),
+        fns: mods[3].getFunctions(app, FN_REGION)
+      };
+      return api;
+    });
+  }
+
+  function normUser(u) { return String(u || '').trim().toLowerCase(); }
+  function validUser(u) { return /^[a-z0-9][a-z0-9._-]{2,19}$/.test(u); }
+  function looksEmail(s) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(s || '').trim()); }
+  function authEmailFor(u) { return normUser(u) + '@' + PUBLIC_DOMAIN; }
+
+  function loadUserDoc(a, uid) {
+    return a.dbMod.getDoc(a.dbMod.doc(a.db, 'users', uid)).then(function (snap) {
+      var d = snap.exists() ? snap.data() : {};
+      return {
+        uid: uid, code: d.code || '', username: d.username || '', classId: d.classId || '',
+        classLabel: d.classLabel || '', role: d.role || 'student', public: !!d.public,
+        displayName: d.displayName || '', recoveryEmail: d.recoveryEmail || ''
+      };
+    }).catch(function () { return { uid: uid, code: '', username: '', classId: '', role: 'student', displayName: '' }; });
+  }
+
+  /* one place that finishes a sign-in, so every path behaves the same */
+  function afterSignIn(u) {
+    var previous = state.user && state.user.uid;
+    if (previous && previous !== u.uid) M.clearDeviceCopies();
+    state.user = u; state.writesThisSession = {}; state.queued = false;
+    M.notice = '';
+    return M.mergeAndSync().then(function (changed) {
+      M.renderStrip();
+      M.identityEvent(previous && previous !== u.uid ? 'student' : '');
+      return { user: u, merged: changed };
+    });
+  }
+  M.afterSignIn = afterSignIn;
+
+  /* the name a student is shown by: first name + class for class students, first name only in public */
+  M.displayNameFor = function (u) {
+    if (!u) return '';
+    var first = String(u.displayName || u.username || '').trim().split(/\s+/)[0] || '';
+    if (!first) return '';
+    if (u.public) return first;
+    var cls = String(u.classLabel || u.classId || '').trim();
+    return cls ? first + ' · ' + cls : first;
+  };
+
+  /* ---------- class students: code + class code + PIN ---------- */
+  M.signInClass = function (code, classCode, pin) {
+    return M.ready().then(function () {
+      var payload = { code: String(code || '').trim(), classCode: String(classCode || '').trim(), pin: String(pin || '').trim() };
+      if (!payload.code || !payload.classCode || !/^\d{6}$/.test(payload.pin)) {
+        var bad = new Error('need-fields'); bad.code = 'need-fields'; throw bad;
+      }
+      if (state.mode === 'mock') {
+        return fetch(location.origin + '/__mock/class-signin', {
+          method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload)
+        }).then(function (r) { return r.json().then(function (j) { if (!r.ok) { var e = new Error(j.error || 'wrong'); e.code = j.error || 'wrong'; throw e; } return j; }); })
+          .then(function (j) {
+            try { localStorage.setItem('oqm-session', JSON.stringify(j.user)); } catch (e) {}
+            return afterSignIn(j.user);
+          });
+      }
+      return fb().then(function (a) {
+        var call = a.fnMod.httpsCallable(a.fns, 'classSignIn');
+        return call(payload).then(function (res) {
+          var d = res.data || {};
+          return a.authMod.signInWithCustomToken(a.auth, d.token).then(function () { return loadUserDoc(a, d.uid); })
+            .then(function (u) {
+              u.classLabel = d.classLabel || ''; u.code = d.code || u.code;
+              return u;
+            });
+        });
+      }).then(function (u) { return afterSignIn(u); });
+    });
+  };
+
+  /* ---------- public accounts: username + password ---------- */
+  M.signUpPublic = function (o) {
+    o = o || {};
+    var username = normUser(o.username), password = String(o.password || ''), recovery = String(o.recoveryEmail || '').trim();
+    return M.ready().then(function () {
+      if (!validUser(username)) { var e1 = new Error('bad-username'); e1.code = 'bad-username'; throw e1; }
+      if (password.length < 8) { var e2 = new Error('short-password'); e2.code = 'short-password'; throw e2; }
+      if (recovery && !looksEmail(recovery)) { var e3 = new Error('bad-email'); e3.code = 'bad-email'; throw e3; }
+      if (!o.consent) { var e4 = new Error('need-consent'); e4.code = 'need-consent'; throw e4; }
+      if (state.mode === 'mock') {
+        return fetch(location.origin + '/__mock/public-create', {
+          method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ username: username, password: password, recoveryEmail: recovery, displayName: o.displayName || '' })
+        }).then(function (r) { return r.json().then(function (j) { if (!r.ok) { var e = new Error(j.error || 'netErr'); e.code = j.error || 'netErr'; throw e; } return j; }); })
+          .then(function (j) { try { localStorage.setItem('oqm-session', JSON.stringify(j.user)); } catch (e) {} return afterSignIn(j.user); });
+      }
+      return fb().then(function (a) {
+        var email = recovery || authEmailFor(username);
+        return a.dbMod.getDoc(a.dbMod.doc(a.db, 'usernames', username)).then(function (snap) {
+          if (snap.exists()) { var e = new Error('taken'); e.code = 'taken'; throw e; }
+          return a.authMod.createUserWithEmailAndPassword(a.auth, email, password);
+        }).then(function (cred) {
+          var uid = cred.user.uid, now = new Date().toISOString();
+          var doc = {
+            username: username, public: true, role: 'student', displayName: (o.displayName || '').slice(0, 40),
+            recoveryEmail: recovery || '', createdAt: now, lastSeenAt: now,
+            consent: { version: '2026-12-12', at: now, by: 'parent-or-student' }
+          };
+          return a.dbMod.setDoc(a.dbMod.doc(a.db, 'users', uid), doc)
+            .then(function () { return a.dbMod.setDoc(a.dbMod.doc(a.db, 'usernames', username), { uid: uid, email: email, createdAt: now }); })
+            .then(function () { return loadUserDoc(a, uid); });
+        });
+      }).then(function (u) { return afterSignIn(u); });
+    });
+  };
+
+  M.signInPublic = function (username, password) {
+    return M.ready().then(function () {
+      var id = String(username || '').trim();
+      if (state.mode === 'mock') {
+        return fetch(location.origin + '/__mock/public-signin', {
+          method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username: normUser(id), password: String(password || '') })
+        }).then(function (r) { return r.json().then(function (j) { if (!r.ok) { var e = new Error(j.error || 'wrong'); e.code = j.error || 'wrong'; throw e; } return j; }); })
+          .then(function (j) { try { localStorage.setItem('oqm-session', JSON.stringify(j.user)); } catch (e) {} return afterSignIn(j.user); });
+      }
+      return fb().then(function (a) {
+        var emailP = looksEmail(id) ? Promise.resolve(id) : a.dbMod.getDoc(a.dbMod.doc(a.db, 'usernames', normUser(id))).then(function (snap) {
+          if (!snap.exists()) { var e = new Error('wrong'); e.code = 'wrong'; throw e; }
+          var d = snap.data() || {};
+          return d.email || authEmailFor(normUser(id));
+        });
+        return emailP.then(function (email) { return a.authMod.signInWithEmailAndPassword(a.auth, email, String(password || '')); })
+          .then(function (cred) { return loadUserDoc(a, cred.user.uid); });
+      }).then(function (u) { return afterSignIn(u); });
+    });
+  };
+
+  /* ---------- forgot password ---------- */
+  M.resetPassword = function (identifier) {
+    var id = String(identifier || '').trim();
+    return M.ready().then(function () {
+      if (state.mode === 'mock') {
+        return fetch(location.origin + '/__mock/reset', {
+          method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: id })
+        }).then(function (r) { return r.json().then(function (j) { if (!r.ok) { var e = new Error(j.error || 'netErr'); e.code = j.error || 'netErr'; throw e; } return j; }); });
+      }
+      return fb().then(function (a) {
+        var emailP = looksEmail(id) ? Promise.resolve(id) : a.dbMod.getDoc(a.dbMod.doc(a.db, 'usernames', normUser(id))).then(function (snap) {
+          if (!snap.exists()) { var e = new Error('wrong'); e.code = 'wrong'; throw e; }
+          var d = snap.data() || {};
+          if (!d.email || String(d.email).indexOf('@' + PUBLIC_DOMAIN) > 0) { var e2 = new Error('no-recovery'); e2.code = 'no-recovery'; throw e2; }
+          return d.email;
+        });
+        return emailP.then(function (email) {
+          return a.authMod.sendPasswordResetEmail(a.auth, email).then(function () { return { sent: true, email: email }; });
+        });
+      });
+    });
+  };
+})();
