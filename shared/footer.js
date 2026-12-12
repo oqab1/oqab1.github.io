@@ -13,6 +13,10 @@
   function build() {
     var f = document.createElement('footer');
     f.className = 'oqfoot';
+    var brand = document.createElement('div');
+    brand.className = 'oqfoot-brand';
+    brand.innerHTML = '<img class="oqfoot-mark" src="/assets/logo/oqab-emblem.svg" width="28" height="28" alt="Oqab English logo" decoding="async">' +
+      '<span class="oqfoot-word"><span class="oqbrand-o">Oqab</span> <span class="oqbrand-e">English</span></span>';
     var nav = document.createElement('p');
     nav.className = 'oqfoot-links';
     LINKS.forEach(function (l, i) {
@@ -31,6 +35,7 @@
     var ver = document.createElement('span');
     ver.className = 'oqfoot-ver';
     ver.textContent = VERSION;
+    f.appendChild(brand);
     f.appendChild(nav);
     f.appendChild(wa);
     f.appendChild(credit);

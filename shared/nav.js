@@ -97,8 +97,32 @@
   });
 
   var host = document.querySelector('header.top') || document.querySelector('header.mt-top') || document.querySelector('header.hero') || document.querySelector('header');
-  if (host) { btn.className = 'oqnav-btn in'; host.insertBefore(btn, host.firstChild); }
-  else { document.body.appendChild(btn); }
+
+  // ---- brand: the emblem and the wordmark, from this one shared component ----
+  var brand = null;
+  if (!document.querySelector('.oqbrand')) {
+    brand = document.createElement('a');
+    brand.className = 'oqbrand';
+    brand.href = '/';
+    brand.setAttribute('aria-label', 'Oqab English - home');
+    brand.innerHTML = '<img class="oqbrand-mark" src="/assets/logo/oqab-emblem.svg" width="30" height="30" alt="Oqab English logo" decoding="async">' +
+      '<span class="oqbrand-word"><span class="oqbrand-o">Oqab</span> <span class="oqbrand-e">English</span></span>';
+  }
+  if (host) {
+    host.classList.add('oq-has-brand');
+    btn.className = 'oqnav-btn in';
+    if (brand) host.insertBefore(brand, host.firstChild);
+    host.insertBefore(btn, brand ? brand.nextSibling : host.firstChild);
+  } else {
+    // pages with no header of their own get a slim brand bar at the top
+    var bar = document.createElement('div');
+    bar.className = 'oqbrand-bar';
+    if (brand) bar.appendChild(brand);
+    btn.className = 'oqnav-btn in';
+    bar.appendChild(btn);
+    document.documentElement.classList.add('oq-brandbar');
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
   var noChip = document.documentElement.hasAttribute('data-no-chip');
   var chip = document.createElement('a');
   chip.className = 'oqnav-chip';
