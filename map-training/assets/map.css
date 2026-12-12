@@ -354,3 +354,37 @@ html.dark .chip.ok{background:#1d4a34;color:#d6f5e3}
 html.dark .chip.warn{background:#4a3c18;color:#f7e7bd}
 html.dark .chip.bad{background:#4a2620;color:#f8d9cf}
 html.dark .chip.new{background:#33305a;color:#dcd9f7}
+
+/* ---- contrast pass: navy surfaces and dark mode, WCAG AA ---- */
+/* the level card is navy in both modes, so its own text has to be light in both */
+.levelcard p.lc-cando,.levelcard .lc-cando{color:#eef4ff}
+.levelcard p.muted,.levelcard .muted{color:#b9cdec}
+
+html.dark body.map-page{background:#151824 radial-gradient(circle at 20px 20px,#1e2233 2px,transparent 3px) 0 0/40px 40px;color:#e9e9f0}
+html.dark .card,html.dark .panel,html.dark .faq,html.dark .step{background:#232738;box-shadow:none}
+html.dark .card p,html.dark .step p,html.dark .step li,html.dark .faq p,html.dark .faq li,html.dark .card li{color:#e6eaf4}
+html.dark .step h2,html.dark .faq h2,html.dark .card h1,html.dark .card h2,html.dark .card h3{color:#f4f7fd}
+html.dark .step .mean{background:#1d2735;border-right-color:#8fb3ff;color:#dfe7f7}
+html.dark .step .mean b{color:#a9c3ea}
+html.dark .stem{color:#eef2f9}
+html.dark .ringcell,html.dark .ringcell i,html.dark .step .sb span,html.dark .step .meta{color:#c3c9d8}
+html.dark a.btn,html.dark a.btn.ghost,html.dark .linkbtn,html.dark .mt-foot a{color:#a9c8ff}
+html.dark .langbtn{background:#232738;color:#e9e9f0;border-color:#8fb3ff}
+html.dark .langbtn.on{background:#8fb3ff;color:#151824}
+html.dark .langbtn:hover{background:#2c3145}
+html.dark .mt-foot,html.dark .mt-foot .disc,html.dark .disc,html.dark .lead,html.dark .disc-short{color:#c3c9d8}
+html.dark .mt-sub a[aria-current="page"]{background:#e9edf7;color:#0b2545}
+html.dark .ex-hero{background:#101a2e}
+html.dark .ex-hero p{color:#d7e3f7}
+html.dark .week .day,html.dark .seg,html.dark .growth{background:#2c3145;color:#e9e9f0}
+html.dark .skillrow{border-bottom-color:#39405a}
+html.dark .parent{background:#0b2545}
+html.dark .parent p,html.dark .parent li{color:#dbe7ff}
+.ex-cta p,.ex-cta li{color:#fff}
+html.dark .mt-wrap a:not(.btn),html.dark .mt-wrap a:not(.btn):visited{color:#a9c8ff}
+html.dark .parent a{color:var(--gold)}
+html.dark summary,html.dark .faq summary,html.dark .passage summary{color:#e6eaf4}
+html.dark .step .sn{background:#3a4054;color:#fff}
+html.dark .step.current .sn{background:#8fb3ff;color:#151824}
+html.dark .ex-cta a,html.dark .ex-cta a:visited{color:#2b2b2b}
+html.dark .mt-wrap .ex-cta a,html.dark .mt-wrap .ex-cta a:visited{color:#2b2b2b}
