@@ -14,6 +14,19 @@
    "type": "goal",
    "title": "Your goal",
    "text": "I can use action, linking, and helping verbs, verb tenses, and irregular verb forms from Lessons 12 to 21."
+  },
+  {
+   "type": "rule",
+   "title": "Review the rules",
+   "text": "An action verb shows what the subject does, and a linking verb connects the subject to a word that describes or renames it. A transitive verb passes its action to a direct object, an intransitive verb does not, and an indirect object tells to whom or for whom the action is done. Verb tenses show time: present, past, and future. A main verb carries the meaning, and helping verbs work with it to show tense or form. Progressive forms use a form of 'be' with the -ing form, and perfect tenses use a form of 'have' with the past participle. Irregular verbs change form in their own ways, so learn each verb's past and past participle.",
+   "steps": [
+    "Find the verb and ask: action, linking, or helping?",
+    "Check for a direct object, then an indirect object.",
+    "Read the time words to choose the tense.",
+    "For progressive, look for 'be' plus -ing; for perfect, 'have' plus the past participle.",
+    "With irregular verbs, use the learned past and past participle forms."
+   ],
+   "hint": "Verb first, object second, time third: check them in that order."
   }
  ]
 }
