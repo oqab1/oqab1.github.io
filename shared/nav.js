@@ -128,6 +128,12 @@
     host.classList.add('oq-has-brand');
     if (surfaceIsDark(host)) host.classList.add('oq-brand-on-dark');
     btn.className = 'oqnav-btn in';
+    // a real spacer element, so the page's own header content always starts below the
+    // band no matter how that page styles its own header
+    var band = document.createElement('div');
+    band.className = 'oqnav-band';
+    band.setAttribute('aria-hidden', 'true');
+    host.insertBefore(band, host.firstChild);
     if (brand) host.insertBefore(brand, host.firstChild);
     host.insertBefore(btn, brand ? brand.nextSibling : host.firstChild);
   } else {
@@ -161,11 +167,16 @@
   }
   function open() {
     lastFocus = document.activeElement;
+    renderTools();
     ov.classList.add('open');
     nav.classList.add('open');
     nav.setAttribute('aria-hidden', 'false');
     btn.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
+    // the header band travels with the drawer by exactly the drawer's width
+    var w = Math.round(nav.getBoundingClientRect().width) || 0;
+    document.documentElement.style.setProperty('--oqnav-shift', w + 'px');
+    document.documentElement.classList.add('oq-drawer-open');
     closeBtn.focus();
   }
   function close() {
@@ -174,8 +185,40 @@
     nav.setAttribute('aria-hidden', 'true');
     btn.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
+    document.documentElement.classList.remove('oq-drawer-open');
     var back = (lastFocus && lastFocus.focus && lastFocus !== document.body) ? lastFocus : btn;
     back.focus();
+  }
+
+  // ---- page tools in the drawer ----
+  // A page registers its own controls here (text size, sound, dark mode) instead of
+  // floating a "..." panel under the header. OQNavTools() returns an array of
+  // { label, on, run }.
+  var toolsBox = document.createElement('div');
+  toolsBox.className = 'oqnav-tools';
+  toolsBox.hidden = true;
+  nav.insertBefore(toolsBox, nav.querySelector('.oqnav-wa'));
+  function renderTools() {
+    var list = [];
+    try { if (typeof window.OQNavTools === 'function') list = window.OQNavTools() || []; } catch (e) { list = []; }
+    toolsBox.innerHTML = '';
+    if (!list.length) { toolsBox.hidden = true; return; }
+    var h = document.createElement('h3');
+    h.textContent = 'Page tools';
+    toolsBox.appendChild(h);
+    list.forEach(function (t) {
+      if (!t || !t.label) return;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'oqnav-tool' + (t.on ? ' on' : '');
+      b.textContent = t.label;
+      b.addEventListener('click', function () {
+        try { if (t.run) t.run(); } catch (e) {}
+        close();
+      });
+      toolsBox.appendChild(b);
+    });
+    toolsBox.hidden = false;
   }
   btn.addEventListener('click', open);
   ov.addEventListener('click', close);
