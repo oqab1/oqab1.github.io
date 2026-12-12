@@ -132,7 +132,7 @@
   /* ---------- bilingual toggle (Arabic default) ---------- */
   MAP.lang = {
     KEY: 'oqab-map-lang',
-    get: function () { try { return localStorage.getItem(MAP.lang.KEY) === 'en' ? 'en' : 'ar'; } catch (e) { return 'ar'; } },
+    get: function () { try { return localStorage.getItem(MAP.lang.KEY) === 'ar' ? 'ar' : 'en'; } catch (e) { return 'en'; } },
     set: function (l) {
       try { localStorage.setItem(MAP.lang.KEY, l); } catch (e) {}
       MAP.lang.apply(l);

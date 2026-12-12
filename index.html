@@ -293,10 +293,10 @@ footer .mapfoot a:hover{background:#ddd6fb}
       </div>
     </div>
   </section>
-  <section class='parents' id='parents' dir='rtl' lang='ar' aria-labelledby='ptitle'>
+  <section class='parents' id='parents' dir='ltr' lang='en' aria-labelledby='ptitle'>
   <div class='plangtoggle' role='group' aria-label='Language'>
-    <button type='button' data-plang='ar' lang='ar' aria-pressed='true'>عربي</button>
-    <button type='button' data-plang='en' lang='en' aria-pressed='false'>English</button>
+    <button type='button' data-plang='ar' lang='ar' aria-pressed='false'>عربي</button>
+    <button type='button' data-plang='en' lang='en' aria-pressed='true'>English</button>
   </div>
   <div class='plang' id='plang-ar' lang='ar' dir='rtl'>
     <div class='pblock'>
@@ -577,7 +577,7 @@ footer .mapfoot a:hover{background:#ddd6fb}
     });
   });
   var saved=null; try{ saved=localStorage.getItem(KEY); }catch(e){}
-  applyLang(saved==='en'?'en':'ar',false);
+  applyLang(saved==='ar'?'ar':'en',false);
   var reveals=block.querySelectorAll('.reveal');
   var nums=block.querySelectorAll('.pnum');
   if(!('IntersectionObserver' in window)){
