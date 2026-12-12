@@ -166,8 +166,29 @@ footer .mapfoot a:hover{background:#ddd6fb}
 .fqin p{margin:0;padding:0 .9rem .9rem;color:#4a4438;font-size:.98rem;line-height:1.75}
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease var(--d,0s),transform .5s ease var(--d,0s)}
 .reveal.in{opacity:1;transform:none}
+/* language toggle: Arabic default, English LTR copy, one block, no direction mixing */
+.plangtoggle{display:flex;justify-content:center;gap:.4rem;direction:rtl}
+.plangtoggle button{font:inherit;font-family:'Cairo','Bree Serif',sans-serif;font-size:.88rem;font-weight:600;
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.32);color:#dfe7f4;border-radius:2rem;
+  padding:.32rem .9rem;line-height:1.25;cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.plangtoggle button:hover{background:rgba(255,255,255,.2);color:#fff}
+.plangtoggle button[aria-pressed='true']{background:#ffd84d;border-color:#ffd84d;color:#0b2545}
+.plangtoggle button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.plang{display:grid;gap:1rem}
+.plang[hidden]{display:none}
+.plang[lang='en']{font-family:'Bree Serif',Georgia,serif}
+.plang[lang='en'] h2,.plang[lang='en'] .psec,.plang[lang='en'] .psteps b,.plang[lang='en'] .fqh,.plang[lang='en'] .pcta{font-family:'Bree Serif',Georgia,serif}
+.plang[lang='en'] .ppoints li{padding-right:0;padding-left:1.85rem}
+.plang[lang='en'] .ppoints li::before{right:auto;left:.15rem}
+.plang[lang='en'] .fqh{text-align:left}
+.plang[lang='en'] .plead{line-height:1.7}
+.plang[lang='en'] .ppoints li{line-height:1.6}
+.plang[lang='en'] .psteps p{line-height:1.55}
+.plang[lang='en'] .fqin p{line-height:1.65}
+.plang[lang='en'] .palt{text-underline-offset:3px}
 @media(min-width:640px){
   .parents{padding:1.6rem 1.5rem 1.7rem;gap:1.1rem}
+  .plang{gap:1.1rem}
   .parents h2{font-size:1.8rem}
   .proof{grid-template-columns:repeat(3,1fr)}
   .proof li:last-child{grid-column:auto}
@@ -182,6 +203,7 @@ footer .mapfoot a:hover{background:#ddd6fb}
   .fqp{transition:none}
   .pcta{transition:none}
   .pcta:hover,.pcta:focus-visible{transform:none}
+  .plangtoggle button{transition:none}
 }
 </style>
 </head>
@@ -271,6 +293,11 @@ footer .mapfoot a:hover{background:#ddd6fb}
     </div>
   </section>
   <section class='parents' id='parents' dir='rtl' lang='ar' aria-labelledby='ptitle'>
+  <div class='plangtoggle' role='group' aria-label='Language'>
+    <button type='button' data-plang='ar' lang='ar' aria-pressed='true'>عربي</button>
+    <button type='button' data-plang='en' lang='en' aria-pressed='false'>English</button>
+  </div>
+  <div class='plang' id='plang-ar' lang='ar' dir='rtl'>
     <div class='pblock'>
       <p class='pkw'>تدريب إنجليزي · للمرحلة المتوسطة</p>
       <h2 id='ptitle'>تدريب إنجليزي لابنك، بخطة واضحة ومتابعة مستمرة</h2>
@@ -346,6 +373,85 @@ footer .mapfoot a:hover{background:#ddd6fb}
         <div class='fqp' id='fa5' role='region' aria-labelledby='fb5'><div class='fqin'><p>أرسل رسالة واتساب وسنحدد موعد التشخيص.</p></div></div>
       </div>
     </div>
+  </div>
+
+  <div class='plang' id='plang-en' lang='en' dir='ltr' hidden>
+    <div class='pblock'>
+      <p class='pkw'>English training &middot; Middle school</p>
+      <h2 id='ptitle-en'>English training for your son, with a clear plan and steady follow-up</h2>
+      <p class='plead'>I am Mr. Ahmed Oqab, a CELTA-certified English teacher with 10 years of experience in international schools in Saudi Arabia and Egypt, and a former MAP coordinator. The training is built on my website: a diagnostic that finds your son's level, a skills plan, interactive practice, and a report that shows his progress.</p>
+      <ul class='ppoints'>
+        <li>Small online groups for middle-school students</li>
+        <li>Focus on reading, vocabulary, grammar, and MAP test preparation</li>
+        <li>Daily practice on the website between lessons, with instant explanations</li>
+        <li>A progress report for parents showing strengths and what needs improvement</li>
+      </ul>
+      <p class='pprice' id='pprice-en' hidden>Price starts from <span class='pslot'>___</span></p>
+      <div class='pactions'>
+        <a class='pcta' href='https://wa.me/966599840950' target='_blank' rel='noopener'>
+          <svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true' focusable='false'><path fill='currentColor' d='M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.23-.17-.48-.29z'/></svg>
+          <span>Ask about booking on WhatsApp</span>
+        </a>
+        <a class='palt' href='https://wa.me/201154348709' target='_blank' rel='noopener'>or on the Egypt number</a>
+      </div>
+    </div>
+
+    <ul class='proof' aria-label='Numbers from the site'>
+      <li class='reveal' style='--d:.0s'><b class='pnum' data-count='300'>300</b><span>vocabulary words</span></li>
+      <li class='reveal' style='--d:.06s'><b class='pnum' data-count='240'>240</b><span>MAP questions</span></li>
+      <li class='reveal' style='--d:.12s'><b class='pnum' data-count='720'>720</b><span>skill-practice questions</span></li>
+      <li class='reveal' style='--d:.18s'><b class='pnum' data-count='840'>840</b><span>grammar questions<em>740 lesson + 100 review</em></span></li>
+      <li class='reveal' style='--d:.24s'><b class='pnum' data-count='10'>10</b><span>years of experience</span></li>
+    </ul>
+
+    <h3 class='psec'>How the training works</h3>
+    <ol class='psteps'>
+      <li class='reveal' style='--d:.0s'>
+        <span class='pic' aria-hidden='true'><svg viewBox='0 0 24 24' width='24' height='24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round'><circle cx='11' cy='11' r='6.5'/><path d='M16 16l4.5 4.5'/></svg></span>
+        <b>Diagnostic</b>
+        <p>We find your son's level, strengths, and weaknesses</p>
+      </li>
+      <li class='reveal' style='--d:.08s'>
+        <span class='pic' aria-hidden='true'><svg viewBox='0 0 24 24' width='24' height='24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M4 5.5h6.5M4 12h6.5M4 18.5h6.5'/><path d='M14 7h6M14 13h6M14 19h4'/></svg></span>
+        <b>Plan</b>
+        <p>A skills plan that fits his level</p>
+      </li>
+      <li class='reveal' style='--d:.16s'>
+        <span class='pic' aria-hidden='true'><svg viewBox='0 0 24 24' width='24' height='24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M5 5.5h14v13H5z'/><path d='M8.5 10h7M8.5 14h4.5'/></svg></span>
+        <b>Practice</b>
+        <p>Lessons and interactive practice on the website</p>
+      </li>
+      <li class='reveal' style='--d:.24s'>
+        <span class='pic' aria-hidden='true'><svg viewBox='0 0 24 24' width='24' height='24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M4 19.5h16'/><path d='M7 19.5V12M12 19.5V7M17 19.5v-5'/></svg></span>
+        <b>Report</b>
+        <p>A clear progress report for parents</p>
+      </li>
+    </ol>
+
+    <h3 class='psec'>Common questions</h3>
+    <div class='faq' id='faq-en'>
+      <div class='fq reveal' style='--d:.0s'>
+        <button type='button' class='fqh' aria-expanded='false' aria-controls='fa1-en' id='fb1-en'>Which grade is the training right for?<span class='fqi' aria-hidden='true'></span></button>
+        <div class='fqp' id='fa1-en' role='region' aria-labelledby='fb1-en'><div class='fqin'><p>Mainly middle-school students; MAP training fits Grades 5-8.</p></div></div>
+      </div>
+      <div class='fq reveal' style='--d:.06s'>
+        <button type='button' class='fqh' aria-expanded='false' aria-controls='fa2-en' id='fb2-en'>Are lessons online or in person?<span class='fqi' aria-hidden='true'></span></button>
+        <div class='fqp' id='fa2-en' role='region' aria-labelledby='fb2-en'><div class='fqin'><p>Online, in small groups.</p></div></div>
+      </div>
+      <div class='fq reveal' style='--d:.12s'>
+        <button type='button' class='fqh' aria-expanded='false' aria-controls='fa3-en' id='fb3-en'>Does the training guarantee a MAP score?<span class='fqi' aria-hidden='true'></span></button>
+        <div class='fqp' id='fa3-en' role='region' aria-labelledby='fb3-en'><div class='fqin'><p>We do not promise a score, but we build the skills the test measures and track progress.</p></div></div>
+      </div>
+      <div class='fq reveal' style='--d:.18s'>
+        <button type='button' class='fqh' aria-expanded='false' aria-controls='fa4-en' id='fb4-en'>How do I follow my son's progress?<span class='fqi' aria-hidden='true'></span></button>
+        <div class='fqp' id='fa4-en' role='region' aria-labelledby='fb4-en'><div class='fqin'><p>With a progress report showing mastered skills and what needs practice.</p></div></div>
+      </div>
+      <div class='fq reveal' style='--d:.24s'>
+        <button type='button' class='fqh' aria-expanded='false' aria-controls='fa5-en' id='fb5-en'>How do I start?<span class='fqi' aria-hidden='true'></span></button>
+        <div class='fqp' id='fa5-en' role='region' aria-labelledby='fb5-en'><div class='fqin'><p>Send a WhatsApp message and we will set the diagnostic appointment.</p></div></div>
+      </div>
+    </div>
+  </div>
   </section>
   <section class='card about'>
     <div class='body'>
@@ -433,9 +539,13 @@ footer .mapfoot a:hover{background:#ddd6fb}
 (function(){
   var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var block=document.getElementById('parents'); if(!block) return;
-  var reveals=block.querySelectorAll('.reveal');
-  var nums=block.querySelectorAll('.pnum');
+  var KEY='oqab-parent-lang';
+  var panes={ar:document.getElementById('plang-ar'),en:document.getElementById('plang-en')};
+  var langBtns=block.querySelectorAll('.plangtoggle button');
+  function each(list,fn){Array.prototype.forEach.call(list,fn)}
   function countUp(el){
+    if(el.getAttribute('data-counted')==='1') return;
+    el.setAttribute('data-counted','1');
     var target=parseInt(el.getAttribute('data-count'),10)||0;
     if(rm){ el.textContent=String(target); return; }
     var start=null, dur=1100;
@@ -448,9 +558,31 @@ footer .mapfoot a:hover{background:#ddd6fb}
     }
     requestAnimationFrame(step);
   }
+  function applyLang(lang,animate){
+    if(lang!=='en') lang='ar';
+    Object.keys(panes).forEach(function(k){ if(panes[k]) panes[k].hidden=(k!==lang); });
+    block.setAttribute('dir',lang==='ar'?'rtl':'ltr');
+    block.setAttribute('lang',lang);
+    block.setAttribute('aria-labelledby',lang==='ar'?'ptitle':'ptitle-en');
+    each(langBtns,function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-plang')===lang?'true':'false'); });
+    var pane=panes[lang]; if(!pane) return;
+    each(pane.querySelectorAll('.reveal'),function(e){ e.classList.add('in'); });
+    if(animate) each(pane.querySelectorAll('.pnum'),countUp);
+  }
+  function remember(lang){ try{ localStorage.setItem(KEY,lang); }catch(e){} }
+  each(langBtns,function(b){
+    b.addEventListener('click',function(){
+      var lang=b.getAttribute('data-plang')==='en'?'en':'ar';
+      applyLang(lang,true); remember(lang);
+    });
+  });
+  var saved=null; try{ saved=localStorage.getItem(KEY); }catch(e){}
+  applyLang(saved==='en'?'en':'ar',false);
+  var reveals=block.querySelectorAll('.reveal');
+  var nums=block.querySelectorAll('.pnum');
   if(!('IntersectionObserver' in window)){
-    reveals.forEach(function(e){e.classList.add('in');});
-    nums.forEach(function(e){e.textContent=e.getAttribute('data-count');});
+    each(reveals,function(e){e.classList.add('in')});
+    each(nums,countUp);
   } else {
     var io=new IntersectionObserver(function(entries){
       entries.forEach(function(en){
@@ -459,16 +591,16 @@ footer .mapfoot a:hover{background:#ddd6fb}
         io.unobserve(en.target);
       });
     },{rootMargin:'0px 0px -8% 0px',threshold:.15});
-    reveals.forEach(function(e){io.observe(e);});
+    each(reveals,function(e){io.observe(e)});
     var io2=new IntersectionObserver(function(entries){
       entries.forEach(function(en){
         if(!en.isIntersecting) return;
         countUp(en.target); io2.unobserve(en.target);
       });
     },{threshold:.5});
-    nums.forEach(function(e){io2.observe(e);});
+    each(nums,function(e){io2.observe(e)});
   }
-  block.querySelectorAll('.fqh').forEach(function(btn){
+  each(block.querySelectorAll('.fqh'),function(btn){
     btn.addEventListener('click',function(){
       var open=btn.getAttribute('aria-expanded')==='true';
       var panel=document.getElementById(btn.getAttribute('aria-controls'));
