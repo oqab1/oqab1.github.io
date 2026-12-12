@@ -1,0 +1,46 @@
+/* Oqab Grammar – Grade 7 — section styles on top of /map-training/assets/map.css */
+:root{--gram:#1f6b4f;--gram-dark:#15503a;--gram-soft:#e7f3ec}
+
+/* unit cards: one column on a phone, two from 700px */
+.gunits{display:grid;gap:.8rem;margin-top:1rem}
+@media(min-width:700px){.gunits{grid-template-columns:1fr 1fr}}
+.gunit{background:var(--card);border-radius:.8rem;box-shadow:0 2px 8px rgba(0,0,0,.12);padding:.9rem 1rem;
+  display:flex;gap:.8rem;align-items:center;text-decoration:none;color:inherit;border-left:5px solid var(--gram)}
+.gunit:hover{box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.gunit .gn{flex:none;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--gram-soft);color:var(--gram-dark);
+  display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:1.05rem}
+.gunit .gt{flex:1;min-width:0}
+.gunit .gname{font-size:1.05rem;font-weight:700;color:var(--navy);line-height:1.3}
+.gunit .gmeta{font-size:.85rem;color:var(--muted);margin-top:.2rem}
+.gunit.soon{border-left-color:#c9bda3;background:#f7f2e6;box-shadow:none}
+.gunit.soon .gn{background:#efe8da;color:#6d6455}
+.gunit.soon .gname{color:#5d5648}
+.gsoon{flex:none;background:#f6ecd2;border:1px solid #dcc99a;color:#6b5314;border-radius:1rem;
+  padding:.25rem .6rem;font-size:.78rem;font-weight:700;white-space:nowrap}
+
+/* lesson rows inside a unit */
+.glessons{display:grid;gap:.55rem;margin-top:.9rem}
+.glesson{display:flex;gap:.7rem;align-items:center;background:var(--card);border-radius:.65rem;
+  box-shadow:0 1px 5px rgba(0,0,0,.1);padding:.7rem .85rem;text-decoration:none;color:inherit}
+.glesson:hover{box-shadow:0 4px 12px rgba(0,0,0,.16)}
+.glesson .ln{flex:none;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--gram-soft);color:var(--gram-dark);
+  display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem}
+.glesson .lt{flex:1;min-width:0}
+.glesson .lname{font-weight:700;color:var(--navy);line-height:1.3}
+.glesson .lmeta{font-size:.82rem;color:var(--muted);margin-top:.15rem}
+.gmeter{height:.6rem;background:#e6dfd1;border-radius:1rem;overflow:hidden;margin-top:.35rem}
+.gmeter>i{display:block;height:100%;background:var(--gram);width:0}
+.gmeterwrap{min-width:7rem}
+.gmeterlab{font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;gap:.5rem}
+
+/* empty and coming-soon notes inside a card */
+.gempty{background:#f7f2e6;border:1px dashed #c9bda3;border-radius:.6rem;padding:.9rem 1rem;color:#5d5648;margin-top:.9rem}
+.gempty b{color:var(--navy)}
+
+/* how a lesson works */
+.steps3{display:grid;gap:.7rem;margin-top:.9rem}
+@media(min-width:700px){.steps3{grid-template-columns:repeat(3,1fr)}}
+.step3{background:var(--card);border-radius:.7rem;padding:.8rem .9rem;box-shadow:0 1px 5px rgba(0,0,0,.1);border-top:4px solid var(--gram)}
+.step3 .sn3{font-size:.78rem;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.step3 .st3{font-weight:700;color:var(--navy);margin-top:.15rem}
+.step3 p{margin:.25rem 0 0;font-size:.95rem;line-height:1.5;color:#3c372f}
