@@ -67,14 +67,16 @@
     var byMeterDesc=function(a,b){return (p.micro[b.id].meter||0)-(p.micro[a.id].meter||0);};
     var byMeterAsc=function(a,b){return (p.micro[a.id].meter||0)-(p.micro[b.id].meter||0);};
     /* a strength needs at least one correct answer: a skill with only misses is never a strength */
-    var best=started.filter(function(s){return (p.micro[s.id].correct||0)>0;}).sort(byMeterDesc)[0];
+    /* one skill only: show it once, in the review, and point at the next step instead of a strength */
+    var solo=started.length===1;
+    var best=solo?null:started.filter(function(s){return (p.micro[s.id].correct||0)>0;}).sort(byMeterDesc)[0];
     /* the target and the review list never repeat the strength while other skills have data */
     var others=started.filter(function(s){return !best||s.id!==best.id;});
-    var weak=others.length?others.slice().sort(byMeterAsc)[0]:null;
+    var weak=(solo||!others.length)?null:others.slice().sort(byMeterAsc)[0];
     document.getElementById('summary').innerHTML=
       '<div class="stat"><span>MAP Training</span><b>'+(d?'Reading Band '+d.reading.band+' · Language Band '+d.language.band:'Diagnostic not taken yet')+'</b></div>'+
       '<div class="stat"><span>Skills started</span><b>'+started.length+' of 48</b></div>'+
-      (best?'<div class="stat"><span>One strength</span><b>'+best.name+'</b></div>':'')+
+      (solo?'<p class="keepgoing"><b>Keep going:</b> finish a second skill to see strengths and targets.</p>':(best?'<div class="stat"><span>One strength</span><b>'+best.name+'</b></div>':''))+
       (weak?'<div class="stat"><span>One target</span><b>'+weak.name+'</b></div>':'');
     var review=(others.length?others:started).slice().sort(byMeterAsc).slice(0,3);
     var words=['no skills','One skill','Two skills','Three skills'];

@@ -18,6 +18,7 @@
   <a class="mt-home" href="/">&larr; Home</a>
   <div class="mt-name">Skill Practice</div>
   <div class="mt-scale"><button id="fminus" type="button" aria-label="Smaller text">A&minus;</button><button id="fplus" type="button" aria-label="Larger text">A+</button></div>
+  <i class="hbar" id="hbar" aria-hidden="true"><b></b></i>
 </header>
 <nav class="mt-sub" aria-label="Skill Practice sections">
   <a href="/skill-practice/" >Start</a>
@@ -54,10 +55,24 @@
   MAP.ui.init();
   var esc=MAP.esc;
   var id=new URLSearchParams(location.search).get('skill');
-  var i=0, L=null;
+  var i=0, L=null, topbar=document.querySelector('.mt-top');
+  function focusMode(on,name){
+    document.body.classList.toggle('focus',!!on);
+    if(topbar&&window.innerWidth<=640) document.documentElement.style.setProperty('--barh',topbar.offsetHeight+'px');
+    var n=document.querySelector('.mt-top .mt-name');
+    if(n&&name) n.textContent=name;
+  }
+  function barProgress(pct){var b=document.querySelector('#hbar b'); if(b) b.style.width=pct+'%';}
+  function scrollToCard(){
+    if(window.innerWidth>640){ window.scrollTo(0,0); return; }
+    var c=document.querySelector('#lesson .lessoncard'); if(!c) return;
+    var h=topbar?topbar.offsetHeight:0;
+    window.scrollTo(0,Math.max(0,c.getBoundingClientRect().top+window.pageYOffset-h-6));
+  }
   SP.load().then(function(){ return SP.lesson.load(id); }).then(function(l){
     L=l;
     if(!L){ document.getElementById('lesson').innerHTML='<section class="card"><h2>Lesson coming soon</h2><p>This skill\'s lesson has not arrived yet.</p><p><a href="/skill-practice/map/">Back to the skill map</a></p></section>'; return; }
+    focusMode(true,(SP.skill(id)||{}).name);
     draw();
   });
 
@@ -103,12 +118,13 @@
         '<div class="row"><button type="button" class="ghost" id="prev" '+(i?'':'disabled')+'>Back</button><span class="sp"></span>'+
         '<button type="button" id="next">'+esc(nextLabel)+'</button></div>'+
       '</section>';
+    barProgress(Math.round((i+1)/L.cards.length*100));
 
     document.getElementById('next').addEventListener('click',function(){
-      if(!last){ i++; draw(); window.scrollTo(0,0); } else location.href='/skill-practice/practice/?skill='+encodeURIComponent(id)+'&auto=1';
+      if(!last){ i++; draw(); scrollToCard(); } else location.href='/skill-practice/practice/?skill='+encodeURIComponent(id)+'&auto=1';
     });
     var prev=document.getElementById('prev');
-    if(prev) prev.addEventListener('click',function(){ if(i){ i--; draw(); window.scrollTo(0,0); } });
+    if(prev) prev.addEventListener('click',function(){ if(i){ i--; draw(); scrollToCard(); } });
 
     if(c.type==='try-it'){
       document.querySelectorAll('.opt').forEach(function(b){

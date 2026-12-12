@@ -82,3 +82,32 @@ a.btn:hover{filter:brightness(.95)}
 .missed .mq{font-weight:700;color:var(--navy);line-height:1.5}
 .missed .ma{margin-top:.3rem;font-size:.98rem}
 .missed .mr{margin-top:.25rem;font-size:.95rem;color:var(--muted);line-height:1.55}
+
+/* ---------- focus mode: slim sticky bar while a lesson or a session is open ---------- */
+.mt-top{position:relative}
+.hbar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.18);display:none}
+.hbar b{display:block;height:100%;width:0;background:var(--gold);transition:width .25s ease}
+body.focus .hbar{display:block}
+@media(max-width:640px){
+  body.focus .mt-sub{display:none}
+  body.focus .mt-top{position:sticky;top:0;z-index:40;padding:.35rem .55rem;gap:.45rem;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  body.focus .mt-top .mt-home{font-size:.92rem;padding:.25rem .4rem;min-height:2.5rem}
+  body.focus .mt-top .mt-name{font-size:.95rem;font-weight:700}
+  body.focus .mt-scale button{min-height:2.5rem;min-width:2.5rem;font-size:.92rem}
+  body.focus .mt-wrap{padding-top:.5rem}
+}
+/* ---------- passage box: capped height, mini-bar stays reachable, tap to hide ---------- */
+.passbox{background:#fff9e8;border:1px solid #e8d9a8;border-radius:.7rem;margin:0 0 .85rem}
+.passbar{position:sticky;top:var(--barh,0px);z-index:6;display:flex;align-items:center;gap:.5rem;width:100%;
+  background:#f6ecd2;border:0;border-bottom:1px solid #e8d9a8;border-radius:.7rem .7rem 0 0;
+  padding:.5rem .8rem;min-height:2.9rem;font:inherit;font-weight:700;color:#5a4a10;text-align:left;cursor:pointer}
+.passbar .plabel{font-size:1rem}
+.passbar .pact{margin-left:auto;font-weight:600;font-size:.88rem;color:#3a2f86;white-space:nowrap}
+.passtext{padding:.7rem .9rem .8rem}
+@media(max-width:640px){.passtext{max-height:32vh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}}
+.passtext h3{margin:0 0 .35rem;font-size:1.02rem;color:#5a4a10}
+.passtext p{margin:0 0 .5rem;font-size:1rem;line-height:1.6}
+.passtext p:last-child{margin-bottom:0}
+.passbox.closed .passtext{display:none}
+.passbox.closed .passbar{border-bottom:0;border-radius:.7rem}
+.keepgoing{background:#fff9e8;border-left:5px solid var(--gold);border-radius:.4rem;padding:.6rem .8rem;margin:.75rem 0 .25rem;font-size:1rem;line-height:1.55;color:#3c372f}

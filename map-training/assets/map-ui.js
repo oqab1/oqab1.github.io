@@ -78,18 +78,13 @@
         var notes = ex.option_notes || item.option_notes || null;
         var own = notes ? (notes[chosen] || notes[String(chosen)]) : null;
         var target = own ? chosen : MAP.ui.noteTarget(item, ex.distractor_note);
+        /* only ever explain the answer the student actually picked: no generic line,
+           and no note about a tempting option the student never chose */
         if (!own && target === chosen) own = ex.distractor_note;
         h += '<h3>Not this one. You picked: ' + MAP.esc(pick) + '</h3>';
-        h += own
-          ? '<p class="en"><b>Why your choice is wrong:</b> ' + MAP.esc(own) + '</p>'
-          : '<p class="en"><b>Why your choice is wrong:</b> it does not fit the evidence in the question, so it cannot be the best answer.</p>';
+        if (own) h += '<p class="en"><b>Why your choice is wrong:</b> ' + MAP.esc(own) + '</p>';
         h += '<p class="en"><b>Correct answer:</b> ' + MAP.esc(item.options[item.correct_index]) + '</p>';
         h += '<p class="en"><b>Why:</b> ' + MAP.esc(ex.evidence_or_rule || '') + '</p>';
-        if (!own && ex.distractor_note) {
-          h += target >= 0
-            ? '<p class="en"><b>Why the tempting answer (' + MAP.esc(item.options[target]) + ') fails:</b> ' + MAP.esc(ex.distractor_note) + '</p>'
-            : '<p class="en"><b>Why the tempting wrong answer fails:</b> ' + MAP.esc(ex.distractor_note) + '</p>';
-        }
         if (ex.strategy) h += '<p class="en"><b>Next time:</b> ' + MAP.esc(ex.strategy) + '</p>';
       }
       h += '</div>';

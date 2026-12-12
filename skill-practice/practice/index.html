@@ -18,6 +18,7 @@
   <a class="mt-home" href="/">&larr; Home</a>
   <div class="mt-name">Skill Practice</div>
   <div class="mt-scale"><button id="fminus" type="button" aria-label="Smaller text">A&minus;</button><button id="fplus" type="button" aria-label="Larger text">A+</button></div>
+  <i class="hbar" id="hbar" aria-hidden="true"><b></b></i>
 </header>
 <nav class="mt-sub" aria-label="Skill Practice sections">
   <a href="/skill-practice/" >Start</a>
@@ -54,8 +55,37 @@
   var id=new URLSearchParams(location.search).get('skill');
   var S={plan:[],i:0,answers:[],answered:false,retry:null,shownAt:0};
   var screen=document.getElementById('screen');
+  var cur=null, topbar=document.querySelector('.mt-top');
+  /* during a session on a phone: slim sticky bar, full navigation gone */
+  function focusMode(on,name){
+    document.body.classList.toggle('focus',!!on);
+    if(topbar&&window.innerWidth<=640) document.documentElement.style.setProperty('--barh',topbar.offsetHeight+'px');
+    var n=document.querySelector('.mt-top .mt-name');
+    if(n&&name) n.textContent=name;
+  }
+  function barProgress(pct){
+    var b=document.querySelector('#hbar b'); if(b) b.style.width=Math.max(0,Math.min(100,pct))+'%';
+  }
+  /* a new question starts at the top of the screen, under the bar */
+  function scrollToCard(){
+    if(window.innerWidth>640) return;            /* desktop keeps the page where it is */
+    var c=document.querySelector('#screen .card'); if(!c) return;
+    var h=topbar?topbar.offsetHeight:0;
+    window.scrollTo(0,Math.max(0,c.getBoundingClientRect().top+window.pageYOffset-h-6));
+  }
+  /* the passage mini-bar: tap to hide or show the text */
+  function wirePass(){
+    var t=document.getElementById('passtoggle'); if(!t) return;
+    t.addEventListener('click',function(){
+      var box=document.getElementById('passbox'); if(!box) return;
+      var closed=box.classList.toggle('closed');
+      t.setAttribute('aria-expanded',closed?'false':'true');
+      var a=t.querySelector('.pact'); if(a) a.textContent=closed?'Tap to show':'Tap to hide';
+    });
+  }
   SP.load().then(function(){
     var s=SP.skill(id)||SP.data.skills[0];
+    cur=s;
     var st=SP.state(p,s.id);
     screen.innerHTML='<section class="card"><h2>'+s.name+'</h2>'+
       '<div class="stat"><span>Mastery Meter</span><b>'+st.meter+'/100</b></div>'+
@@ -68,7 +98,7 @@
   function start(){
     SP.session.build(id,p).then(function(plan){
       if(!plan.length){ screen.innerHTML='<section class="card"><p>No questions loaded for this skill yet.</p><p><a href="/skill-practice/map/">Back to the skill map</a></p></section>'; return; }
-      S.plan=plan;S.i=0;S.answers=[];render();
+      S.plan=plan;S.i=0;S.answers=[];focusMode(true,cur&&cur.name);render();
     });
   }
   function render(){
@@ -78,9 +108,9 @@
     screen.innerHTML='<section class="card"><div class="qbar"><span class="tag">Question '+(S.i+1)+' of '+S.plan.length+'</span>'+
       '<span class="tag band">Level '+(it.level||2)+'</span><span class="sp"></span><span class="muted small">Meter '+st.meter+'/100</span></div>'+
       '<div class="progress"><i style="width:'+Math.round(S.i/S.plan.length*100)+'%"></i></div>'+
-      '<div id="qbody">'+(pas?MAP.ui.passage(pas):'')+'<p class="stem">'+MAP.esc(it.stem)+'</p>'+MAP.ui.options(it,{})+'</div><div id="fb"></div></section>';
+      '<div id="qbody">'+(pas?SP.passageBox(pas):'')+'<p class="stem">'+MAP.esc(it.stem)+'</p>'+MAP.ui.options(it,{})+'</div><div id="fb"></div></section>';
     document.querySelectorAll('.opt').forEach(function(b){ b.addEventListener('click',function(){ answer(parseInt(b.getAttribute('data-i'),10),false); }); });
-    passageCue();
+    wirePass(); barProgress(Math.round(S.i/S.plan.length*100)); scrollToCard();
     });
   }
   function answer(chosen,isRetry){
@@ -105,14 +135,15 @@
       if(!other){ r.outerHTML='<span class="small muted">No similar question yet.</span>'; return; }
       S.retry=other.item; S.answered=false; S.shownAt=Date.now();
       SP.passage(S.retry.passage_id).then(function(pas){
-        document.getElementById('qbody').innerHTML='<div class="notice"><b>Similar question.</b> Same skill, new wording.</div>'+(pas?MAP.ui.passage(pas):'')+'<p class="stem">'+MAP.esc(S.retry.stem)+'</p>'+MAP.ui.options(S.retry,{});
+        document.getElementById('qbody').innerHTML='<div class="notice"><b>Similar question.</b> Same skill, new wording.</div>'+(pas?SP.passageBox(pas):'')+'<p class="stem">'+MAP.esc(S.retry.stem)+'</p>'+MAP.ui.options(S.retry,{});
         document.getElementById('fb').innerHTML='';
         document.querySelectorAll('.opt').forEach(function(b){ b.addEventListener('click',function(){ answer(parseInt(b.getAttribute('data-i'),10),true); }); });
-        passageCue();
+        wirePass(); scrollToCard();
       });
     });
   }
   function summary(){
+    focusMode(false); barProgress(100);
     var st=SP.state(p,id);
     var sk=SP.skill(id)||{name:id};
     var correct=S.answers.filter(function(a){return a.correct;}).length;

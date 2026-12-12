@@ -98,6 +98,17 @@
     }
   };
 
+  /* Passage box for practice: capped height, a mini-bar that stays reachable while
+     answering, and a tap to hide or show the text again. */
+  SP.passageBox = function (p) {
+    if (!p) return '';
+    var body = (p.text || '').split(/\n+/).map(function (par) { return '<p>' + MAP.esc(par) + '</p>'; }).join('');
+    return '<div class="passbox" id="passbox">' +
+      '<button type="button" class="passbar" id="passtoggle" aria-expanded="true" aria-controls="passtext">' +
+        '<span class="plabel">Passage</span><span class="pact">Tap to hide</span></button>' +
+      '<div class="passtext" id="passtext"><h3>' + MAP.esc(p.title) + '</h3>' + body + '</div></div>';
+  };
+
   SP.session = {
     LENGTH: 10,
     build: function (skillId, p) {
