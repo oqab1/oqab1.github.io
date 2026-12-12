@@ -109,8 +109,7 @@ This holds for every game and for any new game built later.
 
 - Every page shows a version stamp in its footer: `vX.Y · DD Mon YYYY`.
 - Bump the minor version on every republish. Tell him the new string.
-- Every page carries: "Created by Mr. Ahmed Oqab" with WhatsApp SA +966 59 984 0950 and
-  EG +20 11 5434 8709.
+- Every page carries: "Created by Mr. Ahmed Oqab" with the WhatsApp SA link, +966 59 984 0950.
 - Cache-bust when testing: append `?cb=<random>` and check the byte size of the file actually
   served, not just that it returns 200.
 
@@ -172,7 +171,7 @@ A tile can be a body-weight challenge instead of a question (push-ups, squats, j
 ## Look
 - Dark blue theme (#0b2545 / #123566), dark mode, large type for classroom projection.
 - Power-up (gift) card is large: wide card, big icon, big title, big team buttons with points shown.
-- Every page carries "Created by Mr. Ahmed Oqab" and both WhatsApp links (+966 59 984 0950, +20 11 5434 8709).
+- Every page carries "Created by Mr. Ahmed Oqab" and the WhatsApp SA link (+966 59 984 0950).
 
 ## Question-writing rules (standing)
 - Exactly one defensible answer; the other three are clearly wrong to a Grade 7 student.
