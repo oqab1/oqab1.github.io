@@ -3,10 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My progress | MAP Training</title>
-<meta name="description" content="The 12-skill map for MAP Training: what is not started, learning, secure or mastered, the band each skill sits at, the answers behind it and the review queue.">
+<title>MAP Training | Mr. Ahmed Oqab</title>
+<meta name="description" content="MAP-style adaptive training in Reading and Language Usage: a 48-item diagnostic, a 12-step study plan, training and a mock checkpoint. Unofficial practice, original questions.">
 <meta name="author" content="Mr. Ahmed Oqab">
-<link rel="canonical" href="https://oqab1.github.io/map-training/skills/">
+<link rel="canonical" href="https://oqab1.github.io/map-training/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oqab English">
+<meta property="og:title" content="MAP Training | MAP-style Reading and Language practice">
+<meta property="og:description" content="A diagnostic, a 12-skill map and short training sessions with an explanation after every answer. Unofficial practice, original questions.">
+<meta property="og:url" content="https://oqab1.github.io/map-training/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
@@ -21,10 +26,10 @@
 <link rel="manifest" href="/assets/logo/site.webmanifest">
 <!-- /oq:icons -->
 </head>
-<body class="map-page">
+<body class="map-page" data-page="progress">
 <header class="mt-top">
   <a class="mt-home" href="/">&larr; Home</a>
-  <div class="mt-name">MAP Training <span>· MAP Training</span></div>
+  <div class="mt-name">MAP Training</div>
   <div class="mt-scale">
     <button id="fminus" type="button" aria-label="Smaller text">A&minus;</button>
     <button id="fplus" type="button" aria-label="Larger text">A+</button>
@@ -32,107 +37,14 @@
 </header>
 <nav class="mt-sub" aria-label="MAP Training sections">
   <a href="/map-training/">Start Training</a>
+  <a href="/map-training/plan/">My Plan</a>
   <a href="/map-training/skills/" aria-current="page">My Progress</a>
   <a href="/map-training/mock/">Mock Test</a>
-  <a class="what" href="/map-training/what-is-map/">For parents: what is the MAP test?</a>
+  <a class="what" href="/map-training/what-is-map/">For parents</a>
 </nav>
-
-<main class="mt-wrap">
-  <section class="card">
-    <h2>My progress</h2>
-    <p>Progress is saved on this device only. Mastery states: <b>Learning</b> after the first answers, <b>Secure</b> after three correct in a row across two sessions, <b>Mastered</b> after a similar question is answered correctly a day or more later.</p>
-    <div id="overview"></div>
-  </section>
-
-  <section class="card">
-    <h2>Reading</h2>
-    <div class="skills" id="readingSkills"></div>
-  </section>
-
-  <section class="card">
-    <h2>Language Usage</h2>
-    <div class="skills" id="languageSkills"></div>
-  </section>
-
-  <section class="card" id="sessionsCard">
-    <h2>Recent sessions</h2>
-    <div id="sessions"></div>
-  </section>
-
-  <section class="card">
-    <h2>Review queue</h2>
-    <p>Skills you missed come back as similar questions: after about a day, then a week, then three weeks.</p>
-    <div id="review"></div>
-    <div class="row"><a href="/map-training/train/"><button type="button">Start a session</button></a>
-      <a href="/map-training/diagnostic/"><button type="button" class="ghost">Retake the diagnostic</button></a>
-      <span class="sp"></span>
-      <button type="button" class="ghost" id="reset">Clear progress on this device</button>
-    </div>
-  </section>
-</main>
-
-
+<main class="mt-wrap" id="app"><section class="card"><p>Loading&hellip;</p></section></main>
 
 <script src="/map-training/assets/map-engine.js"></script>
 <script src="/map-training/assets/map-ui.js"></script>
-<script>
-(function () {
-  MAP.ui.init();
-  var profile = MAP.store.load();
-  var bankNote = '';
-
-  function draw() {
-    var totalAnswers = profile.history.length;
-    var mastered = 0, secure = 0, learning = 0;
-    MAP.SKILLS.forEach(function (sk) {
-      var s = MAP.skillState(profile, sk.id);
-      if (s.state === 'mastered') mastered++;
-      else if (s.state === 'secure') secure++;
-      else if (s.state === 'learning') learning++;
-    });
-    var d = profile.diagnostic;
-    document.getElementById('overview').innerHTML =
-      '<div class="stat"><span>Answers recorded</span><b>' + totalAnswers + '</b></div>' +
-      '<div class="stat"><span>Skills mastered</span><b>' + mastered + ' of 12</b></div>' +
-      '<div class="stat"><span>Skills secure</span><b>' + secure + '</b></div>' +
-      '<div class="stat"><span>Skills learning</span><b>' + learning + '</b></div>' +
-      '<div class="stat"><span>Review due</span><b>' + MAP.review.dueCount(profile) + '</b></div>' +
-      '<div class="stat"><span>Practice points</span><b>' + profile.xp + '</b></div>' +
-      (d ? '<div class="stat"><span>Diagnostic</span><b>Reading Band ' + d.reading.band + ' · Language Band ' + d.language.band + ' (' + MAP.fmtDate(d.at) + ')</b></div>' : '<div class="stat"><span>Diagnostic</span><b>Not taken yet</b></div>');
-
-    document.getElementById('readingSkills').innerHTML = MAP.SKILLS.filter(function (s) { return s.subject === 'reading'; })
-      .map(function (sk) { return MAP.ui.skillCard(profile, sk); }).join('');
-    document.getElementById('languageSkills').innerHTML = MAP.SKILLS.filter(function (s) { return s.subject === 'language'; })
-      .map(function (sk) { return MAP.ui.skillCard(profile, sk); }).join('');
-
-    var sess = profile.sessions.slice(-6).reverse();
-    document.getElementById('sessions').innerHTML = sess.length
-      ? sess.map(function (s) {
-          return '<div class="stat"><span>' + MAP.fmtDate(s.endedAt) + ' · ' + (s.subject === 'mixed' ? 'Mixed' : s.subject === 'reading' ? 'Reading' : 'Language') + '</span><b>' + s.correct + ' of ' + s.answered + '</b></div>';
-        }).join('')
-      : '<p class="muted">No sessions yet. A session is 10 questions and takes about 15 minutes.</p>';
-
-    var due = MAP.review.due(profile);
-    document.getElementById('review').innerHTML = due.length
-      ? due.map(function (r) { return '<div class="stat"><span>' + MAP.esc(MAP.skill(r.skill).name) + '<span class="sar2">' + MAP.esc(MAP.skill(r.skill).ar) + '</span></span><b>Due ' + MAP.fmtDate(r.dueAt) + '</b></div>'; }).join('')
-      : '<p class="muted">Nothing due today.</p>';
-  }
-
-  document.getElementById('reset').addEventListener('click', function () {
-    if (!confirm('Clear all MAP Training progress on this device? This cannot be undone.')) return;
-    profile = MAP.store.reset();
-    draw();
-  });
-
-  draw();
-})();
-</script>
-<p class="disc">Unofficial practice. MAP&reg; and MAP Growth&trade; are trademarks of HMH Education Company / NWEA. This site is not affiliated with, sponsored, or endorsed by NWEA/HMH. All questions are original.</p>
-<div data-oqfooter></div>
-<script src="/shared/footer.js"></script>
-<script src="/shared/firebase-config.js"></script>
-<script src="/shared/teacher.js"></script>
-<script src="/shared/account.js"></script>
-<script src="/shared/nav.js"></script>
 </body>
 </html>

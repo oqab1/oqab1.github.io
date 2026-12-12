@@ -1,0 +1,1804 @@
+{
+ "items": [
+  {
+   "id": "map-l-grammar-d-001",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "subjunctive after insist",
+   "band": "D",
+   "difficulty": 245,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word: The coach insisted that every player ___ at practice by six o'clock.",
+   "options": [
+    "be",
+    "is",
+    "was",
+    "will be"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "be",
+    "evidence_or_rule": "After verbs of demand or insistence (insist that...), English uses the subjunctive: the base form of the verb, here 'be', for every subject.",
+    "distractor_note": "'Is' and 'was' are ordinary indicative forms; 'will be' wrongly adds future tense to a demand.",
+    "strategy": "Spot 'insisted that' and switch to the base verb form."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-grammar-d-002",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "conditional perfect",
+   "band": "D",
+   "difficulty": 250,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct words: If Omar had checked the map earlier, he ___ getting lost.",
+   "options": [
+    "would certainly avoid",
+    "would have avoided",
+    "will have avoided",
+    "avoids"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "would have avoided",
+    "evidence_or_rule": "An unreal past condition ('If Omar had checked...') needs 'would have + past participle' in the result clause.",
+    "distractor_note": "'Would certainly avoid' fits an unreal present, not the past; 'will have avoided' is future perfect; 'avoids' is present simple.",
+    "strategy": "Match the if-clause tense: past perfect in the condition signals 'would have' in the result."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-grammar-d-003",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "pronoun case in compound object",
+   "band": "D",
+   "difficulty": 260,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word: The award was shared between Tariq and ___.",
+   "options": [
+    "I",
+    "myself",
+    "me",
+    "mine"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "me",
+    "evidence_or_rule": "After the preposition 'between', pronouns take object case, even in a compound: 'between Tariq and me'.",
+    "distractor_note": "'I' is subject case; 'myself' needs an earlier 'I' to reflect; 'mine' shows possession.",
+    "strategy": "Remove the other name and test it alone: 'between me', not 'between I'."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-grammar-d-004",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "perfect infinitive",
+   "band": "D",
+   "difficulty": 265,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct words: Yusuf seems ___ the instructions before the test began.",
+   "options": [
+    "to read them",
+    "reading",
+    "to be read",
+    "to have read"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "to have read",
+    "evidence_or_rule": "When the infinitive action happened before the main verb ('seems' now, reading earlier), use the perfect infinitive 'to have + past participle'.",
+    "distractor_note": "'To read them' puts the reading at the same time as 'seems'; 'reading' does not fit after 'seems'; 'to be read' makes Yusuf the thing being read.",
+    "strategy": "Ask which action came first; the earlier one takes 'to have' plus the participle."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-grammar-d-005",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "parallelism with not only",
+   "band": "D",
+   "difficulty": 270,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word: The new bridge not only shortened the trip but also ___ traffic jams.",
+   "options": [
+    "soon reduced",
+    "reducing",
+    "to reduce",
+    "reduction of"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "soon reduced",
+    "evidence_or_rule": "Correlative pairs (not only... but also) must join parallel forms: 'shortened' pairs with the past-tense verb 'soon reduced'.",
+    "distractor_note": "'Reducing' and 'to reduce' break the parallel verb pattern; 'reduction of' switches to a noun phrase.",
+    "strategy": "Look at the form after 'not only' and copy that form after 'but also'."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-grammar-d-006",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "relative pronoun whom",
+   "band": "D",
+   "difficulty": 275,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word for formal written English: The scientist ___ the committee honored had mapped the entire valley.",
+   "options": [
+    "who",
+    "whom",
+    "whose",
+    "which"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "whom",
+    "evidence_or_rule": "The pronoun is the object of 'honored' (the committee honored him), so the object form 'whom' is required in formal usage.",
+    "distractor_note": "'Who' is the subject form; 'whose' shows possession; 'which' is not used for people here.",
+    "strategy": "Rearrange the clause: 'the committee honored ___' — an object slot takes 'whom'."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-grammar-d-007",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "subjunctive were",
+   "band": "D",
+   "difficulty": 280,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word for formal written English: If the library ___ closer to his house, he would walk there every day.",
+   "options": [
+    "is",
+    "was",
+    "were",
+    "has been"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "were",
+    "evidence_or_rule": "For an unreal present condition with 'would' in the result, the verb 'be' takes the subjunctive form 'were' for all subjects.",
+    "distractor_note": "'Is' and 'has been' state a fact, clashing with 'would walk'; 'was' is informal and not the tested standard form.",
+    "strategy": "See 'would' in the result clause and choose 'were' for the unreal condition."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-grammar-d-008",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "modal perfect deduction",
+   "band": "D",
+   "difficulty": 285,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct words: The ground is soaked, so it ___ during the night.",
+   "options": [
+    "must rain",
+    "should have rained",
+    "can have rained",
+    "must have rained"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "must have rained",
+    "evidence_or_rule": "A confident deduction about the past uses 'must have + past participle': the soaked ground proves the rain happened.",
+    "distractor_note": "'Must rain' is about the present or future; 'should have rained' implies it did not rain; 'can have rained' is not used for deductions.",
+    "strategy": "Decide if the sentence guesses about the past; if so, 'must have' plus participle fits."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-grammar-d-009",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "adjective after linking verb",
+   "band": "D",
+   "difficulty": 290,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct words: After the mistake, Adam felt ___ about letting his team down.",
+   "options": [
+    "quite bad",
+    "badly",
+    "more badly",
+    "worst"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "quite bad",
+    "evidence_or_rule": "After the linking verb 'felt', an adjective describes the subject: Adam felt bad (unhappy), not 'badly'.",
+    "distractor_note": "'Badly' and 'more badly' are adverbs, which would describe how he performed the feeling; 'worst' needs a comparison group.",
+    "strategy": "Test with 'seems': 'he seems bad' works, so an adjective belongs after 'felt'."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-grammar-d-010",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "reported speech backshift",
+   "band": "D",
+   "difficulty": 295,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct words: Bilal said that he ___ the report the day before.",
+   "options": [
+    "finishes",
+    "had finished",
+    "will finish it soon",
+    "finish"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "had finished",
+    "evidence_or_rule": "In reported speech, an action completed before the reporting verb ('said') shifts to the past perfect: 'had finished'.",
+    "distractor_note": "'Finishes' and 'finish' ignore the past reporting; 'will finish it soon' clashes with 'the day before'.",
+    "strategy": "Use time clues like 'the day before' to place the action before 'said'."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-sentences-d-001",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "dangling participle phrase",
+   "band": "D",
+   "difficulty": 245,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence about the race is written correctly?",
+   "options": [
+    "Having finished the race, the medal was handed to Zayd at once.",
+    "Having finished the race, Zayd sank onto the bench, exhausted.",
+    "Having finished the race, the bench was where Zayd sat to rest.",
+    "Having finished the race, exhaustion made Zayd sit on a bench."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Having finished the race, Zayd sank onto the bench, exhausted.",
+    "evidence_or_rule": "An opening participle phrase must describe the subject that immediately follows it; only Zayd finished the race.",
+    "distractor_note": "In the others, the medal, the bench, or exhaustion is wrongly described as having finished the race.",
+    "strategy": "Ask who performed the opening action, then check that person is the subject after the comma."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-sentences-d-002",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "misplaced modifier only",
+   "band": "D",
+   "difficulty": 250,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence most precisely means that Yusuf read nothing except the summary?",
+   "options": [
+    "Only Yusuf read the summary before the science class began.",
+    "Yusuf read the summary only before the science class began.",
+    "Yusuf read only the summary before the science class began.",
+    "Yusuf only read the summary before the science class began."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Yusuf read only the summary before the science class began.",
+    "evidence_or_rule": "'Only' limits the word or phrase right after it; placed before 'the summary', it means nothing else was read.",
+    "distractor_note": "The others limit Yusuf himself, the time, or the act of reading instead of the summary.",
+    "strategy": "Move 'only' next to the exact thing being limited."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-sentences-d-003",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "combining with subordination",
+   "band": "D",
+   "difficulty": 260,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which revision best combines these sentences? 'The bridge was closed. We took the longer road.'",
+   "options": [
+    "Because the bridge was closed, we took the longer road home.",
+    "The bridge was closed, we took the longer road home instead.",
+    "Because the bridge was closed. We took the longer road home.",
+    "The bridge was closed because we took the longer road home."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Because the bridge was closed, we took the longer road home.",
+    "evidence_or_rule": "A subordinate 'because' clause joined to a main clause shows cause and result in one complete sentence.",
+    "distractor_note": "The second is a comma splice, the third leaves a fragment, and the fourth reverses the cause and result.",
+    "strategy": "Check both logic (which caused which) and structure (one main clause)."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-sentences-d-004",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "parallel series gerunds",
+   "band": "D",
+   "difficulty": 265,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct words: The job requires checking the data, writing reports, and ___.",
+   "options": [
+    "to present results",
+    "presentation of results",
+    "present results",
+    "presenting results"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "presenting results",
+    "evidence_or_rule": "Items in a series must share the same grammatical form: checking, writing, presenting.",
+    "distractor_note": "The infinitive, noun phrase, and bare verb each break the gerund pattern set by the first two items.",
+    "strategy": "Copy the form of the first items in the list for the last one."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-sentences-d-005",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "restrictive relative clause",
+   "band": "D",
+   "difficulty": 270,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence about the borrowed book is written correctly?",
+   "options": [
+    "The book, that I borrowed from Sami, is due back tomorrow.",
+    "The book that I borrowed from Sami is due back by tomorrow.",
+    "The book which I borrowed it from Sami is due back tomorrow.",
+    "The book that I borrowed it, from Sami, is due back tomorrow."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The book that I borrowed from Sami is due back by tomorrow.",
+    "evidence_or_rule": "A restrictive 'that' clause identifying which book takes no commas and no repeated object pronoun.",
+    "distractor_note": "The first wrongly sets off a 'that' clause with commas; the last two repeat the object with 'it'.",
+    "strategy": "If the clause tells which one, use 'that' without commas and drop any extra pronoun."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-sentences-d-006",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "participial phrase as modifier",
+   "band": "D",
+   "difficulty": 275,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct words: The climbers, ___ , reached the summit at dawn.",
+   "options": [
+    "exhausted by the climb they were",
+    "being exhausted by climb",
+    "exhausted by the long climb",
+    "exhausting by the climb"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "exhausted by the long climb",
+    "evidence_or_rule": "A past-participle phrase between commas can modify the subject, describing the climbers' state.",
+    "distractor_note": "The first option is a clause, not a phrase; the second is ungrammatical; 'exhausting' would mean the climbers tired others out.",
+    "strategy": "Check the phrase describes the subject and uses the right participle form."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-sentences-d-007",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "appositive phrase",
+   "band": "D",
+   "difficulty": 280,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence uses an appositive correctly?",
+   "options": [
+    "My coach, a former champion he taught us to pace ourselves.",
+    "My coach a former champion, taught us to pace ourselves.",
+    "My coach, a former champion, he taught us to pace ourselves.",
+    "My coach, a former champion, taught us to pace ourselves."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "My coach, a former champion, taught us to pace ourselves.",
+    "evidence_or_rule": "An appositive renames the noun before it and is set off by a pair of commas; the sentence still needs its main verb, 'taught'.",
+    "distractor_note": "The first and third add a repeated subject 'he'; the second is missing the opening comma.",
+    "strategy": "Remove the appositive mentally; what remains must be a complete sentence."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-sentences-d-008",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "conditional inversion",
+   "band": "D",
+   "difficulty": 285,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct words: Had he known about the delay, ___.",
+   "options": [
+    "he will certainly leave earlier",
+    "he would have left earlier",
+    "he leaves earlier",
+    "he would leave earlier yesterday"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "he would have left earlier",
+    "evidence_or_rule": "'Had he known' is an inverted unreal past condition, so the result needs 'would have + past participle'.",
+    "distractor_note": "'Will leave' and 'leaves' ignore the unreal past; 'would leave... yesterday' mixes present conditional with a past time word.",
+    "strategy": "Recognize 'Had + subject + participle' as 'If he had...' and answer with 'would have'."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-sentences-d-009",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "parallelism both and",
+   "band": "D",
+   "difficulty": 290,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct words: The course teaches both how to design experiments and ___.",
+   "options": [
+    "analyzing data",
+    "data analysis",
+    "how to analyze data",
+    "the analysis of data"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "how to analyze data",
+    "evidence_or_rule": "'Both... and' must join parallel structures: 'how to design' pairs with 'how to analyze'.",
+    "distractor_note": "The gerund, noun, and noun phrase options break the 'how to + verb' pattern.",
+    "strategy": "Match the structure after 'both' with the structure after 'and'."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-sentences-d-010",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "gerund phrase as subject",
+   "band": "D",
+   "difficulty": 295,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word: ___ the old maps took the archivist several weeks.",
+   "options": [
+    "Cataloging",
+    "Catalog",
+    "Cataloged",
+    "To cataloging"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Cataloging",
+    "evidence_or_rule": "A gerund phrase ('Cataloging the old maps') can act as the subject of a sentence and takes a singular verb.",
+    "distractor_note": "'Catalog' and 'cataloged' cannot head a subject phrase here; 'to cataloging' mixes infinitive and gerund forms.",
+    "strategy": "The blank needs a noun-like form to serve as subject; the -ing gerund fits."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-punctuation-d-001",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "semicolon with however",
+   "band": "D",
+   "difficulty": 245,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence about the two tests is punctuated correctly?",
+   "options": [
+    "The first test failed; however the second test worked perfectly.",
+    "The first test failed, however; the second test worked perfectly.",
+    "The first test failed; however, the second test worked perfectly.",
+    "The first test failed: however, the second test worked perfectly."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The first test failed; however, the second test worked perfectly.",
+    "evidence_or_rule": "Two independent clauses joined by 'however' need a semicolon before it and a comma after it.",
+    "distractor_note": "The first omits the comma after 'however', the second misplaces both marks, and a colon cannot introduce 'however' this way.",
+    "strategy": "Treat 'however' between clauses as needing '; however,' around it."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-punctuation-d-002",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "colon after complete clause",
+   "band": "D",
+   "difficulty": 250,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence about the kit is punctuated correctly?",
+   "options": [
+    "The kit includes: a compass, a map, and a rope for climbing.",
+    "The kit includes three items; a compass, a map, and a rope.",
+    "The kit includes: three items, a compass, a map, and a rope.",
+    "The kit includes three items: a compass, a map, and a rope."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The kit includes three items: a compass, a map, and a rope.",
+    "evidence_or_rule": "A colon introducing a list must follow a complete clause, such as 'The kit includes three items'.",
+    "distractor_note": "A colon cannot split a verb from its object, and a semicolon cannot introduce a list of fragments.",
+    "strategy": "Check that the words before the colon could stand alone as a sentence."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-punctuation-d-003",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "paired dashes parenthetical",
+   "band": "D",
+   "difficulty": 260,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence about the falcon is punctuated correctly?",
+   "options": [
+    "The falcon—a bird built for speed—can dive faster than any rival.",
+    "The falcon—a bird built for speed can dive faster than any rival.",
+    "The falcon, a bird built for speed—can dive faster than any rival.",
+    "The falcon—a bird built for speed, can dive faster than any rival."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The falcon—a bird built for speed—can dive faster than any rival.",
+    "evidence_or_rule": "A parenthetical phrase set off with dashes needs a dash at both ends, like a pair of commas.",
+    "distractor_note": "The others mix or omit the closing mark, leaving the inserted phrase unclosed.",
+    "strategy": "Find the inserted phrase and check both ends carry the same punctuation."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-punctuation-d-004",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "plural possessive apostrophe",
+   "band": "D",
+   "difficulty": 265,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word: The ___ lockers, one for each player on the team, were cleaned before the tournament began.",
+   "options": [
+    "player's",
+    "players'",
+    "players",
+    "players's"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "players'",
+    "evidence_or_rule": "For a plural noun already ending in s, possession is shown with an apostrophe alone: players'.",
+    "distractor_note": "'Player's' is singular, 'players' shows no possession, and 'players's' is never a standard form.",
+    "strategy": "Decide singular or plural first, then place the apostrophe."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-punctuation-d-005",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "its versus it is",
+   "band": "D",
+   "difficulty": 270,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence about the robot is punctuated correctly?",
+   "options": [
+    "The robot lost it's signal when it entered the tunnel.",
+    "The robot lost its' signal when it entered the long tunnel.",
+    "The robot lost its signal when it entered the long tunnel.",
+    "The robot lost its signal, when it entered the long tunnel."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The robot lost its signal when it entered the long tunnel.",
+    "evidence_or_rule": "The possessive 'its' never takes an apostrophe; 'it's' only means 'it is' or 'it has'.",
+    "distractor_note": "The first two add wrong apostrophes, and the fourth puts an unnecessary comma before 'when'.",
+    "strategy": "Expand 'it's' to 'it is'; if that fails, write 'its'."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-punctuation-d-006",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "semicolons in complex list",
+   "band": "D",
+   "difficulty": 275,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence about the tour is punctuated correctly?",
+   "options": [
+    "The tour stops in Riyadh, Saudi Arabia, Cairo, Egypt, and Amman, Jordan.",
+    "The tour stops in Riyadh: Saudi Arabia; Cairo: Egypt; and Amman: Jordan.",
+    "The tour stops in Riyadh, Saudi Arabia; Cairo Egypt; and Amman, Jordan.",
+    "The tour stops in Riyadh, Saudi Arabia; Cairo, Egypt; and Amman, Jordan."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The tour stops in Riyadh, Saudi Arabia; Cairo, Egypt; and Amman, Jordan.",
+    "evidence_or_rule": "When list items already contain commas, semicolons separate the items so the grouping stays clear.",
+    "distractor_note": "Commas alone blur the items together, colons are misused, and the third option drops a needed comma.",
+    "strategy": "Count the items; if each has its own comma, upgrade the separators to semicolons."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-punctuation-d-007",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "quotation comma American style",
+   "band": "D",
+   "difficulty": 280,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence with the guide's words is punctuated correctly?",
+   "options": [
+    "\"We will begin at dawn,\" said the guide to the waiting group.",
+    "\"We will begin at dawn\", said the guide to the waiting group.",
+    "\"We will begin at dawn\" said the guide to the waiting group.",
+    "\"We will begin at dawn,\" Said the guide to the waiting group."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "\"We will begin at dawn,\" said the guide to the waiting group.",
+    "evidence_or_rule": "In American style, the comma ending a quotation goes inside the closing quotation mark, and the tag stays lowercase.",
+    "distractor_note": "The second puts the comma outside, the third omits it, and the fourth wrongly capitalizes 'Said'.",
+    "strategy": "Keep the comma inside the quotes and the dialogue tag lowercase."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-punctuation-d-008",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "introductory phrase comma",
+   "band": "D",
+   "difficulty": 285,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence about the climb is punctuated correctly?",
+   "options": [
+    "After the long climb the team, rested beside the quiet lake.",
+    "After the long climb, the team rested, beside the quiet lake.",
+    "After the long climb, the team rested beside the quiet lake.",
+    "After, the long climb the team rested beside the quiet lake."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "After the long climb, the team rested beside the quiet lake.",
+    "evidence_or_rule": "A comma follows an introductory phrase, but no comma separates the verb from the rest of the predicate.",
+    "distractor_note": "The first and fourth misplace commas inside phrases; the second adds an unneeded comma after 'rested'.",
+    "strategy": "Mark where the introduction ends; put one comma there and nowhere else."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-punctuation-d-009",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "joint possession apostrophe",
+   "band": "D",
+   "difficulty": 290,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct words: ___ project won first prize at the science fair.",
+   "options": [
+    "Omar's and Tariq's own",
+    "Omars' and Tariqs'",
+    "Omar and Tariqs'",
+    "Omar and Tariq's"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Omar and Tariq's",
+    "evidence_or_rule": "When two people share one thing, only the second name takes the possessive ending: 'Omar and Tariq's project'.",
+    "distractor_note": "Giving both names an apostrophe implies separate projects; the other forms misplace the apostrophe.",
+    "strategy": "One shared item means one possessive ending, on the last name."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-punctuation-d-010",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "hyphenated compound modifier",
+   "band": "D",
+   "difficulty": 295,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct words: After weeks of debate, the council made a ___ decision.",
+   "options": [
+    "well thought out",
+    "well-thought-out",
+    "well-thought out",
+    "well thought-out"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "well-thought-out",
+    "evidence_or_rule": "A multiword phrase acting as one adjective before a noun is fully hyphenated: a well-thought-out decision.",
+    "distractor_note": "Each other option leaves at least one part of the compound modifier unhyphenated.",
+    "strategy": "If several words team up as one adjective before a noun, hyphenate the whole team."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-spelling-d-001",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "spelling recommend",
+   "band": "D",
+   "difficulty": 245,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which spelling of the word meaning 'suggest as worthy' is correct?",
+   "options": [
+    "reccommend",
+    "recomend",
+    "recommendd",
+    "recommend"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "recommend",
+    "evidence_or_rule": "Recommend has one c and double m: re-com-mend.",
+    "distractor_note": "The others double the c, drop an m, or add an extra final d.",
+    "strategy": "Break it into parts: re + commend, keeping the double m."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-spelling-d-002",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "spelling definitely",
+   "band": "D",
+   "difficulty": 250,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which spelling of the word meaning 'certainly' is correct?",
+   "options": [
+    "definitely",
+    "definately",
+    "definitly",
+    "defanitely"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "definitely",
+    "evidence_or_rule": "Definitely comes from 'definite' plus -ly, so the middle is 'finite', with no a.",
+    "distractor_note": "The common error 'definately' swaps in an a; the others drop or change letters.",
+    "strategy": "Think of 'finite' inside the word to keep the i's."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-spelling-d-003",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "spelling separate",
+   "band": "D",
+   "difficulty": 260,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which spelling of the word meaning 'apart' is correct?",
+   "options": [
+    "seperate",
+    "separate",
+    "separrate",
+    "separete"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "separate",
+    "evidence_or_rule": "Separate contains 'a rat' in the middle: sep-a-rat-e.",
+    "distractor_note": "The others swap the middle vowels or double the r.",
+    "strategy": "Remember there is 'a rat' in separate."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-spelling-d-004",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "spelling questionnaire",
+   "band": "D",
+   "difficulty": 265,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which spelling of the word for a set of survey questions is correct?",
+   "options": [
+    "questionnairre",
+    "questionaire",
+    "questionnare",
+    "questionnaire"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "questionnaire",
+    "evidence_or_rule": "Questionnaire doubles the n and ends in -aire: question-naire.",
+    "distractor_note": "The others double the r, drop an n, or change the ending.",
+    "strategy": "Build it from 'question' plus 'naire' with double n."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-spelling-d-005",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "spelling perseverance",
+   "band": "D",
+   "difficulty": 270,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which spelling of the word meaning 'steady effort despite difficulty' is correct?",
+   "options": [
+    "perseverence",
+    "perserverance",
+    "perseverance",
+    "perseveranse"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "perseverance",
+    "evidence_or_rule": "Perseverance keeps 'severe' in the middle and ends in -ance.",
+    "distractor_note": "The others change the ending to -ence or -anse, or insert an extra r.",
+    "strategy": "Spot 'severe' inside, then add -ance."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-spelling-d-006",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "conscience versus conscious",
+   "band": "D",
+   "difficulty": 275,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Choose the word that correctly completes the sentence: His ___ would not let him keep the extra change.",
+   "options": [
+    "conscience",
+    "conscious",
+    "consciense",
+    "consience"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "conscience",
+    "evidence_or_rule": "Conscience is the inner sense of right and wrong; conscious means awake or aware.",
+    "distractor_note": "'Conscious' is a real word with the wrong meaning here; the other two are misspellings.",
+    "strategy": "Conscience contains 'science' — your inner science of right and wrong."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-spelling-d-007",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "principal versus principle",
+   "band": "D",
+   "difficulty": 280,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Choose the word that correctly completes the sentence: The school ___ announced the new timetable.",
+   "options": [
+    "principle",
+    "principel",
+    "principal",
+    "prinsiple"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "principal",
+    "evidence_or_rule": "The principal is a person who leads a school; a principle is a rule or belief.",
+    "distractor_note": "'Principle' is the rule, not the person; the other two are misspellings.",
+    "strategy": "The principal is your 'pal' — a person, ending in -pal."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-spelling-d-008",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "identify misspelled word",
+   "band": "D",
+   "difficulty": 285,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which word is spelled incorrectly?",
+   "options": [
+    "discipline",
+    "lightning",
+    "rhythm",
+    "goverment"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "goverment",
+    "evidence_or_rule": "The correct spelling is 'government', keeping the n from 'govern'.",
+    "distractor_note": "Discipline, lightning, and rhythm are all spelled correctly.",
+    "strategy": "Check that the root word 'govern' stays intact before -ment."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-spelling-d-009",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "spelling independence",
+   "band": "D",
+   "difficulty": 290,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which spelling of the word meaning 'freedom from control' is correct?",
+   "options": [
+    "independence",
+    "independance",
+    "indepence",
+    "independense"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "independence",
+    "evidence_or_rule": "Independence ends in -ence, like 'dependent' turning into 'dependence'.",
+    "distractor_note": "The others use -ance, drop a syllable, or end in -ense.",
+    "strategy": "Link it to 'dependent': de-pen-dence keeps the e."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-spelling-d-010",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "American spelling maneuver",
+   "band": "D",
+   "difficulty": 295,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which is the correct American spelling?",
+   "options": [
+    "manoeuvre",
+    "maneuver",
+    "maneuvre",
+    "manuver"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "maneuver",
+    "evidence_or_rule": "American spelling drops the o and ends in -er: maneuver.",
+    "distractor_note": "'Manoeuvre' and 'maneuvre' follow British patterns; 'manuver' drops a needed e.",
+    "strategy": "American style prefers the simpler -er ending here."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-revision-d-001",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "removing redundancy reason why",
+   "band": "D",
+   "difficulty": 245,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which revision best improves the sentence by removing redundancy? Original: 'The reason why he left the afternoon meeting early is because he felt ill.'",
+   "options": [
+    "He left the afternoon meeting early because he was feeling ill.",
+    "The reason he left the afternoon meeting is because he felt ill.",
+    "He left early due to the fact that he felt ill during the meeting.",
+    "The reason why he left is because he felt ill that afternoon."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "He left the afternoon meeting early because he was feeling ill.",
+    "evidence_or_rule": "'The reason why... is because' says the same thing three times; a simple 'because' clause carries the meaning alone.",
+    "distractor_note": "The second and fourth keep the repeated reason/because pattern; the third uses wordy 'due to the fact that'.",
+    "strategy": "Delete words that repeat an idea already stated, like reason + why + because."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-revision-d-002",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "concise verb over nominalization",
+   "band": "D",
+   "difficulty": 250,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which active-voice revision is most concise without losing meaning? Original: 'The committee made a decision to postpone the vote until Friday.'",
+   "options": [
+    "The vote was postponed by the committee until Friday.",
+    "Postponing the vote until Friday was decided by the committee.",
+    "The committee decided to postpone the vote until Friday.",
+    "The committee's decision was to postpone the vote until Friday."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The committee decided to postpone the vote until Friday.",
+    "evidence_or_rule": "Replacing the noun phrase 'made a decision' with the verb 'decided' says the same thing in fewer words.",
+    "distractor_note": "The first changes the meaning to an action already done; the others bury the action in passive or noun constructions.",
+    "strategy": "Turn noun phrases like 'made a decision' back into strong verbs."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-revision-d-003",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "formal register request",
+   "band": "D",
+   "difficulty": 260,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence best fits a formal letter to the principal requesting a meeting?",
+   "options": [
+    "Hey, can we talk about the trip sometime soon?",
+    "I would appreciate a chance to discuss the trip with you.",
+    "You need to meet me about the trip as soon as possible.",
+    "Let's chat about the trip whenever you get a chance, okay?"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "I would appreciate a chance to discuss the trip with you.",
+    "evidence_or_rule": "Formal writing uses polite, complete phrasing such as 'I would appreciate a chance'.",
+    "distractor_note": "The first and fourth are casual conversation; the third sounds like a demand rather than a request.",
+    "strategy": "Match the wording to the reader: a principal expects formal, courteous language."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-revision-d-004",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "affect versus effect",
+   "band": "D",
+   "difficulty": 265,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which revision corrects the word-choice error? Original: 'The long drought had a serious affect on the crops.'",
+   "options": [
+    "The long drought had a serious effect on the crops this year.",
+    "The long drought had a serious affect on the crops in the fields.",
+    "The long drought had a serious effected on the crops.",
+    "The long drought had a serious affects on the crops."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The long drought had a serious effect on the crops this year.",
+    "evidence_or_rule": "Effect is usually the noun meaning result; affect is usually the verb meaning to influence.",
+    "distractor_note": "The second keeps the error, and 'effected' and 'affects' cannot follow the adjective 'serious'.",
+    "strategy": "After 'a serious', a noun is needed, so choose 'effect'."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-revision-d-005",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "redundancy repeat again",
+   "band": "D",
+   "difficulty": 270,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which revision best removes redundancy? Original: 'He repeated the instructions again so that everyone could hear them twice.'",
+   "options": [
+    "He repeated the instructions again so everyone could hear.",
+    "He repeated the instructions again so that everyone could hear them twice.",
+    "He repeated the instructions so that everyone could hear them.",
+    "He repeated again the instructions so everyone could hear twice."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "He repeated the instructions so that everyone could hear them.",
+    "evidence_or_rule": "'Repeated' already means said again, so both 'again' and 'twice' repeat the same idea.",
+    "distractor_note": "Each other option keeps at least one of the redundant words.",
+    "strategy": "When a verb already contains an idea, cut adverbs that restate it."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-revision-d-006",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "combining sentences concisely",
+   "band": "D",
+   "difficulty": 275,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which revision best combines these sentences? 'The engineer checked the bridge. He found two cracked supports.'",
+   "options": [
+    "The engineer checked the bridge, and he found two cracked supports there.",
+    "Checking the bridge, two cracked supports were found.",
+    "The engineer checked the bridge because he found two cracked supports.",
+    "Checking the bridge, the engineer found two cracked supports."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Checking the bridge, the engineer found two cracked supports.",
+    "evidence_or_rule": "A participial phrase ('Checking the bridge') combines the actions concisely with the engineer as subject.",
+    "distractor_note": "The first is correct but wordier; the second dangles the modifier; the third reverses the logic with 'because'.",
+    "strategy": "Combine with a phrase, keeping the doer as the subject."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-revision-d-007",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "clarifying ambiguous pronoun",
+   "band": "D",
+   "difficulty": 280,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which revision removes the ambiguity? Original: 'When Omar met Tariq at the station, he was carrying a heavy bag.' (Omar had the bag.)",
+   "options": [
+    "When Omar met Tariq at the station, he was carrying a very heavy bag.",
+    "When Omar met Tariq at the station, Omar was carrying a heavy bag.",
+    "When he met Tariq at the station, he was carrying a heavy bag.",
+    "Omar met Tariq at the station when he was carrying a heavy bag."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "When Omar met Tariq at the station, Omar was carrying a heavy bag.",
+    "evidence_or_rule": "Repeating the name 'Omar' makes clear who carried the bag, since 'he' could refer to either boy.",
+    "distractor_note": "The others keep 'he' with two possible antecedents, leaving the meaning unclear.",
+    "strategy": "If a pronoun could point to two people, repeat the name instead."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-revision-d-008",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "parallel structure revision",
+   "band": "D",
+   "difficulty": 285,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which revision fixes the parallel structure? Original: 'For fun, he likes hiking, swimming, and to camp under the stars.'",
+   "options": [
+    "For fun, he likes hiking, swimming, and camping under the stars.",
+    "For fun, he likes to hike, swimming, and camping under the stars.",
+    "For fun, he likes hiking, to swim, and camping under the stars.",
+    "For fun, he likes hiking, swimming, and camp under the stars."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "For fun, he likes hiking, swimming, and camping under the stars.",
+    "evidence_or_rule": "All three activities must share one form: hiking, swimming, camping.",
+    "distractor_note": "Each other option mixes infinitives or bare verbs into the gerund series.",
+    "strategy": "Make every item in the list match the first item's form."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-revision-d-009",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "precise verb formal report",
+   "band": "D",
+   "difficulty": 290,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which revision best suits a formal science report? Original: 'The temperature got higher as the liquid was heated.'",
+   "options": [
+    "The temperature got way higher as the liquid was heated up.",
+    "The temperature went up a lot when we heated the liquid stuff.",
+    "The temperature of the liquid rose steadily as it was heated.",
+    "The temperature got higher and higher as the liquid heated."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The temperature of the liquid rose steadily as it was heated.",
+    "evidence_or_rule": "Formal reports use precise verbs like 'rose' instead of vague 'got' plus an adjective.",
+    "distractor_note": "The others keep casual phrasing such as 'way higher', 'a lot', or 'stuff'.",
+    "strategy": "Replace 'got + adjective' with one exact verb."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-revision-d-010",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "removing weak there are",
+   "band": "D",
+   "difficulty": 295,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which revision is strongest? Original: 'There are many students who use the library after school.'",
+   "options": [
+    "There are many students that use the library after school each day.",
+    "It is many students who use the library after school each day.",
+    "Many students there are who use the library after school.",
+    "Many students use the school library after school each day."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Many students use the school library after school each day.",
+    "evidence_or_rule": "Dropping the weak 'There are... who' frame puts the real subject, 'Many students', first with a direct verb.",
+    "distractor_note": "The first keeps the weak frame; the second and third are ungrammatical rearrangements.",
+    "strategy": "Cut 'there are' openers and start with the true subject."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-organisation-d-001",
+   "subject": "language",
+   "skill": "writing-organization",
+   "subskill": "topic sentence selection",
+   "band": "D",
+   "difficulty": 245,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "A paragraph gives details about longer opening hours, new study rooms, and a larger book collection at the town library. Which sentence best opens the paragraph?",
+   "options": [
+    "Libraries have existed for thousands of years in many countries.",
+    "Recent improvements have made the town library far more useful.",
+    "The library also sells notebooks and pens near the front desk.",
+    "Many people prefer reading printed books to reading on screens."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Recent improvements have made the town library far more useful.",
+    "evidence_or_rule": "A topic sentence states the paragraph's main point, which the details about improvements then support.",
+    "distractor_note": "The first and fourth are too broad or off-topic; the third is a minor detail, not the main point.",
+    "strategy": "Ask what all the details have in common; the opener should name that idea."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-organisation-d-002",
+   "subject": "language",
+   "skill": "writing-organization",
+   "subskill": "contrast transition",
+   "band": "D",
+   "difficulty": 250,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Choose the transition that best completes the passage: 'The first design was cheap to build. ___, it broke within a week.'",
+   "options": [
+    "In addition",
+    "In much the same way",
+    "For example",
+    "On the other hand"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "On the other hand",
+    "evidence_or_rule": "Cheapness is an advantage and breaking quickly is a drawback, so a contrast transition is needed.",
+    "distractor_note": "'In addition' adds a similar point, 'in much the same way' shows similarity, and 'for example' introduces an illustration.",
+    "strategy": "Name the relationship between the ideas before choosing the transition."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-organisation-d-003",
+   "subject": "language",
+   "skill": "writing-organization",
+   "subskill": "chronological order process",
+   "band": "D",
+   "difficulty": 260,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "A paragraph explains an experiment: (1) He recorded the temperature every minute. (2) First, Sami filled the beaker with water. (3) Finally, he graphed the results. (4) Then he heated the water slowly. Which order is most logical?",
+   "options": [
+    "2-4-1-3",
+    "4-2-1-3",
+    "2-1-4-3",
+    "1-2-4-3"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "2-4-1-3",
+    "evidence_or_rule": "Signal words fix the sequence: first fill, then heat while recording, finally graph.",
+    "distractor_note": "The other orders heat before filling, record before heating, or start mid-process.",
+    "strategy": "Follow time-signal words like first, then, and finally."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-organisation-d-004",
+   "subject": "language",
+   "skill": "writing-organization",
+   "subskill": "concluding sentence paragraph",
+   "band": "D",
+   "difficulty": 265,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "A paragraph argues that daily reading builds vocabulary, citing new words met in stories and articles. Which sentence best concludes the paragraph?",
+   "options": [
+    "Reading can also be an enjoyable way to relax after school.",
+    "Some students prefer listening to stories instead of reading them.",
+    "Daily reading, then, steadily expands a student's vocabulary.",
+    "Libraries lend books to readers of every age and interest."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Daily reading, then, steadily expands a student's vocabulary.",
+    "evidence_or_rule": "A concluding sentence restates the paragraph's point in fresh words without adding new topics.",
+    "distractor_note": "The others introduce new ideas about relaxing, listening, or libraries that the paragraph never developed.",
+    "strategy": "The closer should echo the topic sentence, not start a new idea."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-organisation-d-005",
+   "subject": "language",
+   "skill": "writing-organization",
+   "subskill": "linking evidence to claim",
+   "band": "D",
+   "difficulty": 270,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "An essay claims that school uniforms save families money. Evidence: one uniform costs less than several fashion outfits. Which sentence best links the evidence to the claim?",
+   "options": [
+    "Uniforms are worn in schools in many different countries today.",
+    "Because families buy fewer clothes, uniforms lower yearly costs.",
+    "Some students dislike wearing exactly the same clothes every day.",
+    "Fashion outfits come in many colors, styles, and price ranges."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Because families buy fewer clothes, uniforms lower yearly costs.",
+    "evidence_or_rule": "A linking sentence explains how the evidence proves the claim: fewer clothes bought means lower costs.",
+    "distractor_note": "The others add background, an objection, or a detail without connecting evidence to claim.",
+    "strategy": "Ask 'so what?' after the evidence; the linker answers it."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-organisation-d-006",
+   "subject": "language",
+   "skill": "writing-organization",
+   "subskill": "sentence unity odd one out",
+   "band": "D",
+   "difficulty": 275,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence does NOT belong in a paragraph about how bees communicate?",
+   "options": [
+    "Bees perform a waggle dance to show the others where flowers are.",
+    "The angle of the dance tells the other bees which direction to fly.",
+    "The length of the dance signals how far away the flowers really are.",
+    "Honey has been used as a sweetener by people for thousands of years."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Honey has been used as a sweetener by people for thousands of years.",
+    "evidence_or_rule": "Every other sentence explains bee communication; the history of honey as a sweetener is a different topic.",
+    "distractor_note": "The dance, its angle, and its length all directly describe how bees share information.",
+    "strategy": "Check each sentence against the paragraph's single topic."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-organisation-d-007",
+   "subject": "language",
+   "skill": "writing-organization",
+   "subskill": "thesis statement selection",
+   "band": "D",
+   "difficulty": 280,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which is the strongest thesis statement for an essay arguing for a later school start time?",
+   "options": [
+    "Later starts would improve students' health, focus, and grades.",
+    "School start times are a topic that many people discuss very often.",
+    "I think school should start later because mornings are hard.",
+    "Some schools start early, while other schools start later on."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Later starts would improve students' health, focus, and grades.",
+    "evidence_or_rule": "A strong thesis takes a clear position and previews the essay's main reasons: health, focus, and grades.",
+    "distractor_note": "The second and fourth take no position; the third is vague and gives no preview of reasons.",
+    "strategy": "Look for a claim plus the reasons the essay will develop."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-organisation-d-008",
+   "subject": "language",
+   "skill": "writing-organization",
+   "subskill": "general to specific order",
+   "band": "D",
+   "difficulty": 285,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which arrangement moves from general to specific?",
+   "options": [
+    "One falcon can dive at great speed. Birds of prey hunt other animals. Falcons are among the fastest of these hunters.",
+    "Birds of prey hunt other animals. Falcons are among the fastest of these hunters. One falcon can dive at great speed.",
+    "Falcons are among the fastest hunters. One falcon can dive at great speed. Birds of prey hunt other animals.",
+    "One falcon can dive at great speed. Falcons are among the fastest hunters. Birds of prey hunt other animals."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Birds of prey hunt other animals. Falcons are among the fastest of these hunters. One falcon can dive at great speed.",
+    "evidence_or_rule": "General-to-specific order starts with the broad group, narrows to falcons, then gives one specific fact.",
+    "distractor_note": "The others start with the specific fact or end with the broad statement.",
+    "strategy": "Rank ideas from widest category to narrowest detail."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-organisation-d-009",
+   "subject": "language",
+   "skill": "writing-organization",
+   "subskill": "addition transition context",
+   "band": "D",
+   "difficulty": 290,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Choose the transition that best completes the passage: 'Regular exercise strengthens the heart. ___, it improves sleep and mood.'",
+   "options": [
+    "However",
+    "For instance",
+    "In contrast",
+    "Moreover"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Moreover",
+    "evidence_or_rule": "The second sentence adds another benefit in the same direction, so an addition transition fits.",
+    "distractor_note": "'However' and 'in contrast' signal opposition; 'for instance' would need a specific example.",
+    "strategy": "Decide whether the new idea adds, contrasts, or exemplifies."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-organisation-d-010",
+   "subject": "language",
+   "skill": "writing-organization",
+   "subskill": "counterargument acknowledgment",
+   "band": "D",
+   "difficulty": 295,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "In an essay supporting homework limits, which sentence best acknowledges the opposing view before answering it?",
+   "options": [
+    "Homework has been part of school life for a very long time.",
+    "Everyone agrees that homework is always a wonderful thing.",
+    "Admittedly, practice helps, but hours of it leave little rest.",
+    "Teachers assign homework for many different reasons each week."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Admittedly, practice helps, but hours of it leave little rest.",
+    "evidence_or_rule": "'Admittedly' concedes the other side's point, then 'but' pivots to the writer's answer.",
+    "distractor_note": "The others give background or exaggerate agreement without conceding and responding.",
+    "strategy": "Look for a concession word followed by a rebuttal."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  }
+ ]
+}

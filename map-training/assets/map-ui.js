@@ -1,8 +1,10 @@
-/* MAP Training UI helpers: text scale, option buttons, feedback box, skill cards. */
+/* MAP Training UI v2 — one renderer per page, driven by body[data-page]. */
 (function () {
-  var MAP = (window.MAP = window.MAP || {});
+  var MAP = window.MAP;
+  if (!MAP) return;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var esc = MAP.esc;
 
-  /* ---------- text size (A− / A+), remembered on the device ---------- */
   MAP.scale = {
     KEY: 'oqab-map-scale',
     get: function () { try { return parseFloat(localStorage.getItem(MAP.scale.KEY)) || 1; } catch (e) { return 1; } },
@@ -14,162 +16,410 @@
     },
     init: function () {
       MAP.scale.set(MAP.scale.get());
-      var minus = document.getElementById('fminus'), plus = document.getElementById('fplus');
-      if (minus) minus.addEventListener('click', function () { MAP.scale.set(MAP.scale.get() - 0.1); });
-      if (plus) plus.addEventListener('click', function () { MAP.scale.set(MAP.scale.get() + 0.1); });
+      var m = document.getElementById('fminus'), p = document.getElementById('fplus');
+      if (m) m.addEventListener('click', function () { MAP.scale.set(MAP.scale.get() - 0.1); });
+      if (p) p.addEventListener('click', function () { MAP.scale.set(MAP.scale.get() + 0.1); });
     }
   };
 
-  /* ---------- option buttons ---------- */
   MAP.ui = {
     letters: ['A', 'B', 'C', 'D'],
+    disclaimer: function () { return '<p class="disc-short">' + esc(MAP.DISCLAIMER) + '</p>'; },
+    bar: function (i, n) {
+      var pct = Math.round((i / n) * 100);
+      return '<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + i + '"><i style="width:' + pct + '%"></i></div>';
+    },
     options: function (item, opts) {
       opts = opts || {};
-      var html = '<div class="opts" role="group" aria-label="Answer choices">';
+      var h = '<div class="opts" role="group" aria-label="Answer choices">';
       item.options.forEach(function (text, i) {
         var cls = 'opt';
-        if (opts.reveal) {
-          if (i === item.correct_index) cls += ' correct';
-          else if (i === opts.chosen) cls += ' wrong';
-          else cls += ' dim';
-        }
-        if (opts.chosen === i && !opts.reveal) cls += ' chosen';
-        html += '<button type="button" class="' + cls + '" data-i="' + i + '"' +
-          (opts.disabled ? ' disabled' : '') + '>' +
-          '<span class="ltr" aria-hidden="true">' + MAP.ui.letters[i] + '</span>' +
-          '<span class="otext">' + MAP.esc(text) + '</span></button>';
+        if (opts.reveal) cls += i === item.correct_index ? ' correct' : (i === opts.chosen ? ' wrong' : ' dim');
+        else if (opts.chosen === i) cls += ' chosen';
+        h += '<button type="button" class="' + cls + '" data-i="' + i + '"' + (opts.disabled ? ' disabled' : '') + '>' +
+          '<span class="ltr" aria-hidden="true">' + MAP.ui.letters[i] + '</span><span class="otext">' + esc(text) + '</span></button>';
       });
-      html += '</div>';
-      return html;
+      return h + '</div>';
     },
-
-    /* Which option does a single distractor note talk about? Explicit data wins;
-       otherwise match the note's own words against each wrong option. -1 when unsure. */
-    noteTarget: function (item, note) {
-      if (typeof item.distractor_index === 'number') return item.distractor_index;
-      if (!note) return -1;
-      var STOP = { a: 1, an: 1, the: 1, is: 1, it: 1, its: 1, of: 1, to: 1, in: 1, on: 1, and: 1, or: 1, but: 1, not: 1, be: 1, can: 1, do: 1, does: 1, so: 1, if: 1, at: 1, as: 1, by: 1, he: 1, she: 1, we: 1, you: 1, they: 1, his: 1, her: 1, this: 1, that: 1, with: 1, for: 1, from: 1, was: 1, are: 1, were: 1 };
-      var words = function (s) {
-        return (String(s || '').toLowerCase().match(/[a-z']+/g) || []).filter(function (w) { return !STOP[w]; })
-          .map(function (w) { return w.length > 5 ? w.slice(0, 5) : w; });   /* rough stem: practising / practice / practised */
-      };
-      var nw = words(note);
-      var best = -1, bestScore = 0;
-      (item.options || []).forEach(function (o, i) {
-        if (i === item.correct_index) return;
-        var ow = words(o);
-        if (!ow.length) return;
-        var hit = ow.filter(function (w) { return nw.indexOf(w) >= 0; }).length;
-        var score = hit / ow.length;
-        if (score > bestScore) { bestScore = score; best = i; }
-      });
-      return bestScore >= 0.5 ? best : -1;
-    },
-
-    feedback: function (item, chosen, correct) {
-      var ex = item.explanation || {};
-      var h = '<div class="fb ' + (correct ? 'right' : 'wrong') + '" role="status">';
-      if (correct) {
-        h += '<h3>Correct: ' + MAP.esc(item.options[item.correct_index]) + '</h3>';
-        h += '<p class="en"><b>Why:</b> ' + MAP.esc(ex.evidence_or_rule || '') + '</p>';
-        if (ex.strategy) h += '<p class="en"><b>Next time:</b> ' + MAP.esc(ex.strategy) + '</p>';
-      } else {
-        var pick = item.options[chosen] || '';
-        var notes = ex.option_notes || item.option_notes || null;
-        var own = notes ? (notes[chosen] || notes[String(chosen)]) : null;
-        var target = own ? chosen : MAP.ui.noteTarget(item, ex.distractor_note);
-        /* only ever explain the answer the student actually picked: no generic line,
-           and no note about a tempting option the student never chose */
-        if (!own && target === chosen) own = ex.distractor_note;
-        h += '<h3>Not this one. You picked: ' + MAP.esc(pick) + '</h3>';
-        if (own) h += '<p class="en"><b>Why your choice is wrong:</b> ' + MAP.esc(own) + '</p>';
-        h += '<p class="en"><b>Correct answer:</b> ' + MAP.esc(item.options[item.correct_index]) + '</p>';
-        h += '<p class="en"><b>Why:</b> ' + MAP.esc(ex.evidence_or_rule || '') + '</p>';
-        if (ex.strategy) h += '<p class="en"><b>Next time:</b> ' + MAP.esc(ex.strategy) + '</p>';
-      }
-      h += '</div>';
-      return h;
-    },
-
-    passage: function (p) {
+    passageBox: function (p) {
       if (!p) return '';
-      return '<div class="passage"><h3>' + MAP.esc(p.title) + '</h3>' +
-        p.text.split(/\n+/).map(function (par) { return '<p>' + MAP.esc(par) + '</p>'; }).join('') +
-        '</div>';
+      return '<details class="passage" open><summary>' + esc(p.title) + ' <span class="muted">(' + p.word_count + ' words)</span></summary><p>' + esc(p.text) + '</p></details>';
     },
-
-    skillCard: function (profile, sk) {
-      var s = MAP.skillState(profile, sk.id);
-      var st = MAP.STATES[s.state] || MAP.STATES.new;
-      var band = s.band ? MAP.band(s.band) : null;
-      var attempts = s.attempts ? s.attempts + (s.attempts === 1 ? ' answer' : ' answers') : 'No answers yet';
-      return '<article class="skill ' + sk.subject + '">' +
-        '<div class="sn">SKILL ' + sk.n + ' · ' + (sk.subject === 'reading' ? 'READING' : 'LANGUAGE USAGE') + '</div>' +
-        '<div class="sname">' + MAP.esc(sk.name) + '</div>' +
-        '<div class="sar">' + MAP.esc(sk.ar) + '</div>' +
-        '<div class="smeta"><span class="tag ' + st.cls + '">' + st.en + '</span>' +
-        (band ? '<span class="tag band">Band ' + band.id + ' · ' + MAP.esc(band.name) + '</span>' : '') +
-        '<span class="attempts">' + attempts + '</span>' +
-        '<a class="small" style="margin-left:auto" href="/skill-practice/map/">Train this skill &rarr;</a></div>' +
-        '</article>';
+    skillChip: function (label) {
+      var cls = { strong: 'ok', developing: 'warn', needs: 'bad', unknown: 'new' }[label] || 'new';
+      return '<span class="chip ' + cls + '">' + esc(MAP.report.skillLabel(label)) + '</span>';
     },
+    ring: function (pct, size) {
+      size = size || 46;
+      var r = (size / 2) - 4, c = 2 * Math.PI * r, off = c * (1 - Math.max(0, Math.min(100, pct)) / 100);
+      return '<svg class="ring" width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '" role="img" aria-label="' + pct + ' percent mastery">' +
+        '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="#e2d9c8" stroke-width="5"/>' +
+        '<circle cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" fill="none" stroke="#4a3fa8" stroke-width="5" stroke-dasharray="' + c + '" stroke-dashoffset="' + off + '" transform="rotate(-90 ' + size / 2 + ' ' + size / 2 + ')"/></svg>';
+    },
+    levelCard: function (rep) {
+      return '<section class="card levelcard"><div class="lc-top"><span class="tag">Oqab Level</span><b class="lc-num">' + rep.overall + '</b></div>' +
+        '<div class="lc-line">' + esc(MAP.level.line(rep.overall)) + '</div>' +
+        '<p class="lc-cando">' + esc(rep.canDo) + '</p>' +
+        '<p class="muted small">' + esc(rep.nextNeeds) + '</p>' +
+        '<div class="split"><div><span>Reading</span><b>' + rep.reading.level + '</b><i>&plusmn;' + rep.reading.W + '</i></div>' +
+        '<div><span>Language Usage</span><b>' + rep.language.level + '</b><i>&plusmn;' + rep.language.W + '</i></div></div>' +
+        '</section>';
+    }
+  };
 
-    bandRows: function (profile, skills) {
-      var out = '';
-      skills.forEach(function (sk) {
-        var s = MAP.skillState(profile, sk.id);
-        var b = s.band || MAP.adaptive.currentBand(profile, sk.id);
-        var bd = MAP.band(b);
-        out += '<div class="bandrow"><div><div class="bl">' + MAP.esc(sk.name) + '<span class="sar2">' + MAP.esc(sk.ar) + '</span></div>' +
-          '<div class="bd">' + (s.attempts ? s.attempts + (s.attempts === 1 ? ' answer' : ' answers') : 'Not started') + '</div></div>' +
-          '<span class="tag band">Band ' + b + ' · ' + MAP.esc(bd.name) + '</span></div>';
+  /* ---------- home ---------- */
+  function renderHome() {
+    var p = MAP.profile.load();
+    var el = $('#app');
+    var rep = p.diag;
+    var cur = MAP.plan.current(p);
+    var h = '<h1>MAP Training</h1><p class="sub">Reading and Language Usage, from elementary to native level. Free, no login.</p>' +
+      MAP.ui.disclaimer();
+    if (rep) {
+      h += MAP.ui.levelCard(rep);
+      h += '<section class="card"><h2>Today</h2>';
+      if (cur) {
+        h += '<a class="step current" href="' + esc(cur.link) + '"><b>' + esc(cur.title) + '</b><span>' + esc(cur.detail || '') + '</span></a>';
+      } else if (p.plan && p.plan.mock) {
+        h += '<a class="step current" href="' + MAP.ROOT + 'mock/"><b>Mock checkpoint</b><span>40 questions. The plan is rebuilt after this.</span></a>';
+      }
+      h += '<div class="row"><a class="btn" href="' + MAP.ROOT + 'plan/">My 12 steps</a>' +
+        '<a class="btn ghost" href="' + MAP.ROOT + 'report/">My report</a></div></section>';
+      var miss = MAP.mission.doneToday(p);
+      h += '<section class="card"><h2>10-minute mission</h2><p class="muted">2 review, 6 weakest skill, 2 stretch.</p>' +
+        (miss ? '<p class="ok">Done today. Come back tomorrow.</p>' : '<a class="btn" href="' + MAP.ROOT + 'train/?mode=mission">Start the mission</a>') + '</section>';
+      h += '<section class="card"><h2>My skills</h2><div class="rings">' + MAP.SKILLS.map(function (sk) {
+        var st = p.skills[sk.id] || {};
+        return '<a class="ringcell" href="' + MAP.ROOT + 'train/?skill=' + sk.id + '">' + MAP.ui.ring(st.mastery || 0) +
+          '<span>' + esc(sk.short) + '</span></a>';
+      }).join('') + '</div><p class="muted small">Ring = mastery 0-100 for that skill.</p></section>';
+      if (p.plan && p.plan.steps) {
+        h += '<section class="card"><h2>This week</h2><div class="week">' + p.plan.steps.slice(0, 5).map(function (s) {
+          return '<div class="day' + (s.status === 'current' ? ' now' : '') + '"><b>' + esc(s.date ? new Date(s.date).toLocaleDateString('en-GB', { weekday: 'short' }) : '-') + '</b><span>' + esc(s.title.split(':')[0]) + '</span></div>';
+        }).join('') + '</div></section>';
+      }
+    } else {
+      h += '<section class="card"><h2>Find your level</h2><p>48 questions, about 30-40 minutes, and you can split it across sittings. Reading and Language Usage are measured separately.</p>' +
+        '<p class="muted small">No wrong answers are shown during the diagnostic. You get the full report at the end.</p>' +
+        '<a class="btn big" href="' + MAP.ROOT + 'diagnostic/">Start the diagnostic</a></section>';
+    }
+    h += '<section class="card"><h2>Practice by section</h2><div class="row">' +
+      MAP.SECTIONS.map(function (s) {
+        return '<a class="btn ghost" href="' + MAP.ROOT + 'train/?section=' + s.id + '">' + s.name + '</a>';
+      }).join('') + '</div><p class="muted small">Beginner is Foundation (about A2). Intermediate is Developing and Grade level. Advanced is native and near-native texts.</p></section>';
+    h += '<p class="muted small"><a href="' + MAP.ROOT + 'what-is-map/">What is the MAP test? For parents</a></p>';
+    el.innerHTML = h;
+  }
+
+  /* ---------- diagnostic ---------- */
+  var DKEY = 'oqab-map-diag-v2';
+  function dsave(st) { try { localStorage.setItem(MAP.profile.key() + '::' + DKEY, JSON.stringify(st)); } catch (e) {} }
+  function dload() { try { var r = localStorage.getItem(MAP.profile.key() + '::' + DKEY); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
+  function dclear() { try { localStorage.removeItem(MAP.profile.key() + '::' + DKEY); } catch (e) {} }
+
+  function renderDiagnostic() {
+    var el = $('#app'), p = MAP.profile.load();
+    var st = dload();
+    if (st && st.status === 'complete') { showReport(st); return; }
+    if (!st || st.status !== 'active') { startScreen(el, p); return; }
+    question(el, st, p);
+  }
+  function startScreen(el, p) {
+    var last = p.diag;
+    el.innerHTML = '<section class="card"><h1>Find your level</h1>' + MAP.ui.disclaimer() +
+      '<p>48 questions: 24 Reading and 24 Language Usage, exactly 4 per skill. About 30-40 minutes. You can stop after part 1 or part 2 and come back; your place is saved.</p>' +
+      (last ? '<p class="muted small">Last result: ' + esc(MAP.level.line(last.overall)) + ' (' + new Date(last.at).toLocaleDateString('en-GB') + '). A new full diagnostic is best after 14 days.</p>' : '') +
+      '<label class="field">Grade <select id="grade"><option value="">Skip</option><option value="2-4">Grades 2-4</option><option value="5-6">Grades 5-6</option><option value="7-8">Grades 7-8</option><option value="9+">Grade 9 and up</option></select></label>' +
+      '<label class="field">Or pick a section <select id="section"><option value="">Use the diagnostic</option>' +
+      MAP.SECTIONS.map(function (s) { return '<option value="' + s.id + '">' + s.name + ' (' + s.desc + ')</option>'; }).join('') + '</select></label>' +
+      '<button class="btn big" id="begin">Begin part 1</button></section>';
+    $('#begin').addEventListener('click', function () {
+      var grade = $('#grade').value || null, section = $('#section').value || null;
+      var s = MAP.diag.create({ profile: p, grade: grade, section: section });
+      if (section) p.section = section;
+      MAP.profile.save(p); dsave(s); renderDiagnostic();
+    });
+  }
+  function question(el, st, p) {
+    if (st.breakPending) { breakScreen(el, st, p); return; }
+    var item = MAP.diag.next(st);
+    if (!item) { if (MAP.diag.complete(st)) { finish(st, p); return; } el.innerHTML = '<section class="card"><p>No items available.</p></section>'; return; }
+    var n = st.answers.length, stage = MAP.diag.stageOf(st);
+    var pas = MAP.bank.passage(item.passage_id);
+    el.innerHTML = '<section class="card diag"><div class="qbar"><span class="tag">Question ' + (n + 1) + ' of 48</span>' +
+      '<span class="tag band">Part ' + stage + ' of 3</span><span class="sp"></span>' +
+      '<button class="linkbtn" id="later">Finish later</button></div>' + MAP.ui.bar(n, 48) +
+      (pas ? MAP.ui.passageBox(pas) : '') +
+      '<p class="stem">' + esc(item.stem) + '</p>' + MAP.ui.options(item, {}) +
+      '<div class="row"><button class="btn" id="next" disabled>Next</button></div></section>';
+    var chosen = null, t0 = Date.now();
+    Array.prototype.forEach.call(el.querySelectorAll('.opt'), function (b) {
+      b.addEventListener('click', function () {
+        chosen = +b.dataset.i;
+        Array.prototype.forEach.call(el.querySelectorAll('.opt'), function (x) { x.classList.toggle('chosen', x === b); });
+        $('#next').disabled = false;
       });
-      return out;
+    });
+    $('#later').addEventListener('click', function () { dsave(st); location.href = MAP.ROOT; });
+    $('#next').addEventListener('click', function () {
+      if (chosen === null) return;
+      MAP.diag.answer(st, item, chosen, Date.now() - t0);
+      dsave(st);
+      if (MAP.diag.complete(st)) finish(st, p); else renderDiagnostic();
+    });
+  }
+  function breakScreen(el, st, p) {
+    var done = st.answers.length;
+    el.innerHTML = '<section class="card"><h2>Part ' + (done === 12 ? '1' : '2') + ' of 3 done</h2>' +
+      '<p>You have answered ' + done + ' of 48 questions. Take a break, or keep going.</p>' +
+      '<p class="muted small">Your place is saved on this device' + (window.OQAccount && OQAccount.state && OQAccount.state.user ? ' and in your account' : '') + '.</p>' +
+      '<div class="row"><button class="btn big" id="cont">Continue</button><button class="btn ghost" id="later2">Finish later</button></div></section>';
+    $('#cont').addEventListener('click', function () { st.breakPending = false; dsave(st); renderDiagnostic(); });
+    $('#later2').addEventListener('click', function () { dsave(st); location.href = MAP.ROOT; });
+  }
+  function finish(st, p) {
+    var rep = MAP.diag.report(st);
+    if (!rep) { renderDiagnostic(); return; }
+    p.diag = rep;
+    p.reports = p.reports || []; p.reports.push({ at: rep.at, overall: rep.overall, reading: rep.reading.level, language: rep.language.level });
+    p.section = rep.section;
+    p.schedule = p.schedule || '3x';
+    p.plan = MAP.plan.build(p, { schedule: p.schedule });
+    MAP.profile.save(p);
+    st.status = 'complete'; dsave(st);
+    showReport(st);
+  }
+  function showReport(st) {
+    var p = MAP.profile.load(), rep = p.diag;
+    if (!rep) { location.href = MAP.ROOT + 'diagnostic/'; return; }
+    location.href = MAP.ROOT + 'report/?new=1';
+  }
+
+  /* ---------- report ---------- */
+  function renderReport() {
+    var p = MAP.profile.load(), r = MAP.report.build(p);
+    var el = $('#app');
+    if (!r) { el.innerHTML = '<section class="card"><h2>No report yet</h2><p>Finish the 48-question diagnostic and the report appears here.</p><a class="btn" href="' + MAP.ROOT + 'diagnostic/">Start the diagnostic</a></section>'; return; }
+    var h = '<h1>My report</h1>' + MAP.ui.disclaimer() + MAP.ui.levelCard(r);
+    h += '<section class="card"><h2>Skill map</h2><div class="skills">' + r.skills.map(function (s) {
+      return '<div class="skillrow"><span class="sk">' + esc(s.short) + ' · ' + esc(s.name) + '</span>' + MAP.ui.skillChip(s.label) +
+        '<span class="muted small">' + s.items + ' items · mastery ' + s.mastery + '</span></div>';
+    }).join('') + '</div></section>';
+    if (r.gaps.length) {
+      h += '<section class="card"><h2>Gaps to close first</h2><ol class="gaps">' + r.gaps.slice(0, 5).map(function (g) {
+        var sk = MAP.skill(g.skill);
+        return '<li><b>' + esc(sk.name) + '</b> <span class="muted">' + g.gap + ' points below your ' + esc(sk.subject) + ' level</span></li>';
+      }).join('') + '</ol></section>';
     }
-  };
-
-
-  /* ---------- bilingual toggle (Arabic default) ---------- */
-  MAP.lang = {
-    KEY: 'oqab-map-lang',
-    get: function () { try { return localStorage.getItem(MAP.lang.KEY) === 'ar' ? 'ar' : 'en'; } catch (e) { return 'en'; } },
-    set: function (l) {
-      try { localStorage.setItem(MAP.lang.KEY, l); } catch (e) {}
-      MAP.lang.apply(l);
-    },
-    apply: function (l) {
-      var blocks = document.querySelectorAll('[data-lang]');
-      for (var i = 0; i < blocks.length; i++) {
-        var el = blocks[i];
-        var show = el.getAttribute('data-lang') === l;
-        el.hidden = !show;
-        el.setAttribute('lang', el.getAttribute('data-lang') === 'ar' ? 'ar' : 'en');
-      }
-      var btns = document.querySelectorAll('[data-langbtn]');
-      for (var j = 0; j < btns.length; j++) {
-        var b = btns[j];
-        var on = b.getAttribute('data-langbtn') === l;
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        b.className = on ? 'langbtn on' : 'langbtn';
-      }
-      if (document.body && document.body.getAttribute('data-langpage') === 'bilingual') {
-        document.documentElement.lang = l === 'ar' ? 'ar' : 'en';
-        document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
-      }
-      var label = document.getElementById('langToggle');
-      if (label) label.setAttribute('aria-label', 'Switch to English');
-    },
-    init: function () {
-      var btns = document.querySelectorAll('[data-langbtn]');
-      for (var j = 0; j < btns.length; j++) {
-        btns[j].addEventListener('click', function () { MAP.lang.set(this.getAttribute('data-langbtn')); });
-      }
-      MAP.lang.apply(MAP.lang.get());
+    h += '<section class="card"><h2>Growth</h2>' + (r.growth.length ? '<div class="growth">' + r.growth.map(function (g) {
+      return '<span class="bar" style="height:' + Math.max(8, Math.round((g.overall - 100) / 2)) + 'px" title="' + g.overall + '"></span>';
+    }).join('') + '</div><p class="muted small">Last ' + r.growth.length + ' results.</p>' : '<p class="muted small">This is your first result.</p>') + '</section>';
+    var par = MAP.report.parent(p);
+    h += '<section class="card parent" id="parent"><div class="qbar"><h2>For parents</h2><span class="sp"></span>' +
+      '<button class="btn ghost" id="arlang">عربي</button></div><div id="parbody">' + parentBody(par, 'en') + '</div></section>';
+    h += '<div class="row"><a class="btn" href="' + MAP.ROOT + 'plan/">My next 12 steps</a><button class="btn ghost" onclick="window.print()">Print</button></div>';
+    el.innerHTML = h;
+    $('#arlang').addEventListener('click', function () {
+      var arabic = this.getAttribute('data-ar') !== '1';
+      this.setAttribute('data-ar', arabic ? '1' : '0');
+      this.textContent = arabic ? 'English' : 'عربي';
+      $('#parbody').innerHTML = parentBody(par, arabic ? 'ar' : 'en');
+      $('#parbody').className = arabic ? 'ar' : '';
+      $('#parbody').setAttribute('dir', arabic ? 'rtl' : 'ltr');
+      try { localStorage.setItem('oqab-map-parent-lang', arabic ? 'ar' : 'en'); } catch (e) {}
+    });
+    try {
+      if (localStorage.getItem('oqab-map-parent-lang') === 'ar') $('#arlang').click();
+    } catch (e) {}
+  }
+  function parentBody(par, lang) {
+    if (!par) return '';
+    if (lang === 'ar') {
+      return '<p><b>المستوى:</b> ' + par.overall + ' — ' + esc(par.line) + '</p>' +
+        '<p><b>قراءة:</b> ' + par.reading.level + ' &nbsp; <b>لغة:</b> ' + par.language.level + '</p>' +
+        '<p><b>نقطة قوة:</b> ' + esc(par.win) + '</p>' +
+        (par.mistake ? '<p><b>خطأ متكرر:</b> ' + esc(par.mistake) + '</p>' : '') +
+        '<p><b>خطوة في البيت:</b> ' + esc(par.action) + '</p>' +
+        '<p class="small">' + esc(MAP.DISCLAIMER) + '</p>';
     }
-  };
+    return '<p><b>Level:</b> ' + par.overall + ' — ' + esc(par.line) + '</p>' +
+      '<p><b>Reading:</b> ' + par.reading.level + ' &nbsp; <b>Language:</b> ' + par.language.level + '</p>' +
+      '<p><b>One win:</b> ' + esc(par.winLine) + '</p>' +
+      (par.mistakeLine ? '<p><b>One repeated mistake:</b> ' + esc(par.mistakeLine) + '</p>' : '') +
+      '<p><b>One 10-minute home action:</b> ' + esc(par.actionLine) + '</p>' +
+      '<p class="small">' + esc(MAP.DISCLAIMER) + '</p>';
+  }
 
-  MAP.ui.init = function () {
+  /* ---------- plan ---------- */
+  function renderPlan() {
+    var p = MAP.profile.load(), el = $('#app');
+    if (!p.diag) { el.innerHTML = '<section class="card"><h2>No plan yet</h2><p>The 12-step plan is built from a finished diagnostic.</p><a class="btn" href="' + MAP.ROOT + 'diagnostic/">Start the diagnostic</a></section>'; return; }
+    if (!p.plan) { p.plan = MAP.plan.build(p, { schedule: p.schedule || '3x' }); MAP.profile.save(p); }
+    var plan = p.plan;
+    var h = '<h1>My next 12 steps</h1><p class="muted">One step at a time. Later steps are open if you want to jump ahead; the order is a recommendation.</p>';
+    h += '<section class="card"><div class="sched"><span>Schedule</span>' +
+      ['3x', '5x', 'own'].map(function (m) {
+        return '<button class="seg' + (plan.schedule === m ? ' on' : '') + '" data-sched="' + m + '">' + (m === '3x' ? '3x a week' : m === '5x' ? '5x a week' : 'Own pace') + '</button>';
+      }).join('') + '</div></section>';
+    h += '<ol class="steps">' + plan.steps.map(function (s) {
+      var cls = s.status === 'done' ? 'done' : (s.status === 'current' ? 'current' : 'later');
+      return '<li class="step ' + cls + '"><div class="sn">' + s.n + '</div><div class="sb"><b>' + esc(s.title) + '</b>' +
+        '<span>' + esc(s.detail || '') + '</span>' +
+        '<span class="meta">' + (s.date ? esc(new Date(s.date).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })) : 'no date') + ' · ' + esc(s.type) + (s.split ? ' · split' : '') + '</span></div>' +
+        '<a class="btn small" href="' + esc(s.link) + '">Open</a></li>';
+    }).join('') + '</ol>';
+    h += '<section class="card"><h2>After step 12</h2><a class="step" href="' + MAP.ROOT + 'mock/"><b>Mock checkpoint</b><span>40 questions, then the plan is rebuilt.</span></a></section>';
+    el.innerHTML = h;
+    Array.prototype.forEach.call(el.querySelectorAll('[data-sched]'), function (b) {
+      b.addEventListener('click', function () {
+        p.schedule = b.dataset.sched; p.plan = MAP.plan.build(p, { schedule: p.schedule }); MAP.profile.save(p); renderPlan();
+      });
+    });
+  }
+
+  /* ---------- train ---------- */
+  var SKEY = 'oqab-map-session-v2';
+  function sload() { try { var r = localStorage.getItem(MAP.profile.key() + '::' + SKEY); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
+  function ssave(s) { try { localStorage.setItem(MAP.profile.key() + '::' + SKEY, JSON.stringify(s)); } catch (e) {} }
+  function renderTrain() {
+    var el = $('#app'), p = MAP.profile.load();
+    var q = new URLSearchParams(location.search);
+    var sess = sload();
+    if (!sess || sess.done) {
+      var mode = q.get('mode') || 'mixed';
+      var skill = q.get('skill') || null;
+      var section = q.get('section') || null;
+      if (section) {
+        var sec = MAP.section(section);
+        sess = MAP.train.build(p, { mode: 'mixed', subject: null, count: 12 });
+        sess.items = sess.items.filter(function (x) { return sec.bands.indexOf(x.item.band) >= 0; });
+      } else {
+        sess = MAP.train.build(p, { mode: mode, skill: skill });
+      }
+      sess.i = 0; sess.answers = []; sess.done = false; sess.at = MAP.now();
+      ssave(sess);
+    }
+    if (!sess.items.length) { el.innerHTML = '<section class="card"><p>No questions available for that choice yet.</p><a class="btn" href="' + MAP.ROOT + '">Back</a></section>'; return; }
+    if (sess.i >= sess.items.length) { trainSummary(el, sess, p); return; }
+    var entry = sess.items[sess.i], item = entry.item;
+    var pas = MAP.bank.passage(item.passage_id);
+    el.innerHTML = '<section class="card train"><div class="qbar"><span class="tag">Question ' + (sess.i + 1) + ' of ' + sess.items.length + '</span>' +
+      '<span class="tag band">' + esc(MAP.skill(item.skill).name) + '</span></div>' + MAP.ui.bar(sess.i, sess.items.length) +
+      (pas ? MAP.ui.passageBox(pas) : '') + '<p class="stem">' + esc(item.stem) + '</p>' + MAP.ui.options(item, {}) +
+      '<div id="fb"></div></section>';
+    var chosen = null, t0 = Date.now(), answered = false;
+    Array.prototype.forEach.call(el.querySelectorAll('.opt'), function (b) {
+      b.addEventListener('click', function () {
+        if (answered) return;
+        chosen = +b.dataset.i; answered = true;
+        var correct = chosen === item.correct_index;
+        Array.prototype.forEach.call(el.querySelectorAll('.opt'), function (x) {
+          x.disabled = true;
+          if (x.dataset.i === String(item.correct_index)) x.classList.add('correct');
+          else if (x === b) x.classList.add('wrong');
+        });
+        $('#fb').innerHTML = '<div class="fb ' + (correct ? 'ok' : 'bad') + '"><b>' + (correct ? 'Correct' : 'Not this one') + '</b>' +
+          '<p><b>Why:</b> ' + esc(item.explanation.evidence_or_rule) + '</p>' +
+          (correct ? '' : '<p><b>Why that choice fails:</b> ' + esc(item.explanation.distractor_note) + '</p>') +
+          '<p><b>Next time:</b> ' + esc(item.explanation.strategy) + '</p>' +
+          '<div class="conf"><span>Did you feel sure?</span><button class="btn ghost" data-conf="sure">Sure</button><button class="btn ghost" data-conf="unsure">Not sure</button></div></div>';
+        Array.prototype.forEach.call(el.querySelectorAll('[data-conf]'), function (cb) {
+          cb.addEventListener('click', function () {
+            MAP.train.record(p, item, correct, { confidence: cb.dataset.conf, mode: sess.mode, stepN: sess.stepN });
+            sess.answers.push({ itemId: item.id, correct: correct, confidence: cb.dataset.conf });
+            sess.i++; ssave(sess); MAP.profile.save(p); renderTrain();
+          });
+        });
+      });
+    });
+  }
+  function trainSummary(el, sess, p) {
+    var right = sess.answers.filter(function (a) { return a.correct; }).length;
+    var n = sess.items.length;
+    el.innerHTML = '<section class="card"><h2>Session done</h2><p class="big-score">' + right + ' / ' + n + '</p>' +
+      '<p class="muted">Every miss is saved in your mistake notebook and comes back later as a new question.</p>' +
+      '<div class="row"><a class="btn" href="' + MAP.ROOT + 'train/?mode=mixed">Another session</a><a class="btn ghost" href="' + MAP.ROOT + 'plan/">Back to my plan</a></div></section>';
+    sess.done = true; ssave(sess);
+  }
+
+  /* ---------- mock ---------- */
+  function renderMock() {
+    var el = $('#app'), p = MAP.profile.load();
+    var sess = sload();
+    if (!sess || sess.mode !== 'mock' || sess.done) {
+      sess = MAP.mock.build(p); sess.mode = 'mock'; sess.i = 0; sess.answers = []; sess.done = false;
+      ssave(sess);
+      el.innerHTML = '<section class="card"><h1>Mock checkpoint</h1>' + MAP.ui.disclaimer() +
+        '<p>40 questions: 20 Reading and 20 Language Usage. No feedback until the end. About 30 minutes.</p>' +
+        '<p class="muted small">Recommended every 4 weeks, and not more than once every 14 days.</p>' +
+        '<button class="btn big" id="go">Start</button></section>';
+      $('#go').addEventListener('click', function () { renderMock(); });
+      return;
+    }
+    if (sess.i >= sess.items.length) {
+      var rep = MAP.mock.report(sess.answers, p);
+      el.innerHTML = '<section class="card"><h2>Mock result</h2>' + MAP.ui.disclaimer() +
+        '<p class="big-score">' + (rep.overall || '—') + '</p>' +
+        (rep.overall ? '<p>' + esc(MAP.level.line(rep.overall)) + '</p><p class="muted">Reading ' + rep.reading.level + ' · Language ' + rep.language.level +
+          (rep.growth !== null ? ' · growth ' + (rep.growth >= 0 ? '+' : '') + rep.growth : '') + '</p>' : '') +
+        '<div class="row"><a class="btn" href="' + MAP.ROOT + 'report/">Full report</a></div></section>';
+      sess.done = true; ssave(sess); return;
+    }
+    var item = sess.items[sess.i].item;
+    el.innerHTML = '<section class="card mock"><div class="qbar"><span class="tag">Question ' + (sess.i + 1) + ' of 40</span></div>' + MAP.ui.bar(sess.i, 40) +
+      '<p class="stem">' + esc(item.stem) + '</p>' + MAP.ui.options(item, {}) + '<div class="row"><button class="btn" id="next" disabled>Next</button></div></section>';
+    var chosen = null, t0 = Date.now();
+    Array.prototype.forEach.call(el.querySelectorAll('.opt'), function (b) {
+      b.addEventListener('click', function () {
+        chosen = +b.dataset.i;
+        Array.prototype.forEach.call(el.querySelectorAll('.opt'), function (x) { x.classList.toggle('chosen', x === b); });
+        $('#next').disabled = false;
+      });
+    });
+    $('#next').addEventListener('click', function () {
+      if (chosen === null) return;
+      sess.answers.push({ itemId: item.id, subject: item.subject, skill: item.skill, difficulty: item.difficulty, correct: chosen === item.correct_index, ms: Date.now() - t0 });
+      sess.i++; ssave(sess); renderMock();
+    });
+  }
+
+  /* ---------- progress ---------- */
+  function renderProgress() {
+    var p = MAP.profile.load(), el = $('#app');
+    var rep = p.diag;
+    if (!rep) { el.innerHTML = '<section class="card"><p>Finish the diagnostic to see your progress.</p><a class="btn" href="' + MAP.ROOT + 'diagnostic/">Start</a></section>'; return; }
+    el.innerHTML = '<h1>My progress</h1>' + MAP.ui.levelCard(rep) +
+      '<section class="card"><h2>Mastery</h2><div class="rings">' + MAP.SKILLS.map(function (sk) {
+        var st = p.skills[sk.id] || {};
+        return '<div class="ringcell">' + MAP.ui.ring(st.mastery || 0) + '<span>' + esc(sk.short) + '</span><i>' + esc(MAP.mastery.label(st).text) + '</i></div>';
+      }).join('') + '</div></section>' +
+      '<section class="card"><h2>Mistake notebook</h2>' + (MAP.review.notebookDue(p).length ? MAP.review.notebookDue(p).map(function (n) {
+        var it = MAP.bank.byId[n.itemId] || {};
+        return '<p class="nb">' + esc(MAP.skill(n.skill).name) + ' · ' + esc(n.subskill || '') + '</p>';
+      }).join('') : '<p class="muted">Nothing due today.</p>') + '</section>';
+  }
+
+  /* ---------- boot ---------- */
+  MAP.boot = function () {
     MAP.scale.init();
-    MAP.lang.init();
+    var page = document.body.getAttribute('data-page') || 'home';
+    var run = function () {
+      try {
+        if (page === 'home') renderHome();
+        else if (page === 'diagnostic') renderDiagnostic();
+        else if (page === 'report') renderReport();
+        else if (page === 'plan') renderPlan();
+        else if (page === 'train') renderTrain();
+        else if (page === 'mock') renderMock();
+        else if (page === 'progress') renderProgress();
+      } catch (e) {
+        var el = document.getElementById('app');
+        if (el) el.innerHTML = '<section class="card"><p>Something went wrong loading this page. Reload to try again.</p></section>';
+        if (window.console) console.error(e);
+      }
+    };
+    MAP.bank.init().then(run).catch(run);
   };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', MAP.boot);
+  else MAP.boot();
 })();

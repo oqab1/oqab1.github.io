@@ -27,7 +27,17 @@
    "parallel_group": "literary-theme-b-006",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 170,
+   "skill_code": "literary-theme",
+   "tag_subskill": "theme-statement",
+   "micro_skill_link": "theme-short-story",
+   "error_patterns": {
+    "B": "too-broad",
+    "C": "detail-not-main-idea",
+    "D": "opposite-meaning"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-literary-theme-b-007",
@@ -54,7 +64,17 @@
    "parallel_group": "literary-theme-b-007",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 180,
+   "skill_code": "literary-theme",
+   "tag_subskill": "character-change",
+   "micro_skill_link": "theme-short-story",
+   "error_patterns": {
+    "A": "character-trait-misread",
+    "B": "opposite-meaning",
+    "D": "plot-detail-error"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-literary-craft-b-006",
@@ -81,7 +101,17 @@
    "parallel_group": "literary-craft-b-006",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 175,
+   "skill_code": "literary-craft",
+   "tag_subskill": "figurative-language",
+   "micro_skill_link": "figurative-language-simile-metaphor-personification",
+   "error_patterns": {
+    "A": "unsupported-inference",
+    "C": "evidence-mismatch",
+    "D": "wrong-referent"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-literary-craft-b-007",
@@ -108,7 +138,17 @@
    "parallel_group": "literary-craft-b-007",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 185,
+   "skill_code": "literary-craft",
+   "tag_subskill": "dialogue-purpose",
+   "micro_skill_link": "figurative-language-simile-metaphor-personification",
+   "error_patterns": {
+    "A": "literal-not-figurative",
+    "B": "unsupported-inference",
+    "C": "opposite-meaning"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-literary-theme-c-006",
@@ -135,7 +175,17 @@
    "parallel_group": "literary-theme-c-006",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 230,
+   "skill_code": "literary-theme",
+   "tag_subskill": "theme-statement",
+   "micro_skill_link": "theme-short-story",
+   "error_patterns": {
+    "A": "too-broad",
+    "B": "opposite-meaning",
+    "C": "detail-not-main-idea"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-literary-theme-c-007",
@@ -162,7 +212,17 @@
    "parallel_group": "literary-theme-c-007",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 205,
+   "skill_code": "literary-theme",
+   "tag_subskill": "character-motivation",
+   "micro_skill_link": "theme-short-story",
+   "error_patterns": {
+    "A": "character-trait-misread",
+    "C": "unsupported-inference",
+    "D": "new-idea-added"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-literary-craft-c-006",
@@ -189,7 +249,17 @@
    "parallel_group": "literary-craft-c-006",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 215,
+   "skill_code": "literary-craft",
+   "tag_subskill": "symbolism-detail",
+   "micro_skill_link": "figurative-language-simile-metaphor-personification",
+   "error_patterns": {
+    "B": "character-trait-misread",
+    "C": "new-idea-added",
+    "D": "unsupported-inference"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-literary-craft-c-007",
@@ -216,7 +286,17 @@
    "parallel_group": "literary-craft-c-007",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 230,
+   "skill_code": "literary-craft",
+   "tag_subskill": "structure-ending",
+   "micro_skill_link": "figurative-language-simile-metaphor-personification",
+   "error_patterns": {
+    "A": "structure-misread",
+    "B": "character-trait-misread",
+    "D": "new-idea-added"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-info-central-idea-b-006",
@@ -243,7 +323,17 @@
    "parallel_group": "info-central-idea-b-006",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 170,
+   "skill_code": "info-central-idea",
+   "tag_subskill": "central-idea",
+   "micro_skill_link": "central-idea-details",
+   "error_patterns": {
+    "A": "detail-not-main-idea",
+    "B": "unsupported-inference",
+    "D": "new-idea-added"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-info-central-idea-b-007",
@@ -270,7 +360,17 @@
    "parallel_group": "info-central-idea-b-007",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 160,
+   "skill_code": "info-central-idea",
+   "tag_subskill": "supporting-detail",
+   "micro_skill_link": "central-idea-details",
+   "error_patterns": {
+    "B": "evidence-mismatch",
+    "C": "evidence-mismatch",
+    "D": "evidence-mismatch"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-info-inference-b-006",
@@ -297,7 +397,17 @@
    "parallel_group": "info-inference-b-006",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 175,
+   "skill_code": "info-inference",
+   "tag_subskill": "inference",
+   "micro_skill_link": "inferences-evidence",
+   "error_patterns": {
+    "A": "wrong-referent",
+    "B": "unsupported-inference",
+    "C": "new-idea-added"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-info-inference-b-007",
@@ -324,7 +434,17 @@
    "parallel_group": "info-inference-b-007",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 195,
+   "skill_code": "info-inference",
+   "tag_subskill": "text-structure",
+   "micro_skill_link": "inferences-evidence",
+   "error_patterns": {
+    "A": "structure-misread",
+    "C": "structure-misread",
+    "D": "off-topic"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-info-central-idea-c-006",
@@ -351,7 +471,17 @@
    "parallel_group": "info-central-idea-c-006",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 215,
+   "skill_code": "info-central-idea",
+   "tag_subskill": "central-idea",
+   "micro_skill_link": "central-idea-details",
+   "error_patterns": {
+    "A": "detail-not-main-idea",
+    "C": "too-narrow",
+    "D": "opposite-meaning"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-info-central-idea-c-007",
@@ -378,7 +508,17 @@
    "parallel_group": "info-central-idea-c-007",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 230,
+   "skill_code": "info-central-idea",
+   "tag_subskill": "summary",
+   "micro_skill_link": "central-idea-details",
+   "error_patterns": {
+    "A": "comparison-error",
+    "B": "detail-not-main-idea",
+    "C": "too-narrow"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-info-inference-c-006",
@@ -405,7 +545,17 @@
    "parallel_group": "info-inference-c-006",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 220,
+   "skill_code": "info-inference",
+   "tag_subskill": "inference",
+   "micro_skill_link": "inferences-evidence",
+   "error_patterns": {
+    "A": "evidence-mismatch",
+    "B": "new-idea-added",
+    "D": "opposite-meaning"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-info-inference-c-007",
@@ -432,7 +582,17 @@
    "parallel_group": "info-inference-c-007",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 225,
+   "skill_code": "info-inference",
+   "tag_subskill": "author-purpose",
+   "micro_skill_link": "inferences-evidence",
+   "error_patterns": {
+    "B": "unsupported-inference",
+    "C": "author-purpose-misread",
+    "D": "opposite-meaning"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-literary-theme-b-008",
@@ -459,7 +619,17 @@
    "parallel_group": "literary-theme-b-008",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 185,
+   "skill_code": "literary-theme",
+   "tag_subskill": "theme-statement",
+   "micro_skill_link": "theme-short-story",
+   "error_patterns": {
+    "B": "too-narrow",
+    "C": "detail-not-main-idea",
+    "D": "opposite-meaning"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-literary-theme-b-009",
@@ -486,7 +656,17 @@
    "parallel_group": "literary-theme-b-009",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 160,
+   "skill_code": "literary-theme",
+   "tag_subskill": "point-of-view",
+   "micro_skill_link": "theme-short-story",
+   "error_patterns": {
+    "A": "wrong-referent",
+    "C": "wrong-referent",
+    "D": "wrong-referent"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-literary-craft-b-008",
@@ -513,7 +693,17 @@
    "parallel_group": "literary-craft-b-008",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 165,
+   "skill_code": "literary-craft",
+   "tag_subskill": "figurative-language",
+   "micro_skill_link": "figurative-language-simile-metaphor-personification",
+   "error_patterns": {
+    "A": "context-clue-ignored",
+    "B": "unsupported-inference",
+    "C": "opposite-meaning"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-literary-theme-c-008",
@@ -540,7 +730,17 @@
    "parallel_group": "literary-theme-c-008",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 215,
+   "skill_code": "literary-theme",
+   "tag_subskill": "theme-statement",
+   "micro_skill_link": "theme-short-story",
+   "error_patterns": {
+    "A": "detail-not-main-idea",
+    "B": "too-broad",
+    "D": "comparison-error"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-literary-theme-c-009",
@@ -567,7 +767,17 @@
    "parallel_group": "literary-theme-c-009",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 200,
+   "skill_code": "literary-theme",
+   "tag_subskill": "character-change",
+   "micro_skill_link": "theme-short-story",
+   "error_patterns": {
+    "A": "character-trait-misread",
+    "B": "opposite-meaning",
+    "D": "too-broad"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-literary-craft-c-008",
@@ -594,7 +804,17 @@
    "parallel_group": "literary-craft-c-008",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 200,
+   "skill_code": "literary-craft",
+   "tag_subskill": "figurative-language",
+   "micro_skill_link": "figurative-language-simile-metaphor-personification",
+   "error_patterns": {
+    "A": "context-clue-ignored",
+    "B": "too-narrow",
+    "C": "unsupported-inference"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-info-central-idea-b-008",
@@ -621,7 +841,17 @@
    "parallel_group": "info-central-idea-b-008",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 180,
+   "skill_code": "info-central-idea",
+   "tag_subskill": "central-idea",
+   "micro_skill_link": "central-idea-details",
+   "error_patterns": {
+    "B": "detail-not-main-idea",
+    "C": "detail-not-main-idea",
+    "D": "opposite-meaning"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-info-central-idea-b-009",
@@ -648,7 +878,17 @@
    "parallel_group": "info-central-idea-b-009",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 185,
+   "skill_code": "info-central-idea",
+   "tag_subskill": "supporting-detail",
+   "micro_skill_link": "central-idea-details",
+   "error_patterns": {
+    "A": "evidence-mismatch",
+    "C": "new-idea-added",
+    "D": "unsupported-inference"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-info-inference-b-008",
@@ -675,7 +915,17 @@
    "parallel_group": "info-inference-b-008",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 160,
+   "skill_code": "info-inference",
+   "tag_subskill": "inference",
+   "micro_skill_link": "inferences-evidence",
+   "error_patterns": {
+    "A": "unsupported-inference",
+    "C": "new-idea-added",
+    "D": "off-topic"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-info-central-idea-c-008",
@@ -702,7 +952,17 @@
    "parallel_group": "info-central-idea-c-008",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 225,
+   "skill_code": "info-central-idea",
+   "tag_subskill": "central-idea",
+   "micro_skill_link": "central-idea-details",
+   "error_patterns": {
+    "B": "opposite-meaning",
+    "C": "detail-not-main-idea",
+    "D": "too-broad"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-info-central-idea-c-009",
@@ -729,7 +989,17 @@
    "parallel_group": "info-central-idea-c-009",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 205,
+   "skill_code": "info-central-idea",
+   "tag_subskill": "supporting-detail",
+   "micro_skill_link": "central-idea-details",
+   "error_patterns": {
+    "A": "evidence-mismatch",
+    "B": "evidence-mismatch",
+    "D": "opposite-meaning"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-info-inference-c-008",
@@ -756,7 +1026,17 @@
    "parallel_group": "info-inference-c-008",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 210,
+   "skill_code": "info-inference",
+   "tag_subskill": "inference",
+   "micro_skill_link": "inferences-evidence",
+   "error_patterns": {
+    "A": "opposite-meaning",
+    "B": "opposite-meaning",
+    "C": "unsupported-inference"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-literary-theme-b-010",
@@ -783,7 +1063,17 @@
    "parallel_group": "literary-theme-b-010",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 190,
+   "skill_code": "literary-theme",
+   "tag_subskill": "theme-statement",
+   "micro_skill_link": "theme-short-story",
+   "error_patterns": {
+    "A": "detail-not-main-idea",
+    "B": "unsupported-inference",
+    "C": "off-topic"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-literary-craft-b-009",
@@ -810,7 +1100,17 @@
    "parallel_group": "literary-craft-b-009",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 195,
+   "skill_code": "literary-craft",
+   "tag_subskill": "figurative-language",
+   "micro_skill_link": "figurative-language-simile-metaphor-personification",
+   "error_patterns": {
+    "A": "literal-not-figurative",
+    "B": "literal-not-figurative",
+    "D": "literal-not-figurative"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-literary-craft-b-010",
@@ -837,7 +1137,17 @@
    "parallel_group": "literary-craft-b-010",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 180,
+   "skill_code": "literary-craft",
+   "tag_subskill": "structure",
+   "micro_skill_link": "figurative-language-simile-metaphor-personification",
+   "error_patterns": {
+    "A": "structure-misread",
+    "C": "unsupported-inference",
+    "D": "character-trait-misread"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-literary-theme-c-010",
@@ -864,7 +1174,17 @@
    "parallel_group": "literary-theme-c-010",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 225,
+   "skill_code": "literary-theme",
+   "tag_subskill": "theme-statement",
+   "micro_skill_link": "theme-short-story",
+   "error_patterns": {
+    "B": "too-narrow",
+    "C": "too-broad",
+    "D": "opposite-meaning"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-literary-craft-c-009",
@@ -891,7 +1211,17 @@
    "parallel_group": "literary-craft-c-009",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 210,
+   "skill_code": "literary-craft",
+   "tag_subskill": "character-motivation",
+   "micro_skill_link": "figurative-language-simile-metaphor-personification",
+   "error_patterns": {
+    "B": "plot-detail-error",
+    "C": "opposite-meaning",
+    "D": "unsupported-inference"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-literary-craft-c-010",
@@ -918,7 +1248,17 @@
    "parallel_group": "literary-craft-c-010",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 225,
+   "skill_code": "literary-craft",
+   "tag_subskill": "symbolism-detail",
+   "micro_skill_link": "figurative-language-simile-metaphor-personification",
+   "error_patterns": {
+    "A": "wrong-referent",
+    "B": "new-idea-added",
+    "C": "unsupported-inference"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-info-inference-b-009",
@@ -945,7 +1285,17 @@
    "parallel_group": "info-inference-b-009",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 185,
+   "skill_code": "info-inference",
+   "tag_subskill": "comparing-texts",
+   "micro_skill_link": "inferences-evidence",
+   "error_patterns": {
+    "A": "comparison-error",
+    "C": "comparison-error",
+    "D": "opposite-meaning"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-info-inference-b-010",
@@ -972,7 +1322,17 @@
    "parallel_group": "info-inference-b-010",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 170,
+   "skill_code": "info-inference",
+   "tag_subskill": "comparing-texts",
+   "micro_skill_link": "inferences-evidence",
+   "error_patterns": {
+    "A": "comparison-error",
+    "B": "comparison-error",
+    "D": "comparison-error"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-info-central-idea-b-010",
@@ -999,7 +1359,17 @@
    "parallel_group": "info-central-idea-b-010",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 195,
+   "skill_code": "info-central-idea",
+   "tag_subskill": "central-idea",
+   "micro_skill_link": "central-idea-details",
+   "error_patterns": {
+    "A": "unsupported-inference",
+    "B": "detail-not-main-idea",
+    "D": "too-narrow"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-info-inference-c-009",
@@ -1026,7 +1396,17 @@
    "parallel_group": "info-inference-c-009",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 235,
+   "skill_code": "info-inference",
+   "tag_subskill": "comparing-texts",
+   "micro_skill_link": "inferences-evidence",
+   "error_patterns": {
+    "A": "opposite-meaning",
+    "C": "unsupported-inference",
+    "D": "comparison-error"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-info-inference-c-010",
@@ -1053,7 +1433,17 @@
    "parallel_group": "info-inference-c-010",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 200,
+   "skill_code": "info-inference",
+   "tag_subskill": "comparing-texts",
+   "micro_skill_link": "inferences-evidence",
+   "error_patterns": {
+    "A": "opposite-meaning",
+    "B": "new-idea-added",
+    "C": "unsupported-inference"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-info-central-idea-c-010",
@@ -1080,7 +1470,17 @@
    "parallel_group": "info-central-idea-c-010",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 200,
+   "skill_code": "info-central-idea",
+   "tag_subskill": "central-idea",
+   "micro_skill_link": "central-idea-details",
+   "error_patterns": {
+    "B": "too-broad",
+    "C": "comparison-error",
+    "D": "detail-not-main-idea"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   }
  ]
 }

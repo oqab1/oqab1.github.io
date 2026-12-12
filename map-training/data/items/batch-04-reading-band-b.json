@@ -27,7 +27,17 @@
    "subject": "reading",
    "subskill": "meaning-from-clues",
    "type": "mcq",
-   "version": 2
+   "version": 2,
+   "difficulty": 160,
+   "skill_code": "vocab-context",
+   "tag_subskill": "meaning-from-clues",
+   "micro_skill_link": "ctx-clues-definition-example",
+   "error_patterns": {
+    "A": "context-clue-ignored",
+    "C": "off-topic",
+    "D": "opposite-meaning"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "band": "B",
@@ -54,7 +64,17 @@
    "subject": "reading",
    "subskill": "synonym-choice",
    "type": "mcq",
-   "version": 2
+   "version": 2,
+   "difficulty": 175,
+   "skill_code": "vocab-context",
+   "tag_subskill": "synonym-choice",
+   "micro_skill_link": "ctx-clues-definition-example",
+   "error_patterns": {
+    "A": "unsupported-inference",
+    "B": "off-topic",
+    "D": "context-clue-ignored"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "band": "B",
@@ -81,7 +101,17 @@
    "subject": "reading",
    "subskill": "shades-of-meaning",
    "type": "mcq",
-   "version": 1
+   "version": 1,
+   "difficulty": 180,
+   "skill_code": "vocab-context",
+   "tag_subskill": "shades-of-meaning",
+   "micro_skill_link": "ctx-clues-definition-example",
+   "error_patterns": {
+    "B": "too-narrow",
+    "C": "off-topic",
+    "D": "too-narrow"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-literary-theme-b-001",
@@ -108,7 +138,17 @@
    "parallel_group": "literary-theme-b-001",
    "cultural_checked": true,
    "version": 2,
-   "status": "published"
+   "status": "published",
+   "difficulty": 165,
+   "skill_code": "literary-theme",
+   "tag_subskill": "theme-statement",
+   "micro_skill_link": "theme-short-story",
+   "error_patterns": {
+    "A": "detail-not-main-idea",
+    "C": "theme-too-specific",
+    "D": "detail-not-main-idea"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-literary-craft-b-001",
@@ -135,7 +175,17 @@
    "parallel_group": "literary-craft-b-001",
    "cultural_checked": true,
    "version": 2,
-   "status": "published"
+   "status": "published",
+   "difficulty": 185,
+   "skill_code": "literary-craft",
+   "tag_subskill": "figurative-language",
+   "micro_skill_link": "figurative-language-simile-metaphor-personification",
+   "error_patterns": {
+    "B": "unsupported-inference",
+    "C": "literal-not-figurative",
+    "D": "wrong-referent"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-literary-theme-b-002",
@@ -162,7 +212,17 @@
    "parallel_group": "literary-theme-b-002",
    "cultural_checked": true,
    "version": 2,
-   "status": "published"
+   "status": "published",
+   "difficulty": 175,
+   "skill_code": "literary-theme",
+   "tag_subskill": "character-change",
+   "micro_skill_link": "theme-short-story",
+   "error_patterns": {
+    "A": "character-trait-misread",
+    "B": "plot-detail-error",
+    "C": "opposite-meaning"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-literary-craft-b-002",
@@ -189,7 +249,17 @@
    "parallel_group": "literary-craft-b-002",
    "cultural_checked": true,
    "version": 2,
-   "status": "published"
+   "status": "published",
+   "difficulty": 180,
+   "skill_code": "literary-craft",
+   "tag_subskill": "structure-contrast",
+   "micro_skill_link": "figurative-language-simile-metaphor-personification",
+   "error_patterns": {
+    "A": "detail-not-main-idea",
+    "B": "structure-misread",
+    "D": "new-idea-added"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "band": "B",
@@ -216,7 +286,17 @@
    "subject": "reading",
    "subskill": "antonym-choice",
    "type": "mcq",
-   "version": 2
+   "version": 2,
+   "difficulty": 185,
+   "skill_code": "vocab-context",
+   "tag_subskill": "antonym-choice",
+   "micro_skill_link": "ctx-clues-definition-example",
+   "error_patterns": {
+    "A": "synonym-not-antonym",
+    "B": "context-clue-ignored",
+    "C": "synonym-not-antonym"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "band": "B",
@@ -243,7 +323,17 @@
    "subject": "reading",
    "subskill": "use-in-sentence",
    "type": "mcq",
-   "version": 2
+   "version": 2,
+   "difficulty": 180,
+   "skill_code": "vocab-context",
+   "tag_subskill": "use-in-sentence",
+   "micro_skill_link": "ctx-clues-definition-example",
+   "error_patterns": {
+    "B": "opposite-meaning",
+    "C": "opposite-meaning",
+    "D": "off-topic"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "band": "B",
@@ -270,7 +360,17 @@
    "subject": "reading",
    "subskill": "matching-definition",
    "type": "mcq",
-   "version": 2
+   "version": 2,
+   "difficulty": 165,
+   "skill_code": "vocab-context",
+   "tag_subskill": "matching-definition",
+   "micro_skill_link": "ctx-clues-definition-example",
+   "error_patterns": {
+    "A": "opposite-meaning",
+    "C": "opposite-meaning",
+    "D": "off-topic"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-info-central-idea-b-001",
@@ -297,7 +397,17 @@
    "parallel_group": "info-central-idea-b-001",
    "cultural_checked": true,
    "version": 2,
-   "status": "published"
+   "status": "published",
+   "difficulty": 185,
+   "skill_code": "info-central-idea",
+   "tag_subskill": "central-idea",
+   "micro_skill_link": "central-idea-details",
+   "error_patterns": {
+    "B": "detail-not-main-idea",
+    "C": "detail-not-main-idea",
+    "D": "opposite-meaning"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-info-inference-b-001",
@@ -324,7 +434,17 @@
    "parallel_group": "info-inference-b-001",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 160,
+   "skill_code": "info-inference",
+   "tag_subskill": "supporting-evidence",
+   "micro_skill_link": "inferences-evidence",
+   "error_patterns": {
+    "A": "evidence-mismatch",
+    "B": "evidence-mismatch",
+    "C": "evidence-mismatch"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-info-central-idea-b-002",
@@ -351,7 +471,17 @@
    "parallel_group": "info-central-idea-b-002",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 165,
+   "skill_code": "info-central-idea",
+   "tag_subskill": "supporting-detail",
+   "micro_skill_link": "central-idea-details",
+   "error_patterns": {
+    "A": "evidence-mismatch",
+    "C": "evidence-mismatch",
+    "D": "evidence-mismatch"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-info-inference-b-002",
@@ -378,7 +508,17 @@
    "parallel_group": "info-inference-b-002",
    "cultural_checked": true,
    "version": 2,
-   "status": "published"
+   "status": "published",
+   "difficulty": 185,
+   "skill_code": "info-inference",
+   "tag_subskill": "cause-and-effect-inference",
+   "micro_skill_link": "inferences-evidence",
+   "error_patterns": {
+    "A": "opposite-meaning",
+    "B": "unsupported-inference",
+    "D": "too-broad"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "band": "B",
@@ -405,7 +545,17 @@
    "subject": "reading",
    "subskill": "precise-word-choice",
    "type": "mcq",
-   "version": 2
+   "version": 2,
+   "difficulty": 190,
+   "skill_code": "vocab-context",
+   "tag_subskill": "precise-word-choice",
+   "micro_skill_link": "ctx-clues-definition-example",
+   "error_patterns": {
+    "A": "too-narrow",
+    "B": "too-narrow",
+    "C": "off-topic"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "band": "B",
@@ -432,7 +582,17 @@
    "subject": "reading",
    "subskill": "meaning-from-clues",
    "type": "mcq",
-   "version": 2
+   "version": 2,
+   "difficulty": 170,
+   "skill_code": "vocab-context",
+   "tag_subskill": "meaning-from-clues",
+   "micro_skill_link": "ctx-clues-definition-example",
+   "error_patterns": {
+    "A": "too-narrow",
+    "B": "off-topic",
+    "D": "context-clue-ignored"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "band": "B",
@@ -459,7 +619,17 @@
    "subject": "reading",
    "subskill": "shades-of-meaning",
    "type": "mcq",
-   "version": 2
+   "version": 2,
+   "difficulty": 185,
+   "skill_code": "vocab-context",
+   "tag_subskill": "shades-of-meaning",
+   "micro_skill_link": "ctx-clues-definition-example",
+   "error_patterns": {
+    "A": "too-narrow",
+    "C": "off-topic",
+    "D": "opposite-meaning"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "band": "B",
@@ -486,7 +656,17 @@
    "subject": "reading",
    "subskill": "synonym-choice",
    "type": "mcq",
-   "version": 2
+   "version": 2,
+   "difficulty": 170,
+   "skill_code": "vocab-context",
+   "tag_subskill": "synonym-choice",
+   "micro_skill_link": "ctx-clues-definition-example",
+   "error_patterns": {
+    "B": "context-clue-ignored",
+    "C": "context-clue-ignored",
+    "D": "off-topic"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-literary-theme-b-003",
@@ -513,7 +693,17 @@
    "parallel_group": "literary-theme-b-003",
    "cultural_checked": true,
    "version": 2,
-   "status": "published"
+   "status": "published",
+   "difficulty": 185,
+   "skill_code": "literary-theme",
+   "tag_subskill": "theme-statement",
+   "micro_skill_link": "theme-short-story",
+   "error_patterns": {
+    "A": "theme-too-specific",
+    "B": "detail-not-main-idea",
+    "C": "opposite-meaning"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-literary-craft-b-003",
@@ -540,7 +730,17 @@
    "parallel_group": "literary-craft-b-003",
    "cultural_checked": true,
    "version": 2,
-   "status": "published"
+   "status": "published",
+   "difficulty": 165,
+   "skill_code": "literary-craft",
+   "tag_subskill": "repetition",
+   "micro_skill_link": "figurative-language-simile-metaphor-personification",
+   "error_patterns": {
+    "B": "too-narrow",
+    "C": "unsupported-inference",
+    "D": "opposite-meaning"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-literary-theme-b-004",
@@ -567,7 +767,17 @@
    "parallel_group": "literary-theme-b-004",
    "cultural_checked": true,
    "version": 2,
-   "status": "published"
+   "status": "published",
+   "difficulty": 190,
+   "skill_code": "literary-theme",
+   "tag_subskill": "theme-evidence",
+   "micro_skill_link": "theme-short-story",
+   "error_patterns": {
+    "A": "evidence-mismatch",
+    "B": "evidence-mismatch",
+    "D": "evidence-mismatch"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "band": "B",
@@ -594,7 +804,17 @@
    "subject": "reading",
    "subskill": "prefixes",
    "type": "mcq",
-   "version": 1
+   "version": 1,
+   "difficulty": 160,
+   "skill_code": "word-parts",
+   "tag_subskill": "prefixes",
+   "micro_skill_link": "prefixes-un-re-pre-dis-mis",
+   "error_patterns": {
+    "A": "word-part-misread",
+    "B": "word-part-misread",
+    "C": "off-topic"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "band": "B",
@@ -621,7 +841,17 @@
    "subject": "reading",
    "subskill": "affix-meaning",
    "type": "mcq",
-   "version": 2
+   "version": 2,
+   "difficulty": 170,
+   "skill_code": "word-parts",
+   "tag_subskill": "affix-meaning",
+   "micro_skill_link": "prefixes-un-re-pre-dis-mis",
+   "error_patterns": {
+    "A": "opposite-meaning",
+    "B": "word-part-misread",
+    "D": "word-part-misread"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "band": "B",
@@ -648,7 +878,17 @@
    "subject": "reading",
    "subskill": "shared-root",
    "type": "mcq",
-   "version": 2
+   "version": 2,
+   "difficulty": 185,
+   "skill_code": "word-parts",
+   "tag_subskill": "shared-root",
+   "micro_skill_link": "prefixes-un-re-pre-dis-mis",
+   "error_patterns": {
+    "B": "word-part-misread",
+    "C": "word-part-misread",
+    "D": "word-part-misread"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-info-central-idea-b-003",
@@ -675,7 +915,17 @@
    "parallel_group": "info-central-idea-b-003",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 175,
+   "skill_code": "info-central-idea",
+   "tag_subskill": "central-idea",
+   "micro_skill_link": "central-idea-details",
+   "error_patterns": {
+    "A": "detail-not-main-idea",
+    "C": "detail-not-main-idea",
+    "D": "new-idea-added"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-info-inference-b-003",
@@ -702,7 +952,17 @@
    "parallel_group": "info-inference-b-003",
    "cultural_checked": true,
    "version": 2,
-   "status": "published"
+   "status": "published",
+   "difficulty": 175,
+   "skill_code": "info-inference",
+   "tag_subskill": "inference",
+   "micro_skill_link": "inferences-evidence",
+   "error_patterns": {
+    "B": "unsupported-inference",
+    "C": "new-idea-added",
+    "D": "new-idea-added"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-info-central-idea-b-004",
@@ -729,7 +989,17 @@
    "parallel_group": "info-central-idea-b-004",
    "cultural_checked": true,
    "version": 2,
-   "status": "published"
+   "status": "published",
+   "difficulty": 190,
+   "skill_code": "info-central-idea",
+   "tag_subskill": "summary",
+   "micro_skill_link": "central-idea-details",
+   "error_patterns": {
+    "A": "opposite-meaning",
+    "B": "evidence-mismatch",
+    "C": "opposite-meaning"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "band": "B",
@@ -756,7 +1026,17 @@
    "subject": "reading",
    "subskill": "built-from-parts",
    "type": "mcq",
-   "version": 2
+   "version": 2,
+   "difficulty": 165,
+   "skill_code": "word-parts",
+   "tag_subskill": "built-from-parts",
+   "micro_skill_link": "prefixes-un-re-pre-dis-mis",
+   "error_patterns": {
+    "A": "word-part-misread",
+    "B": "word-part-misread",
+    "C": "word-part-misread"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "band": "B",
@@ -783,7 +1063,17 @@
    "subject": "reading",
    "subskill": "suffix-function",
    "type": "mcq",
-   "version": 2
+   "version": 2,
+   "difficulty": 180,
+   "skill_code": "word-parts",
+   "tag_subskill": "suffix-function",
+   "micro_skill_link": "prefixes-un-re-pre-dis-mis",
+   "error_patterns": {
+    "A": "word-part-misread",
+    "C": "word-part-misread",
+    "D": "word-part-misread"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "band": "B",
@@ -810,7 +1100,17 @@
    "subject": "reading",
    "subskill": "combine-parts",
    "type": "mcq",
-   "version": 2
+   "version": 2,
+   "difficulty": 175,
+   "skill_code": "word-parts",
+   "tag_subskill": "combine-parts",
+   "micro_skill_link": "prefixes-un-re-pre-dis-mis",
+   "error_patterns": {
+    "A": "word-part-misread",
+    "B": "word-part-misread",
+    "D": "word-part-misread"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-literary-craft-b-004",
@@ -837,7 +1137,17 @@
    "parallel_group": "literary-craft-b-004",
    "cultural_checked": true,
    "version": 2,
-   "status": "published"
+   "status": "published",
+   "difficulty": 175,
+   "skill_code": "literary-craft",
+   "tag_subskill": "simile",
+   "micro_skill_link": "figurative-language-simile-metaphor-personification",
+   "error_patterns": {
+    "A": "unsupported-inference",
+    "C": "opposite-meaning",
+    "D": "literal-not-figurative"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-literary-theme-b-005",
@@ -864,7 +1174,17 @@
    "parallel_group": "literary-theme-b-005",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 180,
+   "skill_code": "literary-theme",
+   "tag_subskill": "theme-statement",
+   "micro_skill_link": "theme-short-story",
+   "error_patterns": {
+    "A": "plot-detail-error",
+    "B": "unsupported-inference",
+    "D": "opposite-meaning"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-literary-craft-b-005",
@@ -891,7 +1211,17 @@
    "parallel_group": "literary-craft-b-005",
    "cultural_checked": true,
    "version": 2,
-   "status": "published"
+   "status": "published",
+   "difficulty": 190,
+   "skill_code": "literary-craft",
+   "tag_subskill": "sentence-structure",
+   "micro_skill_link": "figurative-language-simile-metaphor-personification",
+   "error_patterns": {
+    "A": "structure-misread",
+    "B": "structure-misread",
+    "C": "off-topic"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "band": "B",
@@ -918,7 +1248,17 @@
    "subject": "reading",
    "subskill": "affix-meaning",
    "type": "mcq",
-   "version": 2
+   "version": 2,
+   "difficulty": 170,
+   "skill_code": "word-parts",
+   "tag_subskill": "affix-meaning",
+   "micro_skill_link": "prefixes-un-re-pre-dis-mis",
+   "error_patterns": {
+    "B": "word-part-misread",
+    "C": "word-part-misread",
+    "D": "word-part-misread"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "band": "B",
@@ -945,7 +1285,17 @@
    "subject": "reading",
    "subskill": "combine-parts",
    "type": "mcq",
-   "version": 2
+   "version": 2,
+   "difficulty": 190,
+   "skill_code": "word-parts",
+   "tag_subskill": "combine-parts",
+   "micro_skill_link": "prefixes-un-re-pre-dis-mis",
+   "error_patterns": {
+    "A": "wrong-referent",
+    "C": "word-part-misread",
+    "D": "word-part-misread"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "band": "B",
@@ -972,7 +1322,17 @@
    "subject": "reading",
    "subskill": "word-families",
    "type": "mcq",
-   "version": 1
+   "version": 1,
+   "difficulty": 180,
+   "skill_code": "word-parts",
+   "tag_subskill": "word-families",
+   "micro_skill_link": "prefixes-un-re-pre-dis-mis",
+   "error_patterns": {
+    "A": "word-part-misread",
+    "B": "word-part-misread",
+    "D": "word-part-misread"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "band": "B",
@@ -999,7 +1359,17 @@
    "subject": "reading",
    "subskill": "built-from-parts",
    "type": "mcq",
-   "version": 2
+   "version": 2,
+   "difficulty": 195,
+   "skill_code": "word-parts",
+   "tag_subskill": "built-from-parts",
+   "micro_skill_link": "prefixes-un-re-pre-dis-mis",
+   "error_patterns": {
+    "A": "word-part-misread",
+    "B": "word-part-misread",
+    "C": "word-part-misread"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-info-inference-b-004",
@@ -1026,7 +1396,17 @@
    "parallel_group": "info-inference-b-004",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 170,
+   "skill_code": "info-inference",
+   "tag_subskill": "supporting-evidence",
+   "micro_skill_link": "inferences-evidence",
+   "error_patterns": {
+    "A": "evidence-mismatch",
+    "C": "evidence-mismatch",
+    "D": "evidence-mismatch"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-info-central-idea-b-005",
@@ -1053,7 +1433,17 @@
    "parallel_group": "info-central-idea-b-005",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 180,
+   "skill_code": "info-central-idea",
+   "tag_subskill": "central-idea",
+   "micro_skill_link": "central-idea-details",
+   "error_patterns": {
+    "B": "detail-not-main-idea",
+    "C": "detail-not-main-idea",
+    "D": "detail-not-main-idea"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-r-info-inference-b-005",
@@ -1080,7 +1470,17 @@
    "parallel_group": "info-inference-b-005",
    "cultural_checked": true,
    "version": 2,
-   "status": "published"
+   "status": "published",
+   "difficulty": 190,
+   "skill_code": "info-inference",
+   "tag_subskill": "conclusion",
+   "micro_skill_link": "inferences-evidence",
+   "error_patterns": {
+    "A": "opposite-meaning",
+    "B": "unsupported-inference",
+    "D": "unsupported-inference"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   }
  ]
 }

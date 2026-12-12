@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MAP Training | MAP-style Reading and Language practice · Mr. Ahmed Oqab</title>
-<meta name="description" content="Free MAP-style practice in Reading and Language Usage for Grades 5–8: a 24-question diagnostic, a 12-skill map and short training sessions with an explanation after every answer.">
+<title>MAP Training | Mr. Ahmed Oqab</title>
+<meta name="description" content="MAP-style adaptive training in Reading and Language Usage: a 48-item diagnostic, a 12-step study plan, training and a mock checkpoint. Unofficial practice, original questions.">
 <meta name="author" content="Mr. Ahmed Oqab">
 <link rel="canonical" href="https://oqab1.github.io/map-training/">
 <meta property="og:type" content="website">
@@ -26,7 +26,7 @@
 <link rel="manifest" href="/assets/logo/site.webmanifest">
 <!-- /oq:icons -->
 </head>
-<body class="map-page">
+<body class="map-page" data-page="home">
 <header class="mt-top">
   <a class="mt-home" href="/">&larr; Home</a>
   <div class="mt-name">MAP Training</div>
@@ -37,185 +37,14 @@
 </header>
 <nav class="mt-sub" aria-label="MAP Training sections">
   <a href="/map-training/" aria-current="page">Start Training</a>
+  <a href="/map-training/plan/">My Plan</a>
   <a href="/map-training/skills/">My Progress</a>
   <a href="/map-training/mock/">Mock Test</a>
   <a class="what" href="/map-training/what-is-map/">For parents</a>
 </nav>
-
-<main class="mt-wrap">
-  <section class="mt-hero">
-    <h1>MAP Training</h1>
-    <p class="sub">MAP-style practice in Reading and Language Usage for Grades 5–8. Free, no login.</p>
-    <div class="hero-actions">
-      <a class="what" href="/map-training/what-is-map/">For parents: what is the MAP test?</a>
-      <a class="plain" href="#start">Start training</a>
-    </div>
-  </section>
-  
-  <p class="disc-short">Unofficial practice. Not affiliated with or endorsed by NWEA or HMH. Every question is original.</p>
-  <p class="disc-short" id="bankInfo"></p>
-
-
-  <section class="card" id="start">
-    <h2><span class="n">1</span>Find your starting level</h2>
-    <p>The diagnostic is 24 questions, about 20 minutes. There is no feedback until the end; it finds a starting level for practice and the five skills to work on first.</p>
-    <p class="muted small">It gives a practice starting level, not a MAP score.</p>
-    <div class="row" id="diagRow">
-      <a href="/map-training/diagnostic/"><button type="button" class="big">Start the diagnostic</button></a>
-    </div>
-    <div id="diagResult" class="hidden"></div>
-  </section>
-
-  <div class="grid2">
-    <section class="card">
-      <h2><span class="n">2</span>Reading</h2>
-      <p>Vocabulary in context, word parts, literary and informational text.</p>
-      <div class="kv" id="readingBands"></div>
-      <div class="row"><a href="/map-training/train/?subject=reading"><button type="button">Start a session</button></a></div>
-    </section>
-    <section class="card">
-      <h2><span class="n">3</span>Language Usage</h2>
-      <p>Grammar, sentences, mechanics, revision and organization.</p>
-      <div class="kv" id="languageBands"></div>
-      <div class="row"><a href="/map-training/train/?subject=language"><button type="button">Start a session</button></a></div>
-    </section>
-  </div>
-
-  <section class="card">
-    <h2><span class="n">4</span>The 12 skills</h2>
-    <p>Every question belongs to one skill. The map shows what is not started, learning, secure or mastered, with the number of answers behind it.</p>
-    <div class="skills" id="skillPreview"></div>
-    <div class="row"><a href="/map-training/skills/"><button type="button" class="ghost">Open the full skill map and my progress</button></a></div>
-  </section>
-
-  <section class="card">
-    <h2><span class="n">5</span>Sample question</h2>
-    <p class="muted small" id="sampleNote">One question you can try without starting a session.</p>
-    <div id="sample"></div>
-  </section>
-
-  <section class="parent" id="parentBlock">
-    <div class="kv no-print" style="justify-content:flex-end;margin-bottom:.4rem">
-      <button type="button" class="langbtn" data-langbtn="ar">العربية</button>
-      <button type="button" class="langbtn" data-langbtn="en">English</button>
-    </div>
-    <div class="ar" lang="ar" dir="rtl" data-lang="ar">
-      <h2>لأولياء الأمور</h2>
-      <p>هذا القسم تدريب مجاني على مهارات القراءة واستخدام اللغة الإنجليزية بأسلوب اختبار MAP، للصفوف من الخامس إلى الثامن. الأسئلة أصلية وليست أسئلة الاختبار الحقيقي، وكل إجابة يتبعها شرح بالإنجليزية.</p>
-      <ul>
-        <li>يبدأ الطالب بتشخيص قصير من 24 سؤالًا يحدد مستوى البداية والمهارات الخمس التي يحتاجها أولًا.</li>
-        <li>ثم جلسات قصيرة من 10 أسئلة، مع شرح فوري بعد كل إجابة وإعادة سؤال مشابه بعد الخطأ.</li>
-        <li>التقدم يُحفظ على هذا الجهاز فقط، ويظهر في صفحة «تقدمي» داخل القسم.</li>
-      </ul>
-      <p><a href="/map-training/what-is-map/">دليل مبسط: ما هو اختبار MAP؟ &larr;</a></p>
-    </div>
-    <div data-lang="en" hidden>
-      <h2>For parents</h2>
-      <p>This section is free practice in English Reading and Language Usage skills, in the style of the MAP test, for Grades 5–8. The questions are original, not real test questions, and every answer is followed by an explanation in English.</p>
-      <ul>
-        <li>A student starts with a short 24-question diagnostic that sets a starting level and the five skills to work on first.</li>
-        <li>Then short sessions of 10 questions, with an explanation straight after each answer and a similar question to retry after a mistake.</li>
-        <li>Progress is saved on this device only and appears on the My Progress page inside this section.</li>
-      </ul>
-      <p><a href="/map-training/what-is-map/">A simple guide: what is the MAP test? &rarr;</a></p>
-    </div>
-  </section>
-</main>
-
-
-<p class="disc">Unofficial practice. MAP&reg; and MAP Growth&trade; are trademarks of HMH Education Company / NWEA. This site is not affiliated with, sponsored, or endorsed by NWEA/HMH. All questions are original.</p>
-<div data-oqfooter></div>
-<script src="/shared/footer.js"></script>
+<main class="mt-wrap" id="app"><section class="card"><p>Loading&hellip;</p></section></main>
 
 <script src="/map-training/assets/map-engine.js"></script>
 <script src="/map-training/assets/map-ui.js"></script>
-<script>
-(function () {
-  MAP.ui.init();
-  var profile = MAP.store.load();
-
-  MAP.bank.init().then(function () {
-    var total = 0, cells = MAP.bank.allCells();
-    (MAP.bank.manifest.batches || []).forEach(function (b) { total += b.items || 0; });
-    document.getElementById('bankInfo').textContent = total + ' questions · 12 skills · bands B and C · explanations after every answer';
-    document.getElementById('sampleNote').textContent = 'One question you can try without starting a session.';
-
-    // skill preview
-    var prev = document.getElementById('skillPreview');
-    prev.innerHTML = MAP.SKILLS.map(function (sk) { return MAP.ui.skillCard(profile, sk); }).join('');
-
-    // subject bands
-    function bandOf(subject) {
-      var ids = MAP.SKILLS.filter(function (s) { return s.subject === subject; }).map(function (s) { return s.id; });
-      var counts = {};
-      ids.forEach(function (id) {
-        var s = MAP.skillState(profile, id);
-        if (s.attempts) { var b = s.band || MAP.adaptive.currentBand(profile, id); counts[b] = (counts[b] || 0) + 1; }
-      });
-      var best = null, bestN = 0;
-      Object.keys(counts).forEach(function (b) { if (counts[b] > bestN) { best = b; bestN = counts[b]; } });
-      return best;
-    }
-    function bandChip(el, subject) {
-      var b = bandOf(subject);
-      var avail = [];
-      MAP.SKILLS.forEach(function (sk) {
-        if (sk.subject === subject) MAP.bank.bandsFor(sk.id).forEach(function (x) { if (avail.indexOf(x) < 0) avail.push(x); });
-      });
-      avail.sort();
-      if (!b) {
-        el.innerHTML = '<span class="tag new">Not started</span>' +
-          '<span class="tag">Bands ' + avail.join('–') + ' available</span>';
-        return;
-      }
-      var bd = MAP.band(b);
-      el.innerHTML = '<span class="tag band">Current: Band ' + b + ' · ' + bd.name + '</span>';
-    }
-    bandChip(document.getElementById('readingBands'), 'reading');
-    bandChip(document.getElementById('languageBands'), 'language');
-
-    // diagnostic state
-    if (profile.diagnostic) {
-      var d = profile.diagnostic;
-      var box = document.getElementById('diagResult');
-      box.classList.remove('hidden');
-      box.innerHTML = '<div class="stat"><span>Reading starting band</span><b>Band ' + d.reading.band + ' · ' + MAP.band(d.reading.band).name + '</b></div>' +
-        '<div class="stat"><span>Language Usage starting band</span><b>Band ' + d.language.band + ' · ' + MAP.band(d.language.band).name + '</b></div>' +
-        '<div class="stat"><span>Last diagnostic</span><b>' + MAP.fmtDate(d.at) + '</b></div>' +
-        '<p class="muted small" style="margin-top:.6rem">Next five skills: ' + d.next5.map(function (sk) { return sk.name; }).join(' · ') + '</p>';
-      document.getElementById('diagRow').innerHTML = '<a href="/map-training/train/"><button type="button" class="big">Start a session</button></a>' +
-        '<a href="/map-training/diagnostic/"><button type="button" class="ghost">Retake the diagnostic</button></a>';
-    }
-
-    // sample question
-    var sampleBox = document.getElementById('sample');
-    function sample() {
-      MAP.pick.item(profile, 'vocab-context', 'B', {}).then(function (it) {
-        if (!it) { sampleBox.innerHTML = '<p class="muted">No sample item in the bank yet.</p>'; return; }
-        sampleBox.innerHTML = '<p class="stem">' + MAP.esc(it.stem) + '</p>' + MAP.ui.options(it, {});
-        var answered = false;
-        sampleBox.querySelectorAll('.opt').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            if (answered) return;
-            answered = true;
-            var i = parseInt(btn.getAttribute('data-i'), 10);
-            var correct = i === it.correct_index;
-            sampleBox.querySelector('.opts').outerHTML = MAP.ui.options(it, { reveal: true, chosen: i, disabled: true });
-            sampleBox.insertAdjacentHTML('beforeend', MAP.ui.feedback(it, i, correct) +
-              '<div class="next"><button type="button" class="ghost" id="another">Another sample question</button></div>');
-            document.getElementById('another').addEventListener('click', function () { sampleBox.innerHTML = ''; sample(); });
-          });
-        });
-      });
-    }
-    sample();
-  });
-})();
-</script>
-
-<script src="/shared/firebase-config.js"></script>
-<script src="/shared/account.js"></script>
-<script src="/shared/teacher.js"></script>
-<script src="/shared/nav.js"></script>
 </body>
 </html>
