@@ -154,3 +154,10 @@ html.oq-drawer-open .oqnav-btn{opacity:0;pointer-events:none}
   background:#fffdf7!important;color:#1b2a41!important;border:1px solid #ded3bf!important;border-radius:.5rem;
   min-height:44px;font:600 .95rem/1.2 inherit;padding:.55rem .7rem!important;margin:0 0 .45rem!important;cursor:pointer;float:none!important}
 .oqnav-tools .oqnav-tool:hover,.oqnav-tools .oqnav-tool:focus-visible{background:#f2ecdf!important}
+
+/* Keep the Arabic language label clear even while the page is in English. */
+body button[data-plang='ar'],
+body button[data-lang='ar'] {
+  font-family: 'Cairo', Tahoma, sans-serif;
+  font-weight: 700;
+}
