@@ -187,3 +187,11 @@ body.play .oqfoot a,body.mode-bg .oqfoot a{color:#9fd8bd}
 @media(max-width:420px){
   .oqbrand{min-height:44px}
 }
+
+/* tap targets: every header chip, footer link and language switch is at least 44px
+   or, for inline footer links, at least the 24px AA minimum */
+.oqnav-chip{min-height:44px}
+.oqfoot-links a{display:inline-block;padding-block:.3rem;min-height:24px}
+.oqfoot-wa{min-height:44px;display:inline-flex;align-items:center}
+header nav a,.oqbrand-bar nav a,.mt-sub a{min-height:44px;display:inline-flex;align-items:center}
+header nav a,.oqbrand-bar nav a{min-height:44px!important}
