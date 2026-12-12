@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&display=swap" rel="stylesheet">
 <style>
-:root{--scale:1;--yellow:#ffc800;--gold:#fbb040;--teal:#1a9fb7;--red:#f5513e;--blue:#1a6fbf;--pink:#ee3a72;--purple:#7c3fc4;--green:#2fb36a;--dark:#3d3d3d;--ink:#2b2b2b}
+:root{--scale:1;--yellow:#ffc800;--gold:#fbb040;--teal:#1a9fb7;--red:#f5513e;--blue:#1a6fbf;--pink:#ee3a72;--purple:#7c3fc4;--green:#1f6b4f;--dark:#3d3d3d;--ink:#2b2b2b}
 *{box-sizing:border-box}
 html{font-size:calc(16px * var(--scale))}
 body{margin:0;font-family:"Bree Serif",Georgia,"Times New Roman",serif;color:var(--ink);background:#f6f2ea radial-gradient(circle at 20px 20px,#e7dfd0 2px,transparent 3px) 0 0/40px 40px;min-height:100vh}
@@ -81,7 +81,7 @@ select{padding:.5rem;border-radius:.4rem;border:2px solid #c9bfa9;background:#ff
 .board{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.2rem,1fr));gap:.7rem}
 .tile{aspect-ratio:1.1;font-size:2.2rem;border-radius:.6rem;border:0;box-shadow:0 5px 0 rgba(0,0,0,.28);position:relative;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.2)}
 .tile:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
-.tile[data-s=ok]{background:#2fb36a!important;opacity:.85;box-shadow:none}
+.tile[data-s=ok]{background:#1f6b4f!important;opacity:.85;box-shadow:none}
 .tile[data-s=no]{background:#aaa!important;opacity:.75;box-shadow:none}
 .tile small{position:absolute;right:.3rem;bottom:.1rem;font-size:1rem}
 .qcard{background:#fffdf7;border-radius:.7rem;box-shadow:0 3px 8px rgba(0,0,0,.3);padding:1rem}
@@ -136,7 +136,7 @@ body.mode-bg .panel .topbar h2,body.mode-bg .panel .topbar .pill,.panel .topbar 
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
 @media(min-width:720px){.choices{grid-template-columns:1fr 1fr}.qtext{font-size:2rem}.hero h1{font-size:2.4rem}.ch{font-size:1.3rem}}
 
-.tool.on{background:#2fb36a;border-color:#2fb36a;color:#fff;font-weight:bold}.tool.off{background:#c0392b;border-color:#c0392b;color:#fff;font-weight:bold}
+.tool.on{background:#1f6b4f;border-color:#1f6b4f;color:#fff;font-weight:bold}.tool.off{background:#c0392b;border-color:#c0392b;color:#fff;font-weight:bold}
 html.dark body{background:#1b1d2a radial-gradient(circle at 20px 20px,#242738 2px,transparent 3px) 0 0/40px 40px;color:#eee}
 html.dark body.play,html.dark body.mode-bg{background:repeating-linear-gradient(135deg,#2a2d44 0 90px,#303454 90px 180px)}
 html.dark .card,html.dark .panel,html.dark .qcard,html.dark .mode,html.dark .nm,html.dark .team,html.dark .pod,html.dark .ch,html.dark select,html.dark input,html.dark textarea,html.dark .award .chip{background:#262a3d;color:#eee}
@@ -486,7 +486,7 @@ function openQ(i){
 function tickTimer(){
   if(!cur||cur.revealed){clearInterval(timerId);return}
   const left=session.timer*1000-(Date.now()-cur.t0);const bar=$('#tbar');
-  if(bar){bar.style.width=Math.max(0,left/(session.timer*10))+'%';bar.style.background=left<5000?'#f5513e':'#2fb36a'}
+  if(bar){bar.style.width=Math.max(0,left/(session.timer*10))+'%';bar.style.background=left<5000?'#f5513e':'#1f6b4f'}
   if(left<=5000&&left>0&&Math.floor(left/1000)!==cur.lastTick){cur.lastTick=Math.floor(left/1000);sTick()}
   if(left<=0){clearInterval(timerId);sNo();revealQ()}
 }
