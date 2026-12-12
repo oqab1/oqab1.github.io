@@ -1,1 +1,5 @@
 _other/
+node_modules/
+firestore-debug.log
+firebase-debug.log
+*.log
