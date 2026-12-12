@@ -249,7 +249,8 @@ const store={
   del(k){delete mem[k];try{localStorage.removeItem(k)}catch(e){}}
 };
 const defNames=n=>Array.from({length:10},(_,i)=>'Team '+String.fromCharCode(65+i));
-let settings=Object.assign({n:5,names:defNames(),sound:true,dark:false,timer:0,surprise:true,scale:1,mode:'board'},store.get('oqg.grammar.settings.v1',{}));
+let settings=Object.assign({n:3,names:defNames(),sound:true,dark:false,timer:0,surprise:true,scale:1,mode:'board'},store.get('oqg.grammar.settings.v1',{}));
+settings.n=Math.max(2,Math.min(4,settings.n||3));
 if(!Array.isArray(settings.names)||settings.names.length<10)settings.names=defNames().map((d,i)=>(settings.names&&settings.names[i])||d);
 let games=store.get('oqg.grammar.games.v1',null);
 if(!Array.isArray(games)){games=[]}
@@ -721,7 +722,7 @@ document.addEventListener('click',e=>{
     case 'discard':session=null;saveSession();render();break;
     case 'setup':go('setup',{gid:id});break;
     case 'mode':settings.mode=b.dataset.m;saveSettings();render();break;
-    case 'teams':settings.n=Math.max(1,Math.min(10,settings.n+(+b.dataset.d)));saveSettings();render();break;
+    case 'teams':settings.n=Math.max(2,Math.min(4,settings.n+(+b.dataset.d)));saveSettings();render();break;
     case 'start':startGame();break;
     case 'tile':sClick();openQ(i);{const sp=session&&session.special&&session.special[i];if(sp)setTimeout(sPower,150)}break;
     case 'nextq':openQ(session.order[session.pos]);break;

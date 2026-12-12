@@ -126,7 +126,7 @@
       '</section>';
 
     document.getElementById('next').addEventListener('click',function(){
-      if(!last){ i++; draw(); scrollToCard(); } else location.href='/grammar-grade-7/practice/?lesson='+encodeURIComponent(id)+'&auto=1';
+      if(!last){ i++; draw(); scrollToCard(); } else location.href='/grammar-grade-7/practice/?lesson='+encodeURIComponent(id);
     });
     var prev=document.getElementById('prev');
     if(prev) prev.addEventListener('click',function(){ if(i){ i--; draw(); scrollToCard(); } });
