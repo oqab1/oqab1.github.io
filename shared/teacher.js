@@ -48,7 +48,11 @@
       loadScript(SDK + 'firebase-auth-compat.js'),
       loadScript(SDK + 'firebase-firestore-compat.js')
     ]).then(function () {
-      var app = (firebase.apps && firebase.apps.length) ? firebase.app() : firebase.initializeApp(cfg);
+      // A named app, so a page that runs its own Firebase project (the vocabulary
+      // app does) never lends its default app to the teacher sign-in.
+      var APP_NAME = 'oqab-site-teacher';
+      var app = (firebase.apps || []).filter(function (a) { return a.name === APP_NAME; })[0]
+        || firebase.initializeApp(cfg, APP_NAME);
       auth = app.auth();
       db = app.firestore();
       // local testing only: ?emu=1 points the page at the Firebase emulators
