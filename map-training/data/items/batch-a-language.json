@@ -1,0 +1,1804 @@
+{
+ "items": [
+  {
+   "id": "map-l-grammar-a-001",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "subject-verb-agreement",
+   "band": "A",
+   "difficulty": 105,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Look! The boys ___ in the park now.",
+   "options": [
+    "are playing",
+    "was playing",
+    "is playing",
+    "plays"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "are playing",
+    "evidence_or_rule": "'Boys' is plural and 'now' shows present time, so 'are playing' is correct.",
+    "distractor_note": "'Was/is playing' and 'plays' do not agree with the plural subject 'boys'.",
+    "strategy": "Check if the subject is singular or plural, then check the time word."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-grammar-a-002",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "subject-verb-agreement",
+   "band": "A",
+   "difficulty": 110,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "My brother ___ English very well.",
+   "options": [
+    "speak",
+    "speaks",
+    "speaking",
+    "spoken"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "speaks",
+    "evidence_or_rule": "With 'my brother' (he) in the present simple, the verb adds -s: 'speaks'.",
+    "distractor_note": "'Speak' needs -s here; 'speaking' and 'spoken' do not fit alone.",
+    "strategy": "Ask: is the subject one person, like he? If yes, add -s."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-grammar-a-003",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "verb-tense-past",
+   "band": "A",
+   "difficulty": 115,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Yesterday, Omar ___ his homework before dinner.",
+   "options": [
+    "do",
+    "does",
+    "did",
+    "doing"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "did",
+    "evidence_or_rule": "'Yesterday' shows past time, and the past form of 'do' is 'did'.",
+    "distractor_note": "'Do/does' are present forms and 'doing' cannot stand alone here.",
+    "strategy": "Look for a time word like 'yesterday' to choose the tense."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-grammar-a-004",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "comparative-adjective",
+   "band": "A",
+   "difficulty": 120,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "This bag is ___ than that bag.",
+   "options": [
+    "heaviest",
+    "heavy",
+    "more heavier",
+    "heavier"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "heavier",
+    "evidence_or_rule": "We compare two bags with 'than', so we use the comparative 'heavier'.",
+    "distractor_note": "'Heaviest' compares three or more; 'more heavier' uses two comparative forms.",
+    "strategy": "When you see 'than', look for the -er comparative form."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-grammar-a-005",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "irregular-plural",
+   "band": "A",
+   "difficulty": 125,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Two ___ are swimming in the lake.",
+   "options": [
+    "children",
+    "childs",
+    "childrens",
+    "child"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "children",
+    "evidence_or_rule": "The plural of 'child' is the irregular form 'children'.",
+    "distractor_note": "'Childs' and 'childrens' are not words, and 'child' is singular.",
+    "strategy": "Remember special plurals like child-children and man-men."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-grammar-a-006",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "pronoun-object",
+   "band": "A",
+   "difficulty": 130,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "I saw Ali at school and talked to ___.",
+   "options": [
+    "he",
+    "him",
+    "his",
+    "himself"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "him",
+    "evidence_or_rule": "After the preposition 'to' we use the object pronoun 'him'.",
+    "distractor_note": "'He' is a subject pronoun, 'his' shows possession, and 'himself' is reflexive.",
+    "strategy": "After a verb or preposition, use him/them/us, not he/they/we."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-grammar-a-007",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "preposition-time",
+   "band": "A",
+   "difficulty": 135,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "The lesson starts ___ seven o'clock.",
+   "options": [
+    "in",
+    "on",
+    "at",
+    "to"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "at",
+    "evidence_or_rule": "We use 'at' with a clock time: 'at seven o'clock'.",
+    "distractor_note": "'In' is for months/years and 'on' is for days; 'to' does not fit.",
+    "strategy": "Use at + time, on + day, in + month or year."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-grammar-a-008",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "pronoun-possessive",
+   "band": "A",
+   "difficulty": 140,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "This pencil is mine. That pencil is ___.",
+   "options": [
+    "your",
+    "you",
+    "yourself",
+    "yours"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "yours",
+    "evidence_or_rule": "'Yours' is the possessive pronoun that stands alone, like 'mine'.",
+    "distractor_note": "'Your' must come before a noun; 'you' and 'yourself' do not show possession here.",
+    "strategy": "If no noun follows, use mine/yours/his, not my/your."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-grammar-a-009",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "superlative-adjective",
+   "band": "A",
+   "difficulty": 145,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Ali is the ___ student in our class.",
+   "options": [
+    "tallest",
+    "taller",
+    "tall",
+    "most tall"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "tallest",
+    "evidence_or_rule": "'The' plus 'in our class' compares Ali with everyone, so use 'tallest'.",
+    "distractor_note": "'Taller' compares only two; 'most tall' is not the correct form.",
+    "strategy": "'The' + group usually needs the -est form."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-grammar-a-010",
+   "subject": "language",
+   "skill": "grammar",
+   "subskill": "verb-tense-past-question",
+   "band": "A",
+   "difficulty": 150,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "___ you visit your uncle last week?",
+   "options": [
+    "Does",
+    "Did",
+    "Do",
+    "Doing"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Did",
+    "evidence_or_rule": "'Last week' is past time, so the question begins with 'Did'.",
+    "distractor_note": "'Do/does' are present forms and 'doing' cannot start this question.",
+    "strategy": "Match the question word to the time: last week = did."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-sentences-a-001",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "complete-sentence",
+   "band": "A",
+   "difficulty": 105,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which is a complete sentence?",
+   "options": [
+    "Running quickly in the park after school.",
+    "The boys are running in the park.",
+    "In the park after school today.",
+    "Because the boys were running fast."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The boys are running in the park.",
+    "evidence_or_rule": "A complete sentence has a subject and a verb: 'The boys are running.'",
+    "distractor_note": "The other choices have no complete subject-verb pair.",
+    "strategy": "Find the subject and the verb; both must be present."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-sentences-a-002",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "complete-sentence",
+   "band": "A",
+   "difficulty": 110,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence is complete?",
+   "options": [
+    "After the long lesson ended.",
+    "My friend and I at school.",
+    "My friend and I went home.",
+    "When we finished our homework."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "My friend and I went home.",
+    "evidence_or_rule": "'My friend and I went home' has a subject and a complete verb.",
+    "distractor_note": "The others are fragments: they leave the idea unfinished.",
+    "strategy": "Read each choice and ask: is the idea finished?"
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-sentences-a-003",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "run-on-correction",
+   "band": "A",
+   "difficulty": 115,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence is written correctly?",
+   "options": [
+    "It was raining, so we stayed inside.",
+    "It was raining we stayed inside home.",
+    "It was raining, we stayed inside home.",
+    "It was raining so, we stayed inside."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "It was raining, so we stayed inside.",
+    "evidence_or_rule": "Two complete ideas joined by 'so' need a comma before 'so'.",
+    "distractor_note": "One choice has no joining word, one has only a comma, and one puts the comma after 'so'.",
+    "strategy": "Check how the two ideas are joined: comma + so/and/but."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-sentences-a-004",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "word-order",
+   "band": "A",
+   "difficulty": 120,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence has the correct word order?",
+   "options": [
+    "Yesterday visited I my uncle.",
+    "I my uncle visited yesterday.",
+    "Visited my uncle I yesterday.",
+    "I visited my uncle yesterday."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "I visited my uncle yesterday.",
+    "evidence_or_rule": "English order is subject + verb + object: 'I visited my uncle yesterday.'",
+    "distractor_note": "The other choices put the verb or object in the wrong place.",
+    "strategy": "Look for who + did what + whom, in that order."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-sentences-a-005",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "sentence-combining",
+   "band": "A",
+   "difficulty": 125,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence best combines these two sentences? Ali was tired. He went to bed early.",
+   "options": [
+    "Ali was tired, he went to bed early.",
+    "Ali was tired, so he went to bed early.",
+    "Ali was tired so, he went bed early.",
+    "Ali tired was, so he went to bed very early."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Ali was tired, so he went to bed early.",
+    "evidence_or_rule": "'So' shows the result, with a comma before it: 'tired, so he went...'.",
+    "distractor_note": "A comma alone cannot join two sentences, and the others break word order or grammar.",
+    "strategy": "Choose the joining word that shows the right relationship."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-sentences-a-006",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "subordinating-conjunction",
+   "band": "A",
+   "difficulty": 130,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word: ___ it was cold, we wore warm coats.",
+   "options": [
+    "However",
+    "Therefore",
+    "Because",
+    "Or"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Because",
+    "evidence_or_rule": "'Because' gives the reason: it was cold, so we wore coats.",
+    "distractor_note": "'However/therefore' cannot start this reason clause, and 'or' shows a choice.",
+    "strategy": "Ask: does the first part give a reason? Then use 'because'."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-sentences-a-007",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "complete-sentence",
+   "band": "A",
+   "difficulty": 135,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence is correct?",
+   "options": [
+    "The students in my class are friendly.",
+    "The students in my class is friendly.",
+    "The students in my class be friendly.",
+    "The students in my class friendly are."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The students in my class are friendly.",
+    "evidence_or_rule": "'Students' is plural, so the verb is 'are', in normal word order.",
+    "distractor_note": "'Is/be' do not agree with 'students', and the last choice reverses the verb.",
+    "strategy": "Match the verb to the subject and keep normal word order."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-sentences-a-008",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "run-on-correction",
+   "band": "A",
+   "difficulty": 140,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence is written correctly?",
+   "options": [
+    "We finished lunch after that we went to class.",
+    "We finished lunch, we then went to class.",
+    "We finished lunch we, went to class after.",
+    "We finished lunch, and then we went to class."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "We finished lunch, and then we went to class.",
+    "evidence_or_rule": "Two complete ideas can be joined with a comma plus 'and'.",
+    "distractor_note": "The others join two sentences with no word, only a comma, or a misplaced comma.",
+    "strategy": "Two full ideas need a joining word like 'and' or a period."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-sentences-a-009",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "fragment-identification",
+   "band": "A",
+   "difficulty": 145,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which group of words is NOT a complete sentence?",
+   "options": [
+    "The teacher opened the book.",
+    "After the teacher opened the book.",
+    "The students listened very carefully today.",
+    "Everyone answered the teacher's question."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "After the teacher opened the book.",
+    "evidence_or_rule": "'After the teacher opened the book' leaves us waiting: after that, what happened?",
+    "distractor_note": "The other three each have a subject, a verb, and a finished idea.",
+    "strategy": "Words like 'after' and 'because' at the start often make a fragment."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-sentences-a-010",
+   "subject": "language",
+   "skill": "sentences",
+   "subskill": "parallel-structure",
+   "band": "A",
+   "difficulty": 150,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence is correct?",
+   "options": [
+    "He plays soccer good and runs fast.",
+    "He plays soccer well and run fast.",
+    "He plays soccer well and runs fast.",
+    "He play soccer well and runs fast."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "He plays soccer well and runs fast.",
+    "evidence_or_rule": "Both verbs agree with 'he' (plays, runs) and 'well' describes how he plays.",
+    "distractor_note": "'Good' cannot describe the verb here, and 'run/play' do not agree with 'he'.",
+    "strategy": "Check both verbs in the sentence, not just the first one."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-punctuation-a-001",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "end-punctuation",
+   "band": "A",
+   "difficulty": 105,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence is punctuated correctly?",
+   "options": [
+    "What time does the lesson start.",
+    "What time does the lesson start,",
+    "What time does the lesson start?",
+    "What time, does the lesson start?"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "What time does the lesson start?",
+    "evidence_or_rule": "It asks a question, so it ends with a question mark and needs no comma.",
+    "distractor_note": "A period or comma cannot end a question, and the last comma is misplaced.",
+    "strategy": "Decide first: is it asking, telling, or showing strong feeling?"
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-punctuation-a-002",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "comma-series",
+   "band": "A",
+   "difficulty": 110,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence is punctuated correctly?",
+   "options": [
+    "We bought apples oranges and bananas.",
+    "We bought apples, oranges and, bananas.",
+    "We bought, apples oranges, and bananas.",
+    "We bought apples, oranges, and bananas."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "We bought apples, oranges, and bananas.",
+    "evidence_or_rule": "Commas separate the items in a list: apples, oranges, and bananas.",
+    "distractor_note": "The other choices miss commas or put them in the wrong places.",
+    "strategy": "In a list of three or more, put a comma between each item."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-punctuation-a-003",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "apostrophe-contraction",
+   "band": "A",
+   "difficulty": 115,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence is punctuated correctly?",
+   "options": [
+    "I don't have my book today.",
+    "I dont have my book today.",
+    "I do'nt have my book today.",
+    "I dont' have my book today."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "I don't have my book today.",
+    "evidence_or_rule": "In 'don't', the apostrophe replaces the missing letter 'o' in 'do not'.",
+    "distractor_note": "The apostrophe must sit where the letter was removed.",
+    "strategy": "Say the two full words and find which letter is missing."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-punctuation-a-004",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "capitalization-proper-noun",
+   "band": "A",
+   "difficulty": 120,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence is punctuated correctly?",
+   "options": [
+    "We live in riyadh, a big city.",
+    "We live in Riyadh, a big city.",
+    "We live in Riyadh, a Big city.",
+    "we live in Riyadh, a big city."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "We live in Riyadh, a big city.",
+    "evidence_or_rule": "City names and the first word of a sentence begin with capital letters.",
+    "distractor_note": "'Riyadh' and 'We' need capitals; 'big' is not a name, so it stays small.",
+    "strategy": "Capitalize names of places and the first word only."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-punctuation-a-005",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "apostrophe-possessive",
+   "band": "A",
+   "difficulty": 125,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence is punctuated correctly?",
+   "options": [
+    "This is Alis bag on the desk.",
+    "This is Alis' bag on the desk.",
+    "This is Ali's bag on the desk.",
+    "This is Ali bag's on the desk."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "This is Ali's bag on the desk.",
+    "evidence_or_rule": "The bag belongs to Ali, so we write 'Ali's' with apostrophe + s.",
+    "distractor_note": "The apostrophe goes after the owner's name, before the thing owned.",
+    "strategy": "Ask: who owns it? Put 's right after that name."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-punctuation-a-006",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "comma-date",
+   "band": "A",
+   "difficulty": 130,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence is punctuated correctly?",
+   "options": [
+    "We will travel on June 5 2027.",
+    "We will travel on June, 5, 2027.",
+    "We will travel on June 5 2027,.",
+    "We will travel on June 5, 2027."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "We will travel on June 5, 2027.",
+    "evidence_or_rule": "A comma separates the day from the year: June 5, 2027.",
+    "distractor_note": "No comma goes after the month, and the day and year must be separated.",
+    "strategy": "Write month + day, then a comma, then the year."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-punctuation-a-007",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "capitalization-days",
+   "band": "A",
+   "difficulty": 135,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence is punctuated correctly?",
+   "options": [
+    "On Monday, I play soccer with Ali.",
+    "On monday, I play soccer with Ali.",
+    "On Monday, i play soccer with Ali.",
+    "On Monday, I play soccer with ali."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "On Monday, I play soccer with Ali.",
+    "evidence_or_rule": "Days, the word 'I', and names of people all begin with capital letters.",
+    "distractor_note": "'Monday', 'I', and 'Ali' each need a capital letter.",
+    "strategy": "Check days, names, and 'I' for capital letters."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-punctuation-a-008",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "comma-city-country",
+   "band": "A",
+   "difficulty": 140,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence is punctuated correctly?",
+   "options": [
+    "His family lives in Cairo Egypt.",
+    "His family lives in Cairo, Egypt.",
+    "His family lives in Cairo Egypt,.",
+    "His family lives in Cairo, Egypt?"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "His family lives in Cairo, Egypt.",
+    "evidence_or_rule": "A comma separates a city from its country: Cairo, Egypt.",
+    "distractor_note": "The sentence is a statement, so it ends with a period, not a question mark.",
+    "strategy": "City, then comma, then country."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-punctuation-a-009",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "apostrophe-plural-possessive",
+   "band": "A",
+   "difficulty": 145,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence shows that the toys belong to more than one boy?",
+   "options": [
+    "The boy toys are in the box.",
+    "The boy's toys are in the box.",
+    "The boys' toys are in the box.",
+    "The boys toys' are in the box."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The boys' toys are in the box.",
+    "evidence_or_rule": "For more than one boy, write 'boys' and add only an apostrophe: boys'.",
+    "distractor_note": "'Boy's' means one boy; the apostrophe must follow the plural 'boys'.",
+    "strategy": "First make the plural (boys), then add the apostrophe."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-punctuation-a-010",
+   "subject": "language",
+   "skill": "mechanics-punctuation",
+   "subskill": "quotation-marks",
+   "band": "A",
+   "difficulty": 150,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence is punctuated correctly?",
+   "options": [
+    "Ali said, I am ready for class today.",
+    "Ali said \"I am ready today\".",
+    "Ali said, \"I am ready today\"",
+    "Ali said, \"I am ready today.\""
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Ali said, \"I am ready today.\"",
+    "evidence_or_rule": "Exact words go inside quotation marks, with the period inside: \"I am ready.\"",
+    "distractor_note": "Spoken words need quotation marks, and the end mark goes inside them.",
+    "strategy": "Put quotation marks around the exact words spoken."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-spelling-a-001",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "spelling-common-word",
+   "band": "A",
+   "difficulty": 105,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which word is spelled correctly?",
+   "options": [
+    "freind",
+    "frend",
+    "friende",
+    "friend"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "friend",
+    "evidence_or_rule": "The correct spelling is f-r-i-e-n-d: 'friend'.",
+    "distractor_note": "The other choices reverse or drop letters.",
+    "strategy": "Remember: 'i' before 'e' in friend."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-spelling-a-002",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "spelling-common-word",
+   "band": "A",
+   "difficulty": 110,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which word is spelled correctly?",
+   "options": [
+    "school",
+    "scool",
+    "shcool",
+    "schoole"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "school",
+    "evidence_or_rule": "The correct spelling is s-c-h-o-o-l: 'school'.",
+    "distractor_note": "The other choices drop, reverse, or add letters.",
+    "strategy": "Say the letters slowly: s-c-h, then double o."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-spelling-a-003",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "confused-their-there",
+   "band": "A",
+   "difficulty": 115,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word: The boys put ___ books on the desk.",
+   "options": [
+    "there",
+    "their",
+    "they're",
+    "thier"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "their",
+    "evidence_or_rule": "'Their' shows that the books belong to the boys.",
+    "distractor_note": "'There' shows a place and 'they're' means 'they are'.",
+    "strategy": "If it shows owning, use 'their'."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-spelling-a-004",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "confused-to-too",
+   "band": "A",
+   "difficulty": 120,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word: I want to come ___.",
+   "options": [
+    "to",
+    "two",
+    "too",
+    "tow"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "too",
+    "evidence_or_rule": "'Too' means 'also': I want to come too.",
+    "distractor_note": "'To' shows direction, 'two' is a number, and 'tow' means to pull.",
+    "strategy": "'Too' meaning 'also' has an extra o, like 'also' has extra meaning."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-spelling-a-005",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "spelling-common-word",
+   "band": "A",
+   "difficulty": 125,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which word is spelled correctly?",
+   "options": [
+    "beautifull",
+    "beutiful",
+    "beautful",
+    "beautiful"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "beautiful",
+    "evidence_or_rule": "The correct spelling is b-e-a-u-t-i-f-u-l: 'beautiful'.",
+    "distractor_note": "The other choices drop letters or double the final l.",
+    "strategy": "Break it into parts: beau-ti-ful."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-spelling-a-006",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "spelling-common-word",
+   "band": "A",
+   "difficulty": 130,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which word is spelled correctly?",
+   "options": [
+    "tomorrow",
+    "tomorow",
+    "tommorrow",
+    "tommorow"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "tomorrow",
+    "evidence_or_rule": "The correct spelling is t-o-m-o-r-r-o-w: 'tomorrow', with double r.",
+    "distractor_note": "Only the double r is correct; the m is single.",
+    "strategy": "Remember: one m, double r in tomorrow."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-spelling-a-007",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "confused-your-youre",
+   "band": "A",
+   "difficulty": 135,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word: ___ book is on the table.",
+   "options": [
+    "You're",
+    "Your",
+    "Yore",
+    "Your'e"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Your",
+    "evidence_or_rule": "'Your' shows the book belongs to you.",
+    "distractor_note": "'You're' means 'you are', which does not fit before 'book'.",
+    "strategy": "If a noun follows, use 'your', not 'you're'."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-spelling-a-008",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "confused-their-there",
+   "band": "A",
+   "difficulty": 140,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Choose the correct word: Put the box over ___, please.",
+   "options": [
+    "their",
+    "they're",
+    "there",
+    "thare"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "there",
+    "evidence_or_rule": "'There' shows a place: over there.",
+    "distractor_note": "'Their' shows owning and 'they're' means 'they are'.",
+    "strategy": "If it answers 'where?', use 'there'."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-spelling-a-009",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "spelling-common-word",
+   "band": "A",
+   "difficulty": 145,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which word is spelled correctly?",
+   "options": [
+    "happpy",
+    "hapy",
+    "happie",
+    "happy"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "happy",
+    "evidence_or_rule": "The correct spelling is h-a-p-p-y: 'happy', with double p.",
+    "distractor_note": "The other choices drop the double p or change the ending.",
+    "strategy": "Happy has a double p in the middle."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-mechanics-spelling-a-010",
+   "subject": "language",
+   "skill": "mechanics-spelling",
+   "subskill": "spelling-common-word",
+   "band": "A",
+   "difficulty": 150,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which word is spelled correctly?",
+   "options": [
+    "different",
+    "diffrent",
+    "diferent",
+    "differant"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "different",
+    "evidence_or_rule": "The correct spelling is d-i-f-f-e-r-e-n-t: 'different', with double f.",
+    "distractor_note": "The other choices drop letters or use the wrong vowel.",
+    "strategy": "Break it into parts: dif-fer-ent."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-revision-a-001",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "revision-redundancy",
+   "band": "A",
+   "difficulty": 105,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Original: \"Ali ran quickly fast to class.\" Which revision best improves the sentence?",
+   "options": [
+    "Ali ran quickly to class.",
+    "Ali ran quick to class.",
+    "Ali ran quickly fast to his class.",
+    "Ali quickly fast ran to his class."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Ali ran quickly to class.",
+    "evidence_or_rule": "'Quickly' and 'fast' mean the same thing, so keep only one: 'ran quickly'.",
+    "distractor_note": "'Quick' cannot describe the verb, and the others keep both repeated words.",
+    "strategy": "Cross out words that repeat the same meaning."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-revision-a-002",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "revision-clarity",
+   "band": "A",
+   "difficulty": 110,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Original: \"The bag is heavy. The bag is black.\" Which revision best improves the sentence?",
+   "options": [
+    "The bag heavy and black is.",
+    "The bag is heavy, the bag is black.",
+    "The heavy bag is black in color.",
+    "Heavy black bag the is here now."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The heavy bag is black in color.",
+    "evidence_or_rule": "It joins the two short sentences into one clear sentence without repeating \"the bag is.\"",
+    "distractor_note": "Two choices break word order, and one repeats \"the bag is\" instead of joining the ideas.",
+    "strategy": "Join short sentences by moving describing words next to the noun."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-revision-a-003",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "revision-precise-words",
+   "band": "A",
+   "difficulty": 115,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Original: \"The soup was good.\" Which revision gives the clearest detail?",
+   "options": [
+    "The food was very, very good.",
+    "The soup was hot and tasty.",
+    "The food was good and good.",
+    "The food was really good thing."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The soup was hot and tasty.",
+    "evidence_or_rule": "'Hot and tasty' tells the reader exactly what was good about the soup.",
+    "distractor_note": "Repeating 'very' or 'good' adds no new detail.",
+    "strategy": "Replace vague words like 'good' with exact details."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-revision-a-004",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "revision-combining",
+   "band": "A",
+   "difficulty": 120,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Original: \"The park is big. The park is clean.\" Which revision best combines the sentences?",
+   "options": [
+    "The park is big, the park is clean.",
+    "The park big and clean is.",
+    "The park is big and is clean park.",
+    "The park is big and clean."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The park is big and clean.",
+    "evidence_or_rule": "Join the two describing words with 'and' and say 'the park' once.",
+    "distractor_note": "A comma alone cannot join the sentences, and the others break word order.",
+    "strategy": "When sentences repeat words, say them once and join with 'and'."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-revision-a-005",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "revision-redundancy",
+   "band": "A",
+   "difficulty": 125,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Original: \"He got a free gift from his uncle.\" Which revision best improves the sentence?",
+   "options": [
+    "He got a gift from his uncle.",
+    "He got gift from uncle.",
+    "He got a free gift from his uncle yesterday.",
+    "He got a gift free from his uncle."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "He got a gift from his uncle.",
+    "evidence_or_rule": "A gift is always free, so the word 'free' repeats the meaning and can go.",
+    "distractor_note": "One choice drops needed small words, and the others keep 'free'.",
+    "strategy": "Look for a word whose meaning is already in another word."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-revision-a-006",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "revision-clarity",
+   "band": "A",
+   "difficulty": 130,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Original: \"He was very happy because he won the game, and he was happy.\" Which revision best improves the sentence?",
+   "options": [
+    "He was very happy because he won the game, and happy he was.",
+    "Because he won the game happy, he was very.",
+    "He was very happy because he won the game.",
+    "Happy he was because won he the game."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "He was very happy because he won the game.",
+    "evidence_or_rule": "It removes the repeated idea \"he was happy\" and keeps the reason.",
+    "distractor_note": "The other choices keep the repetition or break word order.",
+    "strategy": "Say each idea once, clearly."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-revision-a-007",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "revision-combining",
+   "band": "A",
+   "difficulty": 135,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Original: \"It was cold. We wore coats.\" Which revision best combines the sentences?",
+   "options": [
+    "It was very cold, we wore warm coats.",
+    "It was cold, so we wore warm coats.",
+    "It was cold so wore coats we.",
+    "Cold it was, so coats we wore."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "It was cold, so we wore warm coats.",
+    "evidence_or_rule": "'So' shows the result of the cold weather, joined with a comma.",
+    "distractor_note": "A comma alone cannot join two sentences, and the others break word order.",
+    "strategy": "Use 'so' when the second sentence is the result."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-revision-a-008",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "revision-precise-words",
+   "band": "A",
+   "difficulty": 140,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Original: \"He ran quickly to the nearby store.\" Which revision best improves the sentence?",
+   "options": [
+    "He ran quickly to the nearby store today.",
+    "He ran store quick.",
+    "He went to the nearby store in a quick running way.",
+    "He ran to the nearby store."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "He ran to the nearby store.",
+    "evidence_or_rule": "\"Ran\" already means moved quickly, so \"quickly\" is not needed.",
+    "distractor_note": "The other choices keep extra words or break the grammar.",
+    "strategy": "Cut words that repeat an idea already in the verb."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-revision-a-009",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "revision-clarity",
+   "band": "A",
+   "difficulty": 145,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Original: \"The ball was kicked by Ali.\" Which revision is clearest and most direct?",
+   "options": [
+    "Ali kicked the ball.",
+    "Ali kick ball.",
+    "The ball was kicked by Ali yesterday.",
+    "The ball was kicked by Ali in the yard."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Ali kicked the ball.",
+    "evidence_or_rule": "Putting Ali first shows who did the action: 'Ali kicked the ball.'",
+    "distractor_note": "'Kick' does not agree with Ali, and the others keep the weaker order.",
+    "strategy": "Start with the person who does the action."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-revision-a-010",
+   "subject": "language",
+   "skill": "writing-revision",
+   "subskill": "revision-redundancy",
+   "band": "A",
+   "difficulty": 150,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Original: \"In my opinion, I think the book is fun.\" Which revision best improves the sentence?",
+   "options": [
+    "In my opinion, I think book is fun.",
+    "I think book fun is.",
+    "I think the book is fun.",
+    "In my opinion, the book is fun I think."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "I think the book is fun.",
+    "evidence_or_rule": "'In my opinion' and 'I think' mean the same thing, so keep only one.",
+    "distractor_note": "The other choices keep both phrases or break the grammar.",
+    "strategy": "If two phrases say the same thing, keep the shorter one."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-organisation-a-001",
+   "subject": "language",
+   "skill": "writing-organization",
+   "subskill": "organization-opening",
+   "band": "A",
+   "difficulty": 105,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "A student is writing a paragraph about soccer practice. Which sentence would best come FIRST?",
+   "options": [
+    "For example, we run and kick the ball.",
+    "Soccer practice helps our team get better.",
+    "In conclusion, practice is good for us.",
+    "That is why I bring my soccer shoes every day."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Soccer practice helps our team get better.",
+    "evidence_or_rule": "A paragraph opens with its main idea: practice helps the team get better.",
+    "distractor_note": "An example, a conclusion, and a 'that is why' sentence all come later.",
+    "strategy": "The first sentence should tell the main idea of the paragraph."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-organisation-a-002",
+   "subject": "language",
+   "skill": "writing-organization",
+   "subskill": "organization-conclusion",
+   "band": "A",
+   "difficulty": 110,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "A student is writing a paragraph about reading every day. Which sentence would best come LAST?",
+   "options": [
+    "First, choose a book you like.",
+    "For example, I read short stories about animals and farms.",
+    "Reading every day helps you learn new words.",
+    "In conclusion, reading every day is a great habit."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "In conclusion, reading every day is a great habit.",
+    "evidence_or_rule": "'In conclusion' signals the final sentence, which restates the main idea.",
+    "distractor_note": "'First' and 'for example' belong earlier, and the main idea opens the paragraph.",
+    "strategy": "Look for closing words like 'in conclusion' for the last sentence."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-organisation-a-003",
+   "subject": "language",
+   "skill": "writing-organization",
+   "subskill": "organization-transition",
+   "band": "A",
+   "difficulty": 115,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Choose the word that best completes the steps: First, wash your hands. ___, eat your lunch.",
+   "options": [
+    "Then",
+    "Because",
+    "But",
+    "However"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Then",
+    "evidence_or_rule": "'Then' shows the next step in order after 'first'.",
+    "distractor_note": "'Because' gives a reason and 'but/however' show contrast, not order.",
+    "strategy": "For steps in order, use first, then, next, finally."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-organisation-a-004",
+   "subject": "language",
+   "skill": "writing-organization",
+   "subskill": "organization-order",
+   "band": "A",
+   "difficulty": 120,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which order makes a clear paragraph? (1) He rode the bus to school. (2) He waited at the bus stop. (3) The bus arrived.",
+   "options": [
+    "1-2-3",
+    "3-2-1",
+    "2-3-1",
+    "2-1-3"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "2-3-1",
+    "evidence_or_rule": "He waited first, then the bus arrived, then he rode it to school: 2-3-1.",
+    "distractor_note": "He cannot ride the bus before it arrives.",
+    "strategy": "Put events in the order they happen in real life."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-organisation-a-005",
+   "subject": "language",
+   "skill": "writing-organization",
+   "subskill": "organization-supporting-detail",
+   "band": "A",
+   "difficulty": 125,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Main idea: Our school garden has many plants. Which sentence best supports this idea?",
+   "options": [
+    "I like playing soccer with my friends after school.",
+    "We grow tomatoes, beans, and mint there.",
+    "The library is quiet and clean.",
+    "My bag is blue and black."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "We grow tomatoes, beans, and mint there.",
+    "evidence_or_rule": "Naming the plants they grow gives detail that supports the main idea.",
+    "distractor_note": "Soccer, the library, and a bag do not support the idea about the garden.",
+    "strategy": "A supporting sentence must be about the main idea."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-organisation-a-006",
+   "subject": "language",
+   "skill": "writing-organization",
+   "subskill": "organization-transition",
+   "band": "A",
+   "difficulty": 130,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Choose the word that best completes the sentences: The test was hard. ___, Ali did very well.",
+   "options": [
+    "For example",
+    "First",
+    "Because",
+    "However"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "However",
+    "evidence_or_rule": "'However' shows contrast: the test was hard, but Ali still did well.",
+    "distractor_note": "'For example' and 'first' do not fit, and 'because' would need a reason clause.",
+    "strategy": "When the second idea is surprising, use 'however'."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-organisation-a-007",
+   "subject": "language",
+   "skill": "writing-organization",
+   "subskill": "organization-opening",
+   "band": "A",
+   "difficulty": 135,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "A student is writing a paragraph about how to make a sandwich. Which sentence would best come FIRST?",
+   "options": [
+    "Making a simple sandwich is easy.",
+    "Then put the cheese on the bread.",
+    "Finally, eat your sandwich.",
+    "For example, use fresh bread."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Making a simple sandwich is easy.",
+    "evidence_or_rule": "The opening sentence introduces the topic: making a sandwich.",
+    "distractor_note": "'Then' and 'finally' are later steps, and an example comes after the main idea.",
+    "strategy": "Introduce the topic before giving steps or examples."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-organisation-a-008",
+   "subject": "language",
+   "skill": "writing-organization",
+   "subskill": "organization-conclusion",
+   "band": "A",
+   "difficulty": 140,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Which sentence would best come LAST in a paragraph about planting a seed?",
+   "options": [
+    "First, put the seed in the soil.",
+    "Next, give the seed some water.",
+    "Soon, a small green plant will grow.",
+    "Planting a small seed is easy and fun to do."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Soon, a small green plant will grow.",
+    "evidence_or_rule": "The plant growing is the final result, after planting and watering.",
+    "distractor_note": "'First' and 'next' are early steps, and the last choice is an opening idea.",
+    "strategy": "The last sentence often shows the result."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-organisation-a-009",
+   "subject": "language",
+   "skill": "writing-organization",
+   "subskill": "organization-title",
+   "band": "A",
+   "difficulty": 145,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Read the paragraph: Bees visit flowers. They carry pollen. This helps plants make seeds. Which title best fits?",
+   "options": [
+    "How to Ride a Bus",
+    "How Bees Help Plants",
+    "My Favorite School Day",
+    "Games to Play Outside"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "How Bees Help Plants",
+    "evidence_or_rule": "The paragraph is about how bees help plants make seeds.",
+    "distractor_note": "The other titles are about topics not in the paragraph.",
+    "strategy": "Choose the title that covers the whole paragraph."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-l-writing-organisation-a-010",
+   "subject": "language",
+   "skill": "writing-organization",
+   "subskill": "organization-transition",
+   "band": "A",
+   "difficulty": 150,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Choose the words that best complete the sentences: Ali studied hard. ___, he passed the test.",
+   "options": [
+    "However",
+    "For example",
+    "First",
+    "As a result"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "As a result",
+    "evidence_or_rule": "'As a result' shows that passing was the result of studying hard.",
+    "distractor_note": "'However' shows contrast and 'for example/first' do not fit the logic.",
+    "strategy": "When one thing causes another, use 'as a result'."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  }
+ ]
+}

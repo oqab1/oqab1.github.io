@@ -27,7 +27,17 @@
    "parallel_group": "writing-organisation-b-001-pg",
    "cultural_checked": true,
    "version": 2,
-   "status": "published"
+   "status": "published",
+   "difficulty": 180,
+   "skill_code": "writing-organisation",
+   "tag_subskill": "concluding-sentence",
+   "micro_skill_link": "transitions-cohesion",
+   "error_patterns": {
+    "A": "detail-not-main-idea",
+    "B": "off-topic",
+    "D": "new-idea-added"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-organisation-b-002",
@@ -54,7 +64,17 @@
    "parallel_group": "writing-organisation-b-002-pg",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 160,
+   "skill_code": "writing-organisation",
+   "tag_subskill": "irrelevant-sentence",
+   "micro_skill_link": "transitions-cohesion",
+   "error_patterns": {
+    "B": "structure-misread",
+    "C": "structure-misread",
+    "D": "sequence-error"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-organisation-c-001",
@@ -81,7 +101,17 @@
    "parallel_group": "writing-organisation-c-001-pg",
    "cultural_checked": true,
    "version": 2,
-   "status": "published"
+   "status": "published",
+   "difficulty": 220,
+   "skill_code": "writing-organisation",
+   "tag_subskill": "cohesion-order",
+   "micro_skill_link": "transitions-cohesion",
+   "error_patterns": {
+    "A": "sequence-error",
+    "B": "sequence-error",
+    "C": "sequence-error"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-organisation-c-002",
@@ -108,7 +138,17 @@
    "parallel_group": "writing-organisation-c-002-pg",
    "cultural_checked": true,
    "version": 2,
-   "status": "published"
+   "status": "published",
+   "difficulty": 235,
+   "skill_code": "writing-organisation",
+   "tag_subskill": "transitions",
+   "micro_skill_link": "transitions-cohesion",
+   "error_patterns": {
+    "A": "transition-mismatch",
+    "C": "transition-mismatch",
+    "D": "transition-mismatch"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-organisation-b-003",
@@ -135,7 +175,17 @@
    "parallel_group": "writing-organisation-b-003-pg",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 175,
+   "skill_code": "writing-organisation",
+   "tag_subskill": "topic-sentence",
+   "micro_skill_link": "transitions-cohesion",
+   "error_patterns": {
+    "A": "detail-not-main-idea",
+    "C": "too-narrow",
+    "D": "off-topic"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-organisation-b-004",
@@ -162,7 +212,17 @@
    "parallel_group": "writing-organisation-b-004-pg",
    "cultural_checked": true,
    "version": 2,
-   "status": "published"
+   "status": "published",
+   "difficulty": 190,
+   "skill_code": "writing-organisation",
+   "tag_subskill": "topic-sentence",
+   "micro_skill_link": "transitions-cohesion",
+   "error_patterns": {
+    "A": "too-narrow",
+    "B": "detail-not-main-idea",
+    "C": "off-topic"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-organisation-c-003",
@@ -189,7 +249,17 @@
    "parallel_group": "writing-organisation-c-003-pg",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 205,
+   "skill_code": "writing-organisation",
+   "tag_subskill": "relevant-evidence",
+   "micro_skill_link": "transitions-cohesion",
+   "error_patterns": {
+    "B": "evidence-mismatch",
+    "C": "too-broad",
+    "D": "evidence-mismatch"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-revision-b-001",
@@ -216,7 +286,17 @@
    "parallel_group": "writing-revision-b-001-pg",
    "cultural_checked": true,
    "version": 2,
-   "status": "published"
+   "status": "published",
+   "difficulty": 185,
+   "skill_code": "writing-revision",
+   "tag_subskill": "precise-language",
+   "micro_skill_link": "revise-clarity-concision",
+   "error_patterns": {
+    "A": "context-clue-ignored",
+    "B": "context-clue-ignored",
+    "D": "context-clue-ignored"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-organisation-b-005",
@@ -243,7 +323,17 @@
    "parallel_group": "writing-organisation-b-005-pg",
    "cultural_checked": true,
    "version": 2,
-   "status": "published"
+   "status": "published",
+   "difficulty": 195,
+   "skill_code": "writing-organisation",
+   "tag_subskill": "irrelevant-sentence",
+   "micro_skill_link": "transitions-cohesion",
+   "error_patterns": {
+    "B": "structure-misread",
+    "C": "structure-misread",
+    "D": "structure-misread"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-organisation-c-004",
@@ -270,7 +360,17 @@
    "parallel_group": "writing-organisation-c-004-pg",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 220,
+   "skill_code": "writing-organisation",
+   "tag_subskill": "transitions-contrast",
+   "micro_skill_link": "transitions-cohesion",
+   "error_patterns": {
+    "A": "transition-mismatch",
+    "B": "transition-mismatch",
+    "D": "transition-mismatch"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-revision-b-002",
@@ -297,7 +397,17 @@
    "parallel_group": "writing-revision-b-002-pg",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 175,
+   "skill_code": "writing-revision",
+   "tag_subskill": "concision",
+   "micro_skill_link": "revise-clarity-concision",
+   "error_patterns": {
+    "A": "wordy-revision",
+    "C": "wordy-revision",
+    "D": "wordy-revision"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-organisation-b-006",
@@ -324,7 +434,17 @@
    "parallel_group": "writing-organisation-b-006-pg",
    "cultural_checked": true,
    "version": 2,
-   "status": "published"
+   "status": "published",
+   "difficulty": 180,
+   "skill_code": "writing-organisation",
+   "tag_subskill": "transitions-contrast",
+   "micro_skill_link": "transitions-cohesion",
+   "error_patterns": {
+    "A": "transition-mismatch",
+    "B": "transition-mismatch",
+    "C": "transition-mismatch"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-revision-b-003",
@@ -351,7 +471,17 @@
    "parallel_group": "writing-revision-b-003-pg",
    "cultural_checked": true,
    "version": 2,
-   "status": "published"
+   "status": "published",
+   "difficulty": 190,
+   "skill_code": "writing-revision",
+   "tag_subskill": "sentence-combining",
+   "micro_skill_link": "revise-clarity-concision",
+   "error_patterns": {
+    "A": "unsupported-inference",
+    "B": "unsupported-inference",
+    "C": "transition-mismatch"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-organisation-c-005",
@@ -378,7 +508,17 @@
    "parallel_group": "writing-organisation-c-005-pg",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 200,
+   "skill_code": "writing-organisation",
+   "tag_subskill": "irrelevant-sentence",
+   "micro_skill_link": "transitions-cohesion",
+   "error_patterns": {
+    "A": "structure-misread",
+    "C": "structure-misread",
+    "D": "structure-misread"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-organisation-b-007",
@@ -405,7 +545,17 @@
    "parallel_group": "writing-organisation-b-007-pg",
    "cultural_checked": true,
    "version": 2,
-   "status": "published"
+   "status": "published",
+   "difficulty": 185,
+   "skill_code": "writing-organisation",
+   "tag_subskill": "transitions",
+   "micro_skill_link": "transitions-cohesion",
+   "error_patterns": {
+    "A": "transition-mismatch",
+    "B": "transition-mismatch",
+    "D": "transition-mismatch"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-organisation-c-006",
@@ -432,7 +582,17 @@
    "parallel_group": "writing-organisation-c-006-pg",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 210,
+   "skill_code": "writing-organisation",
+   "tag_subskill": "concluding-sentence",
+   "micro_skill_link": "transitions-cohesion",
+   "error_patterns": {
+    "B": "detail-not-main-idea",
+    "C": "too-broad",
+    "D": "new-idea-added"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-organisation-c-007",
@@ -459,7 +619,17 @@
    "parallel_group": "writing-organisation-c-007-pg",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 230,
+   "skill_code": "writing-organisation",
+   "tag_subskill": "topic-sentence",
+   "micro_skill_link": "transitions-cohesion",
+   "error_patterns": {
+    "A": "structure-misread",
+    "B": "too-narrow",
+    "D": "off-topic"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-organisation-b-008",
@@ -486,7 +656,17 @@
    "parallel_group": "writing-organisation-b-008-pg",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 185,
+   "skill_code": "writing-organisation",
+   "tag_subskill": "relevant-evidence",
+   "micro_skill_link": "transitions-cohesion",
+   "error_patterns": {
+    "A": "evidence-mismatch",
+    "B": "off-topic",
+    "C": "evidence-mismatch"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-organisation-c-008",
@@ -513,7 +693,17 @@
    "parallel_group": "writing-organisation-c-008-pg",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 215,
+   "skill_code": "writing-organisation",
+   "tag_subskill": "transitions-cause",
+   "micro_skill_link": "transitions-cohesion",
+   "error_patterns": {
+    "A": "transition-mismatch",
+    "C": "transition-mismatch",
+    "D": "transition-mismatch"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-revision-c-001",
@@ -540,7 +730,17 @@
    "parallel_group": "writing-revision-c-001-pg",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 220,
+   "skill_code": "writing-revision",
+   "tag_subskill": "clarity",
+   "micro_skill_link": "revise-clarity-concision",
+   "error_patterns": {
+    "B": "modifier-error",
+    "C": "modifier-error",
+    "D": "modifier-error"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-revision-c-002",
@@ -567,7 +767,17 @@
    "parallel_group": "writing-revision-c-002-pg",
    "cultural_checked": true,
    "version": 2,
-   "status": "published"
+   "status": "published",
+   "difficulty": 215,
+   "skill_code": "writing-revision",
+   "tag_subskill": "precise-language",
+   "micro_skill_link": "revise-clarity-concision",
+   "error_patterns": {
+    "B": "opposite-meaning",
+    "C": "context-clue-ignored",
+    "D": "context-clue-ignored"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-revision-b-004",
@@ -594,7 +804,17 @@
    "parallel_group": "writing-revision-b-004-pg",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 185,
+   "skill_code": "writing-revision",
+   "tag_subskill": "clarity",
+   "micro_skill_link": "revise-clarity-concision",
+   "error_patterns": {
+    "A": "other:hidden-actor",
+    "C": "modifier-error",
+    "D": "modifier-error"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-organisation-c-009",
@@ -621,7 +841,17 @@
    "parallel_group": "writing-organisation-c-009-pg",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 225,
+   "skill_code": "writing-organisation",
+   "tag_subskill": "relevant-evidence",
+   "micro_skill_link": "transitions-cohesion",
+   "error_patterns": {
+    "A": "too-broad",
+    "B": "evidence-mismatch",
+    "C": "off-topic"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-revision-b-005",
@@ -648,7 +878,17 @@
    "parallel_group": "writing-revision-b-005-pg",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 160,
+   "skill_code": "writing-revision",
+   "tag_subskill": "concision",
+   "micro_skill_link": "revise-clarity-concision",
+   "error_patterns": {
+    "A": "wordy-revision",
+    "B": "wordy-revision",
+    "D": "wordy-revision"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-revision-c-003",
@@ -675,7 +915,17 @@
    "parallel_group": "writing-revision-c-003-pg",
    "cultural_checked": true,
    "version": 2,
-   "status": "published"
+   "status": "published",
+   "difficulty": 225,
+   "skill_code": "writing-revision",
+   "tag_subskill": "precise-language",
+   "micro_skill_link": "revise-clarity-concision",
+   "error_patterns": {
+    "A": "opposite-meaning",
+    "B": "context-clue-ignored",
+    "C": "weak-verb"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-revision-c-004",
@@ -702,7 +952,17 @@
    "parallel_group": "writing-revision-c-004-pg",
    "cultural_checked": true,
    "version": 2,
-   "status": "published"
+   "status": "published",
+   "difficulty": 230,
+   "skill_code": "writing-revision",
+   "tag_subskill": "concision",
+   "micro_skill_link": "revise-clarity-concision",
+   "error_patterns": {
+    "A": "wordy-revision",
+    "B": "other:detail-dropped",
+    "D": "wordy-revision"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-organisation-b-009",
@@ -729,7 +989,17 @@
    "parallel_group": "writing-organisation-b-009-pg",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 170,
+   "skill_code": "writing-organisation",
+   "tag_subskill": "transitions-example",
+   "micro_skill_link": "transitions-cohesion",
+   "error_patterns": {
+    "B": "transition-mismatch",
+    "C": "transition-mismatch",
+    "D": "transition-mismatch"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-revision-b-006",
@@ -756,7 +1026,17 @@
    "parallel_group": "writing-revision-b-006-pg",
    "cultural_checked": true,
    "version": 2,
-   "status": "published"
+   "status": "published",
+   "difficulty": 190,
+   "skill_code": "writing-revision",
+   "tag_subskill": "clarity",
+   "micro_skill_link": "revise-clarity-concision",
+   "error_patterns": {
+    "A": "pronoun-antecedent",
+    "C": "pronoun-antecedent",
+    "D": "pronoun-antecedent"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-revision-c-005",
@@ -783,7 +1063,17 @@
    "parallel_group": "writing-revision-c-005-pg",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 210,
+   "skill_code": "writing-revision",
+   "tag_subskill": "sentence-combining",
+   "micro_skill_link": "revise-clarity-concision",
+   "error_patterns": {
+    "A": "transition-mismatch",
+    "C": "unsupported-inference",
+    "D": "unsupported-inference"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-organisation-b-010",
@@ -810,7 +1100,17 @@
    "parallel_group": "writing-organisation-b-010-pg",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 165,
+   "skill_code": "writing-organisation",
+   "tag_subskill": "transitions-sequence",
+   "micro_skill_link": "transitions-cohesion",
+   "error_patterns": {
+    "B": "transition-mismatch",
+    "C": "transition-mismatch",
+    "D": "sequence-error"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-revision-c-006",
@@ -837,7 +1137,17 @@
    "parallel_group": "writing-revision-c-006-pg",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 205,
+   "skill_code": "writing-revision",
+   "tag_subskill": "concision",
+   "micro_skill_link": "revise-clarity-concision",
+   "error_patterns": {
+    "A": "wordy-revision",
+    "B": "wordy-revision",
+    "D": "wordy-revision"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-revision-b-007",
@@ -864,7 +1174,17 @@
    "parallel_group": "writing-revision-b-007-pg",
    "cultural_checked": true,
    "version": 2,
-   "status": "published"
+   "status": "published",
+   "difficulty": 165,
+   "skill_code": "writing-revision",
+   "tag_subskill": "sentence-combining",
+   "micro_skill_link": "revise-clarity-concision",
+   "error_patterns": {
+    "A": "unsupported-inference",
+    "B": "transition-mismatch",
+    "C": "comparison-error"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-revision-b-008",
@@ -891,7 +1211,17 @@
    "parallel_group": "writing-revision-b-008-pg",
    "cultural_checked": true,
    "version": 2,
-   "status": "published"
+   "status": "published",
+   "difficulty": 195,
+   "skill_code": "writing-revision",
+   "tag_subskill": "concision",
+   "micro_skill_link": "revise-clarity-concision",
+   "error_patterns": {
+    "A": "wordy-revision",
+    "B": "wordy-revision",
+    "D": "other:detail-dropped"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-revision-b-009",
@@ -918,7 +1248,17 @@
    "parallel_group": "writing-revision-b-009-pg",
    "cultural_checked": true,
    "version": 2,
-   "status": "published"
+   "status": "published",
+   "difficulty": 180,
+   "skill_code": "writing-revision",
+   "tag_subskill": "sentence-combining",
+   "micro_skill_link": "revise-clarity-concision",
+   "error_patterns": {
+    "A": "transition-mismatch",
+    "C": "comparison-error",
+    "D": "unsupported-inference"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-organisation-c-010",
@@ -945,7 +1285,17 @@
    "parallel_group": "writing-organisation-c-010-pg",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 230,
+   "skill_code": "writing-organisation",
+   "tag_subskill": "topic-sentence",
+   "micro_skill_link": "transitions-cohesion",
+   "error_patterns": {
+    "A": "evidence-mismatch",
+    "B": "off-topic",
+    "C": "new-idea-added"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-revision-c-007",
@@ -972,7 +1322,17 @@
    "parallel_group": "writing-revision-c-007-pg",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 235,
+   "skill_code": "writing-revision",
+   "tag_subskill": "sentence-combining",
+   "micro_skill_link": "revise-clarity-concision",
+   "error_patterns": {
+    "B": "wordy-revision",
+    "C": "wordy-revision",
+    "D": "unsupported-inference"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-revision-b-010",
@@ -999,7 +1359,17 @@
    "parallel_group": "writing-revision-b-010-pg",
    "cultural_checked": true,
    "version": 2,
-   "status": "published"
+   "status": "published",
+   "difficulty": 170,
+   "skill_code": "writing-revision",
+   "tag_subskill": "precise-language",
+   "micro_skill_link": "revise-clarity-concision",
+   "error_patterns": {
+    "B": "context-clue-ignored",
+    "C": "context-clue-ignored",
+    "D": "context-clue-ignored"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-revision-c-008",
@@ -1026,7 +1396,17 @@
    "parallel_group": "writing-revision-c-008-pg",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 200,
+   "skill_code": "writing-revision",
+   "tag_subskill": "sentence-combining",
+   "micro_skill_link": "revise-clarity-concision",
+   "error_patterns": {
+    "A": "transition-mismatch",
+    "B": "transition-mismatch",
+    "C": "transition-mismatch"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-revision-c-009",
@@ -1053,7 +1433,17 @@
    "parallel_group": "writing-revision-c-009-pg",
    "cultural_checked": true,
    "version": 2,
-   "status": "published"
+   "status": "published",
+   "difficulty": 220,
+   "skill_code": "writing-revision",
+   "tag_subskill": "concision",
+   "micro_skill_link": "revise-clarity-concision",
+   "error_patterns": {
+    "A": "wordy-revision",
+    "C": "wordy-revision",
+    "D": "wordy-revision"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   },
   {
    "id": "map-l-writing-revision-c-010",
@@ -1080,7 +1470,17 @@
    "parallel_group": "writing-revision-c-010-pg",
    "cultural_checked": true,
    "version": 1,
-   "status": "published"
+   "status": "published",
+   "difficulty": 230,
+   "skill_code": "writing-revision",
+   "tag_subskill": "clarity",
+   "micro_skill_link": "revise-clarity-concision",
+   "error_patterns": {
+    "A": "wordy-revision",
+    "B": "wordy-revision",
+    "D": "wordy-revision"
+   },
+   "tagged_by": "Muse classification file, 2026-12-12"
   }
  ]
 }

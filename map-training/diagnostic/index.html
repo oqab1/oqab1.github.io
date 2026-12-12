@@ -3,10 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Diagnostic | MAP Training</title>
-<meta name="description" content="The 24-question MAP-style diagnostic: it finds a practice starting band in Reading and Language Usage and the first five skills to work on. No feedback until the end.">
+<title>MAP Training | Mr. Ahmed Oqab</title>
+<meta name="description" content="MAP-style adaptive training in Reading and Language Usage: a 48-item diagnostic, a 12-step study plan, training and a mock checkpoint. Unofficial practice, original questions.">
 <meta name="author" content="Mr. Ahmed Oqab">
-<link rel="canonical" href="https://oqab1.github.io/map-training/diagnostic/">
+<link rel="canonical" href="https://oqab1.github.io/map-training/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oqab English">
+<meta property="og:title" content="MAP Training | MAP-style Reading and Language practice">
+<meta property="og:description" content="A diagnostic, a 12-skill map and short training sessions with an explanation after every answer. Unofficial practice, original questions.">
+<meta property="og:url" content="https://oqab1.github.io/map-training/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
@@ -21,10 +26,10 @@
 <link rel="manifest" href="/assets/logo/site.webmanifest">
 <!-- /oq:icons -->
 </head>
-<body class="map-page">
+<body class="map-page" data-page="diagnostic">
 <header class="mt-top">
   <a class="mt-home" href="/">&larr; Home</a>
-  <div class="mt-name">MAP Training <span>· MAP Training</span></div>
+  <div class="mt-name">MAP Training</div>
   <div class="mt-scale">
     <button id="fminus" type="button" aria-label="Smaller text">A&minus;</button>
     <button id="fplus" type="button" aria-label="Larger text">A+</button>
@@ -32,140 +37,14 @@
 </header>
 <nav class="mt-sub" aria-label="MAP Training sections">
   <a href="/map-training/" aria-current="page">Start Training</a>
+  <a href="/map-training/plan/">My Plan</a>
   <a href="/map-training/skills/">My Progress</a>
   <a href="/map-training/mock/">Mock Test</a>
-  <a class="what" href="/map-training/what-is-map/">For parents: what is the MAP test?</a>
+  <a class="what" href="/map-training/what-is-map/">For parents</a>
 </nav>
-
-<main class="mt-wrap">
-  <div id="screen"></div>
-</main>
-
-
+<main class="mt-wrap" id="app"><section class="card"><p>Loading&hellip;</p></section></main>
 
 <script src="/map-training/assets/map-engine.js"></script>
 <script src="/map-training/assets/map-ui.js"></script>
-<script>
-(function () {
-  MAP.ui.init();
-  var profile = MAP.store.load();
-  var screen = document.getElementById('screen');
-  var st = { items: [], idx: 0, answers: [], chosen: null, passages: {}, busy: false };
-
-  MAP.bank.init().then(function () {
-    intro();
-  });
-
-  function intro() {
-    screen.innerHTML =
-      '<section class="card">' +
-      '<h2>Diagnostic</h2>' +
-      '<p class="lead">24 questions: 12 Reading and 12 Language Usage, mixed bands. There is no feedback until the end.</p>' +
-      '<div class="stat"><span>Questions</span><b>24</b></div>' +
-      '<div class="stat"><span>Time</span><b>About 20 minutes</b></div>' +
-      '<div class="stat"><span>What you get</span><b>A starting band and the next five skills</b></div>' +
-      '<p class="muted small">This gives a practice starting level, not a MAP score. Nothing is sent anywhere; the result stays on this device.</p>' +
-      '<div class="row"><button type="button" class="big" id="go">Start the diagnostic</button>' +
-      (profile.diagnostic ? '<a href="/map-training/"><button type="button" class="ghost">Back to MAP Training</button></a>' : '') +
-      '</div></section>';
-    document.getElementById('go').addEventListener('click', start);
-  }
-
-  function start() {
-    if (st.busy) return;
-    st.busy = true;
-    screen.innerHTML = '<section class="card"><p>Building the diagnostic…</p></section>';
-    MAP.diagnostic.build(profile).then(function (items) {
-      st.items = items; st.idx = 0; st.answers = []; st.busy = false;
-      if (!items.length) {
-        screen.innerHTML = '<section class="card"><p>No items are loaded in the bank yet.</p></section>';
-        return;
-      }
-      renderQuestion();
-    });
-  }
-
-  function passageFor(item) {
-    if (!item.passage_id) return Promise.resolve(null);
-    if (st.passages[item.passage_id]) return Promise.resolve(st.passages[item.passage_id]);
-    return MAP.bank.loadPassage(item.passage_id).then(function (p) { st.passages[item.passage_id] = p; return p; });
-  }
-
-  function renderQuestion() {
-    var item = st.items[st.idx];
-    st.chosen = null;
-    passageFor(item).then(function (p) {
-      var sk = MAP.skill(item.skill);
-      var pct = Math.round((st.idx / st.items.length) * 100);
-      screen.innerHTML =
-        '<section class="card">' +
-        '<div class="qbar"><span class="tag">Question ' + (st.idx + 1) + ' of ' + st.items.length + '</span>' +
-        '<span class="tag band">' + MAP.esc(sk.name) + '</span><span class="sp"></span>' +
-        '<span class="muted small">No feedback until the end</span></div>' +
-        '<div class="progress"><i style="width:' + pct + '%"></i></div>' +
-        (p ? MAP.ui.passage(p) : '') +
-        '<p class="stem">' + MAP.esc(item.stem) + '</p>' +
-        MAP.ui.options(item, {}) +
-        '<div class="row"><span class="sp"></span><button type="button" id="next" disabled>Next</button></div>' +
-        '</section>';
-      var opts = screen.querySelectorAll('.opt');
-      var next = document.getElementById('next');
-      opts.forEach(function (b) {
-        b.addEventListener('click', function () {
-          st.chosen = parseInt(b.getAttribute('data-i'), 10);
-          opts.forEach(function (x) { x.classList.remove('chosen'); });
-          b.classList.add('chosen');
-          next.disabled = false;
-        });
-      });
-      next.addEventListener('click', function () {
-        if (st.chosen === null) return;
-        st.answers.push({ item: item, correct: st.chosen === item.correct_index, chosen: st.chosen });
-        st.idx++;
-        if (st.idx < st.items.length) renderQuestion(); else finish();
-      });
-    });
-  }
-
-  function finish() {
-    var result = MAP.diagnostic.score(st.answers);
-    MAP.diagnostic.apply(profile, result);
-    MAP.store.save(profile);
-    var r = result.reading, l = result.language;
-    var rows = result.next5.map(function (sk) {
-      var s = result.perSkill[sk.id] || { correct: 0, total: 0 };
-      return '<li><b>' + MAP.esc(sk.name) + '</b><span class="sar2">' + MAP.esc(sk.ar) + '</span> ' + s.correct + ' of ' + s.total + ' correct</li>';
-    }).join('');
-    screen.innerHTML =
-      '<section class="card">' +
-      '<h2>Your starting level</h2>' +
-      '<p class="lead">This is a starting level for practice, not a MAP score. Training now begins at these bands and moves up or down with your answers.</p>' +
-      '<div class="stat"><span>Reading</span><b>Band ' + r.band + ' · ' + MAP.band(r.band).name + ' (' + r.correct + '/' + r.total + ')</b></div>' +
-      '<div class="stat"><span>Language Usage</span><b>Band ' + l.band + ' · ' + MAP.band(l.band).name + ' (' + l.correct + '/' + l.total + ')</b></div>' +
-      '<h2 style="margin-top:1.2rem">Next five skills</h2>' +
-      '<ul class="planlist">' + rows + '</ul>' +
-      '<div class="row"><a href="/map-training/train/"><button type="button" class="big">Start a training session</button></a>' +
-      '<a href="/map-training/skills/"><button type="button" class="ghost">Open the skill map</button></a></div>' +
-      '</section>' +
-      '<section class="card"><h2>Review your answers</h2>' +
-      st.answers.map(function (a) {
-        return '<div style="border-top:1px solid #e2d9c8;padding:.7rem 0">' +
-          '<p class="small muted">' + MAP.esc(MAP.skill(a.item.skill).name) + ' · <span class="ar" style="display:inline;font-size:.95rem">' + MAP.esc(MAP.skill(a.item.skill).ar) + '</span> · ' + (a.correct ? 'Correct' : 'Not correct') + '</p>' +
-          (a.item.passage_id && st.passages[a.item.passage_id] ? MAP.ui.passage(st.passages[a.item.passage_id]) : '') +
-          '<p style="margin:.2rem 0 .4rem">' + MAP.esc(a.item.stem) + '</p>' +
-          MAP.ui.feedback(a.item, a.chosen, a.correct) + '</div>';
-      }).join('') +
-      '</section>';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-})();
-</script>
-<p class="disc">Unofficial practice. MAP&reg; and MAP Growth&trade; are trademarks of HMH Education Company / NWEA. This site is not affiliated with, sponsored, or endorsed by NWEA/HMH. All questions are original.</p>
-<div data-oqfooter></div>
-<script src="/shared/footer.js"></script>
-<script src="/shared/firebase-config.js"></script>
-<script src="/shared/teacher.js"></script>
-<script src="/shared/account.js"></script>
-<script src="/shared/nav.js"></script>
 </body>
 </html>

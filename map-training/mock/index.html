@@ -3,10 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mock test | MAP Training</title>
-<meta name="description" content="The MAP-style mock test: 43 questions, one subject, adaptive levelling and feedback only at the end. It is the next phase of MAP Training and needs the full question bank first.">
+<title>MAP Training | Mr. Ahmed Oqab</title>
+<meta name="description" content="MAP-style adaptive training in Reading and Language Usage: a 48-item diagnostic, a 12-step study plan, training and a mock checkpoint. Unofficial practice, original questions.">
 <meta name="author" content="Mr. Ahmed Oqab">
-<link rel="canonical" href="https://oqab1.github.io/map-training/mock/">
+<link rel="canonical" href="https://oqab1.github.io/map-training/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oqab English">
+<meta property="og:title" content="MAP Training | MAP-style Reading and Language practice">
+<meta property="og:description" content="A diagnostic, a 12-skill map and short training sessions with an explanation after every answer. Unofficial practice, original questions.">
+<meta property="og:url" content="https://oqab1.github.io/map-training/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
@@ -21,10 +26,10 @@
 <link rel="manifest" href="/assets/logo/site.webmanifest">
 <!-- /oq:icons -->
 </head>
-<body class="map-page">
+<body class="map-page" data-page="mock">
 <header class="mt-top">
   <a class="mt-home" href="/">&larr; Home</a>
-  <div class="mt-name">MAP Training <span>· MAP Training</span></div>
+  <div class="mt-name">MAP Training</div>
   <div class="mt-scale">
     <button id="fminus" type="button" aria-label="Smaller text">A&minus;</button>
     <button id="fplus" type="button" aria-label="Larger text">A+</button>
@@ -32,37 +37,14 @@
 </header>
 <nav class="mt-sub" aria-label="MAP Training sections">
   <a href="/map-training/">Start Training</a>
+  <a href="/map-training/plan/">My Plan</a>
   <a href="/map-training/skills/">My Progress</a>
   <a href="/map-training/mock/" aria-current="page">Mock Test</a>
-  <a class="what" href="/map-training/what-is-map/">For parents: what is the MAP test?</a>
+  <a class="what" href="/map-training/what-is-map/">For parents</a>
 </nav>
-
-<main class="mt-wrap">
-  <section class="card">
-    <h2>Mock test</h2>
-    <p class="lead">A longer check in the shape of the test: 43 questions, one subject, questions that move up and down with your answers, and no feedback until the end. Then a full review with an explanation for every question.</p>
-    <div class="notice"><b>Not open yet.</b> The mock test is the next phase. It opens once the mock mode is built on the full 240-item bank, with exposure control so questions do not repeat. The training sessions and the diagnostic are open now.</div>
-    <div class="stat"><span>Questions</span><b>43</b></div>
-    <div class="stat"><span>Feedback</span><b>Only at the end</b></div>
-    <div class="stat"><span>Score shown</span><b>Practice score, not a RIT score</b></div>
-    <div class="row">
-      <a href="/map-training/train/"><button type="button">Train instead</button></a>
-      <a href="/map-training/"><button type="button" class="ghost">Back to MAP Training</button></a>
-    </div>
-  </section>
-</main>
-
-
+<main class="mt-wrap" id="app"><section class="card"><p>Loading&hellip;</p></section></main>
 
 <script src="/map-training/assets/map-engine.js"></script>
 <script src="/map-training/assets/map-ui.js"></script>
-<script>MAP.ui.init();</script>
-<p class="disc">Unofficial practice. MAP&reg; and MAP Growth&trade; are trademarks of HMH Education Company / NWEA. This site is not affiliated with, sponsored, or endorsed by NWEA/HMH. All questions are original.</p>
-<div data-oqfooter></div>
-<script src="/shared/footer.js"></script>
-<script src="/shared/firebase-config.js"></script>
-<script src="/shared/teacher.js"></script>
-<script src="/shared/account.js"></script>
-<script src="/shared/nav.js"></script>
 </body>
 </html>
