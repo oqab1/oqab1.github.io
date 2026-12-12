@@ -96,20 +96,43 @@
   // never reads the previous person's session on a shared device
   var startScope = '';
   var started = false;
+
+  // something on screen at once: the questions are fetched in the background, so the
+  // page never sits blank while the bank loads
+  function showLoading() {
+    screen.innerHTML = '<section class="card" role="status" aria-live="polite">' +
+      '<h2>Loading your session</h2>' +
+      '<p class="lead">Fetching the questions for this practice run. This takes a moment on a slow connection.</p>' +
+      '<div class="oqload" aria-hidden="true"><span></span><span></span><span></span></div>' +
+      '</section>';
+    if (!document.getElementById('oqload-style')) {
+      var st = document.createElement('style');
+      st.id = 'oqload-style';
+      st.textContent = '.oqload{display:flex;gap:.4rem;margin-top:.8rem}.oqload span{width:.55rem;height:.55rem;border-radius:50%;' +
+        'background:#d39e3e;animation:oqloadp 1s infinite ease-in-out}.oqload span:nth-child(2){animation-delay:.15s}' +
+        '.oqload span:nth-child(3){animation-delay:.3s}@keyframes oqloadp{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}';
+      document.head.appendChild(st);
+    }
+  }
+
   function startPage() {
     if (started) return;
     started = true;
-    try { startScope = (window.OQAccount && OQAccount.scope) ? OQAccount.scope() : ''; } catch (e) { startScope = ''; }
-    MAP.bank.init().then(function () {
-    var resumed = loadSession();
-    if (!resumed) { setup(); return; }
-    subject = resumed.subject;
-    S.plan = resumed.plan; S.answers = resumed.answers || []; S.sessionId = resumed.sessionId;
-    S.startAt = resumed.startAt || Date.now();
-    S.idx = S.answers.length;
+    showLoading();
+    // the bank fetch and the identity check run together, not one after the other
+    var bankP = MAP.bank.init();
+    var acctP = (window.OQAccount && OQAccount.ready) ? OQAccount.ready().catch(function () {}) : Promise.resolve();
+    Promise.all([bankP, acctP]).then(function () {
+      try { startScope = (window.OQAccount && OQAccount.scope) ? OQAccount.scope() : ''; } catch (e) { startScope = ''; }
+      var resumed = loadSession();
+      if (!resumed) { setup(); return; }
+      subject = resumed.subject;
+      S.plan = resumed.plan; S.answers = resumed.answers || []; S.sessionId = resumed.sessionId;
+      S.startAt = resumed.startAt || Date.now();
+      S.idx = S.answers.length;
       if (S.idx >= S.plan.length) { clearSession(); setup(); return; }
       render(true);
-    });
+    }).catch(function () { setup(); });
   }
 
   document.addEventListener('oq:identity', function (e) {
@@ -122,12 +145,9 @@
 
   // the account module is loaded at the end of the body, so wait for it before
   // deciding which identity's saved state this page may read
-  function bootPage() {
-    if (window.OQAccount && OQAccount.ready) OQAccount.ready().then(startPage).catch(startPage);
-    else startPage();
-  }
-  if (document.readyState === 'complete') bootPage();
-  else window.addEventListener('load', bootPage, { once: true });
+  function bootPage() { startPage(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootPage, { once: true });
+  else bootPage();
 
   function setup() {
     var chips = [['reading', 'Reading'], ['language', 'Language Usage'], ['mixed', 'Mixed']];
