@@ -253,7 +253,11 @@
       try { chip.hidden = !!st.isTeacher; } catch (e) {}
     }
     function openTeacher() {
-      if (window.OQTeacher && OQTeacher.state.isTeacher) { location.href = '/teacher/'; return; }
+      if (window.OQTeacher && OQTeacher.state.isTeacher) {
+        // a page that owns its own teacher tools (Vocabulary) can take over here
+        if (typeof window.OQTeacherPanel === 'function') { window.OQTeacherPanel(); return; }
+        location.href = '/teacher/'; return;
+      }
       var e = document.getElementById('oqteacher-err');
       if (e) e.textContent = '';
       tmodal.hidden = false;
