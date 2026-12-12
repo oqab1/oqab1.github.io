@@ -33,7 +33,7 @@
     <h2>Parent report</h2>
     <p>A summary of what your child has practiced in Skill Practice and MAP Training, saved on this device.</p>
     <div id="summary"></div>
-    <h2 style="margin-top:1rem">Three skills to review together</h2>
+    <h2 style="margin-top:1rem" id="troubleHead">Skills to review together</h2>
     <div id="trouble"></div>
     <h2 style="margin-top:1rem">One thing to do at home</h2>
     <p>Ask your child to explain one skill from the list: what is the rule, and what is the evidence in the text? Ten minutes is enough.</p>
@@ -73,7 +73,10 @@
       '<div class="stat"><span>Skills started</span><b>'+started.length+' of 48</b></div>'+
       '<div class="stat"><span>One strength</span><b>'+(best?best.name:'Not enough data yet')+'</b></div>'+
       (weak?'<div class="stat"><span>One target</span><b>'+weak.name+'</b></div>':'');
-    document.getElementById('trouble').innerHTML=started.slice().sort(function(a,b){return (p.micro[a.id].meter||0)-(p.micro[b.id].meter||0);}).slice(0,3).map(function(s){
+    var review=started.slice().sort(function(a,b){return (p.micro[a.id].meter||0)-(p.micro[b.id].meter||0);}).slice(0,3);
+    var words=['no skills','One skill','Two skills','Three skills'];
+    document.getElementById('troubleHead').textContent=(review.length?words[review.length]:'Skills')+' to review together';
+    document.getElementById('trouble').innerHTML=review.map(function(s){
       var st=p.micro[s.id];return '<div class="stat"><span>'+s.name+'</span><b>'+st.meter+'/100 · '+st.attempts+' answers</b></div>';}).join('')||'<p>No practice yet.</p>';
   });
 })();

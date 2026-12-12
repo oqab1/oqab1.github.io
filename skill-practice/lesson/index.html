@@ -105,7 +105,7 @@
       '</section>';
 
     document.getElementById('next').addEventListener('click',function(){
-      if(!last){ i++; draw(); window.scrollTo(0,0); } else location.href='/skill-practice/practice/?skill='+encodeURIComponent(id);
+      if(!last){ i++; draw(); window.scrollTo(0,0); } else location.href='/skill-practice/practice/?skill='+encodeURIComponent(id)+'&auto=1';
     });
     var prev=document.getElementById('prev');
     if(prev) prev.addEventListener('click',function(){ if(i){ i--; draw(); window.scrollTo(0,0); } });

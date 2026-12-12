@@ -62,6 +62,8 @@
       '<div class="stat"><span>Answers so far</span><b>'+st.attempts+'</b></div>'+
       '<div class="row"><button type="button" class="big" id="go">Start 10 questions</button></div></section>';
     document.getElementById('go').addEventListener('click',start);
+    /* arriving from the end of a lesson: go straight into the first question */
+    if(new URLSearchParams(location.search).get('auto')==='1') start();
   });
   function start(){
     SP.session.build(id,p).then(function(plan){
