@@ -595,6 +595,11 @@
       var now = Date.now();
       return (profile.review || []).filter(function (r) { return !r.done && new Date(r.dueAt).getTime() <= now; });
     },
+    /* Compatibility: the Skill Practice progress page counts due reviews with
+       dueCount(), which v2 renamed to due(). Keep the name so that page works. */
+    dueCount: function (profile) {
+      return (MAP.review.due(profile) || []).length;
+    },
     /* mistake notebook: 1 / 3 / 7 days, retried with a NEW item on the same point */
     note: function (profile, item) {
       var entry = (profile.notebook || []).filter(function (n) { return n.itemId === item.id && !n.done; })[0];
