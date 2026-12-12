@@ -63,8 +63,17 @@
 
   /* ---------------- profile store ---------------- */
   var KEY = 'oqab-map-profile-v1';
+  // the device copy belongs to whoever is signed in, so a shared device never
+  // hands one student another student's profile
+  function storeKey() {
+    try {
+      if (window.OQAccount && OQAccount.scopeKey) return OQAccount.scopeKey(KEY);
+    } catch (e) {}
+    return KEY;
+  }
   MAP.store = {
     KEY: KEY,
+    key: storeKey,
     blank: function () {
       return {
         version: 1, createdAt: null, updatedAt: null, name: '', xp: 0,
@@ -74,7 +83,7 @@
     },
     load: function () {
       try {
-        var raw = localStorage.getItem(KEY);
+        var raw = localStorage.getItem(storeKey());
         if (!raw) return MAP.store.blank();
         var p = JSON.parse(raw);
         if (!p || typeof p !== 'object') return MAP.store.blank();
@@ -86,10 +95,10 @@
     save: function (p) {
       p.updatedAt = new Date().toISOString();
       if (!p.createdAt) p.createdAt = p.updatedAt;
-      try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {}
+      try { localStorage.setItem(storeKey(), JSON.stringify(p)); } catch (e) {}
       return p;
     },
-    reset: function () { try { localStorage.removeItem(KEY); } catch (e) {} return MAP.store.blank(); }
+    reset: function () { try { localStorage.removeItem(storeKey()); } catch (e) {} return MAP.store.blank(); }
   };
 
   MAP.skillState = function (profile, skillId) {

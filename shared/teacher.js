@@ -149,6 +149,16 @@
     });
   }
 
+  // One browser, one identity: signing in as the teacher signs a student out.
+  function replaceStudentIdentity() {
+    try {
+      if (window.OQAccount && OQAccount.state && OQAccount.state.user && OQAccount.signOut) {
+        return OQAccount.signOut(true).then(function () { return true; }).catch(function () { return false; });
+      }
+    } catch (e) {}
+    return Promise.resolve(false);
+  }
+
   function signIn(email, password) {
     state.error = '';
     return ensureFirebase().then(function () {
@@ -158,7 +168,12 @@
     }).then(function (s) {
       if (!s.isTeacher) throw new Error(s.error || 'This account is not a teacher on this site.');
       touch();
-      return s;
+      // one identity per browser: a teacher sign-in ends any student session here
+      return replaceStudentIdentity().then(function (wasStudent) {
+        s.replaced = wasStudent ? 'student' : '';
+        s.notice = wasStudent ? 'You are signed in as the teacher now, so the student session on this device was signed out.' : '';
+        return s;
+      });
     });
   }
 

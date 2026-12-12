@@ -158,6 +158,7 @@ footer a{color:var(--green)}
         go.disabled=true; go.textContent=M.t('syncing');
         M.signIn(code,pin).then(function(r){
           pendingMerge=true; go.disabled=false; render();
+          if(window.OQIdentityNotice&&r&&r.replaced) OQIdentityNotice(M.notice||'The teacher session on this device was signed out.');
         }).catch(function(e){ go.disabled=false; go.textContent=M.t('signin'); msg(body,M.friendly(e),'err'); });
       });
       body.appendChild(go);
@@ -184,8 +185,9 @@ footer a{color:var(--green)}
         if(pin!==pin2){ msg(body,M.t('pinMismatch'),'err'); return; }
         if(!document.getElementById('c-consent').checked){ msg(body,M.t('needConsent'),'err'); return; }
         go.disabled=true; go.textContent=M.t('syncing');
-        M.createAccount({code:code,joinCode:join,pin:pin,displayName:val('c-name')}).then(function(){
+        M.createAccount({code:code,joinCode:join,pin:pin,displayName:val('c-name')}).then(function(res){
           pendingMerge=true; go.disabled=false; render();
+          if(window.OQIdentityNotice&&res&&res.replaced) OQIdentityNotice(M.notice||'The teacher session on this device was signed out.');
         }).catch(function(e){ go.disabled=false; go.textContent=M.t('create'); msg(body,M.friendly(e),'err'); });
       });
       body.appendChild(go);

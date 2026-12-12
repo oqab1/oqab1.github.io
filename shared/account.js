@@ -249,6 +249,61 @@
   };
   M.state = state;
 
+  /* ---------------- identity scope ----------------
+     One browser, one identity: device copies of section data and any in-flight
+     session belong to whoever is signed in, so they are namespaced by that
+     identity and never inherited by the next person on a shared device. */
+  M.scope = function () {
+    try { if (state.user && state.user.uid) return 'u-' + state.user.uid; } catch (e) {}
+    try { return 'd-' + deviceId(); } catch (e) { return 'd-anon'; }
+  };
+  M.scopeKey = function (base) { return base + '::' + M.scope(); };
+  M.notice = '';
+  function identityEvent(replaced) {
+    try {
+      document.dispatchEvent(new CustomEvent('oq:identity', {
+        detail: { scope: M.scope(), user: state.user || null, replaced: replaced || '', notice: M.notice || '' }
+      }));
+    } catch (e) {}
+  }
+  M.identityEvent = identityEvent;
+
+  /* Drop the device copy of every section, so the next identity starts clean. */
+  M.clearDeviceCopies = function () {
+    M.sections.forEach(function (n) {
+      var a = M.adapter(n); if (!a || !a.key) return;
+      try {
+        if (a.key.indexOf('*') >= 0) {
+          var prefix = a.key.replace('*', ''), kill = [];
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (k && k.indexOf(prefix) === 0) kill.push(k);
+          }
+          kill.forEach(function (k) { localStorage.removeItem(k); });
+        } else {
+          localStorage.removeItem(a.key);
+        }
+      } catch (e) {}
+    });
+    // the MAP session resume key and the MAP profile are per identity too
+    try {
+      for (var j = localStorage.length - 1; j >= 0; j--) {
+        var key = localStorage.key(j);
+        if (key && (key.indexOf('map.train.session') === 0 || key.indexOf('oqab-map-profile') === 0)) localStorage.removeItem(key);
+      }
+    } catch (e) {}
+  };
+
+  /* Signing in as a student ends a teacher session: one identity per browser. */
+  function replaceTeacherIdentity() {
+    try {
+      if (window.OQTeacher && OQTeacher.state && OQTeacher.state.isTeacher && OQTeacher.signOut) {
+        return OQTeacher.signOut().then(function () { return true; }).catch(function () { return false; });
+      }
+    } catch (e) {}
+    return Promise.resolve(false);
+  }
+
   function summaryOf(name, data) {
     var a = M.adapter(name); if (!a || !a.summary) return { masteryPct: 0, itemsDone: 0, lastActivityAt: null };
     try { return a.summary(data) || {}; } catch (e) { return {}; }
@@ -446,6 +501,7 @@
       return b.currentUser().then(function (u) {
         state.user = u || null;
         state.ready = true;
+        identityEvent('');
         if (u) mergeAndSync().then(renderStrip);
         renderStrip();
         return state;
@@ -638,12 +694,19 @@
   M.signIn = function (code, pin) {
     return M.ready().then(function () {
       if (!state.backend) throw new Error('no-config');
+      var previous = state.user && state.user.uid;
       return state.backend.signIn(code, pin).then(function (u) {
         window.__OQ_MOCK_USER = state.mode === 'mock' ? u : window.__OQ_MOCK_USER;
+        if (previous && previous !== u.uid) M.clearDeviceCopies();
         state.user = u; state.writesThisSession = {}; state.queued = false;
-        return M.mergeAndSync().then(function (changed) {
-          M.renderStrip();
-          return { user: u, merged: changed };
+        M.notice = '';
+        return replaceTeacherIdentity().then(function (wasTeacher) {
+          if (wasTeacher) M.notice = 'You are signed in as a student now, so the teacher session on this device was signed out.';
+          return M.mergeAndSync().then(function (changed) {
+            M.renderStrip();
+            identityEvent(wasTeacher ? 'teacher' : (previous && previous !== u.uid ? 'student' : ''));
+            return { user: u, merged: changed, replaced: wasTeacher ? 'teacher' : '' };
+          });
         });
       });
     });
@@ -657,10 +720,17 @@
         displayName: o.displayName || '', consent: true
       }).then(function (u) {
         window.__OQ_MOCK_USER = state.mode === 'mock' ? u : window.__OQ_MOCK_USER;
+        var previous = state.user && state.user.uid;
+        if (previous && previous !== u.uid) M.clearDeviceCopies();
         state.user = u; state.writesThisSession = {}; state.queued = false;
-        return M.mergeAndSync().then(function (changed) {
-          M.renderStrip();
-          return { user: u, merged: changed };
+        M.notice = '';
+        return replaceTeacherIdentity().then(function (wasTeacher) {
+          if (wasTeacher) M.notice = 'You are signed in as a student now, so the teacher session on this device was signed out.';
+          return M.mergeAndSync().then(function (changed) {
+            M.renderStrip();
+            identityEvent(wasTeacher ? 'teacher' : '');
+            return { user: u, merged: changed, replaced: wasTeacher ? 'teacher' : '' };
+          });
         });
       });
     });
@@ -676,26 +746,11 @@
   M.signOut = function (clearDevice) {
     return M.ready().then(function () {
       return (state.backend ? state.backend.signOut() : Promise.resolve()).then(function () {
-        if (clearDevice) {
-          M.sections.forEach(function (n) {
-            var a = M.adapter(n); if (!a) return;
-            try {
-              if (a.key.indexOf('*') >= 0) {
-                var prefix = a.key.replace('*', ''), kill = [];
-                for (var i = 0; i < localStorage.length; i++) {
-                  var k = localStorage.key(i);
-                  if (k && k.indexOf(prefix) === 0) kill.push(k);
-                }
-                kill.forEach(function (k) { localStorage.removeItem(k); });
-              } else {
-                localStorage.removeItem(a.key);
-              }
-            } catch (e) {}
-          });
-        }
+        if (clearDevice) M.clearDeviceCopies();
         window.__OQ_MOCK_USER = null;
         state.user = null; state.lastResult = null; state.dirty = {}; state.pushed = {}; state.writesThisSession = {};
         M.renderStrip();
+        identityEvent('signed-out');
         return { cleared: !!clearDevice };
       });
     });

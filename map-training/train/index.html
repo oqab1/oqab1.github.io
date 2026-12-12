@@ -59,21 +59,28 @@
     passages: {}, answered: false, retryItem: null, shownAt: 0, retryUsed: 0, startAt: Date.now()
   };
 
-  var RESUME_KEY = 'map.train.session.v1';
+  var RESUME_BASE = 'map.train.session.v1';
   var RESUME_MAX_MS = 3 * 60 * 60 * 1000;   // a session older than three hours is dropped
+
+  // the saved session belongs to the signed-in student (or this device in guest
+  // mode): a shared classroom device must never resume another student's session
+  function resumeKey() {
+    try { if (window.OQAccount && OQAccount.scopeKey) return OQAccount.scopeKey(RESUME_BASE); } catch (e) {}
+    return RESUME_BASE;
+  }
 
   function saveSession() {
     try {
-      localStorage.setItem(RESUME_KEY, JSON.stringify({
+      localStorage.setItem(resumeKey(), JSON.stringify({
         plan: S.plan, idx: S.idx, answers: S.answers, sessionId: S.sessionId,
         subject: subject || 'mixed', startAt: S.startAt, savedAt: Date.now()
       }));
     } catch (e) {}
   }
-  function clearSession() { try { localStorage.removeItem(RESUME_KEY); } catch (e) {} }
+  function clearSession() { try { localStorage.removeItem(resumeKey()); } catch (e) {} }
   function loadSession() {
     var raw = null;
-    try { raw = localStorage.getItem(RESUME_KEY); } catch (e) { return null; }
+    try { raw = localStorage.getItem(resumeKey()); } catch (e) { return null; }
     if (!raw) return null;
     var d;
     try { d = JSON.parse(raw); } catch (e) { clearSession(); return null; }
@@ -85,16 +92,39 @@
     return d;
   }
 
-  MAP.bank.init().then(function () {
+  // the page waits for the signed-in identity before it touches saved state, so it
+  // never reads the previous person's session on a shared device
+  var startScope = '';
+  var started = false;
+  function startPage() {
+    if (started) return;
+    started = true;
+    try { startScope = (window.OQAccount && OQAccount.scope) ? OQAccount.scope() : ''; } catch (e) { startScope = ''; }
+    MAP.bank.init().then(function () {
     var resumed = loadSession();
     if (!resumed) { setup(); return; }
     subject = resumed.subject;
     S.plan = resumed.plan; S.answers = resumed.answers || []; S.sessionId = resumed.sessionId;
     S.startAt = resumed.startAt || Date.now();
     S.idx = S.answers.length;
-    if (S.idx >= S.plan.length) { clearSession(); setup(); return; }
-    render(true);
+      if (S.idx >= S.plan.length) { clearSession(); setup(); return; }
+      render(true);
+    });
+  }
+
+  document.addEventListener('oq:identity', function (e) {
+    var scope = e && e.detail && e.detail.scope;
+    if (!scope || !startScope || scope === startScope) return;
+    // a different identity on this device: never keep the previous one's session
+    clearSession();
+    location.reload();
   });
+
+  if (window.OQAccount && OQAccount.ready) {
+    OQAccount.ready().then(startPage).catch(startPage);
+  } else {
+    startPage();
+  }
 
   function setup() {
     var chips = [['reading', 'Reading'], ['language', 'Language Usage'], ['mixed', 'Mixed']];

@@ -203,6 +203,27 @@
   document.addEventListener('oq-account-state', checkState);
 
 
+  // a sign-in that replaces the other identity says so in one line
+  function oqIdentityNotice(text) {
+    var el = document.getElementById('oq-identity-notice');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'oq-identity-notice';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      el.style.cssText = 'position:fixed;z-index:120;inset-inline:0;top:0;margin:.4rem auto;max-width:min(92vw,34rem);' +
+        'background:#0b2545;color:#f6f2ea;border:1px solid #d39e3e;border-radius:.6rem;padding:.55rem .8rem;' +
+        'font:600 .92rem/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.25)';
+      document.body.appendChild(el);
+    }
+    el.textContent = text;
+    el.hidden = false;
+    clearTimeout(oqIdentityNotice._t);
+    oqIdentityNotice._t = setTimeout(function () { el.hidden = true; }, 8000);
+  }
+
+  window.OQIdentityNotice = oqIdentityNotice;
+
   // ---- one teacher sign-in for the whole site ----
   // The chip only shows or hides things. firestore.rules decides what a teacher
   // may actually read or write, so hiding it is not the security boundary.
@@ -281,7 +302,10 @@
       go.disabled = true; err.textContent = 'Signing in…';
       OQTeacher.signIn(email, pass).then(function (st) {
         go.disabled = false;
-        if (st.isTeacher) { closeTeacher(); document.getElementById('oqteacher-pass').value = ''; }
+        if (st.isTeacher) {
+          closeTeacher(); document.getElementById('oqteacher-pass').value = '';
+          if (st.notice) oqIdentityNotice(st.notice);
+        }
         else err.textContent = 'This account is not a teacher on this site.';
       }).catch(function (e2) {
         go.disabled = false;
