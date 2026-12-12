@@ -9,7 +9,7 @@
     { label: 'Suggestions', href: '/suggestions/' },
     { label: 'Privacy notice', href: '/privacy/' }
   ];
-  function build() {
+  function build(counterKey) {
     var f = document.createElement('footer');
     f.className = 'oqfoot';
     var nav = document.createElement('p');
@@ -30,6 +30,14 @@
     var ver = document.createElement('span');
     ver.className = 'oqfoot-ver';
     ver.textContent = VERSION;
+    if (counterKey) {
+      var pill = document.createElement('div');
+      pill.id = 'siteVisits';
+      pill.className = 'visits';
+      pill.setAttribute('data-counter', counterKey);
+      pill.hidden = true;
+      f.appendChild(pill);
+    }
     f.appendChild(nav);
     f.appendChild(wa);
     f.appendChild(credit);
@@ -39,7 +47,14 @@
   function mount(target) {
     var host = target || document.querySelector('[data-oqfooter]');
     if (!host) return null;
-    var f = build();
+    var key = host.getAttribute('data-counter') || '';
+    var f = build(key);
+    if (key && !window.__oqVisitsLoaded) {
+      window.__oqVisitsLoaded = true;
+      var sc = document.createElement('script');
+      sc.src = '/shared/visits.js';
+      document.body.appendChild(sc);
+    }
     if (host.parentNode) host.parentNode.replaceChild(f, host); else host.appendChild(f);
     return f;
   }
