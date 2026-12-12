@@ -364,7 +364,6 @@
       right.appendChild(out);
     }
     strip.appendChild(right);
-    strip.hidden = false;
   }
   function mountStrip() {
     if (document.getElementById('oq-account-strip')) return;

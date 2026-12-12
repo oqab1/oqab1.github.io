@@ -13,6 +13,7 @@ header.hero .oqnav-btn.in{margin:.2rem auto .4rem}
   box-shadow:0 0 24px rgba(0,0,0,.3);transform:translateX(-102%);transition:transform .24s ease;display:flex;flex-direction:column;
   overflow-y:auto;font-family:'Bree Serif',Georgia,serif}
 html[dir='rtl'] .oqnav{transform:translateX(102%)}
+html[dir='rtl'] .oqnav.open{transform:translateX(0)}
 .oqnav.open{transform:translateX(0)}
 .oqnav-head{background:#0b2545;color:#fff;padding:.9rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem}
 .oqnav-head .t{font-size:1.05rem;line-height:1.3}
