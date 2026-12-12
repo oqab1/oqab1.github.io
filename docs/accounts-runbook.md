@@ -97,3 +97,64 @@ Per student: their code, class id, first name, consent record and timestamps,
 plus one progress document per section (vocabulary, MAP, skill practice,
 grammar) holding the same data the device keeps locally. No email, no phone, no
 password in plain text (Firebase stores only its own hash), no tracking.
+
+## 8. Teacher sign-in (one sign-in for the whole site)
+
+The teacher role lives on the server, not in the page. `firestore.rules` treats
+an account as a teacher only when it carries the `teacher` custom claim, or when
+`/teachers/<uid>` exists with `active: true`. Every teacher read and write
+re-checks that, so a student or a guest calling the database directly is refused
+even if they open a teacher page.
+
+### 8.1 Create the teacher account (owner, once)
+
+Authentication → Users → Add user → the teacher email and a password he chooses.
+Nobody else needs that password and it is never written into the site.
+
+Copy the new user's UID from the same screen.
+
+### 8.2 Allow that account as a teacher (owner, once)
+
+Firestore → Data → start a collection `teachers` → document id = the UID from
+8.1 → fields:
+
+```
+active:    true              (boolean; set false to retire a teacher)
+email:     "…"               (string)
+name:      "Mr. Ahmed Oqab"  (string)
+createdAt: "2026-12-12T00:00:00.000Z"  (string, ISO)
+```
+
+Retiring a teacher means setting `active: false`. A teacher document can never be
+deleted from the page; only the console can remove it.
+
+### 8.3 Publish the rules
+
+Publish `firestore.rules` again (step 1). Until it is published, no teacher read
+is allowed anywhere.
+
+### 8.4 What a teacher sees
+
+The Teacher button in the shared header on every page opens the sign-in form.
+After sign-in the header shows "Teacher tools" and a Sign out button, and
+`/teacher/` opens the console: registered students with search, enable/disable,
+delete and CSV export; the audit log; and site counts. The session persists
+across sections and devices through Firebase Auth, and one hour with no activity
+signs it out.
+
+### 8.5 Audit log
+
+Every console action appends a document to `audit` with `at`, `uid`, `email`,
+`action`, `target` and `detail`. The rules make the collection append-only: no
+one, including a teacher, can edit or delete an entry.
+
+### 8.6 Running the rules tests
+
+```bash
+cd tests/firestore-rules
+npm install
+npm test
+```
+
+50 cases, all green as committed. `node_modules` is gitignored: committing it
+once broke the Pages build.
