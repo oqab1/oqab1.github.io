@@ -1,0 +1,115 @@
+rules_version = '2';
+
+// Oqab student accounts - Firestore security rules (Phase 1 MVP).
+// Default deny everywhere. Students touch only their own user doc and their own
+// progress. Teachers read the classes they own and never write student progress.
+// Join codes are never stored in readable form: only sha256('oqab-join:'+code)
+// is stored, under classCodes, and a single get by exact id is allowed so a
+// student can prove they were given the code.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isSelf(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+    function isTeacher() {
+      return signedIn() && request.auth.token.teacher == true;
+    }
+    function userDoc(uid) {
+      return get(/databases/$(database)/documents/users/$(uid)).data;
+    }
+    // A teacher may read a student only when that student is in a class this
+    // teacher owns.
+    function teachesStudent(uid) {
+      return isTeacher() && signedIn() &&
+        get(/databases/$(database)/documents/classes/$(userDoc(uid).classId)).data.teacherUid == request.auth.uid;
+    }
+    function knownSection(section) {
+      return section in ['vocabulary', 'map', 'skillPractice', 'grammar'];
+    }
+    function validCode(code) {
+      return code is string && code.size() >= 3 && code.size() <= 16 && code.matches('^[a-z0-9-]+$');
+    }
+    function validConsent(c) {
+      return c is map && c.keys().hasOnly(['version', 'at', 'by'])
+        && c.version is string && c.at is string && c.by is string;
+    }
+
+    // ---- students ----
+    match /users/{uid} {
+      allow read: if isSelf(uid) || teachesStudent(uid);
+
+      allow create: if isSelf(uid)
+        && request.resource.data.keys().hasOnly(['code', 'classId', 'role', 'displayName', 'createdAt', 'lastSeenAt', 'consent'])
+        && request.resource.data.role == 'student'
+        && validCode(request.resource.data.code)
+        && request.resource.data.classId is string
+        && request.resource.data.classId.size() <= 32
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 40
+        && validConsent(request.resource.data.consent);
+
+      // role, code and classId are fixed at creation
+      allow update: if isSelf(uid)
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.code == resource.data.code
+        && request.resource.data.classId == resource.data.classId
+        && request.resource.data.keys().hasOnly(['code', 'classId', 'role', 'displayName', 'createdAt', 'lastSeenAt', 'consent']);
+
+      allow delete: if false;
+    }
+
+    match /progress/{uid}/sections/{section} {
+      allow read: if isSelf(uid) || teachesStudent(uid);
+
+      allow write: if isSelf(uid)
+        && knownSection(section)
+        && request.resource.data.keys().hasOnly(['schemaVersion', 'updatedAt', 'deviceId', 'data', 'summary'])
+        && request.resource.data.schemaVersion == 1
+        && request.resource.data.deviceId is string
+        && request.resource.data.deviceId.size() <= 64
+        && request.resource.data.data is map
+        && request.resource.data.data.keys().size() <= 400
+        && request.resource.data.summary is map
+        && request.resource.data.summary.keys().hasOnly(['masteryPct', 'itemsDone', 'lastActivityAt'])
+        && request.resource.data.summary.masteryPct is number
+        && request.resource.data.summary.itemsDone is number
+        && request.resource.data.summary.masteryPct >= 0
+        && request.resource.data.summary.masteryPct <= 100
+        && request.resource.data.summary.itemsDone >= 0;
+
+      allow delete: if false;
+    }
+
+    // ---- classes and join codes ----
+    match /classes/{classId} {
+      allow read: if signedIn();
+      allow create, update: if isTeacher()
+        && request.resource.data.keys().hasOnly(['label', 'teacherUid', 'active'])
+        && request.resource.data.teacherUid == request.auth.uid
+        && request.resource.data.label is string
+        && request.resource.data.label.size() <= 60
+        && request.resource.data.active is bool;
+      allow delete: if false;
+    }
+
+    match /classCodes/{codeHash} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create, update: if isTeacher()
+        && request.resource.data.keys().hasOnly(['classId', 'active'])
+        && request.resource.data.classId is string
+        && request.resource.data.active is bool;
+      allow delete: if false;
+    }
+
+    // ---- everything else ----
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

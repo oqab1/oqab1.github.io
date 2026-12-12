@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حساب الطالب | Mr. Ahmed Oqab</title>
+<meta name="description" content="Sign in or create a student account so progress syncs across devices. Signing in is optional; guest progress stays on the device.">
+<meta name="author" content="Mr. Ahmed Oqab">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://oqab1.github.io/account/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1f6b4f;--green-d:#17543e;--navy:#0b2545;--ink:#2b2b2b;--muted:#5f5648;--cream:#f6f2ea;--card:#fffdf7;--line:#d9d1c0}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo','Bree Serif',Georgia,serif;color:var(--ink);background:var(--cream);line-height:1.65}
+[dir=ltr] body,.oq-ltr{font-family:'Bree Serif',Georgia,serif}
+.top{background:var(--navy);color:#fff;padding:.7rem .9rem;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.top .home{color:#cfe0f7;text-decoration:none;font-size:.95rem;border:1px solid rgba(255,255,255,.3);border-radius:2rem;padding:.25rem .7rem}
+.top .home:hover{background:rgba(255,255,255,.14);color:#fff}
+.top .brand{font-size:1.12rem}
+.top .spacer{flex:1}
+.langswitch{display:flex;gap:.35rem;direction:rtl}
+.langswitch button{font:inherit;font-size:.85rem;background:rgba(255,255,255,.1);color:#dfe7f4;border:1px solid rgba(255,255,255,.32);
+  border-radius:2rem;padding:.22rem .75rem;cursor:pointer}
+.langswitch button[aria-pressed=true]{background:#ffd84d;border-color:#ffd84d;color:#0b2545}
+.wrap{max-width:720px;margin:0 auto;padding:1rem .9rem 2.4rem}
+.card{background:var(--card);border-radius:.9rem;box-shadow:0 3px 12px rgba(0,0,0,.12);padding:1.1rem 1rem;margin:0 0 1rem}
+h1{font-size:1.4rem;margin:.1rem 0 .5rem;color:var(--navy)}
+h2{font-size:1.1rem;margin:1rem 0 .4rem;color:var(--navy)}
+h2:first-child{margin-top:0}
+p{margin:.4rem 0}
+.muted{color:var(--muted);font-size:.95rem}
+.tabs{display:flex;gap:.4rem;margin:0 0 .8rem;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:.98rem;background:#fff;border:1px solid var(--line);border-radius:2rem;padding:.4rem .9rem;cursor:pointer;color:var(--navy)}
+.tabs button[aria-selected=true]{background:var(--green);border-color:var(--green);color:#fff}
+.field{margin:.75rem 0 0}
+.field label{display:block;font-size:.98rem;color:var(--navy);margin-bottom:.25rem}
+.field input{width:100%;font:inherit;font-size:1rem;padding:.65rem .7rem;border:1px solid var(--line);border-radius:.6rem;background:#fff}
+.field input:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+.field .hint{font-size:.85rem;color:var(--muted);margin:.25rem 0 0}
+.consent{display:flex;gap:.55rem;align-items:flex-start;margin:.9rem 0 0;font-size:.95rem;color:var(--navy)}
+.consent input{margin-top:.35rem;width:1.1rem;height:1.1rem}
+.btn{display:block;width:100%;font:inherit;font-size:1.05rem;padding:.85rem 1rem;border-radius:.7rem;border:1px solid var(--green);
+  background:var(--green);color:#fff;cursor:pointer;margin-top:1rem}
+.btn:hover,.btn:focus-visible{background:var(--green-d);border-color:var(--green-d)}
+.btn.ghost{background:#fff;color:var(--green)}
+.btn.ghost:hover{background:#eef5f1}
+.btn.danger{background:#fff;color:#9a3b1f;border-color:#d8b3a4}
+.btn.danger:hover{background:#fdeee9}
+.msg{margin:.8rem 0 0;border-radius:.6rem;padding:.6rem .8rem;font-size:.95rem}
+.msg.err{background:#fdeee9;border:1px solid #e6b8a8;color:#8a3418}
+.msg.ok{background:#e7f3ec;border:1px solid #bfdccc;color:var(--green-d)}
+.msg.info{background:#eef5f1;border:1px solid #cfe0d7;color:#26493a}
+.who{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.2rem 0 .6rem}
+.who .code{background:var(--green);color:#fff;border-radius:2rem;padding:.15rem .7rem;font-weight:700;letter-spacing:.04em}
+.who .cls{color:var(--muted);font-size:.95rem}
+.sections{list-style:none;padding:0;margin:.5rem 0 0;display:grid;gap:.45rem}
+.sections li{display:flex;justify-content:space-between;gap:.6rem;background:#f4f0e6;border-radius:.6rem;padding:.5rem .7rem;font-size:.95rem}
+.sections .ok{color:var(--green-d)}
+details{margin-top:.9rem;border:1px solid var(--line);border-radius:.6rem;padding:.5rem .7rem;background:#fff}
+summary{cursor:pointer;color:var(--navy);font-size:.95rem}
+.note{font-size:.88rem;color:var(--muted);margin-top:.8rem}
+footer{max-width:720px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);font-size:.86rem;text-align:center}
+footer a{color:var(--green)}
+@media(min-width:640px){.wrap{padding:1.4rem 1.2rem 2.8rem}.card{padding:1.4rem 1.5rem}.btn{width:auto;display:inline-block;min-width:13rem}.btn+.btn{margin-left:.6rem}}
+[dir=rtl] .btn+.btn{margin-left:0;margin-right:.6rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="/">&larr; Home</a>
+  <div class="brand" id="pageTitle">حساب الطالب</div>
+  <span class="spacer"></span>
+  <div class="langswitch" role="group" aria-label="Language">
+    <button type="button" data-lang="ar" aria-pressed="true" lang="ar">عربي</button>
+    <button type="button" data-lang="en" aria-pressed="false" lang="en">English</button>
+  </div>
+</header>
+<main class="wrap" id="app" aria-live="polite"></main>
+<footer>
+  <p>Created by <b>Mr. Ahmed Oqab</b></p>
+  <p><a href="/privacy/" id="privacyLink">إشعار الخصوصية</a></p>
+  <span class="ver" style="display:block;font-size:.72rem;letter-spacing:.05em;margin-top:.3rem;opacity:.8">v0.1 &middot; 12 Dec 2026</span>
+</footer>
+<script src="/shared/firebase-config.js"></script>
+<script src="/shared/account.js"></script>
+<script>
+(function(){
+  var app=document.getElementById('app');
+  var M=window.OQAccount;
+  var LANG_KEY='oqab-acct-lang';
+  var lang=(function(){try{return localStorage.getItem(LANG_KEY)==='en'?'en':'ar'}catch(e){return 'ar'}})();
+  var pendingMerge=false;
+
+  function setLang(l){
+    lang=l; try{localStorage.setItem(LANG_KEY,l)}catch(e){}
+    M.lang(l);
+    document.documentElement.lang=l; document.documentElement.dir=(l==='ar'?'rtl':'ltr');
+    document.getElementById('pageTitle').textContent=(l==='ar'?'حساب الطالب':'Student account');
+    document.getElementById('privacyLink').textContent=M.t('privacy');
+    Array.prototype.forEach.call(document.querySelectorAll('.langswitch button'),function(b){
+      b.setAttribute('aria-pressed',b.getAttribute('data-lang')===l?'true':'false');
+    });
+    render();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.langswitch button'),function(b){
+    b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'))});
+  });
+
+  function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+  function msg(card,text,kind){ var m=el('p','msg '+(kind||'info')); m.textContent=text; card.appendChild(m); return m; }
+
+  function render(){
+    app.innerHTML='';
+    var st=M.state;
+    if(st.mode==='off'){ renderUnconfigured(); return; }
+    if(st.user) renderSignedIn(); else renderSignedOut();
+  }
+  function renderUnconfigured(){
+    var c=el('div','card');
+    c.appendChild(el('h1',null,M.lang()==='ar'?'الحسابات لسه مش مفعّلة':'Accounts are not on yet'));
+    c.appendChild(el('p','muted',M.t('noConfig')));
+    c.appendChild(el('p','muted',M.t('note')));
+    app.appendChild(c);
+  }
+
+  function renderSignedOut(){
+    var c=el('div','card');
+    c.appendChild(el('h1',null,lang==='ar'?'دخول الطالب':'Student sign-in'));
+    c.appendChild(el('p','muted',M.t('note')));
+
+    var tabs=el('div','tabs'); tabs.setAttribute('role','tablist');
+    var b1=el('button',null,M.t('signin')); b1.type='button'; b1.setAttribute('role','tab');
+    var b2=el('button',null,M.t('firstTime')); b2.type='button'; b2.setAttribute('role','tab');
+    tabs.appendChild(b1); tabs.appendChild(b2);
+    c.appendChild(tabs);
+
+    var body=el('div'); c.appendChild(body);
+
+    function showSignIn(){
+      b1.setAttribute('aria-selected','true'); b2.setAttribute('aria-selected','false');
+      body.innerHTML='';
+      body.appendChild(field('in-code',M.t('code'),'text','7d-014'));
+      body.appendChild(field('in-pin',M.t('pin'),'password',''));
+      var go=el('button','btn',M.t('signin')); go.type='button';
+      go.addEventListener('click',function(){
+        var code=val('in-code'), pin=val('in-pin');
+        if(!code||!/^\d{6}$/.test(pin)){ msg(body,M.t('needFields'),'err'); return; }
+        go.disabled=true; go.textContent=M.t('syncing');
+        M.signIn(code,pin).then(function(r){
+          pendingMerge=true; go.disabled=false; render();
+        }).catch(function(e){ go.disabled=false; go.textContent=M.t('signin'); msg(body,M.friendly(e),'err'); });
+      });
+      body.appendChild(go);
+      var h=el('p','note');
+      h.innerHTML='<a href="/privacy/">'+M.t('privacy')+'</a>';
+      body.appendChild(h);
+    }
+    function showCreate(){
+      b1.setAttribute('aria-selected','false'); b2.setAttribute('aria-selected','true');
+      body.innerHTML='';
+      body.appendChild(field('c-code',M.t('code'),'text','7d-014'));
+      body.appendChild(field('c-join',M.t('joinCode'),'text',''));
+      body.appendChild(field('c-name',M.t('displayName'),'text',''));
+      body.appendChild(field('c-pin',M.t('pin'),'password',''));
+      body.appendChild(field('c-pin2',M.t('confirmPin'),'password',''));
+      var cons=el('label','consent');
+      cons.innerHTML='<input type="checkbox" id="c-consent"><span>'+M.t('consent')+' <a href="/privacy/" target="_blank" rel="noopener">'+M.t('privacy')+'</a></span>';
+      body.appendChild(cons);
+      var go=el('button','btn',M.t('create')); go.type='button';
+      go.addEventListener('click',function(){
+        var code=val('c-code'), join=val('c-join'), pin=val('c-pin'), pin2=val('c-pin2');
+        if(!code||!join){ msg(body,M.t('needFields'),'err'); return; }
+        if(!/^\d{6}$/.test(pin)){ msg(body,M.t('badPin'),'err'); return; }
+        if(pin!==pin2){ msg(body,M.t('pinMismatch'),'err'); return; }
+        if(!document.getElementById('c-consent').checked){ msg(body,M.t('needConsent'),'err'); return; }
+        go.disabled=true; go.textContent=M.t('syncing');
+        M.createAccount({code:code,joinCode:join,pin:pin,displayName:val('c-name')}).then(function(){
+          pendingMerge=true; go.disabled=false; render();
+        }).catch(function(e){ go.disabled=false; go.textContent=M.t('create'); msg(body,M.friendly(e),'err'); });
+      });
+      body.appendChild(go);
+    }
+    b1.addEventListener('click',showSignIn); b2.addEventListener('click',showCreate);
+    showSignIn();
+    app.appendChild(c);
+  }
+
+  function field(id,label,type,ph){
+    var f=el('div','field');
+    var l=el('label',null,label); l.setAttribute('for',id);
+    var i=el('input'); i.id=id; i.type=type||'text';
+    if(type==='password'){i.inputMode='numeric';i.maxLength=6;i.autocomplete='off';}
+    if(ph)i.placeholder=ph;
+    f.appendChild(l); f.appendChild(i);
+    if(id==='c-join'){ var h=el('p','hint',lang==='ar'?'من المدرس':'From your teacher'); f.appendChild(h); }
+    return f;
+  }
+  function val(id){ var e=document.getElementById(id); return e?String(e.value||'').trim():''; }
+
+  function renderSignedIn(){
+    var st=M.state, u=st.user;
+    var c=el('div','card');
+    c.appendChild(el('h1',null,lang==='ar'?'حسابي':'My account'));
+    var who=el('div','who');
+    who.appendChild(el('span','code',u.code||''));
+    who.appendChild(el('span','cls',(lang==='ar'?'الصف: ':'Class: ')+(u.classId||'')));
+    c.appendChild(who);
+    if(pendingMerge){
+      pendingMerge=false;
+      msg(c,M.t('mergeNew'),'ok');
+    }
+    var ul=el('ul','sections');
+    ['map','skillPractice','vocabulary','grammar'].forEach(function(n){
+      var li=el('li');
+      li.appendChild(el('span',null,M.sectionLabel(n,lang)));
+      li.appendChild(el('span','ok',lang==='ar'?'متزامن':'synced'));
+      ul.appendChild(li);
+    });
+    c.appendChild(el('h2',null,lang==='ar'?'التقدم':'Progress'));
+    c.appendChild(ul);
+
+    c.appendChild(el('h2',null,M.t('changePin')));
+    c.appendChild(el('p','muted',M.t('changePinHint')));
+    c.appendChild(field('p-cur',M.t('pin'),'password',''));
+    c.appendChild(field('p-new',M.t('confirmPin'),'password',''));
+    var cp=el('button','btn ghost',M.t('changePin')); cp.type='button';
+    cp.addEventListener('click',function(){
+      var cur=val('p-cur'), nx=val('p-new');
+      if(!/^\d{6}$/.test(nx)){ msg(c,M.t('badPin'),'err'); return; }
+      cp.disabled=true;
+      M.changePin(cur,nx).then(function(){ cp.disabled=false; msg(c,M.t('pinChanged'),'ok'); })
+        .catch(function(e){ cp.disabled=false; msg(c,M.t('pinWrong'),'err'); });
+    });
+    c.appendChild(cp);
+
+    var out=el('button','btn ghost',M.t('signoutKeep')); out.type='button';
+    out.addEventListener('click',function(){ M.signOut(false).then(function(){ render(); }); });
+    c.appendChild(out);
+    var clr=el('button','btn danger',M.t('clearDevice')); clr.type='button';
+    clr.addEventListener('click',function(){ M.signOut(true).then(function(){ render(); }); });
+    c.appendChild(clr);
+    c.appendChild(el('p','note',M.t('note')));
+    app.appendChild(c);
+  }
+
+  setLang(lang);
+  document.addEventListener('oq-account-ready',function(){ render(); });
+  if(M.state.ready) render();
+})();
+</script>
+</body>
+</html>
