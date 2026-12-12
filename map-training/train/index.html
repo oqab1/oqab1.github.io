@@ -60,8 +60,41 @@
     passages: {}, answered: false, retryItem: null, shownAt: 0, retryUsed: 0, startAt: Date.now()
   };
 
+  var RESUME_KEY = 'map.train.session.v1';
+  var RESUME_MAX_MS = 3 * 60 * 60 * 1000;   // a session older than three hours is dropped
+
+  function saveSession() {
+    try {
+      localStorage.setItem(RESUME_KEY, JSON.stringify({
+        plan: S.plan, idx: S.idx, answers: S.answers, sessionId: S.sessionId,
+        subject: subject || 'mixed', startAt: S.startAt, savedAt: Date.now()
+      }));
+    } catch (e) {}
+  }
+  function clearSession() { try { localStorage.removeItem(RESUME_KEY); } catch (e) {} }
+  function loadSession() {
+    var raw = null;
+    try { raw = localStorage.getItem(RESUME_KEY); } catch (e) { return null; }
+    if (!raw) return null;
+    var d;
+    try { d = JSON.parse(raw); } catch (e) { clearSession(); return null; }
+    if (!d || !d.plan || !d.plan.length || typeof d.savedAt !== 'number') { clearSession(); return null; }
+    if (Date.now() - d.savedAt > RESUME_MAX_MS) { clearSession(); return null; }
+    // resume at the first question that has no recorded answer, so nothing is scored twice
+    var done = Array.isArray(d.answers) ? d.answers.length : 0;
+    if (done >= d.plan.length) { clearSession(); return null; }
+    return d;
+  }
+
   MAP.bank.init().then(function () {
-    setup();
+    var resumed = loadSession();
+    if (!resumed) { setup(); return; }
+    subject = resumed.subject;
+    S.plan = resumed.plan; S.answers = resumed.answers || []; S.sessionId = resumed.sessionId;
+    S.startAt = resumed.startAt || Date.now();
+    S.idx = S.answers.length;
+    if (S.idx >= S.plan.length) { clearSession(); setup(); return; }
+    render(true);
   });
 
   function setup() {
@@ -104,6 +137,8 @@
         return;
       }
       S.plan = plan; S.idx = 0; S.answers = []; S.startAt = Date.now();
+      S.sessionId = 's' + Date.now();
+      saveSession();
       render();
     });
   }
@@ -118,7 +153,8 @@
     return { 'warm-up': 'Warm-up review', practice: 'Practice', stretch: 'Stretch', mixed: 'Mixed practice' }[role] || 'Practice';
   }
 
-  function render() {
+  function render(resumed) {
+    saveSession();
     var step = S.plan[S.idx];
     var item = step.item;
     S.answered = false; S.retryItem = null; S.shownAt = Date.now();
@@ -131,6 +167,7 @@
         '<span class="tag warn">' + roleLabel(step.role) + '</span>' +
         '<span class="tag band">' + MAP.esc(sk.name) + ' · Band ' + item.band + '</span></div>' +
         '<div class="progress"><i style="width:' + pct + '%"></i></div>' +
+        (resumed ? '<div class="notice"><b>Session restored.</b> You are back at question ' + (S.idx + 1) + ' of ' + S.plan.length + '. Your score so far is kept once.</div>' : '') +
         '<div id="qbody">' + (p ? MAP.ui.passage(p) : '') +
         '<p class="stem">' + MAP.esc(item.stem) + '</p>' + MAP.ui.options(item, {}) + '</div>' +
         '<div id="fbwrap"></div>' +
@@ -154,6 +191,7 @@
     var res = MAP.adaptive.record(profile, item, correct, { sessionId: S.sessionId, retry: isRetry });
     if (!isRetry) S.answers.push({ item: item, correct: correct, role: step.role, ms: Date.now() - S.shownAt });
     MAP.store.save(profile);
+    saveSession();
 
     var body = document.getElementById('qbody');
     body.innerHTML = body.innerHTML.replace('<div class="opts"', '<div class="opts"');
@@ -177,7 +215,7 @@
     var next = document.getElementById('next');
     next.addEventListener('click', function () {
       S.idx++;
-      if (S.idx < S.plan.length) render(); else reflect();
+      if (S.idx < S.plan.length) { saveSession(); render(); } else reflect();
     });
     var retry = document.getElementById('retry');
     if (retry) retry.addEventListener('click', function () {
@@ -218,6 +256,7 @@
   }
 
   function summary(reflection) {
+    clearSession();
     var sum = MAP.session.summary(S.answers);
     var firstAttempts = S.answers.length;
     var strength = sum.strength ? sum.strength.skill.name : '—';
