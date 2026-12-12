@@ -24,6 +24,12 @@
 
   MAP.ui = {
     letters: ['A', 'B', 'C', 'D'],
+    /* Compatibility: the Grammar pages load this file and call MAP.ui.init() to
+       wire the A-/A+ text-size buttons. It moved to MAP.scale.init() in v2, so the
+       name is kept as a thin alias instead of breaking those pages. */
+    init: function () {
+      if (MAP.scale && MAP.scale.init) return MAP.scale.init();
+    },
     disclaimer: function () { return '<p class="disc-short">' + esc(MAP.DISCLAIMER) + '</p>'; },
     bar: function (i, n) {
       var pct = Math.round((i / n) * 100);
