@@ -388,3 +388,13 @@ html.dark .step .sn{background:#3a4054;color:#fff}
 html.dark .step.current .sn{background:#8fb3ff;color:#151824}
 html.dark .ex-cta a,html.dark .ex-cta a:visited{color:#2b2b2b}
 html.dark .mt-wrap .ex-cta a,html.dark .mt-wrap .ex-cta a:visited{color:#2b2b2b}
+
+/* mobile: the step boxes and their meaning strips must never be wider than the card */
+.step,.faq{max-width:100%;box-sizing:border-box}
+.step .mean{max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.step ul,.faq ul{padding-inline-start:1.1rem;padding-inline-end:0;margin-inline:0}
+.step li,.faq li{overflow-wrap:anywhere}
+@media(max-width:400px){
+  .mt-wrap{padding-left:.6rem;padding-right:.6rem}
+  .step,.faq{padding:.8rem}
+}

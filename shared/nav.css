@@ -180,3 +180,10 @@ body.play .oqfoot-word,body.mode-bg .oqfoot-word{color:#f6f2ea}
 body.play .oqfoot-word .oqbrand-e,body.mode-bg .oqfoot-word .oqbrand-e{color:#e6c46a}
 body.play .oqfoot-credit,body.play .oqfoot-ver,body.mode-bg .oqfoot-credit,body.mode-bg .oqfoot-ver{color:#f6f2ea;opacity:1}
 body.play .oqfoot a,body.mode-bg .oqfoot a{color:#9fd8bd}
+
+/* every header control is a real tap target on a phone */
+.oqbrand{min-height:44px;display:inline-flex;align-items:center}
+.oqbrand-bar a,.oqbrand-bar button{min-height:44px;display:inline-flex;align-items:center;padding-block:.35rem}
+@media(max-width:420px){
+  .oqbrand{min-height:44px}
+}

@@ -111,3 +111,16 @@ body.focus .hbar{display:block}
 .passbox.closed .passtext{display:none}
 .passbox.closed .passbar{border-bottom:0;border-radius:.7rem}
 .keepgoing{background:#fff9e8;border-left:5px solid var(--gold);border-radius:.4rem;padding:.6rem .8rem;margin:.75rem 0 .25rem;font-size:1rem;line-height:1.55;color:#3c372f}
+
+/* mobile: skill rows and their meters stay inside the viewport */
+.skrow{max-width:100%;box-sizing:border-box}
+.meterwrap,.meterlab,.meter{max-width:100%}
+@media(max-width:400px){
+  .skrow{gap:.35rem}
+  .meterwrap{width:88px}
+}
+
+@media(max-width:400px){
+  .skills{padding-inline:0}
+  .skrow{padding-inline:.15rem;margin-inline:0}
+}
