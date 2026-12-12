@@ -3,6 +3,7 @@
 (function () {
   var ITEMS = [
     { label: 'Home', href: '/' },
+    { label: 'Practice', href: '/oqab-games/' },
     { label: 'Vocabulary (300 words)', href: '/english-vocabulary/' },
     { label: 'MAP Training', href: '/map-training/' },
     { label: 'Skill Practice', href: '/skill-practice/' },
@@ -11,8 +12,7 @@
     { label: 'For parents', href: '/#parents' },
     { label: 'About Mr. Ahmed Oqab', href: '/about/' },
     { label: 'Suggestions', href: '/suggestions/' },
-    /* Sign in stays hidden until the accounts work is published. */
-    { label: 'Sign in', href: '/account/', hidden: true }
+    { label: 'Sign in', href: '/account/', signin: true }
   ];
   var WA = 'https://wa.me/966599840950';
   var path = location.pathname.replace(/\/index\.html$/, '/');
@@ -44,8 +44,20 @@
     '<div class="oqnav-foot">Created by Mr. Ahmed Oqab<br>v1.9 - 12 Dec 2026</div>';
 
   var ul = nav.querySelector('ul');
+  function accountState() {
+    try {
+      if (window.OQ_ACCOUNT_STATE && window.OQ_ACCOUNT_STATE.signedIn !== undefined) return window.OQ_ACCOUNT_STATE;
+      var raw = localStorage.getItem('oqm-session');
+      if (raw) { var u = JSON.parse(raw); if (u && (u.code || u.uid)) return { signedIn: true, code: u.code || '' }; }
+    } catch (e) {}
+    return { signedIn: false, code: '' };
+  }
+  var ST = accountState();
   ITEMS.forEach(function (it) {
     if (it.hidden) return;
+    if (it.signin) {
+      it = { label: ST.signedIn ? 'Sign out' : 'Sign in', href: '/account/' };
+    }
     var li = document.createElement('li');
     if (it.soon) {
       var s = document.createElement('div');
