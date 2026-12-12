@@ -96,7 +96,7 @@
     ul.appendChild(li);
   });
 
-  var host = document.querySelector('header.top');
+  var host = document.querySelector('header.top') || document.querySelector('header.mt-top') || document.querySelector('header.hero') || document.querySelector('header');
   if (host) { btn.className = 'oqnav-btn in'; host.insertBefore(btn, host.firstChild); }
   else { document.body.appendChild(btn); }
   var chip = document.createElement('a');

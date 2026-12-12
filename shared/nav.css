@@ -5,6 +5,7 @@
 .oqnav-btn:hover,.oqnav-btn:focus-visible{background:var(--green-d,#17543e)}
 .oqnav-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .oqnav-btn.in{position:static;box-shadow:none;flex:none;margin-inline-end:.1rem}
+header.hero .oqnav-btn.in{margin:.2rem auto .4rem}
 .oqnav-btn svg{width:1.4rem;height:1.4rem}
 .oqnav-overlay{position:fixed;inset:0;background:rgba(11,37,69,.55);z-index:80;opacity:0;pointer-events:none;transition:opacity .22s ease}
 .oqnav-overlay.open{opacity:1;pointer-events:auto}
@@ -47,3 +48,9 @@ html[dir='rtl'] .oqnav a[aria-current='page']{box-shadow:inset -3px 0 0 #1f6b4f}
 .oqfoot-wa{display:inline-block;background:#25d366;color:#06301a!important;border-radius:1.2rem;padding:.3rem .8rem;
   text-decoration:none;font-size:.85rem;font-weight:700;margin:.35rem 0}
 .oqfoot-ver{display:block;font-size:.72rem;letter-spacing:.04em;margin-top:.3rem;opacity:.8}
+/* keep the section header readable once the menu button and chip are inside it */
+@media(max-width:600px){
+  .mt-top{flex-wrap:wrap;row-gap:.35rem}
+  .mt-top .mt-name{flex:1 1 100%;order:3;white-space:normal;overflow:visible}
+  .mt-top .oqnav-btn.in,.mt-top .oqnav-chip{flex:none}
+}
