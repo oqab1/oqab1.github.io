@@ -479,11 +479,13 @@ footer .mapfoot a:hover{background:#ddd6fb}
   <div class='box'>
     <h2 id='tmtitle'>Teacher</h2>
     <div id='lockview'>
-      <p>Enter the teacher code to open the teacher panel.</p>
-      <label for='tcode'>Code</label>
-      <input id='tcode' type='password' inputmode='numeric' autocomplete='off' maxlength='8'>
+      <p>Enter your teacher email and password to open the teacher panel.</p>
+      <label for='temail'>Email</label>
+      <input id='temail' type='email' autocomplete='username' inputmode='email'>
+      <label for='tpass'>Password</label>
+      <input id='tpass' type='password' autocomplete='current-password'>
       <p class='err' id='terr'></p>
-      <div class='row'><button class='ghost' id='tcancel' type='button'>Cancel</button><button class='primary' id='tgo' type='button'>Unlock</button></div>
+      <div class='row'><button class='ghost' id='tcancel' type='button'>Cancel</button><button class='primary' id='tgo' type='button'>Sign in</button></div>
     </div>
     <div id='panelview' hidden>
       <p>Signed in as the teacher.</p>
@@ -504,35 +506,53 @@ footer .mapfoot a:hover{background:#ddd6fb}
   Promise.all([mine,get('/get/oqab-games/dashboard'),get('/get/ahmedokap2-vocab/visits'),get('/get/oqab-map/visits'),get('/get/oqab-skill-practice/visits')]).then(function(v){show(v[0]+v[1]+v[2]+v[3]+v[4])});
 })();
 </script>
+<script src="/shared/firebase-config.js"></script>
 <script>
 (function(){
-  var SALT='oqab-games-lock';
-  var HASH='9fab483a31187af096e32684f45a02b27f629c1af8da23ee83c33f196a49b3db';
   var modal=document.getElementById('tmodal'),tbtn=document.getElementById('tbtn'),
-      code=document.getElementById('tcode'),err=document.getElementById('terr'),
+      email=document.getElementById('temail'),pass=document.getElementById('tpass'),err=document.getElementById('terr'),
       lockview=document.getElementById('lockview'),panelview=document.getElementById('panelview');
-  function open(){modal.classList.add('open');lockview.hidden=false;panelview.hidden=true;err.textContent='';code.value='';setTimeout(function(){code.focus()},30)}
+  function open(){modal.classList.add('open');lockview.hidden=false;panelview.hidden=true;err.textContent='';pass.value='';setTimeout(function(){email.focus()},30)}
   function close(){modal.classList.remove('open')}
-  function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(b){return ('0'+b.toString(16)).slice(-2)}).join('')}
+  var SDK='https://www.gstatic.com/firebasejs/10.12.2/';
+  function loadAuth(){
+    var cfg=window.OQ_FIREBASE_CONFIG;
+    if(!cfg||!cfg.projectId){return Promise.reject(new Error('no-config'));}
+    return Promise.all([import(SDK+'firebase-app.js'),import(SDK+'firebase-auth.js')]).then(function(m){
+      var appMod=m[0],authMod=m[1];
+      var app=appMod.getApps&&appMod.getApps().length?appMod.getApp():appMod.initializeApp(cfg);
+      return {authMod:authMod,auth:authMod.getAuth(app)};
+    });
+  }
+  function showPanel(){
+    lockview.hidden=true;panelview.hidden=false;
+    var HUB='https://abacus.jasoncameron.dev';
+    function g(p){return fetch(HUB+p,{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){return (d&&typeof d.value==='number')?d.value:null}).catch(function(){return null})}
+    g('/get/oqab-hub/visits').then(function(v){if(v!==null)document.getElementById('s-hub').textContent=v.toLocaleString('en-US')});
+    g('/get/oqab-games/dashboard').then(function(v){if(v!==null)document.getElementById('s-games').textContent=v.toLocaleString('en-US')});
+    g('/get/ahmedokap2-vocab/visits').then(function(v){if(v!==null)document.getElementById('s-vocab').textContent=v.toLocaleString('en-US')});
+  }
   function unlock(){
-    if(!(window.crypto&&crypto.subtle)){err.textContent='This browser cannot check the code.';return}
-    crypto.subtle.digest('SHA-256',new TextEncoder().encode(SALT+':'+code.value)).then(function(h){
-      if(hex(h)===HASH){
-        lockview.hidden=true;panelview.hidden=false;
-        var HUB='https://abacus.jasoncameron.dev';
-        function g(p){return fetch(HUB+p,{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){return (d&&typeof d.value==='number')?d.value:null}).catch(function(){return null})}
-        g('/get/oqab-hub/visits').then(function(v){if(v!==null)document.getElementById('s-hub').textContent=v.toLocaleString('en-US')});
-        g('/get/oqab-games/dashboard').then(function(v){if(v!==null)document.getElementById('s-games').textContent=v.toLocaleString('en-US')});
-        g('/get/ahmedokap2-vocab/visits').then(function(v){if(v!==null)document.getElementById('s-vocab').textContent=v.toLocaleString('en-US')});
-      }else{err.textContent='That code did not work.'}
-    }).catch(function(){err.textContent='This browser cannot check the code.'});
+    var e=(email.value||'').trim().toLowerCase(), p=pass.value||'';
+    if(!e||!p){err.textContent='Enter your email and password.';return;}
+    var btn=document.getElementById('tgo'); btn.disabled=true; btn.textContent='Signing in...';
+    loadAuth().then(function(a){
+      return a.authMod.signInWithEmailAndPassword(a.auth,e,p);
+    }).then(function(cred){
+      try{localStorage.setItem('oq_teacher_uid',cred.user.uid);}catch(_){}
+      pass.value=''; showPanel();
+    }).catch(function(ex){
+      var code=(ex&&ex.code)||'';
+      err.textContent=(code.indexOf('invalid-credential')>=0||code.indexOf('wrong-password')>=0||code.indexOf('user-not-found')>=0||code.indexOf('invalid-email')>=0)
+        ? 'That email and password did not match.' : 'Could not sign in. Check your connection and try again.';
+    }).then(function(){btn.disabled=false;btn.textContent='Sign in';});
   }
   tbtn.addEventListener('click',open);
   document.getElementById('tcancel').addEventListener('click',close);
   document.getElementById('tdone').addEventListener('click',close);
-  document.getElementById('tlock').addEventListener('click',function(){close();lockview.hidden=false;panelview.hidden=true;err.textContent='';code.value=''});
+  document.getElementById('tlock').addEventListener('click',function(){close();lockview.hidden=false;panelview.hidden=true;err.textContent='';pass.value=''});
   document.getElementById('tgo').addEventListener('click',unlock);
-  code.addEventListener('keydown',function(e){if(e.key==='Enter')unlock()});
+  pass.addEventListener('keydown',function(e){if(e.key==='Enter')unlock()});
   modal.addEventListener('click',function(e){if(e.target===modal)close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 })();
