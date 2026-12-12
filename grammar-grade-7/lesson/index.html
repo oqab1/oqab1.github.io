@@ -49,7 +49,7 @@
   MAP.ui.init();
   var esc=MAP.esc;
   var id=new URLSearchParams(location.search).get('lesson');
-  var i=0, L=null, topbar=document.querySelector('.mt-top');
+  var i=0, L=null, META=null, topbar=document.querySelector('.mt-top');
   function focusMode(on,name){
     document.body.classList.toggle('focus',!!on);
     if(topbar&&window.innerWidth<=640) document.documentElement.style.setProperty('--barh',topbar.offsetHeight+'px');
@@ -65,7 +65,7 @@
   }
   G.load().then(function(){ return G.lessonPack.load(id); }).then(function(l){
     L=l;
-    var meta=G.lesson(id);
+    var meta=G.lesson(id); META=meta;
     if(!L){ document.getElementById('lesson').innerHTML='<section class="card"><h2>Lesson coming soon</h2><p>This lesson has not arrived yet.</p><p><a href="/grammar-grade-7/#units">Back to the units</a></p></section>'; return; }
     focusMode(true,(meta&&meta.short)||(meta&&meta.name)||'Grammar');
     draw();
@@ -79,19 +79,22 @@
   }
   function body(c){
     if(c.type==='goal'){
-      return (c.text?'<p>'+esc(c.text)+'</p>':'')+(c.goal_en?'<p class="goal"><b>Goal:</b> '+esc(c.goal_en)+'</p>':'');
+      return c.text?'<p>'+esc(c.text)+'</p>':'';
     }
     if(c.type==='rule'){
-      return (c.hint?'<p class="hint"><b>Remember:</b> '+esc(c.hint)+'</p>':'')+steps(c.steps);
+      return (c.text?'<p>'+esc(c.text)+'</p>':'')+steps(c.steps)+
+        (c.hint?'<p class="hint"><b>Remember:</b> '+esc(c.hint)+'</p>':'');
     }
-    if(c.type==='example'){
+    if(c.type==='worked-example'||c.type==='example'){
       var ex=c.explanation||{};
       return '<p class="goal"><b>'+esc(c.question||'')+'</b></p>'+steps(c.steps)+
         (ex.answer?'<p class="answer"><b>Answer:</b> '+esc(ex.answer)+'</p>':'')+
+        (ex.evidence_or_rule?'<p>'+esc(ex.evidence_or_rule)+'</p>':'')+
         (ex.strategy?'<p class="hint"><b>Next time:</b> '+esc(ex.strategy)+'</p>':'');
     }
-    if(c.type==='try-it'){
-      return '<p class="goal">'+esc(c.question||'')+'</p>'+MAP.ui.options(c,{})+
+    if(c.type==='try-it'||c.type==='common-trap'){
+      return (c.text?'<p>'+esc(c.text)+'</p>':'')+
+        '<p class="goal">'+esc(c.question||'')+'</p>'+MAP.ui.options(c,{})+
         (c.hint?'<p class="hint"><b>Hint:</b> '+esc(c.hint)+'</p>':'')+'<div id="fb"></div>';
     }
     if(c.type==='practice-entry'){
@@ -106,7 +109,7 @@
     var nextLabel = last ? 'Start practice' : (c.type==='practice-entry' ? (c.button||'Start practice') : 'Next');
     document.getElementById('lesson').innerHTML=
       '<section class="lessoncard">'+
-        '<div class="eyebrow">LESSON'+(L.goal_en?' &middot; '+esc(L.goal_en):'')+'</div>'+
+        '<div class="eyebrow">'+(META&&META.n?'LESSON '+META.n:'LESSON')+'</div>'+
         '<h2>'+esc(c.title||'')+'</h2>'+
         body(c)+
         '<div class="dots" aria-hidden="true">'+L.cards.map(function(_,k){return '<i class="'+(k<=i?'on':'')+'"></i>';}).join('')+'</div>'+
@@ -121,7 +124,7 @@
     if(prev) prev.addEventListener('click',function(){ if(i){ i--; draw(); scrollToCard(); } });
     barProgress(Math.round((i+1)/L.cards.length*100));
 
-    if(c.type==='try-it'){
+    if(c.type==='try-it'||c.type==='common-trap'){
       document.querySelectorAll('.opt').forEach(function(b){
         b.addEventListener('click',function(){
           var k=parseInt(b.getAttribute('data-i'),10);
