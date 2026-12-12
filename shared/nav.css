@@ -83,13 +83,17 @@ html.oq-teacher-mode body{--oq-teacher-on:1}
 
 /* ---- shared brand: emblem + wordmark, injected by nav.js ---- */
 .oqbrand{display:inline-flex;align-items:center;gap:.45rem;flex:0 0 auto;order:-3;align-self:center;justify-self:start;
-  text-decoration:none;background:#f6f2ea;border-radius:.7rem;padding:.25rem .65rem .25rem .3rem;
-  box-shadow:0 1px 3px rgba(0,0,0,.2);font-family:'Bree Serif',Georgia,serif;line-height:1.1;max-width:100%}
-.oqbrand:hover,.oqbrand:focus-visible{background:#fffdf7}
-.oqbrand:focus-visible{outline:2px solid #d39e3e;outline-offset:2px}
+  text-decoration:none;background:none;border-radius:0;padding:0;
+  box-shadow:none;font-family:'Bree Serif',Georgia,serif;line-height:1.1;max-width:100%}
+.oqbrand:hover,.oqbrand:focus-visible{background:none;opacity:.88}
+.oqbrand:focus-visible{outline:2px solid #d39e3e;outline-offset:3px}
 .oqbrand-mark{display:block;width:30px;height:30px;flex:none}
 .oqbrand-word{font-size:1rem;white-space:nowrap;color:#0b2545}
 .oqbrand-e{color:#a8801f}
+/* the disc sits straight on the surface, so the wordmark follows that surface */
+.oq-brand-on-dark .oqbrand-word,.oqbrand-bar .oqbrand-word{color:#f6f2ea}
+.oq-brand-on-dark .oqbrand-e,.oqbrand-bar .oqbrand-e{color:#e6c46a}
+.oq-brand-on-dark .oqbrand:focus-visible{outline-color:#e6c46a}
 .oqbrand-bar{background:#0b2545;padding:.4rem .7rem;display:flex;align-items:center;gap:.5rem}
 .oqbrand-bar .oqnav-btn.in{margin:0}
 /* grid headers (header.top) get one extra first row for the brand */
@@ -104,9 +108,7 @@ header.top > .oqbrand{grid-area:oqbrand;justify-self:start}
 /* Home hero: the brand sits top-left, the menu button top-right, so the two
    never share a line and the wordmark keeps its cream pill on navy. */
 header.hero{position:relative}
-header.hero .oqbrand{position:absolute;top:.55rem;inset-inline-start:.55rem;z-index:60;background:#f6f2ea!important;color:#0b2545!important}
-header.hero .oqbrand .oqbrand-word{color:#0b2545!important}
-header.hero .oqbrand .oqbrand-e{color:#a8801f!important}
+header.hero .oqbrand{position:absolute;top:.55rem;inset-inline-start:.55rem;z-index:60}
 header.hero .oqnav-btn.in{position:absolute;top:.55rem;inset-inline-start:auto;inset-inline-end:.55rem;left:auto;right:.55rem;margin:0;z-index:60}
 header.hero{padding-top:3.4rem}
 @media(max-width:520px){header.hero{padding-top:3.2rem}header.hero .oqbrand{max-width:calc(100% - 4.4rem)}header.hero .oqbrand-word{font-size:.9rem}}

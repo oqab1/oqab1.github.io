@@ -108,8 +108,25 @@
     brand.innerHTML = '<img class="oqbrand-mark" src="/assets/logo/oqab-emblem.svg" width="30" height="30" alt="Oqab English logo" decoding="async">' +
       '<span class="oqbrand-word"><span class="oqbrand-o">Oqab</span> <span class="oqbrand-e">English</span></span>';
   }
+  // the emblem has no tile behind it, so the wordmark must follow the surface it sits on
+  function surfaceIsDark(el) {
+    var node = el;
+    while (node && node.nodeType === 1) {
+      var bg = getComputedStyle(node).backgroundColor || '';
+      var m = bg.match(/rgba?\(([^)]+)\)/);
+      if (m) {
+        var p = m[1].split(',').map(function (v) { return parseFloat(v); });
+        if (p.length < 4 || p[3] > 0.35) {
+          return (0.299 * p[0] + 0.587 * p[1] + 0.114 * p[2]) < 140;
+        }
+      }
+      node = node.parentElement;
+    }
+    return false;
+  }
   if (host) {
     host.classList.add('oq-has-brand');
+    if (surfaceIsDark(host)) host.classList.add('oq-brand-on-dark');
     btn.className = 'oqnav-btn in';
     if (brand) host.insertBefore(brand, host.firstChild);
     host.insertBefore(btn, brand ? brand.nextSibling : host.firstChild);
