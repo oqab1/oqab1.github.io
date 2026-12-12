@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l21-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 21,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The runner ran around the track yesterday. Which word is the past form of 'run'?",
+   "options": [
+    "ran",
+    "runner",
+    "track",
+    "yesterday"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "ran",
+    "evidence_or_rule": "'Run' follows run, ran, run. 'Ran' is the past form.",
+    "distractor_note": "'Runner' and 'track' are nouns, and 'yesterday' tells when.",
+    "strategy": "Look for the verb showing the past action."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l21-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 21,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The wind ___ the leaves across the yard. Choose the past form of 'blow'.",
+   "options": [
+    "blown",
+    "blowed",
+    "blew",
+    "blows"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "blew",
+    "evidence_or_rule": "'Blow' follows blow, blew, blown. The past form is 'blew'.",
+    "distractor_note": "'Blown' is the past participle needing have, and 'blowed' adds -ed.",
+    "strategy": "-ew for past form, -wn for participle."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l21-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 21,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the past participle of 'break': The window has ___.",
+   "options": [
+    "broke",
+    "broken",
+    "breaked",
+    "breaking"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "broken",
+    "evidence_or_rule": "After 'has', use the past participle 'broken': break, broke, broken.",
+    "distractor_note": "'Broke' is the past form, and 'breaked' wrongly adds -ed.",
+    "strategy": "Has takes the -en participle."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l21-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 21,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses 'choose' correctly?",
+   "options": [
+    "The student choosed the blue notebook yesterday.",
+    "The student has chose the blue notebook yesterday.",
+    "The student chosen the blue notebook yesterday.",
+    "The student chose the blue notebook yesterday."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The student chose the blue notebook yesterday.",
+    "evidence_or_rule": "'Choose' follows choose, chose, chosen. The past form is 'chose'.",
+    "distractor_note": "'Choosed' adds -ed, 'has chose' pairs has with the past form, and 'chosen' alone needs a helping verb.",
+    "strategy": "Chose alone; chosen after have."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l21-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 21,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which verb does NOT have the same base form and past participle?",
+   "options": [
+    "become",
+    "come",
+    "run",
+    "throw"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "throw",
+    "evidence_or_rule": "'Throw' follows throw, threw, thrown. Become, come, and run return to the base form as participles.",
+    "distractor_note": "'Become', 'come', and 'run' all match their base forms as past participles.",
+    "strategy": "Check the third form of each verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l21-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 21,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "He drives to school. Which revision uses the past form?",
+   "options": [
+    "He drived to school early this morning.",
+    "He drove to school early this morning.",
+    "He has drive to school early this morning.",
+    "He driven to school early this morning."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "He drove to school early this morning.",
+    "evidence_or_rule": "'Drive' follows drive, drove, driven. The past form is 'drove'.",
+    "distractor_note": "'Drived' adds -ed, 'has drive' pairs has with the base form, and 'driven' needs a helping verb.",
+    "strategy": "Drove alone; driven after have."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l21-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 21,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The leaves have fallen from the tree. Which word is the past participle?",
+   "options": [
+    "fallen",
+    "have",
+    "leaves",
+    "tree"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "fallen",
+    "evidence_or_rule": "'Fall' follows fall, fell, fallen. After 'have', 'fallen' is the past participle.",
+    "distractor_note": "'Have' is the helping verb, and 'leaves' and 'tree' are nouns.",
+    "strategy": "Look after have for the participle."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l21-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 21,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the past form of 'give': The teacher ___ us a new book.",
+   "options": [
+    "given",
+    "gived",
+    "gave",
+    "gives"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "gave",
+    "evidence_or_rule": "'Give' follows give, gave, given. The past form is 'gave'.",
+    "distractor_note": "'Given' needs have, has, or had, and 'gived' adds -ed.",
+    "strategy": "Gave alone; given after have."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l21-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 21,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "We ___ our bicycles to the park yesterday. Choose the past form of 'ride'.",
+   "options": [
+    "ridden",
+    "rided",
+    "rode",
+    "rides"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "rode",
+    "evidence_or_rule": "'Ride' follows ride, rode, ridden. The past form is 'rode'.",
+    "distractor_note": "'Ridden' is the past participle, and 'rided' adds -ed.",
+    "strategy": "Rode alone; ridden after have."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l21-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 21,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses 'rise' correctly?",
+   "options": [
+    "The sun rose early this morning.",
+    "The sun rised early this morning.",
+    "The sun has rose early this morning.",
+    "The sun risen early this morning."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The sun rose early this morning.",
+    "evidence_or_rule": "'Rise' follows rise, rose, risen. The past form is 'rose'.",
+    "distractor_note": "'Rised' adds -ed, 'has rose' pairs has with the past form, and 'risen' needs a helping verb.",
+    "strategy": "Rose alone; risen after have."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l21-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 21,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which form is NOT correct for an irregular verb in this lesson?",
+   "options": [
+    "threw",
+    "thrown",
+    "written",
+    "throwed"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "throwed",
+    "evidence_or_rule": "'Throw' follows throw, threw, thrown. 'Throwed' wrongly adds -ed.",
+    "distractor_note": "'Threw' and 'thrown' are correct forms of throw, and 'written' is the past participle of write.",
+    "strategy": "Watch for -ed on irregular verbs."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l21-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 21,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The coach speaks to the team. Which revision uses the past form?",
+   "options": [
+    "The coach speaked to the team before the match.",
+    "The coach spoke to the team before the match.",
+    "The coach has speak to the team before the match.",
+    "The coach spoken to the team before the match."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The coach spoke to the team before the match.",
+    "evidence_or_rule": "'Speak' follows speak, spoke, spoken. The past form is 'spoke'.",
+    "distractor_note": "'Speaked' adds -ed, 'has speak' pairs has with the base form, and 'spoken' needs a helping verb.",
+    "strategy": "Spoke alone; spoken after have."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l21-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 21,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The player has stolen second base. Why is 'stolen' used instead of 'stole'?",
+   "options": [
+    "It shows an action happening right now.",
+    "It follows the helping verb has.",
+    "It is the base form of the verb steal.",
+    "It comes before the subject of the sentence."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "It follows the helping verb has.",
+    "evidence_or_rule": "'Steal' follows steal, stole, stolen. The past participle 'stolen' follows has.",
+    "distractor_note": "'Stole' is the past form standing alone, and 'stolen' is neither base form nor present action.",
+    "strategy": "Has takes the past participle."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l21-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 21,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the past participle of 'take': He has ___ five books from the library.",
+   "options": [
+    "took",
+    "taked",
+    "taking",
+    "taken"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "taken",
+    "evidence_or_rule": "After 'has', use the past participle 'taken': take, took, taken.",
+    "distractor_note": "'Took' is the past form, and 'taked' wrongly adds -ed.",
+    "strategy": "Has plus taken."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l21-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 21,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The boys ___ their homework last night. Choose the past form of 'do'.",
+   "options": [
+    "done",
+    "doed",
+    "did",
+    "does"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "did",
+    "evidence_or_rule": "'Do' follows do, did, done. The past form is 'did'.",
+    "distractor_note": "'Done' needs have, has, or had, and 'doed' adds -ed.",
+    "strategy": "Did alone; done after have."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l21-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 21,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses 'tear' correctly?",
+   "options": [
+    "The paper tore when he pulled it quickly.",
+    "The paper teared when he pulled it quickly.",
+    "The paper has tore when he pulled it quickly.",
+    "The paper torn when he pulled it quickly."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The paper tore when he pulled it quickly.",
+    "evidence_or_rule": "'Tear' follows tear, tore, torn. The past form is 'tore'.",
+    "distractor_note": "'Teared' adds -ed, 'has tore' pairs has with the past form, and 'torn' needs a helping verb.",
+    "strategy": "Tore alone; torn after have."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l21-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 21,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which sentence does NOT use a correct past form?",
+   "options": [
+    "He cutted the paper with scissors yesterday.",
+    "He cut the paper carefully with scissors yesterday.",
+    "He let his brother use the scissors.",
+    "He wore a jacket to school yesterday."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "He cutted the paper with scissors yesterday.",
+    "evidence_or_rule": "'Cut' is the same in all three forms: cut, cut, cut. 'Cutted' wrongly adds -ed.",
+    "distractor_note": "'Cut', 'let', and 'wore' are correct past forms.",
+    "strategy": "Cut and let never change."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l21-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 21,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "They know the answer. Which revision uses the past form?",
+   "options": [
+    "They knowed the answer before the quiz began.",
+    "They has know the answer before the quiz began.",
+    "They known the answer before the quiz began.",
+    "They knew the answer before the quiz began."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "They knew the answer before the quiz began.",
+    "evidence_or_rule": "'Know' follows know, knew, known. The past form is 'knew'.",
+    "distractor_note": "'Knowed' adds -ed, 'has know' pairs has with the base form, and 'known' needs a helping verb.",
+    "strategy": "Knew alone; known after have."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l21-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 21,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "We have been at this school for two years. Which word is the past participle of 'be'?",
+   "options": [
+    "have",
+    "been",
+    "school",
+    "years"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "been",
+    "evidence_or_rule": "The forms of be are am/are/is, was/were, been. After 'have', 'been' is the past participle.",
+    "distractor_note": "'Have' is the helping verb, and 'school' and 'years' are nouns.",
+    "strategy": "Have plus been."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l21-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 21,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the past participle of 'grow': The plant has ___ tall this month.",
+   "options": [
+    "grew",
+    "growed",
+    "grown",
+    "growing"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "grown",
+    "evidence_or_rule": "After 'has', use the past participle 'grown': grow, grew, grown.",
+    "distractor_note": "'Grew' is the past form, and 'growed' wrongly adds -ed.",
+    "strategy": "Has takes the -wn participle."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

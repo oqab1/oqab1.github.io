@@ -1,0 +1,153 @@
+{
+ "id": "grammar-lesson-06",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 1",
+ "lesson_number": 6,
+ "title": "Simple and Compound Sentences",
+ "book_page": 57,
+ "estimated_minutes": 5,
+ "goal_en": "I can tell simple sentences from compound sentences and fix run-on sentences.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can tell simple sentences from compound sentences and fix run-on sentences."
+  },
+  {
+   "type": "rule",
+   "title": "The rule",
+   "text": "A simple sentence has one subject and one predicate, though it may have a compound subject, a compound predicate, or both. A compound sentence contains two or more simple sentences joined by a comma and a coordinating conjunction (and, but, or, nor, or for) or by a semicolon. A run-on sentence is two or more sentences incorrectly written as one; fix it by dividing it or adding the necessary words or punctuation.",
+   "steps": [
+    "Find each subject and its predicate. One pair makes a simple sentence.",
+    "A simple sentence can still have a compound subject or predicate: Ali and Omar run and jump.",
+    "Two simple sentences joined by a comma and 'and', 'but', 'or', 'nor', or 'for' make a compound sentence.",
+    "Two sentences joined with no correct punctuation make a run-on; split them or add a comma and conjunction."
+   ],
+   "hint": "Cover each side of the joining word. If both sides can stand alone, it is compound."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 1",
+   "question": "Ali and Omar throw and catch the ball. What kind of sentence is this?",
+   "options": [
+    "a simple sentence",
+    "a compound sentence",
+    "a run-on sentence",
+    "a sentence fragment"
+   ],
+   "correct_index": 0,
+   "steps": [
+    "The subjects 'Ali and Omar' share the verbs 'throw and catch'.",
+    "That is one subject part and one predicate part.",
+    "So it is a simple sentence."
+   ],
+   "explanation": {
+    "answer": "a simple sentence",
+    "evidence_or_rule": "A simple sentence has one subject and one predicate, but it may have a compound subject and a compound predicate, as here.",
+    "distractor_note": "There are not two separate subject-predicate pairs, so it is not compound or run-on.",
+    "strategy": "Count subject-predicate pairs, not the number of 'and's."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 2",
+   "question": "The rain stopped, and the boys went outside. What kind of sentence is this?",
+   "options": [
+    "a simple sentence",
+    "a compound sentence",
+    "a run-on sentence",
+    "a sentence fragment"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "'The rain stopped' can stand alone.",
+    "'The boys went outside' can stand alone.",
+    "A comma and 'and' join them, making a compound sentence."
+   ],
+   "explanation": {
+    "answer": "a compound sentence",
+    "evidence_or_rule": "A compound sentence joins two simple sentences with a comma and a coordinating conjunction; here 'and' joins them.",
+    "distractor_note": "Each side can stand alone, so it is not simple, and the punctuation is correct, so it is not a run-on.",
+    "strategy": "Check whether both sides can stand alone."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Which sentence is a simple sentence?",
+   "options": [
+    "The boys played soccer, and the students watched.",
+    "The boys played soccer the students watched them.",
+    "The boys and students played soccer.",
+    "The boys played, and they won the match."
+   ],
+   "correct_index": 2,
+   "hint": "A compound subject still makes a simple sentence.",
+   "explanation": {
+    "answer": "The boys and students played soccer.",
+    "evidence_or_rule": "A simple sentence has one subject and one predicate; a compound subject does not change that.",
+    "distractor_note": "Two choices join two simple sentences, and one is a run-on.",
+    "strategy": "Look for one subject part and one predicate part."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "The movie was long I got restless. What is wrong with this sentence?",
+   "options": [
+    "It is only a sentence fragment",
+    "It has no subject",
+    "It has no predicate",
+    "It is a run-on sentence"
+   ],
+   "correct_index": 3,
+   "hint": "Two sentences are pushed together.",
+   "explanation": {
+    "answer": "It is a run-on sentence",
+    "evidence_or_rule": "Two sentences are incorrectly written as one with no joining punctuation, making a run-on.",
+    "distractor_note": "Both parts have subjects and predicates; the problem is how they are joined.",
+    "strategy": "Check how the two complete thoughts are joined."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Which revision fixes the run-on 'The sun set we went home.'?",
+   "options": [
+    "The sun set, and we went home.",
+    "The sun set we went home early.",
+    "The sun set, we went home.",
+    "Setting, the sun we went home."
+   ],
+   "correct_index": 0,
+   "hint": "You need a comma and a joining word.",
+   "explanation": {
+    "answer": "The sun set, and we went home.",
+    "evidence_or_rule": "A run-on can be fixed by adding a comma and a coordinating conjunction between the two simple sentences.",
+    "distractor_note": "A comma alone does not fix it, and the other choices remain run-ons or fragments.",
+    "strategy": "Join the two parts with a comma plus 'and', or split them."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common trap: a comma alone cannot join two sentences",
+   "text": "Joining two simple sentences with only a comma makes a run-on. Use a comma with a coordinating conjunction, a semicolon, or a period.",
+   "question": "It rained hard, the streets flooded. How should this be fixed?",
+   "options": [
+    "It rained hard, the streets flooded quickly.",
+    "It rained hard, and the streets flooded.",
+    "It rained, hard the streets flooded.",
+    "Raining hard, the streets."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "It rained hard, and the streets flooded.",
+    "evidence_or_rule": "Two simple sentences need a comma and a coordinating conjunction, a semicolon, or a period between them.",
+    "distractor_note": "Keeping only the comma leaves a run-on, and the other choices break the sentence.",
+    "strategy": "Check the join between the two complete thoughts."
+   }
+  }
+ ]
+}

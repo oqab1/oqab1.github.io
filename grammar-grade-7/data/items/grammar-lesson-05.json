@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l05-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 5,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The big house on the corner. Why is this a fragment?",
+   "options": [
+    "It has no predicate",
+    "It has no subject at all",
+    "It is too short",
+    "It has no capital"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "It has no predicate",
+    "evidence_or_rule": "A sentence needs a subject and a predicate; these words name a house but say nothing about it.",
+    "distractor_note": "It has a subject and a capital letter.",
+    "strategy": "Check for a subject, a predicate, and a complete thought."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l05-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 5,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which group of words is a complete sentence?",
+   "options": [
+    "At the station in the morning.",
+    "Arriving late at the station.",
+    "The train arrived late.",
+    "The late train at the station."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The train arrived late.",
+    "evidence_or_rule": "A sentence has a subject, 'the train', and a predicate, 'arrived late'.",
+    "distractor_note": "The other choices lack a subject, a predicate, or both.",
+    "strategy": "A complete sentence needs a subject and a predicate expressing a complete thought."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l05-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 5,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The students in my class ___. Choose words that complete the sentence.",
+   "options": [
+    "in the morning",
+    "very carefully",
+    "with their books",
+    "study science"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "study science",
+    "evidence_or_rule": "Adding the predicate 'study science' gives the subject something it does.",
+    "distractor_note": "The other choices add details but no verb, so the fragment remains.",
+    "strategy": "The missing part must supply the subject or predicate the fragment lacks."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l05-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 5,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which group of words is NOT a fragment?",
+   "options": [
+    "Singing in the morning.",
+    "Birds sing in the morning.",
+    "The birds in the tall tree.",
+    "In the morning near the river."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Birds sing in the morning.",
+    "evidence_or_rule": "This has a subject, 'birds', and a predicate, 'sing in the morning', so it is a complete sentence.",
+    "distractor_note": "The other choices lack a subject, a predicate, or both.",
+    "strategy": "Test every choice for a subject and a predicate; pick the odd one out."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l05-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 5,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "Ran to the bus stop quickly. Which revision fixes this fragment?",
+   "options": [
+    "Running to the bus stop quickly.",
+    "Ali ran to the bus stop quickly.",
+    "To the bus stop quickly in the morning.",
+    "Ran quickly to the bus stop today."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Ali ran to the bus stop quickly.",
+    "evidence_or_rule": "Adding the subject 'Ali' gives the predicate someone who ran.",
+    "distractor_note": "The other choices still lack a subject.",
+    "strategy": "Add the missing subject or predicate without changing the meaning."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l05-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 5,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the words that fix the fragment: The book on the desk ___.",
+   "options": [
+    "very new",
+    "on the desk",
+    "with a red cover",
+    "is new"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "is new",
+    "evidence_or_rule": "Adding the predicate 'is new' tells what the book is like, completing the sentence.",
+    "distractor_note": "The other choices add details but no verb.",
+    "strategy": "Choose the form that gives the fragment the part it is missing."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l05-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 5,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Under the old bridge near the river. What does this fragment lack?",
+   "options": [
+    "a subject and a predicate",
+    "only a subject, nothing else",
+    "only a predicate",
+    "an end mark"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "a subject and a predicate",
+    "evidence_or_rule": "These words tell where, but name no subject and give no predicate.",
+    "distractor_note": "It has an end mark; both main parts are missing.",
+    "strategy": "Check for a subject, a predicate, and a complete thought."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l05-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 5,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which group of words is a fragment?",
+   "options": [
+    "The boys played on the soccer field.",
+    "Ali kicked the ball across the field.",
+    "The boys on the soccer field.",
+    "The soccer field is near our school."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The boys on the soccer field.",
+    "evidence_or_rule": "These words name a subject but give no predicate, so they are a fragment.",
+    "distractor_note": "The other choices each have a subject and a predicate.",
+    "strategy": "A complete sentence needs a subject and a predicate expressing a complete thought."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l05-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 5,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "___ climbed the mountain last summer. Choose a subject that completes the sentence.",
+   "options": [
+    "Climbing",
+    "Last summer",
+    "The boys",
+    "Very slowly"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The boys",
+    "evidence_or_rule": "Adding the subject 'the boys' tells who climbed, completing the sentence.",
+    "distractor_note": "The other choices do not name who climbed.",
+    "strategy": "The missing part must supply the subject or predicate the fragment lacks."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l05-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 5,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which fragment lacks a predicate?",
+   "options": [
+    "The red car in the street.",
+    "Drove down the street quickly.",
+    "Parked near the school gate.",
+    "Turned left at the corner."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The red car in the street.",
+    "evidence_or_rule": "These words name a car but say nothing about it, so the predicate is missing.",
+    "distractor_note": "The other fragments have predicates but lack subjects.",
+    "strategy": "Test every choice for a subject and a predicate; pick the odd one out."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l05-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 5,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The teacher in the classroom. Which revision fixes this fragment?",
+   "options": [
+    "The teacher in the big classroom near the door.",
+    "The teacher stood in the classroom.",
+    "In the classroom, the teacher.",
+    "The tall teacher in the classroom."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The teacher stood in the classroom.",
+    "evidence_or_rule": "Adding the predicate 'stood' tells what the teacher did.",
+    "distractor_note": "The other choices still lack a predicate.",
+    "strategy": "Add the missing subject or predicate without changing the meaning."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l05-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 5,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the complete sentence.",
+   "options": [
+    "Reading every night.",
+    "Every night before bed.",
+    "The book every night.",
+    "He reads every night."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "He reads every night.",
+    "evidence_or_rule": "A sentence has a subject, 'he', and a predicate, 'reads every night'.",
+    "distractor_note": "The other choices lack a subject or a predicate.",
+    "strategy": "Choose the form that gives the fragment the part it is missing."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l05-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 5,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Because he was late. Why is this group of words a fragment?",
+   "options": [
+    "It has no subject and no predicate at all",
+    "It has no verb at all",
+    "It is much too short",
+    "It does not express a complete thought"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "It does not express a complete thought",
+    "evidence_or_rule": "Although it has a subject and a verb, 'because' leaves the thought unfinished, so it is a fragment.",
+    "distractor_note": "It does contain 'he' and 'was'; the problem is the incomplete thought.",
+    "strategy": "Check for a subject, a predicate, and a complete thought."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l05-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 5,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which of these groups of words is a complete sentence?",
+   "options": [
+    "Early in the morning today.",
+    "The sun rose early today.",
+    "Rising early over the hills.",
+    "The sun over the hills."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The sun rose early today.",
+    "evidence_or_rule": "This has a subject, 'the sun', and a predicate, 'rose early today'.",
+    "distractor_note": "The other choices lack a subject or a predicate.",
+    "strategy": "A complete sentence needs a subject and a predicate expressing a complete thought."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l05-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 5,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "My friend and I ___ to school together. Choose a predicate that completes the sentence.",
+   "options": [
+    "together",
+    "to school",
+    "walk",
+    "every morning"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "walk",
+    "evidence_or_rule": "Adding the verb 'walk' gives the subject a predicate.",
+    "distractor_note": "The other choices add details but no verb.",
+    "strategy": "The missing part must supply the subject or predicate the fragment lacks."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l05-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 5,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which group of words is NOT a complete sentence?",
+   "options": [
+    "The tall trees in the forest.",
+    "Tall trees grow in the forest.",
+    "The forest is full of tall trees.",
+    "We walked through the tall forest."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The tall trees in the forest.",
+    "evidence_or_rule": "These words name trees but give no predicate, so they are a fragment.",
+    "distractor_note": "The other choices each have a subject and a predicate.",
+    "strategy": "Test every choice for a subject and a predicate; pick the odd one out."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l05-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 5,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "After the match ended. Which revision makes a complete sentence?",
+   "options": [
+    "After the match ended, we went home.",
+    "After the long match ended yesterday.",
+    "The match after it ended yesterday.",
+    "After the match, ended the game."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "After the match ended, we went home.",
+    "evidence_or_rule": "Adding 'we went home' completes the thought with a subject and a predicate.",
+    "distractor_note": "The other choices still leave the thought incomplete or are incorrectly written.",
+    "strategy": "Add the missing subject or predicate without changing the meaning."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l05-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 5,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the words that fix the fragment: ___ barked at the mail carrier.",
+   "options": [
+    "Barking loudly",
+    "At the gate",
+    "Very loudly",
+    "The dog"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The dog",
+    "evidence_or_rule": "Adding the subject 'the dog' tells what barked, completing the sentence.",
+    "distractor_note": "The other choices do not name a subject.",
+    "strategy": "Choose the form that gives the fragment the part it is missing."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l05-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 5,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Went to the market with his father. What does this fragment lack?",
+   "options": [
+    "a predicate",
+    "a subject",
+    "a verb",
+    "an end mark"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "a subject",
+    "evidence_or_rule": "The predicate is there, but nothing tells who went, so the subject is missing.",
+    "distractor_note": "It has a verb, 'went', and an end mark.",
+    "strategy": "Check for a subject, a predicate, and a complete thought."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l05-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 5,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is complete and correctly written?",
+   "options": [
+    "The cat on the warm mat.",
+    "Slept on the mat all day.",
+    "The cat slept on the mat.",
+    "On the mat in the sun."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The cat slept on the mat.",
+    "evidence_or_rule": "This has a subject, 'the cat', and a predicate, 'slept on the mat'.",
+    "distractor_note": "The other choices lack a subject or a predicate.",
+    "strategy": "A complete sentence needs a subject and a predicate expressing a complete thought."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

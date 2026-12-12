@@ -1,0 +1,153 @@
+{
+ "id": "grammar-lesson-26",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 4",
+ "lesson_number": 26,
+ "title": "Pronouns: Reflexive and Intensive",
+ "book_page": 111,
+ "estimated_minutes": 5,
+ "goal_en": "I can tell reflexive pronouns from intensive pronouns and use the correct -self or -selves form.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can tell reflexive pronouns from intensive pronouns and use the correct -self or -selves form."
+  },
+  {
+   "type": "rule",
+   "title": "The rule",
+   "text": "A reflexive pronoun refers to a noun or another pronoun and shows that the same person or thing is involved. It is formed by adding -self or -selves: myself, yourself, himself, itself, ourselves, yourselves, themselves. An intensive pronoun has the same forms but only adds emphasis to a noun or pronoun already named.",
+   "steps": [
+    "Reflexive: Omar bought himself a new notebook. The action returns to Omar.",
+    "Intensive: Omar himself bought the notebook. 'Himself' only emphasizes Omar.",
+    "Test: if you can remove the -self word and the sentence still makes sense, it is intensive. If the sentence breaks, it is reflexive.",
+    "Match the form to the person and number: I-myself, you-yourself or yourselves, he-himself, it-itself, we-ourselves, they-themselves."
+   ],
+   "hint": "First match the -self form to its noun or pronoun. Then try removing it to tell reflexive from intensive."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 1",
+   "question": "George bought himself a birthday present. How is 'himself' used?",
+   "options": [
+    "as a reflexive pronoun",
+    "as an intensive pronoun",
+    "as a possessive pronoun",
+    "as an object pronoun only"
+   ],
+   "correct_index": 0,
+   "steps": [
+    "'Himself' refers to George, the subject.",
+    "It shows the same person buys and receives.",
+    "That makes it a reflexive pronoun."
+   ],
+   "explanation": {
+    "answer": "as a reflexive pronoun",
+    "evidence_or_rule": "'Himself' refers back to George and is needed as the receiver of 'bought', so it is reflexive.",
+    "distractor_note": "It does not merely emphasize George, and it is not a possessive form.",
+    "strategy": "Try removing it: 'George bought a birthday present' changes who receives it, so it is reflexive."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 2",
+   "question": "You yourself can understand how I feel. How is 'yourself' used?",
+   "options": [
+    "as a reflexive pronoun",
+    "as an intensive pronoun",
+    "as a subject pronoun",
+    "as a possessive pronoun"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "'Yourself' refers to 'you'.",
+    "Remove it and the sentence still makes sense.",
+    "A -self word used only for emphasis is intensive."
+   ],
+   "explanation": {
+    "answer": "as an intensive pronoun",
+    "evidence_or_rule": "'Yourself' only adds emphasis to 'you', which is already named, so it is intensive.",
+    "distractor_note": "The sentence still makes sense without it, so it is not reflexive; it is also not a subject or possessive form.",
+    "strategy": "Remove it: 'You can understand' still works, so it is intensive."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Deep-sea divers must protect ___ under water. Which pronoun completes the sentence?",
+   "options": [
+    "themself",
+    "themselves",
+    "theirselves",
+    "himself"
+   ],
+   "correct_index": 1,
+   "hint": "The subject 'divers' is plural.",
+   "explanation": {
+    "answer": "themselves",
+    "evidence_or_rule": "'Divers' is plural, so the reflexive form is 'themselves'.",
+    "distractor_note": "'Themself' and 'theirselves' are not correct forms, and 'himself' is singular.",
+    "strategy": "Plural people take -selves: themselves."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "The JIM suit itself contains a breathing apparatus. How is 'itself' used?",
+   "options": [
+    "as a reflexive pronoun",
+    "as an intensive pronoun",
+    "as a possessive pronoun",
+    "as an indefinite pronoun"
+   ],
+   "correct_index": 1,
+   "hint": "Try the removal test.",
+   "explanation": {
+    "answer": "as an intensive pronoun",
+    "evidence_or_rule": "'Itself' only emphasizes 'the JIM suit', so it is an intensive pronoun.",
+    "distractor_note": "Removing it leaves a complete sentence, so it is not reflexive; it shows no possession and is not indefinite.",
+    "strategy": "Remove it: 'The suit contains...' still works, so it is intensive."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "I taught ___ to type with both hands. Which pronoun completes the sentence?",
+   "options": [
+    "myself",
+    "yourself",
+    "himself",
+    "ourselves"
+   ],
+   "correct_index": 0,
+   "hint": "The subject is 'I'.",
+   "explanation": {
+    "answer": "myself",
+    "evidence_or_rule": "The subject is 'I', so the reflexive form is 'myself'.",
+    "distractor_note": "'Yourself' matches 'you', 'himself' matches 'he', and 'ourselves' matches 'we'.",
+    "strategy": "Match the -self form to the subject."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common trap: hisself and theirselves are not words",
+   "text": "Reflexive and intensive pronouns are built from personal pronouns plus -self or -selves. Forms such as 'hisself' and 'theirselves' are never correct in standard English.",
+   "question": "Which sentence uses correct pronoun forms?",
+   "options": [
+    "Omar hurt hisself during the game today.",
+    "The boys taught theirselves to swim today.",
+    "Omar hurt himself during the game today.",
+    "We taught ourselfs to swim this summer."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Omar hurt himself during the game today.",
+    "evidence_or_rule": "The correct reflexive form for 'he' is 'himself', formed from the object pronoun 'him' plus -self.",
+    "distractor_note": "'Hisself', 'theirselves', and 'ourselfs' are not correct forms.",
+    "strategy": "Build the form from me/you/him/it/us/them plus -self or -selves."
+   }
+  }
+ ]
+}

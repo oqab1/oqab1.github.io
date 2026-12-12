@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l22-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 22,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Yusuf carried the box, and he put it on the table. Which word is a subject pronoun?",
+   "options": [
+    "he",
+    "box",
+    "it",
+    "table"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "he",
+    "evidence_or_rule": "'He' is a subject pronoun; it is the subject of 'put'.",
+    "distractor_note": "'It' is an object pronoun here, and 'box' and 'table' are nouns.",
+    "strategy": "Find the pronoun that does the action."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l22-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 22,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "The librarian handed the atlas to ___. Choose the correct pronoun.",
+   "options": [
+    "I",
+    "me",
+    "we",
+    "he"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "me",
+    "evidence_or_rule": "An object pronoun follows the preposition 'to'. 'Me' is the object form for the speaker.",
+    "distractor_note": "'I', 'we', and 'he' are subject pronouns and cannot be the object of 'to'.",
+    "strategy": "After 'to', choose an object form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l22-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 22,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "___ are going to the science museum tomorrow. Choose the pronoun for the speaker and his classmates.",
+   "options": [
+    "Us",
+    "Them",
+    "We",
+    "Him"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "We",
+    "evidence_or_rule": "'We' is the first-person plural subject pronoun: the speaker plus at least one more person.",
+    "distractor_note": "'Us', 'them', and 'him' are object pronouns, but the blank is the subject of 'are going'.",
+    "strategy": "Speaker plus others, as subject, is 'we'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l22-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 22,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses a personal pronoun correctly?",
+   "options": [
+    "The boys finished early, so them went home.",
+    "The boys finished early, so him went home.",
+    "The boys finished early, so us went home.",
+    "The boys finished early, so they went home."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The boys finished early, so they went home.",
+    "evidence_or_rule": "'They' is the plural subject pronoun replacing 'the boys' as the subject of 'went'.",
+    "distractor_note": "'Them', 'him', and 'us' are object pronouns and cannot be the subject of 'went'.",
+    "strategy": "The pronoun before 'went' must be a subject form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l22-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 22,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which word is NOT a subject pronoun?",
+   "options": [
+    "they",
+    "we",
+    "them",
+    "he"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "them",
+    "evidence_or_rule": "'Them' is an object pronoun. The subject form is 'they'.",
+    "distractor_note": "'They', 'we', and 'he' can all be the subject of a sentence.",
+    "strategy": "Test each word before a verb: ___ went home."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l22-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 22,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The teacher praised Omar and Khalid. Which revision replaces the underlined idea 'Omar and Khalid' with a pronoun?",
+   "options": [
+    "The teacher praised them after class.",
+    "The teacher praised they after class today.",
+    "The teacher praised he after class today.",
+    "The teacher praised we after class today."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The teacher praised them after class.",
+    "evidence_or_rule": "'Them' is the plural object pronoun replacing two people as the object of 'praised'.",
+    "distractor_note": "'They', 'he', and 'we' are subject pronouns, so they cannot be the object of 'praised'.",
+    "strategy": "Two people receiving the action take 'them'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l22-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 22,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Please pass the ruler to him when you finish. Which word is an object pronoun?",
+   "options": [
+    "pass",
+    "ruler",
+    "finish",
+    "him"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "him",
+    "evidence_or_rule": "'Him' is an object pronoun; it is the object of the preposition 'to'.",
+    "distractor_note": "'Pass' and 'finish' are verbs, and 'ruler' is a noun.",
+    "strategy": "Look after the preposition 'to'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l22-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 22,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "My brother and I built a model plane. ___ painted it blue. Choose the correct pronoun.",
+   "options": [
+    "Us",
+    "We",
+    "Me",
+    "Them"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "We",
+    "evidence_or_rule": "'We' replaces 'my brother and I' as the subject of 'painted'.",
+    "distractor_note": "'Us', 'me', and 'them' are object pronouns and cannot be the subject.",
+    "strategy": "Speaker plus one more person, as subject, is 'we'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l22-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 22,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The cat chased the mouse, but it did not catch ___. Choose the correct pronoun.",
+   "options": [
+    "he",
+    "it",
+    "we",
+    "they"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "it",
+    "evidence_or_rule": "The second 'it' is the object of 'catch' and replaces 'the mouse', a thing.",
+    "distractor_note": "'He', 'we', and 'they' are subject pronouns; the blank is an object.",
+    "strategy": "Ask: catch what? The mouse, so use 'it'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l22-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 22,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is correct?",
+   "options": [
+    "Me gave the notebook to him yesterday.",
+    "I gave the notebook to he yesterday.",
+    "Him gave the notebook to I yesterday.",
+    "I gave the notebook to him."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "I gave the notebook to him.",
+    "evidence_or_rule": "'I' is the subject pronoun and 'him' is the object of the preposition 'to'.",
+    "distractor_note": "'Me' and 'him' cannot be subjects, and 'he' cannot follow 'to' as its object.",
+    "strategy": "Check both pronouns: subject form first, object form after 'to'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l22-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 22,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which word is NOT an object pronoun?",
+   "options": [
+    "they",
+    "them",
+    "us",
+    "me"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "they",
+    "evidence_or_rule": "'They' is a subject pronoun. Its object form is 'them'.",
+    "distractor_note": "'Them', 'us', and 'me' are all object pronouns.",
+    "strategy": "Test each word after 'to': give it to ___."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l22-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 22,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "Omar lost his pencil, so Omar borrowed one from Yusuf. Which revision replaces the second 'Omar' with a pronoun?",
+   "options": [
+    "Omar lost his pencil, so him borrowed one.",
+    "Omar lost his pencil, so them borrowed one.",
+    "Omar lost his pencil, so he borrowed one.",
+    "Omar lost his pencil, so me borrowed one."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Omar lost his pencil, so he borrowed one.",
+    "evidence_or_rule": "'He' is the singular subject pronoun replacing Omar as the subject of 'borrowed'.",
+    "distractor_note": "'Him', 'them', and 'me' are object pronouns and cannot be the subject of 'borrowed'.",
+    "strategy": "One boy doing the action takes 'he'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l22-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 22,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "You should put your bag under the desk. In this sentence, 'you' is used as which part?",
+   "options": [
+    "the object of a verb",
+    "the object of a preposition",
+    "a possessive pronoun",
+    "the subject"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "the subject",
+    "evidence_or_rule": "'You' is the subject of 'should put'; it tells who should act.",
+    "distractor_note": "'You' is not receiving an action here, and it does not show ownership; 'your' shows ownership.",
+    "strategy": "Ask who should put the bag away."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l22-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 22,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "The goalkeeper stopped the ball and threw ___ to a teammate. Choose the correct pronoun.",
+   "options": [
+    "he",
+    "they",
+    "it",
+    "we"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "it",
+    "evidence_or_rule": "'It' is the object of 'threw' and replaces 'the ball'.",
+    "distractor_note": "'He', 'they', and 'we' are subject pronouns and also refer to people, not the ball.",
+    "strategy": "Ask: threw what? The ball, so use 'it'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l22-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 22,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "___ finished my homework before dinner. Choose the pronoun for the speaker alone.",
+   "options": [
+    "Me",
+    "I",
+    "Us",
+    "We"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "I",
+    "evidence_or_rule": "'I' is the first-person singular subject pronoun, used for the speaker alone as subject.",
+    "distractor_note": "'Me' and 'us' are object pronouns, and 'we' means the speaker plus others.",
+    "strategy": "Speaker alone, as subject, is 'I'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l22-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 22,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses an object pronoun correctly?",
+   "options": [
+    "The coach spoke to us after the game.",
+    "The coach spoke to we after the game today.",
+    "The coach spoke to they after the game today.",
+    "Us spoke to the coach after the game today."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The coach spoke to us after the game.",
+    "evidence_or_rule": "'Us' is the object of the preposition 'to'.",
+    "distractor_note": "'We' and 'they' are subject pronouns, and 'us' cannot be the subject of 'spoke'.",
+    "strategy": "After 'to', use an object pronoun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l22-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 22,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which pronoun is singular?",
+   "options": [
+    "he",
+    "they",
+    "we",
+    "them"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "he",
+    "evidence_or_rule": "'He' refers to one person, so it is singular.",
+    "distractor_note": "'They', 'we', and 'them' each refer to more than one person.",
+    "strategy": "Ask: one person or more than one?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l22-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 22,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The students read the story, and the students answered the questions. Which revision replaces the second 'the students' with a pronoun?",
+   "options": [
+    "The students read the story, and them answered.",
+    "The students read the story, and he answered.",
+    "The students read the story, and they answered.",
+    "The students read the story, and us answered."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The students read the story, and they answered.",
+    "evidence_or_rule": "'They' is the plural subject pronoun replacing 'the students' as the subject of 'answered'.",
+    "distractor_note": "'Them' and 'us' are object pronouns, and 'he' is singular.",
+    "strategy": "Plural subject means 'they'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l22-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 22,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Between you and me, the test was easy. Which of these words is an object pronoun in the sentence?",
+   "options": [
+    "the test",
+    "easy",
+    "was",
+    "me"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "me",
+    "evidence_or_rule": "'Me' is an object pronoun and is one of the objects of the preposition 'between'.",
+    "distractor_note": "'The test' is the subject of 'was' and 'easy' describes it; neither is a pronoun after 'between'.",
+    "strategy": "Objects of a preposition take object forms, even in a pair."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l22-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 22,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "The two engineers checked the bridge and tested ___ carefully. Choose the correct pronoun for the bridge.",
+   "options": [
+    "them",
+    "it",
+    "they",
+    "him"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "it",
+    "evidence_or_rule": "'It' is the singular object pronoun for a thing, the bridge, as the object of 'tested'.",
+    "distractor_note": "'Them' is plural, 'they' is a subject pronoun, and 'him' refers to a person, not the bridge.",
+    "strategy": "One thing as object takes 'it'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

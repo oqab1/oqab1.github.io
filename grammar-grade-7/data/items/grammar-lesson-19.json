@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l19-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 19,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "They have planted trees in the school garden. Which tense is 'have planted'?",
+   "options": [
+    "present perfect",
+    "past perfect",
+    "present progressive",
+    "past progressive"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "present perfect",
+    "evidence_or_rule": "'Have' plus the past participle 'planted' forms the present perfect.",
+    "distractor_note": "Past perfect needs 'had', and progressive forms need a form of be with -ing.",
+    "strategy": "Check the helping verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l19-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 19,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "He ___ completed his homework already. Choose the present perfect helping verb.",
+   "options": [
+    "have",
+    "had",
+    "has",
+    "is"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "has",
+    "evidence_or_rule": "Present perfect with 'he' uses 'has' plus the past participle 'completed'.",
+    "distractor_note": "'Have' does not fit 'he', 'had' makes past perfect, and 'is' needs an -ing word.",
+    "strategy": "He pairs with has."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l19-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 19,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the present perfect form of 'visit' for 'we'.",
+   "options": [
+    "had visited",
+    "have visited",
+    "are visiting",
+    "visit"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "have visited",
+    "evidence_or_rule": "Present perfect is have or has plus the past participle: 'have visited'.",
+    "distractor_note": "'Had visited' is past perfect, 'are visiting' is present progressive, and 'visit' is the base form.",
+    "strategy": "We pairs with have in the present perfect."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l19-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 19,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses the past perfect correctly?",
+   "options": [
+    "The bus has departed before we reached the station.",
+    "The bus had departing before we reached the station.",
+    "The bus were departed before we reached the station.",
+    "The bus had departed before we reached the station."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The bus had departed before we reached the station.",
+    "evidence_or_rule": "'Had departed' shows the departing happened before another past action, reaching the station.",
+    "distractor_note": "'Has departed' is present perfect, 'had departing' mixes had with an -ing form, and 'were departed' is not the past perfect form.",
+    "strategy": "Earlier of two past actions takes had."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l19-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 19,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which verb phrase is NOT a perfect tense?",
+   "options": [
+    "have traveled",
+    "has traveled",
+    "had traveled",
+    "was traveling"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "was traveling",
+    "evidence_or_rule": "Perfect tenses use a form of have with a past participle. 'Was traveling' is past progressive.",
+    "distractor_note": "'Have traveled', 'has traveled', and 'had traveled' are perfect forms.",
+    "strategy": "Perfect needs have, has, or had."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l19-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 19,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The team finished the drill. Which revision uses the present perfect?",
+   "options": [
+    "The team had finished the drill earlier.",
+    "The team has finished the drill already.",
+    "The team is finishing the drill right now.",
+    "The team finishes the drill every day."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The team has finished the drill already.",
+    "evidence_or_rule": "'Has finished' is has plus a past participle, the present perfect.",
+    "distractor_note": "'Had finished' is past perfect, 'is finishing' is present progressive, and 'finishes' is simple present.",
+    "strategy": "Look for has plus a past participle."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l19-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 19,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Before the bell rang, we had packed our bags. Which action happened first?",
+   "options": [
+    "We packed our bags.",
+    "The bell rang first.",
+    "Both happened together.",
+    "Neither action happened."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "We packed our bags.",
+    "evidence_or_rule": "The past perfect 'had packed' names the action before the other past action, the bell ringing.",
+    "distractor_note": "The bell ringing is the later past action, so the other choices reverse or deny the order.",
+    "strategy": "The had-action comes first."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l19-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 19,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the past perfect form of 'finish' for 'they'.",
+   "options": [
+    "have finished",
+    "are finishing",
+    "had finished",
+    "finishes"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "had finished",
+    "evidence_or_rule": "Past perfect is had plus the past participle for every subject: 'had finished'.",
+    "distractor_note": "'Have finished' is present perfect, 'are finishing' is present progressive, and 'finishes' is simple present.",
+    "strategy": "Had works with every subject."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l19-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 19,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "I ___ watched this match before. Choose the present perfect helping verb.",
+   "options": [
+    "has",
+    "had",
+    "have",
+    "were"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "have",
+    "evidence_or_rule": "Present perfect with 'I' uses 'have' plus the past participle 'watched'.",
+    "distractor_note": "'Has' does not fit 'I', 'had' makes past perfect, and 'were' needs an -ing word.",
+    "strategy": "I pairs with have."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l19-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 19,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is correct?",
+   "options": [
+    "The coach has checked the list twice today.",
+    "The coach have checked the list twice today.",
+    "The coach has checking the list twice today.",
+    "The coach is checked the list twice today."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The coach has checked the list twice today.",
+    "evidence_or_rule": "'Has checked' pairs has with the past participle and fits 'coach'.",
+    "distractor_note": "'Have' does not fit 'coach', 'has checking' mixes has with -ing, and 'is checked' is not the present perfect.",
+    "strategy": "Match has to the subject and add a past participle."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l19-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 19,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which sentence does NOT use the present perfect?",
+   "options": [
+    "The workers have repaired the gate already this morning.",
+    "My brother has repaired his bicycle twice.",
+    "We have repaired the classroom door today.",
+    "The workers had repaired the gate before noon."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The workers had repaired the gate before noon.",
+    "evidence_or_rule": "'Had repaired' is past perfect, not present perfect.",
+    "distractor_note": "'Have repaired' and 'has repaired' are present perfect forms.",
+    "strategy": "Had signals past perfect."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l19-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 19,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The rain stopped. We left the school. Which revision uses the past perfect to show the order?",
+   "options": [
+    "The rain has stopped before we left the school.",
+    "The rain had stopped before we left the school.",
+    "The rain is stopping before we left the school.",
+    "The rain stops before we left the school."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The rain had stopped before we left the school.",
+    "evidence_or_rule": "'Had stopped' shows the rain stopped before the other past action, leaving.",
+    "distractor_note": "'Has stopped' is present perfect, 'is stopping' is present progressive, and 'stops' is simple present.",
+    "strategy": "Earlier past action takes had."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l19-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 19,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "It has rained, and the ground is still wet. What does 'has rained' show?",
+   "options": [
+    "an action before another past action only",
+    "a past action still in effect now",
+    "an action continuing at one past moment",
+    "an action that happens every single day"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "a past action still in effect now",
+    "evidence_or_rule": "The present perfect can name an action that happened in the past and is still happening or still in effect now.",
+    "distractor_note": "Before another past action describes the past perfect, and the other choices describe progressive or repeated actions.",
+    "strategy": "Has plus a past participle can link past to now."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l19-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 19,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the present perfect form of 'clean' for 'he'.",
+   "options": [
+    "had cleaned",
+    "is cleaning",
+    "cleans",
+    "has cleaned"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "has cleaned",
+    "evidence_or_rule": "Present perfect with 'he' is 'has' plus the past participle 'cleaned'.",
+    "distractor_note": "'Had cleaned' is past perfect, 'is cleaning' is present progressive, and 'cleans' is simple present.",
+    "strategy": "He pairs with has."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l19-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 19,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "By the time class began, the teacher ___ prepared the lesson. Choose the past perfect helping verb.",
+   "options": [
+    "has",
+    "have",
+    "had",
+    "was"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "had",
+    "evidence_or_rule": "Preparing happened before class began, so the past perfect 'had prepared' shows the order.",
+    "distractor_note": "'Has' and 'have' make present perfect, and 'was' needs an -ing word.",
+    "strategy": "Before another past action, use had."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l19-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 19,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses the present perfect correctly?",
+   "options": [
+    "You have practiced the song many times.",
+    "You has practiced the song many times.",
+    "You have practicing the song many times.",
+    "You are practiced the song many times."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "You have practiced the song many times.",
+    "evidence_or_rule": "'Have practiced' pairs have with the past participle and fits 'you'.",
+    "distractor_note": "'Has' does not fit 'you', 'have practicing' mixes have with -ing, and 'are practiced' is not present perfect.",
+    "strategy": "You pairs with have plus a past participle."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l19-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 19,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which helping verb begins a past perfect phrase?",
+   "options": [
+    "had",
+    "have",
+    "has",
+    "was"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "had",
+    "evidence_or_rule": "Past perfect uses had plus a past participle.",
+    "distractor_note": "'Have' and 'has' begin present perfect phrases, and 'was' begins progressive phrases.",
+    "strategy": "Had belongs to the past perfect."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l19-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 19,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "We collected the books. Which revision uses the past perfect?",
+   "options": [
+    "We have collected the books for the library this week.",
+    "We are collecting the books for the library.",
+    "We collect the books for the library daily.",
+    "We had collected the books before the library closed."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "We had collected the books before the library closed.",
+    "evidence_or_rule": "'Had collected' is had plus a past participle, the past perfect.",
+    "distractor_note": "'Have collected' is present perfect, 'are collecting' is present progressive, and 'collect' is simple present.",
+    "strategy": "Look for had plus a past participle."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l19-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 19,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "They had traveled before the travelers arrived. Which word is the past participle?",
+   "options": [
+    "had",
+    "traveled",
+    "before",
+    "travelers"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "traveled",
+    "evidence_or_rule": "'Traveled' follows 'had' and is the past participle and main verb.",
+    "distractor_note": "'Had' is the helping verb, 'before' shows order, and 'travelers' is a noun.",
+    "strategy": "Look after had for the main verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l19-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 19,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the past perfect form of 'prepare' for 'I'.",
+   "options": [
+    "have prepared",
+    "am preparing",
+    "had prepared",
+    "prepares"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "had prepared",
+    "evidence_or_rule": "Past perfect is had plus the past participle with every subject: 'had prepared'.",
+    "distractor_note": "'Have prepared' is present perfect, 'am preparing' is present progressive, and 'prepares' is simple present.",
+    "strategy": "Had does not change with the subject."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

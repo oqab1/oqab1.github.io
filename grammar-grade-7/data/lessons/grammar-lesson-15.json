@@ -1,0 +1,153 @@
+{
+ "id": "grammar-lesson-15",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 3",
+ "lesson_number": 15,
+ "title": "Linking Verbs and Predicate Words",
+ "book_page": 79,
+ "estimated_minutes": 5,
+ "goal_en": "I can identify linking verbs, predicate nouns, and predicate adjectives.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can identify linking verbs, predicate nouns, and predicate adjectives."
+  },
+  {
+   "type": "rule",
+   "title": "The rule",
+   "text": "A linking verb connects the subject with a word in the predicate that identifies or describes the subject. Forms of to be are the most common linking verbs. Common linking verbs also include appear, become, feel, grow, look, remain, seem, smell, sound, stay, taste, and turn.",
+   "steps": [
+    "Find the verb and ask: Does it link the subject to a word that identifies or describes it?",
+    "A predicate noun follows a linking verb and tells what the subject is: Omar is a captain.",
+    "A predicate adjective follows a linking verb and describes what the subject is like: Omar is loyal.",
+    "Predicate nouns and adjectives may be compound: He is loyal and trustworthy."
+   ],
+   "hint": "If the word after the verb describes or renames the subject, the verb is linking."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 1",
+   "question": "The waterfall looks breathtaking. Which word is the linking verb?",
+   "options": [
+    "waterfall",
+    "looks",
+    "breathtaking",
+    "the"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "The subject is 'waterfall'.",
+    "'Breathtaking' describes the waterfall.",
+    "'Looks' connects them, so it is linking."
+   ],
+   "explanation": {
+    "answer": "looks",
+    "evidence_or_rule": "A linking verb connects the subject with a word that describes it. 'Looks' links 'waterfall' to 'breathtaking'.",
+    "distractor_note": "'Waterfall' is the subject and 'breathtaking' is the describing word, not the verb.",
+    "strategy": "Check whether the verb links subject to description."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 2",
+   "question": "A trip to the falls is a treat. What is 'treat'?",
+   "options": [
+    "predicate noun",
+    "predicate adjective",
+    "compound direct object",
+    "subject"
+   ],
+   "correct_index": 0,
+   "steps": [
+    "'Is' is a linking verb.",
+    "'Treat' is a noun after it.",
+    "It tells what the trip is."
+   ],
+   "explanation": {
+    "answer": "predicate noun",
+    "evidence_or_rule": "A predicate noun follows a linking verb and tells what the subject is.",
+    "distractor_note": "It is not an adjective, and linking verbs do not take direct objects.",
+    "strategy": "After a linking verb, noun means predicate noun."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "The air grows misty near the falls. What is 'misty'?",
+   "options": [
+    "predicate noun",
+    "predicate adjective",
+    "compound direct object",
+    "adverb"
+   ],
+   "correct_index": 1,
+   "hint": "'Grows' links 'air' to a describing word.",
+   "explanation": {
+    "answer": "predicate adjective",
+    "evidence_or_rule": "A predicate adjective follows a linking verb and describes the subject. 'Misty' describes the air.",
+    "distractor_note": "'Misty' is an adjective, not a noun or adverb, and linking verbs take no direct object.",
+    "strategy": "Describing word after linking verb: predicate adjective."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Tourism is big business in the town. Which word is the linking verb?",
+   "options": [
+    "tourism",
+    "is",
+    "business",
+    "town"
+   ],
+   "correct_index": 1,
+   "hint": "Forms of to be are the most common linking verbs.",
+   "explanation": {
+    "answer": "is",
+    "evidence_or_rule": "'Is' links the subject 'tourism' to 'business', which identifies it.",
+    "distractor_note": "'Tourism' and 'business' are nouns, and 'town' follows a preposition.",
+    "strategy": "Look for a form of to be first."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "The gorge remains deep. What is 'deep'?",
+   "options": [
+    "predicate adjective",
+    "compound predicate noun",
+    "direct object",
+    "subject"
+   ],
+   "correct_index": 0,
+   "hint": "'Remain' is a common linking verb.",
+   "explanation": {
+    "answer": "predicate adjective",
+    "evidence_or_rule": "'Deep' follows the linking verb 'remains' and describes the gorge, so it is a predicate adjective.",
+    "distractor_note": "'Deep' describes rather than renames, so it is not a predicate noun or object.",
+    "strategy": "Check the common linking verbs list."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common trap: feel, look, and smell can also be action verbs",
+   "text": "Many linking verbs can also be action verbs. 'You feel the mist on your face' is action because 'mist' is a direct object. 'The air feels cool' is linking because 'cool' describes the air.",
+   "question": "Omar smells the soup in the kitchen. Is 'smells' linking or action here?",
+   "options": [
+    "linking verb",
+    "action verb",
+    "predicate noun",
+    "predicate adjective"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "action verb",
+    "evidence_or_rule": "'Soup' answers 'smells what?', so it is a direct object and 'smells' is an action verb here.",
+    "distractor_note": "It would be linking only if the next word described Omar, as in 'The soup smells good.'",
+    "strategy": "Ask whether the next word describes the subject or receives the action."
+   }
+  }
+ ]
+}

@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l09-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 9,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The goalkeeper caught the football. Which word is a compound noun naming a person?",
+   "options": [
+    "the football",
+    "caught",
+    "goalkeeper",
+    "yesterday"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "goalkeeper",
+    "evidence_or_rule": "A compound noun is made of two or more words. 'Goalkeeper' combines 'goal' and 'keeper' and names a person.",
+    "distractor_note": "'The football' is also a compound noun, but it names a thing, not a person. 'Caught' is the action.",
+    "strategy": "Check both parts: compound, and naming a person."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l09-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 9,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the plural of 'mailbox'.",
+   "options": [
+    "mailboxes",
+    "mailboxeses",
+    "mailsbox",
+    "mailbox"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "mailboxes",
+    "evidence_or_rule": "'Mailbox' is a one-word compound ending in x, so add -es: mailboxes.",
+    "distractor_note": "'Mailboxeses' adds -es twice, 'mailsbox' puts the ending in the wrong place, and 'mailbox' is singular.",
+    "strategy": "One-word compounds ending in x take -es."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l09-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 9,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "Both ___ watched the parade from the gate. Choose the plural of 'passer-by'.",
+   "options": [
+    "passer-bys",
+    "passers-bys",
+    "passer-by",
+    "passers-by"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "passers-by",
+    "evidence_or_rule": "In a hyphenated compound, make the most important part plural: 'passer' becomes 'passers'.",
+    "distractor_note": "Adding -s at the end or to both parts is incorrect, and 'passer-by' is singular.",
+    "strategy": "The person part takes the plural ending."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l09-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 9,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is correct?",
+   "options": [
+    "The student's bags is near the door today.",
+    "The students' bags are near the door.",
+    "The students bags are near the door today.",
+    "The students's bags are near the door."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The students' bags are near the door.",
+    "evidence_or_rule": "The bags belong to several students. 'Students' ends in -s, so add only an apostrophe: students'.",
+    "distractor_note": "'Student's' with 'is' does not match plural 'bags', the third sentence shows no possession, and 'students's' adds an extra -s.",
+    "strategy": "Decide how many owners there are first."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l09-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 9,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which word is NOT a compound noun?",
+   "options": [
+    "notebook",
+    "teacher",
+    "playground",
+    "basketball"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "teacher",
+    "evidence_or_rule": "'Teacher' is not made by combining two words into a compound noun.",
+    "distractor_note": "'Notebook', 'playground', and 'basketball' each combine two words.",
+    "strategy": "Look for two words joined in one noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l09-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 9,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The bag belongs to Omar. Which revision uses a possessive noun?",
+   "options": [
+    "The bag of Omar is on the chair today.",
+    "Omar bag is on the chair today.",
+    "The bag is Omars on the chair.",
+    "Omar's bag is on the chair."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Omar's bag is on the chair.",
+    "evidence_or_rule": "A possessive noun names who owns something. For a singular noun, add an apostrophe and -s: Omar's.",
+    "distractor_note": "The other revisions either avoid the possessive noun or spell it without the apostrophe.",
+    "strategy": "Singular owner: add 's."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l09-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 9,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The classroom door was open. Which word is a compound noun?",
+   "options": [
+    "classroom",
+    "door",
+    "open",
+    "yesterday"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "classroom",
+    "evidence_or_rule": "'Classroom' combines 'class' and 'room', so it is a compound noun.",
+    "distractor_note": "'Door' is a single-word noun that is not compound, and 'open' describes the door.",
+    "strategy": "Look for two words combined in one noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l09-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 9,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the plural of 'record holder'.",
+   "options": [
+    "records holder",
+    "records holders",
+    "record holders",
+    "record holderes"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "record holders",
+    "evidence_or_rule": "In a multiword compound, make the most important part plural. 'Holder' names the person, giving 'record holders'.",
+    "distractor_note": "'Record' describes the holder and does not take the plural ending.",
+    "strategy": "Ask: a record what? A holder."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l09-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 9,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The ___ helmet was on the bench. The helmet belongs to one player. Choose the correct possessive.",
+   "options": [
+    "players'",
+    "players",
+    "players's",
+    "player's"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "player's",
+    "evidence_or_rule": "One player owns the helmet. For a singular noun, add an apostrophe and -s: player's.",
+    "distractor_note": "'Players'' shows several players, 'players' shows no possession, and 'players's' is not a correct form.",
+    "strategy": "One owner takes 's."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l09-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 9,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses a compound plural correctly?",
+   "options": [
+    "The firefighteres entered the building quickly today.",
+    "The firesfighter entered the building quickly.",
+    "The firefighters entered the building quickly.",
+    "The firefighter enter the building quickly today."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The firefighters entered the building quickly.",
+    "evidence_or_rule": "'Firefighter' is a one-word compound, so add -s: firefighters.",
+    "distractor_note": "'Firefighteres' adds the wrong ending, 'firesfighter' puts -s inside, and the singular subject does not match 'enter'.",
+    "strategy": "One-word compound: add -s or -es at the end."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l09-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 9,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which possessive form is NOT correct?",
+   "options": [
+    "children's toys",
+    "childrens' toys",
+    "boys' shoes",
+    "teacher's desk"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "childrens' toys",
+    "evidence_or_rule": "'Children' is a plural noun not ending in -s, so the possessive is 'children's', not 'childrens''.",
+    "distractor_note": "'Boys'' adds only an apostrophe to a plural ending in -s, and 'teacher's' adds 's to a singular noun.",
+    "strategy": "Check whether the plural owner ends in -s."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l09-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 9,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "Choose the correct plural: The school repaired both ___ near the gate. (bus stop)",
+   "options": [
+    "bus stops",
+    "buses stop",
+    "buses stops",
+    "bus stopes"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "bus stops",
+    "evidence_or_rule": "'Stop' is the most important part of the multiword compound, so the plural is 'bus stops'.",
+    "distractor_note": "'Bus' describes the stop and does not take the plural ending here.",
+    "strategy": "Ask: a bus what? A stop."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l09-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 9,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The men's voices were heard in the hall. Which word is a possessive noun?",
+   "options": [
+    "men's",
+    "voices",
+    "heard",
+    "hall"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "men's",
+    "evidence_or_rule": "A possessive noun names who has something. 'Men's' shows the voices belong to the men.",
+    "distractor_note": "'Voices' and 'hall' are common nouns, and 'heard' is part of the verb.",
+    "strategy": "Look for the owner with an apostrophe."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l09-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 9,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the plural of 'toothbrush'.",
+   "options": [
+    "toothbrusheses",
+    "toothbrushes",
+    "teethbrush",
+    "toothbrush"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "toothbrushes",
+    "evidence_or_rule": "'Toothbrush' is a one-word compound ending in sh, so add -es: toothbrushes.",
+    "distractor_note": "'Toothbrusheses' adds -es twice, and the other choices do not form the correct plural.",
+    "strategy": "Compounds ending in sh take -es."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l09-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 9,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The ___ covers were torn. The covers belong to several books. Choose the correct possessive.",
+   "options": [
+    "book's",
+    "books",
+    "books'",
+    "books's"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "books'",
+    "evidence_or_rule": "The owners are several books. 'Books' already ends in -s, so add only an apostrophe: books'.",
+    "distractor_note": "'Book's' shows one book, 'books' shows no possession, and 'books's' adds an extra -s.",
+    "strategy": "Plural owner ending in -s: apostrophe only."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l09-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 9,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence about one editor is correct?",
+   "options": [
+    "The editors-in-chiefs checked the school newspaper today.",
+    "The editor-in-chiefs checked the school newspaper.",
+    "The editors-in-chief checks the school newspaper.",
+    "The editor-in-chief checked the school newspaper."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The editor-in-chief checked the school newspaper.",
+    "evidence_or_rule": "The sentence has one editor-in-chief, so the singular compound noun is correct.",
+    "distractor_note": "'Editors-in-chiefs' pluralizes two parts, 'editor-in-chiefs' pluralizes the wrong part, and the plural subject does not match 'checks'.",
+    "strategy": "Count the people before choosing the form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l09-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 9,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which plural compound noun is NOT correct?",
+   "options": [
+    "mailboxes",
+    "dining rooms",
+    "runner-ups",
+    "brothers-in-law"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "runner-ups",
+    "evidence_or_rule": "The most important part of 'runner-up' is 'runner', so the plural is 'runners-up', not 'runner-ups'.",
+    "distractor_note": "'Mailboxes' adds -es after x, and the other two pluralize the most important part.",
+    "strategy": "Find the most important part of each compound."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l09-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 9,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The voices belong to the children. Which revision uses a possessive noun correctly?",
+   "options": [
+    "The childrens' voices filled the hall today.",
+    "The children voices filled the hall today.",
+    "The child's voices filled the hall today.",
+    "The children's voices filled the hall."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The children's voices filled the hall.",
+    "evidence_or_rule": "'Children' is plural and does not end in -s, so add an apostrophe and -s: children's.",
+    "distractor_note": "'Childrens'' is misspelled, the third sentence shows no possession, and 'child's' shows one child.",
+    "strategy": "Plural owner without -s: add 's."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l09-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 9,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Our homework is on the desk. Which word is a compound noun?",
+   "options": [
+    "homework",
+    "desk",
+    "our",
+    "yesterday"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "homework",
+    "evidence_or_rule": "'Homework' combines 'home' and 'work', so it is a compound noun.",
+    "distractor_note": "'Desk' is not a compound noun, and 'our' shows belonging.",
+    "strategy": "Look for two words combined."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l09-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 9,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the possessive form for 'class' in this sentence: The ___ door was closed. (one class)",
+   "options": [
+    "class'",
+    "class's",
+    "classes'",
+    "classes"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "class's",
+    "evidence_or_rule": "For all singular nouns, add an apostrophe and -s, even when the noun ends in s: class's.",
+    "distractor_note": "'Classes'' shows several classes, and the other choices do not show one class owning the door.",
+    "strategy": "Singular owner: add 's."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

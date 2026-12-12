@@ -1,0 +1,153 @@
+{
+ "id": "grammar-lesson-21",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 3",
+ "lesson_number": 21,
+ "title": "Irregular Verbs II",
+ "book_page": 97,
+ "estimated_minutes": 5,
+ "goal_en": "I can use the correct past form and past participle of irregular verbs such as come, fly, break, choose, write, and go.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can use the correct past form and past participle of irregular verbs such as come, fly, break, choose, write, and go."
+  },
+  {
+   "type": "rule",
+   "title": "The rule",
+   "text": "Irregular verbs in this lesson follow several patterns. Learn each verb's three forms: base form, past form, and past participle.",
+   "steps": [
+    "Base form and past participle are the same: become, became, become; come, came, come; run, ran, run.",
+    "Past form ends in -ew and past participle ends in -wn: blow/blew/blown, draw/drew/drawn, fly/flew/flown, grow/grew/grown, know/knew/known, throw/threw/thrown.",
+    "Past participle ends in -en: break/broke/broken, choose/chose/chosen, drive/drove/driven, eat/ate/eaten, fall/fell/fallen, give/gave/given, ride/rode/ridden, rise/rose/risen, see/saw/seen, speak/spoke/spoken, steal/stole/stolen, take/took/taken, write/wrote/written.",
+    "No clear pattern: be (was, were, been), do/did/done, go/went/gone, tear/tore/torn, wear/wore/worn. All three forms the same: cut, let."
+   ],
+   "hint": "Check the job first: past form stands alone; past participle follows have, has, or had. Then recall the verb's pattern."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 1",
+   "question": "The boys ___ to school early yesterday. Choose the past form of 'come'.",
+   "options": [
+    "came",
+    "come",
+    "comed",
+    "comes"
+   ],
+   "correct_index": 0,
+   "steps": [
+    "Find the time clue: yesterday.",
+    "There is no have, has, or had.",
+    "Use the past form: came."
+   ],
+   "explanation": {
+    "answer": "came",
+    "evidence_or_rule": "'Come' follows come, came, come. Standing alone in the past, use 'came'.",
+    "distractor_note": "'Come' is the base form and past participle, so it needs have, has, or had in a past sentence; 'comed' wrongly adds -ed.",
+    "strategy": "No helping verb means past form."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 2",
+   "question": "The pilot has ___ over the mountains many times. Choose the past participle of 'fly'.",
+   "options": [
+    "flew",
+    "flyed",
+    "flown",
+    "flying"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "Find the helping verb: has.",
+    "Has needs a past participle.",
+    "Fly, flew, flown: choose flown."
+   ],
+   "explanation": {
+    "answer": "flown",
+    "evidence_or_rule": "'Fly' follows the -ew / -wn pattern: fly, flew, flown. After 'has', use 'flown'.",
+    "distractor_note": "'Flew' is the past form standing alone, and 'flyed' wrongly adds -ed.",
+    "strategy": "After has, use the -wn participle."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Ahmed ___ a letter to his friend last night. Choose the past form of 'write'.",
+   "options": [
+    "written",
+    "wrote",
+    "writed",
+    "writes"
+   ],
+   "correct_index": 1,
+   "hint": "Written needs a helping verb before it.",
+   "explanation": {
+    "answer": "wrote",
+    "evidence_or_rule": "'Write' follows write, wrote, written. The past form standing alone is 'wrote'.",
+    "distractor_note": "'Written' is the past participle and needs have, has, or had; 'writed' adds -ed.",
+    "strategy": "Past form alone; participle after have."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "We have ___ the answer in the book. Choose the past participle of 'see'.",
+   "options": [
+    "saw",
+    "seed",
+    "seeing",
+    "seen"
+   ],
+   "correct_index": 3,
+   "hint": "Saw stands alone; seen follows have.",
+   "explanation": {
+    "answer": "seen",
+    "evidence_or_rule": "'See' follows see, saw, seen. After 'have', use the past participle 'seen'.",
+    "distractor_note": "'Saw' is the past form standing alone, and 'seed' wrongly adds -ed.",
+    "strategy": "Have takes seen, not saw."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Which sentence uses the past form of 'go' correctly?",
+   "options": [
+    "The students gone to the library after class.",
+    "The students goed to the library after class.",
+    "The students went to the library after class.",
+    "The students have went to the library after class."
+   ],
+   "correct_index": 2,
+   "hint": "Check for a helping verb before the verb.",
+   "explanation": {
+    "answer": "The students went to the library after class.",
+    "evidence_or_rule": "'Go' follows go, went, gone. The past form standing alone is 'went'.",
+    "distractor_note": "'Gone' needs have, has, or had, 'goed' adds -ed, and 'have went' pairs have with the wrong form.",
+    "strategy": "Went alone; gone after have."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common trap: ate or eaten?",
+   "text": "Ate and eaten are easy to mix up. Ate stands alone (We ate lunch). Eaten follows have, has, or had (We have eaten lunch).",
+   "question": "The boys have ___ lunch already. Which form of 'eat' is correct?",
+   "options": [
+    "eaten",
+    "ate",
+    "eated",
+    "eating"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "eaten",
+    "evidence_or_rule": "After 'have', use the past participle: eat, ate, eaten, so 'have eaten'.",
+    "distractor_note": "'Ate' is the past form and stands alone without have; 'eated' wrongly adds -ed.",
+    "strategy": "Have always takes the past participle."
+   }
+  }
+ ]
+}

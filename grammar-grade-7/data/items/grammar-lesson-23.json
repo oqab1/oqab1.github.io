@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l23-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 23,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The potholes in the road made our trip bumpy. They made the car shake. What is the antecedent of 'They'?",
+   "options": [
+    "The potholes",
+    "the long road",
+    "our trip",
+    "the car"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The potholes",
+    "evidence_or_rule": "'They' is plural and refers to 'the potholes'.",
+    "distractor_note": "'The road', 'our trip', and 'the car' are singular, so they cannot be the antecedent of plural 'they'.",
+    "strategy": "Match the number: plural pronoun, plural antecedent."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l23-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 23,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "My little brother left when he saw the spiders. He is afraid of ___. Choose the pronoun that agrees with its antecedent.",
+   "options": [
+    "it",
+    "them",
+    "him",
+    "they"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "them",
+    "evidence_or_rule": "'The spiders' is plural, so the object pronoun is 'them'.",
+    "distractor_note": "'It' and 'him' are singular, and 'they' is a subject pronoun that cannot follow 'of'.",
+    "strategy": "Plural antecedent, plural pronoun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l23-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 23,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "Frank and I rode our bikes after school. ___ were home before dark. Choose the correct pronoun.",
+   "options": [
+    "They",
+    "He",
+    "We",
+    "Us"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "We",
+    "evidence_or_rule": "The antecedent 'Frank and I' includes the speaker, so the subject pronoun is 'we'.",
+    "distractor_note": "'They' leaves out the speaker, 'he' is singular, and 'us' is an object pronoun.",
+    "strategy": "Speaker plus another person takes 'we'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l23-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 23,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence has a pronoun that agrees with its antecedent?",
+   "options": [
+    "The players won, and he celebrated loudly.",
+    "The player won, and they celebrated loudly.",
+    "The players won, and it celebrated loudly.",
+    "The players won, and they celebrated."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The players won, and they celebrated.",
+    "evidence_or_rule": "'The players' is plural, and 'they' is the plural subject pronoun that agrees with it.",
+    "distractor_note": "'He' and 'it' are singular for a plural antecedent, and 'they' does not agree with singular 'the player'.",
+    "strategy": "Check that antecedent and pronoun match in number."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l23-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 23,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "In which sentence is the antecedent of the pronoun NOT clear?",
+   "options": [
+    "Omar called Khalid, and Khalid smiled.",
+    "The bell rang, and it was loud.",
+    "Omar called Khalid, and he smiled.",
+    "The boys practiced, and they improved."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Omar called Khalid, and he smiled.",
+    "evidence_or_rule": "'He' could refer to Omar or to Khalid, so its antecedent is unclear.",
+    "distractor_note": "In the other sentences each pronoun points to one clear antecedent: 'it' to the bell and 'they' to the boys.",
+    "strategy": "If a pronoun could point to two nouns, it is unclear."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l23-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 23,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "Samir looks like his brother. He is a doctor. Which revision makes the second sentence clear if the brother is the doctor?",
+   "options": [
+    "Samir looks like his brother. His brother is a doctor.",
+    "Samir looks like his brother. He is a doctor right now.",
+    "Samir looks like his brother. They are a doctor now.",
+    "Samir looks like his brother. It is a doctor now."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Samir looks like his brother. His brother is a doctor.",
+    "evidence_or_rule": "Repeating the noun 'his brother' removes the doubt about who 'he' refers to.",
+    "distractor_note": "Keeping 'he' stays unclear, and 'they' and 'it' do not agree with a singular person.",
+    "strategy": "Repeat the noun when the pronoun could point two ways."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l23-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 23,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "We read the story about the lion. It was amusing. What is the antecedent of 'It'?",
+   "options": [
+    "the young lion",
+    "We",
+    "amusing",
+    "the story"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "the story",
+    "evidence_or_rule": "'It' refers to 'the story', the thing that was amusing.",
+    "distractor_note": "'The lion' is a character in the story, 'we' is a pronoun, and 'amusing' is a describing word.",
+    "strategy": "Ask: What was amusing? The story."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l23-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 23,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "The choir recital lasted three hours. ___ had two breaks. Choose the pronoun that agrees with its antecedent.",
+   "options": [
+    "They",
+    "It",
+    "He",
+    "Them"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "It",
+    "evidence_or_rule": "'The choir recital' is singular, so the subject pronoun is 'it'.",
+    "distractor_note": "'They' is plural, 'he' refers to a person, and 'them' is an object pronoun.",
+    "strategy": "One event takes 'it'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l23-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 23,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "Dad spoke to James and me about the mess. He told ___ to clean it up. Choose the correct pronoun.",
+   "options": [
+    "them",
+    "us",
+    "him",
+    "we"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "us",
+    "evidence_or_rule": "The antecedent 'James and me' includes the speaker, so the object pronoun is 'us'.",
+    "distractor_note": "'Them' leaves out the speaker, 'him' is singular, and 'we' is a subject pronoun.",
+    "strategy": "Speaker plus another person, as object, takes 'us'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l23-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 23,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is clear and correct?",
+   "options": [
+    "They sell bikes, and it opens at nine today.",
+    "The shop sells bikes, and they opens at nine.",
+    "The shops sells bikes, and it opens at nine.",
+    "The shop sells bikes, and it opens at nine."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The shop sells bikes, and it opens at nine.",
+    "evidence_or_rule": "'It' clearly refers to the singular antecedent 'the shop', and the verbs agree.",
+    "distractor_note": "'They' in the second sentence has no antecedent, 'they opens' has a wrong verb form, and 'the shops sells' does not agree.",
+    "strategy": "Name the antecedent and match the number."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l23-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 23,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which word does NOT correctly complete the sentence? 'The kites rose high, and ___ danced in the wind.'",
+   "options": [
+    "it",
+    "they",
+    "the kites",
+    "those kites"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "it",
+    "evidence_or_rule": "'The kites' is plural, so singular 'it' does not agree with it; 'they' is needed.",
+    "distractor_note": "'They' agrees with the plural antecedent, and repeating 'the kites' is also correct.",
+    "strategy": "Plural antecedent needs a plural pronoun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l23-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 23,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The teacher gave the book to the student, and he smiled. Which revision is clear if the student smiled?",
+   "options": [
+    "The teacher gave the book to the student, and he smiled.",
+    "The teacher gave the book to the student, and it smiled.",
+    "The teacher gave the book to the student, who smiled.",
+    "The teacher gave the book to the student, and they smiled."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The teacher gave the book to the student, who smiled.",
+    "evidence_or_rule": "Naming the student as the one who smiled removes the doubt between teacher and student.",
+    "distractor_note": "Keeping 'he' stays unclear, and 'it' and 'they' do not agree with one student.",
+    "strategy": "Repeat or name the noun when two people could fit."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l23-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 23,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Kangaroos are interesting animals. They carry their young in pouches. What is the antecedent of 'their'?",
+   "options": [
+    "animals",
+    "their young",
+    "pouches",
+    "Kangaroos"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Kangaroos",
+    "evidence_or_rule": "'Their' shows possession by the kangaroos, so 'kangaroos' is the antecedent.",
+    "distractor_note": "The young and the pouches belong to the kangaroos; they are not the owners here.",
+    "strategy": "Ask: Whose young? The kangaroos'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l23-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 23,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Antonio ran for class treasurer. ___ won easily. Choose the pronoun that agrees with its antecedent.",
+   "options": [
+    "They",
+    "It",
+    "He",
+    "Him"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "He",
+    "evidence_or_rule": "Antonio is one person, so the singular subject pronoun is 'he'.",
+    "distractor_note": "'They' is plural, 'it' is for a thing, and 'him' is an object pronoun.",
+    "strategy": "One boy as subject takes 'he'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l23-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 23,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The broken glass was everywhere. Pieces of ___ covered the floor. Choose the correct pronoun.",
+   "options": [
+    "them",
+    "it",
+    "him",
+    "they"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "it",
+    "evidence_or_rule": "'The broken glass' is treated as one thing, so the pronoun is 'it'.",
+    "distractor_note": "'Them' and 'they' are plural, and 'him' refers to a person.",
+    "strategy": "One thing takes 'it', even after 'of'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l23-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 23,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence has a clear antecedent for every pronoun?",
+   "options": [
+    "Omar packed his bag, and he left early.",
+    "Omar told Yusuf that he had left early.",
+    "They packed his bag, and he left early today.",
+    "Omar packed their bag, and he left early today."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Omar packed his bag, and he left early.",
+    "evidence_or_rule": "'His' and 'he' both clearly refer to Omar, the only person named.",
+    "distractor_note": "In the second sentence 'he' could be Omar or Yusuf; 'they' has no antecedent in the third; 'their' does not agree with Omar.",
+    "strategy": "Every pronoun should point to one clear noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l23-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 23,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which sentence does NOT have an unclear pronoun?",
+   "options": [
+    "The library is quiet, and it closes at eight.",
+    "Omar met Khalid, and he was late for class.",
+    "They say the test will be easy this school term.",
+    "Yusuf called Ahmed, and he answered quickly."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The library is quiet, and it closes at eight.",
+    "evidence_or_rule": "'It' clearly refers to 'the library', the only singular thing named.",
+    "distractor_note": "In the other sentences 'he' could point to two boys, or 'they' has no stated antecedent.",
+    "strategy": "Look for a pronoun with exactly one possible antecedent."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l23-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 23,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "They make excellent bread at that bakery. Which revision gives the sentence a clear subject?",
+   "options": [
+    "They make excellent bread at that bakery daily.",
+    "It make excellent bread at that bakery daily.",
+    "That bakery makes excellent bread every day.",
+    "He make excellent bread at that bakery daily."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "That bakery makes excellent bread every day.",
+    "evidence_or_rule": "Naming 'that bakery' replaces the unclear 'they', which has no antecedent.",
+    "distractor_note": "The other revisions keep an unclear pronoun, and two of them also use a wrong verb form.",
+    "strategy": "Replace a pronoun with no antecedent by the noun itself."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l23-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 23,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Ben and Scott joined us for tennis. They beat us by two games. What is the antecedent of 'They'?",
+   "options": [
+    "us",
+    "the tennis match",
+    "two games",
+    "Ben and Scott"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Ben and Scott",
+    "evidence_or_rule": "'They' refers to the two boys named, Ben and Scott.",
+    "distractor_note": "'Us' is the losing side, and 'tennis' and 'two games' are not people who can win.",
+    "strategy": "Ask: Who beat us? Ben and Scott."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l23-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 23,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Our campground was hidden behind trees. ___ was difficult to find. Choose the pronoun that agrees with its antecedent.",
+   "options": [
+    "They",
+    "It",
+    "He",
+    "Them"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "It",
+    "evidence_or_rule": "'Our campground' is singular, so the subject pronoun is 'it'.",
+    "distractor_note": "'They' is plural, 'he' is for a person, and 'them' is an object pronoun.",
+    "strategy": "One place takes 'it'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

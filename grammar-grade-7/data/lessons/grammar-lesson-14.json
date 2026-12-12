@@ -1,0 +1,152 @@
+{
+ "id": "grammar-lesson-14",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 3",
+ "lesson_number": 14,
+ "title": "Verbs with Indirect Objects",
+ "book_page": 77,
+ "estimated_minutes": 5,
+ "goal_en": "I can identify indirect objects and tell them apart from direct objects.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can identify indirect objects and tell them apart from direct objects."
+  },
+  {
+   "type": "rule",
+   "title": "The rule",
+   "text": "An indirect object may follow an action verb in addition to a direct object. It answers to whom? or for whom? the action is done, and it always comes between the verb and the direct object.",
+   "steps": [
+    "Find the verb and the direct object first: gave what? A game.",
+    "Then ask: To whom? or For whom?",
+    "Test it: move the word behind to or for. 'I gave Jo a game' becomes 'I gave a game to Jo.' If it still makes sense, it is an indirect object."
+   ],
+   "hint": "Order is the clue: verb, then indirect object, then direct object."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 1",
+   "question": "The doctor gives the patient some medicine. What is the indirect object?",
+   "options": [
+    "doctor",
+    "patient",
+    "medicine",
+    "gives"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Find the verb: gives. Gives what? Medicine.",
+    "Ask: To whom? The patient.",
+    "'Patient' sits between verb and direct object."
+   ],
+   "explanation": {
+    "answer": "patient",
+    "evidence_or_rule": "An indirect object answers to whom or for whom and comes between verb and direct object.",
+    "distractor_note": "'Medicine' is the direct object, and 'doctor' is the subject.",
+    "strategy": "Find the direct object first, then ask to whom."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 2",
+   "question": "Mario reserved us a seat. What is the direct object?",
+   "options": [
+    "Mario",
+    "us",
+    "seat",
+    "reserved"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "Ask: Reserved what? A seat.",
+    "Ask: For whom? Us.",
+    "So 'seat' is direct and 'us' is indirect."
+   ],
+   "explanation": {
+    "answer": "seat",
+    "evidence_or_rule": "The direct object answers verb what; 'seat' answers 'reserved what?'",
+    "distractor_note": "'Us' answers for whom, so it is the indirect object, not the direct object.",
+    "strategy": "Ask what first, then for whom."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "The coach brought the team a snack. What is the indirect object?",
+   "options": [
+    "coach",
+    "team",
+    "snack",
+    "brought"
+   ],
+   "correct_index": 1,
+   "hint": "Brought what? A snack. For whom?",
+   "explanation": {
+    "answer": "team",
+    "evidence_or_rule": "'Team' answers for whom and comes between verb and direct object.",
+    "distractor_note": "'Snack' is the direct object and 'coach' is the subject.",
+    "strategy": "Verb, indirect object, direct object."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Alex sent his teacher a card. Which test proves 'teacher' is the indirect object?",
+   "options": [
+    "Alex sent a card to his teacher.",
+    "His teacher sent Alex a card.",
+    "Alex sent his teacher quickly.",
+    "A card sent his teacher to Alex."
+   ],
+   "correct_index": 0,
+   "hint": "Move the word behind 'to'.",
+   "explanation": {
+    "answer": "Alex sent a card to his teacher.",
+    "evidence_or_rule": "Putting 'to' before 'teacher' and moving it after the direct object still makes sense, proving it is the indirect object.",
+    "distractor_note": "The other sentences change who did what or do not make sense.",
+    "strategy": "Use the to/for movement test."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "We fed our cat leftover fish. What is the direct object?",
+   "options": [
+    "our cat",
+    "fish",
+    "we",
+    "fed"
+   ],
+   "correct_index": 1,
+   "hint": "Ask: Fed what?",
+   "explanation": {
+    "answer": "fish",
+    "evidence_or_rule": "'Fish' answers 'fed what?', so it is the direct object.",
+    "distractor_note": "'Cat' answers to whom, so it is the indirect object.",
+    "strategy": "Ask what before asking to whom."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common trap: to whom in a phrase is not an indirect object",
+   "text": "In 'Alice explained the plot to Troy,' Troy follows the preposition to, so Troy is not an indirect object. An indirect object comes between the verb and the direct object, with no preposition before it.",
+   "question": "Omar threw the ball to Ahmed. What is 'Ahmed' in this sentence?",
+   "options": [
+    "indirect object in the sentence",
+    "direct object in the sentence",
+    "object of a preposition",
+    "subject"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "object of a preposition",
+    "evidence_or_rule": "'Ahmed' follows the preposition 'to', so it is the object of a preposition, not an indirect object.",
+    "distractor_note": "'Ball' is the direct object; an indirect object would come before it: Omar threw Ahmed the ball.",
+    "strategy": "Check the position: before the direct object, with no preposition."
+   }
+  }
+ ]
+}

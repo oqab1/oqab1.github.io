@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l04-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 4,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Samir and Khalid ride the bus to school. What is the compound subject?",
+   "options": [
+    "Samir and Khalid",
+    "ride the bus to school",
+    "Samir",
+    "to school"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Samir and Khalid",
+    "evidence_or_rule": "Two simple subjects share the same predicate, forming a compound subject.",
+    "distractor_note": "'Samir' alone is one part, and 'ride the bus' is the predicate.",
+    "strategy": "Look for two subjects sharing one verb, or two verbs sharing one subject, joined by and, or, or but."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l04-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 4,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence has a compound predicate?",
+   "options": [
+    "The dog and the cat slept in the yard.",
+    "The dog barked at the cat in the yard.",
+    "The dog barked and wagged its tail.",
+    "A loud bark woke the dog and the cat."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The dog barked and wagged its tail.",
+    "evidence_or_rule": "Two verbs, 'barked' and 'wagged', share the subject 'the dog'.",
+    "distractor_note": "The other sentences have one verb each; one has a compound subject instead.",
+    "strategy": "Check whether the joined parts share the same predicate or the same subject."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l04-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 4,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "Apples and ___ grow in our garden. Choose a word that completes the compound subject.",
+   "options": [
+    "growing",
+    "in the garden",
+    "very quickly",
+    "oranges"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "oranges",
+    "evidence_or_rule": "Two simple subjects, 'apples' and 'oranges', share the predicate 'grow in our garden'.",
+    "distractor_note": "The other choices cannot be a subject sharing 'grow'.",
+    "strategy": "The missing part must complete a compound subject or a compound predicate."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l04-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 4,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which sentence does NOT have a compound subject?",
+   "options": [
+    "Ali and Omar read books every evening.",
+    "Ali reads books and magazines.",
+    "Books and magazines fill the library shelves.",
+    "Teachers and students use the library daily."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Ali reads books and magazines.",
+    "evidence_or_rule": "Here 'books and magazines' are objects; the only subject is 'Ali'.",
+    "distractor_note": "In the other sentences two subjects share one predicate.",
+    "strategy": "Label the joined parts in every choice, then pick the odd one out."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l04-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 4,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "Ali plays soccer. Omar plays soccer. Which revision joins them with a compound subject?",
+   "options": [
+    "Ali plays soccer and Omar too.",
+    "Ali and Omar play soccer.",
+    "Ali plays and Omar plays soccer.",
+    "Soccer is played by Ali and by Omar."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Ali and Omar play soccer.",
+    "evidence_or_rule": "Two subjects sharing one predicate form a compound subject: 'Ali and Omar play soccer.'",
+    "distractor_note": "The other choices repeat parts or change the structure.",
+    "strategy": "Join the parts with and, or, or but without repeating the shared part."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l04-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 4,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Tea ___ coffee is served after lunch. Choose the word that shows a choice.",
+   "options": [
+    "and also",
+    "but not",
+    "because",
+    "or"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "or",
+    "evidence_or_rule": "Compound subjects can be joined by 'or' to show a choice.",
+    "distractor_note": "The other choices do not join the subjects to show a choice.",
+    "strategy": "Choose the joining word that matches the meaning: and adds, or gives a choice, but shows contrast."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l04-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 4,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The wind blew and shook the trees. What is the compound predicate?",
+   "options": [
+    "blew and shook",
+    "The wind",
+    "the trees in the yard",
+    "blew"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "blew and shook",
+    "evidence_or_rule": "Two verbs share the same subject, forming a compound predicate.",
+    "distractor_note": "'Blew' alone is one part, and 'the wind' is the subject.",
+    "strategy": "Look for two subjects sharing one verb, or two verbs sharing one subject, joined by and, or, or but."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l04-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 4,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence has a compound subject joined by 'or'?",
+   "options": [
+    "Rice and bread come with the meal today.",
+    "He ate rice or bread with his meal.",
+    "Rice or bread comes with the meal.",
+    "The meal comes with rice and fresh bread."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Rice or bread comes with the meal.",
+    "evidence_or_rule": "Two subjects, 'rice' and 'bread', share the predicate and are joined by 'or'.",
+    "distractor_note": "In the other sentences the joined words are objects or are joined by 'and'.",
+    "strategy": "Check whether the joined parts share the same predicate or the same subject."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l04-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 4,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The baby cried and ___ all night. Choose a word that completes the compound predicate.",
+   "options": [
+    "the baby",
+    "all night long",
+    "slept",
+    "very loudly"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "slept",
+    "evidence_or_rule": "Two verbs, 'cried' and 'slept', share the subject 'the baby'.",
+    "distractor_note": "The other choices are not verbs sharing the subject.",
+    "strategy": "The missing part must complete a compound subject or a compound predicate."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l04-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 4,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which sentence does NOT have a compound predicate?",
+   "options": [
+    "The boys and students played outside.",
+    "The boys played and laughed outside today.",
+    "The students sang and danced in the hall.",
+    "He ran and jumped over the low fence."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The boys and students played outside.",
+    "evidence_or_rule": "This sentence has a compound subject but only one verb, 'played'.",
+    "distractor_note": "The other sentences each have two verbs sharing one subject.",
+    "strategy": "Label the joined parts in every choice, then pick the odd one out."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l04-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 4,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "He opened the door. He walked inside. Which revision joins them with a compound predicate?",
+   "options": [
+    "He and the door opened and walked.",
+    "He opened the door and walked inside.",
+    "Opening the door, he walked inside slowly.",
+    "He opened, and inside he walked slowly."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "He opened the door and walked inside.",
+    "evidence_or_rule": "Two verbs, 'opened' and 'walked', share the subject 'he'.",
+    "distractor_note": "The other choices change the meaning or the structure.",
+    "strategy": "Join the parts with and, or, or but without repeating the shared part."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l04-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 4,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "The team played well ___ lost the match. Choose the word that shows contrast.",
+   "options": [
+    "and also",
+    "or else",
+    "because",
+    "but"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "but",
+    "evidence_or_rule": "Compound predicates can be joined by 'but' to show contrast.",
+    "distractor_note": "The other choices do not show the contrast between playing well and losing.",
+    "strategy": "Choose the joining word that matches the meaning: and adds, or gives a choice, but shows contrast."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l04-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 4,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Pens, pencils, and rulers are on the desk. How many simple subjects are in the compound subject?",
+   "options": [
+    "one only",
+    "two only",
+    "four",
+    "three"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "three",
+    "evidence_or_rule": "A compound subject can have more than two simple subjects; here there are three.",
+    "distractor_note": "Counting the joined nouns gives three, not one, two, or four.",
+    "strategy": "Look for two subjects sharing one verb, or two verbs sharing one subject, joined by and, or, or but."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l04-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 4,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence has both a compound subject and a compound predicate?",
+   "options": [
+    "Ali and Omar run in the park today.",
+    "Ali and Omar run and jump.",
+    "Ali runs and jumps in the park today.",
+    "Ali runs in the park with Omar today."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Ali and Omar run and jump.",
+    "evidence_or_rule": "Two subjects share two verbs, so both the subject and the predicate are compound.",
+    "distractor_note": "The other sentences have only one compound part or none.",
+    "strategy": "Check whether the joined parts share the same predicate or the same subject."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l04-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 4,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "___ and his brother study English together. Choose a word that completes the compound subject.",
+   "options": [
+    "Studying",
+    "Together",
+    "Hassan",
+    "In class"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Hassan",
+    "evidence_or_rule": "Two simple subjects, 'Hassan' and 'his brother', share the predicate 'study English together'.",
+    "distractor_note": "The other choices cannot be a subject sharing 'study'.",
+    "strategy": "The missing part must complete a compound subject or a compound predicate."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l04-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 4,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which pair of words is NOT a compound predicate?",
+   "options": [
+    "books and pens",
+    "ran and jumped",
+    "sang and danced",
+    "read and wrote"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "books and pens",
+    "evidence_or_rule": "A compound predicate joins two verbs; 'books and pens' joins two nouns.",
+    "distractor_note": "The other choices join two verbs.",
+    "strategy": "Label the joined parts in every choice, then pick the odd one out."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l04-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 4,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The sun rose. The birds sang. Which revision is correct if you must keep two separate subjects and verbs?",
+   "options": [
+    "The sun rose and the birds sang.",
+    "The sun and birds rose and sang.",
+    "The sun rose and sang with the birds.",
+    "Rising, the sun and birds sang."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The sun rose and the birds sang.",
+    "evidence_or_rule": "Each part keeps its own subject and verb, joined by 'and'; this is not a compound subject or predicate.",
+    "distractor_note": "The other choices mix the subjects and verbs incorrectly.",
+    "strategy": "Join the parts with and, or, or but without repeating the shared part."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l04-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 4,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the sentence with a compound predicate joined by 'but'.",
+   "options": [
+    "He tried hard and passed the test today.",
+    "He or his brother failed the test today.",
+    "He failed the test because it was hard.",
+    "He tried hard but failed the test."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "He tried hard but failed the test.",
+    "evidence_or_rule": "Two verbs, 'tried' and 'failed', share the subject 'he' and are joined by 'but'.",
+    "distractor_note": "The other sentences use 'and', a compound subject, or 'because'.",
+    "strategy": "Choose the joining word that matches the meaning: and adds, or gives a choice, but shows contrast."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l04-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 4,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "My father and uncle work in the city. What kind of subject does the sentence have?",
+   "options": [
+    "a simple subject only",
+    "a compound subject",
+    "a compound predicate",
+    "no subject at all"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "a compound subject",
+    "evidence_or_rule": "Two simple subjects share the same predicate, forming a compound subject.",
+    "distractor_note": "There is one verb, 'work', so the predicate is not compound.",
+    "strategy": "Look for two subjects sharing one verb, or two verbs sharing one subject, joined by and, or, or but."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l04-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 4,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is written correctly?",
+   "options": [
+    "Ali and Omar is friends at school.",
+    "Ali and Omar be friends at school.",
+    "Ali and Omar are friends.",
+    "Ali and Omar friends at school are."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Ali and Omar are friends.",
+    "evidence_or_rule": "A compound subject joined by 'and' takes the plural verb 'are'.",
+    "distractor_note": "The other choices use the wrong verb form or word order.",
+    "strategy": "Check whether the joined parts share the same predicate or the same subject."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

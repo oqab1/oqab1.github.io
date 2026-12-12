@@ -1,0 +1,153 @@
+{
+ "id": "grammar-lesson-27",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 4",
+ "lesson_number": 27,
+ "title": "Pronouns: Interrogative",
+ "book_page": 113,
+ "estimated_minutes": 5,
+ "goal_en": "I can use who, whom, whose, which, and what correctly to ask questions.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can use who, whom, whose, which, and what correctly to ask questions."
+  },
+  {
+   "type": "rule",
+   "title": "The rule",
+   "text": "An interrogative pronoun is used to introduce a question. Who and whom refer to people: who is used as a subject, and whom as an object, including after a preposition. Which and what refer to things; which suggests a choice from a known set. Whose shows possession.",
+   "steps": [
+    "Who has finished the assignment? (who = subject, a person)",
+    "Whom do you trust? To whom did you send the letter? (whom = object)",
+    "Which of these books is yours? (a choice from a set) What is the answer? (a thing in general)",
+    "Whose is that jacket? Do not confuse whose with who's, which means 'who is'."
+   ],
+   "hint": "Answer the question in your head: if the answer is 'he', use who; if the answer is 'him', use whom."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 1",
+   "question": "___ has completed the assignment? Which pronoun completes the question?",
+   "options": [
+    "Whom",
+    "Who",
+    "Whose",
+    "Which"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "The question asks about a person.",
+    "The blank is the subject of 'has completed'.",
+    "The subject form for a person is 'who'."
+   ],
+   "explanation": {
+    "answer": "Who",
+    "evidence_or_rule": "'Who' refers to a person and is the subject of 'has completed'.",
+    "distractor_note": "'Whom' is an object form, 'whose' shows possession, and 'which' refers to things or choices.",
+    "strategy": "The blank does the action, so use 'who'."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 2",
+   "question": "To ___ did Jay lend his video game? Which pronoun completes the question?",
+   "options": [
+    "who",
+    "whom",
+    "whose",
+    "what"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "The question asks about a person.",
+    "The blank follows the preposition 'to'.",
+    "The object form is 'whom'."
+   ],
+   "explanation": {
+    "answer": "whom",
+    "evidence_or_rule": "'Whom' refers to a person and is the object of the preposition 'to'.",
+    "distractor_note": "'Who' is a subject form, 'whose' shows possession, and 'what' refers to things.",
+    "strategy": "After a preposition, use 'whom' for a person."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "___ of these poems is your favorite? Which pronoun completes the question?",
+   "options": [
+    "What",
+    "Which",
+    "Who",
+    "Whose"
+   ],
+   "correct_index": 1,
+   "hint": "The phrase 'of these poems' gives a set to choose from.",
+   "explanation": {
+    "answer": "Which",
+    "evidence_or_rule": "'Which' is used for a choice from a known set, here 'these poems'.",
+    "distractor_note": "'What' is more general, 'who' refers to people, and 'whose' shows possession.",
+    "strategy": "A choice from a set takes 'which'."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "___ is that jacket on the chair? Which pronoun completes the question?",
+   "options": [
+    "Who's",
+    "Whose",
+    "Whom",
+    "Which"
+   ],
+   "correct_index": 1,
+   "hint": "The question asks about ownership.",
+   "explanation": {
+    "answer": "Whose",
+    "evidence_or_rule": "'Whose' shows possession; the question asks who the jacket belongs to.",
+    "distractor_note": "'Who's' means 'who is', 'whom' is an object form, and 'which' asks for a choice.",
+    "strategy": "Asking about ownership takes 'whose'."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "___ is the best way to study for the test? Which pronoun completes the question?",
+   "options": [
+    "Who",
+    "Whom",
+    "What",
+    "Whose"
+   ],
+   "correct_index": 2,
+   "hint": "The answer is a way, not a person.",
+   "explanation": {
+    "answer": "What",
+    "evidence_or_rule": "'What' refers to a thing in general, here the best way to study.",
+    "distractor_note": "'Who' and 'whom' refer to people, and 'whose' shows possession.",
+    "strategy": "A thing in general takes 'what'."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common trap: whose and who's",
+   "text": "'Whose' shows possession. 'Who's' is a contraction of 'who is'. The apostrophe never makes a possessive pronoun.",
+   "question": "Which sentence is written correctly?",
+   "options": [
+    "Who's jacket is on the chair today?",
+    "Whose jacket is on the chair today?",
+    "Whose coming to practice after school?",
+    "Who's book did you borrow yesterday?"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Whose jacket is on the chair today?",
+    "evidence_or_rule": "'Whose' shows possession, so it correctly asks who the jacket belongs to.",
+    "distractor_note": "'Who's' means 'who is'; it cannot show possession, and 'whose coming' wrongly uses the possessive form.",
+    "strategy": "If you can say 'who is', use 'who's'; for ownership, use 'whose'."
+   }
+  }
+ ]
+}

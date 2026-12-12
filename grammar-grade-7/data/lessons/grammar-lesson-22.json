@@ -1,0 +1,153 @@
+{
+ "id": "grammar-lesson-22",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 4",
+ "lesson_number": 22,
+ "title": "Pronouns: Personal",
+ "book_page": 103,
+ "estimated_minutes": 5,
+ "goal_en": "I can use personal pronouns in subject and object forms and tell singular from plural.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can use personal pronouns in subject and object forms and tell singular from plural."
+  },
+  {
+   "type": "rule",
+   "title": "The rule",
+   "text": "A pronoun takes the place of a noun or a group of nouns. A personal pronoun refers to a specific person or thing and can be singular or plural. Use a subject pronoun as the subject of a sentence and an object pronoun as the object of a verb or of a preposition.",
+   "steps": [
+    "Subject pronouns: I, you, he, it, we, they. Example: They enjoy the game.",
+    "Object pronouns: me, you, him, it, us, them. Example: Omar read it. The coach gave the tickets to us.",
+    "First person is the speaker (I, we), second person is the one spoken to (you), and third person is the one spoken about (he, it, they).",
+    "Check number too: one boy is he or him; two or more boys are they or them."
+   ],
+   "hint": "Ask two questions: Is the pronoun doing the action or receiving it? Is it one or more than one?"
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 1",
+   "question": "Omar opened the book and read ___. Which pronoun completes the sentence?",
+   "options": [
+    "he",
+    "it",
+    "they",
+    "we"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Find the verb: read.",
+    "Ask: Omar read what? The book.",
+    "A thing in the object position takes 'it'."
+   ],
+   "explanation": {
+    "answer": "it",
+    "evidence_or_rule": "An object pronoun is used as the object of a verb. 'It' is the object of 'read' and replaces 'the book'.",
+    "distractor_note": "'He', 'they', and 'we' are subject pronouns, so they cannot be the object of 'read'.",
+    "strategy": "Find the verb, then ask what was read."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 2",
+   "question": "The players practiced hard. ___ won the match. Which pronoun completes the sentence?",
+   "options": [
+    "Them",
+    "Him",
+    "They",
+    "Us"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "The blank comes before the verb 'won', so it is the subject.",
+    "'The players' is plural.",
+    "The plural subject pronoun is 'they'."
+   ],
+   "explanation": {
+    "answer": "They",
+    "evidence_or_rule": "A subject pronoun is used as the subject of a sentence. 'They' is plural and replaces 'the players'.",
+    "distractor_note": "'Them', 'him', and 'us' are object pronouns; the sentence needs a subject before 'won'.",
+    "strategy": "Check the job first: subject position needs a subject pronoun."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "The coach gave the new balls to ___. Which pronoun completes the sentence?",
+   "options": [
+    "we",
+    "they",
+    "us",
+    "he"
+   ],
+   "correct_index": 2,
+   "hint": "Look at the word right before the blank: 'to'.",
+   "explanation": {
+    "answer": "us",
+    "evidence_or_rule": "An object pronoun is used as the object of a preposition. After 'to', the correct form is 'us'.",
+    "distractor_note": "'We', 'they', and 'he' are subject pronouns and cannot follow the preposition 'to' here.",
+    "strategy": "After a preposition such as 'to', choose an object pronoun."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Khalid is my friend. ___ sits next to me in class. Which pronoun completes the sentence?",
+   "options": [
+    "Him",
+    "He",
+    "Them",
+    "Me"
+   ],
+   "correct_index": 1,
+   "hint": "The blank is the subject of 'sits'.",
+   "explanation": {
+    "answer": "He",
+    "evidence_or_rule": "'He' is the singular subject pronoun that replaces Khalid as the subject of 'sits'.",
+    "distractor_note": "'Him', 'them', and 'me' are object pronouns, and 'them' is also plural.",
+    "strategy": "One boy as the subject takes 'he'."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "I saw the two kites in the sky and pointed at ___. Which pronoun completes the sentence?",
+   "options": [
+    "they",
+    "them",
+    "it",
+    "he"
+   ],
+   "correct_index": 1,
+   "hint": "Two kites, and the pronoun follows 'at'.",
+   "explanation": {
+    "answer": "them",
+    "evidence_or_rule": "'Them' is the plural object pronoun. It is the object of the preposition 'at' and replaces 'the two kites'.",
+    "distractor_note": "'They' and 'he' are subject pronouns, and 'it' is singular, but there are two kites.",
+    "strategy": "Check number and job: plural object means 'them'."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common trap: you and it do not change",
+   "text": "'You' and 'it' keep the same form in subject and object positions. Only their job in the sentence tells you which use it is.",
+   "question": "Which sentence uses the personal pronoun 'you' as an object?",
+   "options": [
+    "You kicked the ball over the fence.",
+    "The teacher called you to the board.",
+    "You are the team captain this week.",
+    "You and Omar finished the project early."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The teacher called you to the board.",
+    "evidence_or_rule": "'You' has the same form as subject and object. In this sentence it is the object of the verb 'called'.",
+    "distractor_note": "In the other sentences 'you' is the subject of 'kicked', 'are', and 'finished'.",
+    "strategy": "For 'you' and 'it', decide by the job in the sentence, not by the form."
+   }
+  }
+ ]
+}

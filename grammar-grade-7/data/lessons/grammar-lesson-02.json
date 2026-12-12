@@ -1,0 +1,153 @@
+{
+ "id": "grammar-lesson-02",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 1",
+ "lesson_number": 2,
+ "title": "Kinds of Sentences: Exclamatory and Imperative",
+ "book_page": 49,
+ "estimated_minutes": 5,
+ "goal_en": "I can tell exclamatory sentences from imperative sentences and punctuate each one correctly.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can tell exclamatory sentences from imperative sentences and punctuate each one correctly."
+  },
+  {
+   "type": "rule",
+   "title": "The rule",
+   "text": "An exclamatory sentence expresses strong feeling, begins with a capital letter, and ends with an exclamation point. An imperative sentence gives a command or makes a request; its subject is understood to be 'you', it begins with a capital letter, and it usually ends with a period, though a strong command may end with an exclamation point.",
+   "steps": [
+    "Ask what the sentence does: does it show strong feeling, or does it tell someone to do something?",
+    "Strong feeling is exclamatory: What a tall tower that is!",
+    "A command or request is imperative, with 'you' understood: Close the gate.",
+    "A strong command may end with an exclamation point: Watch out!"
+   ],
+   "hint": "An exclamation point alone does not decide the kind. Check whether the sentence shows feeling or gives a command."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 1",
+   "question": "What a huge mountain that is! What kind of sentence is this?",
+   "options": [
+    "exclamatory (shows feeling)",
+    "declarative (makes a plain statement)",
+    "interrogative (asks a direct question)",
+    "imperative (command or request)"
+   ],
+   "correct_index": 0,
+   "steps": [
+    "The sentence shows strong feeling about the mountain.",
+    "It ends with an exclamation point.",
+    "That makes it exclamatory."
+   ],
+   "explanation": {
+    "answer": "exclamatory (shows feeling)",
+    "evidence_or_rule": "An exclamatory sentence expresses strong feeling and ends with an exclamation point.",
+    "distractor_note": "It gives no command and asks no question.",
+    "strategy": "Strong feeling plus an exclamation point means exclamatory."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 2",
+   "question": "Put your notebook on the desk. What kind of sentence is this?",
+   "options": [
+    "declarative (makes a plain statement)",
+    "interrogative (asks a direct question)",
+    "exclamatory (shows feeling)",
+    "imperative (command or request)"
+   ],
+   "correct_index": 3,
+   "steps": [
+    "The sentence tells someone to do something.",
+    "The subject 'you' is understood, not stated.",
+    "A command like this is imperative."
+   ],
+   "explanation": {
+    "answer": "imperative (command or request)",
+    "evidence_or_rule": "An imperative sentence gives a command or makes a request, with the subject 'you' understood.",
+    "distractor_note": "It makes no statement and shows no strong feeling.",
+    "strategy": "If you can add '(You)' at the front, it is imperative."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Which sentence is imperative?",
+   "options": [
+    "The window is open near the door today.",
+    "Please open the window.",
+    "What a bright and sunny morning this is!",
+    "Did you open the window this morning?"
+   ],
+   "correct_index": 1,
+   "hint": "The subject 'you' is understood.",
+   "explanation": {
+    "answer": "Please open the window.",
+    "evidence_or_rule": "An imperative sentence gives a command or makes a request; 'please' makes this a polite request.",
+    "distractor_note": "The others make a statement, show strong feeling, and ask a question.",
+    "strategy": "Look for the sentence that tells someone to do something."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "What punctuation mark ends an exclamatory sentence?",
+   "options": [
+    "a question mark (?)",
+    "a period followed by a comma",
+    "an exclamation point (!)",
+    "a semicolon (;)"
+   ],
+   "correct_index": 2,
+   "hint": "It is the mark that shows excitement or surprise.",
+   "explanation": {
+    "answer": "an exclamation point (!)",
+    "evidence_or_rule": "An exclamatory sentence expresses strong feeling and ends with an exclamation point.",
+    "distractor_note": "A question mark ends a question, and a semicolon joins parts of a sentence.",
+    "strategy": "Match the end mark to the strong feeling."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Watch out for the falling rocks! What kind of sentence is this?",
+   "options": [
+    "imperative (command or request)",
+    "declarative (makes a plain statement)",
+    "interrogative (asks a direct question)",
+    "exclamatory (shows feeling)"
+   ],
+   "correct_index": 0,
+   "hint": "Can you add '(You)' at the front?",
+   "explanation": {
+    "answer": "imperative (command or request)",
+    "evidence_or_rule": "This is a strong command, so it is imperative even though it ends with an exclamation point.",
+    "distractor_note": "It tells someone to act; it does not simply express a feeling.",
+    "strategy": "Check the purpose, not only the end mark."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common trap: an exclamation point does not always mean exclamatory",
+   "text": "A strong command is imperative even when it ends with an exclamation point. Always check the purpose of the sentence first.",
+   "question": "Stop at the red light! What kind of sentence is this?",
+   "options": [
+    "declarative (makes a plain statement)",
+    "interrogative (asks a direct question)",
+    "imperative (command or request)",
+    "exclamatory (shows feeling)"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "imperative (command or request)",
+    "evidence_or_rule": "The sentence gives a strong command with 'you' understood, so it is imperative.",
+    "distractor_note": "The exclamation point shows strength, but the purpose is still a command, not a feeling.",
+    "strategy": "Purpose first, punctuation second."
+   }
+  }
+ ]
+}

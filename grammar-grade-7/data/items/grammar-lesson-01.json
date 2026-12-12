@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l01-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 1,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The library opens at eight in the morning. What kind of sentence is this?",
+   "options": [
+    "declarative (makes a statement)",
+    "interrogative (asks a question)",
+    "exclamatory (shows strong feeling)",
+    "imperative (gives a command or request)"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "declarative (makes a statement)",
+    "evidence_or_rule": "A declarative sentence makes a statement and ends with a period. This sentence states when the library opens.",
+    "distractor_note": "It asks nothing, shows no strong feeling, and gives no command.",
+    "strategy": "Check the purpose first: statement or question? Then check the end mark."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l01-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 1,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is interrogative?",
+   "options": [
+    "The boys left the soccer ball near the school gate.",
+    "Our class visited the science museum last Tuesday morning.",
+    "Where did the boys leave the soccer ball?",
+    "The soccer ball rolled slowly across the wet grass today."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Where did the boys leave the soccer ball?",
+    "evidence_or_rule": "An interrogative sentence asks a question and ends with a question mark.",
+    "distractor_note": "The other choices are statements ending with periods.",
+    "strategy": "Read each choice and ask whether it states a fact or asks for information."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l01-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 1,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "___ you finished your math homework? Choose the word that completes the interrogative sentence.",
+   "options": [
+    "Yesterday",
+    "Because",
+    "The students",
+    "Have"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Have",
+    "evidence_or_rule": "'Have you finished your math homework?' asks a question, so it is interrogative.",
+    "distractor_note": "The other words cannot start this question correctly.",
+    "strategy": "Say the completed sentence aloud and check its purpose and end mark."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l01-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 1,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which sentence is NOT declarative?",
+   "options": [
+    "The students sit in rows near the wide classroom windows.",
+    "Can the students hear the teacher from the back row?",
+    "The teacher writes the new words on the board every day.",
+    "A large map of the country hangs beside the classroom door."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Can the students hear the teacher from the back row?",
+    "evidence_or_rule": "This sentence asks a question, so it is interrogative, not declarative.",
+    "distractor_note": "The other choices make statements and end with periods.",
+    "strategy": "Label every choice, then pick the one that does not match the others."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l01-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 1,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "the desert is very hot in summer. Which revision is a correctly written declarative sentence?",
+   "options": [
+    "The desert is very hot in summer?",
+    "The desert is very hot in summer.",
+    "the desert is very hot in summer.",
+    "Is the desert very hot in summer."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The desert is very hot in summer.",
+    "evidence_or_rule": "A declarative sentence begins with a capital letter, makes a statement, and ends with a period.",
+    "distractor_note": "One choice ends with a question mark, one lacks a capital letter, and one is written as a question.",
+    "strategy": "Keep the meaning, but change the purpose, word order, capital, or end mark as asked."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l01-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 1,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "What time does the match begin___ Choose the correct end mark.",
+   "options": [
+    "a period (.)",
+    "an exclamation point (!)",
+    "a comma (,)",
+    "a question mark (?)"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "a question mark (?)",
+    "evidence_or_rule": "The sentence asks a question, so it is interrogative and ends with a question mark.",
+    "distractor_note": "A period ends a statement, and a comma cannot end this sentence.",
+    "strategy": "Match the form to the purpose: a statement takes a period, a question takes a question mark."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l01-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 1,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Did Omar bring his notebook to class today? What kind of sentence is this?",
+   "options": [
+    "interrogative (asks a question)",
+    "declarative (makes a statement)",
+    "exclamatory (shows strong feeling)",
+    "imperative (gives a command or request)"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "interrogative (asks a question)",
+    "evidence_or_rule": "An interrogative sentence asks a question and ends with a question mark.",
+    "distractor_note": "It makes no statement, gives no command, and shows no strong feeling.",
+    "strategy": "Check the purpose first: statement or question? Then check the end mark."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l01-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 1,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is declarative?",
+   "options": [
+    "Do rivers carry water from the mountains to the sea?",
+    "Where does the river carry the mountain water today?",
+    "Rivers carry water from the mountains to the sea.",
+    "How far is the river from the mountains and the sea?"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Rivers carry water from the mountains to the sea.",
+    "evidence_or_rule": "A declarative sentence makes a statement. This sentence states what rivers do.",
+    "distractor_note": "The other choices ask questions.",
+    "strategy": "Read each choice and ask whether it states a fact or asks for information."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l01-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 1,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "A ___ sentence makes a statement and ends with a period.",
+   "options": [
+    "interrogative",
+    "exclamatory",
+    "declarative",
+    "imperative"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "declarative",
+    "evidence_or_rule": "A declarative sentence makes a statement and ends with a period.",
+    "distractor_note": "An interrogative sentence asks a question; the other kinds do not make plain statements.",
+    "strategy": "Say the completed sentence aloud and check its purpose and end mark."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l01-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 1,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which sentence is NOT interrogative?",
+   "options": [
+    "The train stops at the station every morning.",
+    "Does the train stop at the station every morning?",
+    "When does the train stop at the station in the morning?",
+    "Where does the morning train stop before it reaches town?"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The train stops at the station every morning.",
+    "evidence_or_rule": "This sentence makes a statement, so it is declarative, not interrogative.",
+    "distractor_note": "The other choices ask questions and end with question marks.",
+    "strategy": "Label every choice, then pick the one that does not match the others."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l01-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 1,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The boys are ready for the school trip. Which revision turns this statement into a question?",
+   "options": [
+    "The boys are ready for the school trip today.",
+    "Are the boys ready for the school trip?",
+    "Ready for the school trip, the boys are waiting outside.",
+    "The boys ready for the school trip are waiting near the bus."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Are the boys ready for the school trip?",
+    "evidence_or_rule": "An interrogative sentence asks a question; moving 'are' to the front and adding a question mark makes this a question.",
+    "distractor_note": "The other choices still make statements.",
+    "strategy": "Keep the meaning, but change the purpose, word order, capital, or end mark as asked."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l01-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 1,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Our team won the match yesterday___ Choose the correct end mark.",
+   "options": [
+    "a question mark (?)",
+    "an exclamation point (!)",
+    "a semicolon (;)",
+    "a period (.)"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "a period (.)",
+    "evidence_or_rule": "The sentence makes a statement, so it is declarative and ends with a period.",
+    "distractor_note": "A question mark would make it a question, which does not match its purpose.",
+    "strategy": "Match the form to the purpose: a statement takes a period, a question takes a question mark."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l01-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 1,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "When does the library close today? Which word shows that this sentence asks about time?",
+   "options": [
+    "library",
+    "close today",
+    "does the",
+    "When"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "When",
+    "evidence_or_rule": "'When' asks about time, which helps make the sentence interrogative.",
+    "distractor_note": "'Library' names a place, and the other choices do not ask about time.",
+    "strategy": "Check the purpose first: statement or question? Then check the end mark."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l01-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 1,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which interrogative sentence is written correctly?",
+   "options": [
+    "why is the sky blue during the day?",
+    "Why is the sky blue during the day?",
+    "Why is the sky blue during the day.",
+    "Why is the sky blue during the day!"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Why is the sky blue during the day?",
+    "evidence_or_rule": "An interrogative sentence begins with a capital letter and ends with a question mark.",
+    "distractor_note": "One choice lacks a capital letter, and the others end with the wrong mark.",
+    "strategy": "Read each choice and ask whether it states a fact or asks for information."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l01-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 1,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "___ is your favorite subject at school? Choose the word that completes the question.",
+   "options": [
+    "Yesterday",
+    "The teacher",
+    "What",
+    "Because"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "What",
+    "evidence_or_rule": "'What is your favorite subject at school?' asks a question, so it is interrogative.",
+    "distractor_note": "The other words cannot begin this question correctly.",
+    "strategy": "Say the completed sentence aloud and check its purpose and end mark."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l01-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 1,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which sentence is NOT a declarative sentence?",
+   "options": [
+    "How many students are in the science class?",
+    "Thirty students are in the science class this year.",
+    "The science class meets in the large laboratory room.",
+    "Students in the science class use microscopes and charts."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "How many students are in the science class?",
+    "evidence_or_rule": "This sentence asks a question, so it is interrogative, not declarative.",
+    "distractor_note": "The other choices make statements.",
+    "strategy": "Label every choice, then pick the one that does not match the others."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l01-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 1,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "Is the water in the lake cold? Which revision turns this question into a statement?",
+   "options": [
+    "The water in the lake is cold.",
+    "Is the water in the lake very cold today?",
+    "How cold is the water in the lake this morning?",
+    "Where is the cold water in the lake near the shore?"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The water in the lake is cold.",
+    "evidence_or_rule": "A declarative sentence makes a statement and ends with a period.",
+    "distractor_note": "The other choices still ask questions.",
+    "strategy": "Keep the meaning, but change the purpose, word order, capital, or end mark as asked."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l01-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 1,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the interrogative sentence that asks about time.",
+   "options": [
+    "The clock on the wall shows the correct time.",
+    "When the bell rings, the students leave the classroom.",
+    "The match begins at four in the afternoon today.",
+    "What time is it now?"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "What time is it now?",
+    "evidence_or_rule": "An interrogative sentence asks a question; this one asks about the time.",
+    "distractor_note": "The other choices make statements, even the one beginning with 'when'.",
+    "strategy": "Match the form to the purpose: a statement takes a period, a question takes a question mark."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l01-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 1,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Tall trees grow along the banks of the river. What kind of sentence is this?",
+   "options": [
+    "interrogative (asks a question)",
+    "declarative (makes a statement)",
+    "exclamatory (shows strong feeling)",
+    "imperative (gives a command or request)"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "declarative (makes a statement)",
+    "evidence_or_rule": "A declarative sentence makes a statement and ends with a period.",
+    "distractor_note": "It asks nothing and gives no command.",
+    "strategy": "Check the purpose first: statement or question? Then check the end mark."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l01-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 1,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which interrogative sentence asks about a place?",
+   "options": [
+    "When does the nearest bus arrive at the stop?",
+    "Who is waiting at the nearest bus stop today?",
+    "Where is the nearest bus stop?",
+    "How many buses stop near the school gate daily?"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Where is the nearest bus stop?",
+    "evidence_or_rule": "An interrogative sentence asks a question; 'where' asks about a place.",
+    "distractor_note": "The other questions ask about time, a person, and number.",
+    "strategy": "Read each choice and ask whether it states a fact or asks for information."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

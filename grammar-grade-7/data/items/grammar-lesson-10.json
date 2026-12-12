@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l10-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 10,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The students' projects filled the hall. What is 'students''?",
+   "options": [
+    "a plural noun",
+    "a contraction",
+    "a plural possessive",
+    "a singular possessive"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "a plural possessive",
+    "evidence_or_rule": "The projects belong to several students, so 'students'' is a plural possessive noun.",
+    "distractor_note": "It cannot expand to 'students is projects', so it is not a contraction, and the owners are plural, not singular.",
+    "strategy": "Ownership plus several owners: plural possessive."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l10-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 10,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Khalid's reading the story aloud. What is 'Khalid's'?",
+   "options": [
+    "a contraction",
+    "a possessive noun",
+    "a plural noun",
+    "a plural possessive"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "a contraction",
+    "evidence_or_rule": "'Khalid's reading' expands to 'Khalid is reading', so it is a contraction.",
+    "distractor_note": "'Reading' is an action here, not a thing Khalid owns, so it is not possessive.",
+    "strategy": "Expand 's to 'is'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l10-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 10,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "One farmer owns the field. Choose the correct form: The ___ field is green.",
+   "options": [
+    "farmers",
+    "farmers'",
+    "farmer",
+    "farmer's"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "farmer's",
+    "evidence_or_rule": "One owner takes an apostrophe and -s: farmer's.",
+    "distractor_note": "'Farmers' is plural with no possession, 'farmers'' shows several owners, and 'farmer' shows no possession.",
+    "strategy": "Count the owners first."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l10-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 10,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "Several farmers own the fields. The ___ fields are green. Choose the correct form.",
+   "options": [
+    "farmer's",
+    "farmers'",
+    "farmers",
+    "farmers's"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "farmers'",
+    "evidence_or_rule": "Several owners ending in -s take only an apostrophe: farmers'.",
+    "distractor_note": "'Farmer's' shows one owner, 'farmers' shows no possession, and 'farmers's' adds an extra -s.",
+    "strategy": "Plural owners ending in -s: apostrophe only."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l10-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 10,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is correct?",
+   "options": [
+    "The boy's shoes is by the door today.",
+    "The boys' shoes are by the door.",
+    "The boys shoes are by the door today.",
+    "The boys's shoes are by the door."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The boys' shoes are by the door.",
+    "evidence_or_rule": "The shoes belong to several boys, so the plural possessive 'boys'' is correct.",
+    "distractor_note": "'Boy's' with 'is' does not match plural 'shoes', the third sentence shows no possession, and 'boys's' adds an extra -s.",
+    "strategy": "Match the possessive form to the number of owners."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l10-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 10,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which word is NOT a contraction?",
+   "options": [
+    "Omar's reading",
+    "Omar's playing",
+    "Omar's waiting",
+    "Omar's book"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Omar's book",
+    "evidence_or_rule": "'Omar's book' shows ownership, so 'Omar's' is possessive, not a contraction.",
+    "distractor_note": "The other choices expand to 'Omar is' plus an action, so they are contractions.",
+    "strategy": "Try expanding each one to 'Omar is'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l10-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 10,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The bag of the student is heavy. Which revision uses a possessive noun?",
+   "options": [
+    "The student's bag is heavy.",
+    "The students bag is heavy today.",
+    "The student bag is heavy today.",
+    "The students's bag is heavy."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The student's bag is heavy.",
+    "evidence_or_rule": "One student owns the bag, so the singular possessive 'student's' is correct.",
+    "distractor_note": "The other revisions show no possession or add an extra -s.",
+    "strategy": "Singular owner: add 's."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l10-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 10,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The teachers arrived early today. What is 'teachers'?",
+   "options": [
+    "a possessive noun",
+    "a contraction",
+    "a plural noun",
+    "a singular noun"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "a plural noun",
+    "evidence_or_rule": "'Teachers' names more than one teacher and has no apostrophe, so it is a plural noun.",
+    "distractor_note": "Without an apostrophe it cannot be possessive or a contraction.",
+    "strategy": "No apostrophe and more than one: plural."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l10-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 10,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the contraction: Yusuf ___ for the test. (Yusuf is)",
+   "options": [
+    "Yusuf is preparing",
+    "Yusufs preparing",
+    "Yusuf' preparing",
+    "Yusuf's preparing"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Yusuf's preparing",
+    "evidence_or_rule": "A contraction leaves out letters and adds an apostrophe. 'Yusuf's preparing' means Yusuf is preparing.",
+    "distractor_note": "The other choices miss the apostrophe or place it incorrectly.",
+    "strategy": "The apostrophe replaces the missing letter in 'is'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l10-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 10,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The ___ barking at the gate. Choose the form that means 'the dog is'.",
+   "options": [
+    "dogs",
+    "dogs'",
+    "dog's",
+    "dog"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "dog's",
+    "evidence_or_rule": "'Dog's barking' expands to 'dog is barking', so 'dog's' is a contraction here.",
+    "distractor_note": "'Dogs' is plural, 'dogs'' shows ownership by several dogs, and 'dog' alone does not include 'is'.",
+    "strategy": "Expand the choice to 'dog is'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l10-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 10,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses a contraction correctly?",
+   "options": [
+    "Sami's football is new and clean today.",
+    "Sami's playing football with his friends.",
+    "Sami playing football with his friends today.",
+    "Samis playing football with his friends."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Sami's playing football with his friends.",
+    "evidence_or_rule": "'Sami's playing' means Sami is playing, so the contraction is correct.",
+    "distractor_note": "In the first sentence 'Sami's' is possessive, not a contraction, and the other sentences miss the apostrophe or the verb.",
+    "strategy": "A contraction must expand to two words."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l10-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 10,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which sentence does NOT contain a possessive noun?",
+   "options": [
+    "The captain's shouting instructions to the team.",
+    "The captain's whistle is loud.",
+    "The players' boots are muddy after the match today.",
+    "The coach's plan worked well."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The captain's shouting instructions to the team.",
+    "evidence_or_rule": "'Captain's shouting' means the captain is shouting, so it is a contraction, not a possessive noun.",
+    "distractor_note": "The other sentences show ownership: a whistle, boots, and a plan belonging to someone.",
+    "strategy": "Expand 's to 'is' and test each sentence."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l10-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 10,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "Ahmed is ready for the match. Which revision uses a contraction?",
+   "options": [
+    "Ahmed's ready for the match today.",
+    "Ahmed ready for the big match today.",
+    "Ahmeds ready for the match today.",
+    "Ahmed' ready for the match today."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Ahmed's ready for the match today.",
+    "evidence_or_rule": "'Ahmed's' combines 'Ahmed' and 'is' by leaving out a letter and adding an apostrophe.",
+    "distractor_note": "The other revisions miss the apostrophe or place it incorrectly.",
+    "strategy": "A contraction needs an apostrophe for the missing letter."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l10-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 10,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The children's garden is behind the school. What is 'children's'?",
+   "options": [
+    "a singular possessive",
+    "a plural possessive",
+    "a contraction",
+    "a plural noun only"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "a plural possessive",
+    "evidence_or_rule": "The garden belongs to the children, a plural noun not ending in -s, so 'children's' is a plural possessive.",
+    "distractor_note": "It cannot expand to 'children is garden', so it is not a contraction.",
+    "strategy": "Ownership by a plural noun without -s takes 's."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l10-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 10,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the plural noun: The ___ harvested the corn.",
+   "options": [
+    "farmer's",
+    "farmers'",
+    "farmers",
+    "farmer"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "farmers",
+    "evidence_or_rule": "'Farmers' names more than one farmer with no apostrophe, so it is a plural noun.",
+    "distractor_note": "The apostrophe forms show possession, and 'farmer' is singular.",
+    "strategy": "The subject does the action; nothing is owned."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l10-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 10,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The ___ harvest is finished. One farmer owns the harvest. Choose the correct form.",
+   "options": [
+    "farmers",
+    "farmers'",
+    "farmers's",
+    "farmer's"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "farmer's",
+    "evidence_or_rule": "One owner takes an apostrophe and -s: farmer's.",
+    "distractor_note": "'Farmers' shows no possession, 'farmers'' shows several owners, and 'farmers's' adds an extra -s.",
+    "strategy": "Count the owners before choosing."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l10-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 10,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence about the team bus is correct?",
+   "options": [
+    "The teams bus arrived on time today.",
+    "The teams's bus arrived on time today.",
+    "The team's bus arrived on time.",
+    "The team bus's arrived on time today."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The team's bus arrived on time.",
+    "evidence_or_rule": "The bus belongs to the team, one owner, so the singular possessive 'team's' is correct.",
+    "distractor_note": "The other sentences show no possession, add an extra -s, or put the apostrophe on the wrong word.",
+    "strategy": "Find the owner and add 's."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l10-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 10,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which pair is NOT matched correctly?",
+   "options": [
+    "player's — singular possessive",
+    "players' — plural possessive",
+    "player's playing — contraction",
+    "players — possessive"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "players — possessive",
+    "evidence_or_rule": "'Players' with no apostrophe is a plural noun, not a possessive.",
+    "distractor_note": "The other pairs match their spelling and meaning correctly.",
+    "strategy": "No apostrophe means no possession."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l10-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 10,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The boots belong to the players. Which revision uses a plural possessive noun?",
+   "options": [
+    "The players' boots are muddy.",
+    "The player's boots are muddy today.",
+    "The players boots are muddy today.",
+    "The players's boots are muddy."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The players' boots are muddy.",
+    "evidence_or_rule": "Several players own the boots, and 'players' ends in -s, so add only an apostrophe.",
+    "distractor_note": "'Player's' shows one player, and the other revisions show no possession or add an extra -s.",
+    "strategy": "Plural owners ending in -s: apostrophe only."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l10-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 10,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The school's gate is open. What is 'school's'?",
+   "options": [
+    "a plural possessive noun",
+    "a singular possessive",
+    "a contraction",
+    "a plural noun"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "a singular possessive",
+    "evidence_or_rule": "One school has the gate, so 'school's' is a singular possessive noun.",
+    "distractor_note": "It cannot expand to 'school is gate', so it is not a contraction.",
+    "strategy": "Ownership by one owner: singular possessive."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

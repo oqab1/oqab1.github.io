@@ -1,0 +1,153 @@
+{
+ "id": "grammar-lesson-24",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 4",
+ "lesson_number": 24,
+ "title": "Using Pronouns Correctly",
+ "book_page": 107,
+ "estimated_minutes": 5,
+ "goal_en": "I can choose subject or object pronouns correctly in compound subjects, compound objects, and after prepositions.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can choose subject or object pronouns correctly in compound subjects, compound objects, and after prepositions."
+  },
+  {
+   "type": "rule",
+   "title": "The rule",
+   "text": "Use subject pronouns (I, you, he, it, we, they) in compound subjects and, in formal writing, after a linking verb. Use object pronouns (me, you, him, it, us, them) in compound objects and as the object of a preposition.",
+   "steps": [
+    "Compound subject: Omar and I planned the trip. (subject pronoun 'I')",
+    "After a linking verb in formal writing: The winner was he.",
+    "Compound object: The teacher told Khalid and me to begin. (object pronoun 'me')",
+    "Object of a preposition: Yusuf asked a friend to ride with him."
+   ],
+   "hint": "Test a compound by removing the other name: 'Omar and I went' becomes 'I went'; 'told Khalid and me' becomes 'told me'."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 1",
+   "question": "He and ___ played checkers after school. Which pronoun completes the sentence?",
+   "options": [
+    "me",
+    "I",
+    "him",
+    "us"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "The blank is part of the subject of 'played'.",
+    "A compound subject takes subject pronouns.",
+    "The correct form is 'I'."
+   ],
+   "explanation": {
+    "answer": "I",
+    "evidence_or_rule": "Subject pronouns are used in compound subjects. 'He and I' is the compound subject of 'played'.",
+    "distractor_note": "'Me', 'him', and 'us' are object pronouns and cannot be part of the subject.",
+    "strategy": "Remove 'He and': ___ played checkers. Only 'I' works."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 2",
+   "question": "The teacher told Omar and ___ to work together. Which pronoun completes the sentence?",
+   "options": [
+    "I",
+    "he",
+    "me",
+    "we"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "The blank receives the action of 'told'.",
+    "A compound object takes object pronouns.",
+    "The correct form is 'me'."
+   ],
+   "explanation": {
+    "answer": "me",
+    "evidence_or_rule": "Object pronouns are used in compound objects. 'Omar and me' is the object of 'told'.",
+    "distractor_note": "'I', 'he', and 'we' are subject pronouns and cannot be the object of 'told'.",
+    "strategy": "Remove 'Omar and': The teacher told ___. Only 'me' works."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Let's keep this just between you and ___. Which pronoun completes the sentence?",
+   "options": [
+    "I",
+    "me",
+    "he",
+    "we"
+   ],
+   "correct_index": 1,
+   "hint": "'Between' is a preposition.",
+   "explanation": {
+    "answer": "me",
+    "evidence_or_rule": "An object pronoun is used as the object of a preposition. After 'between', the correct form is 'me'.",
+    "distractor_note": "'I', 'he', and 'we' are subject pronouns and cannot be objects of 'between'.",
+    "strategy": "After a preposition, use an object pronoun, even in a pair."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "The winner of the poetry contest was ___. Which pronoun is correct in formal writing?",
+   "options": [
+    "him",
+    "them",
+    "he",
+    "me"
+   ],
+   "correct_index": 2,
+   "hint": "'Was' is a linking verb here.",
+   "explanation": {
+    "answer": "he",
+    "evidence_or_rule": "In formal writing, use a subject pronoun after a linking verb. 'Was' links the winner to 'he'.",
+    "distractor_note": "'Him', 'them', and 'me' are object pronouns; formal writing uses the subject form after 'was'.",
+    "strategy": "After a linking verb, choose the subject form in formal writing."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Brad and ___ packed our suitcases for the trip. Which pronoun completes the sentence?",
+   "options": [
+    "me",
+    "him",
+    "I",
+    "us"
+   ],
+   "correct_index": 2,
+   "hint": "Check the job of the pair: subject or object?",
+   "explanation": {
+    "answer": "I",
+    "evidence_or_rule": "'Brad and I' is a compound subject, so the subject pronoun 'I' is correct. The word 'our' also shows the speaker is included.",
+    "distractor_note": "'Me', 'him', and 'us' are object pronouns and cannot be part of the subject.",
+    "strategy": "Remove 'Brad and': ___ packed. Only 'I' works."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common trap: 'and I' is not always correct",
+   "text": "Many students write 'and I' everywhere because it sounds polite. The job in the sentence decides: subject position takes 'I', object position takes 'me'.",
+   "question": "Which sentence uses the pronouns correctly?",
+   "options": [
+    "The coach gave the ball to Omar and I.",
+    "The coach gave the ball to Omar and me.",
+    "Omar and me gave the ball to the coach.",
+    "Me and Omar gave the ball to the coach."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The coach gave the ball to Omar and me.",
+    "evidence_or_rule": "'Omar and me' is the compound object of the preposition 'to', so the object pronoun 'me' is correct.",
+    "distractor_note": "'And I' is wrong after 'to', and 'me' cannot be part of a compound subject.",
+    "strategy": "Remove the other name and test the pronoun alone."
+   }
+  }
+ ]
+}

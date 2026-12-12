@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l06-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 6,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Saturn and Jupiter are large planets. What kind of sentence is this?",
+   "options": [
+    "a simple sentence",
+    "a compound sentence",
+    "a run-on sentence",
+    "a sentence fragment"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "a simple sentence",
+    "evidence_or_rule": "A simple sentence may have a compound subject; here 'Saturn and Jupiter' share one predicate.",
+    "distractor_note": "There is only one subject-predicate pair.",
+    "strategy": "Count the subject-predicate pairs: one pair is simple, two joined pairs are compound."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l06-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 6,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is a compound sentence?",
+   "options": [
+    "I like tea and coffee every morning.",
+    "I like tea he likes coffee daily.",
+    "I like tea, but he likes coffee.",
+    "Tea and coffee are hot drinks."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "I like tea, but he likes coffee.",
+    "evidence_or_rule": "Two simple sentences are joined by a comma and the coordinating conjunction 'but'.",
+    "distractor_note": "The other choices are simple sentences or a run-on.",
+    "strategy": "Check each part for its own subject and predicate, and check the joining punctuation."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l06-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 6,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The bell rang, ___ the students left the classroom. Choose the word that joins the two simple sentences.",
+   "options": [
+    "because",
+    "when",
+    "which",
+    "and"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "and",
+    "evidence_or_rule": "A compound sentence joins two simple sentences with a comma and a coordinating conjunction such as 'and'.",
+    "distractor_note": "The other words do not join two simple sentences after a comma in this way.",
+    "strategy": "The missing part must complete a simple sentence or join two simple sentences correctly."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l06-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 6,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which sentence is NOT a simple sentence?",
+   "options": [
+    "Ali and Omar ran in the race today.",
+    "Ali ran fast, and he won the race.",
+    "Ali ran and jumped in the race.",
+    "Ali ran fast in the race today."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Ali ran fast, and he won the race.",
+    "evidence_or_rule": "Two simple sentences joined by a comma and 'and' make a compound sentence.",
+    "distractor_note": "The other choices each have one subject part and one predicate part.",
+    "strategy": "Label every choice simple, compound, or run-on, then pick the odd one out."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l06-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 6,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The game ended. We went home. Which revision joins them into a compound sentence?",
+   "options": [
+    "The game ended we went home together.",
+    "The game ended, and we went home.",
+    "The game ended, we went home.",
+    "Ending the game, we went home."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The game ended, and we went home.",
+    "evidence_or_rule": "Two simple sentences joined by a comma and 'and' form a compound sentence.",
+    "distractor_note": "Without the conjunction, or with only a comma, the result is a run-on.",
+    "strategy": "Join or separate the parts with a comma and conjunction, a semicolon, or a period."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l06-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 6,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the correct joining punctuation: The road was icy ___ we drove slowly.",
+   "options": [
+    ", (comma only)",
+    "no punctuation",
+    ". and then",
+    "; (semicolon)"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "; (semicolon)",
+    "evidence_or_rule": "A compound sentence can join two simple sentences with a semicolon.",
+    "distractor_note": "A comma alone or no punctuation makes a run-on.",
+    "strategy": "Choose the joining word or mark that fits: comma plus conjunction, or a semicolon."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l06-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 6,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Queen bees survive the winter and lay eggs in spring. What kind of sentence is this?",
+   "options": [
+    "a simple sentence",
+    "a compound sentence",
+    "a run-on sentence",
+    "a sentence fragment"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "a simple sentence",
+    "evidence_or_rule": "A simple sentence may have a compound predicate; 'survive' and 'lay' share one subject.",
+    "distractor_note": "There is only one subject-predicate pair.",
+    "strategy": "Count the subject-predicate pairs: one pair is simple, two joined pairs are compound."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l06-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 6,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is a run-on?",
+   "options": [
+    "Turn right at the sign, and go left at the corner.",
+    "Turn right at the sign. Go left at the corner.",
+    "Turn right at the sign go left at the corner.",
+    "Turn right and go left at the corner."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Turn right at the sign go left at the corner.",
+    "evidence_or_rule": "Two sentences are incorrectly written as one with no joining punctuation, making a run-on.",
+    "distractor_note": "The other choices join or separate the parts correctly.",
+    "strategy": "Check each part for its own subject and predicate, and check the joining punctuation."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l06-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 6,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "He studied hard, ___ he passed the test. Choose a coordinating conjunction that fits.",
+   "options": [
+    "because",
+    "although",
+    "and",
+    "whenever"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "and",
+    "evidence_or_rule": "A compound sentence joins two simple sentences with a comma and a coordinating conjunction such as 'and'.",
+    "distractor_note": "The other words are not coordinating conjunctions used this way.",
+    "strategy": "The missing part must complete a simple sentence or join two simple sentences correctly."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l06-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 6,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which sentence is NOT a compound sentence?",
+   "options": [
+    "Ali and Omar study English together.",
+    "Ali studies English, and Omar studies math.",
+    "Ali studies hard, but Omar rests today.",
+    "The bell rang; the students left quickly."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Ali and Omar study English together.",
+    "evidence_or_rule": "This has one subject part and one predicate part, so it is a simple sentence with a compound subject.",
+    "distractor_note": "The other choices join two simple sentences with a comma and conjunction or a semicolon.",
+    "strategy": "Label every choice simple, compound, or run-on, then pick the odd one out."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l06-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 6,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "It was raining, we stayed inside. Which revision fixes this run-on?",
+   "options": [
+    "It was raining, we stayed inside all day.",
+    "It was raining, and we stayed inside.",
+    "It was raining we stayed inside all day.",
+    "Raining, we stayed inside all day long."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "It was raining, and we stayed inside.",
+    "evidence_or_rule": "Adding a coordinating conjunction after the comma correctly joins the two simple sentences.",
+    "distractor_note": "A comma alone or no punctuation leaves a run-on.",
+    "strategy": "Join or separate the parts with a comma and conjunction, a semicolon, or a period."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l06-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 6,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the compound sentence.",
+   "options": [
+    "The sun rose and the birds singing.",
+    "The sun and the birds rose and sang loudly.",
+    "Rising, the sun and birds sang.",
+    "The sun rose; the birds began to sing."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The sun rose; the birds began to sing.",
+    "evidence_or_rule": "A semicolon can join two simple sentences to form a compound sentence.",
+    "distractor_note": "The other choices are simple sentences or fragments.",
+    "strategy": "Choose the joining word or mark that fits: comma plus conjunction, or a semicolon."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l06-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 6,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The students read the story and answered the questions. What kind of sentence is this?",
+   "options": [
+    "a compound sentence",
+    "a run-on sentence",
+    "a sentence fragment",
+    "a simple sentence"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "a simple sentence",
+    "evidence_or_rule": "One subject, 'the students', has a compound predicate, so the sentence is simple.",
+    "distractor_note": "There are not two separate subject-predicate pairs.",
+    "strategy": "Count the subject-predicate pairs: one pair is simple, two joined pairs are compound."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l06-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 6,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which compound sentence is punctuated correctly?",
+   "options": [
+    "He was tired but, he finished his work.",
+    "He was tired, but he finished his work.",
+    "He was tired, he finished his work.",
+    "He was tired but he, finished his work."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "He was tired, but he finished his work.",
+    "evidence_or_rule": "A compound sentence uses a comma before the coordinating conjunction 'but'.",
+    "distractor_note": "The other choices misplace the comma or omit the conjunction.",
+    "strategy": "Check each part for its own subject and predicate, and check the joining punctuation."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l06-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 6,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "You can walk to school, ___ you can take the bus. Choose the conjunction that shows a choice.",
+   "options": [
+    "because",
+    "although",
+    "or",
+    "whenever"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "or",
+    "evidence_or_rule": "'Or' is a coordinating conjunction that shows a choice between two simple sentences.",
+    "distractor_note": "The other words do not join the sentences to show a choice.",
+    "strategy": "The missing part must complete a simple sentence or join two simple sentences correctly."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l06-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 6,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which sentence is NOT a run-on?",
+   "options": [
+    "Try it, and you will like it.",
+    "Try it, you will like it a lot.",
+    "Try it you will like it a lot.",
+    "It is good you will like it."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Try it, and you will like it.",
+    "evidence_or_rule": "A comma and 'and' correctly join the two simple sentences, so this is a compound sentence.",
+    "distractor_note": "The other choices join two sentences with only a comma or no punctuation.",
+    "strategy": "Label every choice simple, compound, or run-on, then pick the odd one out."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l06-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 6,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "He likes reading. He does not like writing. Which revision makes a compound sentence showing contrast?",
+   "options": [
+    "He likes reading, but he does not like writing.",
+    "He likes reading he does not like writing at all.",
+    "He likes reading, he does not like writing.",
+    "Reading, he does not like writing."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "He likes reading, but he does not like writing.",
+    "evidence_or_rule": "A comma and 'but' join the two simple sentences and show contrast.",
+    "distractor_note": "Without the conjunction the result is a run-on.",
+    "strategy": "Join or separate the parts with a comma and conjunction, a semicolon, or a period."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l06-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 6,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the simple sentence with a compound subject and a compound predicate.",
+   "options": [
+    "Ali sings, and Omar dances today.",
+    "Ali and Omar sing, and they dance.",
+    "Ali sings and Omar dances today.",
+    "Ali and Omar sing and dance."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Ali and Omar sing and dance.",
+    "evidence_or_rule": "A simple sentence may have both a compound subject and a compound predicate.",
+    "distractor_note": "The other choices contain two subject-predicate pairs.",
+    "strategy": "Choose the joining word or mark that fits: comma plus conjunction, or a semicolon."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l06-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 6,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Paramecia are very small; a microscope is needed to see them. What kind of sentence is this?",
+   "options": [
+    "a simple sentence",
+    "a compound sentence",
+    "a run-on sentence",
+    "a sentence fragment"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "a compound sentence",
+    "evidence_or_rule": "A semicolon joins two simple sentences, forming a compound sentence.",
+    "distractor_note": "Each side can stand alone, and the punctuation is correct.",
+    "strategy": "Count the subject-predicate pairs: one pair is simple, two joined pairs are compound."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l06-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 6,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is correctly written?",
+   "options": [
+    "The match was exciting, the fans cheered loudly.",
+    "The match was exciting the fans cheered.",
+    "The match was exciting, and the fans cheered.",
+    "The match exciting, and the fans cheered."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The match was exciting, and the fans cheered.",
+    "evidence_or_rule": "A comma and 'and' correctly join the two simple sentences.",
+    "distractor_note": "The other choices are run-ons or lack a verb.",
+    "strategy": "Check each part for its own subject and predicate, and check the joining punctuation."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l25-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 25,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Tell them not to wear their hats inside. Which word is a possessive pronoun?",
+   "options": [
+    "their",
+    "them",
+    "wear",
+    "inside"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "their",
+    "evidence_or_rule": "'Their' comes before the noun 'hats' and shows who the hats belong to.",
+    "distractor_note": "'Them' is an object pronoun, 'wear' is a verb, and 'inside' tells where.",
+    "strategy": "Look for the word before a noun showing ownership."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l25-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 25,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "The keys on the table are ___. Choose the possessive pronoun used alone, for the person spoken to.",
+   "options": [
+    "your",
+    "yours",
+    "you",
+    "your's"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "yours",
+    "evidence_or_rule": "'Yours' is the possessive pronoun used alone; no noun follows it.",
+    "distractor_note": "'Your' must come before a noun, 'you' does not show possession, and 'your's' is not a correct form.",
+    "strategy": "No noun after the blank means use 'yours'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l25-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 25,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "My brother lost ___ wallet at the football game. Choose the possessive pronoun.",
+   "options": [
+    "him",
+    "he",
+    "his",
+    "his'"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "his",
+    "evidence_or_rule": "'His' comes before the noun 'wallet' and shows the wallet belongs to my brother.",
+    "distractor_note": "'Him' and 'he' do not show possession, and possessive pronouns never take an apostrophe.",
+    "strategy": "Before a noun, use the possessive form 'his'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l25-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 25,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses a possessive pronoun correctly?",
+   "options": [
+    "Ours favorite place to drive is the country.",
+    "Us favorite place to drive is the country.",
+    "We favorite place to drive is the country.",
+    "Our favorite place to drive is the country."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Our favorite place to drive is the country.",
+    "evidence_or_rule": "'Our' is the possessive pronoun used before the noun phrase 'favorite place'.",
+    "distractor_note": "'Ours' is used alone, not before a noun, and 'us' and 'we' do not show possession.",
+    "strategy": "Before a noun, use 'our', not 'ours'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l25-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 25,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which word is NOT a possessive pronoun?",
+   "options": [
+    "mine",
+    "theirs",
+    "them",
+    "ours"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "them",
+    "evidence_or_rule": "'Them' is an object pronoun; it does not show possession.",
+    "distractor_note": "'Mine', 'theirs', and 'ours' are possessive pronouns used alone.",
+    "strategy": "Ask which word cannot answer 'Whose?'"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l25-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 25,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The book was Omar's. Which revision replaces the possessive noun with a possessive pronoun?",
+   "options": [
+    "The book was his.",
+    "The book was him on the desk.",
+    "The book was he on the desk.",
+    "The book was his' on the desk."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The book was his.",
+    "evidence_or_rule": "'His' is a possessive pronoun used alone and replaces 'Omar's'.",
+    "distractor_note": "'Him' and 'he' do not show possession, and 'his'' wrongly adds an apostrophe.",
+    "strategy": "Used alone, the possessive form for a boy is 'his'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l25-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 25,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Is anyone coming to the game? Which word is an indefinite pronoun?",
+   "options": [
+    "coming",
+    "game",
+    "Is",
+    "anyone"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "anyone",
+    "evidence_or_rule": "'Anyone' does not refer to a particular person, so it is an indefinite pronoun.",
+    "distractor_note": "'Coming' is a verb form, 'game' is a noun, and 'is' is a verb.",
+    "strategy": "Look for a word meaning a person in general."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l25-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 25,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Nothing ___ their minds about the plan. Choose the correct verb.",
+   "options": [
+    "change",
+    "changes",
+    "are changing",
+    "were changing"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "changes",
+    "evidence_or_rule": "'Nothing' is a singular indefinite pronoun, so it takes the singular verb 'changes'.",
+    "distractor_note": "'Change', 'are changing', and 'were changing' are plural verb forms.",
+    "strategy": "Singular indefinite pronoun, singular verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l25-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 25,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "Many ___ the answer to the riddle. Choose the correct verb.",
+   "options": [
+    "knows",
+    "know",
+    "is knowing",
+    "was knowing"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "know",
+    "evidence_or_rule": "'Many' is a plural indefinite pronoun, so it takes the plural verb 'know'.",
+    "distractor_note": "'Knows', 'is knowing', and 'was knowing' are singular verb forms.",
+    "strategy": "Plural indefinite pronoun, plural verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l25-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 25,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence has no pronoun error?",
+   "options": [
+    "Each of the picture frames were cracked.",
+    "Each of the picture frames are cracked.",
+    "Each of the picture frames have cracked.",
+    "Each of the picture frames was cracked."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Each of the picture frames was cracked.",
+    "evidence_or_rule": "'Each' is a singular indefinite pronoun, so it takes the singular verb 'was'.",
+    "distractor_note": "'Were', 'are', and 'have' are plural forms; the plural noun 'frames' does not change the singular subject 'each'.",
+    "strategy": "The subject is 'each', not 'frames'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l25-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 25,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which indefinite pronoun is NOT singular?",
+   "options": [
+    "several",
+    "everybody",
+    "someone",
+    "each"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "several",
+    "evidence_or_rule": "'Several' is a plural indefinite pronoun.",
+    "distractor_note": "'Everybody', 'someone', and 'each' are singular indefinite pronouns.",
+    "strategy": "Recall the two groups: singular and plural."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l25-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 25,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "All of the computers in the lab is working. Which revision is correct?",
+   "options": [
+    "All of the computers in the lab is working today.",
+    "All of the computer in the lab are working today.",
+    "All of the computers in the lab are working.",
+    "All of the computers in the lab be working today."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "All of the computers in the lab are working.",
+    "evidence_or_rule": "'All' can be plural; here it refers to computers, a plural noun, so the verb is 'are'.",
+    "distractor_note": "Keeping 'is' does not agree with the plural meaning, and the other revisions break the noun or verb form.",
+    "strategy": "With 'all', look at the noun after 'of'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l25-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 25,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Some of the students make no effort to pay attention. In this sentence, 'some' is used as which kind of pronoun?",
+   "options": [
+    "a possessive personal pronoun",
+    "a subject pronoun",
+    "an object pronoun",
+    "an indefinite pronoun"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "an indefinite pronoun",
+    "evidence_or_rule": "'Some' does not refer to particular students, so it is an indefinite pronoun; here it is plural.",
+    "distractor_note": "'Some' does not show possession and is not a personal subject or object pronoun.",
+    "strategy": "A general, unnamed group means indefinite."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l25-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 25,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Somebody ___ off the television at bedtime. Choose the correct verb.",
+   "options": [
+    "turn",
+    "are turning",
+    "turns",
+    "were turning"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "turns",
+    "evidence_or_rule": "'Somebody' is a singular indefinite pronoun, so it takes the singular verb 'turns'.",
+    "distractor_note": "'Turn', 'are turning', and 'were turning' are plural verb forms.",
+    "strategy": "Singular indefinite pronoun, singular verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l25-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 25,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "Most of the students ___ the tests easily. Choose the correct verb.",
+   "options": [
+    "passes",
+    "pass",
+    "is passing",
+    "was passing"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "pass",
+    "evidence_or_rule": "'Most' can be plural; here it refers to students, so the plural verb 'pass' is correct.",
+    "distractor_note": "'Passes', 'is passing', and 'was passing' are singular forms.",
+    "strategy": "With 'most', look at the noun after 'of'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l25-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 25,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is grammatically correct?",
+   "options": [
+    "All of the homework is here.",
+    "All of the homework are here today.",
+    "All of the homeworks is here today.",
+    "All of the homework be here today."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "All of the homework is here.",
+    "evidence_or_rule": "'All' can be singular; here it refers to homework, treated as one amount, so the verb is 'is'.",
+    "distractor_note": "'Are' does not agree with the singular meaning, and the other revisions break the noun or verb form.",
+    "strategy": "With 'all', check whether the meaning is singular or plural."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l25-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 25,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which indefinite pronoun can be singular OR plural depending on the sentence?",
+   "options": [
+    "some",
+    "everyone",
+    "both",
+    "several"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "some",
+    "evidence_or_rule": "'Some' is one of the indefinite pronouns (all, any, most, none, some) that can be singular or plural.",
+    "distractor_note": "'Everyone' is always singular, and 'both' and 'several' are always plural.",
+    "strategy": "Recall the either group: all, any, most, none, some."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l25-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 25,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "Everybody agree that the plan is fair. Which revision is correct?",
+   "options": [
+    "Everybody agree that the plan is fair today.",
+    "Everybody are agreeing that the plan is fair.",
+    "Everybody agrees that the plan is fair.",
+    "Everybody were agreeing that the plan is fair."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Everybody agrees that the plan is fair.",
+    "evidence_or_rule": "'Everybody' is a singular indefinite pronoun, so it takes the singular verb 'agrees'.",
+    "distractor_note": "'Agree', 'are agreeing', and 'were agreeing' are plural verb forms.",
+    "strategy": "Words ending in -body are singular."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l25-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 25,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Here is your hockey stick, and that one is mine. Which word is a possessive pronoun used alone?",
+   "options": [
+    "your",
+    "here",
+    "that",
+    "mine"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "mine",
+    "evidence_or_rule": "'Mine' stands alone with no noun after it and shows possession.",
+    "distractor_note": "'Your' is possessive but comes before the noun 'stick'; 'here' and 'that' do not show possession.",
+    "strategy": "Used alone means no noun follows it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l25-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 25,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "One ___ goose bumps thinking about that scary movie. Choose the correct verb.",
+   "options": [
+    "get",
+    "gets",
+    "are getting",
+    "were getting"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "gets",
+    "evidence_or_rule": "'One' is a singular indefinite pronoun, so it takes the singular verb 'gets'.",
+    "distractor_note": "'Get', 'are getting', and 'were getting' are plural verb forms.",
+    "strategy": "Singular indefinite pronoun, singular verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l07-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 7,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Khalid read a story about the Nile River. Which words form a proper noun?",
+   "options": [
+    "Khalid read",
+    "about",
+    "Nile River",
+    "yesterday"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Nile River",
+    "evidence_or_rule": "'Nile River' names one specific river, so it is a proper noun.",
+    "distractor_note": "'Khalid read' is a subject and action, and 'about' and 'yesterday' are not nouns naming a specific place.",
+    "strategy": "Look for the specific name."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l07-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 7,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The boys placed their notebooks on the shelves. Which word is a plural noun naming things?",
+   "options": [
+    "notebooks",
+    "placed",
+    "their",
+    "yesterday"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "notebooks",
+    "evidence_or_rule": "'Notebooks' names more than one thing; it is formed by adding -s.",
+    "distractor_note": "'Placed' is the action, 'their' shows belonging, and 'yesterday' tells when.",
+    "strategy": "Ask which noun names more than one thing."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l07-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 7,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the plural noun: The ___ waited near the gate.",
+   "options": [
+    "student",
+    "student's",
+    "studying",
+    "students"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "students",
+    "evidence_or_rule": "A plural noun names more than one. 'Students' is formed by adding -s to 'student'.",
+    "distractor_note": "'Student' is singular, 'student's' shows possession, and 'studying' is an action form.",
+    "strategy": "More than one person waited, so choose the -s plural."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l07-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 7,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "Our team traveled to ___ for the match. Choose the proper noun that completes the sentence.",
+   "options": [
+    "a city",
+    "Dammam",
+    "the stadium",
+    "yesterday"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Dammam",
+    "evidence_or_rule": "'Dammam' names a specific city, so it is a proper noun.",
+    "distractor_note": "'City' and 'stadium' are common nouns naming any city or stadium, and 'yesterday' tells when.",
+    "strategy": "The blank needs a specific place name."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l07-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 7,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses a proper noun correctly?",
+   "options": [
+    "We visited the national museum on saturday.",
+    "We visited the National Museum on Saturday.",
+    "We visited the National museum on Saturday morning early.",
+    "We visited a Museum near the River yesterday."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "We visited the National Museum on Saturday.",
+    "evidence_or_rule": "Proper nouns name specific things and begin with capitals: 'National Museum' and 'Saturday'.",
+    "distractor_note": "The other sentences either miss capitals on specific names or capitalize common nouns such as 'Museum' and 'River' with no specific name.",
+    "strategy": "Check that specific names are capitalized and common nouns are not."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l07-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 7,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which word is NOT a proper noun?",
+   "options": [
+    "Atlas Mountains",
+    "Red Sea",
+    "Sahara Desert",
+    "mountain"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "mountain",
+    "evidence_or_rule": "'Mountain' names any mountain, so it is a common noun, not a proper noun.",
+    "distractor_note": "The other choices name specific places: a mountain range, a sea, and a desert.",
+    "strategy": "Ask whether each name is specific or general."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l07-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 7,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The boy won a prize. Which revision replaces 'boy' with a proper noun?",
+   "options": [
+    "Yusuf won a prize at school yesterday.",
+    "The tall boy from our class won a prize yesterday.",
+    "A boy from our class won a prize.",
+    "The boy won a big prize at school."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Yusuf won a prize at school yesterday.",
+    "evidence_or_rule": "'Yusuf' names a specific person, so it is a proper noun replacing the common noun 'boy'.",
+    "distractor_note": "The other revisions keep the common noun 'boy' and only add describing words or details.",
+    "strategy": "Look for a specific person's name."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l07-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 7,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The library opens early on Monday. Which word is a proper noun?",
+   "options": [
+    "library",
+    "opens",
+    "Monday",
+    "early"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Monday",
+    "evidence_or_rule": "'Monday' names a specific day, so it is a proper noun.",
+    "distractor_note": "'Library' is a common noun naming any library, 'opens' is the action, and 'early' tells when.",
+    "strategy": "A specific day is a proper noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l07-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 7,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the common noun that matches the proper noun 'Cairo'.",
+   "options": [
+    "Cairo",
+    "Egypt",
+    "Nile River",
+    "city"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "city",
+    "evidence_or_rule": "A common noun names any place of that kind. Cairo is a specific city, so the matching common noun is 'city'.",
+    "distractor_note": "'Cairo', 'Egypt', and 'Nile River' are all proper nouns naming specific places.",
+    "strategy": "Ask: Cairo is a specific what?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l07-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 7,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The ___ in the park were full after the match. Choose the plural noun.",
+   "options": [
+    "bench",
+    "bench's",
+    "benches",
+    "sitting"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "benches",
+    "evidence_or_rule": "A plural noun names more than one. 'Benches' is formed by adding -es to 'bench'.",
+    "distractor_note": "'Bench' is singular, 'bench's' shows possession, and 'sitting' is an action form.",
+    "strategy": "'Were' shows the subject names more than one."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l07-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 7,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is correct?",
+   "options": [
+    "The Students visited alexandria in the Summer.",
+    "The students visited Alexandria in the summer.",
+    "The students visited Alexandria in the Summer holidays.",
+    "the students visited Alexandria in the summer."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The students visited Alexandria in the summer.",
+    "evidence_or_rule": "'Alexandria' is a proper noun with a capital; 'students' and 'summer' are common nouns without capitals.",
+    "distractor_note": "The other sentences capitalize common nouns, miss the capital on 'Alexandria', or start without a capital letter.",
+    "strategy": "Capitalize specific names only, plus the first word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l07-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 7,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "The coach, the captain, and Sami entered the stadium. Which noun is NOT a common noun?",
+   "options": [
+    "Sami",
+    "coach",
+    "captain",
+    "stadium"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Sami",
+    "evidence_or_rule": "'Sami' names a specific person, so it is a proper noun, not a common noun.",
+    "distractor_note": "'Coach', 'captain', and 'stadium' name any person or place of that kind.",
+    "strategy": "Find the specific name among general words."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l07-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 7,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "We read a book about a desert. Which revision makes 'desert' a proper noun?",
+   "options": [
+    "We read a book about the Sahara Desert yesterday.",
+    "We read a long book about a hot desert in class yesterday.",
+    "We read a book about a Desert yesterday.",
+    "Yesterday we read about a desert in class."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "We read a book about the Sahara Desert yesterday.",
+    "evidence_or_rule": "'Sahara Desert' names a specific desert, so it is a proper noun.",
+    "distractor_note": "Adding describing words keeps 'desert' common, and capitalizing 'Desert' alone does not make it a specific name.",
+    "strategy": "A proper noun must name a specific place, not just have a capital."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l07-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 7,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Truth matters in every report. Which word is a singular noun naming an idea?",
+   "options": [
+    "matters",
+    "Truth",
+    "every",
+    "report"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Truth",
+    "evidence_or_rule": "A noun can name an idea, and a singular noun names one idea. 'Truth' names one idea.",
+    "distractor_note": "'Report' is a singular noun too, but it names a thing, not an idea. 'Matters' is the action.",
+    "strategy": "Check both parts: singular, and naming an idea."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l07-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 7,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the proper noun: Our class joined the ___ this year.",
+   "options": [
+    "science club",
+    "school club",
+    "Science Club",
+    "club meeting"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Science Club",
+    "evidence_or_rule": "'Science Club' names a specific club, so both words begin with capitals.",
+    "distractor_note": "The other choices name any club or meeting in general, so they are common nouns.",
+    "strategy": "A specific named club is a proper noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l07-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 7,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "Many ___ crossed the bridge in the morning. Choose the plural noun.",
+   "options": [
+    "traveler",
+    "traveler's",
+    "traveling",
+    "travelers"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "travelers",
+    "evidence_or_rule": "'Travelers' names more than one person, formed by adding -s.",
+    "distractor_note": "'Traveler' is singular, 'traveler's' shows possession, and 'traveling' is an action form.",
+    "strategy": "'Many' signals more than one."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l07-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 7,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses a plural noun correctly?",
+   "options": [
+    "The hotel near the airport were full yesterday.",
+    "The hotels near the airport was full yesterday.",
+    "The hotels near the airport were full.",
+    "The hotel's near the airport were full."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The hotels near the airport were full.",
+    "evidence_or_rule": "'Hotels' is a plural noun naming more than one hotel, and it matches 'were'.",
+    "distractor_note": "A singular 'hotel' does not match 'were', and 'hotel's' shows possession, not more than one.",
+    "strategy": "Match the plural noun with the plural verb 'were'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l07-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 7,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which pair does NOT show a common noun and a matching proper noun?",
+   "options": [
+    "mountain range — Atlas Mountains",
+    "boy — Omar",
+    "sea — Red Sea",
+    "river — bridge"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "river — bridge",
+    "evidence_or_rule": "'River' and 'bridge' are both common nouns; 'bridge' is not a specific river.",
+    "distractor_note": "In the other pairs, the proper noun is a specific example of the common noun.",
+    "strategy": "Check that the second word names a specific example of the first."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l07-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 7,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The team played in a city. Which revision adds a proper noun naming the city?",
+   "options": [
+    "The team played in Doha last week.",
+    "The team played in a big city yesterday.",
+    "The team played in the City last week.",
+    "Last week the team played in a city."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The team played in Doha last week.",
+    "evidence_or_rule": "'Doha' names a specific city, so it is a proper noun.",
+    "distractor_note": "Describing the city or capitalizing 'City' does not give a specific name.",
+    "strategy": "Look for an actual city name."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l07-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 7,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "During Reading Week, every class in our school visited the library. Which words form a proper noun?",
+   "options": [
+    "every class in our school",
+    "Reading Week",
+    "visited",
+    "the library"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Reading Week",
+    "evidence_or_rule": "'Reading Week' names a specific event, so it is a proper noun.",
+    "distractor_note": "'Class' and 'library' are common nouns, and 'visited' is the action.",
+    "strategy": "A specific named event is a proper noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

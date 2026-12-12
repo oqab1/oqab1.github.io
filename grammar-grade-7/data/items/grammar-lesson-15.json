@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l15-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 15,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The river is a source of power. Which word is the linking verb?",
+   "options": [
+    "river",
+    "is",
+    "source",
+    "power"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "is",
+    "evidence_or_rule": "'Is' links 'river' to 'source', which identifies it.",
+    "distractor_note": "'River', 'source', and 'power' are nouns.",
+    "strategy": "Look for a form of to be."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l15-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 15,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The water seems unending. What is 'unending'?",
+   "options": [
+    "predicate noun",
+    "compound direct object",
+    "subject",
+    "predicate adjective"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "predicate adjective",
+    "evidence_or_rule": "'Unending' follows the linking verb 'seems' and describes the water.",
+    "distractor_note": "It describes rather than renames, so it is not a predicate noun or object.",
+    "strategy": "Describing word after linking verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l15-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 15,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the sentence with a linking verb.",
+   "options": [
+    "The view is spectacular.",
+    "The water plunges over a cliff.",
+    "The falls roar loudly.",
+    "Visitors visit the falls yearly."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The view is spectacular.",
+    "evidence_or_rule": "'Is' links 'view' to 'spectacular', which describes it.",
+    "distractor_note": "'Plunges', 'roar', and 'visit' name actions.",
+    "strategy": "Check for subject linked to description."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l15-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 15,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The soup ___ delicious today. Choose the linking verb.",
+   "options": [
+    "eats",
+    "cooks",
+    "tastes",
+    "serves"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "tastes",
+    "evidence_or_rule": "'Tastes' links 'soup' to 'delicious', which describes the soup.",
+    "distractor_note": "'Eats', 'cooks', and 'serves' name actions done to the soup.",
+    "strategy": "The next word describes the subject."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l15-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 15,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence contains a predicate noun?",
+   "options": [
+    "The air grows misty.",
+    "Omar is a team captain.",
+    "The water sounds loud.",
+    "The gorge remains deep."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Omar is a team captain.",
+    "evidence_or_rule": "'Captain' is a noun after 'is' telling what Omar is.",
+    "distractor_note": "'Misty', 'loud', and 'deep' are predicate adjectives.",
+    "strategy": "Noun after linking verb: predicate noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l15-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 15,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which word is NOT a common linking verb?",
+   "options": [
+    "seem",
+    "become",
+    "remain",
+    "carry"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "carry",
+    "evidence_or_rule": "'Carry' names an action and takes a direct object.",
+    "distractor_note": "'Seem', 'become', and 'remain' are common linking verbs.",
+    "strategy": "Recall the common linking verbs list."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l15-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 15,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The students visited the falls. Which revision uses a linking verb?",
+   "options": [
+    "The students visited the falls every year.",
+    "The students photographed the wide falls.",
+    "The students were visitors at the falls.",
+    "The students climbed near the high falls."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The students were visitors at the falls.",
+    "evidence_or_rule": "'Were' links 'students' to 'visitors', which identifies them.",
+    "distractor_note": "The other revisions keep action verbs: visited, photographed, climbed.",
+    "strategy": "Use a form of to be plus an identifying word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l15-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 15,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "He is loyal and trustworthy. What are 'loyal and trustworthy'?",
+   "options": [
+    "predicate adjectives",
+    "compound subject",
+    "compound direct object",
+    "compound verb phrase"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "predicate adjectives",
+    "evidence_or_rule": "Two adjectives after 'is' describe the subject, forming a compound predicate adjective.",
+    "distractor_note": "There is one subject and one verb, and linking verbs take no direct object.",
+    "strategy": "Count the describing words after the linking verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l15-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 15,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Lance is my brother and my best friend. What are 'brother' and 'friend'?",
+   "options": [
+    "compound predicate nouns",
+    "predicate adjectives",
+    "compound direct objects",
+    "subjects of the sentence"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "compound predicate nouns",
+    "evidence_or_rule": "Two nouns after 'is' tell what the subject is: compound predicate nouns.",
+    "distractor_note": "They rename the subject, so they are not adjectives or direct objects.",
+    "strategy": "Nouns after a linking verb rename the subject."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l15-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 15,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the predicate adjective: The lights look ___ at night.",
+   "options": [
+    "beautifully",
+    "beautiful",
+    "beauty",
+    "beautifies"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "beautiful",
+    "evidence_or_rule": "'Beautiful' follows the linking verb 'look' and describes the lights.",
+    "distractor_note": "'Beautifully' is an adverb, 'beauty' is a noun, and 'beautifies' is a verb.",
+    "strategy": "After a linking verb, choose a describing word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l15-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 15,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The computer will be ___. Choose the predicate adjective.",
+   "options": [
+    "usefully",
+    "usefulness",
+    "useful",
+    "uses"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "useful",
+    "evidence_or_rule": "'Useful' follows 'will be' and describes the computer.",
+    "distractor_note": "'Usefully' is an adverb, 'usefulness' is a noun, and 'uses' is a verb.",
+    "strategy": "Linking verb plus describing word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l15-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 15,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses a linking verb correctly?",
+   "options": [
+    "The bread smells freshly.",
+    "The bread smells freshness.",
+    "The bread smells fresh.",
+    "The bread smells freshens."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The bread smells fresh.",
+    "evidence_or_rule": "'Smells' links 'bread' to 'fresh', a predicate adjective.",
+    "distractor_note": "After a linking verb, an adverb, noun, or verb form cannot describe the subject.",
+    "strategy": "Choose the plain describing word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l15-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 15,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which sentence does NOT contain a linking verb?",
+   "options": [
+    "The gorge grows larger every year.",
+    "The water is very cold today.",
+    "The view seems wide and clear.",
+    "The river flows downstream."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The river flows downstream.",
+    "evidence_or_rule": "'Flows' names an action; nothing describes the river after it.",
+    "distractor_note": "'Grows', 'is', and 'seems' link subjects to describing words.",
+    "strategy": "Check whether the verb links or acts."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l15-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 15,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The team won the game. Which revision adds a predicate adjective?",
+   "options": [
+    "The team won the game very easily today.",
+    "The team was proud after the game.",
+    "The team won the final game on Friday.",
+    "The team won the game yesterday evening."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The team was proud after the game.",
+    "evidence_or_rule": "'Proud' follows 'was' and describes the team.",
+    "distractor_note": "The others keep the action verb 'won' with adverbs or description of the game.",
+    "strategy": "Add linking verb plus describing word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l15-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 15,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Rainbows are arches of beauty. What is 'arches'?",
+   "options": [
+    "predicate noun",
+    "predicate adjective",
+    "compound direct object",
+    "adverb"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "predicate noun",
+    "evidence_or_rule": "'Arches' is a noun after 'are' telling what rainbows are.",
+    "distractor_note": "It renames the subject, so it is not an adjective or direct object.",
+    "strategy": "Noun after linking verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l15-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 15,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The steamers stay close to the falls. Which word is the linking verb?",
+   "options": [
+    "steamers",
+    "close",
+    "stay",
+    "falls"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "stay",
+    "evidence_or_rule": "'Stay' links 'steamers' to 'close', which describes them.",
+    "distractor_note": "'Steamers' is the subject and 'close' is the describing word.",
+    "strategy": "Recall stay is a common linking verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l15-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 15,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the sentence where 'feel' is a linking verb.",
+   "options": [
+    "You feel the mist on your face today.",
+    "Omar feels the rough stone carefully.",
+    "Ali feels the cold water in the river.",
+    "The boys feel tired after practice."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The boys feel tired after practice.",
+    "evidence_or_rule": "'Tired' describes the boys after 'feel', so 'feel' is linking.",
+    "distractor_note": "In the others, mist, stone, and water are direct objects of an action.",
+    "strategy": "Describes subject or receives action?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l15-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 15,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The town ___ quiet at night. Choose the linking verb.",
+   "options": [
+    "visits",
+    "builds",
+    "crosses",
+    "seems"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "seems",
+    "evidence_or_rule": "'Seems' links 'town' to 'quiet', which describes it.",
+    "distractor_note": "'Visits', 'builds', and 'crosses' name actions and do not fit 'quiet'.",
+    "strategy": "The next word describes the subject."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l15-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 15,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence contains a predicate adjective?",
+   "options": [
+    "Tourism is big business.",
+    "The water smells musty.",
+    "Steamers are transportation.",
+    "Rainbows are arches."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The water smells musty.",
+    "evidence_or_rule": "'Musty' follows 'smells' and describes the water.",
+    "distractor_note": "'Business', 'transportation', and 'arches' are predicate nouns.",
+    "strategy": "Adjective after linking verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l15-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 15,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which word is NOT a predicate word in its sentence?",
+   "options": [
+    "cliff in 'Water plunges over a cliff'",
+    "treat in 'The long trip is a treat today'",
+    "misty in 'The air grows misty near the falls'",
+    "deep in 'The wide gorge remains deep today'"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "cliff in 'Water plunges over a cliff'",
+    "evidence_or_rule": "'Cliff' follows a preposition after an action verb; it is not a predicate word.",
+    "distractor_note": "'Treat' is a predicate noun, and 'misty' and 'deep' are predicate adjectives.",
+    "strategy": "Predicate words follow linking verbs."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

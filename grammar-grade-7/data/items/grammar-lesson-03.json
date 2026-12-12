@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l03-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The small cat chased the mouse. What is the simple subject?",
+   "options": [
+    "cat",
+    "small",
+    "chased",
+    "the mouse"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "cat",
+    "evidence_or_rule": "The simple subject is the main noun in the complete subject. The sentence is about the cat.",
+    "distractor_note": "'Small' describes the cat, and 'chased the mouse' is the predicate.",
+    "strategy": "Find the verb first, then ask who or what does it, or what it is about."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l03-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "In which sentence is 'river' the simple subject?",
+   "options": [
+    "The boys crossed the river on the old bridge.",
+    "A boat carried the men across the wide river.",
+    "The wide river flows to the sea.",
+    "We watched the river from the top of the hill."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The wide river flows to the sea.",
+    "evidence_or_rule": "The subject tells what the sentence is about; here the sentence is about the river.",
+    "distractor_note": "In the other sentences, 'river' is in the predicate, not the subject.",
+    "strategy": "Split each sentence into who or what it is about, and what is said about it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l03-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The ___ barked at the stranger near the gate. Choose a simple subject that completes the sentence.",
+   "options": [
+    "barking loudly",
+    "near the gate",
+    "very loudly",
+    "dog"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "dog",
+    "evidence_or_rule": "The simple subject is usually a noun or pronoun; 'dog' tells what the sentence is about.",
+    "distractor_note": "The other choices cannot act as the subject of 'barked'.",
+    "strategy": "The missing part must complete either the subject or the predicate."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l03-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which word can NOT be a simple predicate?",
+   "options": [
+    "whispers",
+    "quickly",
+    "remembers",
+    "understands"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "quickly",
+    "evidence_or_rule": "The simple predicate is always a verb. 'Quickly' describes how an action is done, so it is not a verb.",
+    "distractor_note": "'Runs', 'is', and 'seems' are all verbs.",
+    "strategy": "Check each choice against the job of a subject or a predicate."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l03-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The boy reads a book. Which revision keeps the same simple subject but changes the predicate?",
+   "options": [
+    "The student reads a book in class.",
+    "The boy writes a story.",
+    "A book is read by the boy today.",
+    "Reading a book, the student sat quietly."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The boy writes a story.",
+    "evidence_or_rule": "The simple subject stays 'boy', while the predicate changes from 'reads a book' to 'writes a story'.",
+    "distractor_note": "The other choices change the subject or the sentence structure.",
+    "strategy": "Keep the same subject or predicate, and change only what the question asks."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l03-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the complete subject: ___ won the race yesterday.",
+   "options": [
+    "Won the race",
+    "Yesterday morning",
+    "The race yesterday",
+    "The fastest runner"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The fastest runner",
+    "evidence_or_rule": "The complete subject is the simple subject with its modifiers: 'The fastest runner'.",
+    "distractor_note": "The other choices contain the verb or name the wrong noun.",
+    "strategy": "Choose the form that can do the job: a noun or pronoun as subject, a verb in the predicate."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l03-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "My younger brother plays soccer every Friday. What is the simple predicate?",
+   "options": [
+    "plays",
+    "brother",
+    "soccer",
+    "every Friday"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "plays",
+    "evidence_or_rule": "The simple predicate is the verb; 'plays' tells what the brother does.",
+    "distractor_note": "'Brother' is the simple subject, and the other choices are in the predicate but are not the verb.",
+    "strategy": "Find the verb first, then ask who or what does it, or what it is about."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l03-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "In which sentence is the complete subject 'The old man'?",
+   "options": [
+    "We helped the old man cross the street.",
+    "Slowly, the man walked down the old street.",
+    "The old man walked slowly.",
+    "The man told us a story about the old town."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The old man walked slowly.",
+    "evidence_or_rule": "The complete subject is the simple subject with its modifiers, and it comes before the verb 'walked'.",
+    "distractor_note": "In the other sentences the complete subject is different.",
+    "strategy": "Split each sentence into who or what it is about, and what is said about it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l03-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The teacher ___ the new lesson clearly. Choose a simple predicate that completes the sentence.",
+   "options": [
+    "the lesson",
+    "very clearly",
+    "explained",
+    "in the classroom"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "explained",
+    "evidence_or_rule": "The simple predicate is always a verb; 'explained' tells what the teacher did.",
+    "distractor_note": "The other choices are not verbs.",
+    "strategy": "The missing part must complete either the subject or the predicate."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l03-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which group of words is NOT a complete subject?",
+   "options": [
+    "runs very fast",
+    "the tall boy",
+    "my best friend",
+    "the red car"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "runs very fast",
+    "evidence_or_rule": "A complete subject names whom or what the sentence is about; 'runs very fast' is a predicate.",
+    "distractor_note": "The other choices can all be complete subjects.",
+    "strategy": "Check each choice against the job of a subject or a predicate."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l03-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "Birds fly south in winter. Which revision adds a modifier to the complete subject?",
+   "options": [
+    "Birds fly south in the cold winter.",
+    "Small birds fly south in winter.",
+    "Birds fly far south during the winter months.",
+    "In winter, birds fly south every year."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Small birds fly south in winter.",
+    "evidence_or_rule": "Adding 'small' modifies the subject, so the complete subject becomes 'Small birds'.",
+    "distractor_note": "The other choices add words to the predicate or move them, not to the subject.",
+    "strategy": "Keep the same subject or predicate, and change only what the question asks."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l03-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the simple subject of this sentence: The noise of the thunder scared the boys.",
+   "options": [
+    "thunder",
+    "scared",
+    "boys",
+    "noise"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "noise",
+    "evidence_or_rule": "The simple subject is the main noun in the complete subject, 'The noise of the thunder'.",
+    "distractor_note": "'Thunder' is part of a modifier, 'scared' is the verb, and 'boys' is in the predicate.",
+    "strategy": "Choose the form that can do the job: a noun or pronoun as subject, a verb in the predicate."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l03-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The library near our school opens early. What is the complete subject?",
+   "options": [
+    "opens early",
+    "library",
+    "near our school opens early",
+    "The library near our school"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The library near our school",
+    "evidence_or_rule": "The complete subject is the simple subject 'library' with all its modifiers.",
+    "distractor_note": "'Library' alone is only the simple subject, and 'opens early' is the complete predicate.",
+    "strategy": "Find the verb first, then ask who or what does it, or what it is about."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l03-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence has 'is' as its simple predicate?",
+   "options": [
+    "The hot soup smells very good today.",
+    "The soup is hot.",
+    "The cook tasted the hot soup carefully.",
+    "Hot soup is served at lunch every day."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The soup is hot.",
+    "evidence_or_rule": "The simple predicate is the verb; here 'is' tells what the soup is like.",
+    "distractor_note": "In the other sentences the verbs are 'smells', 'tasted', and 'is served'.",
+    "strategy": "Split each sentence into who or what it is about, and what is said about it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l03-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "___ are my best friends. Choose a complete subject that completes the sentence.",
+   "options": [
+    "Are playing soccer",
+    "In the park",
+    "Ali and Omar",
+    "Very happy"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Ali and Omar",
+    "evidence_or_rule": "The complete subject tells whom the sentence is about: 'Ali and Omar'.",
+    "distractor_note": "The other choices cannot be the subject of 'are'.",
+    "strategy": "The missing part must complete either the subject or the predicate."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l03-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which word is NOT the simple subject in its sentence?",
+   "options": [
+    "ball, in 'The boy kicked the ball.'",
+    "boy, in 'The tall boy kicked the ball.'",
+    "cat, in 'The cat slept all day.'",
+    "sun, in 'The sun rose early.'"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "ball, in 'The boy kicked the ball.'",
+    "evidence_or_rule": "In that sentence the sentence is about the boy, so 'boy' is the simple subject and 'ball' is in the predicate.",
+    "distractor_note": "In the other sentences the named word is the simple subject.",
+    "strategy": "Check each choice against the job of a subject or a predicate."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l03-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The wind blew hard. Which revision keeps the same simple predicate but changes the subject?",
+   "options": [
+    "The storm blew hard.",
+    "The wind blew the leaves away.",
+    "Hard blew the wind through the trees.",
+    "The wind was blowing very hard."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The storm blew hard.",
+    "evidence_or_rule": "The simple predicate stays 'blew', while the subject changes from 'wind' to 'storm'.",
+    "distractor_note": "The other choices change the verb form or the word order.",
+    "strategy": "Keep the same subject or predicate, and change only what the question asks."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l03-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the complete predicate: The baby bird ___.",
+   "options": [
+    "the baby bird in the nest",
+    "in the nest",
+    "baby bird chirped",
+    "chirped in the nest"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "chirped in the nest",
+    "evidence_or_rule": "The complete predicate is the verb with its modifiers: 'chirped in the nest'.",
+    "distractor_note": "The other choices repeat the subject or lack a verb.",
+    "strategy": "Choose the form that can do the job: a noun or pronoun as subject, a verb in the predicate."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l03-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "He runs faster than his brother. What is the simple subject?",
+   "options": [
+    "runs",
+    "He",
+    "faster",
+    "his brother"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "He",
+    "evidence_or_rule": "The simple subject is usually a noun or a pronoun; here the pronoun 'he' is the subject.",
+    "distractor_note": "'Runs' is the verb, and the other choices are in the predicate.",
+    "strategy": "Find the verb first, then ask who or what does it, or what it is about."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l03-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "In which sentence does the predicate tell what the subject is like?",
+   "options": [
+    "The water flows under the bridge.",
+    "The boys drink water after practice.",
+    "The water is cold.",
+    "Water fills the lake in winter."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The water is cold.",
+    "evidence_or_rule": "A predicate can tell what the subject is or is like; 'is cold' tells what the water is like.",
+    "distractor_note": "The other predicates tell what the subject does.",
+    "strategy": "Split each sentence into who or what it is about, and what is said about it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

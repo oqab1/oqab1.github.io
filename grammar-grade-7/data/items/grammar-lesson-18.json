@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l18-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 18,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "They are building a tower in class. Which form is 'are building'?",
+   "options": [
+    "present progressive",
+    "past progressive",
+    "simple present tense",
+    "simple past tense"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "present progressive",
+    "evidence_or_rule": "'Are' is a present form of be and 'building' is a present participle.",
+    "distractor_note": "Past progressive needs was or were, and the simple tenses use a single verb form.",
+    "strategy": "Check the form of be."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l18-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 18,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The boys ___ practicing when the coach arrived. Choose the past progressive helping verb.",
+   "options": [
+    "are",
+    "is",
+    "were",
+    "have"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "were",
+    "evidence_or_rule": "The practicing was continuing in the past, so 'were practicing' is past progressive.",
+    "distractor_note": "'Are' and 'is' are present forms of be, and 'have' needs a past participle.",
+    "strategy": "The arrival happened while the action was continuing."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l18-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 18,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the present progressive form of 'watch' for 'he'.",
+   "options": [
+    "was watching",
+    "is watching",
+    "watches",
+    "has watched"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "is watching",
+    "evidence_or_rule": "Present progressive is a present form of be plus the present participle: 'is watching'.",
+    "distractor_note": "'Was watching' is past progressive, 'watches' is a simple present form, and 'has watched' uses have with a past participle.",
+    "strategy": "Use is with he, then add the -ing form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l18-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 18,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses the past progressive correctly?",
+   "options": [
+    "We are climbing the hill at sunrise yesterday morning.",
+    "We was climbing the hill at sunrise yesterday.",
+    "We were climbed the hill at sunrise yesterday.",
+    "We were climbing the hill at sunrise yesterday."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "We were climbing the hill at sunrise yesterday.",
+    "evidence_or_rule": "'Were climbing' is a past form of be plus a present participle and fits 'we'.",
+    "distractor_note": "'Are' is present, 'was' does not fit 'we', and 'climbed' is not a present participle.",
+    "strategy": "Check be for time, subject fit, and -ing form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l18-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 18,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which verb phrase is NOT a progressive form?",
+   "options": [
+    "is painting",
+    "were painting",
+    "am painting",
+    "has painted"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "has painted",
+    "evidence_or_rule": "Progressive forms use a form of be plus a present participle. 'Has painted' uses have with a past participle.",
+    "distractor_note": "'Is painting', 'were painting', and 'am painting' all pair be with 'painting'.",
+    "strategy": "Progressive needs be plus -ing."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l18-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 18,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The students listen to the story. Which revision uses the present progressive?",
+   "options": [
+    "The students were listening to the story then.",
+    "The students are listening to the story now.",
+    "The students listened to the story yesterday.",
+    "The students have listened to the story already."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The students are listening to the story now.",
+    "evidence_or_rule": "'Are listening' is a present form of be plus a present participle.",
+    "distractor_note": "'Were listening' is past progressive, 'listened' is simple past, and 'have listened' uses have with a past participle.",
+    "strategy": "Look for are plus an -ing word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l18-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 18,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "It was raining during the match. Which words form the past progressive?",
+   "options": [
+    "was raining",
+    "It was",
+    "raining during",
+    "during the match"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "was raining",
+    "evidence_or_rule": "'Was' is a past form of be and 'raining' is the present participle.",
+    "distractor_note": "The other choices include the subject or time words instead of the full verb phrase.",
+    "strategy": "Find was or were before an -ing word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l18-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 18,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the past progressive form of 'read' for 'they'.",
+   "options": [
+    "are reading",
+    "read",
+    "were reading",
+    "have reading"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "were reading",
+    "evidence_or_rule": "Past progressive is a past form of be plus the present participle: 'were reading'.",
+    "distractor_note": "'Are reading' is present progressive, 'read' stands alone, and 'have reading' mixes have with a present participle.",
+    "strategy": "Use were with they for a continuing past action."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l18-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 18,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "You ___ helping your team right now. Choose the present progressive helping verb.",
+   "options": [
+    "was",
+    "were",
+    "are",
+    "is"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "are",
+    "evidence_or_rule": "With 'you' in the present progressive, the form of be is 'are', followed by 'helping'.",
+    "distractor_note": "'Was' and 'were' are past forms, and 'is' does not fit 'you'.",
+    "strategy": "Match be to both time and subject."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l18-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 18,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is correct?",
+   "options": [
+    "I was studying when my brother called me.",
+    "I were studying when my brother called me.",
+    "I am studying when my brother called me.",
+    "I was studied when my brother called me."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "I was studying when my brother called me.",
+    "evidence_or_rule": "'Was studying' is the past progressive and fits 'I'.",
+    "distractor_note": "'Were' does not fit 'I', 'am' is present, and 'studied' is not a present participle.",
+    "strategy": "Check subject, time, and -ing form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l18-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 18,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which sentence does NOT use the past progressive?",
+   "options": [
+    "The boys were training for the race yesterday.",
+    "We were waiting for the bus at noon.",
+    "He was carrying the boxes upstairs then.",
+    "The boys are training for the race today."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The boys are training for the race today.",
+    "evidence_or_rule": "'Are training' is present progressive because 'are' is a present form of be.",
+    "distractor_note": "'Were training', 'were waiting', and 'was carrying' are all past progressive.",
+    "strategy": "Look for was or were before the -ing word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l18-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 18,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "He carried the bag. Which revision shows the action continuing in the past?",
+   "options": [
+    "He is carrying the bag up the stairs.",
+    "He was carrying the bag up the stairs.",
+    "He carries the bag up the stairs daily.",
+    "He has carried the bag up the stairs."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "He was carrying the bag up the stairs.",
+    "evidence_or_rule": "'Was carrying' is past progressive, naming an action that was continuing in the past.",
+    "distractor_note": "'Is carrying' is present progressive, 'carries' is simple present, and 'has carried' uses have with a past participle.",
+    "strategy": "Continuing in the past needs was or were plus -ing."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l18-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 18,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "We are cleaning the classroom now. What does the present progressive show?",
+   "options": [
+    "an action finished before another past action",
+    "an action continuing in the present",
+    "an action that will continue tomorrow",
+    "an action repeated every single week"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "an action continuing in the present",
+    "evidence_or_rule": "The present progressive names an action or condition that is continuing in the present.",
+    "distractor_note": "The other choices describe a finished past action, a future action, or a repeated action.",
+    "strategy": "Present be plus -ing means continuing now."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l18-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 18,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the present progressive form of 'play' for 'I'.",
+   "options": [
+    "was playing",
+    "plays",
+    "has played",
+    "am playing"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "am playing",
+    "evidence_or_rule": "With 'I', the present form of be is 'am', followed by the present participle 'playing'.",
+    "distractor_note": "'Was playing' is past progressive, 'plays' is simple present, and 'has played' uses have with a past participle.",
+    "strategy": "I pairs with am in the present."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l18-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 18,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The teacher ___ explaining the lesson at that moment. Choose the past progressive helping verb.",
+   "options": [
+    "are",
+    "were",
+    "was",
+    "am"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "was",
+    "evidence_or_rule": "'Was explaining' is past progressive and 'was' fits the singular subject 'teacher'.",
+    "distractor_note": "'Are' and 'am' are present forms, and 'were' does not fit 'teacher'.",
+    "strategy": "Match the past form of be to the subject."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l18-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 18,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses the present progressive correctly?",
+   "options": [
+    "They are waiting for the school bus now.",
+    "They is waiting for the school bus now.",
+    "They are waited for the school bus now.",
+    "They was waiting for the school bus now."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "They are waiting for the school bus now.",
+    "evidence_or_rule": "'Are waiting' pairs the present form 'are' with the present participle 'waiting' and fits 'they'.",
+    "distractor_note": "'Is' and 'was' do not fit 'they' here, and 'waited' is not a present participle.",
+    "strategy": "Check all three: time, subject, -ing form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l18-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 18,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which helping verb begins a past progressive phrase?",
+   "options": [
+    "were",
+    "am",
+    "is",
+    "have"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "were",
+    "evidence_or_rule": "Past progressive uses was or were plus a present participle.",
+    "distractor_note": "'Am' and 'is' are present forms of be, and 'have' needs a past participle.",
+    "strategy": "Sort be into present and past forms."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l18-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 18,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The workers repair the gate. Which revision uses the past progressive?",
+   "options": [
+    "The workers are repairing the gate today at noon.",
+    "The workers repaired the gate yesterday.",
+    "The workers have repaired the gate already this morning.",
+    "The workers were repairing the gate yesterday."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The workers were repairing the gate yesterday.",
+    "evidence_or_rule": "'Were repairing' is a past form of be plus a present participle.",
+    "distractor_note": "'Are repairing' is present progressive, 'repaired' is simple past, and 'have repaired' uses have with a past participle.",
+    "strategy": "Past progressive needs were plus -ing here."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l18-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 18,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "He is carrying the books. Which word shows the action is in the present?",
+   "options": [
+    "carrying",
+    "is",
+    "books",
+    "the"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "is",
+    "evidence_or_rule": "'Is' is the present form of be; the -ing word 'carrying' stays the same in present and past progressive.",
+    "distractor_note": "'Carrying' appears in both progressive forms, and 'books' and 'the' carry no time.",
+    "strategy": "The form of be carries the time."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l18-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 18,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the past progressive form of 'listen' for 'we'.",
+   "options": [
+    "are listening",
+    "have listening",
+    "were listening",
+    "has listened"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "were listening",
+    "evidence_or_rule": "Past progressive with 'we' is 'were' plus the present participle 'listening'.",
+    "distractor_note": "'Are listening' is present progressive, 'have listening' mixes have with a present participle, and 'has listened' uses have with a past participle.",
+    "strategy": "We pairs with were in the past progressive."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

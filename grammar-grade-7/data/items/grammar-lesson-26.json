@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l26-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 26,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Divers wear wet suits to protect themselves from the cold. Which word is a reflexive pronoun?",
+   "options": [
+    "themselves",
+    "the deep-sea divers",
+    "suits",
+    "cold"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "themselves",
+    "evidence_or_rule": "'Themselves' refers back to the divers and shows the same people protect and are protected.",
+    "distractor_note": "'The deep-sea divers', 'suits', and 'cold' are nouns, not pronouns.",
+    "strategy": "Look for the -selves word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l26-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 26,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "If you were a diver, you would buy ___ a helmet. Choose the correct pronoun.",
+   "options": [
+    "myself",
+    "yourself",
+    "himself",
+    "themselves"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "yourself",
+    "evidence_or_rule": "The subject is 'you' (one person), so the reflexive form is 'yourself'.",
+    "distractor_note": "'Myself' matches 'I', 'himself' matches 'he', and 'themselves' matches 'they'.",
+    "strategy": "Match the -self form to 'you'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l26-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 26,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "This suit allows divers to lower ___ to a great depth. Choose the correct pronoun.",
+   "options": [
+    "himself",
+    "itself",
+    "themselves",
+    "yourselves"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "themselves",
+    "evidence_or_rule": "'Divers' is plural, so the reflexive form is 'themselves'.",
+    "distractor_note": "'Himself' and 'itself' are singular, and 'yourselves' matches 'you', not the divers.",
+    "strategy": "Plural subject, plural -selves form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l26-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 26,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses the reflexive pronoun correctly?",
+   "options": [
+    "We prepared ourself for the long hike today.",
+    "We prepared themselves for the long hike today.",
+    "We prepared hisself for the long hike today.",
+    "We prepared ourselves for the long hike."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "We prepared ourselves for the long hike.",
+    "evidence_or_rule": "'Ourselves' is the reflexive form matching the plural subject 'we'.",
+    "distractor_note": "'Ourself' is the wrong number, 'themselves' matches 'they', and 'hisself' is not a word.",
+    "strategy": "We takes ourselves."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l26-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 26,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which word is NOT a correct reflexive pronoun?",
+   "options": [
+    "himself",
+    "myself",
+    "hisself",
+    "itself"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "hisself",
+    "evidence_or_rule": "'Hisself' is not a standard form; the correct form is 'himself'.",
+    "distractor_note": "'Himself', 'myself', and 'itself' are all correct reflexive forms.",
+    "strategy": "Build forms from him, my, and it plus -self."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l26-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 26,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The boys built the model theirselves. Which revision is correct?",
+   "options": [
+    "The boys built the model themselves.",
+    "The boys built the model theirselves today.",
+    "The boys built the model themself today.",
+    "The boys built the model hisself today."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The boys built the model themselves.",
+    "evidence_or_rule": "'Themselves' is the correct intensive form emphasizing 'the boys'.",
+    "distractor_note": "'Theirselves', 'themself', and 'hisself' are not correct forms.",
+    "strategy": "They takes themselves."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l26-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 26,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The principal himself announced the winners. How is 'himself' used?",
+   "options": [
+    "as a reflexive pronoun",
+    "as a possessive pronoun",
+    "as an indefinite pronoun",
+    "as an intensive pronoun"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "as an intensive pronoun",
+    "evidence_or_rule": "'Himself' only emphasizes 'the principal'; the sentence works without it, so it is intensive.",
+    "distractor_note": "It is not needed as an object, shows no possession, and refers to a definite person.",
+    "strategy": "Use the removal test."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l26-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 26,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "The robot cleaned ___ after the test. Choose the correct pronoun.",
+   "options": [
+    "himself",
+    "itself",
+    "themselves",
+    "yourself"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "itself",
+    "evidence_or_rule": "The subject 'the robot' is a thing, so the reflexive form is 'itself'.",
+    "distractor_note": "'Himself' matches 'he', 'themselves' is plural, and 'yourself' matches 'you'.",
+    "strategy": "It takes itself."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l26-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 26,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "You boys should check the answers ___. Choose the correct pronoun.",
+   "options": [
+    "yourself",
+    "yourselves",
+    "themselves",
+    "ourselves"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "yourselves",
+    "evidence_or_rule": "Speaking to more than one person, the intensive form is 'yourselves'.",
+    "distractor_note": "'Yourself' is singular, 'themselves' matches 'they', and 'ourselves' matches 'we'.",
+    "strategy": "Plural 'you' takes yourselves."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l26-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 26,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses an intensive pronoun correctly?",
+   "options": [
+    "The coach hisself drew the play today.",
+    "Himself the coach drew the play today.",
+    "The coach drew the play hisself today.",
+    "The coach himself drew the play."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The coach himself drew the play.",
+    "evidence_or_rule": "'Himself' follows 'the coach' and adds emphasis, so it is intensive.",
+    "distractor_note": "'Hisself' is not a word, and a -self pronoun cannot stand alone as the subject.",
+    "strategy": "An intensive pronoun sits next to the noun it emphasizes."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l26-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 26,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "In which sentence is the -self pronoun NOT reflexive?",
+   "options": [
+    "Omar himself fixed the bicycle.",
+    "Omar reminded himself to fix the bicycle.",
+    "Omar taught himself to fix bicycles.",
+    "Omar bought himself a new bicycle."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Omar himself fixed the bicycle.",
+    "evidence_or_rule": "In 'Omar himself fixed the bicycle', 'himself' only adds emphasis, so it is intensive, not reflexive.",
+    "distractor_note": "In the other sentences 'himself' is needed to show Omar acting on or for himself.",
+    "strategy": "Remove the -self word and see if the meaning survives."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l26-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 26,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "I made the poster by mineself. Which revision is correct?",
+   "options": [
+    "I made the poster by mineself today.",
+    "I made the poster by hisself today.",
+    "I made the poster by myself.",
+    "I made the poster by yourself today."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "I made the poster by myself.",
+    "evidence_or_rule": "'Myself' is the correct reflexive form matching 'I'.",
+    "distractor_note": "'Mineself' and 'hisself' are not words, and 'yourself' matches 'you', not 'I'.",
+    "strategy": "I takes myself."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l26-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 26,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The problem resolved itself overnight. Which word is a reflexive pronoun?",
+   "options": [
+    "problem",
+    "resolved",
+    "overnight",
+    "itself"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "itself",
+    "evidence_or_rule": "'Itself' refers back to 'the problem' and shows the same thing is involved.",
+    "distractor_note": "'Problem' is a noun, 'resolved' is a verb, and 'overnight' tells when.",
+    "strategy": "Look for the -self word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l26-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 26,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Khalid reminded ___ to bring his notebook. Choose the correct pronoun.",
+   "options": [
+    "themselves",
+    "yourself",
+    "himself",
+    "itself"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "himself",
+    "evidence_or_rule": "The subject is Khalid, one boy, so the reflexive form is 'himself'.",
+    "distractor_note": "'Themselves' is plural, 'yourself' matches 'you', and 'itself' matches a thing.",
+    "strategy": "He takes himself."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l26-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 26,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "We gave ___ enough time to finish the project. Choose the correct pronoun.",
+   "options": [
+    "myself",
+    "ourselves",
+    "themselves",
+    "yourself"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "ourselves",
+    "evidence_or_rule": "The subject is 'we', so the reflexive form is 'ourselves'.",
+    "distractor_note": "'Myself' and 'yourself' are singular, and 'themselves' matches 'they'.",
+    "strategy": "We takes ourselves."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l26-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 26,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses the pronouns correctly?",
+   "options": [
+    "Help yourself to some dates.",
+    "Help you self to some dates please.",
+    "Help hisself to some dates please today.",
+    "Help yourselfs to some dates please today."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Help yourself to some dates.",
+    "evidence_or_rule": "'Yourself' is the correct reflexive form for one person spoken to.",
+    "distractor_note": "'You self' and 'yourselfs' are wrong forms, and 'hisself' is not a word.",
+    "strategy": "One 'you' takes yourself."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l26-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 26,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which sentence does NOT contain an intensive pronoun?",
+   "options": [
+    "The boys protected themselves from the rain.",
+    "The boys themselves built the shelter.",
+    "The shelter itself was made of wood.",
+    "We ourselves carried the boxes inside the hall."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The boys protected themselves from the rain.",
+    "evidence_or_rule": "'Themselves' is needed as the object of 'protected', so it is reflexive, not intensive.",
+    "distractor_note": "In the other sentences the -self word only adds emphasis and can be removed.",
+    "strategy": "Use the removal test on each -self word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l26-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 26,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The machine turned off by its self. Which revision is correct?",
+   "options": [
+    "The machine turned off by its self today.",
+    "The machine turned off by hisself today.",
+    "The machine turned off by itself.",
+    "The machine turned off by themselves today."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The machine turned off by itself.",
+    "evidence_or_rule": "'Itself' is one word and is the reflexive form matching 'the machine'.",
+    "distractor_note": "'Its self' is wrongly split, 'hisself' is not a word, and 'themselves' is plural.",
+    "strategy": "It takes itself, written as one word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l26-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 26,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "You can see the valley itself from the tower. What does 'itself' emphasize?",
+   "options": [
+    "the tall tower",
+    "you",
+    "the view",
+    "the valley"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "the valley",
+    "evidence_or_rule": "'Itself' follows 'the valley' and adds emphasis to it, so it is intensive.",
+    "distractor_note": "It does not emphasize the tower, the viewer, or an unnamed view.",
+    "strategy": "An intensive pronoun sits next to the noun it emphasizes."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l26-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 26,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "The students timed ___ during the practice test. Choose the correct pronoun.",
+   "options": [
+    "himself",
+    "themselves",
+    "itself",
+    "yourselves"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "themselves",
+    "evidence_or_rule": "'The students' is plural, so the reflexive form is 'themselves'.",
+    "distractor_note": "'Himself' and 'itself' are singular, and 'yourselves' matches 'you', not the students.",
+    "strategy": "Plural subject, plural -selves form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

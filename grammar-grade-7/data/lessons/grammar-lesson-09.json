@@ -1,0 +1,153 @@
+{
+ "id": "grammar-lesson-09",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 2",
+ "lesson_number": 9,
+ "title": "Nouns: Compound and Possessive",
+ "book_page": 65,
+ "estimated_minutes": 5,
+ "goal_en": "I can form plurals of compound nouns and possessive nouns correctly.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can form plurals of compound nouns and possessive nouns correctly."
+  },
+  {
+   "type": "rule",
+   "title": "The rule",
+   "text": "Compound nouns are made up of two or more words. A possessive noun names who or what owns or has something.",
+   "steps": [
+    "One-word compound: add -s or -es to make it plural. Add -es after ch, sh, s, x, and z: lunchboxes.",
+    "Hyphenated or multiword compound: make the most important part plural: runners-up, dining rooms.",
+    "Possessive: add an apostrophe and -s to singular nouns and to plural nouns not ending in -s: Omar's book, children's voices.",
+    "Possessive of a plural noun already ending in -s: add only an apostrophe: students' notebooks."
+   ],
+   "hint": "For compounds, find the most important part. For possessives, check whether the owner is singular or plural."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 1",
+   "question": "Choose the plural of 'runner-up'.",
+   "options": [
+    "runner-ups",
+    "runners-up",
+    "runners-ups",
+    "runner-upes"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "'Runner-up' is hyphenated.",
+    "The most important part is 'runner', the person.",
+    "Make that part plural: runners-up."
+   ],
+   "explanation": {
+    "answer": "runners-up",
+    "evidence_or_rule": "When a compound noun is hyphenated, make the most important part plural. 'Runner' is the important part, giving 'runners-up'.",
+    "distractor_note": "Adding -s at the end or to both parts does not follow the rule for hyphenated compounds.",
+    "strategy": "Ask which part names the person or thing."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 2",
+   "question": "The ___ notebooks were on the desk. The notebooks belong to several students. Choose the correct possessive.",
+   "options": [
+    "student's",
+    "students",
+    "students'",
+    "students's"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "The owners are several students, so the owner noun is plural.",
+    "'Students' already ends in -s.",
+    "Add only an apostrophe: students'."
+   ],
+   "explanation": {
+    "answer": "students'",
+    "evidence_or_rule": "To form the possessive of a plural noun already ending in -s, add only an apostrophe.",
+    "distractor_note": "'Student's' shows one student, 'students' shows no possession, and 'students's' adds an extra -s.",
+    "strategy": "First decide: one owner or more than one?"
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Choose the plural of 'lunchbox'.",
+   "options": [
+    "lunchboxeses",
+    "lunchboxes",
+    "lunchsbox",
+    "lunchbox"
+   ],
+   "correct_index": 1,
+   "hint": "One-word compounds ending in x take -es.",
+   "explanation": {
+    "answer": "lunchboxes",
+    "evidence_or_rule": "'Lunchbox' is one word ending in x, so add -es: lunchboxes.",
+    "distractor_note": "'Lunchboxeses' adds -es twice, and the other choices do not form the plural correctly.",
+    "strategy": "Check the final letter of the one-word compound."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Choose the plural of 'dining room'.",
+   "options": [
+    "dinings room",
+    "dining rooms",
+    "dinings rooms",
+    "dining roomes"
+   ],
+   "correct_index": 1,
+   "hint": "In a multiword compound, make the most important part plural.",
+   "explanation": {
+    "answer": "dining rooms",
+    "evidence_or_rule": "'Room' is the most important part, so the plural is 'dining rooms'.",
+    "distractor_note": "'Dining' describes the room and does not take the plural ending.",
+    "strategy": "Ask: a dining what? The answer is the important part."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "The ___ voices echoed in the hall. The voices belong to the children. Choose the correct possessive.",
+   "options": [
+    "childrens'",
+    "childrens",
+    "children's",
+    "child's"
+   ],
+   "correct_index": 2,
+   "hint": "'Children' is a plural noun that does not end in -s.",
+   "explanation": {
+    "answer": "children's",
+    "evidence_or_rule": "For a plural noun not ending in -s, add an apostrophe and -s: children's.",
+    "distractor_note": "'Child's' shows one child, and 'childrens' is not the correct plural form.",
+    "strategy": "Check whether the plural owner ends in -s."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common trap: do not always add -s at the end",
+   "text": "In a hyphenated or multiword compound, the plural ending goes on the most important part, which is not always the last word.",
+   "question": "Choose the plural of 'brother-in-law'.",
+   "options": [
+    "brother-in-laws",
+    "brothers-in-laws",
+    "brothers-in-law",
+    "brother-ins-law"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "brothers-in-law",
+    "evidence_or_rule": "'Brother' is the most important part, so it becomes plural: brothers-in-law.",
+    "distractor_note": "Adding -s at the end, or to two parts, does not follow the rule for hyphenated compounds.",
+    "strategy": "Find the part that names the person."
+   }
+  }
+ ]
+}

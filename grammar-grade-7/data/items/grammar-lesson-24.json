@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l24-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 24,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Max and he shared a chocolate drink. In this sentence, 'he' is used as which part?",
+   "options": [
+    "part of a compound subject",
+    "part of a compound object",
+    "the object of a preposition",
+    "a possessive pronoun"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "part of a compound subject",
+    "evidence_or_rule": "'Max and he' is the compound subject of 'shared', so 'he' is a subject pronoun.",
+    "distractor_note": "'He' is not receiving an action, does not follow a preposition, and does not show ownership.",
+    "strategy": "Ask who shared the drink."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l24-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 24,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Inali lent his skateboard to ___. Choose the correct pronoun.",
+   "options": [
+    "I",
+    "me",
+    "he",
+    "we"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "me",
+    "evidence_or_rule": "An object pronoun is the object of the preposition 'to'. The correct form is 'me'.",
+    "distractor_note": "'I', 'he', and 'we' are subject pronouns and cannot follow 'to' as its object.",
+    "strategy": "After 'to', use an object form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l24-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 24,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "Samir and ___ are making the scenery for the play. Choose the pronoun for a boy.",
+   "options": [
+    "him",
+    "me",
+    "he",
+    "them"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "he",
+    "evidence_or_rule": "Subject pronouns are used in compound subjects. 'Samir and he' is the subject of 'are making'.",
+    "distractor_note": "'Him', 'me', and 'them' are object pronouns and cannot be part of the subject.",
+    "strategy": "Remove 'Samir and': ___ is making. Use 'he'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l24-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 24,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is written correctly?",
+   "options": [
+    "I met Joel and he in the library today.",
+    "Me met Joel and him in the library today.",
+    "I met Joel and they in the library today.",
+    "I met Joel and him in the library."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "I met Joel and him in the library.",
+    "evidence_or_rule": "'Joel and him' is a compound object of 'met', so the object pronoun 'him' is correct.",
+    "distractor_note": "'He' and 'they' are subject pronouns, and 'me' cannot be the subject of 'met'.",
+    "strategy": "Remove 'Joel and': I met ___. Only 'him' works."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l24-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 24,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which sentence does NOT use a pronoun correctly?",
+   "options": [
+    "Between you and me, the plan is ready.",
+    "Omar and I made the plan together today.",
+    "Between you and I, the plan is ready.",
+    "The teacher thanked Omar and me today."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Between you and I, the plan is ready.",
+    "evidence_or_rule": "After the preposition 'between', the object pronoun 'me' is needed, not 'I'.",
+    "distractor_note": "The other sentences use 'me' as an object and 'I' in a compound subject, both correctly.",
+    "strategy": "After a preposition, check for an object form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l24-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 24,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "Him and Tom went to the swim meet together. Which revision is correct?",
+   "options": [
+    "He and Tom went to the swim meet.",
+    "Him and Tom went to the swim meet today.",
+    "Tom and him went to the swim meet today.",
+    "Me and Tom went to the swim meet today."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "He and Tom went to the swim meet.",
+    "evidence_or_rule": "A compound subject takes subject pronouns, so 'He and Tom' is correct.",
+    "distractor_note": "'Him' and 'me' are object pronouns and cannot be part of the subject, in either order.",
+    "strategy": "Remove 'and Tom': ___ went. Use 'he'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l24-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 24,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "We spoke to him after class. In this sentence, 'him' is used as which part?",
+   "options": [
+    "part of a compound subject",
+    "the subject of the sentence",
+    "a possessive pronoun",
+    "the object of a preposition"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "the object of a preposition",
+    "evidence_or_rule": "'Him' follows the preposition 'to', so it is the object of that preposition.",
+    "distractor_note": "'We' is the subject, and 'him' does not show ownership.",
+    "strategy": "Look at the word before 'him': 'to'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l24-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 24,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Anyone with a problem came to ___. Choose the correct pronoun for the speaker and a partner.",
+   "options": [
+    "we",
+    "us",
+    "they",
+    "he"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "us",
+    "evidence_or_rule": "An object pronoun follows the preposition 'to'. For the speaker plus another person, the form is 'us'.",
+    "distractor_note": "'We', 'they', and 'he' are subject pronouns and cannot be the object of 'to'.",
+    "strategy": "After 'to', choose an object form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l24-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 24,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "Chad and ___ were not invited to the game. Choose the pronoun for the speaker.",
+   "options": [
+    "me",
+    "I",
+    "him",
+    "us"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "I",
+    "evidence_or_rule": "'Chad and I' is a compound subject, so the subject pronoun 'I' is correct.",
+    "distractor_note": "'Me', 'him', and 'us' are object pronouns and cannot be part of the subject.",
+    "strategy": "Remove 'Chad and': ___ was not invited. Use 'I'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l24-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 24,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is correct in formal writing?",
+   "options": [
+    "The captain of the team is him today.",
+    "Him is the captain of the team today.",
+    "The captain of the team are he today.",
+    "The captain of the team is he."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The captain of the team is he.",
+    "evidence_or_rule": "In formal writing, a subject pronoun follows a linking verb. 'Is' links 'captain' to 'he'.",
+    "distractor_note": "'Him' is an object pronoun, it cannot be a subject, and 'are' does not agree with 'captain'.",
+    "strategy": "After a linking verb in formal writing, use the subject form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l24-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 24,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which pronoun cannot correctly complete this sentence? 'The teacher helped Omar and ___ with the homework.'",
+   "options": [
+    "I",
+    "me",
+    "him",
+    "us"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "I",
+    "evidence_or_rule": "'Omar and ___' is a compound object of 'helped', so a subject pronoun like 'I' cannot complete it.",
+    "distractor_note": "'Me', 'him', and 'us' are object pronouns and can all be part of a compound object.",
+    "strategy": "Remove 'Omar and': The teacher helped ___."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l24-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 24,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "Us and Tariq did a report on the desert. Which revision is correct?",
+   "options": [
+    "Us and Tariq did a report on the desert.",
+    "Tariq and us did a report on the desert.",
+    "We and Tariq did a report.",
+    "Me and Tariq did a report on the desert."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "We and Tariq did a report.",
+    "evidence_or_rule": "A compound subject takes subject pronouns, so 'We and Tariq' is correct.",
+    "distractor_note": "'Us' and 'me' are object pronouns and cannot be part of the subject, in either order.",
+    "strategy": "Remove 'and Tariq': ___ did a report. Use 'we'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l24-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 24,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The magician performed for the students and us. In this sentence, 'us' is used as which part?",
+   "options": [
+    "part of a compound subject",
+    "the subject of the sentence",
+    "a possessive pronoun",
+    "part of a compound object"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "part of a compound object",
+    "evidence_or_rule": "'The students and us' is the compound object of the preposition 'for'.",
+    "distractor_note": "The magician is the subject, and 'us' does not show ownership.",
+    "strategy": "Ask: performed for whom?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l24-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 24,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "My cuts felt better after Dad put bandages on ___. Choose the correct pronoun for the cuts.",
+   "options": [
+    "they",
+    "he",
+    "them",
+    "we"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "them",
+    "evidence_or_rule": "An object pronoun follows the preposition 'on'. 'Them' replaces the plural noun 'cuts'.",
+    "distractor_note": "'They', 'he', and 'we' are subject pronouns and cannot be the object of 'on'.",
+    "strategy": "After 'on', use an object form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l24-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 24,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "Both he and ___ are eligible for the prize. Choose the pronoun for the speaker.",
+   "options": [
+    "me",
+    "I",
+    "him",
+    "us"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "I",
+    "evidence_or_rule": "'He and I' is a compound subject of 'are', so the subject pronoun 'I' is correct.",
+    "distractor_note": "'Me', 'him', and 'us' are object pronouns and cannot be part of the subject.",
+    "strategy": "Remove 'he and': ___ am eligible. Use 'I'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l24-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 24,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which of these sentences is correct?",
+   "options": [
+    "Math interests us more than science.",
+    "Math interests we more than science does.",
+    "Us interests math more than science does.",
+    "Math interests they more than science does."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Math interests us more than science.",
+    "evidence_or_rule": "'Us' is the object of the verb 'interests', so the object pronoun is correct.",
+    "distractor_note": "'We' and 'they' are subject pronouns, and 'us' cannot be the subject of 'interests'.",
+    "strategy": "Ask: interests whom? Use an object form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l24-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 24,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which sentence does NOT use an object pronoun correctly?",
+   "options": [
+    "The loud music was too much for Erin and I.",
+    "The loud music was too much for Erin and me.",
+    "The teacher showed Omar and him the experiment.",
+    "Dad told David and me about the trip."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The loud music was too much for Erin and I.",
+    "evidence_or_rule": "After the preposition 'for', the compound object needs 'me', not 'I'.",
+    "distractor_note": "The other sentences correctly use 'me' and 'him' as objects.",
+    "strategy": "Remove the other name: too much for ___."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l24-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 24,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "Phil and me tried to climb over the fence. Which revision is correct?",
+   "options": [
+    "Phil and me tried to climb the fence today.",
+    "Me and Phil tried to climb the fence today.",
+    "Phil and I tried to climb the fence.",
+    "Phil and him tried to climb the fence today."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Phil and I tried to climb the fence.",
+    "evidence_or_rule": "A compound subject takes subject pronouns, so 'Phil and I' is correct.",
+    "distractor_note": "'Me' and 'him' are object pronouns and cannot be part of the subject.",
+    "strategy": "Remove 'Phil and': ___ tried. Use 'I'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l24-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 24,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "They and Kenji roasted marshmallows over the fire. Which pronoun is part of the compound subject?",
+   "options": [
+    "Kenji",
+    "marshmallows",
+    "fire",
+    "They"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "They",
+    "evidence_or_rule": "'They and Kenji' is the compound subject of 'roasted', and 'they' is a subject pronoun.",
+    "distractor_note": "'Kenji' is a noun, and 'marshmallows' and 'fire' are not pronouns.",
+    "strategy": "Ask who roasted the marshmallows."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l24-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 24,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "The biggest roller coaster was the favorite one for ___. Choose the correct pronoun for the speaker and his friends.",
+   "options": [
+    "we",
+    "us",
+    "they",
+    "he"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "us",
+    "evidence_or_rule": "An object pronoun follows the preposition 'for'. The speaker plus friends takes 'us'.",
+    "distractor_note": "'We', 'they', and 'he' are subject pronouns and cannot be the object of 'for'.",
+    "strategy": "After 'for', choose an object form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

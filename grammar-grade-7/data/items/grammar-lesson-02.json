@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l02-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 2,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "What a fast runner he is! What kind of sentence is this?",
+   "options": [
+    "exclamatory (shows feeling)",
+    "declarative (makes a plain statement)",
+    "interrogative (asks a direct question)",
+    "imperative (command or request)"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "exclamatory (shows feeling)",
+    "evidence_or_rule": "An exclamatory sentence expresses strong feeling and ends with an exclamation point.",
+    "distractor_note": "It gives no command and asks no question.",
+    "strategy": "Ask what the sentence does: strong feeling, or a command or request?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l02-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 2,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is imperative?",
+   "options": [
+    "The classroom door is closed during the lesson today.",
+    "What a quiet classroom this is during the lesson!",
+    "Close the classroom door quietly.",
+    "Did you close the classroom door before the lesson?"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Close the classroom door quietly.",
+    "evidence_or_rule": "An imperative sentence gives a command, with 'you' understood.",
+    "distractor_note": "The others make a statement, show strong feeling, and ask a question.",
+    "strategy": "Check the purpose and the end mark of every choice."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l02-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 2,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "___ your hands before you eat lunch. Choose the word that begins the command.",
+   "options": [
+    "Washing",
+    "Yesterday",
+    "The students",
+    "Wash"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Wash",
+    "evidence_or_rule": "'Wash your hands' gives a command with 'you' understood, so it is imperative.",
+    "distractor_note": "The other words cannot begin this command correctly.",
+    "strategy": "Say the completed sentence aloud and check whether it commands, requests, or shows feeling."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l02-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 2,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which sentence is NOT imperative?",
+   "options": [
+    "Play soccer with your friends after school today.",
+    "The boys play soccer after school every day.",
+    "Please bring the soccer ball to the field now.",
+    "Kick the ball toward the goal and run quickly."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The boys play soccer after school every day.",
+    "evidence_or_rule": "This sentence makes a statement, so it is declarative, not imperative.",
+    "distractor_note": "The other choices give commands or make a request.",
+    "strategy": "Label every choice, then pick the one that does not match the others."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l02-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 2,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "the tower is very tall. Which revision makes this an exclamatory sentence?",
+   "options": [
+    "The tower is very tall near the river.",
+    "How tall the tower is!",
+    "Is the tower very tall near the river?",
+    "Look at the very tall tower near the river."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "How tall the tower is!",
+    "evidence_or_rule": "An exclamatory sentence expresses strong feeling and ends with an exclamation point.",
+    "distractor_note": "The other choices make a statement, ask a question, and give a command.",
+    "strategy": "Keep the meaning, but change the purpose or end mark as asked."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l02-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 2,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Please pass the salt___ Choose the usual end mark for this polite request.",
+   "options": [
+    "a question mark (?)",
+    "an exclamation point (!)",
+    "a comma (,)",
+    "a period (.)"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "a period (.)",
+    "evidence_or_rule": "An imperative sentence usually ends with a period, especially a polite request with 'please'.",
+    "distractor_note": "It is not a question, and a comma cannot end the sentence.",
+    "strategy": "Match the form to the purpose: strong feeling takes an exclamation point; a command usually takes a period."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l02-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 2,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Hand in your homework before Friday. What kind of sentence is this?",
+   "options": [
+    "imperative (command or request)",
+    "declarative (makes a plain statement)",
+    "interrogative (asks a direct question)",
+    "exclamatory (shows feeling)"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "imperative (command or request)",
+    "evidence_or_rule": "An imperative sentence gives a command, with the subject 'you' understood.",
+    "distractor_note": "It makes no statement and shows no strong feeling.",
+    "strategy": "Ask what the sentence does: strong feeling, or a command or request?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l02-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 2,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is exclamatory?",
+   "options": [
+    "The garden behind the school is full of green plants.",
+    "Please water the plants in the garden every morning.",
+    "What a beautiful garden this is!",
+    "Where is the garden with the tall green plants today?"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "What a beautiful garden this is!",
+    "evidence_or_rule": "An exclamatory sentence expresses strong feeling and ends with an exclamation point.",
+    "distractor_note": "The others make a statement, give a command, and ask a question.",
+    "strategy": "Check the purpose and the end mark of every choice."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l02-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 2,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "A sentence that gives a command or makes a request is ___ .",
+   "options": [
+    "interrogative",
+    "declarative",
+    "imperative",
+    "exclamatory"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "imperative",
+    "evidence_or_rule": "An imperative sentence gives a command or makes a request, with 'you' understood.",
+    "distractor_note": "The other kinds ask, state, and show strong feeling.",
+    "strategy": "Say the completed sentence aloud and check whether it commands, requests, or shows feeling."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l02-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 2,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which sentence is NOT exclamatory?",
+   "options": [
+    "The river is wide and deep near the bridge.",
+    "How wide and deep the river is near the bridge!",
+    "What a wide river this is near the old bridge!",
+    "Wow, the river near the bridge is very deep!"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The river is wide and deep near the bridge.",
+    "evidence_or_rule": "This sentence makes a plain statement and ends with a period, so it is declarative.",
+    "distractor_note": "The other choices express strong feeling and end with exclamation points.",
+    "strategy": "Label every choice, then pick the one that does not match the others."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l02-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 2,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "You should read the instructions carefully. Which revision makes this an imperative sentence?",
+   "options": [
+    "The instructions are written very carefully for students.",
+    "Read the instructions carefully.",
+    "Did you read the instructions carefully before starting?",
+    "What clear instructions these are for the students!"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Read the instructions carefully.",
+    "evidence_or_rule": "An imperative sentence gives a command with 'you' understood; dropping 'you should' leaves the command.",
+    "distractor_note": "The other choices state, ask, and show feeling.",
+    "strategy": "Keep the meaning, but change the purpose or end mark as asked."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l02-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 2,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the strong command.",
+   "options": [
+    "Students should not run in the school hallway.",
+    "Why are the students running in the hallway?",
+    "What a noisy hallway this is at break time!",
+    "Stop running in the hallway!"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Stop running in the hallway!",
+    "evidence_or_rule": "A strong command is imperative and may end with an exclamation point.",
+    "distractor_note": "The others make a statement, ask a question, and show strong feeling.",
+    "strategy": "Match the form to the purpose: strong feeling takes an exclamation point; a command usually takes a period."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l02-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 2,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "How quickly the train moved! What kind of sentence is this?",
+   "options": [
+    "declarative (makes a plain statement)",
+    "interrogative (asks a direct question)",
+    "imperative (command or request)",
+    "exclamatory (shows feeling)"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "exclamatory (shows feeling)",
+    "evidence_or_rule": "An exclamatory sentence expresses strong feeling and ends with an exclamation point.",
+    "distractor_note": "It gives no command.",
+    "strategy": "Ask what the sentence does: strong feeling, or a command or request?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l02-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 2,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which imperative sentence is written correctly?",
+   "options": [
+    "turn off the lights when you leave.",
+    "Turn off the lights when you leave.",
+    "Turn off the lights when you leave?",
+    "You turn off the lights when you leave?"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Turn off the lights when you leave.",
+    "evidence_or_rule": "An imperative sentence begins with a capital letter and usually ends with a period.",
+    "distractor_note": "One choice lacks a capital letter, and the others end with question marks.",
+    "strategy": "Check the purpose and the end mark of every choice."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l02-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 2,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "___ a wonderful game that was! Choose the word that begins the exclamatory sentence.",
+   "options": [
+    "Yesterday",
+    "Because",
+    "What",
+    "The players"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "What",
+    "evidence_or_rule": "'What a wonderful game that was!' expresses strong feeling, so it is exclamatory.",
+    "distractor_note": "The other words cannot begin this sentence correctly.",
+    "strategy": "Say the completed sentence aloud and check whether it commands, requests, or shows feeling."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l02-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 2,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which of these sentences is NOT imperative?",
+   "options": [
+    "What a loud noise the thunder made last night!",
+    "Listen to the thunder during the storm tonight.",
+    "Close the windows before the storm reaches town.",
+    "Please stay inside while the thunder is loud."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "What a loud noise the thunder made last night!",
+    "evidence_or_rule": "This sentence expresses strong feeling, so it is exclamatory, not imperative.",
+    "distractor_note": "The other choices give commands or make a request.",
+    "strategy": "Label every choice, then pick the one that does not match the others."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l02-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 2,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "Wow, that was a difficult test! Which revision keeps the strong feeling but changes the wording?",
+   "options": [
+    "How difficult that test was!",
+    "The test yesterday was difficult for many students.",
+    "Was the test yesterday difficult for many students?",
+    "Study hard for the difficult test next week."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "How difficult that test was!",
+    "evidence_or_rule": "An exclamatory sentence expresses strong feeling and ends with an exclamation point.",
+    "distractor_note": "The other choices state, ask, and command.",
+    "strategy": "Keep the meaning, but change the purpose or end mark as asked."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l02-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 2,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "In an imperative sentence, the understood subject is ___ .",
+   "options": [
+    "the teacher in class",
+    "a question word",
+    "the first noun",
+    "you (not stated)"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "you (not stated)",
+    "evidence_or_rule": "The subject of an imperative sentence is not stated directly but is understood to be 'you'.",
+    "distractor_note": "The other choices do not name the understood subject.",
+    "strategy": "Match the form to the purpose: strong feeling takes an exclamation point; a command usually takes a period."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l02-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 2,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Please sit down and open your book. What kind of sentence is this?",
+   "options": [
+    "declarative (makes a plain statement)",
+    "imperative (command or request)",
+    "interrogative (asks a direct question)",
+    "exclamatory (shows feeling)"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "imperative (command or request)",
+    "evidence_or_rule": "An imperative sentence makes a request, with 'you' understood; 'please' makes it polite.",
+    "distractor_note": "It asks no question and shows no strong feeling.",
+    "strategy": "Ask what the sentence does: strong feeling, or a command or request?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l02-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 2,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence expresses strong feeling?",
+   "options": [
+    "The match yesterday ended with a goal in the last minute.",
+    "Please watch the match with your friends this evening.",
+    "What an exciting match that was!",
+    "Did the match yesterday end with a goal at the end?"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "What an exciting match that was!",
+    "evidence_or_rule": "An exclamatory sentence expresses strong feeling and ends with an exclamation point.",
+    "distractor_note": "The others make a statement, make a request, and ask a question.",
+    "strategy": "Check the purpose and the end mark of every choice."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

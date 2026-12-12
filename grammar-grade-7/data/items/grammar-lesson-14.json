@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l14-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 14,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The teacher gave the students a quiz. What is the indirect object?",
+   "options": [
+    "the teacher",
+    "quiz",
+    "gave",
+    "students"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "students",
+    "evidence_or_rule": "'Students' answers to whom and comes between verb and direct object.",
+    "distractor_note": "'Quiz' is the direct object and 'teacher' is the subject.",
+    "strategy": "Ask gave what, then to whom."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l14-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 14,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Jason bought his brother a notebook. What is the direct object?",
+   "options": [
+    "Jason",
+    "his brother",
+    "notebook",
+    "bought"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "notebook",
+    "evidence_or_rule": "'Notebook' answers 'bought what?'",
+    "distractor_note": "'Brother' answers for whom, so it is indirect.",
+    "strategy": "Ask what first."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l14-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 14,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the sentence with an indirect object.",
+   "options": [
+    "Omar kicked the ball very hard today.",
+    "Ali explained the lesson to Sami today.",
+    "The dog disturbed the quiet neighbors.",
+    "The clerk sold the customers computers."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The clerk sold the customers computers.",
+    "evidence_or_rule": "'Customers' answers to whom and sits between 'sold' and 'computers'.",
+    "distractor_note": "In the others there is only a direct object, or the person follows 'to'.",
+    "strategy": "Look for verb + person + thing."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l14-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 14,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The librarian handed ___ a dictionary. Choose the indirect object.",
+   "options": [
+    "Omar",
+    "quickly",
+    "the shelf",
+    "yesterday"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Omar",
+    "evidence_or_rule": "'Omar' answers to whom and comes before the direct object 'dictionary'.",
+    "distractor_note": "'Shelf' cannot receive a dictionary, and the adverbs tell how or when.",
+    "strategy": "Ask: handed a dictionary to whom?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l14-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 14,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses an indirect object correctly?",
+   "options": [
+    "Ali gave Omar a pen.",
+    "Ali gave to Omar a pen.",
+    "Ali gave a pen Omar to.",
+    "Ali Omar gave a pen."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Ali gave Omar a pen.",
+    "evidence_or_rule": "The indirect object 'Omar' comes between the verb and the direct object 'pen'.",
+    "distractor_note": "The others misplace 'to' or break the verb-object order.",
+    "strategy": "Remember: verb, indirect object, direct object."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l14-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 14,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which word is NOT an indirect object in its sentence?",
+   "options": [
+    "team in 'Coach brought the team water'",
+    "Ahmed in 'Ali threw the ball to Ahmed'",
+    "us in 'Mario reserved us a seat'",
+    "cat in 'We fed our cat fish'"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Ahmed in 'Ali threw the ball to Ahmed'",
+    "evidence_or_rule": "'Ahmed' follows the preposition 'to', so it is not an indirect object.",
+    "distractor_note": "'Team', 'us', and 'cat' each come between verb and direct object.",
+    "strategy": "Check for a preposition before the word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l14-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 14,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "Omar sent a letter to his friend. Which revision uses an indirect object?",
+   "options": [
+    "Omar sent a letter yesterday morning.",
+    "Omar sent a very long letter today.",
+    "Omar sent his friend a letter.",
+    "Omar sent the letter very quickly."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Omar sent his friend a letter.",
+    "evidence_or_rule": "'His friend' now comes between verb and direct object with no preposition.",
+    "distractor_note": "The others add time, description, or manner, with no indirect object.",
+    "strategy": "Move the person before the thing and drop 'to'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l14-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 14,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The company sent its workers bonuses. What is the indirect object?",
+   "options": [
+    "company",
+    "bonuses",
+    "sent",
+    "workers"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "workers",
+    "evidence_or_rule": "'Workers' answers to whom and comes before 'bonuses'.",
+    "distractor_note": "'Bonuses' is the direct object and 'company' is the subject.",
+    "strategy": "Ask sent what, then to whom."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l14-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 14,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Father saved us seats at the game. What is the direct object?",
+   "options": [
+    "Father",
+    "us",
+    "game",
+    "seats"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "seats",
+    "evidence_or_rule": "'Seats' answers 'saved what?'",
+    "distractor_note": "'Us' is indirect and 'game' follows a preposition.",
+    "strategy": "Ask what first."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l14-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 14,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the test sentence that proves 'team' is indirect in 'Coach gave the team water.'",
+   "options": [
+    "Coach gave water to the team.",
+    "The team gave Coach water.",
+    "Coach gave the team quickly.",
+    "Water gave the team to Coach."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Coach gave water to the team.",
+    "evidence_or_rule": "Moving 'team' behind 'to' after the direct object still makes sense.",
+    "distractor_note": "The others change the meaning or do not make sense.",
+    "strategy": "Use the to/for movement test."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l14-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 14,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "Sami made ___ a sandwich. Choose the indirect object.",
+   "options": [
+    "quickly",
+    "the kitchen",
+    "his brother",
+    "lunch"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "his brother",
+    "evidence_or_rule": "'His brother' answers for whom and comes before the direct object 'sandwich'.",
+    "distractor_note": "'Kitchen' and 'lunch' cannot receive the sandwich here, and 'quickly' tells how.",
+    "strategy": "Ask: made a sandwich for whom?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l14-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 14,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence has both a direct and an indirect object?",
+   "options": [
+    "The earthquake shook our house.",
+    "Jeff threw his dog the ball.",
+    "The dog disturbed the street.",
+    "The clerk opened the shop."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Jeff threw his dog the ball.",
+    "evidence_or_rule": "'Ball' is direct and 'dog' is indirect: threw what, to whom?",
+    "distractor_note": "The others have only a direct object.",
+    "strategy": "Look for two objects after the verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l14-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 14,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which sentence does NOT contain an indirect object?",
+   "options": [
+    "The catcher threw the pitcher a ball.",
+    "The clerk sold the customers computers.",
+    "The punter kicked the ball to the team.",
+    "Firefighters showed students the steps."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The punter kicked the ball to the team.",
+    "evidence_or_rule": "'Team' follows 'to', so it is not an indirect object.",
+    "distractor_note": "In the others, a person or group sits between verb and direct object.",
+    "strategy": "Check position and prepositions."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l14-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 14,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The teacher showed a map to the class. Which revision uses an indirect object?",
+   "options": [
+    "The teacher showed a big map.",
+    "The teacher showed a map today.",
+    "The teacher showed the class a map.",
+    "The teacher showed the map carefully."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The teacher showed the class a map.",
+    "evidence_or_rule": "'The class' comes between verb and direct object with no preposition.",
+    "distractor_note": "The others add description, time, or manner only.",
+    "strategy": "Move the receiver before the thing."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l14-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 14,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "We offered the visitors some water. What is the indirect object?",
+   "options": [
+    "some water",
+    "visitors",
+    "we",
+    "offered"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "visitors",
+    "evidence_or_rule": "'Visitors' answers to whom and comes before 'water'.",
+    "distractor_note": "'Water' is the direct object.",
+    "strategy": "Ask offered what, then to whom."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l14-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 14,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The assistant gave his boss some messages. What is the direct object?",
+   "options": [
+    "messages",
+    "assistant",
+    "boss",
+    "gave"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "messages",
+    "evidence_or_rule": "'Messages' answers 'gave what?'",
+    "distractor_note": "'Boss' answers to whom, so it is indirect.",
+    "strategy": "Ask what first."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l14-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 14,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the indirect object: The students asked the teacher a question.",
+   "options": [
+    "students",
+    "teacher",
+    "question",
+    "asked"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "teacher",
+    "evidence_or_rule": "'Teacher' answers to whom and comes between verb and direct object.",
+    "distractor_note": "'Question' is the direct object and 'students' is the subject.",
+    "strategy": "Verb, indirect, direct."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l14-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 14,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "Grandfather told ___ a story. Choose the indirect object.",
+   "options": [
+    "yesterday",
+    "the boys",
+    "quickly",
+    "the garden"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "the boys",
+    "evidence_or_rule": "'The boys' answers to whom and comes before 'story'.",
+    "distractor_note": "The adverbs tell when or how, and 'garden' cannot hear a story.",
+    "strategy": "Ask: told a story to whom?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l14-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 14,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is correct about indirect objects?",
+   "options": [
+    "An indirect object answers to or for whom.",
+    "An indirect object follows a preposition.",
+    "An indirect object comes after the direct object.",
+    "An indirect object is always the subject."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "An indirect object answers to or for whom.",
+    "evidence_or_rule": "An indirect object answers to whom or for whom the action is done.",
+    "distractor_note": "It comes between verb and direct object, without a preposition, and is not the subject.",
+    "strategy": "Recall the position and the question it answers."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l14-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 14,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which word is NOT a direct object in its sentence?",
+   "options": [
+    "card in 'Alex sent his teacher a card'",
+    "snack in 'Coach brought the team a snack'",
+    "seat in 'Mario reserved us a seat'",
+    "teacher in 'Alex sent his teacher a card'"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "teacher in 'Alex sent his teacher a card'",
+    "evidence_or_rule": "'Teacher' answers to whom, so it is indirect, not direct.",
+    "distractor_note": "'Card', 'snack', and 'seat' each answer verb what.",
+    "strategy": "Ask what, then to whom."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

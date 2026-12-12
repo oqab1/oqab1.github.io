@@ -1,0 +1,153 @@
+{
+ "id": "grammar-lesson-10",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 2",
+ "lesson_number": 10,
+ "title": "Nouns: Distinguishing Plurals, Possessives, and Contractions",
+ "book_page": 67,
+ "estimated_minutes": 5,
+ "goal_en": "I can tell plural nouns, possessive nouns, and contractions apart by their spelling and meaning.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can tell plural nouns, possessive nouns, and contractions apart by their spelling and meaning."
+  },
+  {
+   "type": "rule",
+   "title": "The rule",
+   "text": "Some plural nouns and possessive nouns sound alike, but their spellings and meanings differ. A contraction combines two words into one by leaving out letters and adding an apostrophe.",
+   "steps": [
+    "Plural noun: more than one, no apostrophe — The farmers harvested the corn.",
+    "Singular possessive: one owner, apostrophe and -s — The farmer's harvest is finished.",
+    "Plural possessive: more than one owner ending in -s, apostrophe only — The farmers' harvests were plentiful.",
+    "Contraction: the apostrophe replaces missing letters — Ahmed's preparing means Ahmed is preparing."
+   ],
+   "hint": "Expand the word: if you can say 'is', it is a contraction. If it shows ownership, it is possessive. If it just means more than one, it is plural."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 1",
+   "question": "Ahmed's notebook is on the desk. What is 'Ahmed's' in this sentence?",
+   "options": [
+    "a plural noun",
+    "a possessive noun",
+    "a contraction",
+    "a common noun only"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "'Ahmed's' comes before 'notebook'.",
+    "It shows who owns the notebook.",
+    "So it is a possessive noun."
+   ],
+   "explanation": {
+    "answer": "a possessive noun",
+    "evidence_or_rule": "A possessive noun names who owns or has something. 'Ahmed's' shows the notebook belongs to Ahmed.",
+    "distractor_note": "It is not plural, and it cannot be expanded to 'Ahmed is notebook', so it is not a contraction.",
+    "strategy": "Try expanding it to 'Ahmed is'. If that fails, check for ownership."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 2",
+   "question": "Ahmed's preparing for the match today. What is 'Ahmed's' in this sentence?",
+   "options": [
+    "a possessive noun",
+    "a plural noun",
+    "a contraction",
+    "a proper noun only"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "Try expanding: Ahmed is preparing.",
+    "That makes sense.",
+    "The apostrophe replaces the missing letter in 'is'."
+   ],
+   "explanation": {
+    "answer": "a contraction",
+    "evidence_or_rule": "A contraction combines two words by leaving out letters and adding an apostrophe. 'Ahmed's' means Ahmed is.",
+    "distractor_note": "Nothing is owned here; 'preparing' is an action, not a thing Ahmed owns.",
+    "strategy": "Expand 's to 'is' and see whether the sentence still works."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "The players celebrated after the match. What is 'players'?",
+   "options": [
+    "a plural noun",
+    "a possessive noun",
+    "a contraction",
+    "a singular noun"
+   ],
+   "correct_index": 0,
+   "hint": "A plural noun names more than one and has no apostrophe.",
+   "explanation": {
+    "answer": "a plural noun",
+    "evidence_or_rule": "'Players' names more than one player and has no apostrophe, so it is a plural noun.",
+    "distractor_note": "There is no apostrophe, so it cannot be possessive or a contraction.",
+    "strategy": "No apostrophe and more than one: plural."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "The players' boots were muddy. What is 'players''?",
+   "options": [
+    "a plural noun",
+    "a contraction",
+    "a singular possessive",
+    "a plural possessive"
+   ],
+   "correct_index": 3,
+   "hint": "Check how many owners there are and where the apostrophe sits.",
+   "explanation": {
+    "answer": "a plural possessive",
+    "evidence_or_rule": "The boots belong to several players. 'Players' ends in -s, so only an apostrophe is added: a plural possessive.",
+    "distractor_note": "It is not a contraction because it cannot expand to 'players is boots'.",
+    "strategy": "Ownership plus several owners: plural possessive."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "The team's winning the match. What is 'team's' here?",
+   "options": [
+    "a possessive noun",
+    "a contraction",
+    "a plural noun",
+    "a plural possessive"
+   ],
+   "correct_index": 1,
+   "hint": "Try expanding the word before you decide.",
+   "explanation": {
+    "answer": "a contraction",
+    "evidence_or_rule": "'Team's winning' expands to 'team is winning', so it is a contraction.",
+    "distractor_note": "Nothing is owned; 'winning' is an action, not a thing the team owns.",
+    "strategy": "Expand 's to 'is' and test the sentence."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common trap: the same spelling can do two jobs",
+   "text": "A word ending in 's can be a possessive noun or a contraction. Do not decide by spelling alone. Look at the word that follows it: a noun usually signals possession, and an action word signals 'is'.",
+   "question": "The dog's barking at the gate. What is 'dog's' here?",
+   "options": [
+    "a possessive noun",
+    "a plural noun",
+    "a contraction",
+    "a plural possessive"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "a contraction",
+    "evidence_or_rule": "'Dog's barking' expands to 'dog is barking', so it is a contraction.",
+    "distractor_note": "'Barking' is an action here, not a thing the dog owns, so it is not possessive.",
+    "strategy": "Expand 's to 'is' before deciding."
+   }
+  }
+ ]
+}

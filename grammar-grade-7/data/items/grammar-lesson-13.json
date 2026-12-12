@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l13-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 13,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Hassan kicked the ball. What is the direct object?",
+   "options": [
+    "kicked",
+    "Hassan",
+    "the",
+    "ball"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "ball",
+    "evidence_or_rule": "'Ball' answers 'kicked what?'",
+    "distractor_note": "'Hassan' is the subject and 'kicked' is the verb.",
+    "strategy": "Ask 'verb what?'"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l13-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 13,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The birds flew south for the winter. Is 'flew' transitive or intransitive?",
+   "options": [
+    "transitive",
+    "intransitive",
+    "linking verb",
+    "compound verb"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "intransitive",
+    "evidence_or_rule": "Nothing answers 'flew what?'; 'south' tells where.",
+    "distractor_note": "A direction word is not a direct object.",
+    "strategy": "Ask 'verb what?'"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l13-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 13,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the sentence with a transitive verb.",
+   "options": [
+    "The river flows quickly.",
+    "The sun rose early.",
+    "The boys laughed loudly.",
+    "Omar opened the window."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Omar opened the window.",
+    "evidence_or_rule": "'Window' answers 'opened what?', so 'opened' is transitive.",
+    "distractor_note": "In the others, no word answers verb what or whom.",
+    "strategy": "Test each verb with 'what?'"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l13-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 13,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The librarian ___ the new books on the shelf. Choose the verb that takes 'books' as its direct object.",
+   "options": [
+    "slept",
+    "placed",
+    "arrived",
+    "smiled"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "placed",
+    "evidence_or_rule": "'Placed' takes 'books' as direct object: placed what? Books.",
+    "distractor_note": "'Slept', 'arrived', and 'smiled' cannot take 'books' as an object here.",
+    "strategy": "Ask which verb can answer 'what?' with 'books'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l13-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 13,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence has an intransitive verb?",
+   "options": [
+    "The baby cried loudly.",
+    "Ali wrote a letter.",
+    "The team won the game.",
+    "Omar read the story."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The baby cried loudly.",
+    "evidence_or_rule": "Nothing answers 'cried what?'; 'loudly' tells how.",
+    "distractor_note": "'Letter', 'game', and 'story' are direct objects in the others.",
+    "strategy": "Check for a direct object."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l13-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 13,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which verb in these sentences is NOT transitive?",
+   "options": [
+    "Ali built a large wooden model.",
+    "He carried the heavy box upstairs.",
+    "The dog barked happily.",
+    "They watched the game together."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The dog barked happily.",
+    "evidence_or_rule": "Nothing answers 'barked what?'; 'happily' tells how.",
+    "distractor_note": "'Model', 'box', and 'game' are direct objects in the others.",
+    "strategy": "Ask 'verb what?' each time."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l13-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 13,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "Omar painted. Which revision makes 'painted' transitive?",
+   "options": [
+    "Omar painted quietly.",
+    "Omar painted in the studio.",
+    "Omar painted a boat.",
+    "Omar painted yesterday."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Omar painted a boat.",
+    "evidence_or_rule": "'A boat' answers 'painted what?', making the verb transitive.",
+    "distractor_note": "'Quietly', 'in the studio', and 'yesterday' tell how, where, or when.",
+    "strategy": "Add a direct object, not an adverb or phrase."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l13-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 13,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The teacher praised Ahmed and Sami. What is the compound direct object?",
+   "options": [
+    "Ahmed and Sami",
+    "the English teacher",
+    "praised",
+    "the"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Ahmed and Sami",
+    "evidence_or_rule": "'Ahmed and Sami' answers 'praised whom?' as a compound direct object.",
+    "distractor_note": "'Teacher' is the subject and 'praised' is the verb.",
+    "strategy": "Ask 'verb whom?'"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l13-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 13,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Water filled the tank quickly. Is 'filled' transitive or intransitive?",
+   "options": [
+    "intransitive",
+    "linking verb",
+    "neither one",
+    "transitive"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "transitive",
+    "evidence_or_rule": "'Tank' answers 'filled what?', so 'filled' is transitive.",
+    "distractor_note": "'Quickly' tells how, but the direct object 'tank' is still present.",
+    "strategy": "Find the word answering 'what?'"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l13-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 13,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the sentence where 'sang' is intransitive.",
+   "options": [
+    "The choir sang two long songs.",
+    "The boys sang a long song together.",
+    "The choir sang beautifully.",
+    "Ali sang the school anthem."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The choir sang beautifully.",
+    "evidence_or_rule": "Nothing answers 'sang what?'; 'beautifully' tells how.",
+    "distractor_note": "'Songs', 'song', and 'anthem' are direct objects in the others.",
+    "strategy": "The same verb changes with its use."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l13-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 13,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The eagle ___ over the valley. Choose the intransitive verb.",
+   "options": [
+    "soared",
+    "caught",
+    "carried",
+    "watched"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "soared",
+    "evidence_or_rule": "'Soared' has no direct object; 'over the valley' tells where.",
+    "distractor_note": "'Caught', 'carried', and 'watched' would need an object answering what.",
+    "strategy": "Check that no object follows."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l13-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 13,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is correct about its verb?",
+   "options": [
+    "In 'Ali read a book,' read is transitive.",
+    "In 'Ali slept early,' slept is transitive.",
+    "In 'Ali read a book,' read is intransitive.",
+    "In 'Ali ran fast,' ran is transitive."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "In 'Ali read a book,' read is transitive.",
+    "evidence_or_rule": "'Book' answers 'read what?', so 'read' is transitive there.",
+    "distractor_note": "'Slept' and 'ran' have no direct objects, and 'read a book' is not intransitive.",
+    "strategy": "Test the verb in its own sentence."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l13-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 13,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which word is NOT a direct object in its sentence?",
+   "options": [
+    "ball in 'He kicked the ball'",
+    "yard in 'He ran in the yard'",
+    "book in 'Ali read a book'",
+    "song in 'They sang a song'"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "yard in 'He ran in the yard'",
+    "evidence_or_rule": "'Yard' follows the preposition 'in' and tells where; it is not a direct object.",
+    "distractor_note": "'Ball', 'book', and 'song' each answer verb what.",
+    "strategy": "Objects do not follow prepositions."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l13-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 13,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The dog barked. Which revision keeps 'barked' intransitive?",
+   "options": [
+    "The dog barked a warning.",
+    "The dog barked the mail carrier.",
+    "The dog barked its alarm.",
+    "The dog barked at the gate."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The dog barked at the gate.",
+    "evidence_or_rule": "'At the gate' tells where; nothing answers 'barked what?'",
+    "distractor_note": "'Warning', 'mail carrier', and 'alarm' would act as direct objects.",
+    "strategy": "Add where or how, not an object."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l13-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 13,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Most crystals have eight sides. What is the direct object?",
+   "options": [
+    "crystals",
+    "have",
+    "sides",
+    "eight"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "sides",
+    "evidence_or_rule": "'Sides' answers 'have what?'",
+    "distractor_note": "'Crystals' is the subject, 'have' is the verb, and 'eight' tells how many sides.",
+    "strategy": "Ask 'verb what?'"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l13-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 13,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The small airplane landed safely. Is 'landed' transitive or intransitive?",
+   "options": [
+    "transitive",
+    "linking verb",
+    "intransitive",
+    "compound verb"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "intransitive",
+    "evidence_or_rule": "Nothing answers 'landed what?'; 'safely' tells how.",
+    "distractor_note": "An adverb after the verb is not a direct object.",
+    "strategy": "Ask 'verb what?'"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l13-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 13,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the direct object: The magician pulled a coin from his sleeve.",
+   "options": [
+    "coin",
+    "magician",
+    "sleeve",
+    "pulled"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "coin",
+    "evidence_or_rule": "'Coin' answers 'pulled what?'",
+    "distractor_note": "'Sleeve' follows a preposition, and 'magician' is the subject.",
+    "strategy": "Ask 'pulled what?'"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l13-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 13,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The students ___ science and history. Choose the transitive verb.",
+   "options": [
+    "slept",
+    "studied",
+    "arrived",
+    "laughed"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "studied",
+    "evidence_or_rule": "'Science and history' answer 'studied what?'",
+    "distractor_note": "'Slept', 'arrived', and 'laughed' cannot take that object.",
+    "strategy": "Match the verb to the object after it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l13-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 13,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence contains a compound direct object?",
+   "options": [
+    "Ali bought pens quickly today.",
+    "Ali bought pens and paper.",
+    "Ali ran and jumped outside.",
+    "Ali and Omar bought new pens."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Ali bought pens and paper.",
+    "evidence_or_rule": "'Pens and paper' together answer 'bought what?'",
+    "distractor_note": "The others have one object, two verbs, or a compound subject.",
+    "strategy": "Look for two objects joined by 'and'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l13-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 13,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which sentence does NOT contain a direct object?",
+   "options": [
+    "The flood covered the long road.",
+    "Omar challenged his rival today.",
+    "The drummer played a long solo.",
+    "The canoe floated peacefully."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The canoe floated peacefully.",
+    "evidence_or_rule": "Nothing answers 'floated what?'; 'peacefully' tells how.",
+    "distractor_note": "'Road', 'rival', and 'solo' are direct objects in the others.",
+    "strategy": "Ask 'verb what?' in each sentence."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}
