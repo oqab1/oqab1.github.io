@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Placement Diagnostic | Mr. Ahmed Oqab</title>
+<meta name="description" content="A free adaptive English placement diagnostic by Mr. Ahmed Oqab. 12 to 36 questions across five levels, a skill breakdown, and a result you can send on WhatsApp.">
+<meta name="author" content="Mr. Ahmed Oqab">
+<link rel="canonical" href="https://oqab1.github.io/diagnostic/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mr. Ahmed Oqab">
+<meta property="og:title" content="English Placement Diagnostic | Mr. Ahmed Oqab">
+<meta property="og:description" content="A free adaptive placement diagnostic: 12 to 36 questions, five levels, a skill breakdown, and a result you can send on WhatsApp.">
+<meta property="og:url" content="https://oqab1.github.io/diagnostic/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1f6b4f;--green-d:#17543e;--navy:#0b2545;--ink:#2b2b2b;--muted:#5f5648;--cream:#f6f2ea;--card:#fffdf7;--line:#d9d1c0}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Bree Serif',Georgia,serif;color:var(--ink);background:var(--cream);line-height:1.6}
+a{color:var(--green)}
+.top{background:var(--navy);color:#fff;padding:.7rem .9rem;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;
+  background-image:radial-gradient(circle at 10px 10px,rgba(255,255,255,.09) 3px,transparent 4px);background-size:34px 34px}
+.top .home{color:#cfe0f7;text-decoration:none;font-size:.95rem;border:1px solid rgba(255,255,255,.3);border-radius:2rem;padding:.25rem .7rem}
+.top .home:hover{background:rgba(255,255,255,.14);color:#fff}
+.top .brand{font-size:1.15rem;letter-spacing:.2px}
+.top .brand span{color:#9fc3b2;font-size:.95rem}
+.wrap{max-width:760px;margin:0 auto;padding:1rem .9rem 2.4rem}
+.card{background:var(--card);border-radius:.9rem;box-shadow:0 3px 12px rgba(0,0,0,.12);padding:1.1rem 1rem;margin:0 0 1rem}
+.card:focus{outline:none}
+h1{font-size:1.5rem;line-height:1.3;margin:.2rem 0 .5rem;color:var(--navy)}
+h2{font-size:1.2rem;margin:1.2rem 0 .5rem;color:var(--navy)}
+h2:first-child{margin-top:0}
+p{margin:.4rem 0}
+.lead{color:var(--muted);font-size:1.02rem}
+.pill{display:inline-block;background:#e7f3ec;color:var(--green-d);border:1px solid #bfdccc;border-radius:2rem;
+  padding:.2rem .7rem;font-size:.85rem;font-weight:600}
+.facts{list-style:none;padding:0;margin:.8rem 0 0;display:grid;gap:.4rem}
+.facts li{position:relative;padding-left:1.6rem;color:var(--muted);font-size:.98rem}
+.facts li::before{content:"";position:absolute;left:.1rem;top:.5rem;width:.7rem;height:.7rem;border-radius:50%;background:var(--green)}
+.field{margin:.85rem 0 0}
+.field label{display:block;font-size:.98rem;color:var(--navy);margin-bottom:.25rem}
+.field label .opttag{color:var(--muted);font-weight:400;font-size:.88rem}
+.field input,.field select{width:100%;font:inherit;font-size:1rem;padding:.65rem .7rem;border:1px solid var(--line);
+  border-radius:.6rem;background:#fff;color:var(--ink)}
+.field input:focus,.field select:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+.field .hint{font-size:.85rem;color:var(--muted);margin:.25rem 0 0}
+.field .warn{font-size:.85rem;color:#9a3b1f;margin:.25rem 0 0}
+.btn{display:block;width:100%;font:inherit;font-size:1.08rem;padding:.9rem 1rem;border-radius:.7rem;border:1px solid var(--green);
+  background:var(--green);color:#fff;cursor:pointer;text-align:center;text-decoration:none;margin-top:1rem}
+.btn:hover,.btn:focus-visible{background:var(--green-d);border-color:var(--green-d)}
+.btn.ghost{background:#fff;color:var(--green)}
+.btn.ghost:hover,.btn.ghost:focus-visible{background:#eef5f1;color:var(--green-d)}
+.btn.wa{background:#25d366;border-color:#25d366;color:#06301a}
+.btn.wa:hover,.btn.wa:focus-visible{background:#2ee06f;border-color:#2ee06f}
+.btn.small{font-size:.98rem;padding:.7rem .9rem}
+.bar-top{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.6rem}
+.meta{font-size:.9rem;color:var(--muted)}
+.clock{font-variant-numeric:tabular-nums;background:#eef5f1;color:var(--green-d);border-radius:2rem;padding:.15rem .65rem;font-size:.9rem}
+.passage{background:#f3efe4;border-left:4px solid var(--green);border-radius:.5rem;padding:.8rem .9rem;margin:.2rem 0 .9rem;
+  font-size:1rem;line-height:1.75;color:#3c372e}
+.stem{font-size:1.1rem;line-height:1.55;margin:.2rem 0 .9rem;color:var(--navy)}
+.opts{display:grid;gap:.55rem}
+.opt{width:100%;text-align:left;font:inherit;font-size:1.02rem;line-height:1.5;padding:.8rem .9rem;background:#fff;
+  border:1px solid var(--line);border-radius:.7rem;cursor:pointer;color:var(--ink);display:flex;gap:.6rem;align-items:flex-start}
+.opt:hover:not([disabled]),.opt:focus-visible:not([disabled]){border-color:var(--green);background:#f4faf6}
+.opt:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.opt .ltr{flex:none;width:1.5rem;height:1.5rem;border-radius:50%;background:#eef5f1;color:var(--green-d);
+  font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;margin-top:.1rem}
+.opt[disabled]{cursor:default;opacity:.75}
+.opt.picked{border-color:var(--green);background:#e7f3ec;opacity:1}
+.level-big{font-size:2rem;line-height:1.15;color:var(--green);margin:.1rem 0 .2rem}
+.level-sub{color:var(--muted);font-size:1rem;margin:0 0 .8rem}
+.skills{display:grid;gap:.6rem;margin:.7rem 0 0}
+.sk{display:grid;gap:.2rem}
+.sk .row{display:flex;justify-content:space-between;font-size:.96rem;color:var(--navy)}
+.track{height:.6rem;background:#e7e2d6;border-radius:1rem;overflow:hidden}
+.fill{height:100%;background:var(--green);border-radius:1rem;width:0;transition:width .5s ease}
+.codebox{margin:.9rem 0 0;background:#eef5f1;border:1px dashed #9fc3b2;border-radius:.7rem;padding:.7rem .8rem;text-align:center}
+.codebox b{display:block;font-size:1.25rem;letter-spacing:.06em;color:var(--green-d);font-variant-numeric:tabular-nums;word-break:break-all}
+.codebox span{font-size:.85rem;color:var(--muted)}
+details{margin-top:.9rem;border:1px solid var(--line);border-radius:.6rem;padding:.5rem .7rem;background:#fff}
+summary{cursor:pointer;font-size:.95rem;color:var(--navy)}
+pre{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem;
+  background:#f7f4ec;border-radius:.5rem;padding:.6rem;margin:.5rem 0 0;color:#3c372e}
+.note{font-size:.86rem;color:var(--muted);margin-top:.8rem}
+.err{background:#fdeee9;border:1px solid #e6b8a8;color:#8a3418;border-radius:.7rem;padding:.8rem}
+footer{max-width:760px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);font-size:.88rem;text-align:center}
+footer .wa-row{display:inline-flex;gap:.5rem;align-items:center;margin-left:.4rem;vertical-align:middle}
+footer a.wa{display:inline-flex;align-items:center;gap:.25rem;background:#25d366;color:#fff;border-radius:1.2rem;padding:.3rem .6rem;text-decoration:none;line-height:1}
+footer a.wa .cc{font-size:.7rem;font-weight:bold;letter-spacing:.04em}
+.ver{display:block;font-size:.72rem;letter-spacing:.05em;margin-top:.3rem;opacity:.8}
+.visits{display:inline-flex;align-items:center;gap:.4rem;margin:.8rem auto 0;background:#f3eee2;border:1px solid #cfc3ab;
+  color:#6d6455;border-radius:2rem;padding:.35rem 1rem;font-size:.95rem}
+.visits b{color:var(--navy)}
+@media(min-width:640px){
+  .wrap{padding:1.4rem 1.2rem 2.8rem}
+  .card{padding:1.4rem 1.5rem}
+  h1{font-size:1.8rem}
+  .btn{width:auto;display:inline-block;min-width:15rem}
+  .btn+.btn{margin-left:.6rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .fill{transition:none}
+  *{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="/">&larr; Home</a>
+  <div class="brand">Placement Diagnostic <span>&middot; Oqab English</span></div>
+</header>
+<main class="wrap" id="app" aria-live="polite">
+  <div class="card"><p class="meta">Loading the diagnostic&hellip;</p></div>
+</main>
+<div style="text-align:center"><div class="visits" id="siteVisits" data-counter="oqab-diagnostic" hidden></div></div>
+<footer>
+  <p>Created by <b>Mr. Ahmed Oqab</b>
+    <span class="wa-row">
+      <a class="wa" href="https://wa.me/966599840950" target="_blank" rel="noopener" aria-label="WhatsApp Saudi Arabia, +966 59 984 0950" title="WhatsApp Saudi Arabia"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.23-.17-.48-.29z"/></svg><span class="cc" aria-hidden="true">SA</span></a>
+    </span>
+  </p>
+  <p>Original placement diagnostic by Mr. Ahmed Oqab. It is not a MAP RIT score and not a CEFR certificate.</p>
+  <span class="ver">v0.1 &middot; 12 Dec 2026</span>
+</footer>
+<script src="/diagnostic/items.js"></script>
+<script>
+(function(){
+  var app=document.getElementById('app');
+  var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SKILLS=['vocabulary','grammar','reading','mechanics'];
+  var SKILL_LABEL={vocabulary:'Vocabulary',grammar:'Grammar',reading:'Reading',mechanics:'Mechanics'};
+  var LEVEL_NAME={1:'Foundation',2:'Developing',3:'Grade-level',4:'Strong',5:'Advanced'};
+  var LEVEL_GRADE={1:'about Grade 5',2:'about Grade 6',3:'about Grade 7',4:'about Grade 8',5:'about Grade 9'};
+  var LEVEL_DESC={
+    1:'Recognizes everyday words and simple sentence patterns. Longer texts and grammar details still need support.',
+    2:'Handles familiar vocabulary and short texts. Needs steady practice with grammar forms and careful reading.',
+    3:'Reads grade-level texts and controls the main grammar forms. Detail work and mechanics need polish.',
+    4:'Reads confidently and handles most grammar accurately. Writing mechanics and harder vocabulary are the next step.',
+    5:'Strong control of vocabulary, grammar and reading at grade level and above. Mechanics and precision are the next step.'
+  };
+  var RECOMMEND={
+    1:'Start with the 300-word vocabulary app, Set 1, and the Grade 7 grammar lessons at a slower pace. Take this diagnostic again in four weeks.',
+    2:'Start with Grade 7 vocabulary Units 1-5 and grammar Units 1-3, then the Skill Practice sets for reading and mechanics.',
+    3:'Start with Grade 7 Unit 1 and the MAP Training skill sets. Add Skill Practice twice a week.',
+    4:'Move to the MAP Training mock tests and the harder Skill Practice sets. Use the vocabulary app for regular review.',
+    5:'Work on MAP Training mock tests and above-grade reading passages. Keep vocabulary review short and regular.'
+  };
+  var START_LEVEL=3, PER_LEVEL=12, MAX_ITEMS=36, UP_AT=9, DOWN_AT=4;
+  var STORE_KEY='oqab-diag-last-v1';
+
+  function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+  function pad(n){return (n<10?'0':'')+n;}
+  function fmtDate(d){var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return d.getDate()+' '+m[d.getMonth()]+' '+d.getFullYear();}
+  function shuffle(a){var i,j,t;for(i=a.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+  // ---- bank validation ----
+  var BANK=window.OQ_DIAG_ITEMS, problems=[], byLevel={};
+  function validate(){
+    if(!BANK||!BANK.items||!BANK.items.length){problems.push('The item bank did not load.');return;}
+    var ids={},counts={},skills={},letters={};
+    BANK.items.forEach(function(it){
+      if(ids[it.id])problems.push('Duplicate id: '+it.id); ids[it.id]=1;
+      var L=it.level; counts[L]=(counts[L]||0)+1;
+      skills[L]=skills[L]||{}; skills[L][it.skill]=(skills[L][it.skill]||0)+1;
+      letters[L]=letters[L]||{}; letters[L][it.correct]=(letters[L][it.correct]||0)+1;
+      if(!it.options||!it.options[it.correct])problems.push('Correct letter missing from options: '+it.id);
+      if(SKILLS.indexOf(it.skill)<0)problems.push('Unknown skill on '+it.id);
+      if(!it.stem||!it.stem.trim())problems.push('Empty stem: '+it.id);
+    });
+    for(var L=1;L<=5;L++){
+      if(counts[L]!==PER_LEVEL)problems.push('Level '+L+' has '+(counts[L]||0)+' items, expected '+PER_LEVEL);
+      SKILLS.forEach(function(s){ if(!skills[L]||skills[L][s]!==3) problems.push('Level '+L+' has '+(skills[L]&&skills[L][s]||0)+' '+s+' items, expected 3'); });
+      if(letters[L]){ ['A','B','C','D'].forEach(function(k){ if((letters[L][k]||0)!==3) problems.push('Level '+L+' correct letter '+k+' appears '+(letters[L][k]||0)+' times, expected 3'); }); }
+      byLevel[L]=(BANK.items.filter(function(i){return i.level===L;})).slice();
+    }
+  }
+
+  // ---- state ----
+  var S=null;
+  function fresh(){
+    return {level:START_LEVEL,queue:[],idx:0,answers:[],blocks:[],locked:false,
+      name:'',grade:'',phone:'',startedAt:0,timer:null};
+  }
+
+  function startTimer(){
+    if(S.timer)clearInterval(S.timer);
+    S.timer=setInterval(function(){
+      var c=document.getElementById('clock');
+      if(!c)return;
+      var s=Math.floor((Date.now()-S.startedAt)/1000);
+      c.textContent=Math.floor(s/60)+':'+pad(s%60);
+    },1000);
+  }
+  function stopTimer(){ if(S&&S.timer){clearInterval(S.timer);S.timer=null;} }
+
+  // ---- start screen ----
+  function renderStart(){
+    app.innerHTML='';
+    var c=el('div','card');
+    c.appendChild(el('span','pill','Free &middot; no account needed'));
+    c.appendChild(el('h1',null,'English placement diagnostic'));
+    c.appendChild(el('p','lead','Find your son\'s English level in about 20 minutes, then get a clear starting point and a skill breakdown you can send to Mr. Ahmed Oqab.'));
+    var ul=el('ul','facts');
+    ['12 to 36 questions. The test starts at Level 3 (Grade 7) and moves up or down with the answers.',
+     'Vocabulary, grammar, reading and mechanics are all checked.',
+     'You cannot go back to a question after answering it.',
+     'The timer is shown for reference only. There is no time limit.'].forEach(function(t){ul.appendChild(el('li',null,t));});
+    c.appendChild(ul);
+
+    var f1=el('div','field');
+    f1.innerHTML='<label for="f-name">Student name <span class="opttag">(optional)</span></label>'+
+      '<input id="f-name" type="text" autocomplete="off" placeholder="e.g. Omar">';
+    var f2=el('div','field');
+    f2.innerHTML='<label for="f-grade">Grade <span class="opttag">(optional)</span></label>'+
+      '<select id="f-grade"><option value="">Not given</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Other</option></select>';
+    var f3=el('div','field');
+    f3.innerHTML='<label for="f-phone">Parent WhatsApp number <span class="opttag">(optional)</span></label>'+
+      '<input id="f-phone" type="tel" inputmode="tel" autocomplete="off" placeholder="05X XXX XXXX or +9665X XXX XXXX">'+
+      '<p class="hint">Saudi format. Used only if you choose to send the result.</p>';
+    [f1,f2,f3].forEach(function(f){c.appendChild(f);});
+
+    c.appendChild(el('p','note','Every field is optional. Nothing blocks the test, and nothing is sent anywhere unless you tap the send button at the end. The result is saved on this device.'));
+    var b=el('button','btn','Start the diagnostic'); b.type='button';
+    b.addEventListener('click',function(){
+      S=fresh();
+      S.name=(document.getElementById('f-name').value||'').trim();
+      S.grade=document.getElementById('f-grade').value||'';
+      S.phone=(document.getElementById('f-phone').value||'').trim();
+      S.startedAt=Date.now();
+      runLevel(START_LEVEL);
+      startTimer();
+    });
+    c.appendChild(b);
+    var w=el('p','note','Questions and answer choices are the work of Mr. Ahmed Oqab. This is a placement tool, not a MAP or CEFR test.');
+    c.appendChild(w);
+    app.appendChild(c);
+    document.getElementById('f-name').focus();
+  }
+
+  // ---- item screen ----
+  function runLevel(level){
+    S.level=level; S.queue=byLevel[level].slice(); S.idx=0; showItem();
+  }
+  function prepare(item){
+    var keys=['A','B','C','D'];
+    var opts=shuffle(keys.map(function(k){return {letter:k,text:item.options[k]};}));
+    var correctText=item.options[item.correct];
+    for(var t=0;t<12;t++){
+      var lens=opts.map(function(o){return o.text.length;});
+      var mx=Math.max.apply(null,lens);
+      var idx=opts.findIndex(function(o){return o.text===correctText;});
+      var isStrictlyLongest=lens[idx]===mx && lens.filter(function(x){return x===mx;}).length===1;
+      if(!isStrictlyLongest)break;
+      shuffle(opts);
+    }
+    return {item:item,opts:opts,correctText:correctText};
+  }
+  var CUR=null;
+  function showItem(){
+    if(S.idx>=S.queue.length){ finishBlock(); return; }
+    var p=prepare(S.queue[S.idx]); CUR=p; S.locked=false;
+    app.innerHTML='';
+    var c=el('div','card');
+    var top=el('div','bar-top');
+    top.appendChild(el('span','meta','Level '+S.level+' &middot; Item '+(S.idx+1)+' of '+PER_LEVEL));
+    var secs=Math.max(0,Math.floor((Date.now()-S.startedAt)/1000));
+    var clock=el('span','clock',Math.floor(secs/60)+':'+pad(secs%60)); clock.id='clock'; top.appendChild(clock);
+    c.appendChild(top);
+    if(p.item.passage) c.appendChild(el('div','passage',p.item.passage));
+    c.appendChild(el('div','stem',p.item.stem));
+    var box=el('div','opts');
+    var LETTERS=['A','B','C','D'];
+    p.opts.forEach(function(o,i){
+      var b=el('button','opt');
+      b.type='button';
+      b.innerHTML='<span class="ltr" aria-hidden="true">'+LETTERS[i]+'</span><span class="txt"></span>';
+      b.querySelector('.txt').textContent=o.text;
+      b.addEventListener('click',function(){ pick(b,o); });
+      box.appendChild(b);
+    });
+    c.appendChild(box);
+    c.appendChild(el('p','note','Pick one answer. The next item appears straight away and you cannot come back.'));
+    app.appendChild(c);
+    c.setAttribute('tabindex','-1'); c.focus({preventScroll:true});
+  }
+  function pick(btn,o){
+    if(S.locked)return; S.locked=true;
+    var it=CUR.item;
+    var correct=(o.text===CUR.correctText);
+    S.answers.push({id:it.id,level:it.level,skill:it.skill,correct:correct});
+    btn.classList.add('picked');
+    Array.prototype.forEach.call(document.querySelectorAll('.opt'),function(b){b.disabled=true;});
+    S.idx++;
+    if(rm){ showItem(); } else { setTimeout(showItem,170); }
+  }
+
+  function finishBlock(){
+    var block=S.answers.slice(-PER_LEVEL);
+    var score=block.filter(function(a){return a.correct;}).length;
+    S.blocks.push({level:S.level,correct:score,total:PER_LEVEL});
+    var next=null;
+    if(score>=UP_AT)next=S.level+1;
+    else if(score<=DOWN_AT)next=S.level-1;
+    var visited=S.blocks.map(function(b){return b.level;});
+    if(next!==null && (next<1||next>5))next=null;
+    if(next!==null && visited.indexOf(next)>=0)next=null;
+    if(next!==null && S.answers.length+PER_LEVEL>MAX_ITEMS)next=null;
+    if(next!==null){ runLevel(next); return; }
+    finish();
+  }
+
+  // ---- result ----
+  function skillsSummary(){
+    var out={}; SKILLS.forEach(function(k){out[k]={c:0,t:0};});
+    S.answers.forEach(function(a){ if(out[a.skill]){out[a.skill].t++; if(a.correct)out[a.skill].c++;} });
+    return out;
+  }
+  function makeCode(level){
+    var s=S.answers.map(function(a){return a.id+':'+(a.correct?1:0);}).join('|');
+    var h=2166136261;
+    for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}
+    var b=(h>>>0).toString(36).toUpperCase(); while(b.length<4)b='0'+b; b=b.slice(0,4);
+    var d=new Date();
+    return 'OQ-D'+level+'-'+String(d.getFullYear()).slice(2)+pad(d.getMonth()+1)+pad(d.getDate())+'-'+b;
+  }
+  function messageText(res){
+    var lines=['Oqab English Placement Diagnostic'];
+    lines.push('Name: '+(S.name||'Not given'));
+    lines.push('Grade: '+(S.grade||'Not given'));
+    lines.push('Level: '+res.level+' - '+LEVEL_NAME[res.level]+' ('+LEVEL_GRADE[res.level]+')');
+    lines.push('Skills: '+SKILLS.map(function(k){return SKILL_LABEL[k].toLowerCase()+' '+res.skills[k].c+'/'+res.skills[k].t;}).join(', '));
+    lines.push('Date: '+res.date);
+    lines.push('Code: '+res.code);
+    if(S.name===''&&S.grade===''&&S.phone==='') lines.push('(No student details were entered.)');
+    return lines.join('\n');
+  }
+  function finish(){
+    stopTimer();
+    var level=S.level;
+    var res={level:level,skills:skillsSummary(),date:fmtDate(new Date()),
+      seconds:Math.round((Date.now()-S.startedAt)/1000)};
+    res.code=makeCode(level);
+    res.text=messageText(res);
+    res.wa='https://wa.me/966599840950?text='+encodeURIComponent(res.text);
+    res.saved=false;
+    try{
+      localStorage.setItem(STORE_KEY,JSON.stringify({when:new Date().toISOString(),name:S.name,grade:S.grade,
+        phone:S.phone,level:level,skills:res.skills,code:res.code,blocks:S.blocks,answers:S.answers}));
+      res.saved=true;
+    }catch(e){ res.saved=false; }
+    renderResult(res);
+  }
+  function renderResult(res){
+    app.innerHTML='';
+    var c=el('div','card');
+    c.appendChild(el('span','pill','Result &middot; saved on this device'));
+    c.appendChild(el('h1',null,'Placement result'));
+    var big=el('div');
+    big.innerHTML='<p class="level-big">Level '+res.level+' &middot; '+LEVEL_NAME[res.level]+'</p>'+
+      '<p class="level-sub">'+LEVEL_GRADE[res.level]+'</p>';
+    c.appendChild(big);
+    c.appendChild(el('p',null,LEVEL_DESC[res.level]));
+
+    var trend='Started at Level '+START_LEVEL+'. ';
+    if(S.blocks.length>1){
+      var last=S.blocks[S.blocks.length-1];
+      if(last.level>START_LEVEL) trend+='Moved up to Level '+last.level+'. ';
+      else if(last.level<START_LEVEL) trend+='Moved down to Level '+last.level+'. ';
+      else trend+='Stayed at Level '+last.level+'. ';
+    }
+    var mins=Math.max(1,Math.round(res.seconds/60));
+    trend+='Scored '+S.blocks[S.blocks.length-1].correct+' of '+PER_LEVEL+' on the last set, '+S.answers.length+' items in '+mins+(mins===1?' minute.':' minutes.');
+    c.appendChild(el('p','meta',trend));
+
+    var sk=el('div','skills');
+    SKILLS.forEach(function(k){
+      var d=res.skills[k], pct=d.t?Math.round(d.c*100/d.t):0;
+      var row=el('div','sk');
+      row.innerHTML='<div class="row"><span>'+SKILL_LABEL[k]+'</span><span>'+d.c+' / '+d.t+'</span></div>'+
+        '<div class="track"><div class="fill" style="width:'+pct+'%"></div></div>';
+      sk.appendChild(row);
+    });
+    c.appendChild(el('h2',null,'Skill breakdown'));
+    c.appendChild(sk);
+
+    c.appendChild(el('h2',null,'Recommended starting point'));
+    c.appendChild(el('p',null,RECOMMEND[res.level]));
+
+    var cb=el('div','codebox');
+    cb.innerHTML='<span>Quote this code to Mr. Ahmed Oqab</span><b>'+res.code+'</b>'+
+      '<span>'+(res.saved?'Saved on this device.':'This browser blocked saving. Copy the code above.')+'</span>';
+    c.appendChild(cb);
+
+    var wa=el('a','btn wa','Send the result on WhatsApp');
+    wa.href=res.wa; wa.target='_blank'; wa.rel='noopener';
+    c.appendChild(wa);
+    c.appendChild(el('p','note','The result goes to Mr. Ahmed Oqab on WhatsApp so he can prepare the training plan. Nothing is sent unless you tap the button above.'));
+
+    var det=el('details');
+    det.innerHTML='<summary>Message preview</summary><pre></pre>';
+    det.querySelector('pre').textContent=res.text;
+    c.appendChild(det);
+
+    var again=el('button','btn ghost small','Take it again');
+    again.type='button'; again.addEventListener('click',function(){ renderStart(); });
+    c.appendChild(again);
+    app.appendChild(c);
+    window.scrollTo(0,0);
+  }
+
+  // ---- boot ----
+  validate();
+  if(problems.length){
+    app.innerHTML='';
+    var c=el('div','card');
+    c.appendChild(el('h1',null,'The diagnostic cannot start'));
+    c.appendChild(el('p',null,'The item bank did not pass its checks, so the test is paused until it is fixed.'));
+    var d=el('div','err');
+    d.innerHTML='<b>Problems found</b><ul></ul>';
+    var ul=d.querySelector('ul');
+    problems.forEach(function(p){ul.appendChild(el('li',null,p));});
+    c.appendChild(d);
+    app.appendChild(c);
+    return;
+  }
+  renderStart();
+})();
+</script>
+<script src="/shared/visits.js"></script>
+</body>
+</html>
