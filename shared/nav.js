@@ -46,17 +46,37 @@
   var ul = nav.querySelector('ul');
   function accountState() {
     try {
-      if (window.OQ_ACCOUNT_STATE && window.OQ_ACCOUNT_STATE.signedIn !== undefined) return window.OQ_ACCOUNT_STATE;
+      var A = window.OQAccount;
+      if (A && A.state) {
+        var u = A.state.user;
+        return { signedIn: !!u, code: (u && u.code) || '' };
+      }
+    } catch (e) {}
+    try {
       var raw = localStorage.getItem('oqm-session');
-      if (raw) { var u = JSON.parse(raw); if (u && (u.code || u.uid)) return { signedIn: true, code: u.code || '' }; }
+      if (raw) { var m = JSON.parse(raw); if (m && (m.code || m.uid)) return { signedIn: true, code: m.code || '' }; }
     } catch (e) {}
     return { signedIn: false, code: '' };
   }
   var ST = accountState();
+  var signinRow = null;
+  function paintSignin(st) {
+    if (!signinRow) return;
+    var a = signinRow.querySelector('a');
+    if (!a) return;
+    a.textContent = st.signedIn ? 'Sign out' : 'Sign in';
+    var code = signinRow.querySelector('.code');
+    if (st.signedIn && st.code) {
+      if (!code) { code = document.createElement('span'); code.className = 'code'; signinRow.appendChild(code); }
+      code.textContent = st.code;
+    } else if (code) { code.remove(); }
+  }
+  paintSignin(ST);
   ITEMS.forEach(function (it) {
     if (it.hidden) return;
     if (it.signin) {
       it = { label: ST.signedIn ? 'Sign out' : 'Sign in', href: '/account/' };
+      it.isSignin = true;
     }
     var li = document.createElement('li');
     if (it.soon) {
@@ -71,6 +91,7 @@
       a.textContent = it.label;
       if (current(it.href)) a.setAttribute('aria-current', 'page');
       li.appendChild(a);
+      if (it.isSignin) signinRow = li;
     }
     ul.appendChild(li);
   });
@@ -78,8 +99,17 @@
   var host = document.querySelector('header.top');
   if (host) { btn.className = 'oqnav-btn in'; host.insertBefore(btn, host.firstChild); }
   else { document.body.appendChild(btn); }
+  var chip = document.createElement('a');
+  chip.className = 'oqnav-chip';
+  chip.href = '/account/';
+  function paintChip(st) {
+    chip.textContent = st.signedIn ? (st.code ? st.code + ' \u00b7 Sign out' : 'Sign out') : 'Sign in';
+    chip.setAttribute('aria-label', st.signedIn ? 'Signed in as ' + (st.code || 'student') + '. Open the account page.' : 'Sign in to a student account');
+  }
+  paintChip(ST);
   document.body.appendChild(ov);
   document.body.appendChild(nav);
+  if (host) host.appendChild(chip); else document.body.appendChild(chip);
 
   var closeBtn = nav.querySelector('.oqnav-close');
   var lastFocus = null;
@@ -119,6 +149,17 @@
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
+  var lastSig = ST.signedIn + ':' + ST.code;
+  function checkState() {
+    var st = accountState();
+    var sig = st.signedIn + ':' + st.code;
+    if (sig === lastSig) return;
+    lastSig = sig; paintSignin(st); paintChip(st);
+  }
+  setInterval(checkState, 1500);
+  document.addEventListener('oq-account-ready', checkState);
+  document.addEventListener('oq-account-state', checkState);
+
   nav.addEventListener('click', function (e) {
     var a = e.target.closest ? e.target.closest('a') : null;
     if (a) close();
