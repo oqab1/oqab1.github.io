@@ -86,9 +86,10 @@
     screen.innerHTML='<section class="card"><h2>'+MAP.esc(name)+'</h2>'+
       '<div class="stat"><span>Mastery Meter</span><b>'+st.meter+'/100</b></div>'+
       '<div class="stat"><span>Answers so far</span><b>'+st.attempts+'</b></div>'+
-      '<div class="row"><button type="button" class="big" id="go">Start 20 questions</button></div></section>';
+      '<div class="choice"><button type="button" class="big" id="go">Play solo</button>'+
+      '<a class="big teamlink" id="teamgo" href="/grammar-grade-7/team/?lesson='+encodeURIComponent(id)+'">Team game</a></div>'+
+      '<p class="small">Solo: 20 questions at your own pace. Team game: 2-4 teams take turns on one screen, with the same questions and the same explanation after every answer.</p></section>';
     document.getElementById('go').addEventListener('click',start);
-    if(new URLSearchParams(location.search).get('auto')==='1') start();
   });
   function start(){
     G.session.build(id,p).then(function(plan){
