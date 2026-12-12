@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://oqab1.github.io/diagnostic/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--green:#1f6b4f;--green-d:#17543e;--navy:#0b2545;--ink:#2b2b2b;--muted:#5f5648;--cream:#f6f2ea;--card:#fffdf7;--line:#d9d1c0}
 *{box-sizing:border-box}
@@ -26,7 +26,8 @@ a{color:var(--green)}
 .top .home{color:#cfe0f7;text-decoration:none;font-size:.95rem;border:1px solid rgba(255,255,255,.3);border-radius:2rem;padding:.25rem .7rem}
 .top .home:hover{background:rgba(255,255,255,.14);color:#fff}
 .top .brand{font-size:1.15rem;letter-spacing:.2px}
-.top .brand span{color:#9fc3b2;font-size:.95rem}
+.top .brand>span{color:#fff;font-size:1.15rem}
+.top .brand .sep{color:#9fc3b2;font-size:.95rem}
 .wrap{max-width:760px;margin:0 auto;padding:1rem .9rem 2.4rem}
 .card{background:var(--card);border-radius:.9rem;box-shadow:0 3px 12px rgba(0,0,0,.12);padding:1.1rem 1rem;margin:0 0 1rem}
 .card:focus{outline:none}
@@ -106,25 +107,54 @@ footer a.wa .cc{font-size:.7rem;font-weight:bold;letter-spacing:.04em}
   .fill{transition:none}
   *{scroll-behavior:auto}
 }
+
+/* language toggle: Arabic default, English LTR copy, one page, no direction mixing */
+.langtoggle{display:flex;gap:.35rem;margin-inline-start:auto}
+.langtoggle button{font:inherit;font-family:'Cairo','Bree Serif',sans-serif;font-size:.85rem;font-weight:600;
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.32);color:#dfe7f4;border-radius:2rem;
+  padding:.25rem .8rem;line-height:1.25;cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.langtoggle button:hover{background:rgba(255,255,255,.2);color:#fff}
+.langtoggle button[aria-pressed='true']{background:#ffd84d;border-color:#ffd84d;color:#0b2545}
+.langtoggle button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* Arabic chrome uses Cairo; English item content stays Bree Serif and LTR */
+html[lang='ar'] body,html[lang='ar'] .field label,html[lang='ar'] .btn,html[lang='ar'] .opt .ltr,
+html[lang='ar'] .facts li,html[lang='ar'] .note,html[lang='ar'] .meta,html[lang='ar'] .hint,
+html[lang='ar'] .level-sub,html[lang='ar'] footer{font-family:'Cairo','Bree Serif',system-ui,sans-serif}
+.stem,.passage,.opts,pre,.codebox b{direction:ltr;text-align:left}
+.stem,.passage,.opt{font-family:'Bree Serif',Georgia,serif}
+html[dir='rtl'] .facts li{padding-left:0;padding-right:1.6rem}
+html[dir='rtl'] .facts li::before{left:auto;right:.1rem}
+html[dir='rtl'] .btn+.btn{margin-left:0;margin-right:.6rem}
+html[dir='rtl'] .sk .row span[dir='ltr']{direction:ltr}
+@media(max-width:560px){
+  .top{display:grid;grid-template-columns:1fr auto;grid-template-areas:"home lang" "brand brand";gap:.45rem .5rem}
+  .top .home{grid-area:home;justify-self:start}
+  .top .brand{grid-area:brand;font-size:1.05rem}
+  .top .langtoggle{grid-area:lang;justify-self:end;margin-inline-start:0}
+}
 </style>
 </head>
 <body>
 <header class="top">
-  <a class="home" href="/">&larr; Home</a>
-  <div class="brand">Placement Diagnostic <span>&middot; Oqab English</span></div>
+  <a class="home" href="/"><span data-l="ar">الرئيسية</span><span data-l="en" hidden>&larr; Home</span></a>
+  <div class="brand"><span data-l="ar">تشخيص المستوى<span class="sepwrap"> <span class="sep">&middot;</span> إنجليزي عُقاب</span></span><span data-l="en" hidden>Placement Diagnostic<span class="sepwrap"> <span class="sep">&middot;</span> Oqab English</span></span></div>
+  <div class="langtoggle" role="group" aria-label="Language / اللغة">
+    <button type="button" data-lang="ar" lang="ar" aria-pressed="true">عربي</button>
+    <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
+  </div>
 </header>
 <main class="wrap" id="app" aria-live="polite">
-  <div class="card"><p class="meta">Loading the diagnostic&hellip;</p></div>
+  <div class="card"><p class="meta">جارٍ تحميل التشخيص&hellip;</p></div>
 </main>
 <div style="text-align:center"><div class="visits" id="siteVisits" data-counter="oqab-diagnostic" hidden></div></div>
 <footer>
-  <p>Created by <b>Mr. Ahmed Oqab</b>
+  <p><span data-l="ar">من إعداد <b>مستر أحمد عُقاب</b></span><span data-l="en" hidden>Created by <b>Mr. Ahmed Oqab</b></span>
     <span class="wa-row">
       <a class="wa" href="https://wa.me/966599840950" target="_blank" rel="noopener" aria-label="WhatsApp Saudi Arabia, +966 59 984 0950" title="WhatsApp Saudi Arabia"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.23-.17-.48-.29z"/></svg><span class="cc" aria-hidden="true">SA</span></a>
     </span>
   </p>
-  <p>Original placement diagnostic by Mr. Ahmed Oqab. It is not a MAP RIT score and not a CEFR certificate.</p>
-  <span class="ver">v0.1 &middot; 12 Dec 2026</span>
+  <p><span data-l="ar">تشخيص تحديد مستوى من إعداد مستر أحمد عُقاب. ليس درجة <span dir="ltr">MAP RIT</span> وليس شهادة <span dir="ltr">CEFR</span>&#8206;.</span><span data-l="en" hidden>Original placement diagnostic by Mr. Ahmed Oqab. It is not a MAP RIT score and not a CEFR certificate.</span></p>
+  <span class="ver"><span data-l="ar">الإصدار 0.1 &middot; 12 ديسمبر 2026</span><span data-l="en" hidden>v0.1 &middot; 12 Dec 2026</span></span>
 </footer>
 <script src="/diagnostic/items.js"></script>
 <script>
@@ -132,31 +162,136 @@ footer a.wa .cc{font-size:.7rem;font-weight:bold;letter-spacing:.04em}
   var app=document.getElementById('app');
   var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var SKILLS=['vocabulary','grammar','reading','mechanics'];
-  var SKILL_LABEL={vocabulary:'Vocabulary',grammar:'Grammar',reading:'Reading',mechanics:'Mechanics'};
-  var LEVEL_NAME={1:'Foundation',2:'Developing',3:'Grade-level',4:'Strong',5:'Advanced'};
-  var LEVEL_GRADE={1:'about Grade 5',2:'about Grade 6',3:'about Grade 7',4:'about Grade 8',5:'about Grade 9'};
-  var LEVEL_DESC={
-    1:'Recognizes everyday words and simple sentence patterns. Longer texts and grammar details still need support.',
-    2:'Handles familiar vocabulary and short texts. Needs steady practice with grammar forms and careful reading.',
-    3:'Reads grade-level texts and controls the main grammar forms. Detail work and mechanics need polish.',
-    4:'Reads confidently and handles most grammar accurately. Writing mechanics and harder vocabulary are the next step.',
-    5:'Strong control of vocabulary, grammar and reading at grade level and above. Mechanics and precision are the next step.'
-  };
-  var RECOMMEND={
-    1:'Start with the 300-word vocabulary app, Set 1, and the Grade 7 grammar lessons at a slower pace. Take this diagnostic again in four weeks.',
-    2:'Start with Grade 7 vocabulary Units 1-5 and grammar Units 1-3, then the Skill Practice sets for reading and mechanics.',
-    3:'Start with Grade 7 Unit 1 and the MAP Training skill sets. Add Skill Practice twice a week.',
-    4:'Move to the MAP Training mock tests and the harder Skill Practice sets. Use the vocabulary app for regular review.',
-    5:'Work on MAP Training mock tests and above-grade reading passages. Keep vocabulary review short and regular.'
-  };
-  var START_LEVEL=3, PER_LEVEL=12, MAX_ITEMS=36, UP_AT=9, DOWN_AT=4;
+  var LANG_KEY='oqab-diag-lang';
+  var LANG='ar';
+  try{var stored=localStorage.getItem(LANG_KEY);if(stored==='en'||stored==='ar')LANG=stored;}catch(e){}
+  var START_LEVEL=3,PER_LEVEL=12,MAX_ITEMS=36,UP_AT=9,DOWN_AT=4;
   var STORE_KEY='oqab-diag-last-v1';
 
+  var TX={
+    ar:{
+      title:'تشخيص مستوى الإنجليزية | مستر أحمد عُقاب',
+      pillStart:'مجاني · بدون حساب',
+      h1Start:'تشخيص مستوى الإنجليزية',
+      lead:'اعرف مستوى ابنك في الإنجليزية في نحو 20 دقيقة، ثم تحصل على نقطة بداية واضحة وتفصيل للمهارات يمكنك إرساله لمستر أحمد عُقاب.',
+      facts:['من 12 إلى 36 سؤالًا. يبدأ الاختبار من المستوى 3 (الصف السابع) ويتحرك صعودًا أو هبوطًا حسب الإجابات.',
+             'يغطي الاختبار المفردات والقواعد والقراءة ودقة الكتابة.',
+             'لا يمكن الرجوع إلى السؤال بعد الإجابة عنه.',
+             'العداد للعلم فقط. لا يوجد وقت محدد للاختبار.'],
+      fName:'اسم الطالب',fOpt:'(اختياري)',fNamePh:'مثال: عمر',
+      fGrade:'الصف',fGradeNone:'غير محدد',fGradeOther:'أخرى',
+      grades:['الصف الخامس','الصف السادس','الصف السابع','الصف الثامن','الصف التاسع'],
+      fPhone:'رقم واتساب ولي الأمر',
+      fPhoneHint:'بصيغة سعودية. يُستخدم فقط إذا اخترت إرسال النتيجة.',
+      startNote:'كل الحقول اختيارية. لا شيء يمنع بدء الاختبار، ولا يُرسل أي شيء إلى أي جهة إلا إذا ضغطت زر الإرسال في النهاية. تُحفظ النتيجة على هذا الجهاز.',
+      startBtn:'ابدأ التشخيص',
+      startFoot:'الأسئلة والخيارات من إعداد مستر أحمد عُقاب. هذا اختبار تحديد مستوى، وليس اختبار MAP ولا شهادة CEFR.',
+      itemMeta:'المستوى {L} · سؤال {I} من {N}',
+      itemNote:'اختر إجابة واحدة. يظهر السؤال التالي مباشرة ولا يمكن الرجوع. الأسئلة بالإنجليزية كما هي.',
+      pillResult:'النتيجة · محفوظة على هذا الجهاز',
+      h1Result:'نتيجة تحديد المستوى',
+      levelBig:'المستوى {L} · {NAME}',
+      skillsHead:'تفصيل المهارات',
+      recHead:'نقطة البداية المقترحة',
+      codeLabel:'اذكر هذا الرمز لمستر أحمد عُقاب',
+      codeSaved:'محفوظة على هذا الجهاز.',
+      codeBlocked:'هذا المتصفح منع الحفظ. انسخ الرمز أعلاه.',
+      waBtn:'أرسل النتيجة على واتساب',
+      waNote:'تصل النتيجة إلى مستر أحمد عُقاب على واتساب ليجهّز خطة التدريب. لا يُرسل أي شيء إلا إذا ضغطت الزر أعلاه.',
+      preview:'معاينة الرسالة',
+      again:'أعد الاختبار',
+      errH1:'لا يمكن بدء التشخيص',
+      errP:'لم تجتز أسئلة الاختبار فحص الجودة، لذلك التشخيص متوقف مؤقتًا حتى يُصلح.',
+      errB:'المشاكل المكتشفة',
+      skillLabel:{vocabulary:'المفردات',grammar:'القواعد',reading:'القراءة',mechanics:'دقة الكتابة'},
+      levelName:{1:'تأسيسي',2:'متطور',3:'مستوى الصف',4:'قوي',5:'متقدم'},
+      levelGrade:{1:'قرابة الصف الخامس',2:'قرابة الصف السادس',3:'قرابة الصف السابع',4:'قرابة الصف الثامن',5:'قرابة الصف التاسع'},
+      levelDesc:{
+        1:'يتعرف على كلمات الحياة اليومية وأنماط الجمل البسيطة. النصوص الطويلة وتفاصيل القواعد تحتاج دعمًا.',
+        2:'يتعامل مع مفردات مألوفة ونصوص قصيرة. يحتاج تدريبًا منتظمًا على صيغ القواعد والقراءة المتأنية.',
+        3:'يقرأ نصوصًا بمستوى الصف ويتحكم في القواعد الأساسية. يحتاج صقلًا في التفاصيل ودقة الكتابة.',
+        4:'يقرأ بثقة ويتعامل مع معظم القواعد بدقة. دقة الكتابة والمفردات الأصعب هي الخطوة التالية.',
+        5:'تحكم قوي في المفردات والقواعد والقراءة بمستوى الصف وأعلى. دقة الكتابة والإتقان هما الخطوة التالية.'
+      },
+      recommend:{
+        1:'ابدأ بتطبيق المفردات (300 كلمة)، المجموعة 1، ودروس قواعد الصف السابع بوتيرة أهدأ. أعد التشخيص بعد أربعة أسابيع.',
+        2:'ابدأ بمفردات الصف السابع الوحدات 1-5 وقواعد الوحدات 1-3، ثم مجموعات تدريب المهارات في القراءة ودقة الكتابة.',
+        3:'ابدأ بالوحدة 1 من الصف السابع ومجموعات مهارات تدريب MAP. أضف تدريب المهارات مرتين أسبوعيًا.',
+        4:'انتقل إلى اختبارات تدريب MAP التجريبية والمجموعات الأصعب في تدريب المهارات. استخدم تطبيق المفردات للمراجعة المنتظمة.',
+        5:'اعمل على اختبارات تدريب MAP التجريبية ونصوص قراءة أعلى من مستوى الصف. اجعل مراجعة المفردات قصيرة ومنتظمة.'
+      },
+      trendHead:'البداية من المستوى {L}. ',
+      trendUp:'انتقل إلى المستوى {L}. ',
+      trendDown:'نزل إلى المستوى {L}. ',
+      trendSame:'بقي في المستوى {L}. ',
+      trendScore:'أجاب {C} من {N} في المجموعة الأخيرة، و{T} سؤالًا في {M} دقيقة.',
+      trendScore1:'أجاب {C} من {N} في المجموعة الأخيرة، و{T} سؤالًا في دقيقة واحدة.'
+    },
+    en:{
+      title:'English Placement Diagnostic | Mr. Ahmed Oqab',
+      pillStart:'Free &middot; no account needed',
+      h1Start:'English placement diagnostic',
+      lead:'Find your son\'s English level in about 20 minutes, then get a clear starting point and a skill breakdown you can send to Mr. Ahmed Oqab.',
+      facts:['12 to 36 questions. The test starts at Level 3 (Grade 7) and moves up or down with the answers.',
+             'Vocabulary, grammar, reading and mechanics are all checked.',
+             'You cannot go back to a question after answering it.',
+             'The timer is shown for reference only. There is no time limit.'],
+      fName:'Student name',fOpt:'(optional)',fNamePh:'e.g. Omar',
+      fGrade:'Grade',fGradeNone:'Not given',fGradeOther:'Other',
+      grades:['Grade 5','Grade 6','Grade 7','Grade 8','Grade 9'],
+      fPhone:'Parent WhatsApp number',
+      fPhoneHint:'Saudi format. Used only if you choose to send the result.',
+      startNote:'Every field is optional. Nothing blocks the test, and nothing is sent anywhere unless you tap the send button at the end. The result is saved on this device.',
+      startBtn:'Start the diagnostic',
+      startFoot:'Questions and answer choices are the work of Mr. Ahmed Oqab. This is a placement tool, not a MAP or CEFR test.',
+      itemMeta:'Level {L} &middot; Item {I} of {N}',
+      itemNote:'Pick one answer. The next item appears straight away and you cannot come back.',
+      pillResult:'Result &middot; saved on this device',
+      h1Result:'Placement result',
+      levelBig:'Level {L} &middot; {NAME}',
+      skillsHead:'Skill breakdown',
+      recHead:'Recommended starting point',
+      codeLabel:'Quote this code to Mr. Ahmed Oqab',
+      codeSaved:'Saved on this device.',
+      codeBlocked:'This browser blocked saving. Copy the code above.',
+      waBtn:'Send the result on WhatsApp',
+      waNote:'The result goes to Mr. Ahmed Oqab on WhatsApp so he can prepare the training plan. Nothing is sent unless you tap the button above.',
+      preview:'Message preview',
+      again:'Take it again',
+      errH1:'The diagnostic cannot start',
+      errP:'The item bank did not pass its checks, so the test is paused until it is fixed.',
+      errB:'Problems found',
+      skillLabel:{vocabulary:'Vocabulary',grammar:'Grammar',reading:'Reading',mechanics:'Mechanics'},
+      levelName:{1:'Foundation',2:'Developing',3:'Grade-level',4:'Strong',5:'Advanced'},
+      levelGrade:{1:'about Grade 5',2:'about Grade 6',3:'about Grade 7',4:'about Grade 8',5:'about Grade 9'},
+      levelDesc:{
+        1:'Recognizes everyday words and simple sentence patterns. Longer texts and grammar details still need support.',
+        2:'Handles familiar vocabulary and short texts. Needs steady practice with grammar forms and careful reading.',
+        3:'Reads grade-level texts and controls the main grammar forms. Detail work and mechanics need polish.',
+        4:'Reads confidently and handles most grammar accurately. Writing mechanics and harder vocabulary are the next step.',
+        5:'Strong control of vocabulary, grammar and reading at grade level and above. Mechanics and precision are the next step.'
+      },
+      recommend:{
+        1:'Start with the 300-word vocabulary app, Set 1, and the Grade 7 grammar lessons at a slower pace. Take this diagnostic again in four weeks.',
+        2:'Start with Grade 7 vocabulary Units 1-5 and grammar Units 1-3, then the Skill Practice sets for reading and mechanics.',
+        3:'Start with Grade 7 Unit 1 and the MAP Training skill sets. Add Skill Practice twice a week.',
+        4:'Move to the MAP Training mock tests and the harder Skill Practice sets. Use the vocabulary app for regular review.',
+        5:'Work on MAP Training mock tests and above-grade reading passages. Keep vocabulary review short and regular.'
+      },
+      trendHead:'Started at Level {L}. ',
+      trendUp:'Moved up to Level {L}. ',
+      trendDown:'Moved down to Level {L}. ',
+      trendSame:'Stayed at Level {L}. ',
+      trendScore:'Scored {C} of {N} on the last set, {T} items in {M} minutes.',
+      trendScore1:'Scored {C} of {N} on the last set, {T} items in {M} minute.'
+    }
+  };
+
+  function t(){return TX[LANG];}
+  function fmt(s,vars){return s.replace(/\{(\w+)\}/g,function(m,k){return vars[k]!=null?vars[k]:m;});}
   function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
   function pad(n){return (n<10?'0':'')+n;}
-  function fmtDate(d){var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    return d.getDate()+' '+m[d.getMonth()]+' '+d.getFullYear();}
-  function shuffle(a){var i,j,t;for(i=a.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function shuffle(a){var i,j,x;for(i=a.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));x=a[i];a[i]=a[j];a[j]=x;}return a;}
 
   // ---- bank validation ----
   var BANK=window.OQ_DIAG_ITEMS, problems=[], byLevel={};
@@ -181,12 +316,12 @@ footer a.wa .cc{font-size:.7rem;font-weight:bold;letter-spacing:.04em}
   }
 
   // ---- state ----
-  var S=null;
+  var S=null, CUR=null, RES=null, VIEW='start';
+  var DRAFT={name:'',grade:'',phone:''};
   function fresh(){
     return {level:START_LEVEL,queue:[],idx:0,answers:[],blocks:[],locked:false,
       name:'',grade:'',phone:'',startedAt:0,timer:null};
   }
-
   function startTimer(){
     if(S.timer)clearInterval(S.timer);
     S.timer=setInterval(function(){
@@ -200,57 +335,66 @@ footer a.wa .cc{font-size:.7rem;font-weight:bold;letter-spacing:.04em}
 
   // ---- start screen ----
   function renderStart(){
+    VIEW='start';
+    var L=t();
     app.innerHTML='';
     var c=el('div','card');
-    c.appendChild(el('span','pill','Free &middot; no account needed'));
-    c.appendChild(el('h1',null,'English placement diagnostic'));
-    c.appendChild(el('p','lead','Find your son\'s English level in about 20 minutes, then get a clear starting point and a skill breakdown you can send to Mr. Ahmed Oqab.'));
+    c.appendChild(el('span','pill',L.pillStart));
+    c.appendChild(el('h1',null,L.h1Start));
+    c.appendChild(el('p','lead',L.lead));
     var ul=el('ul','facts');
-    ['12 to 36 questions. The test starts at Level 3 (Grade 7) and moves up or down with the answers.',
-     'Vocabulary, grammar, reading and mechanics are all checked.',
-     'You cannot go back to a question after answering it.',
-     'The timer is shown for reference only. There is no time limit.'].forEach(function(t){ul.appendChild(el('li',null,t));});
+    L.facts.forEach(function(x){ul.appendChild(el('li',null,x));});
     c.appendChild(ul);
 
     var f1=el('div','field');
-    f1.innerHTML='<label for="f-name">Student name <span class="opttag">(optional)</span></label>'+
-      '<input id="f-name" type="text" autocomplete="off" placeholder="e.g. Omar">';
+    f1.innerHTML='<label for="f-name">'+L.fName+' <span class="opttag">'+L.fOpt+'</span></label>'+
+      '<input id="f-name" type="text" autocomplete="off" placeholder="'+L.fNamePh+'">';
     var f2=el('div','field');
-    f2.innerHTML='<label for="f-grade">Grade <span class="opttag">(optional)</span></label>'+
-      '<select id="f-grade"><option value="">Not given</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Other</option></select>';
+    var opts='<option value="">'+L.fGradeNone+'</option>';
+    ['Grade 5','Grade 6','Grade 7','Grade 8','Grade 9'].forEach(function(v,i){
+      opts+='<option value="'+v+'">'+L.grades[i]+'</option>';
+    });
+    opts+='<option value="Other">'+L.fGradeOther+'</option>';
+    f2.innerHTML='<label for="f-grade">'+L.fGrade+' <span class="opttag">'+L.fOpt+'</span></label>'+
+      '<select id="f-grade">'+opts+'</select>';
     var f3=el('div','field');
-    f3.innerHTML='<label for="f-phone">Parent WhatsApp number <span class="opttag">(optional)</span></label>'+
-      '<input id="f-phone" type="tel" inputmode="tel" autocomplete="off" placeholder="05X XXX XXXX or +9665X XXX XXXX">'+
-      '<p class="hint">Saudi format. Used only if you choose to send the result.</p>';
+    f3.innerHTML='<label for="f-phone">'+L.fPhone+' <span class="opttag">'+L.fOpt+'</span></label>'+
+      '<input id="f-phone" type="tel" inputmode="tel" autocomplete="off" dir="ltr" placeholder="05X XXX XXXX or +9665X XXX XXXX">'+
+      '<p class="hint">'+L.fPhoneHint+'</p>';
     [f1,f2,f3].forEach(function(f){c.appendChild(f);});
 
-    c.appendChild(el('p','note','Every field is optional. Nothing blocks the test, and nothing is sent anywhere unless you tap the send button at the end. The result is saved on this device.'));
-    var b=el('button','btn','Start the diagnostic'); b.type='button';
+    var nEl=f1.querySelector('#f-name'), gEl=f2.querySelector('#f-grade'), pEl=f3.querySelector('#f-phone');
+    nEl.value=DRAFT.name; gEl.value=DRAFT.grade; pEl.value=DRAFT.phone;
+    nEl.addEventListener('input',function(){DRAFT.name=nEl.value;});
+    gEl.addEventListener('change',function(){DRAFT.grade=gEl.value;});
+    pEl.addEventListener('input',function(){DRAFT.phone=pEl.value;});
+
+    c.appendChild(el('p','note',L.startNote));
+    var b=el('button','btn',L.startBtn); b.type='button';
     b.addEventListener('click',function(){
       S=fresh();
-      S.name=(document.getElementById('f-name').value||'').trim();
-      S.grade=document.getElementById('f-grade').value||'';
-      S.phone=(document.getElementById('f-phone').value||'').trim();
+      S.name=(nEl.value||'').trim();
+      S.grade=gEl.value||'';
+      S.phone=(pEl.value||'').trim();
       S.startedAt=Date.now();
       runLevel(START_LEVEL);
       startTimer();
     });
     c.appendChild(b);
-    var w=el('p','note','Questions and answer choices are the work of Mr. Ahmed Oqab. This is a placement tool, not a MAP or CEFR test.');
-    c.appendChild(w);
+    c.appendChild(el('p','note',L.startFoot));
     app.appendChild(c);
-    document.getElementById('f-name').focus();
+    nEl.focus();
   }
 
   // ---- item screen ----
   function runLevel(level){
-    S.level=level; S.queue=byLevel[level].slice(); S.idx=0; showItem();
+    S.level=level; S.queue=byLevel[level].slice(); S.idx=0; nextItem();
   }
   function prepare(item){
     var keys=['A','B','C','D'];
     var opts=shuffle(keys.map(function(k){return {letter:k,text:item.options[k]};}));
     var correctText=item.options[item.correct];
-    for(var t=0;t<12;t++){
+    for(var i=0;i<12;i++){
       var lens=opts.map(function(o){return o.text.length;});
       var mx=Math.max.apply(null,lens);
       var idx=opts.findIndex(function(o){return o.text===correctText;});
@@ -260,31 +404,37 @@ footer a.wa .cc{font-size:.7rem;font-weight:bold;letter-spacing:.04em}
     }
     return {item:item,opts:opts,correctText:correctText};
   }
-  var CUR=null;
-  function showItem(){
+  function nextItem(){
     if(S.idx>=S.queue.length){ finishBlock(); return; }
-    var p=prepare(S.queue[S.idx]); CUR=p; S.locked=false;
+    CUR=prepare(S.queue[S.idx]); S.locked=false; renderItem();
+  }
+  function renderItem(){
+    VIEW='item';
+    var L=t(), p=CUR;
     app.innerHTML='';
     var c=el('div','card');
     var top=el('div','bar-top');
-    top.appendChild(el('span','meta','Level '+S.level+' &middot; Item '+(S.idx+1)+' of '+PER_LEVEL));
+    top.appendChild(el('span','meta',fmt(L.itemMeta,{L:S.level,I:S.idx+1,N:PER_LEVEL})));
     var secs=Math.max(0,Math.floor((Date.now()-S.startedAt)/1000));
     var clock=el('span','clock',Math.floor(secs/60)+':'+pad(secs%60)); clock.id='clock'; top.appendChild(clock);
     c.appendChild(top);
-    if(p.item.passage) c.appendChild(el('div','passage',p.item.passage));
-    c.appendChild(el('div','stem',p.item.stem));
-    var box=el('div','opts');
+    if(p.item.passage){
+      var ps=el('div','passage',p.item.passage); ps.setAttribute('dir','ltr'); ps.setAttribute('lang','en'); c.appendChild(ps);
+    }
+    var stem=el('div','stem',p.item.stem); stem.setAttribute('dir','ltr'); stem.setAttribute('lang','en'); c.appendChild(stem);
+    var box=el('div','opts'); box.setAttribute('dir','ltr');
     var LETTERS=['A','B','C','D'];
     p.opts.forEach(function(o,i){
       var b=el('button','opt');
       b.type='button';
+      b.setAttribute('lang','en');
       b.innerHTML='<span class="ltr" aria-hidden="true">'+LETTERS[i]+'</span><span class="txt"></span>';
       b.querySelector('.txt').textContent=o.text;
       b.addEventListener('click',function(){ pick(b,o); });
       box.appendChild(b);
     });
     c.appendChild(box);
-    c.appendChild(el('p','note','Pick one answer. The next item appears straight away and you cannot come back.'));
+    c.appendChild(el('p','note',L.itemNote));
     app.appendChild(c);
     c.setAttribute('tabindex','-1'); c.focus({preventScroll:true});
   }
@@ -296,7 +446,7 @@ footer a.wa .cc{font-size:.7rem;font-weight:bold;letter-spacing:.04em}
     btn.classList.add('picked');
     Array.prototype.forEach.call(document.querySelectorAll('.opt'),function(b){b.disabled=true;});
     S.idx++;
-    if(rm){ showItem(); } else { setTimeout(showItem,170); }
+    if(rm){ nextItem(); } else { setTimeout(nextItem,170); }
   }
 
   function finishBlock(){
@@ -328,13 +478,14 @@ footer a.wa .cc{font-size:.7rem;font-weight:bold;letter-spacing:.04em}
     var d=new Date();
     return 'OQ-D'+level+'-'+String(d.getFullYear()).slice(2)+pad(d.getMonth()+1)+pad(d.getDate())+'-'+b;
   }
+  // The WhatsApp message is always the same English report, in both languages.
   function messageText(res){
     var lines=['Oqab English Placement Diagnostic'];
     lines.push('Name: '+(S.name||'Not given'));
     lines.push('Grade: '+(S.grade||'Not given'));
-    lines.push('Level: '+res.level+' - '+LEVEL_NAME[res.level]+' ('+LEVEL_GRADE[res.level]+')');
-    lines.push('Skills: '+SKILLS.map(function(k){return SKILL_LABEL[k].toLowerCase()+' '+res.skills[k].c+'/'+res.skills[k].t;}).join(', '));
-    lines.push('Date: '+res.date);
+    lines.push('Level: '+res.level+' - '+TX.en.levelName[res.level]+' ('+TX.en.levelGrade[res.level]+')');
+    lines.push('Skills: '+SKILLS.map(function(k){return TX.en.skillLabel[k].toLowerCase()+' '+res.skills[k].c+'/'+res.skills[k].t;}).join(', '));
+    lines.push('Date: '+res.dateEn);
     lines.push('Code: '+res.code);
     if(S.name===''&&S.grade===''&&S.phone==='') lines.push('(No student details were entered.)');
     return lines.join('\n');
@@ -342,7 +493,8 @@ footer a.wa .cc{font-size:.7rem;font-weight:bold;letter-spacing:.04em}
   function finish(){
     stopTimer();
     var level=S.level;
-    var res={level:level,skills:skillsSummary(),date:fmtDate(new Date()),
+    var now=new Date();
+    var res={level:level,skills:skillsSummary(),dateEn:fmtDateEn(now),dateAr:fmtDateAr(now),
       seconds:Math.round((Date.now()-S.startedAt)/1000)};
     res.code=makeCode(level);
     res.text=messageText(res);
@@ -353,82 +505,125 @@ footer a.wa .cc{font-size:.7rem;font-weight:bold;letter-spacing:.04em}
         phone:S.phone,level:level,skills:res.skills,code:res.code,blocks:S.blocks,answers:S.answers}));
       res.saved=true;
     }catch(e){ res.saved=false; }
+    RES=res;
     renderResult(res);
   }
-  function renderResult(res){
-    app.innerHTML='';
-    var c=el('div','card');
-    c.appendChild(el('span','pill','Result &middot; saved on this device'));
-    c.appendChild(el('h1',null,'Placement result'));
-    var big=el('div');
-    big.innerHTML='<p class="level-big">Level '+res.level+' &middot; '+LEVEL_NAME[res.level]+'</p>'+
-      '<p class="level-sub">'+LEVEL_GRADE[res.level]+'</p>';
-    c.appendChild(big);
-    c.appendChild(el('p',null,LEVEL_DESC[res.level]));
-
-    var trend='Started at Level '+START_LEVEL+'. ';
+  function fmtDateEn(d){var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return d.getDate()+' '+m[d.getMonth()]+' '+d.getFullYear();}
+  function fmtDateAr(d){var m=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    return d.getDate()+' '+m[d.getMonth()]+' '+d.getFullYear();}
+  function trendText(res){
+    var L=t();
+    var out=fmt(L.trendHead,{L:START_LEVEL});
     if(S.blocks.length>1){
       var last=S.blocks[S.blocks.length-1];
-      if(last.level>START_LEVEL) trend+='Moved up to Level '+last.level+'. ';
-      else if(last.level<START_LEVEL) trend+='Moved down to Level '+last.level+'. ';
-      else trend+='Stayed at Level '+last.level+'. ';
+      if(last.level>START_LEVEL) out+=fmt(L.trendUp,{L:last.level});
+      else if(last.level<START_LEVEL) out+=fmt(L.trendDown,{L:last.level});
+      else out+=fmt(L.trendSame,{L:last.level});
     }
     var mins=Math.max(1,Math.round(res.seconds/60));
-    trend+='Scored '+S.blocks[S.blocks.length-1].correct+' of '+PER_LEVEL+' on the last set, '+S.answers.length+' items in '+mins+(mins===1?' minute.':' minutes.');
-    c.appendChild(el('p','meta',trend));
+    out+=fmt(mins===1?L.trendScore1:L.trendScore,{C:S.blocks[S.blocks.length-1].correct,N:PER_LEVEL,T:S.answers.length,M:mins});
+    return out;
+  }
+  function renderResult(res){
+    VIEW='result';
+    var L=t();
+    app.innerHTML='';
+    var c=el('div','card');
+    c.appendChild(el('span','pill',L.pillResult));
+    c.appendChild(el('h1',null,L.h1Result));
+    var big=el('div');
+    big.innerHTML='<p class="level-big">'+fmt(L.levelBig,{L:res.level,NAME:L.levelName[res.level]})+'</p>'+
+      '<p class="level-sub">'+L.levelGrade[res.level]+'</p>';
+    c.appendChild(big);
+    c.appendChild(el('p',null,L.levelDesc[res.level]));
+    c.appendChild(el('p','meta',trendText(res)));
 
     var sk=el('div','skills');
     SKILLS.forEach(function(k){
       var d=res.skills[k], pct=d.t?Math.round(d.c*100/d.t):0;
       var row=el('div','sk');
-      row.innerHTML='<div class="row"><span>'+SKILL_LABEL[k]+'</span><span>'+d.c+' / '+d.t+'</span></div>'+
+      row.innerHTML='<div class="row"><span>'+L.skillLabel[k]+'</span><span dir="ltr">'+d.c+' / '+d.t+'</span></div>'+
         '<div class="track"><div class="fill" style="width:'+pct+'%"></div></div>';
       sk.appendChild(row);
     });
-    c.appendChild(el('h2',null,'Skill breakdown'));
+    c.appendChild(el('h2',null,L.skillsHead));
     c.appendChild(sk);
 
-    c.appendChild(el('h2',null,'Recommended starting point'));
-    c.appendChild(el('p',null,RECOMMEND[res.level]));
+    c.appendChild(el('h2',null,L.recHead));
+    c.appendChild(el('p',null,L.recommend[res.level]));
 
     var cb=el('div','codebox');
-    cb.innerHTML='<span>Quote this code to Mr. Ahmed Oqab</span><b>'+res.code+'</b>'+
-      '<span>'+(res.saved?'Saved on this device.':'This browser blocked saving. Copy the code above.')+'</span>';
+    cb.innerHTML='<span>'+L.codeLabel+'</span><b>'+res.code+'</b>'+
+      '<span>'+(res.saved?L.codeSaved:L.codeBlocked)+'</span>';
     c.appendChild(cb);
 
-    var wa=el('a','btn wa','Send the result on WhatsApp');
+    var wa=el('a','btn wa',L.waBtn);
     wa.href=res.wa; wa.target='_blank'; wa.rel='noopener';
     c.appendChild(wa);
-    c.appendChild(el('p','note','The result goes to Mr. Ahmed Oqab on WhatsApp so he can prepare the training plan. Nothing is sent unless you tap the button above.'));
+    c.appendChild(el('p','note',L.waNote));
 
     var det=el('details');
-    det.innerHTML='<summary>Message preview</summary><pre></pre>';
+    det.innerHTML='<summary>'+L.preview+'</summary><pre dir="ltr" lang="en"></pre>';
     det.querySelector('pre').textContent=res.text;
     c.appendChild(det);
 
-    var again=el('button','btn ghost small','Take it again');
-    again.type='button'; again.addEventListener('click',function(){ renderStart(); });
+    var again=el('button','btn ghost small',L.again);
+    again.type='button';
+    again.addEventListener('click',function(){
+      DRAFT={name:'',grade:'',phone:''}; stopTimer(); renderStart();
+    });
     c.appendChild(again);
     app.appendChild(c);
     window.scrollTo(0,0);
   }
 
-  // ---- boot ----
-  validate();
-  if(problems.length){
+  function renderError(){
+    VIEW='error';
+    var L=t();
     app.innerHTML='';
     var c=el('div','card');
-    c.appendChild(el('h1',null,'The diagnostic cannot start'));
-    c.appendChild(el('p',null,'The item bank did not pass its checks, so the test is paused until it is fixed.'));
+    c.appendChild(el('h1',null,L.errH1));
+    c.appendChild(el('p',null,L.errP));
     var d=el('div','err');
-    d.innerHTML='<b>Problems found</b><ul></ul>';
+    d.innerHTML='<b>'+L.errB+'</b><ul></ul>';
     var ul=d.querySelector('ul');
     problems.forEach(function(p){ul.appendChild(el('li',null,p));});
     c.appendChild(d);
     app.appendChild(c);
-    return;
   }
-  renderStart();
+
+  // ---- language ----
+  function renderCurrent(){
+    if(VIEW==='item'&&CUR&&S) renderItem();
+    else if(VIEW==='result'&&RES) renderResult(RES);
+    else if(VIEW==='error') renderError();
+    else renderStart();
+  }
+  function applyLang(lang,remember){
+    LANG=(lang==='en')?'en':'ar';
+    var html=document.documentElement;
+    html.setAttribute('lang',LANG);
+    html.setAttribute('dir',LANG==='ar'?'rtl':'ltr');
+    document.title=t().title;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-l]'),function(e){
+      e.hidden=(e.getAttribute('data-l')!==LANG);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.langtoggle button'),function(b){
+      b.setAttribute('aria-pressed',b.getAttribute('data-lang')===LANG?'true':'false');
+    });
+    if(remember){ try{localStorage.setItem(LANG_KEY,LANG);}catch(e){} }
+    renderCurrent();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.langtoggle button'),function(b){
+    b.addEventListener('click',function(){ applyLang(b.getAttribute('data-lang'),true); });
+  });
+
+  // ---- boot ----
+  validate();
+  if(problems.length){ VIEW='error'; applyLang(LANG,false); return; }
+  applyLang(LANG,false);
 })();
 </script>
 <script src="/shared/visits.js"></script>
