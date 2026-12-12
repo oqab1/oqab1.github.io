@@ -1,0 +1,164 @@
+/* One teacher sign-in for the whole site.
+   The page only ever shows or hides things; the real gate is firestore.rules,
+   which re-checks the teacher role on every read and write.
+
+   Public surface:
+     OQTeacher.ready()        -> Promise<state>
+     OQTeacher.state          -> {signedIn, isTeacher, email, uid, name}
+     OQTeacher.onChange(fn)   -> unsubscribe
+     OQTeacher.signIn(email, password)
+     OQTeacher.signOut()
+     OQTeacher.audit(action, target, detail)
+     OQTeacher.db()           -> Firestore instance
+*/
+(function () {
+  var VERSION = 'v1.0 - 12 Dec 2026';
+  var SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
+  var IDLE_MS = 60 * 60 * 1000;         // one hour of no activity ends teacher mode
+  var IDLE_KEY = 'oq_teacher_last_seen';
+
+  var state = { signedIn: false, isTeacher: false, email: '', uid: '', name: '', ready: false, error: '' };
+  var listeners = [];
+  var auth = null, db = null, mods = null;
+
+  function emit() {
+    listeners.forEach(function (fn) { try { fn(state); } catch (e) {} });
+    try { document.dispatchEvent(new CustomEvent('oq-teacher-state', { detail: state })); } catch (e) {}
+  }
+  function onChange(fn) {
+    listeners.push(fn);
+    if (state.ready) fn(state);
+    return function () { listeners = listeners.filter(function (f) { return f !== fn; }); };
+  }
+
+  function loadScript(src) {
+    return new Promise(function (res, rej) {
+      var s = document.createElement('script');
+      s.src = src; s.onload = res; s.onerror = function () { rej(new Error('Could not load ' + src)); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function ensureFirebase() {
+    if (mods) return Promise.resolve(mods);
+    var cfg = window.OQ_FIREBASE_CONFIG;
+    if (!cfg) return Promise.reject(new Error('Firebase config is missing on this page.'));
+    return Promise.all([
+      loadScript(SDK + 'firebase-app-compat.js'),
+      loadScript(SDK + 'firebase-auth-compat.js'),
+      loadScript(SDK + 'firebase-firestore-compat.js')
+    ]).then(function () {
+      var app = (firebase.apps && firebase.apps.length) ? firebase.app() : firebase.initializeApp(cfg);
+      auth = app.auth();
+      db = app.firestore();
+      mods = { app: app, auth: auth, db: db };
+      return mods;
+    });
+  }
+
+  function idleExpired() {
+    try {
+      var last = parseInt(localStorage.getItem(IDLE_KEY) || '0', 10);
+      return last > 0 && (Date.now() - last) > IDLE_MS;
+    } catch (e) { return false; }
+  }
+  function touch() { try { localStorage.setItem(IDLE_KEY, String(Date.now())); } catch (e) {} }
+
+  function refresh(user) {
+    if (!user) {
+      state = { signedIn: false, isTeacher: false, email: '', uid: '', name: '', ready: true, error: '' };
+      emit();
+      return Promise.resolve(state);
+    }
+    state.signedIn = true; state.email = user.email || ''; state.uid = user.uid;
+    return user.getIdTokenResult().then(function (tok) {
+      var claim = !!(tok && tok.claims && tok.claims.teacher === true);
+      if (claim) return { active: true, name: 'Teacher' };
+      return db.collection('teachers').doc(user.uid).get().then(function (d) {
+        var v = d.exists ? d.data() : null;
+        return { active: !!(v && v.active), name: (v && v.name) || '' };
+      }).catch(function () { return { active: false, name: '' }; });
+    }).then(function (res) {
+      state.isTeacher = !!res.active;
+      state.name = res.name || '';
+      state.ready = true;
+      if (!res.active) {
+        state.error = 'This account is not a teacher on this site.';
+        return auth.signOut().then(function () {
+          state.signedIn = false; state.isTeacher = false;
+          emit();
+          return state;
+        });
+      }
+      touch();
+      emit();
+      return state;
+    });
+  }
+
+  function ready() {
+    if (state.ready) return Promise.resolve(state);
+    return ensureFirebase().then(function () {
+      return auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+    }).then(function () {
+      return new Promise(function (res) {
+        var done = false;
+        auth.onAuthStateChanged(function (user) {
+          if (idleExpired() && user) {
+            auth.signOut();
+            return;
+          }
+          refresh(user).then(function (s) { if (!done) { done = true; res(s); } });
+        });
+      });
+    }).catch(function (e) {
+      state.ready = true; state.error = e.message || String(e); emit(); return state;
+    });
+  }
+
+  function signIn(email, password) {
+    state.error = '';
+    return ensureFirebase().then(function () {
+      return auth.signInWithEmailAndPassword(email, password);
+    }).then(function (cred) {
+      return refresh(cred.user);
+    }).then(function (s) {
+      if (!s.isTeacher) throw new Error('This account is not a teacher on this site.');
+      touch();
+      return s;
+    });
+  }
+
+  function signOut() {
+    return ensureFirebase().then(function () {
+      try { localStorage.removeItem(IDLE_KEY); } catch (e) {}
+      return auth.signOut();
+    }).then(function () {
+      state = { signedIn: false, isTeacher: false, email: '', uid: '', name: '', ready: true, error: '' };
+      emit();
+    });
+  }
+
+  function audit(action, target, detail) {
+    if (!state.isTeacher || !db) return Promise.resolve(false);
+    return db.collection('audit').add({
+      at: new Date().toISOString(), uid: state.uid, email: state.email,
+      action: String(action).slice(0, 40), target: String(target).slice(0, 200), detail: String(detail || '').slice(0, 500)
+    }).then(function () { return true; }).catch(function () { return false; });
+  }
+
+  // activity keeps teacher mode alive; an idle tab signs itself out
+  ['click', 'keydown', 'touchstart'].forEach(function (ev) {
+    document.addEventListener(ev, function () { if (state.isTeacher) touch(); }, { passive: true });
+  });
+  setInterval(function () {
+    if (state.isTeacher && idleExpired()) signOut();
+  }, 60 * 1000);
+
+  window.OQTeacher = {
+    ready: ready, onChange: onChange, signIn: signIn, signOut: signOut, audit: audit,
+    get state() { return state; },
+    db: function () { return db; },
+    VERSION: VERSION
+  };
+})();

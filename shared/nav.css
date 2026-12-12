@@ -57,3 +57,24 @@ html[dir='rtl'] .oqnav a[aria-current='page']{box-shadow:inset -3px 0 0 #1f6b4f}
 }
 /* the account strip is hidden whenever the header chip already shows the state */
 #oq-account-strip[hidden]{display:none!important}
+
+/* ---- teacher chip and sign-in modal ---- */
+.oqteacher-chip{order:-1}
+.oqteacher-chip.on{background:#0b2545;color:#fff;border-color:#0b2545}
+.oqteacher-out{order:-1}
+.oqteacher-out[hidden]{display:none!important}
+.oqteacher-modal{position:fixed;inset:0;z-index:200;background:rgba(11,37,69,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+.oqteacher-modal[hidden]{display:none}
+.oqteacher-box{background:#fff;color:#12263f;border-radius:14px;padding:20px;max-width:380px;width:100%;box-shadow:0 18px 50px rgba(11,37,69,.35);font-family:inherit}
+.oqteacher-box h2{margin:0 0 6px;font-size:1.25rem}
+.oqteacher-lead{margin:0 0 12px;font-size:.92rem;line-height:1.45;color:#41556f}
+.oqteacher-box label{display:block;font-weight:600;font-size:.9rem;margin:10px 0 4px}
+.oqteacher-box input{width:100%;min-height:44px;padding:.6rem .7rem;border:1.5px solid #c3cfdd;border-radius:9px;font-size:1rem;box-sizing:border-box}
+.oqteacher-err{min-height:1.2em;margin:8px 0 0;color:#a63512;font-size:.88rem}
+.oqteacher-row{display:flex;gap:10px;margin-top:12px}
+.oqteacher-row button{flex:1;min-height:44px;border-radius:9px;font-size:1rem;font-weight:600;cursor:pointer}
+.oqteacher-go{background:#0b2545;color:#fff;border:0}
+.oqteacher-go[disabled]{opacity:.6}
+.oqteacher-cancel{background:#eef2f7;color:#12263f;border:1.5px solid #c3cfdd}
+html.oq-teacher-mode body{--oq-teacher-on:1}
+@media(max-width:520px){.oqteacher-chip,.oqteacher-out{font-size:.82rem;padding:.35rem .5rem}}

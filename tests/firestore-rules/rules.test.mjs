@@ -64,7 +64,10 @@ const cases = [
   ['student writes progress with an extra summary field', () => assertFails(setDoc(doc(db.alice, 'progress', 'alice', 'sections', 'vocabulary'), { ...progressDoc(1), summary: { masteryPct: 10, itemsDone: 1, lastActivityAt: null, extra: 1 } }))],
   ['student cannot write another student progress', () => assertFails(setDoc(doc(db.bob, 'progress', 'alice', 'sections', 'map'), progressDoc(999)))],
   ['teacher reads a student in own class', () => assertSucceeds(getDoc(doc(db.t1, 'users', 'alice')))],
-  ['teacher cannot read a student in another class', () => assertFails(getDoc(doc(db.t1, 'users', 'bob')))],
+  // The accounts admin lists every registered student, so a teacher reads any user
+  // doc. Student *progress* stays class-scoped, which the next case checks.
+  ['teacher reads a student outside their class (accounts admin roster)', () => assertSucceeds(getDoc(doc(db.t1, 'users', 'bob')))],
+  ['teacher cannot read progress of a student outside their class', () => assertFails(getDoc(doc(db.t1, 'progress', 'bob', 'sections', 'map')))],
   ['teacher cannot write student progress', () => assertFails(setDoc(doc(db.t1, 'progress', 'alice', 'sections', 'map'), progressDoc(5)))],
   ['student reads class doc', () => assertSucceeds(getDoc(doc(db.alice, 'classes', 'c1')))],
   ['student cannot create a class', () => assertFails(setDoc(doc(db.alice, 'classes', 'c9'), { label: 'x', teacherUid: 'alice', active: true }))],

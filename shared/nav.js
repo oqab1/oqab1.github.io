@@ -161,6 +161,94 @@
   document.addEventListener('oq-account-ready', checkState);
   document.addEventListener('oq-account-state', checkState);
 
+
+  // ---- one teacher sign-in for the whole site ----
+  // The chip only shows or hides things. firestore.rules decides what a teacher
+  // may actually read or write, so hiding it is not the security boundary.
+  if (!document.querySelector('#tbtn, [data-oqteacher]')) {
+    var tchip = document.createElement('button');
+    tchip.type = 'button';
+    tchip.className = 'oqnav-chip oqteacher-chip';
+    tchip.id = 'oqteacher-chip';
+    tchip.setAttribute('data-oqteacher', '');
+    tchip.textContent = 'Teacher';
+    var tout = document.createElement('button');
+    tout.type = 'button';
+    tout.className = 'oqnav-chip oqteacher-out';
+    tout.id = 'oqteacher-out';
+    tout.textContent = 'Sign out';
+    tout.hidden = true;
+
+    var tmodal = document.createElement('div');
+    tmodal.className = 'oqteacher-modal';
+    tmodal.id = 'oqteacher-modal';
+    tmodal.setAttribute('role', 'dialog');
+    tmodal.setAttribute('aria-modal', 'true');
+    tmodal.setAttribute('aria-label', 'Teacher sign-in');
+    tmodal.hidden = true;
+    tmodal.innerHTML =
+      '<div class="oqteacher-box">' +
+      '<h2>Teacher sign-in</h2>' +
+      '<p class="oqteacher-lead">Sign in once. Teacher tools then appear in every section on this device.</p>' +
+      '<label>Teacher email<input id="oqteacher-email" type="email" autocomplete="username" inputmode="email"></label>' +
+      '<label>Password<input id="oqteacher-pass" type="password" autocomplete="current-password"></label>' +
+      '<p class="oqteacher-err" id="oqteacher-err" role="alert"></p>' +
+      '<div class="oqteacher-row"><button type="button" class="oqteacher-go" id="oqteacher-go">Sign in</button>' +
+      '<button type="button" class="oqteacher-cancel" id="oqteacher-cancel">Cancel</button></div>' +
+      '</div>';
+
+    function place(el) {
+      if (host) host.appendChild(el); else document.body.appendChild(el);
+    }
+    place(tchip); place(tout);
+    document.body.appendChild(tmodal);
+
+    function showTeacher(st) {
+      tchip.textContent = st.isTeacher ? 'Teacher tools' : 'Teacher';
+      tchip.classList.toggle('on', !!st.isTeacher);
+      tout.hidden = !st.isTeacher;
+      document.documentElement.classList.toggle('oq-teacher-mode', !!st.isTeacher);
+    }
+    function openTeacher() {
+      if (window.OQTeacher && OQTeacher.state.isTeacher) { location.href = '/teacher/'; return; }
+      var e = document.getElementById('oqteacher-err');
+      if (e) e.textContent = '';
+      tmodal.hidden = false;
+      var f = document.getElementById('oqteacher-email');
+      if (f) f.focus();
+    }
+    function closeTeacher() { tmodal.hidden = true; }
+    tchip.addEventListener('click', openTeacher);
+    tout.addEventListener('click', function () {
+      if (window.OQTeacher) OQTeacher.signOut().then(function () { tmodal.hidden = true; });
+    });
+    document.getElementById('oqteacher-cancel').addEventListener('click', closeTeacher);
+    tmodal.addEventListener('click', function (e) { if (e.target === tmodal) closeTeacher(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !tmodal.hidden) closeTeacher(); });
+    document.getElementById('oqteacher-go').addEventListener('click', function () {
+      var email = (document.getElementById('oqteacher-email').value || '').trim();
+      var pass = document.getElementById('oqteacher-pass').value || '';
+      var err = document.getElementById('oqteacher-err');
+      var go = document.getElementById('oqteacher-go');
+      if (!email || !pass) { err.textContent = 'Type the teacher email and password.'; return; }
+      go.disabled = true; err.textContent = 'Signing in…';
+      OQTeacher.signIn(email, pass).then(function (st) {
+        go.disabled = false;
+        if (st.isTeacher) { closeTeacher(); document.getElementById('oqteacher-pass').value = ''; }
+        else err.textContent = 'This account is not a teacher on this site.';
+      }).catch(function (e2) {
+        go.disabled = false;
+        var m = (e2 && e2.code) || '';
+        if (m.indexOf('auth/wrong-password') > -1 || m.indexOf('auth/invalid-credential') > -1) err.textContent = 'That email and password did not match.';
+        else if (m.indexOf('auth/too-many-requests') > -1) err.textContent = 'Too many attempts. Wait a few minutes and try again.';
+        else if (m.indexOf('auth/network-request-failed') > -1) err.textContent = 'No connection. Check the network and try again.';
+        else err.textContent = e2.message || 'Could not sign in.';
+      });
+    });
+    showTeacher({ isTeacher: false });
+    if (window.OQTeacher) OQTeacher.onChange(showTeacher);
+  }
+
   nav.addEventListener('click', function (e) {
     var a = e.target.closest ? e.target.closest('a') : null;
     if (a) close();
