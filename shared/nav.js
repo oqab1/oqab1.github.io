@@ -208,6 +208,8 @@
       tchip.classList.toggle('on', !!st.isTeacher);
       tout.hidden = !st.isTeacher;
       document.documentElement.classList.toggle('oq-teacher-mode', !!st.isTeacher);
+      // a teacher is not a student: hide the student sign-in chip while teacher mode is on
+      try { chip.hidden = !!st.isTeacher; } catch (e) {}
     }
     function openTeacher() {
       if (window.OQTeacher && OQTeacher.state.isTeacher) { location.href = '/teacher/'; return; }

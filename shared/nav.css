@@ -78,3 +78,5 @@ html[dir='rtl'] .oqnav a[aria-current='page']{box-shadow:inset -3px 0 0 #1f6b4f}
 .oqteacher-cancel{background:#eef2f7;color:#12263f;border:1.5px solid #c3cfdd}
 html.oq-teacher-mode body{--oq-teacher-on:1}
 @media(max-width:520px){.oqteacher-chip,.oqteacher-out{font-size:.82rem;padding:.35rem .5rem}}
+
+.oqnav-chip[hidden]{display:none!important}
