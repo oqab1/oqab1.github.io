@@ -51,6 +51,11 @@
       var app = (firebase.apps && firebase.apps.length) ? firebase.app() : firebase.initializeApp(cfg);
       auth = app.auth();
       db = app.firestore();
+      // local testing only: ?emu=1 points the page at the Firebase emulators
+      if (/[?&]emu=1/.test(location.search) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+        auth.useEmulator('http://127.0.0.1:9095', { disableWarnings: true });
+        db.useEmulator('127.0.0.1', 8085);
+      }
       mods = { app: app, auth: auth, db: db };
       return mods;
     });

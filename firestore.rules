@@ -170,6 +170,24 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // ---- PIN reset requests ----
+    // A teacher asks for a new PIN from the console. The request waits here with
+    // status pending until an admin script with a service account applies it to
+    // Firebase Auth and marks it applied. Only a teacher can read or write these.
+    match /pinResets/{uid} {
+      allow read: if isTeacher();
+      allow create, update: if isTeacher()
+        && request.resource.data.keys().hasOnly(['status', 'pin', 'requestedAt', 'requestedBy', 'appliedAt'])
+        && request.resource.data.status in ['pending', 'applied']
+        && request.resource.data.pin is string
+        && request.resource.data.pin.size() == 6
+        && request.resource.data.pin.matches('^[0-9]{6}$')
+        && request.resource.data.requestedAt is string
+        && request.resource.data.requestedBy == request.auth.uid
+        && request.resource.data.appliedAt is string;
+      allow delete: if isTeacher();
+    }
+
     // ---- everything else ----
     match /{document=**} {
       allow read, write: if false;

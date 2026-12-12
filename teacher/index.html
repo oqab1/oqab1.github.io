@@ -88,6 +88,15 @@ td.code{font-weight:700}
   </div>
 </main>
 
+<div class="oqteacher-modal" id="pinmodal" hidden role="dialog" aria-modal="true" aria-label="New PIN">
+  <div class="oqteacher-box">
+    <h2>New PIN</h2>
+    <p class="oqteacher-lead" id="pinwho"></p>
+    <p style="font-size:2.1rem;letter-spacing:.35rem;font-weight:700;text-align:center;margin:10px 0" id="pinval"></p>
+    <p class="muted">Write it down now. It is shown once. The account shows "Reset pending" until the admin script applies it, and the old PIN keeps working until then.</p>
+    <div class="oqteacher-row"><button type="button" class="oqteacher-go" id="pincopy">Copy</button><button type="button" class="oqteacher-cancel" id="pindone">Done</button></div>
+  </div>
+</div>
 <script src="/shared/firebase-config.js"></script>
 <script src="/shared/teacher.js"></script>
 <script src="/shared/footer.js"></script>
@@ -97,6 +106,7 @@ td.code{font-weight:700}
   var $ = function (s) { return document.querySelector(s); };
   var students = [];
   var classes = {};
+  var resets = {};
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -134,6 +144,10 @@ td.code{font-weight:700}
     $('#smsg').textContent = 'Loading…';
     db.collection('classes').get().then(function (cs) {
       cs.forEach(function (d) { classes[d.id] = d.data(); });
+      return db.collection('pinResets').get();
+    }).then(function (rs) {
+      resets = {};
+      rs.forEach(function (d) { resets[d.id] = d.data() || {}; });
       return db.collection('users').get();
     }).then(function (snap) {
       students = [];
@@ -169,9 +183,11 @@ td.code{font-weight:700}
         '<td>' + esc(s.name || '—') + '</td>' +
         '<td>' + esc(cls) + '</td>' +
         '<td>' + esc(seen) + '</td>' +
-        '<td>' + (s.disabled ? '<span class="tag off">Disabled</span>' : '<span class="tag">Active</span>') + '</td>' +
+        '<td>' + (s.disabled ? '<span class="tag off">Disabled</span>' : '<span class="tag">Active</span>') +
+          (resets[s.uid] && resets[s.uid].status === 'pending' ? ' <span class="tag off">Reset pending</span>' : '') + '</td>' +
         '<td><div class="row">' +
         '<button class="btn" data-act="' + (s.disabled ? 'enable' : 'disable') + '" data-uid="' + esc(s.uid) + '">' + (s.disabled ? 'Enable' : 'Disable') + '</button>' +
+        '<button class="btn" data-act="reset" data-uid="' + esc(s.uid) + '">Reset PIN</button>' +
         '<button class="btn danger" data-act="delete" data-uid="' + esc(s.uid) + '">Delete</button>' +
         '</div></td></tr>';
     }).join('') || '<tr><td colspan="6" class="muted">No students match.</td></tr>';
@@ -201,6 +217,19 @@ td.code{font-weight:700}
         return OQTeacher.audit(on ? 'disable' : 'enable', 'users/' + uid, (s.code || s.name) + (on ? ' disabled' : ' enabled'));
       }).then(function () { loadStudents(); loadAudit(); }).catch(function (err) {
         alert('Could not change the account: ' + (err.message || err));
+      });
+      return;
+    }
+    if (act === 'reset') {
+      if (!confirm('Create a new PIN for ' + (s.code || s.name) + '? You will see it once, and it takes effect after the admin script runs.')) return;
+      var pin = String(Math.floor(100000 + Math.random() * 900000));
+      db.collection('pinResets').doc(uid).set({
+        status: 'pending', pin: pin, requestedAt: new Date().toISOString(),
+        requestedBy: OQTeacher.state.uid, appliedAt: ''
+      }).then(function () {
+        return OQTeacher.audit('pin-reset', 'users/' + uid, 'new PIN requested for ' + (s.code || s.name));
+      }).then(function () { showPin(s, pin); loadStudents(); loadAudit(); }).catch(function (err) {
+        alert('Could not create the PIN: ' + (err.message || err));
       });
       return;
     }
@@ -260,6 +289,17 @@ td.code{font-weight:700}
         '<div style="margin-left:24px"><b>' + Object.keys(classes).length + '</b><br><span class="muted">classes</span></div></div>';
     }).catch(function () {});
   }
+
+  function showPin(s, pin) {
+    $('#pinwho').textContent = 'For ' + (s.code || s.name) + (s.name ? ' (' + s.name + ')' : '') + '.';
+    $('#pinval').textContent = pin;
+    $('#pinmodal').hidden = false;
+  }
+  $('#pindone').addEventListener('click', function () { $('#pinmodal').hidden = true; $('#pinval').textContent = ''; });
+  $('#pincopy').addEventListener('click', function () {
+    var t = $('#pinval').textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { $('#pincopy').textContent = 'Copied'; setTimeout(function () { $('#pincopy').textContent = 'Copy'; }, 1500); });
+  });
 
   OQTeacher.ready();
 })();

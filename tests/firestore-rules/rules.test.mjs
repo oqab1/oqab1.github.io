@@ -100,6 +100,13 @@ const cases = [
   ['student cannot read the audit log', () => assertFails(getDocs(collection(db.alice, 'audit')))],
   ['nobody can edit an audit entry', () => assertFails(updateDoc(doc(db.listed, 'audit', 'e1'), { detail: 'rewritten' }))],
   ['nobody can delete an audit entry', () => assertFails(deleteDoc(doc(db.listed, 'audit', 'e1')))],
+  // ---- PIN reset requests ----
+  ['teacher files a PIN reset request', () => assertSucceeds(setDoc(doc(db.listed, 'pinResets', 'alice'), { status: 'pending', pin: '482913', requestedAt: '2026-12-12T12:00:00.000Z', requestedBy: 'allowlisted', appliedAt: '' }))],
+  ['a PIN reset must be six digits', () => assertFails(setDoc(doc(db.listed, 'pinResets', 'bob'), { status: 'pending', pin: '12345', requestedAt: '2026-12-12T12:00:00.000Z', requestedBy: 'allowlisted', appliedAt: '' }))],
+  ['a teacher cannot file a reset as another teacher', () => assertFails(setDoc(doc(db.t1, 'pinResets', 'alice'), { status: 'pending', pin: '482913', requestedAt: '2026-12-12T12:00:00.000Z', requestedBy: 'allowlisted', appliedAt: '' }))],
+  ['student cannot read a PIN reset', () => assertFails(getDoc(doc(db.alice, 'pinResets', 'alice')))],
+  ['student cannot file a PIN reset', () => assertFails(setDoc(doc(db.alice, 'pinResets', 'alice'), { status: 'pending', pin: '482913', requestedAt: '2026-12-12T12:00:00.000Z', requestedBy: 'alice', appliedAt: '' }))],
+  ['teacher reads PIN resets', () => assertSucceeds(getDocs(collection(db.listed, 'pinResets')))],
   ['any read of another collection is denied', () => assertFails(getDoc(doc(db.alice, 'secrets', 'x')))],
   ['any write to another collection is denied', () => assertFails(setDoc(doc(db.alice, 'notes', 'x'), { a: 1 }))],
 ];
