@@ -354,3 +354,15 @@ html.dark .chip.ok{background:#1d4a34;color:#d6f5e3}
 html.dark .chip.warn{background:#4a3c18;color:#f7e7bd}
 html.dark .chip.bad{background:#4a2620;color:#f8d9cf}
 html.dark .chip.new{background:#33305a;color:#dcd9f7}
+
+/* ---- contrast pass: dark surfaces ---- */
+html.dark body{color:#e9e9f0}
+html.dark .card p,html.dark .card li{color:#e9e9f0}
+html.dark .card p.muted,html.dark .card .muted{color:#b9bfd0}
+html.dark a.btn,html.dark a.btn.ghost,html.dark .btn{color:#e6ecf8}
+html.dark .disc-short,html.dark .qbar{color:#c3c9d8}
+
+/* contrast pass 2: every text element inside the page body follows the dark surface */
+html.dark main p,html.dark main li,html.dark main h1,html.dark main h2,html.dark main h3,html.dark main h4,
+html.dark main small,html.dark main dt,html.dark main dd,html.dark main figcaption{color:#e9e9f0}
+html.dark main .muted,html.dark main .disc-short,html.dark main .qbar,html.dark main .small{color:#b9bfd0}

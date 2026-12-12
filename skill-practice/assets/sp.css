@@ -111,3 +111,14 @@ body.focus .hbar{display:block}
 .passbox.closed .passtext{display:none}
 .passbox.closed .passbar{border-bottom:0;border-radius:.7rem}
 .keepgoing{background:#fff9e8;border-left:5px solid var(--gold);border-radius:.4rem;padding:.6rem .8rem;margin:.75rem 0 .25rem;font-size:1rem;line-height:1.55;color:#3c372f}
+
+/* ---- contrast pass: dark surfaces ---- */
+html.dark body{color:#e9e9f0}
+html.dark .card,html.dark .panel{background:#232738;color:#e9e9f0}
+html.dark .card p,html.dark .card li,html.dark .card span{color:#e9e9f0}
+html.dark .small,html.dark .muted,html.dark .card .muted{color:#c3c9d8}
+
+/* contrast pass 2: every text element inside the page body follows the dark surface */
+html.dark main p,html.dark main li,html.dark main h1,html.dark main h2,html.dark main h3,html.dark main h4,
+html.dark main small,html.dark main span:not([class]){color:#e9e9f0}
+html.dark main .muted,html.dark main .disc-short,html.dark main .small{color:#b9bfd0}
