@@ -207,7 +207,7 @@
       note: 'Signing in is optional. Progress stays on this device, and an account syncs it to other devices.'
     }
   };
-  var lang = get(LANG_KEY, 'ar') === 'en' ? 'en' : 'ar';
+  var lang = get(LANG_KEY, 'en') === 'ar' ? 'ar' : 'en';
   M.lang = function (l) { if (l === 'ar' || l === 'en') { lang = l; set(LANG_KEY, l); } return lang; };
   M.t = function (k) { return (T[lang] && T[lang][k]) || (T.en[k] || k); };
 
