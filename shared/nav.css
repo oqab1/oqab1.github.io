@@ -107,6 +107,6 @@ header.hero{position:relative}
 header.hero .oqbrand{position:absolute;top:.55rem;inset-inline-start:.55rem;z-index:60;background:#f6f2ea!important;color:#0b2545!important}
 header.hero .oqbrand .oqbrand-word{color:#0b2545!important}
 header.hero .oqbrand .oqbrand-e{color:#a8801f!important}
-header.hero .oqnav-btn.in{position:absolute;top:.55rem;inset-inline-end:.55rem;margin:0;z-index:60}
+header.hero .oqnav-btn.in{position:absolute;top:.55rem;inset-inline-start:auto;inset-inline-end:.55rem;left:auto;right:.55rem;margin:0;z-index:60}
 header.hero{padding-top:3.4rem}
 @media(max-width:520px){header.hero{padding-top:3.2rem}header.hero .oqbrand{max-width:calc(100% - 4.4rem)}header.hero .oqbrand-word{font-size:.9rem}}
