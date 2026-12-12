@@ -99,6 +99,7 @@
   var host = document.querySelector('header.top') || document.querySelector('header.mt-top') || document.querySelector('header.hero') || document.querySelector('header');
   if (host) { btn.className = 'oqnav-btn in'; host.insertBefore(btn, host.firstChild); }
   else { document.body.appendChild(btn); }
+  var noChip = document.documentElement.hasAttribute('data-no-chip');
   var chip = document.createElement('a');
   chip.className = 'oqnav-chip';
   chip.href = '/account/';
@@ -109,7 +110,7 @@
   paintChip(ST);
   document.body.appendChild(ov);
   document.body.appendChild(nav);
-  if (host) host.appendChild(chip); else document.body.appendChild(chip);
+  if (!noChip) { if (host) host.appendChild(chip); else document.body.appendChild(chip); }
 
   var closeBtn = nav.querySelector('.oqnav-close');
   var lastFocus = null;
@@ -154,7 +155,7 @@
     var st = accountState();
     var sig = st.signedIn + ':' + st.code;
     if (sig === lastSig) return;
-    lastSig = sig; paintSignin(st); paintChip(st);
+    lastSig = sig; paintSignin(st); if (!noChip) paintChip(st);
   }
   setInterval(checkState, 1500);
   document.addEventListener('oq-account-ready', checkState);
