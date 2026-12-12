@@ -158,7 +158,37 @@
   /* Skill Practice reuses the MAP Training profile store, so it syncs through
      the same document instead of writing a duplicate copy on every save. */
   ADAPTERS.skillPractice = { alias: 'map' };
-  M.sections = ['map', 'skillPractice', 'vocabulary', 'grammar'];
+  ADAPTERS.diagnostic = {
+    key: 'oqab-diag-*', doc: 'diagnostic', label: { ar: 'اختبار تحديد المستوى', en: 'Placement diagnostic' },
+    read: function () {
+      var out = {}, i, k;
+      try {
+        for (i = 0; i < localStorage.length; i++) {
+          k = localStorage.key(i);
+          if (k && k.indexOf('oqab-diag') === 0) out[k] = readJSON(k, null);
+        }
+      } catch (e) {}
+      return Object.keys(out).length ? out : null;
+    },
+    write: function (data) {
+      if (!data || typeof data !== 'object') return;
+      Object.keys(data).forEach(function (k) {
+        if (k.indexOf('oqab-diag') !== 0 || data[k] == null) return;
+        set(k, JSON.stringify(data[k]));
+      });
+    },
+    summary: function (d) {
+      var last = null, items = 0;
+      Object.keys(d || {}).forEach(function (k) {
+        var v = d[k] || {};
+        last = laterISO(last, v.when || v.at || null);
+        if (typeof v.items === 'number') items = Math.max(items, v.items);
+        if (typeof v.answered === 'number') items = Math.max(items, v.answered);
+      });
+      return { masteryPct: 0, itemsDone: items, lastActivityAt: last };
+    }
+  };
+  M.sections = ['map', 'skillPractice', 'vocabulary', 'grammar', 'diagnostic'];
   M.adapter = function (name) {
     var a = ADAPTERS[name];
     return a && a.alias ? ADAPTERS[a.alias] : a;
@@ -239,7 +269,7 @@
       state.queued = true; state.lastResult = 'pending'; renderStrip();
     });
   }
-  function sectionNames() { return ['map', 'vocabulary', 'grammar']; }
+  function sectionNames() { return ['map', 'vocabulary', 'grammar', 'diagnostic']; }
   function flush(force) {
     if (!state.user || !state.backend || state.flushing) return Promise.resolve();
     var now = Date.now();
@@ -295,7 +325,7 @@
   /* ---------------- sign-in merge ---------------- */
   function readAllSections(uid) {
     return state.backend.getSections(uid).then(function (docs) {
-      var merged = {}, changed = false, names = ['map', 'vocabulary', 'grammar'];
+      var merged = {}, changed = false, names = ['map', 'vocabulary', 'grammar', 'diagnostic'];
       names.forEach(function (name) {
         var a = M.adapter(name); if (!a) return;
         var local = a.read();

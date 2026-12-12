@@ -59,6 +59,7 @@ const cases = [
   ['student cannot change own code', () => assertFails(updateDoc(doc(db.alice, 'users', 'alice'), { code: 'zz-999' }))],
   ['student cannot delete own user doc', () => assertFails(deleteDoc(doc(db.alice, 'users', 'alice')))],
   ['student writes own progress', () => assertSucceeds(setDoc(doc(db.alice, 'progress', 'alice', 'sections', 'map'), progressDoc(120)))],
+  ['student writes the diagnostic section', () => assertSucceeds(setDoc(doc(db.alice, 'progress', 'alice', 'sections', 'diagnostic'), progressDoc(3)))],
   ['student writes an unknown section', () => assertFails(setDoc(doc(db.alice, 'progress', 'alice', 'sections', 'secret'), progressDoc(120)))],
   ['student writes masteryPct over 100', () => assertFails(setDoc(doc(db.alice, 'progress', 'alice', 'sections', 'grammar'), { ...progressDoc(1), summary: { masteryPct: 101, itemsDone: 1, lastActivityAt: null } }))],
   ['student writes progress with an extra summary field', () => assertFails(setDoc(doc(db.alice, 'progress', 'alice', 'sections', 'vocabulary'), { ...progressDoc(1), summary: { masteryPct: 10, itemsDone: 1, lastActivityAt: null, extra: 1 } }))],

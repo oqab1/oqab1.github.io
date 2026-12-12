@@ -44,7 +44,7 @@ service cloud.firestore {
         get(/databases/$(database)/documents/classes/$(userDoc(uid).classId)).data.teacherUid == request.auth.uid;
     }
     function knownSection(section) {
-      return section in ['vocabulary', 'map', 'skillPractice', 'grammar'];
+      return section in ['vocabulary', 'map', 'skillPractice', 'grammar', 'diagnostic'];
     }
     function validCode(code) {
       return code is string && code.size() >= 3 && code.size() <= 16 && code.matches('^[a-z0-9-]+$');

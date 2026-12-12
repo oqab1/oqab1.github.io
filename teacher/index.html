@@ -72,6 +72,7 @@ td.code{font-weight:700}
     <div class="tabs" role="tablist">
       <button class="btn" role="tab" data-tab="students" aria-selected="true">Students</button>
       <button class="btn" role="tab" data-tab="audit" aria-selected="false">Audit log</button>
+      <button class="btn" role="tab" data-tab="results" aria-selected="false">Results</button>
       <button class="btn" role="tab" data-tab="site" aria-selected="false">Site</button>
     </div>
 
@@ -90,6 +91,14 @@ td.code{font-weight:700}
       <h2>Audit log</h2>
       <p class="muted">Every teacher action that changes something writes a line here. Nobody can edit or delete a line, including a teacher.</p>
       <div style="overflow-x:auto"><table id="atable"><thead><tr><th>When</th><th>Teacher</th><th>Action</th><th>Target</th><th>Detail</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section class="card" id="tab-results" hidden>
+      <h2>Progress by student</h2>
+      <p class="muted">Read from each student's saved progress, the same data their own device shows. Only students in your classes appear here.</p>
+      <div class="row" style="margin:0 0 12px"><button class="btn" id="rreload">Refresh results</button></div>
+      <p class="muted" id="rmsg"></p>
+      <div style="overflow-x:auto"><table id="rtable"><thead><tr><th>Student</th><th>MAP</th><th>Skill Practice</th><th>Grammar</th><th>Vocabulary</th><th>Diagnostic</th><th>Last activity</th></tr></thead><tbody></tbody></table></div>
     </section>
 
     <section class="card" id="tab-site" hidden>
@@ -145,8 +154,9 @@ td.code{font-weight:700}
   document.querySelectorAll('[data-tab]').forEach(function (b) {
     b.addEventListener('click', function () {
       document.querySelectorAll('[data-tab]').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
-      ['students', 'audit', 'site'].forEach(function (t) {
+      ['students', 'audit', 'results', 'site'].forEach(function (t) {
         document.getElementById('tab-' + t).hidden = (t !== b.getAttribute('data-tab'));
+        if (t === 'results' && b.getAttribute('data-tab') === 'results') loadResults();
       });
     });
   });
@@ -289,6 +299,71 @@ td.code{font-weight:700}
       $('#atable').querySelector('tbody').innerHTML = '<tr><td colspan="5" class="muted">Could not load the log.</td></tr>';
     });
   }
+
+  var myClasses = [];
+  function loadResults() {
+    var db = OQTeacher.db();
+    if (!db) return;
+    var msg = document.getElementById('rmsg');
+    msg.textContent = 'Loading…';
+    var me = OQTeacher.state.uid;
+    db.collection('classes').where('teacherUid', '==', me).get().then(function (cs) {
+      myClasses = cs.docs.map(function (d) { return d.id; });
+      if (!myClasses.length) { msg.textContent = 'No class is assigned to this teacher account yet, so there is nothing to show.'; return; }
+      var mine = students.filter(function (s) { return myClasses.indexOf(s.classId) > -1; });
+      if (!mine.length) { msg.textContent = 'No students are in your classes yet.'; return; }
+      msg.textContent = '';
+      var rows = [];
+      var chain = Promise.resolve();
+      mine.forEach(function (st) {
+        chain = chain.then(function () {
+          return db.collection('progress').doc(st.uid).collection('sections').get().then(function (snap) {
+            var by = {};
+            snap.forEach(function (d) { by[d.id] = d.data() || {}; });
+            rows.push({ st: st, by: by });
+          }).catch(function () { rows.push({ st: st, by: {} }); });
+        });
+      });
+      return chain.then(function () { drawResults(rows); });
+    }).catch(function (e) {
+      msg.textContent = 'Could not load results: ' + (e.message || e);
+    });
+  }
+
+  function pct(sum) {
+    if (!sum || typeof sum.masteryPct !== 'number') return '—';
+    return sum.masteryPct + '%';
+  }
+  function items(sum) {
+    if (!sum || typeof sum.itemsDone !== 'number') return '';
+    return ' (' + sum.itemsDone + ')';
+  }
+  function drawResults(rows) {
+    var tb = document.querySelector('#rtable tbody');
+    tb.innerHTML = rows.map(function (r) {
+      var b = r.by;
+      var last = null;
+      ['map', 'grammar', 'vocabulary', 'diagnostic'].forEach(function (k) {
+        var s = (b[k] || {}).summary || {};
+        if (s.lastActivityAt && (!last || s.lastActivityAt > last)) last = s.lastActivityAt;
+      });
+      function cell(k) {
+        var s = (b[k] || {}).summary;
+        if (!s) return '<td class="muted">—</td>';
+        return '<td>' + pct(s) + '<span class="muted">' + items(s) + '</span></td>';
+      }
+      return '<tr>' +
+        '<td data-l="Student"><b>' + esc(r.st.code || '—') + '</b> <span class="muted">' + esc(r.st.name || '') + '</span></td>' +
+        cell('map').replace('<td>', '<td data-l="MAP">') +
+        cell('map').replace('<td>', '<td data-l="Skill Practice">') +
+        cell('grammar').replace('<td>', '<td data-l="Grammar">') +
+        cell('vocabulary').replace('<td>', '<td data-l="Vocabulary">') +
+        cell('diagnostic').replace('<td>', '<td data-l="Diagnostic">') +
+        '<td data-l="Last activity">' + esc(last ? String(last).slice(0, 10) : '—') + '</td>' +
+        '</tr>';
+    }).join('') || '<tr><td colspan="7" class="muted">Nothing to show yet.</td></tr>';
+  }
+  document.getElementById('rreload').addEventListener('click', loadResults);
 
   function loadStats() {
     var db = OQTeacher.db();
