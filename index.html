@@ -223,7 +223,6 @@ footer .mapfoot a:hover{background:#ddd6fb}
     <a class='what' href='/map-training/what-is-map/' aria-label='What is MAP? - ma huwa ikhtibar MAP'><svg viewBox='0 0 24 24' width='18' height='18' aria-hidden='true' focusable='false'><path fill='currentColor' d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm.1 15.5a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm1.7-5.3c-.9.7-1.2 1-1.2 1.8v.4h-1.8v-.5c0-1.3.5-1.9 1.6-2.7.9-.6 1.2-.9 1.2-1.6 0-.8-.6-1.3-1.5-1.3s-1.5.5-1.7 1.4H8.5c.2-1.9 1.6-3 3.6-3 2.1 0 3.4 1.2 3.4 2.9 0 1.1-.5 1.8-1.7 2.6z'/></svg><span>What is MAP?</span></a>
   </nav>
   <div class='visits' id='visits' hidden><svg viewBox='0 0 24 24' width='18' height='18' aria-hidden='true' focusable='false'><path fill='currentColor' d='M12 5c-5 0-9 4.5-9 7s4 7 9 7 9-4.5 9-7-4-7-9-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z'/></svg><b id='vcount'>0</b><span class='vl'>visits</span></div>
-  <button class='tbtn' id='tbtn' type='button' aria-label='Teacher panel' title='Teacher'><svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true' focusable='false'><path fill='currentColor' d='M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-3.3 0-7 1.7-7 4v1h14v-1c0-2.3-3.7-4-7-4z'/></svg><span class='tbtn-lbl'>Teacher</span></button>
 </header>
 <main class='wrap'>
   <a class='card games' href='/oqab-games/'>
@@ -475,28 +474,7 @@ footer .mapfoot a:hover{background:#ddd6fb}
 </footer>
 <div data-oqfooter></div>
 <script src="/shared/footer.js"></script>
-<div class='modal' id='tmodal' role='dialog' aria-modal='true' aria-labelledby='tmtitle'>
-  <div class='box'>
-    <h2 id='tmtitle'>Teacher</h2>
-    <div id='lockview'>
-      <p>Enter your teacher email and password to open the teacher panel.</p>
-      <label for='temail'>Email</label>
-      <input id='temail' type='email' autocomplete='username' inputmode='email'>
-      <label for='tpass'>Password</label>
-      <input id='tpass' type='password' autocomplete='current-password'>
-      <p class='err' id='terr'></p>
-      <div class='row'><button class='ghost' id='tcancel' type='button'>Cancel</button><button class='primary' id='tgo' type='button'>Sign in</button></div>
-    </div>
-    <div id='panelview' hidden>
-      <p>Signed in as the teacher.</p>
-      <div class='stat'><span>Site visits</span><b id='s-hub'>&mdash;</b></div>
-      <div class='stat'><span>Practice visits</span><b id='s-games'>&mdash;</b></div>
-      <div class='stat'><span>Vocabulary visits</span><b id='s-vocab'>&mdash;</b></div>
-      <p style='margin-top:.9rem'>Nothing to edit here yet. Settings and edits will be added into this panel.</p>
-      <div class='row'><button class='ghost' id='tlock' type='button'>Lock</button><button class='primary' id='tdone' type='button'>Done</button></div>
-    </div>
-  </div>
-</div>
+
 <script>
 (function(){
   var HUB='https://abacus.jasoncameron.dev';
@@ -507,56 +485,7 @@ footer .mapfoot a:hover{background:#ddd6fb}
 })();
 </script>
 <script src="/shared/firebase-config.js"></script>
-<script>
-(function(){
-  var modal=document.getElementById('tmodal'),tbtn=document.getElementById('tbtn'),
-      email=document.getElementById('temail'),pass=document.getElementById('tpass'),err=document.getElementById('terr'),
-      lockview=document.getElementById('lockview'),panelview=document.getElementById('panelview');
-  function open(){modal.classList.add('open');lockview.hidden=false;panelview.hidden=true;err.textContent='';pass.value='';setTimeout(function(){email.focus()},30)}
-  function close(){modal.classList.remove('open')}
-  var SDK='https://www.gstatic.com/firebasejs/10.12.2/';
-  function loadAuth(){
-    var cfg=window.OQ_FIREBASE_CONFIG;
-    if(!cfg||!cfg.projectId){return Promise.reject(new Error('no-config'));}
-    return Promise.all([import(SDK+'firebase-app.js'),import(SDK+'firebase-auth.js')]).then(function(m){
-      var appMod=m[0],authMod=m[1];
-      var app=appMod.getApps&&appMod.getApps().length?appMod.getApp():appMod.initializeApp(cfg);
-      return {authMod:authMod,auth:authMod.getAuth(app)};
-    });
-  }
-  function showPanel(){
-    lockview.hidden=true;panelview.hidden=false;
-    var HUB='https://abacus.jasoncameron.dev';
-    function g(p){return fetch(HUB+p,{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){return (d&&typeof d.value==='number')?d.value:null}).catch(function(){return null})}
-    g('/get/oqab-hub/visits').then(function(v){if(v!==null)document.getElementById('s-hub').textContent=v.toLocaleString('en-US')});
-    g('/get/oqab-games/dashboard').then(function(v){if(v!==null)document.getElementById('s-games').textContent=v.toLocaleString('en-US')});
-    g('/get/ahmedokap2-vocab/visits').then(function(v){if(v!==null)document.getElementById('s-vocab').textContent=v.toLocaleString('en-US')});
-  }
-  function unlock(){
-    var e=(email.value||'').trim().toLowerCase(), p=pass.value||'';
-    if(!e||!p){err.textContent='Enter your email and password.';return;}
-    var btn=document.getElementById('tgo'); btn.disabled=true; btn.textContent='Signing in...';
-    loadAuth().then(function(a){
-      return a.authMod.signInWithEmailAndPassword(a.auth,e,p);
-    }).then(function(cred){
-      try{localStorage.setItem('oq_teacher_uid',cred.user.uid);}catch(_){}
-      pass.value=''; showPanel();
-    }).catch(function(ex){
-      var code=(ex&&ex.code)||'';
-      err.textContent=(code.indexOf('invalid-credential')>=0||code.indexOf('wrong-password')>=0||code.indexOf('user-not-found')>=0||code.indexOf('invalid-email')>=0)
-        ? 'That email and password did not match.' : 'Could not sign in. Check your connection and try again.';
-    }).then(function(){btn.disabled=false;btn.textContent='Sign in';});
-  }
-  tbtn.addEventListener('click',open);
-  document.getElementById('tcancel').addEventListener('click',close);
-  document.getElementById('tdone').addEventListener('click',close);
-  document.getElementById('tlock').addEventListener('click',function(){close();lockview.hidden=false;panelview.hidden=true;err.textContent='';pass.value=''});
-  document.getElementById('tgo').addEventListener('click',unlock);
-  pass.addEventListener('keydown',function(e){if(e.key==='Enter')unlock()});
-  modal.addEventListener('click',function(e){if(e.target===modal)close()});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-})();
-</script>
+
 
 <script>
 (function(){
