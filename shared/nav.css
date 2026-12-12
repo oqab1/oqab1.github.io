@@ -161,3 +161,10 @@ body button[data-lang='ar'] {
   font-family: 'Cairo', Tahoma, sans-serif;
   font-weight: 700;
 }
+
+/* ---- footer on a dark surface: the wordmark and the small print follow the surface ---- */
+html.dark .oqfoot,html[data-theme=dark] .oqfoot,.oq-brand-on-dark .oqfoot{color:#d9d3c6}
+html.dark .oqfoot-word,html[data-theme=dark] .oqfoot-word,.oq-brand-on-dark .oqfoot-word{color:#f6f2ea}
+html.dark .oqfoot-word .oqbrand-e,html[data-theme=dark] .oqfoot-word .oqbrand-e,.oq-brand-on-dark .oqfoot-word .oqbrand-e{color:#e6c46a}
+html.dark .oqfoot a,html[data-theme=dark] .oqfoot a{color:#9fd8bd}
+html.dark .oqfoot-ver,html[data-theme=dark] .oqfoot-ver{opacity:1;color:#cdc7b8}
