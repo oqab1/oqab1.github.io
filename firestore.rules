@@ -46,6 +46,9 @@ service cloud.firestore {
     function knownSection(section) {
       return section in ['vocabulary', 'map', 'skillPractice', 'grammar', 'diagnostic'];
     }
+    function validUsername(u) {
+      return u is string && u.size() >= 3 && u.size() <= 20 && u.matches('^[a-z0-9][a-z0-9._-]*$');
+    }
     function validCode(code) {
       return code is string && code.size() >= 3 && code.size() <= 16 && code.matches('^[a-z0-9-]+$');
     }
@@ -69,12 +72,31 @@ service cloud.firestore {
         && request.resource.data.displayName.size() <= 40
         && validConsent(request.resource.data.consent);
 
+      // A public account has no student code and no class: a username instead.
+      allow create: if isSelf(uid)
+        && request.resource.data.public == true
+        && request.resource.data.keys().hasOnly(['username', 'public', 'role', 'displayName', 'recoveryEmail', 'createdAt', 'lastSeenAt', 'consent'])
+        && request.resource.data.role == 'student'
+        && validUsername(request.resource.data.username)
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 40
+        && request.resource.data.recoveryEmail is string
+        && request.resource.data.recoveryEmail.size() <= 120
+        && validConsent(request.resource.data.consent);
+
       // role, code and classId are fixed at creation
       allow update: if isSelf(uid)
         && request.resource.data.role == resource.data.role
         && request.resource.data.code == resource.data.code
         && request.resource.data.classId == resource.data.classId
         && request.resource.data.keys().hasOnly(['code', 'classId', 'role', 'displayName', 'createdAt', 'lastSeenAt', 'consent']);
+
+      // a public account may update its own profile fields
+      allow update: if isSelf(uid)
+        && request.resource.data.public == true
+        && resource.data.public == true
+        && request.resource.data.keys().hasOnly(['username', 'public', 'role', 'displayName', 'recoveryEmail', 'createdAt', 'lastSeenAt', 'consent'])
+        && request.resource.data.username == resource.data.username;
 
       // A teacher can disable an account (no sign-in to the site's own data) but
       // cannot rewrite a student's code, class or role.

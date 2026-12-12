@@ -141,7 +141,8 @@ footer a{color:var(--green)}
     var tabs=el('div','tabs'); tabs.setAttribute('role','tablist');
     var b1=el('button',null,M.t('signin')); b1.type='button'; b1.setAttribute('role','tab');
     var b2=el('button',null,M.t('firstTime')); b2.type='button'; b2.setAttribute('role','tab');
-    tabs.appendChild(b1); tabs.appendChild(b2);
+    var b3=el('button',null,lang==='ar'?'حساب عام':'Public account'); b3.type='button'; b3.setAttribute('role','tab');
+    tabs.appendChild(b1); tabs.appendChild(b2); tabs.appendChild(b3);
     c.appendChild(tabs);
 
     var body=el('div'); c.appendChild(body);
@@ -150,13 +151,14 @@ footer a{color:var(--green)}
       b1.setAttribute('aria-selected','true'); b2.setAttribute('aria-selected','false');
       body.innerHTML='';
       body.appendChild(field('in-code',M.t('code'),'text','7d-014'));
+      body.appendChild(field('in-join',M.t('joinCode'),'text',''));
       body.appendChild(field('in-pin',M.t('pin'),'password',''));
       var go=el('button','btn',M.t('signin')); go.type='button';
       go.addEventListener('click',function(){
-        var code=val('in-code'), pin=val('in-pin');
+        var code=val('in-code'), join=val('in-join'), pin=val('in-pin');
         if(!code||!/^\d{6}$/.test(pin)){ msg(body,M.t('needFields'),'err'); return; }
         go.disabled=true; go.textContent=M.t('syncing');
-        M.signIn(code,pin).then(function(r){
+        M.signInClass(code,join,pin).then(function(r){
           pendingMerge=true; go.disabled=false; render();
           if(window.OQIdentityNotice&&r&&r.replaced) OQIdentityNotice(M.notice||'The teacher session on this device was signed out.');
         }).catch(function(e){ go.disabled=false; go.textContent=M.t('signin'); msg(body,M.friendly(e),'err'); });
@@ -192,7 +194,81 @@ footer a{color:var(--green)}
       });
       body.appendChild(go);
     }
-    b1.addEventListener('click',showSignIn); b2.addEventListener('click',showCreate);
+    function showPublic(){
+      b1.setAttribute('aria-selected','false'); b2.setAttribute('aria-selected','false'); b3.setAttribute('aria-selected','true');
+      body.innerHTML='';
+      var sub=el('div','tabs'); sub.setAttribute('role','tablist');
+      var s1=el('button',null,lang==='ar'?'دخول':'Sign in'); s1.type='button'; s1.setAttribute('role','tab');
+      var s2=el('button',null,lang==='ar'?'حساب جديد':'Create account'); s2.type='button'; s2.setAttribute('role','tab');
+      sub.appendChild(s1); sub.appendChild(s2); body.appendChild(sub);
+      var pane=el('div'); body.appendChild(pane);
+      function pubSignIn(){
+        s1.setAttribute('aria-selected','true'); s2.setAttribute('aria-selected','false');
+        pane.innerHTML='';
+        pane.appendChild(field('p-user',lang==='ar'?'اسم المستخدم':'Username','text','omar7'));
+        pane.appendChild(field('p-pass',lang==='ar'?'كلمة المرور':'Password','password',''));
+        var go=el('button','btn',lang==='ar'?'دخول':'Sign in'); go.type='button';
+        go.addEventListener('click',function(){
+          var u=val('p-user'), pw=val('p-pass');
+          if(!u||!pw){ msg(pane,lang==='ar'?'اكتب اسم المستخدم وكلمة المرور.':'Enter your username and password.','err'); return; }
+          go.disabled=true;
+          M.signInPublic(u,pw).then(function(){ render(); })
+            .catch(function(e){ go.disabled=false; msg(pane,publicError(e),'err'); });
+        });
+        pane.appendChild(go);
+        var f=el('p','note');
+        f.innerHTML='<a href="#" id="forgot">'+(lang==='ar'?'نسيت كلمة المرور':'Forgot your password?')+'</a>';
+        pane.appendChild(f);
+        document.getElementById('forgot').addEventListener('click',function(ev){
+          ev.preventDefault();
+          var em=window.prompt(lang==='ar'?'اكتب الإيميل اللي سجلت بيه:':'Type the email you signed up with:');
+          if(!em) return;
+          M.resetPassword(em).then(function(){ msg(pane,lang==='ar'?'بعتنالك رابط على الإيميل.':'We sent a reset link to that email.','ok'); })
+            .catch(function(e){ msg(pane,publicError(e),'err'); });
+        });
+      }
+      function pubCreate(){
+        s1.setAttribute('aria-selected','false'); s2.setAttribute('aria-selected','true');
+        pane.innerHTML='';
+        pane.appendChild(field('q-name',M.t('displayName'),'text','Omar'));
+        pane.appendChild(field('q-user',lang==='ar'?'اسم المستخدم':'Username','text','omar7'));
+        pane.appendChild(field('q-pass',lang==='ar'?'كلمة المرور (8 حروف على الأقل)':'Password (at least 8 characters)','password',''));
+        pane.appendChild(field('q-email',lang==='ar'?'إيميل للاستعادة (اختياري)':'Recovery email (optional)','email',''));
+        var cons=el('label','consent');
+        cons.innerHTML='<input type="checkbox" id="q-consent"><span>'+M.t('consent')+' <a href="/privacy/" target="_blank" rel="noopener">'+M.t('privacy')+'</a></span>';
+        pane.appendChild(cons);
+        var go=el('button','btn',M.t('create')); go.type='button';
+        go.addEventListener('click',function(){
+          var u=val('q-user'), pw=val('q-pass');
+          if(!document.getElementById('q-consent').checked){ msg(pane,M.t('needConsent'),'err'); return; }
+          go.disabled=true;
+          M.signUpPublic({ username:u, password:pw, recoveryEmail:val('q-email'), displayName:val('q-name'), consent:true })
+            .then(function(){ render(); })
+            .catch(function(e){ go.disabled=false; msg(pane,publicError(e),'err'); });
+        });
+        pane.appendChild(go);
+        pane.appendChild(el('p','note',lang==='ar'
+          ?'الحساب العام بيفتح كل الأقسام: المفردات، التدريب، MAP، سكيل براكتس، جرامر، والتشخيص.'
+          :'A public account opens every section: Vocabulary, Practice, MAP, Skill Practice, Grammar and the Diagnostic.'));
+      }
+      s1.addEventListener('click',pubSignIn); s2.addEventListener('click',pubCreate);
+      pubSignIn();
+    }
+
+    function publicError(e){
+      var c=(e&&(e.code||e.message))||'';
+      if(c==='taken') return lang==='ar'?'اسم المستخدم محجوز، جرّب اسم تاني.':'That username is taken. Try another.';
+      if(c==='bad-username') return lang==='ar'?'اسم المستخدم 3 حروف على الأقل، حروف إنجليزي وأرقام.':'Usernames are 3 to 20 characters: letters, numbers, dot, dash or underscore.';
+      if(c==='short-password') return lang==='ar'?'كلمة المرور 8 حروف على الأقل.':'The password needs at least 8 characters.';
+      if(c==='bad-email') return lang==='ar'?'الإيميل مش صحيح.':'That email does not look right.';
+      if(c==='need-consent') return M.t('needConsent');
+      if(c==='need-email') return lang==='ar'?'الاستعادة بالإيميل. اكتب الإيميل اللي على الحساب.':'Reset works with the email on the account.';
+      if(c==='wrong-class') return lang==='ar'?'كود الفصل مش مطابق لكود الطالب.':'That class code does not match this student code.';
+      if(/wrong-password|invalid-credential|user-not-found|wrong/.test(c)) return lang==='ar'?'الكود أو الـPIN مش صحيح.':'That code, class code or PIN is not right.';
+      return M.friendly(e);
+    }
+
+    b1.addEventListener('click',showSignIn); b2.addEventListener('click',showCreate); b3.addEventListener('click',showPublic);
     showSignIn();
     app.appendChild(c);
   }

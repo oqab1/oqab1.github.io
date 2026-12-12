@@ -582,6 +582,12 @@
         var app = appMod.getApps && appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(cfg);
         api = { appMod: appMod, authMod: authMod, dbMod: dbMod, app: app,
                 auth: authMod.getAuth(app), db: dbMod.getFirestore(app) };
+        /* test only: the emulator suite, switched on by a flag a test sets and
+           nothing in production ever sets */
+        if (M.emulator && M.emulator()) {
+          try { authMod.connectAuthEmulator(api.auth, 'http://127.0.0.1:9099', { disableWarnings: true }); } catch (e) {}
+          try { dbMod.connectFirestoreEmulator(api.db, '127.0.0.1', 8181); } catch (e) {}
+        }
         return api;
       });
     }
@@ -671,6 +677,10 @@
       }
     };
   }
+
+  M.emulator = function () {
+    try { return localStorage.getItem('oqab-emu') === '1'; } catch (e) { return false; }
+  };
 
   M.createBackend = function () {
     var q = (location.search || '');
@@ -820,6 +830,10 @@
         auth: mods[1].getAuth(app), db: mods[2].getFirestore(app),
         fns: mods[3].getFunctions(app, FN_REGION)
       };
+      if (M.emulator && M.emulator()) {
+        try { mods[1].connectAuthEmulator(api.auth, 'http://127.0.0.1:9099', { disableWarnings: true }); } catch (e) {}
+        try { mods[2].connectFirestoreEmulator(api.db, '127.0.0.1', 8181); } catch (e) {}
+      }
       return api;
     });
   }
@@ -988,10 +1002,15 @@
       }
       return fb().then(function (a) {
         if (looksEmail(id)) {
-          return a.authMod.sendPasswordResetEmail(a.auth, id).then(function () { return { sent: true }; });
+          return a.authMod.sendPasswordResetEmail(a.auth, id).then(function () { return { sent: true, by: 'email' }; });
+        }
+        if (M.pinMode() === 'browser') {
+          /* no function is deployed in this mode, so a username reset is not
+             available: the student resets with the email on the account */
+          var e3 = new Error('need-email'); e3.code = 'need-email'; throw e3;
         }
         var call = a.fnMod.httpsCallable(a.fns, 'requestPasswordReset');
-        return call({ username: normUser(id) }).then(function () { return { sent: true }; });
+        return call({ username: normUser(id) }).then(function () { return { sent: true, by: 'function' }; });
       });
     });
   };
