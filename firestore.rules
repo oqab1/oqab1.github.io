@@ -16,8 +16,23 @@ service cloud.firestore {
     function isSelf(uid) {
       return signedIn() && request.auth.uid == uid;
     }
+    // The teacher role is server-side. A signed-in account is a teacher only if
+    // it carries the custom claim, or if an active doc exists for it in
+    // /teachers/{uid}. Hiding a button in the page is never the check: every
+    // teacher read and write below re-tests this function.
     function isTeacher() {
-      return signedIn() && request.auth.token.teacher == true;
+      return signedIn() && (
+        request.auth.token.teacher == true ||
+        (exists(/databases/$(database)/documents/teachers/$(request.auth.uid))
+          && get(/databases/$(database)/documents/teachers/$(request.auth.uid)).data.active == true)
+      );
+    }
+    function isTeacherDoc(uid) {
+      return signedIn() && (
+        request.auth.token.teacher == true ||
+        (exists(/databases/$(database)/documents/teachers/$(uid))
+          && get(/databases/$(database)/documents/teachers/$(uid)).data.active == true)
+      );
     }
     function userDoc(uid) {
       return get(/databases/$(database)/documents/users/$(uid)).data;
@@ -41,7 +56,8 @@ service cloud.firestore {
 
     // ---- students ----
     match /users/{uid} {
-      allow read: if isSelf(uid) || teachesStudent(uid);
+      allow read: if isSelf(uid) || teachesStudent(uid) || isTeacher();
+      allow list: if isTeacher();
 
       allow create: if isSelf(uid)
         && request.resource.data.keys().hasOnly(['code', 'classId', 'role', 'displayName', 'createdAt', 'lastSeenAt', 'consent'])
@@ -60,7 +76,13 @@ service cloud.firestore {
         && request.resource.data.classId == resource.data.classId
         && request.resource.data.keys().hasOnly(['code', 'classId', 'role', 'displayName', 'createdAt', 'lastSeenAt', 'consent']);
 
-      allow delete: if false;
+      // A teacher can disable an account (no sign-in to the site's own data) but
+      // cannot rewrite a student's code, class or role.
+      allow update: if isTeacher()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['disabled', 'disabledAt', 'disabledBy'])
+        && request.resource.data.disabled is bool;
+
+      allow delete: if isTeacher();
     }
 
     match /progress/{uid}/sections/{section} {
@@ -108,6 +130,44 @@ service cloud.firestore {
         && request.resource.data.classId is string
         && request.resource.data.active is bool;
       allow delete: if false;
+    }
+
+    // ---- teacher allowlist ----
+    // The owner seeds the first teacher doc in the Firebase console; after that a
+    // teacher can add or retire another teacher. Nobody can delete a teacher doc
+    // from the page, only set active:false.
+    match /teachers/{uid} {
+      allow get: if isSelf(uid) || isTeacher();
+      allow list: if isTeacher();
+      allow create, update: if isTeacher()
+        && request.resource.data.keys().hasOnly(['email', 'name', 'active', 'createdAt'])
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 120
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.active is bool
+        && request.resource.data.createdAt is string;
+      allow delete: if false;
+    }
+
+    // ---- audit log ----
+    // Append-only. A teacher can write an entry, but only as themselves, and no
+    // one can edit or remove an entry afterwards.
+    match /audit/{entryId} {
+      allow read: if isTeacher();
+      allow create: if isTeacher()
+        && request.resource.data.keys().hasOnly(['at', 'uid', 'email', 'action', 'target', 'detail'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.at is string
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 120
+        && request.resource.data.action is string
+        && request.resource.data.action.size() <= 40
+        && request.resource.data.target is string
+        && request.resource.data.target.size() <= 200
+        && request.resource.data.detail is string
+        && request.resource.data.detail.size() <= 500;
+      allow update, delete: if false;
     }
 
     // ---- everything else ----
