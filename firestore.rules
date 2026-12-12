@@ -116,7 +116,25 @@ service cloud.firestore {
         && request.resource.data.label is string
         && request.resource.data.label.size() <= 60
         && request.resource.data.active is bool;
-      allow delete: if false;
+      // a teacher can remove a class they own, and only their own
+      allow delete: if isTeacher() && resource.data.teacherUid == request.auth.uid;
+    }
+
+    // The plaintext join code, so a teacher can read it again on any device.
+    // Only the teacher who owns the class can read or write it; students prove a
+    // code by hashing it against classCodes instead.
+    match /classInfo/{classId} {
+      allow read, write: if isTeacher()
+        && exists(/databases/$(database)/documents/classes/$(classId))
+        && get(/databases/$(database)/documents/classes/$(classId)).data.teacherUid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['joinCode'])
+        && request.resource.data.joinCode is string
+        && request.resource.data.joinCode.size() >= 3
+        && request.resource.data.joinCode.size() <= 16
+        && request.resource.data.joinCode.matches('^[a-z0-9-]+$');
+      allow delete: if isTeacher()
+        && exists(/databases/$(database)/documents/classes/$(classId))
+        && get(/databases/$(database)/documents/classes/$(classId)).data.teacherUid == request.auth.uid;
     }
 
     match /classCodes/{codeHash} {
@@ -129,7 +147,7 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['classId', 'active'])
         && request.resource.data.classId is string
         && request.resource.data.active is bool;
-      allow delete: if false;
+      allow delete: if isTeacher();
     }
 
     // ---- teacher allowlist ----

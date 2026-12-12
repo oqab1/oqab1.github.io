@@ -72,6 +72,7 @@ td.code{font-weight:700}
     <div class="tabs" role="tablist">
       <button class="btn" role="tab" data-tab="students" aria-selected="true">Students</button>
       <button class="btn" role="tab" data-tab="audit" aria-selected="false">Audit log</button>
+      <button class="btn" role="tab" data-tab="classes" aria-selected="false">Classes</button>
       <button class="btn" role="tab" data-tab="results" aria-selected="false">Results</button>
       <button class="btn" role="tab" data-tab="site" aria-selected="false">Site</button>
     </div>
@@ -91,6 +92,22 @@ td.code{font-weight:700}
       <h2>Audit log</h2>
       <p class="muted">Every teacher action that changes something writes a line here. Nobody can edit or delete a line, including a teacher.</p>
       <div style="overflow-x:auto"><table id="atable"><thead><tr><th>When</th><th>Teacher</th><th>Action</th><th>Target</th><th>Detail</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section class="card" id="tab-classes" hidden>
+      <h2>Classes</h2>
+      <p class="muted">A class has a name and a join code. Students sign in, choose "First time?", and type the code with their S number and PIN.</p>
+      <div class="row" style="margin:0 0 12px;align-items:flex-end">
+        <label style="flex:1;min-width:160px;font-weight:600;font-size:.9rem">Class name
+          <input type="text" id="cname" placeholder="e.g. 7D" maxlength="40" style="width:100%;margin-top:4px">
+        </label>
+        <label style="flex:1;min-width:160px;font-weight:600;font-size:.9rem">Join code
+          <input type="text" id="ccode" placeholder="e.g. 7d-oqab" maxlength="16" style="width:100%;margin-top:4px">
+        </label>
+        <button class="btn primary" id="ccreate">Create class</button>
+      </div>
+      <p class="muted" id="cmsg"></p>
+      <div style="overflow-x:auto"><table id="ctable"><thead><tr><th>Class</th><th>Join code</th><th>Students</th><th>Actions</th></tr></thead><tbody></tbody></table></div>
     </section>
 
     <section class="card" id="tab-results" hidden>
@@ -154,9 +171,10 @@ td.code{font-weight:700}
   document.querySelectorAll('[data-tab]').forEach(function (b) {
     b.addEventListener('click', function () {
       document.querySelectorAll('[data-tab]').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
-      ['students', 'audit', 'results', 'site'].forEach(function (t) {
+      ['students', 'audit', 'classes', 'results', 'site'].forEach(function (t) {
         document.getElementById('tab-' + t).hidden = (t !== b.getAttribute('data-tab'));
         if (t === 'results' && b.getAttribute('data-tab') === 'results') loadResults();
+        if (t === 'classes' && b.getAttribute('data-tab') === 'classes') loadClasses();
       });
     });
   });
@@ -300,7 +318,87 @@ td.code{font-weight:700}
     });
   }
 
+  function sha256hex(str) {
+    var buf = new TextEncoder().encode(str);
+    return crypto.subtle.digest('SHA-256', buf).then(function (d) {
+      return Array.prototype.map.call(new Uint8Array(d), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    });
+  }
   var myClasses = [];
+  function loadClasses() {
+    var db = OQTeacher.db();
+    if (!db) return;
+    var msg = document.getElementById('cmsg');
+    msg.textContent = 'Loading…';
+    db.collection('classes').where('teacherUid', '==', OQTeacher.state.uid).get().then(function (cs) {
+      var rows = cs.docs.map(function (d) { return { id: d.id, data: d.data() || {} }; });
+      if (!rows.length) { msg.textContent = 'No classes yet. Create the first one above.'; drawClasses([]); return; }
+      msg.textContent = '';
+      var chain = Promise.resolve();
+      rows.forEach(function (r) {
+        chain = chain.then(function () {
+          return db.collection('classInfo').doc(r.id).get().then(function (d) {
+            r.code = d.exists ? (d.data().joinCode || '') : '';
+          }).catch(function () { r.code = ''; });
+        });
+      });
+      return chain.then(function () { drawClasses(rows); });
+    }).catch(function (e) { msg.textContent = 'Could not load classes: ' + (e.message || e); });
+  }
+  function drawClasses(rows) {
+    var tb = document.querySelector('#ctable tbody');
+    var counts = {};
+    students.forEach(function (s) { counts[s.classId] = (counts[s.classId] || 0) + 1; });
+    tb.innerHTML = rows.map(function (r) {
+      return '<tr>' +
+        '<td data-l="Class"><b>' + esc(r.data.label || r.id) + '</b></td>' +
+        '<td data-l="Join code"><code>' + esc(r.code || '—') + '</code></td>' +
+        '<td data-l="Students">' + (counts[r.id] || 0) + '</td>' +
+        '<td data-l="Actions"><div class="row"><button class="btn danger" data-cdel="' + esc(r.id) + '">Delete</button></div></td>' +
+        '</tr>';
+    }).join('') || '<tr><td colspan="4" class="muted">No classes yet.</td></tr>';
+  }
+  document.getElementById('ccreate').addEventListener('click', function () {
+    var name = (document.getElementById('cname').value || '').trim();
+    var code = (document.getElementById('ccode').value || '').trim().toLowerCase();
+    var msg = document.getElementById('cmsg');
+    if (!name) { msg.textContent = 'Type a class name.'; return; }
+    if (!/^[a-z0-9-]{3,16}$/.test(code)) { msg.textContent = 'The join code needs 3 to 16 letters, digits or dashes, for example 7d-oqab.'; return; }
+    var db = OQTeacher.db();
+    var classId = 'c' + Date.now().toString(36);
+    msg.textContent = 'Creating…';
+    db.collection('classes').doc(classId).set({ label: name, teacherUid: OQTeacher.state.uid, active: true }).then(function () {
+      return sha256hex('oqab-join:' + code);
+    }).then(function (h) {
+      return db.collection('classCodes').doc(h).set({ classId: classId, active: true });
+    }).then(function () {
+      return db.collection('classInfo').doc(classId).set({ joinCode: code });
+    }).then(function () {
+      return OQTeacher.audit('class-create', 'classes/' + classId, name + ' created');
+    }).then(function () {
+      msg.textContent = 'Class ' + name + ' created. Join code: ' + code + '. Give both to the students.';
+      document.getElementById('cname').value = '';
+      document.getElementById('ccode').value = '';
+      loadClasses();
+    }).catch(function (e) { msg.textContent = 'Could not create the class: ' + (e.message || e); });
+  });
+  document.getElementById('ctable').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-cdel]');
+    if (!b) return;
+    var id = b.getAttribute('data-cdel');
+    if (!confirm('Delete this class? Students in it keep their own data, but they are no longer in a class you own.')) return;
+    var db = OQTeacher.db();
+    db.collection('classInfo').doc(id).get().then(function (d) {
+      var code = d.exists ? d.data().joinCode : '';
+      return db.collection('classInfo').doc(id).delete().then(function () {
+        if (!code) return null;
+        return sha256hex('oqab-join:' + code).then(function (h) { return db.collection('classCodes').doc(h).delete().catch(function () {}); });
+      });
+    }).then(function () { return db.collection('classes').doc(id).delete(); })
+      .then(function () { return OQTeacher.audit('class-delete', 'classes/' + id, 'class deleted'); })
+      .then(function () { loadClasses(); loadStudents(); })
+      .catch(function (e) { alert('Could not delete the class: ' + (e.message || e)); });
+  });
   function loadResults() {
     var db = OQTeacher.db();
     if (!db) return;

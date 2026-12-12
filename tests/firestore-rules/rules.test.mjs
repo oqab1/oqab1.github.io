@@ -108,6 +108,13 @@ const cases = [
   ['student cannot read a PIN reset', () => assertFails(getDoc(doc(db.alice, 'pinResets', 'alice')))],
   ['student cannot file a PIN reset', () => assertFails(setDoc(doc(db.alice, 'pinResets', 'alice'), { status: 'pending', pin: '482913', requestedAt: '2026-12-12T12:00:00.000Z', requestedBy: 'alice', appliedAt: '' }))],
   ['teacher reads PIN resets', () => assertSucceeds(getDocs(collection(db.listed, 'pinResets')))],
+  // ---- classes the teacher owns ----
+  ['teacher writes the join code copy for own class', () => assertSucceeds(setDoc(doc(db.t1, 'classInfo', 'c1'), { joinCode: '7d-oqab' }))],
+  ['teacher cannot write the join code copy for a class they do not own', () => assertFails(setDoc(doc(db.t1, 'classInfo', 'c2'), { joinCode: '7e-oqab' }))],
+  ['a join code copy must be lowercase letters, digits or dashes', () => assertFails(setDoc(doc(db.t1, 'classInfo', 'c1'), { joinCode: 'BAD CODE!' }))],
+  ['student cannot read the join code copy', () => assertFails(getDoc(doc(db.alice, 'classInfo', 'c1')))],
+  ['teacher deletes own class', () => assertSucceeds(deleteDoc(doc(db.t1, 'classes', 'c1')))],
+  ['teacher cannot delete a class they do not own', () => assertFails(deleteDoc(doc(db.t1, 'classes', 'c2')))],
   ['any read of another collection is denied', () => assertFails(getDoc(doc(db.alice, 'secrets', 'x')))],
   ['any write to another collection is denied', () => assertFails(setDoc(doc(db.alice, 'notes', 'x'), { a: 1 }))],
 ];
