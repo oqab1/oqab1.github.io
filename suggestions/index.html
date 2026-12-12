@@ -61,7 +61,15 @@ footer{max-width:640px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);f
       <p>Tell him what you would like to see on the site or in the lessons. Your suggestion goes straight to him.</p>
     </div>
 
-    <form id="sgform" novalidate>
+    <form id="sgform" action="https://formsubmit.co/4eb5d7d3457fa4fd38bcac62abda93b6" method="POST" accept-charset="UTF-8">
+      <input type="hidden" name="_subject" value="New suggestion">
+      <input type="hidden" name="_url" value="https://oqab1.github.io/suggestions/">
+      <!-- honeypot: hidden from people, filled by bots -->
+      <div class="hp" aria-hidden="true">
+        <label for="sg-extra">Leave this field empty</label>
+        <input id="sg-extra" type="text" name="_honey" tabindex="-1" autocomplete="off">
+      </div>
+
       <label for="sg-name"><span data-l="ar">اسمك <span class="opt">(اختياري)</span></span><span data-l="en" hidden>Your name <span class="opt">(optional)</span></span></label>
       <input id="sg-name" name="name" type="text" autocomplete="name" maxlength="60">
 
@@ -69,19 +77,12 @@ footer{max-width:640px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);f
       <input id="sg-class" name="class" type="text" autocomplete="off" maxlength="30">
 
       <label for="sg-text"><span data-l="ar">اقتراحك</span><span data-l="en" hidden>Your suggestion</span></label>
-      <textarea id="sg-text" name="suggestion" required maxlength="2000"></textarea>
+      <textarea id="sg-text" name="message" required maxlength="2000"></textarea>
 
-      <!-- honeypot: people never see it, bots fill it -->
-      <div class="hp" aria-hidden="true">
-        <label for="sg-extra">Leave this field empty</label>
-        <input id="sg-extra" name="_honey" type="text" tabindex="-1" autocomplete="off">
-      </div>
-
-      <button class="btn" id="sg-send" type="submit" disabled>
+      <button class="btn" id="sg-send" type="submit">
         <span data-l="ar">إرسال الاقتراح</span><span data-l="en" hidden>Send the suggestion</span>
       </button>
-      <p class="note" id="sg-note"></p>
-      <div id="sg-msg" role="status" aria-live="polite"></div>
+      <p class="note"><span data-l="ar">يُرسل النموذج عبر خدمة FormSubmit مباشرة إلى بريد مستر أحمد. لا يُحفظ شيء على الموقع.</span><span data-l="en" hidden>The form is sent through FormSubmit straight to Mr. Ahmed's inbox. Nothing is stored on the site.</span></p>
     </form>
 
     <a class="btn wa" href="https://wa.me/966599840950" target="_blank" rel="noopener">
@@ -95,52 +96,18 @@ footer{max-width:640px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);f
 </footer>
 <script>
 (function(){
-  /* ---- send route: paste the FormSubmit hashed alias here when it arrives ----
-     Example shape: 'https://formsubmit.co/ajax/0123456789abcdef0123456789abcdef'
-     Until it is set, the send button stays disabled and says so. It never
-     pretends to send. */
-  var ENDPOINT = '';
-
   var LANG='ar';
-  var T={
-    ar:{need:'اكتب اقتراحك أولًا.', off:'الإرسال غير مفعّل بعد. استخدم واتساب في الأسفل.', sending:'جارٍ الإرسال…',
-        ok:'وصل اقتراحك. شكرًا لك.', fail:'لم يصل الاقتراح. جرّب مرة أخرى أو استخدم واتساب.'},
-    en:{need:'Write your suggestion first.', off:'Sending is not switched on yet. Use WhatsApp below.', sending:'Sending…',
-        ok:'Your suggestion arrived. Thank you.', fail:'It did not go through. Try again or use WhatsApp.'}
-  };
-  var form=document.getElementById('sgform'), txt=document.getElementById('sg-text'),
-      send=document.getElementById('sg-send'), note=document.getElementById('sg-note'), msg=document.getElementById('sg-msg');
-
   function apply(lang){
     LANG=(lang==='en')?'en':'ar';
     var h=document.documentElement;
     h.setAttribute('lang',LANG); h.setAttribute('dir',LANG==='ar'?'rtl':'ltr');
     Array.prototype.forEach.call(document.querySelectorAll('[data-l]'),function(e){e.hidden=(e.getAttribute('data-l')!==LANG);});
     Array.prototype.forEach.call(document.querySelectorAll('.langtoggle button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===LANG?'true':'false');});
-    send.disabled=!ENDPOINT;
-    note.textContent=ENDPOINT?'':T[LANG].off;
     try{localStorage.setItem('oqab-page-lang',LANG);}catch(e){}
   }
   try{var s=localStorage.getItem('oqab-page-lang');if(s==='en')LANG='en';}catch(e){}
   Array.prototype.forEach.call(document.querySelectorAll('.langtoggle button'),function(b){
     b.addEventListener('click',function(){apply(b.getAttribute('data-lang'));});
-  });
-
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    msg.innerHTML='';
-    var t=T[LANG];
-    if(document.getElementById('sg-extra').value){ return; } /* bot */
-    if(!txt.value.trim()){ msg.innerHTML='<div class="err">'+t.need+'</div>'; txt.focus(); return; }
-    if(!ENDPOINT){ msg.innerHTML='<div class="err">'+t.off+'</div>'; return; }
-    send.disabled=true; send.textContent=t.sending;
-    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({name:document.getElementById('sg-name').value,class:document.getElementById('sg-class').value,
-        suggestion:txt.value,_subject:'Oqab English - new suggestion',_template:'table'})})
-      .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
-      .then(function(){ form.reset(); msg.innerHTML='<div class="ok">'+t.ok+'</div>'; })
-      .catch(function(){ msg.innerHTML='<div class="err">'+t.fail+'</div>'; })
-      .then(function(){ send.disabled=false; apply(LANG); });
   });
   apply(LANG);
 })();
