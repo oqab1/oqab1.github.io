@@ -504,8 +504,9 @@ html[dir='rtl'] .sk .row span[dir='ltr']{direction:ltr}
     res.wa='https://wa.me/966599840950?text='+encodeURIComponent(res.text);
     res.saved=false;
     try{
-      localStorage.setItem(STORE_KEY,JSON.stringify({when:new Date().toISOString(),name:S.name,grade:S.grade,
-        phone:S.phone,level:level,skills:res.skills,code:res.code,blocks:S.blocks,answers:S.answers}));
+      var dkey=(window.OQAccount&&OQAccount.scopeKey)?OQAccount.scopeKey(STORE_KEY):STORE_KEY;
+      localStorage.setItem(dkey,JSON.stringify({when:new Date().toISOString(),name:S.name,grade:S.grade,
+        level:level,skills:res.skills,code:res.code,blocks:S.blocks,answers:S.answers}));
       res.saved=true;
     }catch(e){ res.saved=false; }
     RES=res;
