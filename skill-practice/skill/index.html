@@ -65,11 +65,11 @@
     var st=SP.state(p,s.id); var lab=SP.meter.label(st.meter); var u=SP.unit(s.unit);
     document.getElementById('head').innerHTML='<div class="tag">'+u.id+' · '+u.name+'</div><h2 style="margin:.5rem 0 .2rem">'+s.name+'</h2>';
     document.getElementById('meter').innerHTML='<div><div class="num">'+st.meter+'</div><div class="lbl">Mastery Meter</div></div>'+
-      '<div style="flex:1;min-width:12rem"><div class="meter"><i style="width:'+st.meter+'%"></i></div>'+
+      '<div class="metercol"><div class="meter"><i style="width:'+st.meter+'%"></i></div>'+
       '<div class="meterlab"><span>'+lab.en+'</span><span>60 Learning well · 80 Secure · 100 Mastered</span></div></div>';
     var has=!!s.ready;
-    document.getElementById('actions').innerHTML=(has?'<a href="/skill-practice/lesson/?skill='+s.id+'"><button type="button" class="big">Start the lesson</button></a>':'')+
-      (has?'<a href="/skill-practice/practice/?skill='+s.id+'"><button type="button" class="ghost">Practise 10 questions</button></a>':'');
+    document.getElementById('actions').innerHTML=(has?'<a class="btn big" href="/skill-practice/lesson/?skill='+s.id+'">Start the lesson</a>':'')+
+      (has?'<a class="btn ghost" href="/skill-practice/practice/?skill='+s.id+'">Practice 10 questions</a>':'');
     document.getElementById('note').textContent=has?'Lesson about 5 minutes, then 10 questions with an explanation after every answer.':'This skill is Coming soon. Its lesson and questions arrive from Muse.';
     document.getElementById('about').innerHTML='<h2>About this skill</h2>'+
       '<div class="stat"><span>MAP skill</span><b>'+s.map_skill+'</b></div>'+
