@@ -7,30 +7,30 @@
   MAP.VERSION = 'v0.1 · 12 Dec 2026';
 
   MAP.SUBJECTS = [
-    { id: 'reading', name: 'Reading', ar: 'القراءة', accent: 'reading' },
-    { id: 'language', name: 'Language Usage', ar: 'استخدام اللغة', accent: 'language' }
+    { id: 'reading', name: 'Reading', accent: 'reading' },
+    { id: 'language', name: 'Language Usage', accent: 'language' }
   ];
 
   MAP.SKILLS = [
-    { id: 'vocab-context', n: 1, subject: 'reading', name: 'Vocabulary in context', ar: 'المفردات من السياق' },
-    { id: 'word-parts', n: 2, subject: 'reading', name: 'Word parts and academic words', ar: 'أجزاء الكلمة والمفردات الأكاديمية' },
-    { id: 'literary-theme', n: 3, subject: 'reading', name: 'Literary text: theme, character, plot', ar: 'النصوص الأدبية: الفكرة والشخصيات والأحداث' },
-    { id: 'literary-craft', n: 4, subject: 'reading', name: 'Literary text: structure and craft', ar: 'النصوص الأدبية: البناء والأسلوب' },
-    { id: 'info-central-idea', n: 5, subject: 'reading', name: 'Informational text: central idea and summary', ar: 'النصوص المعلوماتية: الفكرة الرئيسية والتلخيص' },
-    { id: 'info-inference', n: 6, subject: 'reading', name: 'Informational text: inference and evidence', ar: 'النصوص المعلوماتية: الاستنتاج والدليل' },
-    { id: 'grammar', n: 7, subject: 'language', name: 'Grammar: parts of speech and agreement', ar: 'القواعد: أقسام الكلام والمطابقة' },
-    { id: 'sentences', n: 8, subject: 'language', name: 'Sentences: clauses, fragments, run-ons', ar: 'الجمل: التراكيب والجمل الناقصة والمتداخلة' },
-    { id: 'mechanics-punctuation', n: 9, subject: 'language', name: 'Mechanics: capitals and punctuation', ar: 'الكتابة: الحروف الكبيرة وعلامات الترقيم' },
-    { id: 'mechanics-spelling', n: 10, subject: 'language', name: 'Mechanics: spelling and confused words', ar: 'الكتابة: الإملاء والكلمات المتشابهة' },
-    { id: 'writing-revision', n: 11, subject: 'language', name: 'Revision: clarity and sentence combining', ar: 'المراجعة: الوضوح ودمج الجمل' },
-    { id: 'writing-organization', n: 12, subject: 'language', name: 'Organization: transitions and relevance', ar: 'التنظيم: أدوات الربط وترتيب الأفكار' }
+    { id: 'vocab-context', n: 1, subject: 'reading', name: 'Vocabulary in context' },
+    { id: 'word-parts', n: 2, subject: 'reading', name: 'Word parts and academic words' },
+    { id: 'literary-theme', n: 3, subject: 'reading', name: 'Literary text: theme, character, plot' },
+    { id: 'literary-craft', n: 4, subject: 'reading', name: 'Literary text: structure and craft' },
+    { id: 'info-central-idea', n: 5, subject: 'reading', name: 'Informational text: central idea and summary' },
+    { id: 'info-inference', n: 6, subject: 'reading', name: 'Informational text: inference and evidence' },
+    { id: 'grammar', n: 7, subject: 'language', name: 'Grammar: parts of speech and agreement' },
+    { id: 'sentences', n: 8, subject: 'language', name: 'Sentences: clauses, fragments, run-ons' },
+    { id: 'mechanics-punctuation', n: 9, subject: 'language', name: 'Mechanics: capitals and punctuation' },
+    { id: 'mechanics-spelling', n: 10, subject: 'language', name: 'Mechanics: spelling and confused words' },
+    { id: 'writing-revision', n: 11, subject: 'language', name: 'Revision: clarity and sentence combining' },
+    { id: 'writing-organization', n: 12, subject: 'language', name: 'Organization: transitions and relevance' }
   ];
 
   MAP.BANDS = [
-    { id: 'A', name: 'Foundation', ar: 'التأسيس', rit: 'RIT below 200' },
-    { id: 'B', name: 'Building', ar: 'البناء', rit: 'RIT 200–209' },
-    { id: 'C', name: 'Grade level', ar: 'مستوى الصف', rit: 'RIT 210–219' },
-    { id: 'D', name: 'Challenge', ar: 'التحدي', rit: 'RIT 220 and above' }
+    { id: 'A', name: 'Foundation', rit: 'RIT below 200' },
+    { id: 'B', name: 'Building', rit: 'RIT 200–209' },
+    { id: 'C', name: 'Grade level', rit: 'RIT 210–219' },
+    { id: 'D', name: 'Challenge', rit: 'RIT 220 and above' }
   ];
 
   // batch files may use shorter skill names; normalise them to the engine ids
@@ -104,10 +104,10 @@
   };
 
   MAP.STATES = {
-    new: { en: 'Not started', ar: 'لم يبدأ', cls: 'new' },
-    learning: { en: 'Learning', ar: 'يتعلم', cls: 'warn' },
-    secure: { en: 'Secure', ar: 'متمكن', cls: 'ok' },
-    mastered: { en: 'Mastered', ar: 'متقن', cls: 'ok' }
+    new: { en: 'Not started', cls: 'new' },
+    learning: { en: 'Learning', cls: 'warn' },
+    secure: { en: 'Secure', cls: 'ok' },
+    mastered: { en: 'Mastered', cls: 'ok' }
   };
 
   /* ---------------- bank loader ----------------

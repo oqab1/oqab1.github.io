@@ -157,7 +157,7 @@
         document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
       }
       var label = document.getElementById('langToggle');
-      if (label) label.setAttribute('aria-label', l === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
+      if (label) label.setAttribute('aria-label', 'Switch to English');
     },
     init: function () {
       var btns = document.querySelectorAll('[data-langbtn]');
