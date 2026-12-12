@@ -65,12 +65,14 @@
     var d=p.diagnostic;
     var started=SP.data.skills.filter(function(s){var st=p.micro&&p.micro[s.id];return st&&st.attempts;});
     var best=started.slice().sort(function(a,b){return (p.micro[b.id].meter||0)-(p.micro[a.id].meter||0);})[0];
-    var weak=started.slice().sort(function(a,b){return (p.micro[a.id].meter||0)-(p.micro[b.id].meter||0);})[0];
+    /* the target must be a different skill from the strength; with only one skill of data there is no target yet */
+    var weak=started.slice().sort(function(a,b){return (p.micro[a.id].meter||0)-(p.micro[b.id].meter||0);})
+      .filter(function(s){return !best||s.id!==best.id;})[0];
     document.getElementById('summary').innerHTML=
       '<div class="stat"><span>MAP Training</span><b>'+(d?'Reading Band '+d.reading.band+' · Language Band '+d.language.band:'Diagnostic not taken yet')+'</b></div>'+
       '<div class="stat"><span>Skills started</span><b>'+started.length+' of 48</b></div>'+
-      '<div class="stat"><span>One strength</span><b>'+(best?best.name:'—')+'</b></div>'+
-      '<div class="stat"><span>One target</span><b>'+(weak?weak.name:'—')+'</b></div>';
+      '<div class="stat"><span>One strength</span><b>'+(best?best.name:'Not enough data yet')+'</b></div>'+
+      (weak?'<div class="stat"><span>One target</span><b>'+weak.name+'</b></div>':'');
     document.getElementById('trouble').innerHTML=started.slice().sort(function(a,b){return (p.micro[a.id].meter||0)-(p.micro[b.id].meter||0);}).slice(0,3).map(function(s){
       var st=p.micro[s.id];return '<div class="stat"><span>'+s.name+'</span><b>'+st.meter+'/100 · '+st.attempts+' answers</b></div>';}).join('')||'<p>No practice yet.</p>';
   });

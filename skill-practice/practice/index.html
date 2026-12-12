@@ -120,7 +120,7 @@
         '<ul class="missed">'+missed.map(function(a){
           var it=a.item, ex=it.explanation||{};
           return '<li><div class="mq">'+MAP.esc(it.stem)+'</div>'+
-            '<div class="ma"><b>Correct:</b> '+MAP.esc(it.options[it.correct_index])+'</div>'+
+            '<div class="ma"><b>Right answer:</b> '+MAP.esc(it.options[it.correct_index])+'</div>'+
             (ex.evidence_or_rule?'<div class="mr">'+MAP.esc(ex.evidence_or_rule)+'</div>':'')+'</li>';
         }).join('')+'</ul>'+
         '<p class="small"><a href="/skill-practice/lesson/?skill='+id+'">Open the lesson for this skill</a></p></section>'

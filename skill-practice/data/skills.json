@@ -45,7 +45,7 @@
   {
    "id": "L4",
    "subject": "Language Usage",
-   "name": "Writing revision and organisation",
+   "name": "Writing revision and organization",
    "map_skill": 11
   }
  ],
@@ -58,17 +58,19 @@
    "bands": "B-C",
    "map_skill": 1,
    "starred": true,
-   "ready": true
+   "ready": true,
+   "name_full": "Determine word meaning from context clues (definition/example clues)"
   },
   {
    "id": "ctx-clues-contrast-inference",
    "n": 2,
    "unit": "R1",
-   "name": "Use contrast and inference clues for meaning",
+   "name": "Determine word meaning from contrast and inference clues",
    "bands": "B-C",
    "map_skill": 1,
    "starred": true,
-   "ready": true
+   "ready": true,
+   "name_full": "Determine word meaning from contrast and inference clues"
   },
   {
    "id": "shades-of-meaning-choose-the-precise-word",
@@ -98,7 +100,8 @@
    "bands": "B-C",
    "map_skill": 1,
    "starred": true,
-   "ready": true
+   "ready": true,
+   "name_full": "Figurative meanings of words and phrases (idioms in context)"
   },
   {
    "id": "academic-vocabulary-in-informational-text",
@@ -118,7 +121,8 @@
    "bands": "A-B",
    "map_skill": 2,
    "starred": true,
-   "ready": true
+   "ready": true,
+   "name_full": "Prefixes: un-, re-, pre-, dis-, mis-"
   },
   {
    "id": "suffixes-ful-less-ness-ment-ly",
@@ -128,7 +132,8 @@
    "bands": "A-B",
    "map_skill": 2,
    "starred": true,
-   "ready": true
+   "ready": true,
+   "name_full": "Suffixes: -ful, -less, -ness, -ment, -ly"
   },
   {
    "id": "greek-latin-roots-1",
@@ -138,7 +143,8 @@
    "bands": "B-C",
    "map_skill": 2,
    "starred": true,
-   "ready": true
+   "ready": true,
+   "name_full": "Greek and Latin roots I (port, dict, spect, struct)"
   },
   {
    "id": "greek-and-latin-roots-ii",
@@ -178,17 +184,19 @@
    "bands": "B-C",
    "map_skill": 3,
    "starred": true,
-   "ready": true
+   "ready": true,
+   "name_full": "Determine the theme of a short story"
   },
   {
    "id": "character-traits-motivations",
    "n": 14,
    "unit": "R3",
-   "name": "Character traits and motivations (with evidence)",
+   "name": "Character traits and motivations",
    "bands": "B-C",
    "map_skill": 3,
    "starred": true,
-   "ready": true
+   "ready": true,
+   "name_full": "Character traits and motivations (with evidence)"
   },
   {
    "id": "plot-conflict-climax-resolution",
@@ -214,11 +222,12 @@
    "id": "figurative-language-simile-metaphor-personification",
    "n": 17,
    "unit": "R3",
-   "name": "Figurative language: simile, metaphor",
+   "name": "Figurative language: simile, metaphor, personification",
    "bands": "B-C",
    "map_skill": 4,
    "starred": true,
-   "ready": true
+   "ready": true,
+   "name_full": "Figurative language: simile, metaphor, personification"
   },
   {
    "id": "author-s-craft-word-choice-and-tone",
@@ -238,7 +247,8 @@
    "bands": "B-C",
    "map_skill": 5,
    "starred": true,
-   "ready": true
+   "ready": true,
+   "name_full": "Central idea and supporting details"
   },
   {
    "id": "summarize-informational-text",
@@ -248,7 +258,8 @@
    "bands": "B-C",
    "map_skill": 5,
    "starred": true,
-   "ready": true
+   "ready": true,
+   "name_full": "Summarize informational text"
   },
   {
    "id": "inferences-evidence",
@@ -258,7 +269,8 @@
    "bands": "B-D",
    "map_skill": 6,
    "starred": true,
-   "ready": true
+   "ready": true,
+   "name_full": "Draw inferences and cite evidence"
   },
   {
    "id": "author-s-purpose-and-point-of-view",
@@ -298,7 +310,8 @@
    "bands": "A-B",
    "map_skill": 7,
    "starred": true,
-   "ready": true
+   "ready": true,
+   "name_full": "Parts of speech in sentences"
   },
   {
    "id": "subject-verb-agreement",
@@ -308,7 +321,8 @@
    "bands": "B-C",
    "map_skill": 7,
    "starred": true,
-   "ready": true
+   "ready": true,
+   "name_full": "Subject-verb agreement (including compound subjects)"
   },
   {
    "id": "verb-tense",
@@ -318,7 +332,8 @@
    "bands": "B-C",
    "map_skill": 7,
    "starred": true,
-   "ready": true
+   "ready": true,
+   "name_full": "Verb tense: present, past, future, perfect"
   },
   {
    "id": "pronouns-and-antecedents",
@@ -354,11 +369,12 @@
    "id": "complete-sentences-fragments-run-ons",
    "n": 31,
    "unit": "L2",
-   "name": "Complete sentences, fragments, run-ons",
+   "name": "Complete sentences, fragments, and run-ons",
    "bands": "B-C",
    "map_skill": 8,
    "starred": true,
-   "ready": true
+   "ready": true,
+   "name_full": "Complete sentences, fragments, and run-ons"
   },
   {
    "id": "phrases-clauses-sentence-types",
@@ -368,7 +384,8 @@
    "bands": "B-C",
    "map_skill": 8,
    "starred": true,
-   "ready": true
+   "ready": true,
+   "name_full": "Phrases and clauses; simple/compound/complex sentences"
   },
   {
    "id": "parallel-structure",
@@ -398,7 +415,8 @@
    "bands": "B-C",
    "map_skill": 8,
    "starred": true,
-   "ready": true
+   "ready": true,
+   "name_full": "Combining sentences with conjunctions and relative clauses"
   },
   {
    "id": "sentence-variety-and-length-control",
@@ -418,7 +436,8 @@
    "bands": "B-C",
    "map_skill": 9,
    "starred": true,
-   "ready": true
+   "ready": true,
+   "name_full": "Commas: lists, compound sentences, introductory elements"
   },
   {
    "id": "apostrophes-possessives-contractions",
@@ -428,7 +447,8 @@
    "bands": "A-C",
    "map_skill": 9,
    "starred": true,
-   "ready": true
+   "ready": true,
+   "name_full": "Apostrophes: possessives and contractions"
   },
   {
    "id": "capitalization-rules",
@@ -458,7 +478,8 @@
    "bands": "B-C",
    "map_skill": 10,
    "starred": true,
-   "ready": true
+   "ready": true,
+   "name_full": "Commonly confused words (their/there, its/it's, then/than...)"
   },
   {
    "id": "spelling-patterns-and-suffix-rules",
@@ -474,11 +495,12 @@
    "id": "revise-clarity-concision",
    "n": 43,
    "unit": "L4",
-   "name": "Revise for clarity and concision (remove redundancy)",
+   "name": "Revise for clarity and concision",
    "bands": "B-C",
    "map_skill": 11,
    "starred": true,
-   "ready": true
+   "ready": true,
+   "name_full": "Revise for clarity and concision (remove redundancy)"
   },
   {
    "id": "stronger-verbs-precise-word-choice",
@@ -488,7 +510,8 @@
    "bands": "B-C",
    "map_skill": 11,
    "starred": true,
-   "ready": true
+   "ready": true,
+   "name_full": "Stronger verbs and precise word choice"
   },
   {
    "id": "transitions-cohesion",
@@ -498,7 +521,8 @@
    "bands": "B-C",
    "map_skill": 12,
    "starred": true,
-   "ready": true
+   "ready": true,
+   "name_full": "Transitions and cohesion"
   },
   {
    "id": "topic-and-concluding-sentences",

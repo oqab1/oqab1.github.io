@@ -72,6 +72,7 @@
       (has?'<a class="btn ghost" href="/skill-practice/practice/?skill='+s.id+'">Practice 10 questions</a>':'');
     document.getElementById('note').textContent=has?'Lesson about 5 minutes, then 10 questions with an explanation after every answer.':'This skill is Coming soon. Its lesson and questions arrive from Muse.';
     document.getElementById('about').innerHTML='<h2>About this skill</h2>'+
+      (s.name_full?'<div class="stat"><span>Full name</span><b>'+s.name_full+'</b></div>':'')+
       '<div class="stat"><span>MAP skill</span><b>'+s.map_skill+'</b></div>'+
       '<div class="stat"><span>Bands</span><b>'+s.bands+'</b></div>'+
       '<div class="stat"><span>Answers so far</span><b>'+st.attempts+' ('+st.correct+' correct)</b></div>'+
