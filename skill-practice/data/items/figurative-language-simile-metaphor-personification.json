@@ -1,5 +1,4 @@
 {
- "skill": "figurative-language-simile-metaphor-personification",
  "items": [
   {
    "id": "sp-r-figurative-001",
@@ -797,7 +796,7 @@
    "type": "mcq",
    "shape": "meaning",
    "passage_id": null,
-   "stem": "Read the sentence: \"Mr. Sami treated his classroom as a garden, and every student grew at his own pace.\" What does the garden metaphor suggest?",
+   "stem": "Read the sentence: \"The classroom of Mr. Sami was a garden, and every student grew at his own pace.\" What does the garden metaphor suggest?",
    "options": [
     "The classroom had green plants on every desk and shelf.",
     "Gardening was the main subject taught.",
@@ -901,7 +900,7 @@
    "passage_id": null,
    "stem": "Which sentence contains personification, not a metaphor?",
    "options": [
-    "The city was a giant that never rested.",
+    "The city was a giant of glass and steel.",
     "The city was an ocean of noise and color.",
     "The city streets were rivers of cars.",
     "The city lights blinked awake at sunset."

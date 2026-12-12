@@ -1,0 +1,143 @@
+{
+ "id": "sp-lesson-transitions-cohesion",
+ "section": "skill-practice",
+ "unit": "L4",
+ "micro_skill": "transitions-cohesion",
+ "skill_name_en": "Transitions and cohesion",
+ "map_skill": 12,
+ "bands": "B-C",
+ "estimated_minutes": 5,
+ "goal_en": "I can choose transitions and reference words that connect ideas clearly and keep a paragraph in a logical order.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "goal_en": "I can choose transitions and reference words that connect ideas clearly and keep a paragraph in a logical order.",
+   "text": "Good writing is like a clear path. Transitions are the signposts, and pronouns point back so readers never get lost."
+  },
+  {
+   "type": "rule",
+   "title": "The strategy: name the relationship first",
+   "steps": [
+    "1. Read both ideas. Ask: how are they connected?",
+    "2. Match the relationship: time (first, next, finally), result (so, therefore, as a result), contrast (however, although, on the other hand), example (for example, such as), addition (also, moreover), or restatement (in other words).",
+    "3. Check cohesion: pronouns like he, it, they, and this must point clearly to a noun the reader can find.",
+    "4. Read the whole paragraph in order. Every sentence should belong, and each step should follow the one before it."
+   ],
+   "hint": "Do not pick a transition because it sounds fancy. Pick it because it names the real connection."
+  },
+  {
+   "type": "example",
+   "title": "Worked example 1: a result transition",
+   "question": "The road was covered with ice. ___, the bus driver slowed down and drove with great care. Which transition best completes the sentence?",
+   "options": [
+    "For example",
+    "As a result",
+    "On the other hand",
+    "Before that"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Step 1: Name the ideas. Idea 1: the road was icy. Idea 2: the driver slowed down.",
+    "Step 2: Ask how they connect. The ice caused the careful driving, so this is a result.",
+    "Step 3: As a result names a result. For example would need an example, and on the other hand would need a contrast.",
+    "Step 4: Test it: The road was covered with ice. As a result, the bus driver slowed down. It makes sense."
+   ],
+   "explanation": {
+    "answer": "As a result",
+    "evidence_or_rule": "The icy road is the cause and slowing down is the result.",
+    "distractor_note": "On the other hand signals contrast, but the second idea does not oppose the first.",
+    "strategy": "Say the connection in plain words first: this happened, so that happened."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 1",
+   "question": "First, the students measured the plant. ___, they recorded its height in a table. Which transition best completes the sentence?",
+   "options": [
+    "However",
+    "For instance",
+    "Next",
+    "In contrast"
+   ],
+   "correct_index": 2,
+   "hint": "First tells you this is a sequence of steps. What word continues a sequence?",
+   "explanation": {
+    "answer": "Next",
+    "evidence_or_rule": "First and next work together to show time order.",
+    "distractor_note": "However and in contrast show opposition, but nothing here is opposed.",
+    "strategy": "When you see first, look for next, then, or finally to continue the order."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 2",
+   "question": "The new stadium seats 40,000 people. The old one, ___, held only 15,000. Which transition best completes the sentence?",
+   "options": [
+    "therefore",
+    "in contrast",
+    "for example",
+    "after that day"
+   ],
+   "correct_index": 1,
+   "hint": "Compare the two numbers. Are the ideas alike, or opposed?",
+   "explanation": {
+    "answer": "in contrast",
+    "evidence_or_rule": "40,000 against only 15,000 sets up a contrast between new and old.",
+    "distractor_note": "Therefore would mean the old size resulted from the new size, which makes no sense.",
+    "strategy": "Big-versus-small and old-versus-new usually signal contrast."
+   }
+  },
+  {
+   "type": "example",
+   "title": "Worked example 2: the common trap",
+   "question": "Omar told Yusuf that he had won the chess match. Which revision makes the meaning clear?",
+   "options": [
+    "Omar told Yusuf, \"You won the chess match.\"",
+    "Omar told Yusuf that he, Omar, had won it, as everyone already knew well.",
+    "He told him that he had won the chess match yesterday afternoon.",
+    "Omar told Yusuf about the chess match that he had won earlier that day."
+   ],
+   "correct_index": 0,
+   "steps": [
+    "Step 1: Find the trap. In the first sentence, he could mean Omar or Yusuf. The pronoun does not point clearly.",
+    "Step 2: A clear revision must name the winner or use direct speech.",
+    "Step 3: Omar told Yusuf, \"You won\" can only mean Yusuf won. It is clear.",
+    "Step 4: The other choices still hide the winner behind he or him, even when they are longer. Longer is not clearer."
+   ],
+   "explanation": {
+    "answer": "Omar told Yusuf, \"You won the chess match.\"",
+    "evidence_or_rule": "Direct speech with you points to Yusuf and removes the ambiguity.",
+    "distractor_note": "He told him that he had won keeps three unclear pronouns.",
+    "strategy": "For every pronoun, ask: who exactly? If two answers fit, revise."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 3: practice level",
+   "question": "(1) He returned the book to the library desk. (2) Ahmed chose a book about volcanoes. (3) The librarian stamped the due date inside the cover. (4) He read a chapter every night for a week. Which order makes a clear paragraph?",
+   "options": [
+    "2, 3, 4, 1",
+    "2, 4, 3, 1, with the stamp after the reading",
+    "1, 2, 3, 4",
+    "3, 2, 4, 1, starting at the library desk"
+   ],
+   "correct_index": 0,
+   "hint": "What must happen before Ahmed can read the book at home?",
+   "explanation": {
+    "answer": "2, 3, 4, 1",
+    "evidence_or_rule": "Choose, borrow, read, return is the only order that works in real life.",
+    "distractor_note": "Reading before the librarian stamps the book reverses borrowing and reading.",
+    "strategy": "Use time clues and real-life order: first things first, last things last."
+   }
+  },
+  {
+   "type": "practice-entry",
+   "title": "You are ready to practice",
+   "button": "Start practice",
+   "text": "In practice you will choose transitions, name relationships, order sentences, remove sentences that do not belong, and fix unclear pronouns. Always name the connection before you choose."
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "id": "sp-lesson-stronger-verbs-precise-word-choice",
+ "section": "skill-practice",
+ "unit": "L4",
+ "micro_skill": "stronger-verbs-precise-word-choice",
+ "map_skill": 11,
+ "skill_name_en": "Stronger verbs and precise word choice",
+ "bands": "B-C",
+ "goal_en": "I can replace weak verbs and vague words with stronger, more precise words that show exactly how an action is done.",
+ "estimated_minutes": 5,
+ "version": 1,
+ "status": "draft",
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "goal_en": "I can replace weak verbs and vague words with stronger, more precise words that show exactly how an action is done.",
+   "text": "Weak words like went, said, good, and thing hide the picture. Strong, precise words show it."
+  },
+  {
+   "type": "rule",
+   "title": "The strategy",
+   "hint": "How? Why? Then test the word in the sentence.",
+   "steps": [
+    "Step 1: Find the weak verb or vague word (went, said, looked, good, thing).",
+    "Step 2: Ask how the action is done and why. Look for clues: speed, volume, feeling, purpose.",
+    "Step 3: Choose a verb or word that carries that manner inside it, like crept, shouted, or thrilling.",
+    "Step 4: Test it. Read the sentence again and check the feeling matches: positive words for praise, negative words for criticism."
+   ]
+  },
+  {
+   "type": "example",
+   "title": "Worked example 1",
+   "question": "Yusuf entered the room quietly on tiptoe so that he would not wake his little brother. Which verb best replaces entered quietly?",
+   "options": [
+    "marched",
+    "crept",
+    "rushed",
+    "wandered"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Find the weak part: entered quietly.",
+    "Ask how and why: on tiptoe, so as not to wake his brother.",
+    "Crept means moving quietly and carefully to avoid being noticed.",
+    "Test it: Yusuf crept into the room. The picture is clear."
+   ],
+   "explanation": {
+    "answer": "crept",
+    "evidence_or_rule": "Tiptoeing so as not to wake someone is creeping.",
+    "distractor_note": "Marched is loud and firm, the opposite of what Yusuf wants.",
+    "strategy": "Let the purpose in the sentence choose the verb."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 1",
+   "hint": "How loud is the team, and how do they feel?",
+   "question": "When the final whistle blew, the whole team ___ with joy, jumping and waving their arms. Which verb best replaces the blank?",
+   "options": [
+    "whispered",
+    "muttered",
+    "replied",
+    "cheered"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "cheered",
+    "evidence_or_rule": "Jumping and waving with joy after winning means the team cheered loudly.",
+    "distractor_note": "Whispered is quiet, but the team's joy is loud and public.",
+    "strategy": "Match the verb to the volume the clues describe."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 2",
+   "hint": "What exactly makes the soup good?",
+   "question": "The soup was so ___ that everyone asked for a second bowl. Which word is the most precise?",
+   "options": [
+    "delicious",
+    "very nice",
+    "quite fine",
+    "okay"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "delicious",
+    "evidence_or_rule": "Asking for a second bowl shows the soup tasted delicious.",
+    "distractor_note": "Nice is vague; it could describe almost anything.",
+    "strategy": "Replace good and nice with the exact quality the clues show."
+   }
+  },
+  {
+   "type": "example",
+   "title": "Worked example 2: the common trap",
+   "question": "After his long shift, the tired worker ___ home, his shoulders drooping. Which verb best replaces the blank?",
+   "options": [
+    "strolled",
+    "strutted",
+    "trudged",
+    "sprinted"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "Trap warning: a stronger verb is not just a fancier verb. It must match the manner.",
+    "Clues: long shift, tired, shoulders drooping. The walking is heavy and slow.",
+    "Trudged carries tired, heavy walking. Strolled sounds relaxed and pleasant, so it is wrong here even though it is a strong verb.",
+    "Always check the feeling before you choose."
+   ],
+   "explanation": {
+    "answer": "trudged",
+    "evidence_or_rule": "Drooping shoulders after a long shift show heavy, tired walking.",
+    "distractor_note": "Strolled is a strong verb but with the wrong feeling; the worker is not relaxed.",
+    "strategy": "Stronger does not mean fancier; it means more exact."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 3",
+   "hint": "Is the word praising the student or criticizing him?",
+   "question": "The teacher praised Adam for being ___ with his money: he saved carefully and never wasted it. Which word best completes the sentence?",
+   "options": [
+    "stingy",
+    "greedy",
+    "very selfish",
+    "thrifty"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "thrifty",
+    "evidence_or_rule": "Saving carefully without waste is thrifty, and the teacher is praising Adam.",
+    "distractor_note": "Stingy is negative; it means refusing to share, which the sentence never says.",
+    "strategy": "Check whether the sentence praises or criticizes, then pick a word with the same feeling."
+   }
+  },
+  {
+   "type": "practice-entry",
+   "title": "Ready to practice?",
+   "text": "Now practice choosing stronger verbs and precise words. Ask how and why, then test your word in the sentence.",
+   "button": "Start practice"
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "bands": "B-C",
+ "cards": [
+  {
+   "goal_en": "I can choose present, past, future, and perfect verb forms by using time clues in the sentence.",
+   "text": "Verbs carry time. Today you will learn to read the time clues before you choose the verb.",
+   "title": "Your goal",
+   "type": "goal"
+  },
+  {
+   "hint": "Time words are signposts. Read them before you read the options.",
+   "steps": [
+    "1. Routines and facts use present simple: He reads every day. Water boils at 100 degrees.",
+    "2. Finished time uses past simple: yesterday, last night, and ago need visited, watched, went.",
+    "3. Future plans use will plus the base verb: We will travel tomorrow. Never will goes.",
+    "4. Perfect forms link times: has finished (past with a result now), had finished (earlier past), will have finished (done by a future time).",
+    "5. Watch since and for: since 2020 is a starting point; for five years is a length of time."
+   ],
+   "title": "The strategy: find the time clue first",
+   "type": "rule"
+  },
+  {
+   "correct_index": 1,
+   "explanation": {
+    "answer": "has lived",
+    "distractor_note": "Lived alone sounds finished, but since 2019 reaches up to now.",
+    "evidence_or_rule": "Since 2019 gives a starting point that continues to the present, so has lived is correct.",
+    "strategy": "Since plus a starting time usually needs has or have plus the participle."
+   },
+   "options": [
+    "lives yesterday",
+    "has lived",
+    "will lives",
+    "live every day"
+   ],
+   "question": "Yusuf ___ in this city since 2019. Which verb fits best?",
+   "steps": [
+    "Step 1: Find the time clue: since 2019.",
+    "Step 2: Since gives the start, and the action continues to now.",
+    "Step 3: That link needs the present perfect: has lived.",
+    "Step 4: Lives yesterday mixes present form with past time, so it is out."
+   ],
+   "title": "Worked example 1: since needs the perfect",
+   "type": "example"
+  },
+  {
+   "correct_index": 2,
+   "explanation": {
+    "answer": "visited",
+    "distractor_note": "Will visit is future, but last weekend is already finished.",
+    "evidence_or_rule": "Last weekend is finished time, so past simple visited is correct.",
+    "strategy": "Last week, last night, and yesterday force the past simple."
+   },
+   "hint": "Last weekend is finished time. Which tense matches finished time?",
+   "options": [
+    "visits every week",
+    "will visit tomorrow",
+    "visited",
+    "visit"
+   ],
+   "question": "We ___ our cousins last weekend. Which verb fits best?",
+   "title": "Try it 1",
+   "type": "try-it"
+  },
+  {
+   "correct_index": 0,
+   "explanation": {
+    "answer": "will start",
+    "distractor_note": "Starts every day is a routine, but next Monday is one future plan.",
+    "evidence_or_rule": "Next Monday points to the future, so will start is correct.",
+    "strategy": "After will, use the base verb: will start, never will starts."
+   },
+   "hint": "Next Monday has not happened yet.",
+   "options": [
+    "will start",
+    "starts every day",
+    "started yesterday",
+    "starting last week"
+   ],
+   "question": "The new course ___ next Monday. Which verb fits best?",
+   "title": "Try it 2",
+   "type": "try-it"
+  },
+  {
+   "correct_index": 3,
+   "explanation": {
+    "answer": "I saw that film yesterday.",
+    "distractor_note": "Have seen with yesterday is the trap; yesterday needs the past simple.",
+    "evidence_or_rule": "Yesterday is a finished time, so saw is correct and have seen is wrong with it.",
+    "strategy": "Never pair have or has with yesterday, last night, or ago."
+   },
+   "options": [
+    "I have seen that film yesterday.",
+    "I see that film yesterday.",
+    "I will saw that film yesterday.",
+    "I saw that film yesterday."
+   ],
+   "question": "Which sentence is correct?",
+   "steps": [
+    "Step 1: The trap is have seen yesterday. It sounds advanced, but it is wrong.",
+    "Step 2: Yesterday names a finished time, and the present perfect cannot take finished times.",
+    "Step 3: Finished time needs past simple: I saw that film yesterday.",
+    "Step 4: Compare: I have seen that film twice. No finished time, so the perfect works."
+   ],
+   "title": "Worked example 2: the common trap",
+   "type": "example"
+  },
+  {
+   "correct_index": 1,
+   "explanation": {
+    "answer": "had left",
+    "distractor_note": "Has left is present perfect; it does not order two past events.",
+    "evidence_or_rule": "The bus left before we arrived, so had left marks the earlier past action.",
+    "strategy": "Earlier past action: had plus participle. Later past action: past simple."
+   },
+   "hint": "Two past actions: which one happened first?",
+   "options": [
+    "has left just now",
+    "had left",
+    "will leave tomorrow",
+    "leaves every day"
+   ],
+   "question": "By the time we arrived at the stop, the bus ___ already left. Which verb fits best?",
+   "title": "Try it 3: practice level",
+   "type": "try-it"
+  },
+  {
+   "button": "Start practice",
+   "text": "In practice you will choose tenses, use time markers like since, for, already, and yet, build perfect forms, keep paragraphs consistent, and spot tense mistakes. Find the time clue first, every time.",
+   "title": "You are ready to practice",
+   "type": "practice-entry"
+  }
+ ],
+ "estimated_minutes": 5,
+ "goal_en": "I can choose present, past, future, and perfect verb forms by using time clues in the sentence.",
+ "id": "sp-lesson-verb-tense",
+ "map_skill": 7,
+ "micro_skill": "verb-tense",
+ "section": "skill-practice",
+ "skill_name_en": "Verb tense: present, past, future, perfect",
+ "status": "draft",
+ "unit": "L1",
+ "version": 1
+}

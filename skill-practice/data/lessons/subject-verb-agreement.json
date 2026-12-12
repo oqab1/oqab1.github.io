@@ -1,0 +1,143 @@
+{
+ "bands": "B-C",
+ "cards": [
+  {
+   "goal_en": "I can match a verb to its subject, even when other words come between them.",
+   "text": "A verb must agree with its subject: singular subjects take singular verbs, and plural subjects take plural verbs. Today you will learn to find the real subject every time.",
+   "title": "Your goal",
+   "type": "goal"
+  },
+  {
+   "hint": "Cross out the extra words in your head. What is left is the subject and verb.",
+   "steps": [
+    "1. Find the subject. Ask: who or what does the action? Ignore describing phrases that come after it, like of the teams or who won the races.",
+    "2. Decide: is the subject singular or plural? In the present, a singular subject usually takes a verb ending in -s: he plays, she reads, it works.",
+    "3. And joins subjects into a plural: Ali and Omar play. But with or and nor, the verb matches the nearer subject: Either Ali or Omar knows.",
+    "4. Everyone, everybody, each, nobody, and someone are singular: Everyone is ready. Each student has a book."
+   ],
+   "title": "The strategy: find the real subject first",
+   "type": "rule"
+  },
+  {
+   "correct_index": 1,
+   "explanation": {
+    "answer": "carries",
+    "distractor_note": "Carry is tempting because scouts is plural, but scouts sits inside a describing phrase.",
+    "evidence_or_rule": "The subject is leader, singular, so the present-tense verb is carries.",
+    "strategy": "Cross out of-phrases before you choose the verb."
+   },
+   "options": [
+    "carry",
+    "carries",
+    "carrying",
+    "to carry"
+   ],
+   "question": "The leader of the scouts ___ a flag on every trip.",
+   "steps": [
+    "Step 1: Find the subject. Who carries the flag? The leader.",
+    "Step 2: Of the scouts only describes the leader. Cross it out: The leader ___ a flag.",
+    "Step 3: Leader is singular, and every trip shows a habit, so the verb is carries.",
+    "Step 4: Carry matches scouts, but scouts is not the subject. The describing phrase is the trap."
+   ],
+   "title": "Worked example 1: ignore the describing phrase",
+   "type": "example"
+  },
+  {
+   "correct_index": 2,
+   "explanation": {
+    "answer": "study",
+    "distractor_note": "Studies ends in -s, which fits one student, not students.",
+    "evidence_or_rule": "Students is plural, so the verb is study, with no -s. Every morning shows a habit.",
+    "strategy": "Plural subject, verb without -s. Singular subject, verb with -s."
+   },
+   "hint": "The subject is students. Is that one or many?",
+   "options": [
+    "studies",
+    "studying",
+    "study",
+    "to study"
+   ],
+   "question": "The students in my class ___ English every morning.",
+   "title": "Try it 1",
+   "type": "try-it"
+  },
+  {
+   "correct_index": 3,
+   "explanation": {
+    "answer": "has",
+    "distractor_note": "Have fits a plural subject, but everyone is singular in grammar.",
+    "evidence_or_rule": "Everyone is a singular indefinite pronoun, so it takes has.",
+    "strategy": "Everyone, everybody, each, and nobody always take singular verbs."
+   },
+   "hint": "Everyone talks about the whole team, but grammar treats it as one.",
+   "options": [
+    "have",
+    "having",
+    "haves",
+    "has"
+   ],
+   "question": "Everyone on the team ___ a blue shirt today.",
+   "title": "Try it 2",
+   "type": "try-it"
+  },
+  {
+   "correct_index": 0,
+   "explanation": {
+    "answer": "is",
+    "distractor_note": "Are agrees with the boys, but the boys is not the nearer subject.",
+    "evidence_or_rule": "With neither...nor, the nearer subject captain is singular, so the verb is is.",
+    "strategy": "With or and nor, cover the first subject and match the closer one."
+   },
+   "options": [
+    "is",
+    "are",
+    "were",
+    "am"
+   ],
+   "question": "Neither the boys nor the captain ___ late for practice today.",
+   "steps": [
+    "Step 1: Two subjects are joined by nor: the boys and the captain.",
+    "Step 2: With or and nor, the verb matches the nearer subject. The captain is closer to the verb.",
+    "Step 3: Captain is singular, so the verb is is.",
+    "Step 4: Are matches the boys, but the boys is farther away. That distance is the trap."
+   ],
+   "title": "Worked example 2: the common trap with or and nor",
+   "type": "example"
+  },
+  {
+   "correct_index": 3,
+   "explanation": {
+    "answer": "is",
+    "distractor_note": "Are matches books, but books is inside the describing phrase.",
+    "evidence_or_rule": "The subject is number, singular, so the verb is is.",
+    "strategy": "The number of is singular; a number of is plural. Learn the pair."
+   },
+   "hint": "The subject is number, not books. Of books only describes it.",
+   "options": [
+    "are",
+    "were",
+    "am",
+    "is"
+   ],
+   "question": "The number of books in the library ___ growing every year.",
+   "title": "Try it 3: practice level",
+   "type": "try-it"
+  },
+  {
+   "button": "Start practice",
+   "text": "In practice you will choose verbs, spot agreement errors, and handle compound subjects, describing phrases, and words like everyone and each. Find the real subject first, then match the verb.",
+   "title": "You are ready to practice",
+   "type": "practice-entry"
+  }
+ ],
+ "estimated_minutes": 5,
+ "goal_en": "I can match a verb to its subject, even when other words come between them.",
+ "id": "sp-lesson-subject-verb-agreement",
+ "map_skill": 7,
+ "micro_skill": "subject-verb-agreement",
+ "section": "skill-practice",
+ "skill_name_en": "Subject-verb agreement (including compound subjects)",
+ "status": "draft",
+ "unit": "L1",
+ "version": 1
+}

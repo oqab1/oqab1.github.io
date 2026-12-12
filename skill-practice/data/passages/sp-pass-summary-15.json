@@ -1,0 +1,9 @@
+{
+ "id": "sp-pass-summary-15",
+ "title": "How GPS Finds Your Place",
+ "genre": "informational",
+ "band": "C",
+ "word_count": 87,
+ "text": "The Global Positioning System, or GPS, uses satellites circling high above Earth. Each satellite constantly broadcasts a signal stating its position and the exact time. A receiver in a phone or car compares signals from several satellites; because the signals travel at the speed of light, tiny differences in arrival time reveal the distance to each satellite. Combining these distances, the receiver calculates its own location within a few meters. GPS guides drivers, helps farmers plant straight rows, and lets rescue teams find people in remote places.",
+ "tier_group": "skill20-level3"
+}

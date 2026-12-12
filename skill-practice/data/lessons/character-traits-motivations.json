@@ -1,0 +1,142 @@
+{
+ "id": "sp-lesson-character-traits-motivations",
+ "section": "skill-practice",
+ "unit": "R3",
+ "micro_skill": "character-traits-motivations",
+ "map_skill": 3,
+ "bands": "B-C",
+ "skill_name_en": "Character traits and motivations (with evidence)",
+ "goal_en": "I can describe a character's traits and motivations and prove them with evidence from the story.",
+ "estimated_minutes": 5,
+ "version": 1,
+ "status": "draft",
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "goal_en": "I can describe a character's traits and motivations and prove them with evidence from the story.",
+   "text": "A trait is what a character is like inside. A motivation is why the character acts. Today you will find both and prove them."
+  },
+  {
+   "type": "rule",
+   "title": "The strategy: watch, ask why, prove it",
+   "steps": [
+    "1. Watch what the character does and says, especially when things get hard.",
+    "2. Name the trait in one word: patient, honest, determined, kind.",
+    "3. Ask why: what does the character want, fear, or care about? That is the motivation.",
+    "4. Prove it: point to the exact action or line that shows the trait. If you cannot point to it, choose again."
+   ],
+   "hint": "Actions prove traits. One small detail is not enough."
+  },
+  {
+   "type": "example",
+   "title": "Worked example 1: finding a trait",
+   "question": "Read: When the class plant wilted, Omar checked the soil, moved it away from the hot window, and watered it a little each day for a week until new leaves opened. Which word best describes Omar?",
+   "options": [
+    "careful and patient",
+    "proud and loud",
+    "quick and careless",
+    "shy and silent"
+   ],
+   "correct_index": 0,
+   "steps": [
+    "Step 1: Watch the actions. Omar checks, moves, and waters the plant over a whole week.",
+    "Step 2: Name the trait. Steady care over time shows he is careful and patient.",
+    "Step 3: Check the others. Nothing shows pride, carelessness, or shyness.",
+    "Step 4: Prove it with the week of daily watering. That action matches the trait."
+   ],
+   "explanation": {
+    "answer": "careful and patient",
+    "evidence_or_rule": "Omar tends the plant a little each day for a week until it recovers.",
+    "distractor_note": "Quick and careless is the opposite of his slow, steady care.",
+    "strategy": "Match the trait word to repeated actions, not to one detail."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 1",
+   "question": "Read: When Yusuf dropped his lunch money in the hall, his friend Hamad picked it up and ran after him to return it, even though Hamad had no money for his own lunch. Which word best describes Hamad?",
+   "options": [
+    "honest",
+    "forgetful",
+    "hungry",
+    "funny"
+   ],
+   "correct_index": 0,
+   "hint": "Hamad could have kept the money. What did he choose to do?",
+   "explanation": {
+    "answer": "honest",
+    "evidence_or_rule": "Hamad returns money he needs himself instead of keeping it.",
+    "distractor_note": "Hungry may be true, but returning the money shows honesty.",
+    "strategy": "A trait is clearest when the character gives something up."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 2",
+   "question": "Read: Every evening, Khalid practiced the same hard piano piece. His fingers stumbled, but he slowed down, marked the hard bars, and played them again. Why does Khalid keep practicing?",
+   "options": [
+    "He wants to master the hard parts.",
+    "He wants to avoid his homework.",
+    "He wants a new piano at home.",
+    "He wants to play faster than others."
+   ],
+   "correct_index": 0,
+   "hint": "Motivation answers why. What is Khalid working toward?",
+   "explanation": {
+    "answer": "He wants to master the hard parts.",
+    "evidence_or_rule": "He marks the hard bars and repeats them to improve.",
+    "distractor_note": "Nothing mentions homework, a new piano, or racing others.",
+    "strategy": "Find the goal behind the repeated action."
+   }
+  },
+  {
+   "type": "example",
+   "title": "Worked example 2: the common trap",
+   "question": "Read: Tariq loved football and wore his team shirt every Friday. When a younger boy fell during practice, Tariq stopped, helped him up, and walked him to the bench before rejoining the game. Which trait does Tariq show when the boy falls?",
+   "options": [
+    "sporty",
+    "kind",
+    "proud",
+    "busy"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Step 1: Spot the trap. The shirt and football suggest sporty, but that is a topic detail.",
+    "Step 2: Watch the choice. Tariq stops his own game to help a younger boy.",
+    "Step 3: Name the trait that the choice proves: kind.",
+    "Step 4: Prove it: he helps the boy up and walks him to the bench."
+   ],
+   "explanation": {
+    "answer": "kind",
+    "evidence_or_rule": "Tariq stops playing to help the fallen boy to the bench.",
+    "distractor_note": "Sporty describes his interest, not his character in this moment.",
+    "strategy": "Do not pick a trait from clothing or hobbies; pick it from choices."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 3: practice level",
+   "question": "Read: At first, Majid rushed through visits and checked the clock. Later he left his phone in his bag, asked questions, and listened to the end of each story. How does Majid change?",
+   "options": [
+    "He becomes a better listener.",
+    "He stops visiting altogether.",
+    "He learns to tell longer stories.",
+    "He becomes impatient with others."
+   ],
+   "correct_index": 0,
+   "hint": "Compare Majid at the start with Majid at the end.",
+   "explanation": {
+    "answer": "He becomes a better listener.",
+    "evidence_or_rule": "He puts the phone away, asks questions, and listens to the end.",
+    "distractor_note": "He still visits; what changes is how he listens.",
+    "strategy": "For change questions, compare the first and last actions."
+   }
+  },
+  {
+   "type": "practice-entry",
+   "title": "You are ready to practice",
+   "text": "Watch what the character does, ask why, and prove your answer with evidence. Start practice when you are ready."
+  }
+ ]
+}

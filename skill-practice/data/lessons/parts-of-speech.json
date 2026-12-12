@@ -1,0 +1,143 @@
+{
+ "id": "sp-lesson-parts-of-speech",
+ "section": "skill-practice",
+ "unit": "L1",
+ "micro_skill": "parts-of-speech",
+ "map_skill": 7,
+ "skill_name_en": "Parts of speech in sentences",
+ "bands": "A-B",
+ "estimated_minutes": 5,
+ "goal_en": "I can name the part of speech of a word by looking at the job it does in the sentence.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "goal_en": "I can name the part of speech of a word by looking at the job it does in the sentence.",
+   "text": "Every word in a sentence has a job. Today you will learn to spot that job instead of guessing from the word alone."
+  },
+  {
+   "type": "rule",
+   "title": "The strategy: ask what job the word does",
+   "steps": [
+    "1. Nouns name people, places, things, or ideas. Pronouns take the place of nouns, like he, it, and they.",
+    "2. Verbs show action or being. Adjectives describe nouns. Adverbs describe verbs and often tell how, when, or where.",
+    "3. Prepositions show position or relationship, like under, on, and before. Conjunctions join words or ideas, like and, but, and because.",
+    "4. Never judge by the word alone. The same word can do different jobs in different sentences, so always check its job here."
+   ],
+   "hint": "Ask: does it name, act, describe, join, or show position?"
+  },
+  {
+   "type": "example",
+   "title": "Worked example 1: find the adverb",
+   "question": "In the sentence \"The goalkeeper jumped quickly and caught the ball,\" which word is an adverb?",
+   "options": [
+    "goalkeeper",
+    "jumped",
+    "quickly",
+    "ball"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "Step 1: Find the verb. Jumped shows the action.",
+    "Step 2: Ask how he jumped. The answer is quickly.",
+    "Step 3: A word that tells how a verb happens is an adverb, so quickly is the adverb.",
+    "Step 4: Goalkeeper and ball name things, so they are nouns. Jumped is the verb."
+   ],
+   "explanation": {
+    "answer": "quickly",
+    "evidence_or_rule": "Quickly tells how the goalkeeper jumped, so it describes the verb.",
+    "distractor_note": "Jumped is tempting because it sits beside quickly, but jumped shows the action itself.",
+    "strategy": "Find the verb first, then ask how, when, or where it happened."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 1",
+   "question": "In the sentence \"The small robot rolled across the floor,\" which word is an adjective?",
+   "options": [
+    "small",
+    "robot",
+    "rolled",
+    "across"
+   ],
+   "correct_index": 0,
+   "hint": "An adjective describes a noun. Which word tells what kind of robot it is?",
+   "explanation": {
+    "answer": "small",
+    "evidence_or_rule": "Small describes the noun robot, so it is an adjective.",
+    "distractor_note": "Across shows position, so it is a preposition, not a describing word for robot.",
+    "strategy": "Find the noun, then look for the word that describes it."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 2",
+   "question": "In the sentence \"Sami put his notebook in his bag,\" which word is a preposition?",
+   "options": [
+    "put",
+    "notebook",
+    "in",
+    "bag"
+   ],
+   "correct_index": 2,
+   "hint": "A preposition shows position or relationship, like on, under, or in.",
+   "explanation": {
+    "answer": "in",
+    "evidence_or_rule": "In shows where the notebook went, so it is a preposition.",
+    "distractor_note": "Bag names a thing, so it is a noun, even though it follows the preposition.",
+    "strategy": "Look for the small word that links a noun to the rest of the sentence."
+   }
+  },
+  {
+   "type": "example",
+   "title": "Worked example 2: the common trap",
+   "question": "In the sentence \"The friendly coach helped every player,\" what part of speech is friendly?",
+   "options": [
+    "adverb",
+    "adjective",
+    "verb",
+    "preposition"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Step 1: Friendly ends in -ly, and many adverbs end in -ly. That is the trap.",
+    "Step 2: Check the job. Friendly describes the noun coach.",
+    "Step 3: A word that describes a noun is an adjective, even when it ends in -ly.",
+    "Step 4: The job in the sentence always wins over the ending of the word."
+   ],
+   "explanation": {
+    "answer": "adjective",
+    "evidence_or_rule": "Friendly describes coach, a noun, so it works as an adjective.",
+    "distractor_note": "Adverb is tempting only because of the -ly ending; friendly does not describe a verb here.",
+    "strategy": "Ignore the ending and ask what the word describes."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 3: practice level",
+   "question": "In the sentence \"Please water the plants before noon,\" what part of speech is water?",
+   "options": [
+    "noun",
+    "adjective",
+    "verb",
+    "adverb"
+   ],
+   "correct_index": 2,
+   "hint": "Water can name a drink, but what job does it do in this sentence?",
+   "explanation": {
+    "answer": "verb",
+    "evidence_or_rule": "Water shows the action someone must do to the plants, so it is a verb here.",
+    "distractor_note": "Noun is tempting because water often names a thing, but here it is the action.",
+    "strategy": "Same word, different job: always judge the word inside its sentence."
+   }
+  },
+  {
+   "type": "practice-entry",
+   "title": "You are ready to practice",
+   "button": "Start practice",
+   "text": "In practice you will identify parts of speech, explain a word's job, swap in a word with the same job, and choose between adjectives and adverbs. Always ask: what job does this word do here?"
+  }
+ ]
+}

@@ -55,7 +55,7 @@
    "n": 1,
    "unit": "R1",
    "name": "Determine word meaning from context clues",
-   "bands": "B–C",
+   "bands": "B-C",
    "map_skill": 1,
    "starred": true,
    "ready": true
@@ -65,7 +65,7 @@
    "n": 2,
    "unit": "R1",
    "name": "Use contrast and inference clues for meaning",
-   "bands": "B–C",
+   "bands": "B-C",
    "map_skill": 1,
    "starred": true,
    "ready": true
@@ -95,7 +95,7 @@
    "n": 5,
    "unit": "R1",
    "name": "Figurative meanings of words and phrases",
-   "bands": "B–C",
+   "bands": "B-C",
    "map_skill": 1,
    "starred": true,
    "ready": true
@@ -115,7 +115,7 @@
    "n": 7,
    "unit": "R2",
    "name": "Prefixes: un-, re-, pre-, dis-, mis-",
-   "bands": "A–B",
+   "bands": "A-B",
    "map_skill": 2,
    "starred": true,
    "ready": true
@@ -125,7 +125,7 @@
    "n": 8,
    "unit": "R2",
    "name": "Suffixes: -ful, -less, -ness, -ment, -ly",
-   "bands": "A–B",
+   "bands": "A-B",
    "map_skill": 2,
    "starred": true,
    "ready": true
@@ -135,7 +135,7 @@
    "n": 9,
    "unit": "R2",
    "name": "Greek and Latin roots I",
-   "bands": "B–C",
+   "bands": "B-C",
    "map_skill": 2,
    "starred": true,
    "ready": true
@@ -175,20 +175,20 @@
    "n": 13,
    "unit": "R3",
    "name": "Determine the theme of a short story",
-   "bands": "B–C",
+   "bands": "B-C",
    "map_skill": 3,
    "starred": true,
    "ready": true
   },
   {
-   "id": "character-traits-and-motivations",
+   "id": "character-traits-motivations",
    "n": 14,
    "unit": "R3",
    "name": "Character traits and motivations",
-   "bands": "B–C",
+   "bands": "B-C",
    "map_skill": 3,
    "starred": true,
-   "ready": false
+   "ready": true
   },
   {
    "id": "plot-conflict-climax-resolution",
@@ -215,7 +215,7 @@
    "n": 17,
    "unit": "R3",
    "name": "Figurative language: simile, metaphor",
-   "bands": "B–C",
+   "bands": "B-C",
    "map_skill": 4,
    "starred": true,
    "ready": true
@@ -231,34 +231,34 @@
    "ready": false
   },
   {
-   "id": "central-idea-and-supporting-details",
+   "id": "central-idea-details",
    "n": 19,
    "unit": "R4",
    "name": "Central idea and supporting details",
-   "bands": "B–C",
+   "bands": "B-C",
    "map_skill": 5,
    "starred": true,
-   "ready": false
+   "ready": true
   },
   {
    "id": "summarize-informational-text",
    "n": 20,
    "unit": "R4",
    "name": "Summarize informational text",
-   "bands": "B–C",
+   "bands": "B-C",
    "map_skill": 5,
    "starred": true,
-   "ready": false
+   "ready": true
   },
   {
-   "id": "draw-inferences-and-cite-evidence",
+   "id": "inferences-evidence",
    "n": 21,
    "unit": "R4",
    "name": "Draw inferences and cite evidence",
-   "bands": "B–D",
+   "bands": "B-D",
    "map_skill": 6,
    "starred": true,
-   "ready": false
+   "ready": true
   },
   {
    "id": "author-s-purpose-and-point-of-view",
@@ -291,34 +291,34 @@
    "ready": false
   },
   {
-   "id": "parts-of-speech-in-sentences",
+   "id": "parts-of-speech",
    "n": 25,
    "unit": "L1",
    "name": "Parts of speech in sentences",
-   "bands": "A–B",
+   "bands": "A-B",
    "map_skill": 7,
    "starred": true,
-   "ready": false
+   "ready": true
   },
   {
    "id": "subject-verb-agreement",
    "n": 26,
    "unit": "L1",
    "name": "Subject-verb agreement",
-   "bands": "B–C",
+   "bands": "B-C",
    "map_skill": 7,
    "starred": true,
-   "ready": false
+   "ready": true
   },
   {
-   "id": "verb-tense-simple-and-perfect",
+   "id": "verb-tense",
    "n": 27,
    "unit": "L1",
    "name": "Verb tense: simple and perfect",
-   "bands": "B–C",
+   "bands": "B-C",
    "map_skill": 7,
    "starred": true,
-   "ready": false
+   "ready": true
   },
   {
    "id": "pronouns-and-antecedents",
@@ -355,20 +355,20 @@
    "n": 31,
    "unit": "L2",
    "name": "Complete sentences, fragments, run-ons",
-   "bands": "B–C",
+   "bands": "B-C",
    "map_skill": 8,
    "starred": true,
-   "ready": false
+   "ready": true
   },
   {
-   "id": "phrases-and-clauses",
+   "id": "phrases-clauses-sentence-types",
    "n": 32,
    "unit": "L2",
    "name": "Phrases and clauses",
-   "bands": "B–C",
+   "bands": "B-C",
    "map_skill": 8,
    "starred": true,
-   "ready": false
+   "ready": true
   },
   {
    "id": "parallel-structure",
@@ -391,14 +391,14 @@
    "ready": false
   },
   {
-   "id": "combining-sentences-with-conjunctions",
+   "id": "combining-sentences",
    "n": 35,
    "unit": "L2",
    "name": "Combining sentences with conjunctions",
-   "bands": "B–C",
+   "bands": "B-C",
    "map_skill": 8,
    "starred": true,
-   "ready": false
+   "ready": true
   },
   {
    "id": "sentence-variety-and-length-control",
@@ -411,24 +411,24 @@
    "ready": false
   },
   {
-   "id": "commas-lists-compounds-introductions",
+   "id": "commas-lists-compound-introductory",
    "n": 37,
    "unit": "L3",
    "name": "Commas: lists, compounds, introductions",
-   "bands": "B–C",
+   "bands": "B-C",
    "map_skill": 9,
    "starred": true,
-   "ready": false
+   "ready": true
   },
   {
-   "id": "apostrophes-possessives-and-contractions",
+   "id": "apostrophes-possessives-contractions",
    "n": 38,
    "unit": "L3",
    "name": "Apostrophes: possessives and contractions",
-   "bands": "A–C",
+   "bands": "A-C",
    "map_skill": 9,
    "starred": true,
-   "ready": false
+   "ready": true
   },
   {
    "id": "capitalization-rules",
@@ -455,10 +455,10 @@
    "n": 41,
    "unit": "L3",
    "name": "Commonly confused words",
-   "bands": "B–C",
+   "bands": "B-C",
    "map_skill": 10,
    "starred": true,
-   "ready": false
+   "ready": true
   },
   {
    "id": "spelling-patterns-and-suffix-rules",
@@ -471,34 +471,34 @@
    "ready": false
   },
   {
-   "id": "revise-for-clarity-and-concision",
+   "id": "revise-clarity-concision",
    "n": 43,
    "unit": "L4",
    "name": "Revise for clarity and concision",
-   "bands": "B–C",
+   "bands": "B-C",
    "map_skill": 11,
    "starred": true,
-   "ready": false
+   "ready": true
   },
   {
-   "id": "stronger-verbs-and-precise-words",
+   "id": "stronger-verbs-precise-word-choice",
    "n": 44,
    "unit": "L4",
    "name": "Stronger verbs and precise words",
-   "bands": "B–C",
+   "bands": "B-C",
    "map_skill": 11,
    "starred": true,
-   "ready": false
+   "ready": true
   },
   {
-   "id": "transitions-and-cohesion",
+   "id": "transitions-cohesion",
    "n": 45,
    "unit": "L4",
    "name": "Transitions and cohesion",
-   "bands": "B–C",
+   "bands": "B-C",
    "map_skill": 12,
    "starred": true,
-   "ready": false
+   "ready": true
   },
   {
    "id": "topic-and-concluding-sentences",

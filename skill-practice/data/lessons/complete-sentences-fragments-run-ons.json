@@ -1,0 +1,143 @@
+{
+ "bands": "B-C",
+ "cards": [
+  {
+   "goal_en": "I can tell complete sentences from fragments and run-ons, and fix both errors.",
+   "text": "Every strong sentence stands on its own. Today you will learn to spot the two ways sentences fall down.",
+   "title": "Your goal",
+   "type": "goal"
+  },
+  {
+   "hint": "Subject + complete verb + complete thought. Two complete thoughts need correct joining.",
+   "steps": [
+    "1. A complete sentence has a subject, a complete verb, and a complete thought: The team won.",
+    "2. A fragment is missing a piece: Running fast. Because we won. The tall trees.",
+    "3. A run-on pushes two complete sentences together: We won we celebrated. A comma alone does not fix it.",
+    "4. Fix run-ons with a period, a semicolon, or a comma plus and, but, or so."
+   ],
+   "title": "The strategy: test every sentence",
+   "type": "rule"
+  },
+  {
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Because the match ended late.",
+    "distractor_note": "The other choices each have a subject, a complete verb, and a complete thought.",
+    "evidence_or_rule": "'Because' makes the clause depend on a main clause that never comes.",
+    "strategy": "When a choice starts with because, although, or when, check for a main clause after it."
+   },
+   "options": [
+    "The match ended late.",
+    "We walked home after the match.",
+    "Because the match ended late.",
+    "The players celebrated their win."
+   ],
+   "question": "Which choice is a sentence fragment?",
+   "steps": [
+    "Step 1: Test each choice for a subject and a complete verb.",
+    "Step 2: 'Because the match ended late' has both, so keep checking.",
+    "Step 3: 'Because' promises a result, but no main clause follows. The thought is unfinished.",
+    "Step 4: That makes it a fragment, even though it looks long enough."
+   ],
+   "title": "Worked example 1: spotting a fragment",
+   "type": "example"
+  },
+  {
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The library closed early, so we studied at home.",
+    "distractor_note": "A comma alone between two complete sentences is a comma splice.",
+    "evidence_or_rule": "Comma plus 'so' correctly joins the cause to its result.",
+    "strategy": "If both sides stand alone, a comma needs a joining word with it."
+   },
+   "hint": "Both sides can stand alone. What must join them?",
+   "options": [
+    "The library closed early, so we studied at home.",
+    "The library closed early, we studied at home together.",
+    "Closing early, the library we studied at home together.",
+    "The library closed early we studied, at home."
+   ],
+   "question": "Which choice fixes this run-on? The library closed early we studied at home.",
+   "title": "Try it 1",
+   "type": "try-it"
+  },
+  {
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The students were preparing for the science fair.",
+    "distractor_note": "Adding words like 'eagerly' makes a fragment longer, not complete.",
+    "evidence_or_rule": "'Were' is the helping verb that completes 'preparing'.",
+    "strategy": "Check -ing words: they need is, are, was, or were."
+   },
+   "hint": "Look for a helping verb with the -ing word.",
+   "options": [
+    "The students preparing for the science fair eagerly.",
+    "Preparing for the science fair, the students.",
+    "For the science fair, the students preparing.",
+    "The students were preparing for the science fair."
+   ],
+   "question": "Which choice fixes this fragment? The students preparing for the science fair.",
+   "title": "Try it 2",
+   "type": "try-it"
+  },
+  {
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The first bridge design failed; however, the engineers built a stronger one.",
+    "distractor_note": "A comma before 'however' is the classic comma splice trap.",
+    "evidence_or_rule": "'However' between complete sentences needs a semicolon before it and a comma after it.",
+    "strategy": "Treat however and therefore the same way: semicolon before, comma after."
+   },
+   "options": [
+    "The first bridge design failed completely, however the engineers built a stronger one.",
+    "The first bridge design failed; however, the engineers built a stronger one.",
+    "The first bridge design failed completely however, the engineers built a stronger one.",
+    "Failing however, the first design the engineers built a stronger one."
+   ],
+   "question": "Which choice best fixes this run-on? The first bridge design failed however the engineers built a stronger one.",
+   "steps": [
+    "Step 1: Find the two complete thoughts: the design failed / the engineers built a stronger one.",
+    "Step 2: The trap is putting only a comma before 'however'. That is a comma splice.",
+    "Step 3: 'However' is not a joining word like 'but', so it needs stronger punctuation.",
+    "Step 4: Use a semicolon before 'however' and a comma after it."
+   ],
+   "title": "Worked example 2: the common trap",
+   "type": "example"
+  },
+  {
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Although the path was narrow, we reached the waterfall.",
+    "distractor_note": "A comma alone between two complete sentences does not fix a run-on.",
+    "evidence_or_rule": "'Although' makes the first idea dependent, so the sentence is complete and shows contrast.",
+    "strategy": "Choose the joining word that matches the meaning: although for contrast, because for a reason, so for a result."
+   },
+   "hint": "The two ideas contrast. Which word shows that?",
+   "options": [
+    "The path was very narrow, we reached the waterfall together.",
+    "The path was very narrow we reached, the waterfall together.",
+    "Although the path was narrow, we reached the waterfall.",
+    "Narrow, the path we reached the waterfall."
+   ],
+   "question": "Which revision best combines these into one correct sentence? The path was narrow. We reached the waterfall.",
+   "title": "Try it 3: practice level",
+   "type": "try-it"
+  },
+  {
+   "button": "Start practice",
+   "text": "In practice you will identify complete sentences, fragments, and run-ons, and fix both errors. Test every choice: subject, complete verb, complete thought, and correct joining.",
+   "title": "You are ready to practice",
+   "type": "practice-entry"
+  }
+ ],
+ "estimated_minutes": 5,
+ "goal_en": "I can tell complete sentences from fragments and run-ons, and fix both errors.",
+ "id": "sp-lesson-complete-sentences-fragments-run-ons",
+ "map_skill": 8,
+ "micro_skill": "complete-sentences-fragments-run-ons",
+ "section": "skill-practice",
+ "skill_name_en": "Complete sentences, fragments, and run-ons",
+ "status": "draft",
+ "unit": "L2",
+ "version": 1
+}

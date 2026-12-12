@@ -1,0 +1,143 @@
+{
+ "bands": "B-C",
+ "cards": [
+  {
+   "goal_en": "I can combine short sentences with conjunctions and relative clauses to show how ideas connect.",
+   "text": "Short, choppy sentences hide the link between ideas. Today you will join them so the link is clear.",
+   "title": "Your goal",
+   "type": "goal"
+  },
+  {
+   "hint": "First name the link, then choose the joining word.",
+   "steps": [
+    "1. Name the link: addition (and), contrast (but, although), choice (or), result (so), reason (because), time (when, after, before), or condition (if, unless).",
+    "2. Equal ideas take a coordinating conjunction: and, but, or, so. Put a comma before it when both sides are complete sentences.",
+    "3. A reason, time, or condition clause takes a subordinating word: because, when, although, if. It cannot stand alone.",
+    "4. To add information about a noun, use a relative clause: who for people, which or that for things, whose for possession, where for places."
+   ],
+   "title": "The strategy: name the link first",
+   "type": "rule"
+  },
+  {
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Although the path was muddy, we reached the lake before lunch.",
+    "distractor_note": "Because would make the mud the reason we arrived early, which reverses the logic.",
+    "evidence_or_rule": "Although shows contrast: a muddy path, yet an early arrival.",
+    "strategy": "Unexpected result means although or but, never because."
+   },
+   "options": [
+    "Because the path was muddy and slippery, we reached the lake before lunch.",
+    "The path was muddy, we reached the lake before lunch that day.",
+    "Although the path was muddy, we reached the lake before lunch.",
+    "Unless the path was muddy and slippery, we reached the lake before lunch."
+   ],
+   "question": "Which sentence best combines these two sentences? The path was muddy. We reached the lake before lunch.",
+   "steps": [
+    "Step 1: Name the link. A muddy path usually slows people down, yet we arrived early. That is contrast.",
+    "Step 2: Contrast words are but and although. Because would give a reason, and mud is not a reason to arrive early.",
+    "Step 3: Start with Although and keep both facts: Although the path was muddy, we reached the lake before lunch.",
+    "Step 4: Check the comma splice trap: a comma alone cannot join two complete sentences."
+   ],
+   "title": "Worked example 1: contrast with although",
+   "type": "example"
+  },
+  {
+   "correct_index": 0,
+   "explanation": {
+    "answer": "so",
+    "distractor_note": "Although would contrast the ideas, yet waiting is the expected result of a long line.",
+    "evidence_or_rule": "So shows result: the long line caused the waiting.",
+    "strategy": "Cause first, result second: so joins them."
+   },
+   "hint": "Did the long line cause the waiting, or contrast with it?",
+   "options": [
+    "so",
+    "or",
+    "although",
+    "unless"
+   ],
+   "question": "Choose the word that best completes the sentence. The line at the gate was long, ___ we waited patiently for our turn.",
+   "title": "Try it 1",
+   "type": "try-it"
+  },
+  {
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The telescope, which the school bought last year, shows the rings of Saturn.",
+    "distractor_note": "Who is for people, and a telescope is a thing.",
+    "evidence_or_rule": "Which adds extra information about a thing, with commas around the clause.",
+    "strategy": "Person takes who; thing takes which or that."
+   },
+   "hint": "The clause describes a thing, not a person.",
+   "options": [
+    "The telescope, who the school bought last year, shows the rings of Saturn clearly.",
+    "The telescope shows the rings of Saturn, the school bought it last year.",
+    "The telescope which it the school bought last year shows the rings of Saturn.",
+    "The telescope, which the school bought last year, shows the rings of Saturn."
+   ],
+   "question": "Which sentence best combines these two sentences? The telescope shows the rings of Saturn. The school bought it last year.",
+   "title": "Try it 2",
+   "type": "try-it"
+  },
+  {
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The road was icy; however, the bus arrived on time.",
+    "distractor_note": "Commas around however do not join two complete sentences.",
+    "evidence_or_rule": "However is not a conjunction, so a semicolon or period must come before it.",
+    "strategy": "However, therefore, and meanwhile need a semicolon or a period first."
+   },
+   "options": [
+    "The road was icy and slippery, however, the bus arrived on time that morning.",
+    "The road was icy; however, the bus arrived on time.",
+    "The road was icy however, the bus arrived on time that morning.",
+    "The road was icy, however and the bus arrived on time that morning."
+   ],
+   "question": "Which sentence fixes the comma splice? The road was icy, however, the bus arrived on time.",
+   "steps": [
+    "Step 1: Spot the trap. However looks like but, so students join sentences with commas around it.",
+    "Step 2: However is not a conjunction. It cannot join two complete sentences.",
+    "Step 3: Put a semicolon before however and a comma after it: icy; however, the bus arrived on time.",
+    "Step 4: The same rule covers therefore and meanwhile."
+   ],
+   "title": "Worked example 2: the common trap with however",
+   "type": "example"
+  },
+  {
+   "correct_index": 2,
+   "explanation": {
+    "answer": "whose",
+    "distractor_note": "Who's means who is, which cannot stand before the noun design.",
+    "evidence_or_rule": "Whose shows possession: the design belonged to the student.",
+    "strategy": "If his or her fits before the noun, choose whose."
+   },
+   "hint": "Try his design in the gap. Which word means the same?",
+   "options": [
+    "who is",
+    "which one",
+    "whose",
+    "whom"
+   ],
+   "question": "Choose the word that best completes the sentence. The student ___ design won the contest thanked his teacher.",
+   "title": "Try it 3: practice level",
+   "type": "try-it"
+  },
+  {
+   "button": "Start practice",
+   "text": "In practice you will combine sentences with and, but, so, because, although, when, and if, build relative clauses with who, which, that, whose, and where, and fix comma splices. Name the link first, then choose the joining word.",
+   "title": "You are ready to practice",
+   "type": "practice-entry"
+  }
+ ],
+ "estimated_minutes": 5,
+ "goal_en": "I can combine short sentences with conjunctions and relative clauses to show how ideas connect.",
+ "id": "sp-lesson-combining-sentences",
+ "map_skill": 8,
+ "micro_skill": "combining-sentences",
+ "section": "skill-practice",
+ "skill_name_en": "Combining sentences with conjunctions and relative clauses",
+ "status": "draft",
+ "unit": "L2",
+ "version": 1
+}
