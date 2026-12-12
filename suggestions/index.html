@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اقتراحات | Suggestions</title>
+<meta name="description" content="أرسل اقتراحًا لمستر أحمد عُقاب عن الموقع أو الدروس.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shared/nav.css">
+<style>
+:root{--green:#1f6b4f;--green-d:#17543e;--navy:#0b2545;--ink:#2b2b2b;--muted:#5f5648;--cream:#f6f2ea;--card:#fffdf7;--line:#d9d1c0}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo','Bree Serif',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.8}
+html[lang='en'] body{font-family:'Bree Serif',Georgia,serif;line-height:1.65}
+.top{background:var(--navy);color:#fff;padding:.7rem .9rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.top a.home{color:#cfe0f7;text-decoration:none;font-size:.95rem;border:1px solid rgba(255,255,255,.3);border-radius:2rem;padding:.25rem .7rem}
+.langtoggle{display:flex;gap:.35rem;margin-inline-start:auto}
+.langtoggle button{font:inherit;font-size:.85rem;font-weight:600;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.32);
+  color:#dfe7f4;border-radius:2rem;padding:.25rem .8rem;cursor:pointer}
+.langtoggle button[aria-pressed='true']{background:#ffd84d;border-color:#ffd84d;color:#0b2545}
+.wrap{max-width:640px;margin:0 auto;padding:1.2rem .9rem 2.4rem}
+.card{background:var(--card);border-radius:.9rem;box-shadow:0 3px 12px rgba(0,0,0,.12);padding:1.2rem 1rem}
+h1{font-size:1.5rem;line-height:1.35;margin:.1rem 0 .5rem;color:var(--navy)}
+p{margin:.4rem 0}
+label{display:block;margin:.9rem 0 .25rem;color:var(--navy);font-size:.98rem}
+label .opt{color:var(--muted);font-size:.85rem;font-weight:400}
+input,textarea{width:100%;font:inherit;font-size:1rem;padding:.65rem .7rem;border:1px solid var(--line);border-radius:.6rem;background:#fff;color:var(--ink)}
+textarea{min-height:8rem;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+.btn{display:block;width:100%;font:inherit;font-size:1.05rem;padding:.85rem 1rem;border-radius:.7rem;border:1px solid var(--green);
+  background:var(--green);color:#fff;cursor:pointer;margin-top:1.1rem;text-align:center;text-decoration:none}
+.btn:hover:not([disabled]){background:var(--green-d)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn.wa{background:#25d366;border-color:#25d366;color:#06301a}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.note{font-size:.86rem;color:var(--muted);margin-top:.7rem}
+.ok{background:#e7f3ec;border:1px solid #bfdccc;color:var(--green-d);border-radius:.7rem;padding:.9rem;margin-top:1rem}
+.err{background:#fdeee9;border:1px solid #e6b8a8;color:#8a3418;border-radius:.7rem;padding:.9rem;margin-top:1rem}
+footer{max-width:640px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);font-size:.85rem;text-align:center}
+.ver{display:block;font-size:.72rem;letter-spacing:.04em;margin-top:.3rem;opacity:.8}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="/"><span data-l="ar">الرئيسية</span><span data-l="en" hidden>Home</span></a>
+  <div class="langtoggle" role="group" aria-label="Language / اللغة">
+    <button type="button" data-lang="ar" aria-pressed="true">عربي</button>
+    <button type="button" data-lang="en" aria-pressed="false">English</button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="card">
+    <div data-l="ar">
+      <h1>اقتراح لمستر أحمد عُقاب</h1>
+      <p>اكتب اقتراحك عن الموقع أو الدروس أو أي شيء تحبه أن تراه. يصل الاقتراح إلى مستر أحمد مباشرة.</p>
+    </div>
+    <div data-l="en" hidden>
+      <h1>A suggestion for Mr. Ahmed Oqab</h1>
+      <p>Tell him what you would like to see on the site or in the lessons. Your suggestion goes straight to him.</p>
+    </div>
+
+    <form id="sgform" action="https://formsubmit.co/4eb5d7d3457fa4fd38bcac62abda93b6" method="POST" accept-charset="UTF-8">
+      <input type="hidden" name="_subject" value="New suggestion">
+      <input type="hidden" name="_url" value="https://oqab1.github.io/suggestions/">
+      <!-- honeypot: hidden from people, filled by bots -->
+      <div class="hp" aria-hidden="true">
+        <label for="sg-extra">Leave this field empty</label>
+        <input id="sg-extra" type="text" name="_honey" tabindex="-1" autocomplete="off">
+      </div>
+
+      <label for="sg-name"><span data-l="ar">اسمك <span class="opt">(اختياري)</span></span><span data-l="en" hidden>Your name <span class="opt">(optional)</span></span></label>
+      <input id="sg-name" name="name" type="text" autocomplete="name" maxlength="60">
+
+      <label for="sg-class"><span data-l="ar">الصف <span class="opt">(اختياري)</span></span><span data-l="en" hidden>Class <span class="opt">(optional)</span></span></label>
+      <input id="sg-class" name="class" type="text" autocomplete="off" maxlength="30">
+
+      <label for="sg-text"><span data-l="ar">اقتراحك</span><span data-l="en" hidden>Your suggestion</span></label>
+      <textarea id="sg-text" name="message" required maxlength="2000"></textarea>
+
+      <button class="btn" id="sg-send" type="submit">
+        <span data-l="ar">إرسال الاقتراح</span><span data-l="en" hidden>Send the suggestion</span>
+      </button>
+      <p class="note"><span data-l="ar">يُرسل النموذج عبر خدمة FormSubmit مباشرة إلى بريد مستر أحمد. لا يُحفظ شيء على الموقع.</span><span data-l="en" hidden>The form is sent through FormSubmit straight to Mr. Ahmed's inbox. Nothing is stored on the site.</span></p>
+    </form>
+
+    <a class="btn wa" href="https://wa.me/966599840950" target="_blank" rel="noopener">
+      <span data-l="ar">أو أرسله على واتساب</span><span data-l="en" hidden>Or send it on WhatsApp</span>
+    </a>
+  </div>
+</main>
+<footer>
+  <p><span data-l="ar">من إعداد مستر أحمد عُقاب</span><span data-l="en" hidden>Created by Mr. Ahmed Oqab</span></p>
+  <span class="ver">v0.1 &middot; 12 Dec 2026</span>
+</footer>
+<script>
+(function(){
+  var LANG='ar';
+  function apply(lang){
+    LANG=(lang==='en')?'en':'ar';
+    var h=document.documentElement;
+    h.setAttribute('lang',LANG); h.setAttribute('dir',LANG==='ar'?'rtl':'ltr');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-l]'),function(e){e.hidden=(e.getAttribute('data-l')!==LANG);});
+    Array.prototype.forEach.call(document.querySelectorAll('.langtoggle button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===LANG?'true':'false');});
+    try{localStorage.setItem('oqab-page-lang',LANG);}catch(e){}
+  }
+  try{var s=localStorage.getItem('oqab-page-lang');if(s==='en')LANG='en';}catch(e){}
+  Array.prototype.forEach.call(document.querySelectorAll('.langtoggle button'),function(b){
+    b.addEventListener('click',function(){apply(b.getAttribute('data-lang'));});
+  });
+  apply(LANG);
+})();
+</script>
+<script src="/shared/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+/* Site navigation drawer. Injects a menu button and a side drawer on any page.
+   Items marked soon:true render as plain text, never as a dead link. */
+(function () {
+  var ITEMS = [
+    { label: 'Home', href: '/' },
+    { label: 'Vocabulary (300 words)', href: '/english-vocabulary/' },
+    { label: 'MAP Training', href: '/map-training/' },
+    { label: 'Skill Practice', href: '/skill-practice/' },
+    { label: 'Grammar - Grade 7', href: '/grammar-grade-7/' },
+    { label: 'Placement Diagnostic', href: '/diagnostic/' },
+    { label: 'For parents', href: '/#parents' },
+    { label: 'About Mr. Ahmed Oqab', href: '/about/' },
+    { label: 'Suggestions', href: '/suggestions/' },
+    /* Sign in stays hidden until the accounts work is published. */
+    { label: 'Sign in', href: '/account/', hidden: true }
+  ];
+  var WA = 'https://wa.me/966599840950';
+  var path = location.pathname.replace(/\/index\.html$/, '/');
+  function current(href) {
+    if (href === '/') return path === '/';
+    if (href.indexOf('#') > -1) return false;
+    return path.indexOf(href) === 0;
+  }
+  var btn = document.createElement('button');
+  btn.className = 'oqnav-btn';
+  btn.type = 'button';
+  btn.setAttribute('aria-label', 'Open menu');
+  btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-controls', 'oqnav');
+  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+
+  var ov = document.createElement('div');
+  ov.className = 'oqnav-overlay';
+
+  var nav = document.createElement('nav');
+  nav.className = 'oqnav';
+  nav.id = 'oqnav';
+  nav.setAttribute('aria-label', 'Site menu');
+  nav.setAttribute('aria-hidden', 'true');
+  nav.innerHTML =
+    '<div class="oqnav-head"><div class="t">Oqab English<span class="s">Mr. Ahmed Oqab</span></div>' +
+    '<button type="button" class="oqnav-close" aria-label="Close menu">&times;</button></div><ul></ul>' +
+    '<a class="oqnav-wa wa" href="' + WA + '" target="_blank" rel="noopener">WhatsApp +966 59 984 0950</a>' +
+    '<div class="oqnav-foot">Created by Mr. Ahmed Oqab<br>v1.9 - 12 Dec 2026</div>';
+
+  var ul = nav.querySelector('ul');
+  ITEMS.forEach(function (it) {
+    if (it.hidden) return;
+    var li = document.createElement('li');
+    if (it.soon) {
+      var s = document.createElement('div');
+      s.className = 'soon';
+      s.innerHTML = '<span></span><span class="tag">Coming soon</span>';
+      s.firstChild.textContent = it.label;
+      li.appendChild(s);
+    } else {
+      var a = document.createElement('a');
+      a.href = it.href;
+      a.textContent = it.label;
+      if (current(it.href)) a.setAttribute('aria-current', 'page');
+      li.appendChild(a);
+    }
+    ul.appendChild(li);
+  });
+
+  var host = document.querySelector('header.top');
+  if (host) { btn.className = 'oqnav-btn in'; host.insertBefore(btn, host.firstChild); }
+  else { document.body.appendChild(btn); }
+  document.body.appendChild(ov);
+  document.body.appendChild(nav);
+
+  var closeBtn = nav.querySelector('.oqnav-close');
+  var lastFocus = null;
+
+  function focusables() {
+    return Array.prototype.slice.call(nav.querySelectorAll('a[href], button:not([disabled])'));
+  }
+  function open() {
+    lastFocus = document.activeElement;
+    ov.classList.add('open');
+    nav.classList.add('open');
+    nav.setAttribute('aria-hidden', 'false');
+    btn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+  function close() {
+    ov.classList.remove('open');
+    nav.classList.remove('open');
+    nav.setAttribute('aria-hidden', 'true');
+    btn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    var back = (lastFocus && lastFocus.focus && lastFocus !== document.body) ? lastFocus : btn;
+    back.focus();
+  }
+  btn.addEventListener('click', open);
+  ov.addEventListener('click', close);
+  closeBtn.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) {
+    if (!nav.classList.contains('open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key === 'Tab') {
+      var f = focusables();
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  nav.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a') : null;
+    if (a) close();
+  });
+})();
