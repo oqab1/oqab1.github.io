@@ -100,6 +100,9 @@
 
   /* Passage box for practice: capped height, a mini-bar that stays reachable while
      answering, and a tap to hide or show the text again. */
+  /* answer counts read correctly at one: "1 answer", "2 answers" */
+  SP.nAnswers = function (n) { return n + (n === 1 ? ' answer' : ' answers'); };
+
   SP.passageBox = function (p) {
     if (!p) return '';
     var body = (p.text || '').split(/\n+/).map(function (par) { return '<p>' + MAP.esc(par) + '</p>'; }).join('');

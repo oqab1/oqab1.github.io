@@ -82,7 +82,7 @@
     var words=['no skills','One skill','Two skills','Three skills'];
     document.getElementById('troubleHead').textContent=(review.length?words[review.length]:'Skills')+' to review together';
     document.getElementById('trouble').innerHTML=review.map(function(s){
-      var st=p.micro[s.id];return '<div class="stat"><span>'+s.name+'</span><b>'+st.meter+'/100 · '+st.attempts+' answers</b></div>';}).join('')||'<p>No practice yet.</p>';
+      var st=p.micro[s.id];return '<div class="stat"><span>'+s.name+'</span><b>'+st.meter+'/100 · '+SP.nAnswers(st.attempts)+'</b></div>';}).join('')||'<p>No practice yet.</p>';
   });
 })();
 </script>

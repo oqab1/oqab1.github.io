@@ -58,7 +58,7 @@
       var st=p.micro&&p.micro[s.id]||{meter:0,attempts:0};
       var lab=SP.meter.label(st.meter,st.attempts);
       var inner='<div class="skn"><div class="skname">'+s.name+(s.starred?' <span class="star">★</span>':'')+'</div>'+
-        '<div class="skmeta">Bands '+s.bands+(s.ready?' · '+st.attempts+' answers':'')+'</div></div>';
+        '<div class="skmeta">Bands '+s.bands+(s.ready?' · '+SP.nAnswers(st.attempts):'')+'</div></div>';
       var meter='<div class="meterwrap"><div class="meterlab"><span>'+lab.en+'</span><span>'+st.meter+'/100</span></div><div class="meter"><i style="width:'+st.meter+'%"></i></div></div>';
       return s.ready?'<a class="skrow" href="/skill-practice/skill/?skill='+s.id+'">'+inner+meter+'</a>':'<div class="skrow locked">'+inner+'<span class="tag new">Coming soon</span></div>';
     }).join('')+'</div>';

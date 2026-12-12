@@ -121,7 +121,7 @@
         var b = s.band || MAP.adaptive.currentBand(profile, sk.id);
         var bd = MAP.band(b);
         out += '<div class="bandrow"><div><div class="bl">' + MAP.esc(sk.name) + '<span class="sar2">' + MAP.esc(sk.ar) + '</span></div>' +
-          '<div class="bd">' + (s.attempts ? s.attempts + ' answers' : 'Not started') + '</div></div>' +
+          '<div class="bd">' + (s.attempts ? s.attempts + (s.attempts === 1 ? ' answer' : ' answers') : 'Not started') + '</div></div>' +
           '<span class="tag band">Band ' + b + ' · ' + MAP.esc(bd.name) + '</span></div>';
       });
       return out;
