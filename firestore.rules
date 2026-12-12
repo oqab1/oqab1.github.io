@@ -98,7 +98,10 @@ service cloud.firestore {
     }
 
     match /classCodes/{codeHash} {
-      allow get: if signedIn();
+      // A student proves the join code by hashing it, and does that before
+      // signing up, so the get is open to anyone who already holds the hash.
+      // list stays false: codes cannot be enumerated.
+      allow get: if true;
       allow list: if false;
       allow create, update: if isTeacher()
         && request.resource.data.keys().hasOnly(['classId', 'active'])
