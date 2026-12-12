@@ -1,0 +1,152 @@
+{
+ "id": "grammar-lesson-47",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 8",
+ "lesson_number": 47,
+ "title": "Participles and Participial Phrases",
+ "book_page": 167,
+ "estimated_minutes": 5,
+ "goal_en": "I can identify participles and participial phrases and tell whether a participle is used as an adjective or as the main verb.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your Goal",
+   "text": "I can identify participles and participial phrases and tell whether a participle is used as an adjective or as the main verb.",
+   "goal_en": "I can identify participles and participial phrases and tell whether a participle is used as an adjective or as the main verb."
+  },
+  {
+   "type": "rule",
+   "title": "The Rule",
+   "text": "A present participle is formed by adding -ing to a verb. It can be the main verb in a verb phrase with a form of be, or an adjective describing a noun. A past participle usually ends in -ed. It can be the main verb with a form of have, or an adjective. A participial phrase includes a participle and other words that complete its meaning; it is used as an adjective and should sit close to the word it describes.",
+   "steps": [
+    "Find the -ing or -ed word.",
+    "Check for be or have before it: then it is part of the verb phrase.",
+    "If it describes a noun, it is an adjective.",
+    "Keep a participial phrase close to the word it describes."
+   ],
+   "hint": "Be or have before it means verb; describing a noun means adjective."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 1",
+   "question": "The roaring river rushed past the camp. How is roaring used?",
+   "options": [
+    "as an adjective describing river",
+    "as the main verb in a verb phrase",
+    "as a noun",
+    "as an adverb"
+   ],
+   "correct_index": 0,
+   "steps": [
+    "Roaring comes before river.",
+    "It tells what kind of river."
+   ],
+   "explanation": {
+    "answer": "as an adjective describing river",
+    "evidence_or_rule": "Roaring describes the river, so it is a present participle used as an adjective.",
+    "distractor_note": "Rushed is the main verb.",
+    "strategy": "Ask which noun the -ing word describes."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 2",
+   "question": "The team has practiced every day this week. How is practiced used?",
+   "options": [
+    "as an adjective describing the team",
+    "as the main verb in a verb phrase",
+    "as a noun",
+    "as an adverb"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Has practiced is the verb phrase.",
+    "Practiced is its main verb."
+   ],
+   "explanation": {
+    "answer": "as the main verb in a verb phrase",
+    "evidence_or_rule": "Has practiced is the verb phrase, and practiced is its main verb.",
+    "distractor_note": "Practiced does not describe a noun here.",
+    "strategy": "Look for a form of have before a past participle."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 1",
+   "question": "The sleeping cat lay near the door. Which word is a present participle used as an adjective?",
+   "options": [
+    "door",
+    "sleeping",
+    "lay",
+    "near the door"
+   ],
+   "correct_index": 1,
+   "hint": "It describes the cat.",
+   "explanation": {
+    "answer": "sleeping",
+    "evidence_or_rule": "Sleeping describes the cat, so it is used as an adjective.",
+    "distractor_note": "Lay is the main verb.",
+    "strategy": "Find the -ing word before a noun."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 2",
+   "question": "Which sentence uses closed as a past participle?",
+   "options": [
+    "He closed the gate at sunset yesterday.",
+    "He closes the gate every evening.",
+    "He has closed the gate for the night.",
+    "He is closing the gate right now."
+   ],
+   "correct_index": 2,
+   "hint": "Look for a form of have.",
+   "explanation": {
+    "answer": "He has closed the gate for the night.",
+    "evidence_or_rule": "Has closed uses closed as a past participle.",
+    "distractor_note": "Closed alone is the past form.",
+    "strategy": "A past participle often follows have, has, or had."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 3",
+   "question": "Holding a map, the traveler found the road. Which noun does the participial phrase describe?",
+   "options": [
+    "map",
+    "road",
+    "traveler",
+    "found the road"
+   ],
+   "correct_index": 2,
+   "hint": "Who is holding the map?",
+   "explanation": {
+    "answer": "traveler",
+    "evidence_or_rule": "Holding a map describes the traveler.",
+    "distractor_note": "The map is what is held, not who holds it.",
+    "strategy": "Ask who or what the phrase describes."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common Trap",
+   "text": "Do not confuse the past participle with the past form of a verb. 'He joined yesterday' uses the past form; 'He has joined' uses the past participle.",
+   "question": "Which sentence uses finished as the past form, not as a participle?",
+   "options": [
+    "He has finished his homework already.",
+    "He finished his homework last night.",
+    "The finished homework is on the desk.",
+    "He had finished before dinner time."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "He finished his homework last night.",
+    "evidence_or_rule": "Finished stands alone as the past form, with no form of have.",
+    "distractor_note": "Has finished and had finished use the past participle.",
+    "strategy": "No have, has, or had means past form."
+   }
+  }
+ ]
+}

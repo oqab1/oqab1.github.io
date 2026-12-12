@@ -1,0 +1,684 @@
+{
+ "items": [
+  {
+   "id": "grammar-u6-review-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 38,
+   "lesson_ref": "Lesson 38: Prepositions and Prepositional Phrases",
+   "type": "mcq",
+   "shape": "identify-preposition",
+   "stem": "The keys are inside the drawer. Which word is the preposition?",
+   "question": "The keys are inside the drawer. Which word is the preposition?",
+   "options": [
+    "keys are",
+    "inside",
+    "drawer today",
+    "are sitting"
+   ],
+   "options_by_letter": {
+    "A": "keys are",
+    "B": "inside",
+    "C": "drawer today",
+    "D": "are sitting"
+   },
+   "correct_index": 1,
+   "correct_letter": "B",
+   "explanation": {
+    "answer": "inside",
+    "evidence_or_rule": "Inside connects drawer to the rest of the sentence.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Find the word that connects a noun or pronoun to another word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u6-review-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 38,
+   "lesson_ref": "Lesson 38: Prepositions and Prepositional Phrases",
+   "type": "mcq",
+   "shape": "identify-phrase",
+   "stem": "We walked beside the lake. Which group is the prepositional phrase?",
+   "question": "We walked beside the lake. Which group is the prepositional phrase?",
+   "options": [
+    "We walked very slowly together",
+    "walked and talked all morning",
+    "We were walking quite fast",
+    "beside the lake"
+   ],
+   "options_by_letter": {
+    "A": "We walked very slowly together",
+    "B": "walked and talked all morning",
+    "C": "We were walking quite fast",
+    "D": "beside the lake"
+   },
+   "correct_index": 3,
+   "correct_letter": "D",
+   "explanation": {
+    "answer": "beside the lake",
+    "evidence_or_rule": "Beside is the preposition and lake is its object.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "A phrase starts with a preposition and ends with its object."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u6-review-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 38,
+   "lesson_ref": "Lesson 38: Prepositions and Prepositional Phrases",
+   "type": "mcq",
+   "shape": "identify-object",
+   "stem": "He climbed onto the roof. What is the object of the preposition?",
+   "question": "He climbed onto the roof. What is the object of the preposition?",
+   "options": [
+    "roof",
+    "onto the roof",
+    "climbed up quickly",
+    "the roof above"
+   ],
+   "options_by_letter": {
+    "A": "roof",
+    "B": "onto the roof",
+    "C": "climbed up quickly",
+    "D": "the roof above"
+   },
+   "correct_index": 0,
+   "correct_letter": "A",
+   "explanation": {
+    "answer": "roof",
+    "evidence_or_rule": "Roof follows the preposition onto.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Find the preposition, then ask 'what?' or 'whom?' after it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u6-review-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 38,
+   "lesson_ref": "Lesson 38: Prepositions and Prepositional Phrases",
+   "type": "mcq",
+   "shape": "compound-preposition",
+   "stem": "We won because of hard work. Which words form the compound preposition?",
+   "question": "We won because of hard work. Which words form the compound preposition?",
+   "options": [
+    "we won",
+    "hard work today",
+    "because of",
+    "because of hard work"
+   ],
+   "options_by_letter": {
+    "A": "we won",
+    "B": "hard work today",
+    "C": "because of",
+    "D": "because of hard work"
+   },
+   "correct_index": 2,
+   "correct_letter": "C",
+   "explanation": {
+    "answer": "because of",
+    "evidence_or_rule": "Because of works as one preposition; work is its object.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "A compound preposition is more than one word working as one."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u6-review-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 38,
+   "lesson_ref": "Lesson 38: Prepositions and Prepositional Phrases",
+   "type": "mcq",
+   "shape": "choose-preposition",
+   "stem": "The library opens ___ nine o'clock.",
+   "question": "The library opens ___ nine o'clock.",
+   "options": [
+    "between",
+    "among",
+    "at",
+    "throughout"
+   ],
+   "options_by_letter": {
+    "A": "between",
+    "B": "among",
+    "C": "at",
+    "D": "throughout"
+   },
+   "correct_index": 2,
+   "correct_letter": "C",
+   "explanation": {
+    "answer": "at",
+    "evidence_or_rule": "At is used with a specific time.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Read the whole sentence and test which word makes the meaning clear."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u6-review-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 39,
+   "lesson_ref": "Lesson 39: Pronouns as Objects of Prepositions",
+   "type": "mcq",
+   "shape": "choose-pronoun",
+   "stem": "Please wait for ___.",
+   "question": "Please wait for ___.",
+   "options": [
+    "us",
+    "we",
+    "they",
+    "he"
+   ],
+   "options_by_letter": {
+    "A": "us",
+    "B": "we",
+    "C": "they",
+    "D": "he"
+   },
+   "correct_index": 0,
+   "correct_letter": "A",
+   "explanation": {
+    "answer": "us",
+    "evidence_or_rule": "For is a preposition, so use us.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "After a preposition, use an object pronoun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u6-review-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 39,
+   "lesson_ref": "Lesson 39: Pronouns as Objects of Prepositions",
+   "type": "mcq",
+   "shape": "compound-object",
+   "stem": "The message is for Omar and ___.",
+   "question": "The message is for Omar and ___.",
+   "options": [
+    "I",
+    "we",
+    "he",
+    "me"
+   ],
+   "options_by_letter": {
+    "A": "I",
+    "B": "we",
+    "C": "he",
+    "D": "me"
+   },
+   "correct_index": 3,
+   "correct_letter": "D",
+   "explanation": {
+    "answer": "me",
+    "evidence_or_rule": "Cover Omar: for me, so me is correct.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Cover the other name; the pronoun still follows the preposition."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u6-review-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 39,
+   "lesson_ref": "Lesson 39: Pronouns as Objects of Prepositions",
+   "type": "mcq",
+   "shape": "whom",
+   "stem": "With ___ did you practice?",
+   "question": "With ___ did you practice?",
+   "options": [
+    "who",
+    "whom",
+    "whoever",
+    "they"
+   ],
+   "options_by_letter": {
+    "A": "who",
+    "B": "whom",
+    "C": "whoever",
+    "D": "they"
+   },
+   "correct_index": 1,
+   "correct_letter": "B",
+   "explanation": {
+    "answer": "whom",
+    "evidence_or_rule": "After with, use whom.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "After a preposition, use the object pronoun whom."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u6-review-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 39,
+   "lesson_ref": "Lesson 39: Pronouns as Objects of Prepositions",
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is correct?",
+   "question": "Which sentence is correct?",
+   "options": [
+    "Stand beside Bilal and I over there.",
+    "Stand beside we and Bilal over there.",
+    "Stand beside he and Bilal over there.",
+    "Stand beside Bilal and me."
+   ],
+   "options_by_letter": {
+    "A": "Stand beside Bilal and I over there.",
+    "B": "Stand beside we and Bilal over there.",
+    "C": "Stand beside he and Bilal over there.",
+    "D": "Stand beside Bilal and me."
+   },
+   "correct_index": 3,
+   "correct_letter": "D",
+   "explanation": {
+    "answer": "Stand beside Bilal and me.",
+    "evidence_or_rule": "Beside takes the object pronoun me.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Check the key rule in each sentence and keep only the one that follows it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u6-review-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 39,
+   "lesson_ref": "Lesson 39: Pronouns as Objects of Prepositions",
+   "type": "mcq",
+   "shape": "identify-function",
+   "stem": "The coach spoke to them after class. Which pronoun is the object of a preposition?",
+   "question": "The coach spoke to them after class. Which pronoun is the object of a preposition?",
+   "options": [
+    "coach",
+    "them",
+    "spoke clearly",
+    "after class today"
+   ],
+   "options_by_letter": {
+    "A": "coach",
+    "B": "them",
+    "C": "spoke clearly",
+    "D": "after class today"
+   },
+   "correct_index": 1,
+   "correct_letter": "B",
+   "explanation": {
+    "answer": "them",
+    "evidence_or_rule": "Them follows the preposition to.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Name the job the word or phrase does in the sentence."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u6-review-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 40,
+   "lesson_ref": "Lesson 40: Prepositional Phrases as Adjectives and Adverbs",
+   "type": "mcq",
+   "shape": "adjective-phrase",
+   "stem": "The house near the park is new. The phrase 'near the park' is ___.",
+   "question": "The house near the park is new. The phrase 'near the park' is ___.",
+   "options": [
+    "an adverb phrase of place",
+    "a complete sentence by itself",
+    "an adjective phrase",
+    "a verb phrase showing action"
+   ],
+   "options_by_letter": {
+    "A": "an adverb phrase of place",
+    "B": "a complete sentence by itself",
+    "C": "an adjective phrase",
+    "D": "a verb phrase showing action"
+   },
+   "correct_index": 2,
+   "correct_letter": "C",
+   "explanation": {
+    "answer": "an adjective phrase",
+    "evidence_or_rule": "Near the park describes the noun house.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "If the phrase describes a noun or pronoun, it is an adjective phrase."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u6-review-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 40,
+   "lesson_ref": "Lesson 40: Prepositional Phrases as Adjectives and Adverbs",
+   "type": "mcq",
+   "shape": "adverb-phrase",
+   "stem": "We left after the match. The phrase 'after the match' is ___.",
+   "question": "We left after the match. The phrase 'after the match' is ___.",
+   "options": [
+    "an adverb phrase",
+    "an adjective phrase",
+    "the subject of the sentence",
+    "the direct object of the verb"
+   ],
+   "options_by_letter": {
+    "A": "an adverb phrase",
+    "B": "an adjective phrase",
+    "C": "the subject of the sentence",
+    "D": "the direct object of the verb"
+   },
+   "correct_index": 0,
+   "correct_letter": "A",
+   "explanation": {
+    "answer": "an adverb phrase",
+    "evidence_or_rule": "After the match tells when we left.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "If the phrase describes a verb, adjective, or adverb, it is an adverb phrase."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u6-review-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 40,
+   "lesson_ref": "Lesson 40: Prepositional Phrases as Adjectives and Adverbs",
+   "type": "mcq",
+   "shape": "word-described",
+   "stem": "The cup on the table is full. The phrase 'on the table' describes ___.",
+   "question": "The cup on the table is full. The phrase 'on the table' describes ___.",
+   "options": [
+    "cup",
+    "table",
+    "is full today",
+    "the full cup here"
+   ],
+   "options_by_letter": {
+    "A": "cup",
+    "B": "table",
+    "C": "is full today",
+    "D": "the full cup here"
+   },
+   "correct_index": 0,
+   "correct_letter": "A",
+   "explanation": {
+    "answer": "cup",
+    "evidence_or_rule": "On the table describes the noun cup.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Ask which word the phrase gives information about."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u6-review-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 40,
+   "lesson_ref": "Lesson 40: Prepositional Phrases as Adjectives and Adverbs",
+   "type": "mcq",
+   "shape": "tells-what",
+   "stem": "He wrote with a pencil. The phrase 'with a pencil' tells ___.",
+   "question": "He wrote with a pencil. The phrase 'with a pencil' tells ___.",
+   "options": [
+    "when he wrote it",
+    "where he was sitting",
+    "how he wrote",
+    "which pencil was his"
+   ],
+   "options_by_letter": {
+    "A": "when he wrote it",
+    "B": "where he was sitting",
+    "C": "how he wrote",
+    "D": "which pencil was his"
+   },
+   "correct_index": 2,
+   "correct_letter": "C",
+   "explanation": {
+    "answer": "how he wrote",
+    "evidence_or_rule": "With a pencil tells how he wrote.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Ask whether the phrase tells which one, when, where, or how."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u6-review-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 40,
+   "lesson_ref": "Lesson 40: Prepositional Phrases as Adjectives and Adverbs",
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence has an adjective phrase?",
+   "question": "Which sentence has an adjective phrase?",
+   "options": [
+    "The boy smiled during the morning break.",
+    "The boy with the blue bag smiled.",
+    "We played soccer after the school day.",
+    "Birds sang loudly in the tall trees."
+   ],
+   "options_by_letter": {
+    "A": "The boy smiled during the morning break.",
+    "B": "The boy with the blue bag smiled.",
+    "C": "We played soccer after the school day.",
+    "D": "Birds sang loudly in the tall trees."
+   },
+   "correct_index": 1,
+   "correct_letter": "B",
+   "explanation": {
+    "answer": "The boy with the blue bag smiled.",
+    "evidence_or_rule": "With the blue bag describes the noun boy.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Check the key rule in each sentence and keep only the one that follows it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u6-review-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 41,
+   "lesson_ref": "Lesson 41: Conjunctions and Interjections",
+   "type": "mcq",
+   "shape": "coordinating-choose",
+   "stem": "He studied hard, ___ he passed the test.",
+   "question": "He studied hard, ___ he passed the test.",
+   "options": [
+    "but",
+    "or",
+    "nor",
+    "and"
+   ],
+   "options_by_letter": {
+    "A": "but",
+    "B": "or",
+    "C": "nor",
+    "D": "and"
+   },
+   "correct_index": 3,
+   "correct_letter": "D",
+   "explanation": {
+    "answer": "and",
+    "evidence_or_rule": "And adds the result to the first idea.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Decide the meaning needed: addition, contrast, choice, or reason."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u6-review-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 41,
+   "lesson_ref": "Lesson 41: Conjunctions and Interjections",
+   "type": "mcq",
+   "shape": "correlative",
+   "stem": "___ Sami ___ Karim came to practice.",
+   "question": "___ Sami ___ Karim came to practice.",
+   "options": [
+    "Either ... and",
+    "Neither ... nor",
+    "Both ... or else",
+    "Not only ... nor"
+   ],
+   "options_by_letter": {
+    "A": "Either ... and",
+    "B": "Neither ... nor",
+    "C": "Both ... or else",
+    "D": "Not only ... nor"
+   },
+   "correct_index": 1,
+   "correct_letter": "B",
+   "explanation": {
+    "answer": "Neither ... nor",
+    "evidence_or_rule": "Neither/nor is the correct pair.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Correlative conjunctions come in fixed pairs; match both parts."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u6-review-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 41,
+   "lesson_ref": "Lesson 41: Conjunctions and Interjections",
+   "type": "mcq",
+   "shape": "interjection-identify",
+   "stem": "Ouch! I stepped on a stone. Which word is the interjection?",
+   "question": "Ouch! I stepped on a stone. Which word is the interjection?",
+   "options": [
+    "Ouch",
+    "stepped on",
+    "a stone",
+    "I stepped"
+   ],
+   "options_by_letter": {
+    "A": "Ouch",
+    "B": "stepped on",
+    "C": "a stone",
+    "D": "I stepped"
+   },
+   "correct_index": 0,
+   "correct_letter": "A",
+   "explanation": {
+    "answer": "Ouch",
+    "evidence_or_rule": "Ouch expresses pain and stands apart.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "An interjection expresses feeling and stands apart from the sentence."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u6-review-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 41,
+   "lesson_ref": "Lesson 41: Conjunctions and Interjections",
+   "type": "mcq",
+   "shape": "function-joins",
+   "stem": "Omar and Yusuf built the model. The word and joins ___.",
+   "question": "Omar and Yusuf built the model. The word and joins ___.",
+   "options": [
+    "a compound predicate phrase",
+    "a compound sentence together",
+    "an object of a preposition",
+    "a compound subject"
+   ],
+   "options_by_letter": {
+    "A": "a compound predicate phrase",
+    "B": "a compound sentence together",
+    "C": "an object of a preposition",
+    "D": "a compound subject"
+   },
+   "correct_index": 3,
+   "correct_letter": "D",
+   "explanation": {
+    "answer": "a compound subject",
+    "evidence_or_rule": "And joins Omar and Yusuf, the compound subject.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Look at what the conjunction connects: subjects, predicates, objects, or sentences."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u6-review-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 41,
+   "lesson_ref": "Lesson 41: Conjunctions and Interjections",
+   "type": "mcq",
+   "shape": "punctuation",
+   "stem": "Which sentence is punctuated correctly?",
+   "question": "Which sentence is punctuated correctly?",
+   "options": [
+    "Wow that was an amazing save today.",
+    "Wow! that was an amazing save today.",
+    "Wow! That was an amazing save.",
+    "Wow, That was an amazing save today."
+   ],
+   "options_by_letter": {
+    "A": "Wow that was an amazing save today.",
+    "B": "Wow! that was an amazing save today.",
+    "C": "Wow! That was an amazing save.",
+    "D": "Wow, That was an amazing save today."
+   },
+   "correct_index": 2,
+   "correct_letter": "C",
+   "explanation": {
+    "answer": "Wow! That was an amazing save.",
+    "evidence_or_rule": "Wow shows strong feeling and takes an exclamation point.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Strong feeling takes an exclamation point; mild feeling takes a comma."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

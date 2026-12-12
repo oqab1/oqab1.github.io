@@ -1,0 +1,152 @@
+{
+ "id": "grammar-lesson-48",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 8",
+ "lesson_number": 48,
+ "title": "Gerunds and Gerund Phrases",
+ "book_page": 171,
+ "estimated_minutes": 5,
+ "goal_en": "I can identify gerunds and gerund phrases and tell how they are used as nouns in a sentence.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your Goal",
+   "text": "I can identify gerunds and gerund phrases and tell how they are used as nouns in a sentence.",
+   "goal_en": "I can identify gerunds and gerund phrases and tell how they are used as nouns in a sentence."
+  },
+  {
+   "type": "rule",
+   "title": "The Rule",
+   "text": "A gerund is a verb form that ends in -ing and is used as a noun. A gerund phrase includes a gerund and other words that complete its meaning. Like a noun, a gerund or gerund phrase can be a subject, a direct object, a predicate noun after a linking verb, or the object of a preposition. Do not confuse gerunds with participles, which also end in -ing: a participle describes a noun or works in a verb phrase, while a gerund names an activity.",
+   "steps": [
+    "Find the -ing word.",
+    "Ask whether it names an activity or describes a noun.",
+    "If it names an activity, it is a gerund.",
+    "Name its noun job: subject, direct object, predicate noun, or object of a preposition."
+   ],
+   "hint": "Naming an activity means gerund; describing a noun means participle."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 1",
+   "question": "Fishing is a quiet weekend activity. How is fishing used?",
+   "options": [
+    "as the subject of the sentence",
+    "as an adjective describing activity",
+    "as the main verb",
+    "as an adverb"
+   ],
+   "correct_index": 0,
+   "steps": [
+    "Fishing is what the sentence is about.",
+    "It names an activity, so it is a gerund."
+   ],
+   "explanation": {
+    "answer": "as the subject of the sentence",
+    "evidence_or_rule": "Fishing names an activity and is the subject, so it is a gerund.",
+    "distractor_note": "Fishing does not describe a noun here.",
+    "strategy": "Ask what the sentence is about."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 2",
+   "question": "The boys enjoy fishing at the lake. How is fishing at the lake used?",
+   "options": [
+    "as the subject of the sentence",
+    "as the direct object of enjoy",
+    "as an adjective describing boys",
+    "as an adverb"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Ask: enjoy what?",
+    "Fishing at the lake answers the question."
+   ],
+   "explanation": {
+    "answer": "as the direct object of enjoy",
+    "evidence_or_rule": "Fishing at the lake receives the action of enjoy, so it is the direct object.",
+    "distractor_note": "The boys is the subject.",
+    "strategy": "Ask what receives the action."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 1",
+   "question": "His favorite sport is swimming. How is swimming used?",
+   "options": [
+    "as the subject of the sentence",
+    "as a predicate noun after is",
+    "as an adjective",
+    "as the main verb"
+   ],
+   "correct_index": 1,
+   "hint": "It renames sport after is.",
+   "explanation": {
+    "answer": "as a predicate noun after is",
+    "evidence_or_rule": "Swimming follows is and renames sport, so it is a predicate noun.",
+    "distractor_note": "Sport is the subject of the sentence.",
+    "strategy": "After a linking verb, a gerund can rename the subject."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 2",
+   "question": "Thank you for waiting for us. How is waiting used?",
+   "options": [
+    "as the object of the preposition for",
+    "as the subject of the sentence",
+    "as an adjective",
+    "as an adverb telling when it happened"
+   ],
+   "correct_index": 0,
+   "hint": "Look at the word before waiting.",
+   "explanation": {
+    "answer": "as the object of the preposition for",
+    "evidence_or_rule": "Waiting follows the preposition for, so it is its object.",
+    "distractor_note": "Waiting names an activity here.",
+    "strategy": "A gerund after a preposition is its object."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 3",
+   "question": "In which sentence is reading a gerund?",
+   "options": [
+    "The reading lamp is on the desk.",
+    "He is reading a story now.",
+    "Reading stories is fun for him.",
+    "The boy reading aloud smiled."
+   ],
+   "correct_index": 2,
+   "hint": "Find reading naming an activity.",
+   "explanation": {
+    "answer": "Reading stories is fun for him.",
+    "evidence_or_rule": "Reading stories is the subject, so reading is a gerund.",
+    "distractor_note": "In the other sentences reading describes a noun or is in the verb phrase.",
+    "strategy": "A gerund does a noun's job."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common Trap",
+   "text": "Gerunds and participles both end in -ing. Their function tells them apart: 'He is drawing' uses a participle in the verb phrase, 'the drawing class' uses a participle as an adjective, but 'Drawing is fun' uses a gerund as the subject.",
+   "question": "In 'The running horse jumped the fence,' how is running used?",
+   "options": [
+    "as a gerund naming an activity today",
+    "as a participle describing horse",
+    "as the subject of the sentence",
+    "as a predicate noun"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "as a participle describing horse",
+    "evidence_or_rule": "Running describes the horse, so it is a participle used as an adjective.",
+    "distractor_note": "Running does not name an activity here.",
+    "strategy": "Describing a noun means participle."
+   }
+  }
+ ]
+}

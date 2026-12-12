@@ -2,7 +2,7 @@
  "section": "grammar-grade-7",
  "title": "Oqab Grammar – Grade 7",
  "book": "Grammar, Language and Composition",
- "open_units": 5,
+ "open_units": 8,
  "units": [
   {
    "id": "G1",
@@ -436,22 +436,166 @@
    "id": "G6",
    "n": 6,
    "name": "Prepositions, Conjunctions, and Interjections",
-   "open": false,
-   "lessons": []
+   "open": true,
+   "lessons": [
+    {
+     "id": "grammar-lesson-38",
+     "n": 38,
+     "name": "Prepositions and Prepositional Phrases",
+     "short": "Lesson 38",
+     "book_page": 141,
+     "ready": true,
+     "unit": "G6"
+    },
+    {
+     "id": "grammar-lesson-39",
+     "n": 39,
+     "name": "Pronouns as Objects of Prepositions",
+     "short": "Lesson 39",
+     "book_page": 143,
+     "ready": true,
+     "unit": "G6"
+    },
+    {
+     "id": "grammar-lesson-40",
+     "n": 40,
+     "name": "Prepositional Phrases as Adjectives and Adverbs",
+     "short": "Lesson 40",
+     "book_page": 145,
+     "ready": true,
+     "unit": "G6"
+    },
+    {
+     "id": "grammar-lesson-41",
+     "n": 41,
+     "name": "Conjunctions and Interjections",
+     "short": "Lesson 41",
+     "book_page": 147,
+     "ready": true,
+     "unit": "G6"
+    },
+    {
+     "id": "grammar-unit6-review",
+     "n": null,
+     "name": "Unit 6 Review",
+     "short": "Unit 6 Review",
+     "book_page": 141,
+     "ready": true,
+     "review": true,
+     "unit": "G6",
+     "unit_n": 6
+    }
+   ]
   },
   {
    "id": "G7",
    "n": 7,
    "name": "Clauses and Complex Sentences",
-   "open": false,
-   "lessons": []
+   "open": true,
+   "lessons": [
+    {
+     "id": "grammar-lesson-42",
+     "n": 42,
+     "name": "Simple and Compound Sentences and Main Clauses",
+     "short": "Lesson 42",
+     "book_page": 153,
+     "ready": true,
+     "unit": "G7"
+    },
+    {
+     "id": "grammar-lesson-43",
+     "n": 43,
+     "name": "Complex Sentences and Subordinate Clauses",
+     "short": "Lesson 43",
+     "book_page": 155,
+     "ready": true,
+     "unit": "G7"
+    },
+    {
+     "id": "grammar-lesson-44",
+     "n": 44,
+     "name": "Adjective Clauses",
+     "short": "Lesson 44",
+     "book_page": 157,
+     "ready": true,
+     "unit": "G7"
+    },
+    {
+     "id": "grammar-lesson-45",
+     "n": 45,
+     "name": "Adverb Clauses",
+     "short": "Lesson 45",
+     "book_page": 159,
+     "ready": true,
+     "unit": "G7"
+    },
+    {
+     "id": "grammar-lesson-46",
+     "n": 46,
+     "name": "Noun Clauses",
+     "short": "Lesson 46",
+     "book_page": 161,
+     "ready": true,
+     "unit": "G7"
+    },
+    {
+     "id": "grammar-unit7-review",
+     "n": null,
+     "name": "Unit 7 Review",
+     "short": "Unit 7 Review",
+     "book_page": 153,
+     "ready": true,
+     "review": true,
+     "unit": "G7",
+     "unit_n": 7
+    }
+   ]
   },
   {
    "id": "G8",
    "n": 8,
    "name": "Verbals",
-   "open": false,
-   "lessons": []
+   "open": true,
+   "lessons": [
+    {
+     "id": "grammar-lesson-47",
+     "n": 47,
+     "name": "Participles and Participial Phrases",
+     "short": "Lesson 47",
+     "book_page": 167,
+     "ready": true,
+     "unit": "G8"
+    },
+    {
+     "id": "grammar-lesson-48",
+     "n": 48,
+     "name": "Gerunds and Gerund Phrases",
+     "short": "Lesson 48",
+     "book_page": 171,
+     "ready": true,
+     "unit": "G8"
+    },
+    {
+     "id": "grammar-lesson-49",
+     "n": 49,
+     "name": "Infinitives and Infinitive Phrases",
+     "short": "Lesson 49",
+     "book_page": 175,
+     "ready": true,
+     "unit": "G8"
+    },
+    {
+     "id": "grammar-unit8-review",
+     "n": null,
+     "name": "Unit 8 Review",
+     "short": "Unit 8 Review",
+     "book_page": 167,
+     "ready": true,
+     "review": true,
+     "unit": "G8",
+     "unit_n": 8
+    }
+   ]
   },
   {
    "id": "G9",

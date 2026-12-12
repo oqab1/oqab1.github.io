@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l38-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 38,
+   "type": "mcq",
+   "shape": "identify-preposition",
+   "stem": "The ball rolled under the bench. Which word is the preposition?",
+   "options": [
+    "rolled",
+    "under",
+    "bench nearby",
+    "quickly"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "under",
+    "evidence_or_rule": "Under connects bench to the rest of the sentence.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Find the word that connects a noun or pronoun to another word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l38-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 38,
+   "type": "mcq",
+   "shape": "identify-phrase",
+   "stem": "We walked along the river. Which group is the prepositional phrase?",
+   "options": [
+    "We walked very slowly together",
+    "walked and talked all morning",
+    "We were walking quite fast",
+    "along the river"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "along the river",
+    "evidence_or_rule": "Along is the preposition and river is its object.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "A phrase starts with a preposition and ends with its object."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l38-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 38,
+   "type": "mcq",
+   "shape": "identify-object",
+   "stem": "The keys are on the table. What is the object of the preposition?",
+   "options": [
+    "table",
+    "on the wooden table",
+    "are sitting there",
+    "keys and locks"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "table",
+    "evidence_or_rule": "Table follows the preposition on.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Find the preposition, then ask 'what?' or 'whom?' after it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l38-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 38,
+   "type": "mcq",
+   "shape": "compound-preposition",
+   "stem": "We sat in front of the stage. Which words form the compound preposition?",
+   "options": [
+    "sat in front",
+    "the stage area",
+    "in front of",
+    "in front of the stage"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "in front of",
+    "evidence_or_rule": "In front of works as one preposition; stage is its object.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "A compound preposition is more than one word working as one."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l38-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 38,
+   "type": "mcq",
+   "shape": "choose-preposition",
+   "stem": "The cat hid ___ the box.",
+   "options": [
+    "between",
+    "throughout",
+    "inside",
+    "instead of"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "inside",
+    "evidence_or_rule": "Inside shows where the cat hid.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Read the whole sentence and test which word makes the meaning clear."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l38-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 38,
+   "type": "mcq",
+   "shape": "not-preposition",
+   "stem": "Which word is NOT a preposition?",
+   "options": [
+    "quickly",
+    "through",
+    "between",
+    "instead of"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "quickly",
+    "evidence_or_rule": "Quickly is an adverb; the others are prepositions.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Check each word: a preposition connects a noun or pronoun to another word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l38-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 38,
+   "type": "mcq",
+   "shape": "identify-preposition",
+   "stem": "Practice starts after school. Which word is the preposition?",
+   "options": [
+    "starts",
+    "school today",
+    "practice daily",
+    "after"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "after",
+    "evidence_or_rule": "After connects school to starts and tells when.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Find the word that connects a noun or pronoun to another word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l38-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 38,
+   "type": "mcq",
+   "shape": "identify-phrase",
+   "stem": "The bird flew over the tall trees. Which group is the prepositional phrase?",
+   "options": [
+    "The bird flew quickly and quietly",
+    "over the tall trees",
+    "flew and circled many times",
+    "The bird was flying fast today"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "over the tall trees",
+    "evidence_or_rule": "Over is the preposition and trees is its object.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "A phrase starts with a preposition and ends with its object."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l38-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 38,
+   "type": "mcq",
+   "shape": "identify-object",
+   "stem": "He ran toward the finish line. What is the object of the preposition?",
+   "options": [
+    "toward the finish line",
+    "ran toward it quickly",
+    "the finish line ahead",
+    "finish line"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "finish line",
+    "evidence_or_rule": "Finish line follows the preposition toward.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Find the preposition, then ask 'what?' or 'whom?' after it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l38-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 38,
+   "type": "mcq",
+   "shape": "compound-preposition",
+   "stem": "Which group is a compound preposition?",
+   "options": [
+    "because",
+    "because of",
+    "very quickly",
+    "and then later"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "because of",
+    "evidence_or_rule": "Because of is a compound preposition.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "A compound preposition is more than one word working as one."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l38-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 38,
+   "type": "mcq",
+   "shape": "choose-preposition",
+   "stem": "We finished homework ___ dinner.",
+   "options": [
+    "between",
+    "in spite of",
+    "before",
+    "according to"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "before",
+    "evidence_or_rule": "Before shows homework was finished earlier than dinner.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Read the whole sentence and test which word makes the meaning clear."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l38-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 38,
+   "type": "mcq",
+   "shape": "definition",
+   "stem": "A preposition connects ___ to another word in a sentence.",
+   "options": [
+    "a noun or pronoun",
+    "two complete sentences with a comma",
+    "a verb to its ending only",
+    "an adjective to an adverb always"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "a noun or pronoun",
+    "evidence_or_rule": "A preposition connects a noun or pronoun to another word.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Recall what a preposition connects."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l38-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 38,
+   "type": "mcq",
+   "shape": "identify-preposition",
+   "stem": "The ladder leaned against the wall. Which word is the preposition?",
+   "options": [
+    "against",
+    "leaned",
+    "wall outside",
+    "ladder leaning"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "against",
+    "evidence_or_rule": "Against connects wall to leaned.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Find the word that connects a noun or pronoun to another word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l38-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 38,
+   "type": "mcq",
+   "shape": "identify-phrase",
+   "stem": "Water flows through the narrow pipe. Which group is the prepositional phrase?",
+   "options": [
+    "Water flows quickly and steadily",
+    "flows and splashes loudly today",
+    "through the narrow pipe",
+    "The narrow pipe carries water fast"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "through the narrow pipe",
+    "evidence_or_rule": "Through is the preposition and pipe is its object.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "A phrase starts with a preposition and ends with its object."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l38-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 38,
+   "type": "mcq",
+   "shape": "identify-object",
+   "stem": "According to the coach, practice ends early. What is the object of the preposition?",
+   "options": [
+    "According to the coach",
+    "coach",
+    "practice ends early today",
+    "ends early after practice"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "coach",
+    "evidence_or_rule": "Coach follows the compound preposition according to.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Find the preposition, then ask 'what?' or 'whom?' after it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l38-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 38,
+   "type": "mcq",
+   "shape": "compound-preposition",
+   "stem": "Drink water ___ soda for better health.",
+   "options": [
+    "in front of",
+    "according to",
+    "on account of",
+    "instead of"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "instead of",
+    "evidence_or_rule": "Instead of shows water replaces soda.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "A compound preposition is more than one word working as one."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l38-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 38,
+   "type": "mcq",
+   "shape": "choose-preposition",
+   "stem": "The match begins ___ noon.",
+   "options": [
+    "between",
+    "at",
+    "among",
+    "throughout"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "at",
+    "evidence_or_rule": "At is used with a specific time such as noon.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Read the whole sentence and test which word makes the meaning clear."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l38-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 38,
+   "type": "mcq",
+   "shape": "not-preposition",
+   "stem": "Which word is NOT a preposition?",
+   "options": [
+    "happily",
+    "beneath",
+    "throughout",
+    "according to"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "happily",
+    "evidence_or_rule": "Happily is an adverb; the others are prepositions.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Check each word: a preposition connects a noun or pronoun to another word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l38-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 38,
+   "type": "mcq",
+   "shape": "identify-preposition",
+   "stem": "The path goes between the two hills. Which word is the preposition?",
+   "options": [
+    "path goes",
+    "two tall hills",
+    "goes winding onward",
+    "between"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "between",
+    "evidence_or_rule": "Between connects hills to goes.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Find the word that connects a noun or pronoun to another word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l38-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 38,
+   "type": "mcq",
+   "shape": "identify-phrase",
+   "stem": "Which group is a complete prepositional phrase?",
+   "options": [
+    "near the",
+    "the school gate area",
+    "near the school gate",
+    "near and around"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "near the school gate",
+    "evidence_or_rule": "Near the school gate has a preposition and an object.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "A phrase starts with a preposition and ends with its object."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

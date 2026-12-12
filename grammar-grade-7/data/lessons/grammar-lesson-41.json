@@ -1,0 +1,152 @@
+{
+ "id": "grammar-lesson-41",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 6",
+ "lesson_number": 41,
+ "title": "Conjunctions and Interjections",
+ "book_page": 147,
+ "estimated_minutes": 5,
+ "goal_en": "I can use coordinating and correlative conjunctions and punctuate interjections correctly.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your Goal",
+   "text": "I can use coordinating and correlative conjunctions and punctuate interjections correctly.",
+   "goal_en": "I can use coordinating and correlative conjunctions and punctuate interjections correctly."
+  },
+  {
+   "type": "rule",
+   "title": "The Rule",
+   "text": "Coordinating conjunctions (and, but, or, for, nor) connect words, phrases, or sentences. Correlative conjunctions come in pairs: both/and, either/or, neither/nor, and not only/but also. An interjection expresses feeling and has no grammatical connection to the sentence; use a comma for mild feeling and an exclamation point for strong feeling.",
+   "steps": [
+    "Decide what must be connected.",
+    "Choose the conjunction by meaning.",
+    "Match correlative pairs exactly.",
+    "Punctuate interjections by strength of feeling."
+   ],
+   "hint": "Match the pair; punctuate the feeling."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 1",
+   "question": "He ran fast, ___ he did not win.",
+   "options": [
+    "for",
+    "but",
+    "or",
+    "nor"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "The two ideas contrast: fast, yet no win.",
+    "But shows contrast."
+   ],
+   "explanation": {
+    "answer": "but",
+    "evidence_or_rule": "But connects two contrasting ideas.",
+    "distractor_note": "And would only add an idea; or and nor do not fit.",
+    "strategy": "Match the pair; punctuate the feeling."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 2",
+   "question": "___ Omar ___ Sami joined the team.",
+   "options": [
+    "Either ... nor",
+    "Neither ... or",
+    "Both ... and",
+    "Not only ... or"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "Both boys joined.",
+    "The pair for two together is both/and."
+   ],
+   "explanation": {
+    "answer": "Both ... and",
+    "evidence_or_rule": "Both/and is the correct correlative pair.",
+    "distractor_note": "Either needs or; neither needs nor.",
+    "strategy": "Match the pair; punctuate the feeling."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 1",
+   "question": "Wow! That was a great goal. Which word is the interjection?",
+   "options": [
+    "great goal",
+    "Wow",
+    "That was",
+    "a great"
+   ],
+   "correct_index": 1,
+   "hint": "Match the pair; punctuate the feeling.",
+   "explanation": {
+    "answer": "Wow",
+    "evidence_or_rule": "Wow expresses strong feeling and stands apart.",
+    "distractor_note": "The other words are part of the sentence.",
+    "strategy": "Match the pair; punctuate the feeling."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 2",
+   "question": "Choose one: tea ___ juice.",
+   "options": [
+    "and",
+    "but",
+    "or",
+    "nor"
+   ],
+   "correct_index": 2,
+   "hint": "Match the pair; punctuate the feeling.",
+   "explanation": {
+    "answer": "or",
+    "evidence_or_rule": "Or shows a choice between tea and juice.",
+    "distractor_note": "And would join both instead of showing a choice.",
+    "strategy": "Match the pair; punctuate the feeling."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 3",
+   "question": "Which sentence punctuates the interjection correctly?",
+   "options": [
+    "Ouch the ball hit my foot hard.",
+    "Ouch! The ball hit my foot.",
+    "Ouch! the ball hit my foot.",
+    "Ouch, The ball hit my foot."
+   ],
+   "correct_index": 1,
+   "hint": "Match the pair; punctuate the feeling.",
+   "explanation": {
+    "answer": "Ouch! The ball hit my foot.",
+    "evidence_or_rule": "Ouch shows strong feeling, so it takes an exclamation point.",
+    "distractor_note": "A missing mark or wrong capital letter makes the others incorrect.",
+    "strategy": "Match the pair; punctuate the feeling."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common Trap",
+   "text": "Correlative pairs must match: either/or and neither/nor. Never mix them as either/nor or neither/or.",
+   "question": "Which sentence is correct?",
+   "options": [
+    "Either Sami nor Karim will lead today.",
+    "Neither Sami or Karim will lead today.",
+    "Either Sami or Karim will lead.",
+    "Both Sami or Karim will lead today."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Either Sami or Karim will lead.",
+    "evidence_or_rule": "Either pairs with or.",
+    "distractor_note": "The other sentences mix the correlative pairs.",
+    "strategy": "Match the pair; punctuate the feeling."
+   }
+  }
+ ]
+}

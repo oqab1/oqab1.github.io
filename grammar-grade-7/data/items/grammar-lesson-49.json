@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l49-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 49,
+   "type": "mcq",
+   "shape": "identify-infinitive",
+   "stem": "We want to help our neighbors. Which words form the infinitive?",
+   "options": [
+    "to help",
+    "We want",
+    "our neighbors",
+    "want to"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "to help",
+    "evidence_or_rule": "To plus the base verb help forms the infinitive.",
+    "distractor_note": "Want to is incomplete without the base verb.",
+    "strategy": "An infinitive is to plus a base verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l49-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 49,
+   "type": "mcq",
+   "shape": "function-subject",
+   "stem": "To learn takes patience and practice. How is to learn used?",
+   "options": [
+    "as the direct object of takes",
+    "as an adjective describing patience",
+    "as the subject of the sentence",
+    "as an adverb telling how"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "as the subject of the sentence",
+    "evidence_or_rule": "To learn is what takes patience, so it is the subject.",
+    "distractor_note": "Patience and practice receive the action of takes.",
+    "strategy": "Ask what takes patience."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l49-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 49,
+   "type": "mcq",
+   "shape": "function-direct-object",
+   "stem": "Most students like to read stories. How is to read stories used?",
+   "options": [
+    "as the subject of the sentence",
+    "as the direct object of like",
+    "as an adjective describing students",
+    "as an adverb telling when"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "as the direct object of like",
+    "evidence_or_rule": "To read stories receives the action of like, so it is the direct object.",
+    "distractor_note": "Students is the subject of the sentence.",
+    "strategy": "Ask: like what?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l49-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 49,
+   "type": "mcq",
+   "shape": "function-adjective",
+   "stem": "He has a book to read tonight. How is to read used?",
+   "options": [
+    "as the subject of the sentence",
+    "as the direct object of the verb has",
+    "as an adverb telling when",
+    "as an adjective describing book"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "as an adjective describing book",
+    "evidence_or_rule": "To read tells which book, so it works as an adjective.",
+    "distractor_note": "Book receives the action of has.",
+    "strategy": "An infinitive after a noun can describe it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l49-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 49,
+   "type": "mcq",
+   "shape": "function-adverb",
+   "stem": "He ran to catch the bus. How is to catch the bus used?",
+   "options": [
+    "as the subject of the sentence",
+    "as an adjective describing bus",
+    "as the direct object of the verb ran",
+    "as an adverb telling why he ran"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "as an adverb telling why he ran",
+    "evidence_or_rule": "To catch the bus tells why he ran, so it works as an adverb.",
+    "distractor_note": "Ran does not take a direct object here.",
+    "strategy": "An infinitive telling why works as an adverb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l49-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 49,
+   "type": "mcq",
+   "shape": "infinitive-vs-preposition",
+   "stem": "In which sentence is to followed by a base verb?",
+   "options": [
+    "We went to the science museum yesterday.",
+    "We went to see the science museum.",
+    "He walked to school this morning.",
+    "The bus goes to the city center."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "We went to see the science museum.",
+    "evidence_or_rule": "To see is to plus a base verb, so it is an infinitive.",
+    "distractor_note": "To the museum, to school, and to the center are prepositional phrases.",
+    "strategy": "To plus a verb is an infinitive; to plus a noun is a preposition."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l49-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 49,
+   "type": "mcq",
+   "shape": "infinitive-vs-preposition",
+   "stem": "In 'We rode the bus to the mall,' how is to the mall used?",
+   "options": [
+    "as an infinitive phrase",
+    "as the subject of the sentence",
+    "as a prepositional phrase",
+    "as a gerund phrase"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "as a prepositional phrase",
+    "evidence_or_rule": "To is followed by the noun mall, so to is a preposition here.",
+    "distractor_note": "An infinitive needs a base verb after to.",
+    "strategy": "Check the word after to: noun or verb?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l49-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 49,
+   "type": "mcq",
+   "shape": "identify-phrase",
+   "stem": "To finish the race was his main goal. Which words form the infinitive phrase?",
+   "options": [
+    "To finish the race",
+    "was his main goal",
+    "his main goal today",
+    "the race was his"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "To finish the race",
+    "evidence_or_rule": "To finish the race includes the infinitive to finish and words that complete its meaning.",
+    "distractor_note": "The other choices are the predicate part of the sentence.",
+    "strategy": "Start with to plus the verb and include its completing words."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l49-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 49,
+   "type": "mcq",
+   "shape": "function-predicate-noun",
+   "stem": "His goal is to win the race. How is to win the race used?",
+   "options": [
+    "as the subject of the sentence",
+    "as a predicate noun after is",
+    "as an adjective describing race",
+    "as an adverb telling when"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "as a predicate noun after is",
+    "evidence_or_rule": "To win the race follows is and renames goal, so it is a predicate noun.",
+    "distractor_note": "Goal is the subject of the sentence.",
+    "strategy": "After a linking verb, an infinitive can rename the subject."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l49-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 49,
+   "type": "mcq",
+   "shape": "complete-sentence",
+   "stem": "He hopes ___ the race on Saturday. Which infinitive completes the sentence?",
+   "options": [
+    "winning",
+    "wins",
+    "won yesterday",
+    "to win"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "to win",
+    "evidence_or_rule": "Hopes is followed by an infinitive: hopes to win.",
+    "distractor_note": "Hopes winning and hopes wins are not correct English.",
+    "strategy": "Use to plus a base verb after hope."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l49-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 49,
+   "type": "mcq",
+   "shape": "complete-sentence",
+   "stem": "The team practiced hard ___ the game. Which infinitive phrase completes the sentence?",
+   "options": [
+    "to win",
+    "for winning",
+    "wins",
+    "won"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "to win",
+    "evidence_or_rule": "To win tells why they practiced and completes the sentence correctly.",
+    "distractor_note": "Practiced hard wins does not make sense.",
+    "strategy": "An infinitive can tell why."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l49-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 49,
+   "type": "mcq",
+   "shape": "identify-infinitive",
+   "stem": "The coach asked us to stretch before practice. Which words form the infinitive?",
+   "options": [
+    "The coach asked",
+    "before practice today",
+    "to stretch",
+    "asked us to"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "to stretch",
+    "evidence_or_rule": "To stretch is to plus the base verb stretch.",
+    "distractor_note": "Asked us to is incomplete without the base verb.",
+    "strategy": "Find to followed by a base verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l49-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 49,
+   "type": "mcq",
+   "shape": "function-direct-object",
+   "stem": "They decided to build a model bridge. How is to build a model bridge used?",
+   "options": [
+    "as the subject of the sentence",
+    "as an adjective describing bridge",
+    "as the direct object of decided",
+    "as an adverb telling when"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "as the direct object of decided",
+    "evidence_or_rule": "To build a model bridge receives the action of decided.",
+    "distractor_note": "They is the subject of the sentence.",
+    "strategy": "Ask: decided what?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l49-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 49,
+   "type": "mcq",
+   "shape": "function-adjective",
+   "stem": "We need a place to sit during lunch. How is to sit used?",
+   "options": [
+    "as an adjective describing place",
+    "as the subject of the sentence",
+    "as the direct object of the verb need",
+    "as an adverb telling when"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "as an adjective describing place",
+    "evidence_or_rule": "To sit tells what kind of place, so it works as an adjective.",
+    "distractor_note": "Place receives the action of need.",
+    "strategy": "An infinitive after a noun can describe it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l49-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 49,
+   "type": "mcq",
+   "shape": "function-adverb",
+   "stem": "He studied hard to pass the test. How is to pass the test used?",
+   "options": [
+    "as the subject of the sentence",
+    "as an adjective describing test",
+    "as the direct object of the verb studied",
+    "as an adverb telling why he studied"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "as an adverb telling why he studied",
+    "evidence_or_rule": "To pass the test tells why he studied, so it works as an adverb.",
+    "distractor_note": "Test is inside the infinitive phrase.",
+    "strategy": "An infinitive telling why works as an adverb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l49-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 49,
+   "type": "mcq",
+   "shape": "not-an-infinitive",
+   "stem": "Which group of words is NOT an infinitive?",
+   "options": [
+    "to play soccer",
+    "to the park",
+    "to read a book",
+    "to help others"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "to the park",
+    "evidence_or_rule": "To the park is to plus a noun, so it is a prepositional phrase.",
+    "distractor_note": "The others are to plus a base verb.",
+    "strategy": "An infinitive needs a base verb after to."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l49-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 49,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses an infinitive correctly?",
+   "options": [
+    "He wants to join the chess club.",
+    "He wants join the chess club.",
+    "He wants to joining the chess club.",
+    "He wants to joins the chess club today."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "He wants to join the chess club.",
+    "evidence_or_rule": "Want is followed by an infinitive: wants to join.",
+    "distractor_note": "To joining and to joins do not use the base verb.",
+    "strategy": "After to, use the base form of the verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l49-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 49,
+   "type": "mcq",
+   "shape": "function-subject",
+   "stem": "To tell the truth is always best. How is to tell the truth used?",
+   "options": [
+    "as the direct object of is",
+    "as an adjective describing truth",
+    "as an adverb telling how",
+    "as the subject of the sentence"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "as the subject of the sentence",
+    "evidence_or_rule": "To tell the truth is what is best, so it is the subject.",
+    "distractor_note": "Truth is inside the infinitive phrase.",
+    "strategy": "Ask what is always best."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l49-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 49,
+   "type": "mcq",
+   "shape": "complete-sentence",
+   "stem": "___ every day is a good habit. Which infinitive completes the sentence?",
+   "options": [
+    "Reading books",
+    "To read",
+    "Reads",
+    "Read yesterday"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "To read",
+    "evidence_or_rule": "To read is an infinitive used as the subject.",
+    "distractor_note": "Reading books is a gerund phrase, not an infinitive.",
+    "strategy": "The question asks for an infinitive: to plus a base verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l49-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 49,
+   "type": "mcq",
+   "shape": "identify-phrase",
+   "stem": "The students worked together to finish the project. Which words form the infinitive phrase?",
+   "options": [
+    "The students worked together",
+    "worked together to finish",
+    "to finish the project",
+    "the project on time today"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "to finish the project",
+    "evidence_or_rule": "To finish the project includes the infinitive to finish and its completing words.",
+    "distractor_note": "The other choices include the main verb or only part of the phrase.",
+    "strategy": "Start with to plus the verb and include its completing words."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

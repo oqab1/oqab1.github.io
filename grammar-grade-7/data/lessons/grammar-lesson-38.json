@@ -1,0 +1,151 @@
+{
+ "id": "grammar-lesson-38",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 6",
+ "lesson_number": 38,
+ "title": "Prepositions and Prepositional Phrases",
+ "book_page": 141,
+ "estimated_minutes": 5,
+ "goal_en": "I can identify prepositions, compound prepositions, prepositional phrases, and their objects.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your Goal",
+   "text": "I can identify prepositions, compound prepositions, prepositional phrases, and their objects.",
+   "goal_en": "I can identify prepositions, compound prepositions, prepositional phrases, and their objects."
+  },
+  {
+   "type": "rule",
+   "title": "The Rule",
+   "text": "A preposition connects a noun or pronoun to another word in a sentence. A compound preposition has more than one word, such as in front of or because of. A prepositional phrase begins with a preposition and ends with a noun or pronoun called the object of the preposition.",
+   "steps": [
+    "Find the connecting word.",
+    "Check if it is a compound preposition.",
+    "Follow it to its object.",
+    "The whole group is the prepositional phrase."
+   ],
+   "hint": "Preposition + object = prepositional phrase."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 1",
+   "question": "Which word is the preposition in 'The book is under the desk'?",
+   "options": [
+    "book",
+    "under",
+    "desk nearby",
+    "is sitting"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Under connects desk to the rest of the sentence."
+   ],
+   "explanation": {
+    "answer": "under",
+    "evidence_or_rule": "Under is the preposition; desk is its object.",
+    "distractor_note": "Book and desk are nouns, not connecting words.",
+    "strategy": "Preposition + object = prepositional phrase."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 2",
+   "question": "Which group is the prepositional phrase in 'We met after the game'?",
+   "options": [
+    "We met together",
+    "after the game",
+    "met after lunch",
+    "the game ended"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "After is the preposition.",
+    "Game is its object, so after the game is the phrase."
+   ],
+   "explanation": {
+    "answer": "after the game",
+    "evidence_or_rule": "The phrase begins with after and ends with its object, game.",
+    "distractor_note": "The other groups are not a preposition plus its object.",
+    "strategy": "Preposition + object = prepositional phrase."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 1",
+   "question": "What is the object of the preposition in 'He sat beside Omar'?",
+   "options": [
+    "sat down",
+    "beside",
+    "Omar",
+    "He sat"
+   ],
+   "correct_index": 2,
+   "hint": "Preposition + object = prepositional phrase.",
+   "explanation": {
+    "answer": "Omar",
+    "evidence_or_rule": "Omar follows beside, so Omar is the object.",
+    "distractor_note": "Beside is the preposition itself, not its object.",
+    "strategy": "Preposition + object = prepositional phrase."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 2",
+   "question": "Which is a compound preposition?",
+   "options": [
+    "quickly",
+    "in front of",
+    "and then later",
+    "very"
+   ],
+   "correct_index": 1,
+   "hint": "Preposition + object = prepositional phrase.",
+   "explanation": {
+    "answer": "in front of",
+    "evidence_or_rule": "In front of is more than one word working as one preposition.",
+    "distractor_note": "Quickly and very are adverbs; and is a conjunction.",
+    "strategy": "Preposition + object = prepositional phrase."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 3",
+   "question": "The ball rolled ___ the goal line.",
+   "options": [
+    "between",
+    "across",
+    "throughout",
+    "instead of"
+   ],
+   "correct_index": 1,
+   "hint": "Preposition + object = prepositional phrase.",
+   "explanation": {
+    "answer": "across",
+    "evidence_or_rule": "Across shows the ball moved from one side to the other.",
+    "distractor_note": "Between needs two things; the others do not fit the meaning.",
+    "strategy": "Preposition + object = prepositional phrase."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common Trap",
+   "text": "A prepositional phrase needs an object. 'Near the' is not complete; 'near the gate' is a phrase.",
+   "question": "Which group is a complete prepositional phrase?",
+   "options": [
+    "near the",
+    "the gate area",
+    "near and around",
+    "near the gate"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "near the gate",
+    "evidence_or_rule": "Near the gate has a preposition and its object, gate.",
+    "distractor_note": "Near the has no object, so it is incomplete.",
+    "strategy": "Preposition + object = prepositional phrase."
+   }
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "id": "grammar-unit8-review",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 8",
+ "lesson_number": null,
+ "title": "Unit 8 Review: Verbals",
+ "book_page": 167,
+ "estimated_minutes": 10,
+ "goal_en": "I can mix and apply the rules from Lessons 47-49: participles and participial phrases, gerunds and gerund phrases, and infinitives and infinitive phrases.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your Goal",
+   "text": "I can mix and apply the rules from Lessons 47-49: participles and participial phrases, gerunds and gerund phrases, and infinitives and infinitive phrases."
+  },
+  {
+   "type": "rule",
+   "title": "The Rule",
+   "text": "Participles end in -ing or usually -ed and work as adjectives or as the main verb with be or have; a participial phrase describes a noun and sits close to it. Gerunds end in -ing and work as nouns: subject, direct object, predicate noun, or object of a preposition. Infinitives are to plus a base verb and can work as nouns, adjectives, or adverbs; to plus a noun is a prepositional phrase, not an infinitive.",
+   "steps": [
+    "Find the verbal: -ing, -ed, or to plus a verb.",
+    "Ask what job it does in the sentence.",
+    "Describing a noun means participle or adjective use.",
+    "Naming an activity means gerund or noun use."
+   ],
+   "hint": "Function tells verbals apart, not just their form."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 1",
+   "question": "Reading is his favorite hobby. How is reading used?",
+   "options": [
+    "as a gerund used as subject",
+    "as a participle describing hobby",
+    "as an infinitive",
+    "as the main verb"
+   ],
+   "correct_index": 0,
+   "steps": [
+    "Reading names an activity.",
+    "It is the subject of the sentence."
+   ],
+   "explanation": {
+    "answer": "as a gerund used as subject",
+    "evidence_or_rule": "Reading names an activity and is the subject, so it is a gerund.",
+    "distractor_note": "Reading does not describe hobby here.",
+    "strategy": "Ask what job the -ing word does."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common Trap",
+   "text": "The same -ing form can be a participle or a gerund, and to can start an infinitive or a prepositional phrase. Always check the function: describing a noun, naming an activity, or to plus a verb or a noun.",
+   "question": "In 'He went to the gym to exercise,' which words form the infinitive?",
+   "options": [
+    "to the gym",
+    "to exercise",
+    "He went",
+    "went to the gym"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "to exercise",
+    "evidence_or_rule": "To exercise is to plus the base verb exercise, so it is the infinitive.",
+    "distractor_note": "To the gym is a prepositional phrase.",
+    "strategy": "Check whether a verb or a noun follows to."
+   }
+  }
+ ]
+}

@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l43-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 43,
+   "type": "mcq",
+   "shape": "identify-type",
+   "stem": "What type of sentence is this? When the bell rang, the boys opened their books.",
+   "options": [
+    "simple sentence",
+    "compound sentence",
+    "complex sentence",
+    "sentence fragment"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "complex sentence",
+    "evidence_or_rule": "It has a main clause and a subordinate clause beginning with 'when.'",
+    "distractor_note": "The two parts are not equal main clauses.",
+    "strategy": "Find the clause that cannot stand alone: that is the subordinate clause."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l43-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 43,
+   "type": "mcq",
+   "shape": "identify-type",
+   "stem": "What type of sentence is this? The science club built a small robot this term.",
+   "options": [
+    "simple sentence",
+    "complex sentence",
+    "compound sentence",
+    "sentence fragment"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "simple sentence",
+    "evidence_or_rule": "One main clause with no subordinate clause is simple.",
+    "distractor_note": "A longer sentence is not automatically complex.",
+    "strategy": "Find the clause that cannot stand alone: that is the subordinate clause."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l43-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 43,
+   "type": "mcq",
+   "shape": "identify-type",
+   "stem": "What type of sentence is this? Sami smiled because his team won the match.",
+   "options": [
+    "simple sentence",
+    "compound sentence",
+    "sentence fragment",
+    "complex sentence"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "complex sentence",
+    "evidence_or_rule": "'Because his team won the match' is a subordinate clause.",
+    "distractor_note": " 'Because' makes its clause depend on the main clause.",
+    "strategy": "Find the clause that cannot stand alone: that is the subordinate clause."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l43-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 43,
+   "type": "mcq",
+   "shape": "identify-type",
+   "stem": "What type of sentence is this? The boys watered the plants, and they swept the yard.",
+   "options": [
+    "complex sentence",
+    "compound sentence",
+    "simple sentence",
+    "sentence fragment"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "compound sentence",
+    "evidence_or_rule": "Two main clauses joined by 'and' make a compound sentence.",
+    "distractor_note": "Neither clause begins with a subordinating word.",
+    "strategy": "Find the clause that cannot stand alone: that is the subordinate clause."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l43-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 43,
+   "type": "mcq",
+   "shape": "identify-type",
+   "stem": "What type of sentence is this? The book that Omar borrowed is about desert animals.",
+   "options": [
+    "simple sentence",
+    "complex sentence",
+    "compound sentence",
+    "sentence fragment"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "complex sentence",
+    "evidence_or_rule": "'That Omar borrowed' is a subordinate clause inside the main clause.",
+    "distractor_note": "The sentence has only one main clause, not two.",
+    "strategy": "Find the clause that cannot stand alone: that is the subordinate clause."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l43-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 43,
+   "type": "mcq",
+   "shape": "identify-main-clause",
+   "stem": "In 'After the rain ended, the players returned to the field,' which is the main clause?",
+   "options": [
+    "After the rain ended outside the hall",
+    "the rain ended after lunch",
+    "returned to the field quickly",
+    "the players returned to the field"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "the players returned to the field",
+    "evidence_or_rule": "It can stand alone as a complete sentence.",
+    "distractor_note": "The 'after' clause cannot stand alone.",
+    "strategy": "Cover the subordinate clause and read what remains."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l43-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 43,
+   "type": "mcq",
+   "shape": "identify-main-clause",
+   "stem": "In 'I know what the coach said,' which is the main clause?",
+   "options": [
+    "I know",
+    "what the coach said today",
+    "the coach said to the team",
+    "know what the coach said"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "I know",
+    "evidence_or_rule": "'I know' is the main clause; the 'what' clause depends on it.",
+    "distractor_note": "The 'what' clause acts as a noun, not as the main clause.",
+    "strategy": "Find the clause that cannot stand alone: that is the subordinate clause."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l43-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 43,
+   "type": "mcq",
+   "shape": "identify-subordinate",
+   "stem": "In 'The tent stood firm although the wind was strong,' which is the subordinate clause?",
+   "options": [
+    "The tent stood firm all night",
+    "the wind was strong outside",
+    "although the wind was strong",
+    "stood firm although the wind"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "although the wind was strong",
+    "evidence_or_rule": "'Although' makes the clause depend on the main clause.",
+    "distractor_note": "Without 'although,' that clause could stand alone.",
+    "strategy": "Find the clause that cannot stand alone: that is the subordinate clause."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l43-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 43,
+   "type": "mcq",
+   "shape": "identify-subordinate",
+   "stem": "Which group of words is a subordinate clause?",
+   "options": [
+    "the road was closed today",
+    "closing the road for repairs",
+    "the closed road near school",
+    "because the road was closed"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "because the road was closed",
+    "evidence_or_rule": "It has a subject and verb but 'because' makes it depend on a main clause.",
+    "distractor_note": "A clause that stands alone is a main clause.",
+    "strategy": "Find the clause that cannot stand alone: that is the subordinate clause."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l43-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 43,
+   "type": "mcq",
+   "shape": "stand-alone",
+   "stem": "Which clause can stand alone as a sentence?",
+   "options": [
+    "When the falcon circled above the cliffs",
+    "The falcon circled above the cliffs.",
+    "Because the falcon circled high",
+    "That circled above the cliffs"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The falcon circled above the cliffs.",
+    "evidence_or_rule": "It is a main clause with a complete thought.",
+    "distractor_note": "Words like 'when' and 'because' leave the thought unfinished.",
+    "strategy": "Read it alone: does it make complete sense?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l43-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 43,
+   "type": "mcq",
+   "shape": "stand-alone",
+   "stem": "Why is 'if the weather stays clear' not a complete sentence?",
+   "options": [
+    "It has no subject or verb at all.",
+    "It is too short to be a sentence.",
+    "It depends on a main clause.",
+    "It begins with a capital letter."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "It depends on a main clause.",
+    "evidence_or_rule": "'If' makes it a subordinate clause that needs a main clause.",
+    "distractor_note": "It does contain a subject, 'weather,' and a verb, 'stays.'",
+    "strategy": "Find the clause that cannot stand alone: that is the subordinate clause."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l43-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 43,
+   "type": "mcq",
+   "shape": "stand-alone",
+   "stem": "Which is a sentence fragment, not a complex sentence?",
+   "options": [
+    "When the game ended at sunset.",
+    "When the game ended, we went home.",
+    "The game ended at sunset today.",
+    "We went home after the game."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "When the game ended at sunset.",
+    "evidence_or_rule": "A subordinate clause alone is a fragment.",
+    "distractor_note": "Adding a main clause completes the complex sentence.",
+    "strategy": "Find the clause that cannot stand alone: that is the subordinate clause."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l43-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 43,
+   "type": "mcq",
+   "shape": "clause-function",
+   "stem": "In 'The player who scored the goal raised his hand,' the subordinate clause acts as ___.",
+   "options": [
+    "an adjective",
+    "an adverb of time or place",
+    "a noun as the subject",
+    "a second main clause here"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "an adjective",
+    "evidence_or_rule": "'Who scored the goal' modifies the noun 'player,' like an adjective.",
+    "distractor_note": "It describes a noun, so it is not adverbial.",
+    "strategy": "Ask what the clause modifies or replaces."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l43-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 43,
+   "type": "mcq",
+   "shape": "clause-function",
+   "stem": "In 'We left early because the road was busy,' the subordinate clause acts as ___.",
+   "options": [
+    "an adjective for a noun",
+    "a noun as the object",
+    "an adverb",
+    "a second main clause here"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "an adverb",
+    "evidence_or_rule": "It tells why we left, modifying the verb like an adverb.",
+    "distractor_note": "It does not describe a noun.",
+    "strategy": "Ask whether the clause tells how, when, where, or why."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l43-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 43,
+   "type": "mcq",
+   "shape": "clause-function",
+   "stem": "In 'Tell me what happened at practice,' the subordinate clause acts as ___.",
+   "options": [
+    "an adjective for a noun",
+    "a noun",
+    "an adverb of time or place",
+    "a second main clause here"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "a noun",
+    "evidence_or_rule": "'What happened at practice' is the object, so it acts as a noun.",
+    "distractor_note": "It does not modify a noun or a verb.",
+    "strategy": "If the clause can be replaced by 'it,' it acts as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l43-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 43,
+   "type": "mcq",
+   "shape": "choose-completion",
+   "stem": "Which ending makes a complex sentence? 'We stayed inside ___'",
+   "options": [
+    "and we watched the heavy rain.",
+    "; the storm was very strong.",
+    "during the strong storm outside.",
+    "because the storm was strong."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "because the storm was strong.",
+    "evidence_or_rule": "'Because' adds a subordinate clause to the main clause.",
+    "distractor_note": " 'And' would make a compound sentence instead.",
+    "strategy": "Find the clause that cannot stand alone: that is the subordinate clause."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l43-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 43,
+   "type": "mcq",
+   "shape": "choose-completion",
+   "stem": "Which beginning makes a complex sentence? '___ , the library opened its doors.'",
+   "options": [
+    "The bell rang loudly",
+    "Ringing loudly at school",
+    "After the bell rang",
+    "The bell and the clock"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "After the bell rang",
+    "evidence_or_rule": "'After the bell rang' is a subordinate clause before the main clause.",
+    "distractor_note": "A main clause plus a main clause would need a conjunction.",
+    "strategy": "Find the clause that cannot stand alone: that is the subordinate clause."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l43-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 43,
+   "type": "mcq",
+   "shape": "concept",
+   "stem": "A complex sentence contains ___.",
+   "options": [
+    "two main clauses joined by 'and' together",
+    "one subject and two verbs only",
+    "a phrase with no verb at all",
+    "a main clause and a subordinate clause"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "a main clause and a subordinate clause",
+    "evidence_or_rule": "That is the definition of a complex sentence.",
+    "distractor_note": "Two main clauses make a compound sentence.",
+    "strategy": "Find the clause that cannot stand alone: that is the subordinate clause."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l43-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 43,
+   "type": "mcq",
+   "shape": "concept",
+   "stem": "A subordinate clause always has ___.",
+   "options": [
+    "a comma before it always",
+    "a subject and a predicate",
+    "no verb of its own at all",
+    "a coordinating conjunction"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "a subject and a predicate",
+    "evidence_or_rule": "Like a main clause, it has a subject and predicate but cannot stand alone.",
+    "distractor_note": "It is a clause, not a phrase, so it needs a verb.",
+    "strategy": "Find the clause that cannot stand alone: that is the subordinate clause."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l43-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 43,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is a correct complex sentence?",
+   "options": [
+    "If you practice daily, your passing will improve.",
+    "If you practice daily your passing, will improve fast.",
+    "You practice daily, your passing will improve quickly.",
+    "If you practice daily, and your passing will improve."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "If you practice daily, your passing will improve.",
+    "evidence_or_rule": "The 'if' clause is subordinate and the rest is the main clause.",
+    "distractor_note": "Two main clauses need a conjunction or semicolon.",
+    "strategy": "Find the clause that cannot stand alone: that is the subordinate clause."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

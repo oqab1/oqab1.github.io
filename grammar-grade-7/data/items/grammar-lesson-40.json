@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l40-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 40,
+   "type": "mcq",
+   "shape": "adjective-phrase",
+   "stem": "The book on the desk is mine. The phrase 'on the desk' is ___.",
+   "options": [
+    "an adverb phrase of time",
+    "an adjective phrase",
+    "a complete sentence by itself",
+    "a verb phrase showing action"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "an adjective phrase",
+    "evidence_or_rule": "On the desk describes the noun book.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "If the phrase describes a noun or pronoun, it is an adjective phrase."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l40-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 40,
+   "type": "mcq",
+   "shape": "adverb-phrase",
+   "stem": "We practiced after school. The phrase 'after school' is ___.",
+   "options": [
+    "an adjective phrase",
+    "the subject of the sentence",
+    "the direct object of the verb",
+    "an adverb phrase"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "an adverb phrase",
+    "evidence_or_rule": "After school tells when we practiced and describes the verb.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "If the phrase describes a verb, adjective, or adverb, it is an adverb phrase."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l40-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 40,
+   "type": "mcq",
+   "shape": "word-described",
+   "stem": "The trail through the forest is narrow. The phrase 'through the forest' describes ___.",
+   "options": [
+    "trail",
+    "forest",
+    "is narrow today",
+    "the narrow trail ahead"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "trail",
+    "evidence_or_rule": "Through the forest describes the noun trail.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Ask which word the phrase gives information about."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l40-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 40,
+   "type": "mcq",
+   "shape": "tells-what",
+   "stem": "He ran with great speed. The phrase 'with great speed' tells ___.",
+   "options": [
+    "when he ran yesterday",
+    "which runner was fastest",
+    "how he ran",
+    "where the race ended"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "how he ran",
+    "evidence_or_rule": "With great speed tells how he ran.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Ask whether the phrase tells which one, when, where, or how."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l40-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 40,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence has an adjective phrase?",
+   "options": [
+    "The player scored during the final minute.",
+    "We cheered loudly after the goal was scored.",
+    "The player with the red cap scored.",
+    "The team practiced on the field yesterday."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The player with the red cap scored.",
+    "evidence_or_rule": "With the red cap describes the noun player.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Check the key rule in each sentence and keep only the one that follows it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l40-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 40,
+   "type": "mcq",
+   "shape": "adjective-phrase",
+   "stem": "A student in our class won the prize. The phrase 'in our class' is ___.",
+   "options": [
+    "an adjective phrase",
+    "an adverb phrase of place",
+    "a complete sentence by itself",
+    "a verb phrase showing action"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "an adjective phrase",
+    "evidence_or_rule": "In our class describes the noun student.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "If the phrase describes a noun or pronoun, it is an adjective phrase."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l40-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 40,
+   "type": "mcq",
+   "shape": "adverb-phrase",
+   "stem": "The horse is tired after the race. The phrase 'after the race' is ___.",
+   "options": [
+    "an adjective phrase",
+    "the subject of the sentence",
+    "the direct object of the verb",
+    "an adverb phrase"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "an adverb phrase",
+    "evidence_or_rule": "After the race describes the adjective tired.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "If the phrase describes a verb, adjective, or adverb, it is an adverb phrase."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l40-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 40,
+   "type": "mcq",
+   "shape": "word-described",
+   "stem": "We waited in the hall. The phrase 'in the hall' describes ___.",
+   "options": [
+    "hall",
+    "waited",
+    "the wide hall area",
+    "waited and talked"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "waited",
+    "evidence_or_rule": "In the hall tells where we waited, so it describes waited.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Ask which word the phrase gives information about."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l40-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 40,
+   "type": "mcq",
+   "shape": "tells-what",
+   "stem": "Practice ends before sunset. The phrase 'before sunset' tells ___.",
+   "options": [
+    "where practice is held",
+    "how the players practice",
+    "which player leads practice",
+    "when practice ends"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "when practice ends",
+    "evidence_or_rule": "Before sunset tells when practice ends.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Ask whether the phrase tells which one, when, where, or how."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l40-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 40,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence has an adverb phrase?",
+   "options": [
+    "The bridge over the wide river is very old.",
+    "Birds flew over the lake.",
+    "A book about ocean birds is very useful.",
+    "The path through the tall trees is narrow."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Birds flew over the lake.",
+    "evidence_or_rule": "Over the lake tells where the birds flew and describes flew.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Check the key rule in each sentence and keep only the one that follows it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l40-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 40,
+   "type": "mcq",
+   "shape": "adjective-phrase",
+   "stem": "The road through the hills is steep. The phrase 'through the hills' is ___.",
+   "options": [
+    "an adverb phrase of place",
+    "a complete sentence by itself",
+    "an adjective phrase",
+    "a verb phrase showing action"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "an adjective phrase",
+    "evidence_or_rule": "Through the hills describes the noun road.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "If the phrase describes a noun or pronoun, it is an adjective phrase."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l40-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 40,
+   "type": "mcq",
+   "shape": "adverb-phrase",
+   "stem": "He spoke in a calm voice. The phrase 'in a calm voice' is ___.",
+   "options": [
+    "an adverb phrase",
+    "an adjective phrase",
+    "the subject of the sentence",
+    "the direct object of the verb"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "an adverb phrase",
+    "evidence_or_rule": "In a calm voice tells how he spoke.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "If the phrase describes a verb, adjective, or adverb, it is an adverb phrase."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l40-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 40,
+   "type": "mcq",
+   "shape": "word-described",
+   "stem": "The coach is proud of the team. The phrase 'of the team' describes ___.",
+   "options": [
+    "proud",
+    "coach",
+    "team members",
+    "is very proud today"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "proud",
+    "evidence_or_rule": "Of the team describes the adjective proud.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Ask which word the phrase gives information about."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l40-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 40,
+   "type": "mcq",
+   "shape": "tells-what",
+   "stem": "He hid under the table. The phrase 'under the table' tells ___.",
+   "options": [
+    "when he hid yesterday",
+    "how quietly he moved",
+    "where he hid",
+    "which table was chosen"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "where he hid",
+    "evidence_or_rule": "Under the table tells where he hid.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Ask whether the phrase tells which one, when, where, or how."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l40-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 40,
+   "type": "mcq",
+   "shape": "word-described",
+   "stem": "The fence around the garden is tall. Which phrase describes the fence?",
+   "options": [
+    "is tall and strong",
+    "around the garden",
+    "The fence is tall today",
+    "around and around again"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "around the garden",
+    "evidence_or_rule": "Around the garden describes the noun fence.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Ask which word the phrase gives information about."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l40-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 40,
+   "type": "mcq",
+   "shape": "adjective-phrase",
+   "stem": "The player near the gate is our captain. The phrase 'near the gate' is ___.",
+   "options": [
+    "an adverb phrase of place",
+    "a complete sentence by itself",
+    "a verb phrase showing action",
+    "an adjective phrase"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "an adjective phrase",
+    "evidence_or_rule": "Near the gate describes the noun player.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "If the phrase describes a noun or pronoun, it is an adjective phrase."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l40-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 40,
+   "type": "mcq",
+   "shape": "adverb-phrase",
+   "stem": "We arrived during the break. The phrase 'during the break' is ___.",
+   "options": [
+    "an adjective phrase",
+    "an adverb phrase",
+    "the subject of the sentence",
+    "the direct object of the verb"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "an adverb phrase",
+    "evidence_or_rule": "During the break tells when we arrived.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "If the phrase describes a verb, adjective, or adverb, it is an adverb phrase."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l40-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 40,
+   "type": "mcq",
+   "shape": "word-described",
+   "stem": "The soup in the pot is hot. The phrase 'in the pot' describes ___.",
+   "options": [
+    "soup",
+    "pot",
+    "hot soup bowl",
+    "is hot and ready"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "soup",
+    "evidence_or_rule": "In the pot describes the noun soup.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Ask which word the phrase gives information about."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l40-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 40,
+   "type": "mcq",
+   "shape": "tells-what",
+   "stem": "The book with the blue cover is mine. The phrase 'with the blue cover' tells ___.",
+   "options": [
+    "when the book was read",
+    "where the book was bought",
+    "how the book was written",
+    "which book is mine"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "which book is mine",
+    "evidence_or_rule": "With the blue cover tells which book, so it describes book.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Ask whether the phrase tells which one, when, where, or how."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l40-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 40,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "He slept late in the morning. The phrase 'in the morning' describes ___.",
+   "options": [
+    "the noun morning",
+    "the subject he himself",
+    "the adverb late",
+    "a noun phrase nearby"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "the adverb late",
+    "evidence_or_rule": "In the morning describes the adverb late, so it is an adverb phrase.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Check the key rule in each sentence and keep only the one that follows it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l39-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 39,
+   "type": "mcq",
+   "shape": "choose-pronoun",
+   "stem": "Please give the ball to ___.",
+   "options": [
+    "I",
+    "me",
+    "we",
+    "he"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "me",
+    "evidence_or_rule": "To is a preposition, so use the object pronoun me.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "After a preposition, use an object pronoun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l39-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 39,
+   "type": "mcq",
+   "shape": "compound-object",
+   "stem": "The coach spoke to Omar and ___.",
+   "options": [
+    "I",
+    "we",
+    "he",
+    "me"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "me",
+    "evidence_or_rule": "Cover Omar: spoke to me, so me is correct.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Cover the other name; the pronoun still follows the preposition."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l39-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 39,
+   "type": "mcq",
+   "shape": "whom",
+   "stem": "To ___ did you send the message?",
+   "options": [
+    "whom",
+    "who",
+    "whoever",
+    "they"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "whom",
+    "evidence_or_rule": "After to, use the object pronoun whom.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "After a preposition, use the object pronoun whom."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l39-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 39,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is correct?",
+   "options": [
+    "Wait for Sami and I after class today.",
+    "Wait for I and Sami after class please.",
+    "Wait for Sami and me after class.",
+    "Wait for we and Sami after class today."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Wait for Sami and me after class.",
+    "evidence_or_rule": "For takes the object pronoun me, even in a compound object.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Check the key rule in each sentence and keep only the one that follows it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l39-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 39,
+   "type": "mcq",
+   "shape": "identify-function",
+   "stem": "The teacher sat beside us. Which pronoun is the object of the preposition?",
+   "options": [
+    "teacher",
+    "beside",
+    "us",
+    "sat down quickly"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "us",
+    "evidence_or_rule": "Us follows the preposition beside.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Name the job the word or phrase does in the sentence."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l39-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 39,
+   "type": "mcq",
+   "shape": "choose-pronoun",
+   "stem": "This seat is saved for ___.",
+   "options": [
+    "him",
+    "he",
+    "they",
+    "we"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "him",
+    "evidence_or_rule": "For is a preposition, so use him.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "After a preposition, use an object pronoun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l39-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 39,
+   "type": "mcq",
+   "shape": "compound-object",
+   "stem": "Between you and ___, the plan is ready.",
+   "options": [
+    "I",
+    "we",
+    "he",
+    "me"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "me",
+    "evidence_or_rule": "Between takes the object pronoun me.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Cover the other name; the pronoun still follows the preposition."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l39-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 39,
+   "type": "mcq",
+   "shape": "whom",
+   "stem": "The player with ___ I trained is Karim.",
+   "options": [
+    "who",
+    "whom",
+    "whoever",
+    "he"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "whom",
+    "evidence_or_rule": "After with, use whom.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "After a preposition, use the object pronoun whom."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l39-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 39,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is correct?",
+   "options": [
+    "They walked with Bilal and I today.",
+    "They walked with we and Bilal today.",
+    "They walked with he and Bilal today.",
+    "They walked with Bilal and me."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "They walked with Bilal and me.",
+    "evidence_or_rule": "With takes the object pronoun me.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Check the key rule in each sentence and keep only the one that follows it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l39-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 39,
+   "type": "mcq",
+   "shape": "identify-function",
+   "stem": "Which word is an object pronoun?",
+   "options": [
+    "they",
+    "them",
+    "we",
+    "he"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "them",
+    "evidence_or_rule": "Them is an object pronoun; the others are subject pronouns.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Name the job the word or phrase does in the sentence."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l39-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 39,
+   "type": "mcq",
+   "shape": "choose-pronoun",
+   "stem": "Do not leave without ___.",
+   "options": [
+    "we",
+    "they",
+    "us",
+    "he"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "us",
+    "evidence_or_rule": "Without is a preposition, so use us.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "After a preposition, use an object pronoun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l39-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 39,
+   "type": "mcq",
+   "shape": "compound-object",
+   "stem": "The gift is from Tariq and ___.",
+   "options": [
+    "me",
+    "I",
+    "we",
+    "he"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "me",
+    "evidence_or_rule": "From takes the object pronoun me.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Cover the other name; the pronoun still follows the preposition."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l39-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 39,
+   "type": "mcq",
+   "shape": "whom",
+   "stem": "About ___ was the story?",
+   "options": [
+    "whom",
+    "who",
+    "whoever",
+    "they"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "whom",
+    "evidence_or_rule": "After about, use whom.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "After a preposition, use the object pronoun whom."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l39-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 39,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is correct?",
+   "options": [
+    "Sit near Hassan and I over there.",
+    "Sit near we and Hassan over there.",
+    "Sit near Hassan and me.",
+    "Sit near he and Hassan over there."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Sit near Hassan and me.",
+    "evidence_or_rule": "Near takes the object pronoun me.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Check the key rule in each sentence and keep only the one that follows it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l39-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 39,
+   "type": "mcq",
+   "shape": "identify-function",
+   "stem": "We ran toward them at the gate. Which pronoun is the object of a preposition?",
+   "options": [
+    "toward",
+    "them",
+    "gate area",
+    "ran quickly"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "them",
+    "evidence_or_rule": "Them follows the preposition toward.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Name the job the word or phrase does in the sentence."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l39-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 39,
+   "type": "mcq",
+   "shape": "choose-pronoun",
+   "stem": "The letter was written by ___.",
+   "options": [
+    "he",
+    "they",
+    "we",
+    "him"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "him",
+    "evidence_or_rule": "By is a preposition, so use him.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "After a preposition, use an object pronoun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l39-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 39,
+   "type": "mcq",
+   "shape": "compound-object",
+   "stem": "Aside from Yusuf and ___, everyone arrived.",
+   "options": [
+    "I",
+    "me",
+    "we",
+    "he"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "me",
+    "evidence_or_rule": "Aside from takes the object pronoun me.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Cover the other name; the pronoun still follows the preposition."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l39-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 39,
+   "type": "mcq",
+   "shape": "whom",
+   "stem": "Choose the object pronoun: With ___ are you traveling?",
+   "options": [
+    "whom",
+    "who",
+    "whoever",
+    "they"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "whom",
+    "evidence_or_rule": "After with, the object pronoun is whom.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "After a preposition, use the object pronoun whom."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l39-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 39,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is correct?",
+   "options": [
+    "The coach saved seats for they today.",
+    "The coach saved seats for we and they.",
+    "The coach saved seats for he and they.",
+    "The coach saved seats for them."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The coach saved seats for them.",
+    "evidence_or_rule": "For takes the object pronoun them.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Check the key rule in each sentence and keep only the one that follows it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l39-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 6",
+   "lesson_number": 39,
+   "type": "mcq",
+   "shape": "identify-function",
+   "stem": "In the phrase 'for me,' the word me is ___.",
+   "options": [
+    "the subject of the whole sentence",
+    "a verb showing the main action",
+    "the object of the preposition",
+    "an adjective describing a noun"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "the object of the preposition",
+    "evidence_or_rule": "Me follows for, so it is the object of the preposition.",
+    "distractor_note": "The other choices do not fit the rule or the meaning of this sentence.",
+    "strategy": "Name the job the word or phrase does in the sentence."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

@@ -1,0 +1,684 @@
+{
+ "items": [
+  {
+   "id": "grammar-u7-review-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 42,
+   "lesson_ref": "Lesson 42: Simple and Compound Sentences and Main Clauses",
+   "type": "mcq",
+   "shape": "identify-type",
+   "stem": "What type of sentence is this? The boys and their coach celebrated after the final match.",
+   "question": "What type of sentence is this? The boys and their coach celebrated after the final match.",
+   "options": [
+    "compound sentence",
+    "complex sentence",
+    "simple sentence",
+    "sentence fragment"
+   ],
+   "options_by_letter": {
+    "A": "compound sentence",
+    "B": "complex sentence",
+    "C": "simple sentence",
+    "D": "sentence fragment"
+   },
+   "correct_index": 2,
+   "correct_letter": "C",
+   "explanation": {
+    "answer": "simple sentence",
+    "evidence_or_rule": "One compound subject with one predicate is a simple sentence.",
+    "distractor_note": " 'And' joins subjects here, not main clauses.",
+    "strategy": "Name the clause's job first: describing a noun, modifying a verb, or acting as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u7-review-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 42,
+   "lesson_ref": "Lesson 42: Simple and Compound Sentences and Main Clauses",
+   "type": "mcq",
+   "shape": "identify-type",
+   "stem": "What type of sentence is this? The library closed early; we finished our work at home.",
+   "question": "What type of sentence is this? The library closed early; we finished our work at home.",
+   "options": [
+    "compound sentence",
+    "simple sentence",
+    "complex sentence",
+    "sentence fragment"
+   ],
+   "options_by_letter": {
+    "A": "compound sentence",
+    "B": "simple sentence",
+    "C": "complex sentence",
+    "D": "sentence fragment"
+   },
+   "correct_index": 0,
+   "correct_letter": "A",
+   "explanation": {
+    "answer": "compound sentence",
+    "evidence_or_rule": "A semicolon joins two main clauses.",
+    "distractor_note": "No subordinate clause is present.",
+    "strategy": "Name the clause's job first: describing a noun, modifying a verb, or acting as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u7-review-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 42,
+   "lesson_ref": "Lesson 42: Simple and Compound Sentences and Main Clauses",
+   "type": "mcq",
+   "shape": "choose-joiner",
+   "stem": "Which word best joins the clauses? The hill was high, ___ we reached the top.",
+   "question": "Which word best joins the clauses? The hill was high, ___ we reached the top.",
+   "options": [
+    "because",
+    "which",
+    "after",
+    "but"
+   ],
+   "options_by_letter": {
+    "A": "because",
+    "B": "which",
+    "C": "after",
+    "D": "but"
+   },
+   "correct_index": 3,
+   "correct_letter": "D",
+   "explanation": {
+    "answer": "but",
+    "evidence_or_rule": "'But' joins two main clauses and shows contrast.",
+    "distractor_note": "Subordinating words would change the sentence type.",
+    "strategy": "Name the clause's job first: describing a noun, modifying a verb, or acting as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u7-review-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 42,
+   "lesson_ref": "Lesson 42: Simple and Compound Sentences and Main Clauses",
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is a correct compound sentence?",
+   "question": "Which sentence is a correct compound sentence?",
+   "options": [
+    "Sami drew the map, Omar labeled all the rivers.",
+    "Sami drew the map, and Omar labeled the rivers.",
+    "Sami drew the map and Omar, labeled the rivers.",
+    "Sami, drew the map, and labeled the rivers today."
+   ],
+   "options_by_letter": {
+    "A": "Sami drew the map, Omar labeled all the rivers.",
+    "B": "Sami drew the map, and Omar labeled the rivers.",
+    "C": "Sami drew the map and Omar, labeled the rivers.",
+    "D": "Sami, drew the map, and labeled the rivers today."
+   },
+   "correct_index": 1,
+   "correct_letter": "B",
+   "explanation": {
+    "answer": "Sami drew the map, and Omar labeled the rivers.",
+    "evidence_or_rule": "Two main clauses are joined by a comma and 'and.'",
+    "distractor_note": "A comma alone cannot join two main clauses.",
+    "strategy": "Name the clause's job first: describing a noun, modifying a verb, or acting as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u7-review-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 43,
+   "lesson_ref": "Lesson 43: Complex Sentences and Subordinate Clauses",
+   "type": "mcq",
+   "shape": "identify-type",
+   "stem": "What type of sentence is this? Because the road was flooded, the bus took a longer route.",
+   "question": "What type of sentence is this? Because the road was flooded, the bus took a longer route.",
+   "options": [
+    "simple sentence",
+    "complex sentence",
+    "compound sentence",
+    "sentence fragment"
+   ],
+   "options_by_letter": {
+    "A": "simple sentence",
+    "B": "complex sentence",
+    "C": "compound sentence",
+    "D": "sentence fragment"
+   },
+   "correct_index": 1,
+   "correct_letter": "B",
+   "explanation": {
+    "answer": "complex sentence",
+    "evidence_or_rule": "It has a main clause and a 'because' subordinate clause.",
+    "distractor_note": "The clauses are not equal main clauses.",
+    "strategy": "Name the clause's job first: describing a noun, modifying a verb, or acting as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u7-review-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 43,
+   "lesson_ref": "Lesson 43: Complex Sentences and Subordinate Clauses",
+   "type": "mcq",
+   "shape": "identify-main-clause",
+   "stem": "In 'Although the wind was cold, the sailors kept working,' which is the main clause?",
+   "question": "In 'Although the wind was cold, the sailors kept working,' which is the main clause?",
+   "options": [
+    "Although the wind was cold",
+    "the wind was cold outside",
+    "kept working in the cold",
+    "the sailors kept working"
+   ],
+   "options_by_letter": {
+    "A": "Although the wind was cold",
+    "B": "the wind was cold outside",
+    "C": "kept working in the cold",
+    "D": "the sailors kept working"
+   },
+   "correct_index": 3,
+   "correct_letter": "D",
+   "explanation": {
+    "answer": "the sailors kept working",
+    "evidence_or_rule": "It can stand alone as a complete sentence.",
+    "distractor_note": "The 'although' clause depends on it.",
+    "strategy": "Name the clause's job first: describing a noun, modifying a verb, or acting as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u7-review-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 43,
+   "lesson_ref": "Lesson 43: Complex Sentences and Subordinate Clauses",
+   "type": "mcq",
+   "shape": "stand-alone",
+   "stem": "Which clause cannot stand alone as a sentence?",
+   "question": "Which clause cannot stand alone as a sentence?",
+   "options": [
+    "when the gate opens",
+    "The gate opens at sunrise.",
+    "We entered through the gate.",
+    "The guard opened the gate."
+   ],
+   "options_by_letter": {
+    "A": "when the gate opens",
+    "B": "The gate opens at sunrise.",
+    "C": "We entered through the gate.",
+    "D": "The guard opened the gate."
+   },
+   "correct_index": 0,
+   "correct_letter": "A",
+   "explanation": {
+    "answer": "when the gate opens",
+    "evidence_or_rule": "'When' makes it a subordinate clause needing a main clause.",
+    "distractor_note": "The others are complete main clauses.",
+    "strategy": "Name the clause's job first: describing a noun, modifying a verb, or acting as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u7-review-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 43,
+   "lesson_ref": "Lesson 43: Complex Sentences and Subordinate Clauses",
+   "type": "mcq",
+   "shape": "clause-function",
+   "stem": "In 'The book that you lent me is exciting,' the subordinate clause acts as ___.",
+   "question": "In 'The book that you lent me is exciting,' the subordinate clause acts as ___.",
+   "options": [
+    "an adverb of time or place",
+    "a noun as the subject",
+    "an adjective",
+    "a second main clause here"
+   ],
+   "options_by_letter": {
+    "A": "an adverb of time or place",
+    "B": "a noun as the subject",
+    "C": "an adjective",
+    "D": "a second main clause here"
+   },
+   "correct_index": 2,
+   "correct_letter": "C",
+   "explanation": {
+    "answer": "an adjective",
+    "evidence_or_rule": "It modifies the noun 'book.'",
+    "distractor_note": "It describes a noun, so it is adjectival.",
+    "strategy": "Name the clause's job first: describing a noun, modifying a verb, or acting as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u7-review-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 44,
+   "lesson_ref": "Lesson 44: Adjective Clauses",
+   "type": "mcq",
+   "shape": "identify-clause",
+   "stem": "In 'The player whose shoes are red scored twice,' which is the adjective clause?",
+   "question": "In 'The player whose shoes are red scored twice,' which is the adjective clause?",
+   "options": [
+    "The player scored twice today",
+    "shoes are red and white",
+    "scored twice in the match",
+    "whose shoes are red"
+   ],
+   "options_by_letter": {
+    "A": "The player scored twice today",
+    "B": "shoes are red and white",
+    "C": "scored twice in the match",
+    "D": "whose shoes are red"
+   },
+   "correct_index": 3,
+   "correct_letter": "D",
+   "explanation": {
+    "answer": "whose shoes are red",
+    "evidence_or_rule": "It follows and modifies 'player.'",
+    "distractor_note": " 'Whose' shows possession.",
+    "strategy": "Name the clause's job first: describing a noun, modifying a verb, or acting as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u7-review-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 44,
+   "lesson_ref": "Lesson 44: Adjective Clauses",
+   "type": "mcq",
+   "shape": "choose-relative",
+   "stem": "Choose the correct word: The boy ___ bag is blue sits near the window.",
+   "question": "Choose the correct word: The boy ___ bag is blue sits near the window.",
+   "options": [
+    "who",
+    "whose",
+    "whom",
+    "which"
+   ],
+   "options_by_letter": {
+    "A": "who",
+    "B": "whose",
+    "C": "whom",
+    "D": "which"
+   },
+   "correct_index": 1,
+   "correct_letter": "B",
+   "explanation": {
+    "answer": "whose",
+    "evidence_or_rule": "'Whose' shows that the bag belongs to the boy.",
+    "distractor_note": " 'Who' cannot show possession before a noun.",
+    "strategy": "Name the clause's job first: describing a noun, modifying a verb, or acting as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u7-review-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 44,
+   "lesson_ref": "Lesson 44: Adjective Clauses",
+   "type": "mcq",
+   "shape": "noun-modified",
+   "stem": "In 'A river that flows through the valley waters the farms,' the adjective clause modifies ___.",
+   "question": "In 'A river that flows through the valley waters the farms,' the adjective clause modifies ___.",
+   "options": [
+    "valley below the high hills",
+    "farms near the wide river",
+    "river",
+    "flows through the valley"
+   ],
+   "options_by_letter": {
+    "A": "valley below the high hills",
+    "B": "farms near the wide river",
+    "C": "river",
+    "D": "flows through the valley"
+   },
+   "correct_index": 2,
+   "correct_letter": "C",
+   "explanation": {
+    "answer": "river",
+    "evidence_or_rule": "'That flows through the valley' describes the river.",
+    "distractor_note": "It comes right after 'river.'",
+    "strategy": "Name the clause's job first: describing a noun, modifying a verb, or acting as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u7-review-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 44,
+   "lesson_ref": "Lesson 44: Adjective Clauses",
+   "type": "mcq",
+   "shape": "choose-completion",
+   "stem": "Which sentence contains an adjective clause?",
+   "question": "Which sentence contains an adjective clause?",
+   "options": [
+    "The tent that we pitched stood firm all night.",
+    "We rested because the tent was ready for all of us.",
+    "After we pitched the tent, we rested.",
+    "The tent stood firm, and we slept well."
+   ],
+   "options_by_letter": {
+    "A": "The tent that we pitched stood firm all night.",
+    "B": "We rested because the tent was ready for all of us.",
+    "C": "After we pitched the tent, we rested.",
+    "D": "The tent stood firm, and we slept well."
+   },
+   "correct_index": 0,
+   "correct_letter": "A",
+   "explanation": {
+    "answer": "The tent that we pitched stood firm all night.",
+    "evidence_or_rule": "'That we pitched' modifies 'tent.'",
+    "distractor_note": "The other clauses modify verbs or stand alone.",
+    "strategy": "Name the clause's job first: describing a noun, modifying a verb, or acting as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u7-review-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "lesson_ref": "Lesson 45: Adverb Clauses",
+   "type": "mcq",
+   "shape": "identify-clause",
+   "stem": "In 'We waited until the rain stopped,' which is the adverb clause?",
+   "question": "In 'We waited until the rain stopped,' which is the adverb clause?",
+   "options": [
+    "until the rain stopped",
+    "We waited near the gate",
+    "the rain stopped at noon",
+    "waited until the afternoon"
+   ],
+   "options_by_letter": {
+    "A": "until the rain stopped",
+    "B": "We waited near the gate",
+    "C": "the rain stopped at noon",
+    "D": "waited until the afternoon"
+   },
+   "correct_index": 0,
+   "correct_letter": "A",
+   "explanation": {
+    "answer": "until the rain stopped",
+    "evidence_or_rule": "It tells how long we waited.",
+    "distractor_note": " 'Until' is a subordinating conjunction.",
+    "strategy": "Name the clause's job first: describing a noun, modifying a verb, or acting as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u7-review-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "lesson_ref": "Lesson 45: Adverb Clauses",
+   "type": "mcq",
+   "shape": "choose-conjunction",
+   "stem": "Choose the best word: ___ you finish early, help your partner.",
+   "question": "Choose the best word: ___ you finish early, help your partner.",
+   "options": [
+    "Although",
+    "Whereas",
+    "If",
+    "Unless"
+   ],
+   "options_by_letter": {
+    "A": "Although",
+    "B": "Whereas",
+    "C": "If",
+    "D": "Unless"
+   },
+   "correct_index": 2,
+   "correct_letter": "C",
+   "explanation": {
+    "answer": "If",
+    "evidence_or_rule": "'If' states the condition for helping.",
+    "distractor_note": "The clause gives a condition, not a contrast.",
+    "strategy": "Name the clause's job first: describing a noun, modifying a verb, or acting as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u7-review-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "lesson_ref": "Lesson 45: Adverb Clauses",
+   "type": "mcq",
+   "shape": "meaning",
+   "stem": "In 'He spoke slowly so that everyone could follow,' the adverb clause shows ___.",
+   "question": "In 'He spoke slowly so that everyone could follow,' the adverb clause shows ___.",
+   "options": [
+    "contrast with the main clause",
+    "purpose",
+    "the place of the speaking",
+    "a comparison of two speakers"
+   ],
+   "options_by_letter": {
+    "A": "contrast with the main clause",
+    "B": "purpose",
+    "C": "the place of the speaking",
+    "D": "a comparison of two speakers"
+   },
+   "correct_index": 1,
+   "correct_letter": "B",
+   "explanation": {
+    "answer": "purpose",
+    "evidence_or_rule": "'So that' introduces a clause of purpose.",
+    "distractor_note": "It tells why he spoke slowly.",
+    "strategy": "Name the clause's job first: describing a noun, modifying a verb, or acting as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u7-review-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "lesson_ref": "Lesson 45: Adverb Clauses",
+   "type": "mcq",
+   "shape": "punctuation",
+   "stem": "Which sentence is punctuated correctly?",
+   "question": "Which sentence is punctuated correctly?",
+   "options": [
+    "After the match ended the boys, shook hands.",
+    "After, the match ended, the boys shook hands.",
+    "The boys shook hands, after the match ended today.",
+    "After the match ended, the boys shook hands."
+   ],
+   "options_by_letter": {
+    "A": "After the match ended the boys, shook hands.",
+    "B": "After, the match ended, the boys shook hands.",
+    "C": "The boys shook hands, after the match ended today.",
+    "D": "After the match ended, the boys shook hands."
+   },
+   "correct_index": 3,
+   "correct_letter": "D",
+   "explanation": {
+    "answer": "After the match ended, the boys shook hands.",
+    "evidence_or_rule": "An opening adverb clause is followed by a comma.",
+    "distractor_note": "An ending adverb clause usually takes no comma.",
+    "strategy": "Name the clause's job first: describing a noun, modifying a verb, or acting as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u7-review-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "lesson_ref": "Lesson 46: Noun Clauses",
+   "type": "mcq",
+   "shape": "identify-clause",
+   "stem": "In 'I think that our plan will work,' which is the noun clause?",
+   "question": "In 'I think that our plan will work,' which is the noun clause?",
+   "options": [
+    "I think about our plan",
+    "our plan will work well",
+    "that our plan will work",
+    "think that our plan works"
+   ],
+   "options_by_letter": {
+    "A": "I think about our plan",
+    "B": "our plan will work well",
+    "C": "that our plan will work",
+    "D": "think that our plan works"
+   },
+   "correct_index": 2,
+   "correct_letter": "C",
+   "explanation": {
+    "answer": "that our plan will work",
+    "evidence_or_rule": "It is the object of 'think.'",
+    "distractor_note": "It acts as a noun in the sentence.",
+    "strategy": "Name the clause's job first: describing a noun, modifying a verb, or acting as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u7-review-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "lesson_ref": "Lesson 46: Noun Clauses",
+   "type": "mcq",
+   "shape": "function",
+   "stem": "In 'How the bridge was built is amazing,' the noun clause acts as ___.",
+   "question": "In 'How the bridge was built is amazing,' the noun clause acts as ___.",
+   "options": [
+    "direct object of the verb",
+    "predicate noun after 'is'",
+    "object of a preposition",
+    "subject"
+   ],
+   "options_by_letter": {
+    "A": "direct object of the verb",
+    "B": "predicate noun after 'is'",
+    "C": "object of a preposition",
+    "D": "subject"
+   },
+   "correct_index": 3,
+   "correct_letter": "D",
+   "explanation": {
+    "answer": "subject",
+    "evidence_or_rule": "It comes before 'is' as the subject.",
+    "distractor_note": "It is what the sentence is about.",
+    "strategy": "Name the clause's job first: describing a noun, modifying a verb, or acting as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u7-review-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "lesson_ref": "Lesson 46: Noun Clauses",
+   "type": "mcq",
+   "shape": "function",
+   "stem": "In 'The prize goes to whoever reads the most,' the noun clause acts as ___.",
+   "question": "In 'The prize goes to whoever reads the most,' the noun clause acts as ___.",
+   "options": [
+    "subject of the whole sentence",
+    "object of a preposition",
+    "direct object of the verb",
+    "predicate noun after a verb"
+   ],
+   "options_by_letter": {
+    "A": "subject of the whole sentence",
+    "B": "object of a preposition",
+    "C": "direct object of the verb",
+    "D": "predicate noun after a verb"
+   },
+   "correct_index": 1,
+   "correct_letter": "B",
+   "explanation": {
+    "answer": "object of a preposition",
+    "evidence_or_rule": "It follows the preposition 'to.'",
+    "distractor_note": "The clause completes the prepositional phrase.",
+    "strategy": "Name the clause's job first: describing a noun, modifying a verb, or acting as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u7-review-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "lesson_ref": "Lesson 46: Noun Clauses",
+   "type": "mcq",
+   "shape": "choose-introducer",
+   "stem": "Choose the best word: Nobody knew ___ the key was hidden.",
+   "question": "Choose the best word: Nobody knew ___ the key was hidden.",
+   "options": [
+    "where",
+    "who",
+    "whose",
+    "whom"
+   ],
+   "options_by_letter": {
+    "A": "where",
+    "B": "who",
+    "C": "whose",
+    "D": "whom"
+   },
+   "correct_index": 0,
+   "correct_letter": "A",
+   "explanation": {
+    "answer": "where",
+    "evidence_or_rule": "'Where' introduces a noun clause about place.",
+    "distractor_note": "The clause is the object of 'knew.'",
+    "strategy": "Name the clause's job first: describing a noun, modifying a verb, or acting as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

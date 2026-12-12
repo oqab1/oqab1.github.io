@@ -1,0 +1,151 @@
+{
+ "id": "grammar-lesson-43",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 7",
+ "lesson_number": 43,
+ "title": "Complex Sentences and Subordinate Clauses",
+ "book_page": 155,
+ "estimated_minutes": 5,
+ "goal_en": "I can find the main clause and the subordinate clause in a complex sentence.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your Goal",
+   "text": "I can find the main clause and the subordinate clause in a complex sentence.",
+   "goal_en": "I can find the main clause and the subordinate clause in a complex sentence."
+  },
+  {
+   "type": "rule",
+   "title": "The Rule",
+   "text": "A complex sentence has a main clause and one or more subordinate clauses. A main clause has a subject and a predicate and can stand alone. A subordinate clause also has a subject and a predicate, but it cannot stand alone; it depends on the main clause. It can act as an adjective, an adverb, or a noun.",
+   "steps": [
+    "Find the clause that can stand alone: the main clause.",
+    "Find the clause that cannot: the subordinate clause.",
+    "Check the subordinate clause's job: adjective, adverb, or noun."
+   ],
+   "hint": "Words like because, when, if, and although often signal a subordinate clause."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 1",
+   "question": "What type of sentence is this? We rested because the climb was long.",
+   "options": [
+    "simple sentence",
+    "complex sentence",
+    "compound sentence",
+    "sentence fragment"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "'We rested' can stand alone.",
+    "'Because the climb was long' cannot stand alone."
+   ],
+   "explanation": {
+    "answer": "complex sentence",
+    "evidence_or_rule": "A main clause plus a subordinate clause makes a complex sentence.",
+    "distractor_note": "The two parts are not equal main clauses.",
+    "strategy": "Find the clause that cannot stand alone: that is the subordinate clause."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 2",
+   "question": "In 'When the sun rose, the farmers began work,' which is the main clause?",
+   "options": [
+    "When the sun rose outside",
+    "the sun rose over the fields",
+    "the farmers began work",
+    "began work in the fields"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "Cover the 'when' clause.",
+    "What remains can stand alone."
+   ],
+   "explanation": {
+    "answer": "the farmers began work",
+    "evidence_or_rule": "The main clause can stand alone as a sentence.",
+    "distractor_note": "The 'when' clause depends on it.",
+    "strategy": "Find the clause that cannot stand alone: that is the subordinate clause."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 1",
+   "question": "Which clause can stand alone?",
+   "options": [
+    "The team practiced at dawn.",
+    "Because the team practiced",
+    "When the team practiced daily",
+    "That practiced at dawn today"
+   ],
+   "correct_index": 0,
+   "hint": "Read each one alone.",
+   "explanation": {
+    "answer": "The team practiced at dawn.",
+    "evidence_or_rule": "Only the main clause makes a complete thought.",
+    "distractor_note": "Subordinating words leave the thought unfinished.",
+    "strategy": "Find the clause that cannot stand alone: that is the subordinate clause."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 2",
+   "question": "What type of sentence is this? The map that Omar drew shows the river.",
+   "options": [
+    "simple sentence",
+    "compound sentence",
+    "sentence fragment",
+    "complex sentence"
+   ],
+   "correct_index": 3,
+   "hint": "Look for a clause inside the sentence.",
+   "explanation": {
+    "answer": "complex sentence",
+    "evidence_or_rule": "'That Omar drew' is a subordinate clause.",
+    "distractor_note": "One main clause plus a subordinate clause is complex.",
+    "strategy": "Find the clause that cannot stand alone: that is the subordinate clause."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 3",
+   "question": "In 'Tell me what you saw,' the subordinate clause acts as ___.",
+   "options": [
+    "an adjective for a noun",
+    "an adverb of time or place",
+    "a noun",
+    "a second main clause here"
+   ],
+   "correct_index": 2,
+   "hint": "Try replacing it with 'it.'",
+   "explanation": {
+    "answer": "a noun",
+    "evidence_or_rule": "'What you saw' is the object, so it acts as a noun.",
+    "distractor_note": "It does not modify a noun or verb.",
+    "strategy": "Find the clause that cannot stand alone: that is the subordinate clause."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common Trap",
+   "text": "A subordinate clause alone is a fragment, not a sentence. 'Because the rain fell' needs a main clause to complete it.",
+   "question": "Which is a complete complex sentence?",
+   "options": [
+    "Because the rain fell on the field yesterday.",
+    "Because the rain fell, the field was wet.",
+    "The rain fell, the field was wet today.",
+    "Because the rain, fell on the wet field."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Because the rain fell, the field was wet.",
+    "evidence_or_rule": "The 'because' clause is completed by a main clause.",
+    "distractor_note": "A subordinate clause alone is a fragment.",
+    "strategy": "Find the clause that cannot stand alone: that is the subordinate clause."
+   }
+  }
+ ]
+}

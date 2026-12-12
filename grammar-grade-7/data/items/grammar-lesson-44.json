@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l44-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 44,
+   "type": "mcq",
+   "shape": "identify-clause",
+   "stem": "In 'The boy who won the race trains every morning,' which is the adjective clause?",
+   "options": [
+    "The boy trains every morning",
+    "trains every morning at school",
+    "who won the race",
+    "the race trains every morning"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "who won the race",
+    "evidence_or_rule": "It begins with 'who' and modifies the noun 'boy.'",
+    "distractor_note": "The main clause is 'The boy trains every morning.'",
+    "strategy": "Find the noun, then check the clause right after it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l44-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 44,
+   "type": "mcq",
+   "shape": "identify-clause",
+   "stem": "In 'Our school has a garden that grows tomatoes,' which is the adjective clause?",
+   "options": [
+    "that grows tomatoes",
+    "Our school has a garden",
+    "a garden that grows outside",
+    "has a garden near the gate"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "that grows tomatoes",
+    "evidence_or_rule": "It follows and modifies the noun 'garden.'",
+    "distractor_note": "The main clause can stand alone without it.",
+    "strategy": "Find the noun, then check the clause right after it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l44-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 44,
+   "type": "mcq",
+   "shape": "identify-clause",
+   "stem": "In 'The mountain which we climbed last year is very high,' which is the adjective clause?",
+   "options": [
+    "The mountain is very high",
+    "we climbed last year outside",
+    "is very high this morning",
+    "which we climbed last year"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "which we climbed last year",
+    "evidence_or_rule": "'Which we climbed last year' modifies 'mountain.'",
+    "distractor_note": "Removing it leaves a complete main clause.",
+    "strategy": "Find the noun, then check the clause right after it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l44-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 44,
+   "type": "mcq",
+   "shape": "identify-clause",
+   "stem": "In 'Omar remembers the day when he joined the team,' which is the adjective clause?",
+   "options": [
+    "Omar remembers the day well",
+    "when he joined the team",
+    "he joined the team last year",
+    "remembers the day at school"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "when he joined the team",
+    "evidence_or_rule": "It modifies the noun 'day' and begins with 'when.'",
+    "distractor_note": "An adjective clause can begin with 'when' after a noun.",
+    "strategy": "Find the noun, then check the clause right after it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l44-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 44,
+   "type": "mcq",
+   "shape": "identify-clause",
+   "stem": "In 'The village where my uncle lives is near a river,' which is the adjective clause?",
+   "options": [
+    "The village is near a river",
+    "where my uncle lives",
+    "my uncle lives near a river",
+    "is near a river in summer"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "where my uncle lives",
+    "evidence_or_rule": "It modifies 'village' and begins with 'where.'",
+    "distractor_note": "It follows the noun it describes.",
+    "strategy": "Find the noun, then check the clause right after it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l44-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 44,
+   "type": "mcq",
+   "shape": "noun-modified",
+   "stem": "In 'The student whose project won a prize smiled,' the adjective clause modifies ___.",
+   "options": [
+    "project for the science fair",
+    "prize at the school show",
+    "smiled at the school show",
+    "student"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "student",
+    "evidence_or_rule": "'Whose project won a prize' describes which student.",
+    "distractor_note": "The clause follows 'student,' not 'project.'",
+    "strategy": "Find the noun, then check the clause right after it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l44-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 44,
+   "type": "mcq",
+   "shape": "noun-modified",
+   "stem": "In 'The book that Sami borrowed has maps of Arabia,' the adjective clause modifies ___.",
+   "options": [
+    "book",
+    "Sami at the school library",
+    "maps of Arabia in the book",
+    "borrowed from the library"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "book",
+    "evidence_or_rule": "'That Sami borrowed' tells which book.",
+    "distractor_note": "The clause comes right after 'book.'",
+    "strategy": "Find the noun, then check the clause right after it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l44-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 44,
+   "type": "mcq",
+   "shape": "noun-modified",
+   "stem": "In 'A falcon that hunts at dawn needs sharp eyes,' the adjective clause modifies ___.",
+   "options": [
+    "dawn over the wide desert",
+    "sharp eyes for hunting prey",
+    "falcon",
+    "hunts at dawn every day"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "falcon",
+    "evidence_or_rule": "'That hunts at dawn' describes the falcon.",
+    "distractor_note": "It follows the noun 'falcon.'",
+    "strategy": "Find the noun, then check the clause right after it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l44-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 44,
+   "type": "mcq",
+   "shape": "choose-relative",
+   "stem": "Choose the correct word: The boy ___ sits beside me is my cousin.",
+   "options": [
+    "which",
+    "whose",
+    "whom",
+    "who"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "who",
+    "evidence_or_rule": "'Who' is the subject of 'sits' and refers to a person.",
+    "distractor_note": " 'Whom' is used as an object, not as a subject.",
+    "strategy": "Check the job of the relative pronoun in its clause."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l44-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 44,
+   "type": "mcq",
+   "shape": "choose-relative",
+   "stem": "Choose the correct word: The map ___ we used was very old.",
+   "options": [
+    "who",
+    "that",
+    "whose",
+    "whom"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "that",
+    "evidence_or_rule": "'That' introduces a clause modifying the thing, 'map.'",
+    "distractor_note": " 'Who' and 'whom' refer to people.",
+    "strategy": "Find the noun, then check the clause right after it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l44-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 44,
+   "type": "mcq",
+   "shape": "choose-relative",
+   "stem": "Choose the correct word: The player ___ boots were muddy left the field.",
+   "options": [
+    "who",
+    "whom",
+    "whose",
+    "which"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "whose",
+    "evidence_or_rule": "'Whose' shows possession: the boots belong to the player.",
+    "distractor_note": " 'Who' cannot show possession before a noun.",
+    "strategy": "Use 'whose' when the next word is a possessed noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l44-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 44,
+   "type": "mcq",
+   "shape": "choose-relative",
+   "stem": "Choose the correct word: The man ___ we met at the museum is a painter.",
+   "options": [
+    "whom",
+    "who",
+    "whose",
+    "which"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "whom",
+    "evidence_or_rule": "'Whom' is the object of 'met' and refers to a person.",
+    "distractor_note": " 'Who' would be the subject of its clause.",
+    "strategy": "If someone receives the action, 'whom' fits."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l44-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 44,
+   "type": "mcq",
+   "shape": "choose-relative",
+   "stem": "Choose the correct word: The city ___ the tournament is held has a big stadium.",
+   "options": [
+    "where",
+    "who",
+    "whose",
+    "whom"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "where",
+    "evidence_or_rule": "'Where' begins a clause modifying the place, 'city.'",
+    "distractor_note": "The clause tells about the place, not a person.",
+    "strategy": "Find the noun, then check the clause right after it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l44-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 44,
+   "type": "mcq",
+   "shape": "choose-completion",
+   "stem": "Which ending contains an adjective clause? 'The teacher praised the boy ___'",
+   "options": [
+    "because he solved the problem.",
+    "and he solved the hard problem.",
+    "who solved the hard problem.",
+    "after he solved the problem."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "who solved the hard problem.",
+    "evidence_or_rule": "'Who solved the hard problem' modifies 'boy.'",
+    "distractor_note": " 'Because' and 'after' begin adverb clauses.",
+    "strategy": "Check whether the clause describes a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l44-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 44,
+   "type": "mcq",
+   "shape": "choose-completion",
+   "stem": "Which sentence contains an adjective clause?",
+   "options": [
+    "We drove slowly because the road was long.",
+    "The road that crosses the desert is long.",
+    "The road was long, and the trip took hours.",
+    "After we crossed the desert, we rested."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The road that crosses the desert is long.",
+    "evidence_or_rule": "'That crosses the desert' modifies 'road.'",
+    "distractor_note": "The other subordinate clauses modify verbs.",
+    "strategy": "Find the noun, then check the clause right after it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l44-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 44,
+   "type": "mcq",
+   "shape": "concept",
+   "stem": "An adjective clause modifies ___.",
+   "options": [
+    "a verb in the main clause",
+    "an adverb in the sentence",
+    "the whole main clause only",
+    "a noun or pronoun"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "a noun or pronoun",
+    "evidence_or_rule": "An adjective clause does the job of an adjective.",
+    "distractor_note": "Modifying a verb is the job of an adverb clause.",
+    "strategy": "Find the noun, then check the clause right after it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l44-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 44,
+   "type": "mcq",
+   "shape": "concept",
+   "stem": "An adjective clause usually begins with ___.",
+   "options": [
+    "a coordinating conjunction",
+    "a preposition and its object",
+    "a relative pronoun",
+    "a verb in the past tense"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "a relative pronoun",
+    "evidence_or_rule": "Words such as who, which, and that begin adjective clauses.",
+    "distractor_note": " 'And' and 'but' join main clauses instead.",
+    "strategy": "Find the noun, then check the clause right after it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l44-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 44,
+   "type": "mcq",
+   "shape": "concept",
+   "stem": "Where does an adjective clause usually appear?",
+   "options": [
+    "before the whole sentence always",
+    "at the end of every sentence",
+    "inside the verb phrase only",
+    "after the word it modifies"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "after the word it modifies",
+    "evidence_or_rule": "It follows the noun or pronoun it modifies.",
+    "distractor_note": "It does not normally open the sentence.",
+    "strategy": "Find the noun, then check the clause right after it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l44-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 44,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses an adjective clause correctly?",
+   "options": [
+    "The boy carries the flag who leads the line.",
+    "The boy who carries the flag leads the line.",
+    "Who carries the flag, the boy leads the line.",
+    "The boy, who carries, the flag leads the line today."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The boy who carries the flag leads the line.",
+    "evidence_or_rule": "The clause follows 'boy,' the noun it modifies.",
+    "distractor_note": "Moving the clause away from its noun breaks the meaning.",
+    "strategy": "Find the noun, then check the clause right after it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l44-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 44,
+   "type": "mcq",
+   "shape": "identify-introducer",
+   "stem": "In 'The coach whom the boys respect gives clear advice,' which word introduces the adjective clause?",
+   "options": [
+    "whom",
+    "coach of the school team",
+    "respect the coach very much",
+    "gives clear advice daily"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "whom",
+    "evidence_or_rule": "'Whom' is the relative pronoun beginning the clause.",
+    "distractor_note": "The clause is 'whom the boys respect.'",
+    "strategy": "Look at the first word of the describing clause."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l42-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 42,
+   "type": "mcq",
+   "shape": "identify-type",
+   "stem": "What type of sentence is this? The boys practiced passing drills after school.",
+   "options": [
+    "compound sentence",
+    "complex sentence",
+    "simple sentence",
+    "sentence fragment"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "simple sentence",
+    "evidence_or_rule": "It has one complete subject and one complete predicate, so it is simple.",
+    "distractor_note": "A long ending does not add a second main clause.",
+    "strategy": "Count the main clauses: one is simple, two or more joined is compound."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l42-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 42,
+   "type": "mcq",
+   "shape": "identify-type",
+   "stem": "What type of sentence is this? Omar kicked the ball, and Sami ran toward the goal.",
+   "options": [
+    "compound sentence",
+    "simple sentence",
+    "complex sentence",
+    "sentence fragment"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "compound sentence",
+    "evidence_or_rule": "Two main clauses are joined by a comma and 'and,' so it is compound.",
+    "distractor_note": "Each part could stand alone, so neither part is subordinate.",
+    "strategy": "Count the main clauses: one is simple, two or more joined is compound."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l42-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 42,
+   "type": "mcq",
+   "shape": "identify-type",
+   "stem": "What type of sentence is this? Tall palm trees and green bushes grow near the school gate.",
+   "options": [
+    "compound sentence",
+    "complex sentence",
+    "sentence fragment",
+    "simple sentence"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "simple sentence",
+    "evidence_or_rule": "A compound subject still has one predicate, so the sentence is simple.",
+    "distractor_note": "'And' joining two subjects does not make a compound sentence.",
+    "strategy": "Count the main clauses: one is simple, two or more joined is compound."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l42-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 42,
+   "type": "mcq",
+   "shape": "identify-type",
+   "stem": "What type of sentence is this? The library was quiet; the boys read their science books.",
+   "options": [
+    "simple sentence",
+    "compound sentence",
+    "complex sentence",
+    "sentence fragment"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "compound sentence",
+    "evidence_or_rule": "A semicolon joins two main clauses, making a compound sentence.",
+    "distractor_note": "No subordinating word is present, so it is not complex.",
+    "strategy": "Count the main clauses: one is simple, two or more joined is compound."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l42-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 42,
+   "type": "mcq",
+   "shape": "identify-type",
+   "stem": "What type of sentence is this? Khalid drew a map and labeled every river on it.",
+   "options": [
+    "compound sentence",
+    "simple sentence",
+    "complex sentence",
+    "sentence fragment"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "simple sentence",
+    "evidence_or_rule": "One subject with a compound predicate is still one main clause.",
+    "distractor_note": "Two verbs for one subject do not create two main clauses.",
+    "strategy": "Count the main clauses: one is simple, two or more joined is compound."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l42-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 42,
+   "type": "mcq",
+   "shape": "identify-main-clause",
+   "stem": "In 'The rain stopped, so the match continued on the wet field,' which part is a main clause?",
+   "options": [
+    "on the wet field outside",
+    "so the match continued on",
+    "The rain stopped, so the",
+    "the match continued"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "the match continued",
+    "evidence_or_rule": "'The match continued' has a subject and predicate and can stand alone.",
+    "distractor_note": "A phrase without a subject and verb is not a clause.",
+    "strategy": "Test each part: can it stand alone as a sentence?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l42-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 42,
+   "type": "mcq",
+   "shape": "identify-main-clause",
+   "stem": "Which group of words is a main clause?",
+   "options": [
+    "the goalkeeper caught the ball",
+    "after the final whistle blew",
+    "catching the ball near the goal",
+    "the goalkeeper near the goal"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "the goalkeeper caught the ball",
+    "evidence_or_rule": "It has a subject, 'goalkeeper,' and a predicate, 'caught the ball.'",
+    "distractor_note": "A group starting with 'after' depends on another clause.",
+    "strategy": "Look for a subject plus a complete predicate."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l42-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 42,
+   "type": "mcq",
+   "shape": "identify-main-clause",
+   "stem": "In 'Yusuf finished his homework; he checked every answer twice,' how many main clauses are there?",
+   "options": [
+    "one main clause only",
+    "three main clauses here",
+    "two main clauses",
+    "no main clauses at all"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "two main clauses",
+    "evidence_or_rule": "Each side of the semicolon can stand alone, so there are two.",
+    "distractor_note": "The semicolon joins clauses; it does not remove one.",
+    "strategy": "Count the main clauses: one is simple, two or more joined is compound."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l42-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 42,
+   "type": "mcq",
+   "shape": "identify-main-clause",
+   "stem": "Which part of 'The desert wind was strong, but the tent stayed in place' is the second main clause?",
+   "options": [
+    "but the tent stayed in",
+    "The desert wind was strong",
+    "stayed in place all night",
+    "the tent stayed in place"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "the tent stayed in place",
+    "evidence_or_rule": "The second main clause begins after 'but' and can stand alone.",
+    "distractor_note": "'But' is the joining word, not part of the clause itself.",
+    "strategy": "Split the sentence at the comma and conjunction."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l42-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 42,
+   "type": "mcq",
+   "shape": "choose-joiner",
+   "stem": "Which word best joins the two main clauses? The path was steep, ___ the hikers kept climbing.",
+   "options": [
+    "because",
+    "but",
+    "which",
+    "after"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "but",
+    "evidence_or_rule": "'But' joins two main clauses and shows contrast.",
+    "distractor_note": " 'Because' and 'after' would make a subordinate clause instead.",
+    "strategy": "For a compound sentence, use a coordinating conjunction."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l42-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 42,
+   "type": "mcq",
+   "shape": "choose-joiner",
+   "stem": "Which punctuation correctly joins the two main clauses? 'The bell rang ___ the boys lined up quietly.'",
+   "options": [
+    ", because (comma and because)",
+    ": (colon before a list)",
+    "; (semicolon)",
+    "... (three dots only)"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "; (semicolon)",
+    "evidence_or_rule": "A semicolon can join two closely related main clauses.",
+    "distractor_note": "A comma alone is not enough between two main clauses.",
+    "strategy": "Use comma + conjunction, or a semicolon."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l42-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 42,
+   "type": "mcq",
+   "shape": "choose-joiner",
+   "stem": "Which sentence joins the main clauses correctly?",
+   "options": [
+    "The sun set, and the sky turned orange.",
+    "The sun set and, the sky turned orange over the hills.",
+    "The sun set, the sky turned orange over the hills.",
+    "The sun set; and the sky turned orange over the hills."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The sun set, and the sky turned orange.",
+    "evidence_or_rule": "A comma before 'and' correctly joins the two main clauses.",
+    "distractor_note": "A comma alone between main clauses makes a comma splice.",
+    "strategy": "Check for comma + conjunction or a semicolon."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l42-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 42,
+   "type": "mcq",
+   "shape": "choose-joiner",
+   "stem": "Which conjunction shows a result? 'The road was icy, ___ the driver slowed down.'",
+   "options": [
+    "so",
+    "or",
+    "because",
+    "which"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "so",
+    "evidence_or_rule": "'So' shows that slowing down was the result.",
+    "distractor_note": " 'Because' would give a reason, not the result.",
+    "strategy": "Match the conjunction to the meaning: and, but, or so."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l42-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 42,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is a correct compound sentence?",
+   "options": [
+    "Ali read the story, he answered all the questions.",
+    "Ali read the story and he answered, the questions.",
+    "Ali read the story, and he answered the questions.",
+    "Ali, read the story, and answered the questions today."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Ali read the story, and he answered the questions.",
+    "evidence_or_rule": "Two main clauses are joined by a comma and 'and.'",
+    "distractor_note": "Joining two main clauses with only a comma is an error.",
+    "strategy": "Count the main clauses: one is simple, two or more joined is compound."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l42-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 42,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is a correct simple sentence?",
+   "options": [
+    "The young falcon flew, and it circled over the valley.",
+    "The young falcon flew over the wide valley.",
+    "Because the young falcon flew over the wide valley.",
+    "The young falcon, over the wide valley in the morning."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The young falcon flew over the wide valley.",
+    "evidence_or_rule": "One subject and one predicate make a simple sentence.",
+    "distractor_note": "The version with 'and it' has two main clauses.",
+    "strategy": "Count subjects and predicates, not just words."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l42-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 42,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence correctly uses a semicolon?",
+   "options": [
+    "The museum opened; early our class entered first today.",
+    "The museum; opened early, our class entered first today.",
+    "The museum opened early; and our class entered first today.",
+    "The museum opened early; our class entered first."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The museum opened early; our class entered first.",
+    "evidence_or_rule": "A semicolon joins two complete main clauses here.",
+    "distractor_note": "A semicolon should not split a subject from its verb.",
+    "strategy": "Check that both sides of ';' can stand alone."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l42-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 42,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which short compound sentence may omit the comma?",
+   "options": [
+    "I watch the game and learn new skills from the coach.",
+    "I watch, and learn new skills from our coach today.",
+    "I watch and I learn.",
+    "Watching the game, and learning new skills every day."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "I watch and I learn.",
+    "evidence_or_rule": "Very short main clauses may omit the comma before the conjunction.",
+    "distractor_note": "Longer main clauses normally keep the comma.",
+    "strategy": "Short clauses: the comma is optional."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l42-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 42,
+   "type": "mcq",
+   "shape": "concept",
+   "stem": "A main clause must contain ___.",
+   "options": [
+    "a comma and a conjunction",
+    "a subordinating conjunction",
+    "only a verb and an object",
+    "a subject and a predicate"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "a subject and a predicate",
+    "evidence_or_rule": "A main clause has a complete subject and a complete predicate.",
+    "distractor_note": "Punctuation joins clauses but is not part of the clause.",
+    "strategy": "Ask: who or what, and what happened?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l42-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 42,
+   "type": "mcq",
+   "shape": "concept",
+   "stem": "What does a compound sentence contain?",
+   "options": [
+    "one main and one subordinate clause",
+    "two or more main clauses",
+    "one subject with two verbs only",
+    "a subject but no predicate at all"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "two or more main clauses",
+    "evidence_or_rule": "A compound sentence joins two or more simple sentences, or main clauses.",
+    "distractor_note": "A main plus a subordinate clause makes a complex sentence.",
+    "strategy": "Count the main clauses: one is simple, two or more joined is compound."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l42-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 42,
+   "type": "mcq",
+   "shape": "concept",
+   "stem": "In 'Roses and tulips grow in the garden,' the complete subject is ___.",
+   "options": [
+    "Roses and tulips",
+    "grow in the garden beds",
+    "in the garden near school",
+    "Roses and tulips grow here"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Roses and tulips",
+    "evidence_or_rule": "'Roses and tulips' is the complete compound subject.",
+    "distractor_note": "The predicate tells what the subject does.",
+    "strategy": "Find who or what the sentence is about."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

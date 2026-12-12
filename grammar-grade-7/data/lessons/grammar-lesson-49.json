@@ -1,0 +1,152 @@
+{
+ "id": "grammar-lesson-49",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 8",
+ "lesson_number": 49,
+ "title": "Infinitives and Infinitive Phrases",
+ "book_page": 175,
+ "estimated_minutes": 5,
+ "goal_en": "I can identify infinitives and infinitive phrases and tell how they are used in a sentence.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your Goal",
+   "text": "I can identify infinitives and infinitive phrases and tell how they are used in a sentence.",
+   "goal_en": "I can identify infinitives and infinitive phrases and tell how they are used in a sentence."
+  },
+  {
+   "type": "rule",
+   "title": "The Rule",
+   "text": "An infinitive uses the word to followed by the base form of a verb, such as to read or to help. It often functions as a noun, as a subject, a direct object, or a predicate noun after a linking verb. An infinitive can also function as an adjective describing a noun, or as an adverb telling why. An infinitive phrase includes an infinitive and other words that complete its meaning. When to is part of an infinitive, it is not a preposition: to plus a verb is an infinitive, but to plus a noun, such as to school, is a prepositional phrase.",
+   "steps": [
+    "Find to followed by a base verb.",
+    "If to is followed by a noun, it is a preposition, not an infinitive.",
+    "Ask what job the infinitive does: subject, direct object, predicate noun, adjective, or adverb.",
+    "Include the words that complete its meaning to form the phrase."
+   ],
+   "hint": "To plus a verb is an infinitive; to plus a noun is a preposition."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 1",
+   "question": "To swim is good exercise. How is to swim used?",
+   "options": [
+    "as the subject of the sentence",
+    "as an adjective",
+    "as an adverb",
+    "as a prepositional phrase of place"
+   ],
+   "correct_index": 0,
+   "steps": [
+    "To swim is what the sentence is about.",
+    "It works as a noun subject."
+   ],
+   "explanation": {
+    "answer": "as the subject of the sentence",
+    "evidence_or_rule": "To swim is the subject, so the infinitive works as a noun.",
+    "distractor_note": "To is followed by the verb swim, not a noun.",
+    "strategy": "Ask what the sentence is about."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 2",
+   "question": "We took the bus to the library. How is to the library used?",
+   "options": [
+    "as an infinitive phrase of purpose",
+    "as a prepositional phrase",
+    "as the subject",
+    "as a gerund phrase"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "To is followed by the noun library.",
+    "So to is a preposition here."
+   ],
+   "explanation": {
+    "answer": "as a prepositional phrase",
+    "evidence_or_rule": "To plus the noun library forms a prepositional phrase.",
+    "distractor_note": "An infinitive needs a base verb after to.",
+    "strategy": "Check the word after to."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 1",
+   "question": "He likes to draw animals. How is to draw animals used?",
+   "options": [
+    "as the subject of the sentence",
+    "as the direct object of likes",
+    "as an adjective",
+    "as an adverb"
+   ],
+   "correct_index": 1,
+   "hint": "Ask: likes what?",
+   "explanation": {
+    "answer": "as the direct object of likes",
+    "evidence_or_rule": "To draw animals receives the action of likes.",
+    "distractor_note": "He is the subject of the sentence.",
+    "strategy": "Ask what receives the action."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 2",
+   "question": "He ran fast to win the race. How is to win the race used?",
+   "options": [
+    "as the subject",
+    "as an adjective describing race",
+    "as an adverb telling why he ran",
+    "as a prepositional phrase"
+   ],
+   "correct_index": 2,
+   "hint": "It tells why he ran.",
+   "explanation": {
+    "answer": "as an adverb telling why he ran",
+    "evidence_or_rule": "To win the race tells why he ran, so it works as an adverb.",
+    "distractor_note": "Race is inside the infinitive phrase.",
+    "strategy": "An infinitive telling why works as an adverb."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 3",
+   "question": "Which group of words is an infinitive?",
+   "options": [
+    "to the market",
+    "to buy fruit",
+    "buying fruit today",
+    "at the market"
+   ],
+   "correct_index": 1,
+   "hint": "Look for to plus a base verb.",
+   "explanation": {
+    "answer": "to buy fruit",
+    "evidence_or_rule": "To buy is to plus the base verb buy, so it is an infinitive.",
+    "distractor_note": "To the market is a prepositional phrase.",
+    "strategy": "To plus a verb makes an infinitive."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common Trap",
+   "text": "Do not confuse an infinitive with a prepositional phrase. 'To read' is an infinitive because read is a verb, but 'to school' is a prepositional phrase because school is a noun.",
+   "question": "In 'He went to school to learn,' which words form the infinitive?",
+   "options": [
+    "to school",
+    "to learn",
+    "He went",
+    "went to school"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "to learn",
+    "evidence_or_rule": "To learn is to plus the base verb learn, so it is the infinitive.",
+    "distractor_note": "To school is a prepositional phrase.",
+    "strategy": "Check whether a verb or a noun follows to."
+   }
+  }
+ ]
+}

@@ -1,0 +1,504 @@
+{
+ "items": [
+  {
+   "id": "grammar-l48-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 48,
+   "type": "mcq",
+   "shape": "identify-gerund",
+   "stem": "Swimming is good exercise for everyone. Which word is the gerund?",
+   "options": [
+    "Swimming",
+    "exercise",
+    "good",
+    "everyone"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Swimming",
+    "evidence_or_rule": "Swimming ends in -ing and is used as a noun, so it is a gerund.",
+    "distractor_note": "Exercise is a noun, but it is not a verb form ending in -ing.",
+    "strategy": "A gerund ends in -ing and works as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l48-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 48,
+   "type": "mcq",
+   "shape": "function-subject",
+   "stem": "Reading maps helps travelers find their way. How is the gerund phrase used?",
+   "options": [
+    "as the direct object of helps",
+    "as an adjective describing maps",
+    "as the subject of the sentence",
+    "as an adverb telling how"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "as the subject of the sentence",
+    "evidence_or_rule": "Reading maps is what helps, so it is the subject.",
+    "distractor_note": "Maps is part of the gerund phrase, not the word described.",
+    "strategy": "Ask what the sentence is about."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l48-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 48,
+   "type": "mcq",
+   "shape": "function-direct-object",
+   "stem": "The boys enjoy playing soccer after school. How is playing soccer used?",
+   "options": [
+    "as the subject of the sentence",
+    "as the direct object of enjoy",
+    "as an adjective describing boys",
+    "as an adverb telling when"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "as the direct object of enjoy",
+    "evidence_or_rule": "Playing soccer receives the action of enjoy, so it is the direct object.",
+    "distractor_note": "The boys is the subject, not the gerund phrase.",
+    "strategy": "Ask: enjoy what?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l48-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 48,
+   "type": "mcq",
+   "shape": "function-predicate-noun",
+   "stem": "His favorite activity is reading. How is reading used?",
+   "options": [
+    "as the subject of the sentence",
+    "as the direct object of is",
+    "as an adjective describing activity",
+    "as a predicate noun after is"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "as a predicate noun after is",
+    "evidence_or_rule": "Reading follows the linking verb is and renames activity, so it is a predicate noun.",
+    "distractor_note": "Activity is the subject; reading renames it.",
+    "strategy": "After a linking verb, a gerund can rename the subject."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l48-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 48,
+   "type": "mcq",
+   "shape": "function-object-of-preposition",
+   "stem": "Thank you for helping us today. How is helping used?",
+   "options": [
+    "as the subject of the sentence",
+    "as an adjective describing us",
+    "as the main verb of the whole sentence",
+    "as the object of the preposition for"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "as the object of the preposition for",
+    "evidence_or_rule": "Helping follows the preposition for, so it is the object of the preposition.",
+    "distractor_note": "Helping does not describe a noun here.",
+    "strategy": "A gerund after a preposition is its object."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l48-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 48,
+   "type": "mcq",
+   "shape": "identify-phrase",
+   "stem": "Practicing every day improves your skill. Which words form the gerund phrase?",
+   "options": [
+    "improves your skill daily",
+    "Practicing every day",
+    "your skill today",
+    "every day improves"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Practicing every day",
+    "evidence_or_rule": "Practicing every day includes the gerund practicing and words that complete its meaning.",
+    "distractor_note": "The other choices are the main verb part or only part of the phrase.",
+    "strategy": "Start with the gerund and include its completing words."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l48-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 48,
+   "type": "mcq",
+   "shape": "function-subject",
+   "stem": "Cleaning the classroom took only ten minutes. How is the gerund phrase used?",
+   "options": [
+    "as the direct object of took",
+    "as an adjective describing classroom",
+    "as the subject of the sentence",
+    "as an adverb telling when"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "as the subject of the sentence",
+    "evidence_or_rule": "Cleaning the classroom is what took ten minutes, so it is the subject.",
+    "distractor_note": "Classroom is inside the gerund phrase.",
+    "strategy": "Ask what took ten minutes."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l48-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 48,
+   "type": "mcq",
+   "shape": "function-direct-object",
+   "stem": "We finished cleaning the classroom before lunch. How is cleaning the classroom used?",
+   "options": [
+    "as the direct object of finished",
+    "as the subject of the sentence",
+    "as an adjective describing lunch",
+    "as an adverb telling when"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "as the direct object of finished",
+    "evidence_or_rule": "Cleaning the classroom receives the action of finished.",
+    "distractor_note": "We is the subject of the sentence.",
+    "strategy": "Ask: finished what?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l48-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 48,
+   "type": "mcq",
+   "shape": "gerund-vs-participle",
+   "stem": "In which sentence is running used as a gerund?",
+   "options": [
+    "The running water filled the bucket.",
+    "Running is a healthy morning habit.",
+    "He is running around the track.",
+    "The boy running fast won the race."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Running is a healthy morning habit.",
+    "evidence_or_rule": "Running is the subject, so it is used as a noun: a gerund.",
+    "distractor_note": "In the other sentences running describes a noun or is part of the verb phrase.",
+    "strategy": "A gerund does a noun's job."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l48-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 48,
+   "type": "mcq",
+   "shape": "gerund-vs-participle",
+   "stem": "In which sentence is singing used as a participle, not a gerund?",
+   "options": [
+    "Singing is his favorite school activity.",
+    "He enjoys singing with his friends.",
+    "His hobby is singing in a choir.",
+    "The singing birds woke us at sunrise."
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The singing birds woke us at sunrise.",
+    "evidence_or_rule": "Singing describes the birds, so it is a participle used as an adjective.",
+    "distractor_note": "In the other sentences singing works as a noun.",
+    "strategy": "Describing a noun means participle; naming an activity means gerund."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l48-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 48,
+   "type": "mcq",
+   "shape": "complete-sentence",
+   "stem": "___ is my favorite hobby at home. Which gerund completes the sentence?",
+   "options": [
+    "Drawing",
+    "Drawings",
+    "Draw",
+    "Drew"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Drawing",
+    "evidence_or_rule": "Drawing is a gerund used as the subject.",
+    "distractor_note": "Drawings does not agree with is, and draw and drew are verb forms.",
+    "strategy": "The subject blank needs a noun form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l48-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 48,
+   "type": "mcq",
+   "shape": "complete-sentence",
+   "stem": "He avoided ___ during the test. Which gerund completes the sentence?",
+   "options": [
+    "to talk",
+    "talks",
+    "talking",
+    "talked"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "talking",
+    "evidence_or_rule": "Avoided is followed by a gerund: avoided talking.",
+    "distractor_note": "Avoided to talk is not correct English.",
+    "strategy": "Some verbs, like avoid and enjoy, take a gerund after them."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l48-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 48,
+   "type": "mcq",
+   "shape": "function-object-of-preposition",
+   "stem": "He is interested in drawing animals. How is drawing animals used?",
+   "options": [
+    "as the subject of the sentence",
+    "as an adjective describing animals",
+    "as the object of the preposition in",
+    "as the main verb of the whole sentence"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "as the object of the preposition in",
+    "evidence_or_rule": "Drawing animals follows the preposition in, so it is its object.",
+    "distractor_note": "He is the subject of the sentence.",
+    "strategy": "Look at the word right before the gerund phrase."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l48-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 48,
+   "type": "mcq",
+   "shape": "function-predicate-noun",
+   "stem": "The best part of the trip was camping. How is camping used?",
+   "options": [
+    "as a predicate noun after was",
+    "as the subject of the sentence",
+    "as an adjective describing trip",
+    "as the direct object of was"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "as a predicate noun after was",
+    "evidence_or_rule": "Camping follows was and renames the best part, so it is a predicate noun.",
+    "distractor_note": "The best part is the subject.",
+    "strategy": "A gerund after a linking verb can rename the subject."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l48-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 48,
+   "type": "mcq",
+   "shape": "identify-gerund",
+   "stem": "The coach praised the team for practicing hard. Which word is the gerund?",
+   "options": [
+    "praised the team",
+    "coach",
+    "hard",
+    "practicing"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "practicing",
+    "evidence_or_rule": "Practicing ends in -ing and is used as a noun after for.",
+    "distractor_note": "Praised is the main verb of the sentence.",
+    "strategy": "Find the -ing word doing a noun's job."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l48-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 48,
+   "type": "mcq",
+   "shape": "not-a-gerund",
+   "stem": "Which -ing word is NOT a gerund in 'The barking dog enjoys chasing balls'?",
+   "options": [
+    "chasing",
+    "barking",
+    "enjoys",
+    "balls"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "barking",
+    "evidence_or_rule": "Barking describes the dog, so it is a participle, not a gerund.",
+    "distractor_note": "Chasing is the direct object of enjoys, so it is a gerund.",
+    "strategy": "A gerund names an activity; a participle describes a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l48-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 48,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses a gerund correctly?",
+   "options": [
+    "He enjoys swimming in the pool.",
+    "He enjoys to swim in the pool.",
+    "He enjoy swimming in the pool daily.",
+    "Swimming he enjoys in the pool."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "He enjoys swimming in the pool.",
+    "evidence_or_rule": "Enjoy is followed by a gerund: enjoys swimming.",
+    "distractor_note": "Enjoys to swim is not correct English.",
+    "strategy": "Use a gerund after enjoy."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l48-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 48,
+   "type": "mcq",
+   "shape": "function-subject",
+   "stem": "Playing chess teaches patience and planning. How is playing chess used?",
+   "options": [
+    "as the direct object of teaches",
+    "as an adjective describing chess",
+    "as an adverb telling how",
+    "as the subject of the sentence"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "as the subject of the sentence",
+    "evidence_or_rule": "Playing chess is what teaches, so it is the subject.",
+    "distractor_note": "Patience and planning receive the action of teaches.",
+    "strategy": "Ask what teaches patience."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l48-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 48,
+   "type": "mcq",
+   "shape": "complete-sentence",
+   "stem": "He is good at ___ maps quickly. Which gerund completes the sentence?",
+   "options": [
+    "to read",
+    "reading",
+    "reads",
+    "read yesterday"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "reading",
+    "evidence_or_rule": "A gerund follows the preposition at: good at reading.",
+    "distractor_note": "Good at to read is not correct English.",
+    "strategy": "After a preposition, use a gerund."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l48-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 48,
+   "type": "mcq",
+   "shape": "identify-phrase",
+   "stem": "The students love building models in science class. Which words form the gerund phrase?",
+   "options": [
+    "The students love building models",
+    "love building models today",
+    "building models in science class",
+    "in science class yesterday"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "building models in science class",
+    "evidence_or_rule": "Building models in science class includes the gerund building and its completing words.",
+    "distractor_note": "The other choices include the main verb or only part of the phrase.",
+    "strategy": "Start with the gerund and take its completing words."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

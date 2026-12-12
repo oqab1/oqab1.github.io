@@ -1,0 +1,152 @@
+{
+ "id": "grammar-lesson-42",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 7",
+ "lesson_number": 42,
+ "title": "Simple and Compound Sentences and Main Clauses",
+ "book_page": 153,
+ "estimated_minutes": 5,
+ "goal_en": "I can tell simple sentences from compound sentences and find main clauses.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your Goal",
+   "text": "I can tell simple sentences from compound sentences and find main clauses.",
+   "goal_en": "I can tell simple sentences from compound sentences and find main clauses."
+  },
+  {
+   "type": "rule",
+   "title": "The Rule",
+   "text": "A simple sentence has one complete subject and one complete predicate. A compound sentence contains two or more simple sentences; each one is a main clause. Main clauses are joined by a comma followed by a conjunction, or by a semicolon. The comma may be omitted if the main clauses are very short.",
+   "steps": [
+    "Find each subject and predicate.",
+    "One main clause: simple sentence.",
+    "Two or more main clauses joined: compound sentence.",
+    "Check the joiner: comma + conjunction, or a semicolon."
+   ],
+   "hint": "A compound subject or compound predicate is still one main clause."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 1",
+   "question": "What type of sentence is this? The boys planted trees near the school.",
+   "options": [
+    "compound sentence",
+    "simple sentence",
+    "complex sentence",
+    "sentence fragment"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "One subject, 'boys,' and one predicate, 'planted trees.'",
+    "So it is a simple sentence."
+   ],
+   "explanation": {
+    "answer": "simple sentence",
+    "evidence_or_rule": "One main clause makes a simple sentence.",
+    "distractor_note": "Length alone does not make a sentence compound.",
+    "strategy": "Count the main clauses: one is simple, two or more joined is compound."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 2",
+   "question": "What type of sentence is this? The wind rose, and the waves grew higher.",
+   "options": [
+    "simple sentence",
+    "complex sentence",
+    "compound sentence",
+    "sentence fragment"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "'The wind rose' can stand alone.",
+    "'The waves grew higher' can also stand alone, joined by comma + and."
+   ],
+   "explanation": {
+    "answer": "compound sentence",
+    "evidence_or_rule": "Two main clauses joined by comma + 'and' make a compound sentence.",
+    "distractor_note": "Neither clause depends on the other.",
+    "strategy": "Count the main clauses: one is simple, two or more joined is compound."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 1",
+   "question": "What type of sentence is this? Omar and Khalid carried the heavy box.",
+   "options": [
+    "simple sentence",
+    "compound sentence",
+    "complex sentence",
+    "sentence fragment"
+   ],
+   "correct_index": 0,
+   "hint": "Two subjects, one predicate.",
+   "explanation": {
+    "answer": "simple sentence",
+    "evidence_or_rule": "A compound subject still makes one main clause.",
+    "distractor_note": "'And' joins the subjects, not two clauses.",
+    "strategy": "Count the main clauses: one is simple, two or more joined is compound."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 2",
+   "question": "Which joiner is correct? The road was narrow, ___ the bus moved slowly.",
+   "options": [
+    "because",
+    "which",
+    "after",
+    "so"
+   ],
+   "correct_index": 3,
+   "hint": "Think about the result.",
+   "explanation": {
+    "answer": "so",
+    "evidence_or_rule": "'So' shows the result and joins main clauses.",
+    "distractor_note": "'Because' would make a subordinate clause.",
+    "strategy": "Count the main clauses: one is simple, two or more joined is compound."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 3",
+   "question": "How many main clauses are in 'The bell rang; the boys stood up'?",
+   "options": [
+    "one main clause only",
+    "three main clauses here",
+    "two main clauses",
+    "no main clauses at all"
+   ],
+   "correct_index": 2,
+   "hint": "Test both sides of the semicolon.",
+   "explanation": {
+    "answer": "two main clauses",
+    "evidence_or_rule": "Each side can stand alone, so there are two.",
+    "distractor_note": "The semicolon joins them into one compound sentence.",
+    "strategy": "Count the main clauses: one is simple, two or more joined is compound."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common Trap",
+   "text": "Do not call a sentence compound just because it contains 'and.' In 'Ali ran and jumped,' one subject has two verbs, so it is simple.",
+   "question": "Which sentence is compound?",
+   "options": [
+    "Ali ran and jumped over the low wall.",
+    "Ali ran, and Sami jumped.",
+    "Ali and Sami ran over the low wall.",
+    "Running and jumping over the low wall."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Ali ran, and Sami jumped.",
+    "evidence_or_rule": "Two main clauses are joined by comma + 'and.'",
+    "distractor_note": "One subject with two verbs is still simple.",
+    "strategy": "Count the main clauses: one is simple, two or more joined is compound."
+   }
+  }
+ ]
+}

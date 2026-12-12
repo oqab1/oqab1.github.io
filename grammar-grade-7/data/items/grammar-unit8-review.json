@@ -1,0 +1,684 @@
+{
+ "items": [
+  {
+   "id": "grammar-u8-review-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 47,
+   "lesson_ref": "Lesson 47: Participles and Participial Phrases",
+   "type": "mcq",
+   "shape": "identify-verbal",
+   "stem": "The unfinished homework sat on the desk. The word unfinished is a ___.",
+   "question": "The unfinished homework sat on the desk. The word unfinished is a ___.",
+   "options": [
+    "past participle used as an adjective",
+    "present participle in a main verb phrase",
+    "gerund used as a subject",
+    "infinitive used as a noun"
+   ],
+   "options_by_letter": {
+    "A": "past participle used as an adjective",
+    "B": "present participle in a main verb phrase",
+    "C": "gerund used as a subject",
+    "D": "infinitive used as a noun"
+   },
+   "correct_index": 0,
+   "correct_letter": "A",
+   "explanation": {
+    "answer": "past participle used as an adjective",
+    "evidence_or_rule": "Unfinished describes the homework, so it is a past participle used as an adjective.",
+    "distractor_note": "It does not name an activity or follow a form of be or have.",
+    "strategy": "Ask whether the word describes a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u8-review-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 47,
+   "lesson_ref": "Lesson 47: Participles and Participial Phrases",
+   "type": "mcq",
+   "shape": "identify-verbal",
+   "stem": "Jumping over the fence, the horse ran into the field. Jumping over the fence is a ___.",
+   "question": "Jumping over the fence, the horse ran into the field. Jumping over the fence is a ___.",
+   "options": [
+    "gerund phrase used as subject",
+    "infinitive phrase telling why he ran",
+    "participial phrase describing horse",
+    "prepositional phrase telling where"
+   ],
+   "options_by_letter": {
+    "A": "gerund phrase used as subject",
+    "B": "infinitive phrase telling why he ran",
+    "C": "participial phrase describing horse",
+    "D": "prepositional phrase telling where"
+   },
+   "correct_index": 2,
+   "correct_letter": "C",
+   "explanation": {
+    "answer": "participial phrase describing horse",
+    "evidence_or_rule": "Jumping over the fence describes the horse, so it is a participial phrase.",
+    "distractor_note": "It does not name an activity as a subject.",
+    "strategy": "A phrase describing a noun with a participle is participial."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u8-review-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 47,
+   "lesson_ref": "Lesson 47: Participles and Participial Phrases",
+   "type": "mcq",
+   "shape": "function-main-verb",
+   "stem": "The students are writing their essays. How is writing used?",
+   "question": "The students are writing their essays. How is writing used?",
+   "options": [
+    "as an adjective describing students",
+    "as the main verb in a verb phrase",
+    "as a gerund naming an activity",
+    "as an adverb telling how"
+   ],
+   "options_by_letter": {
+    "A": "as an adjective describing students",
+    "B": "as the main verb in a verb phrase",
+    "C": "as a gerund naming an activity",
+    "D": "as an adverb telling how"
+   },
+   "correct_index": 1,
+   "correct_letter": "B",
+   "explanation": {
+    "answer": "as the main verb in a verb phrase",
+    "evidence_or_rule": "Are writing is the verb phrase, and writing is its main verb.",
+    "distractor_note": "Writing follows are, so it is not describing students.",
+    "strategy": "A form of be plus an -ing word makes a verb phrase."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u8-review-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 47,
+   "lesson_ref": "Lesson 47: Participles and Participial Phrases",
+   "type": "mcq",
+   "shape": "noun-modified",
+   "stem": "The letter written in pencil was hard to read. Which noun does written in pencil describe?",
+   "question": "The letter written in pencil was hard to read. Which noun does written in pencil describe?",
+   "options": [
+    "pencil",
+    "read",
+    "hard",
+    "letter"
+   ],
+   "options_by_letter": {
+    "A": "pencil",
+    "B": "read",
+    "C": "hard",
+    "D": "letter"
+   },
+   "correct_index": 3,
+   "correct_letter": "D",
+   "explanation": {
+    "answer": "letter",
+    "evidence_or_rule": "Written in pencil describes the letter.",
+    "distractor_note": "Pencil is inside the phrase, not the noun described.",
+    "strategy": "Ask which noun the phrase gives information about."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u8-review-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 47,
+   "lesson_ref": "Lesson 47: Participles and Participial Phrases",
+   "type": "mcq",
+   "shape": "past-form-vs-participle",
+   "stem": "Which sentence uses repaired as a past participle?",
+   "question": "Which sentence uses repaired as a past participle?",
+   "options": [
+    "He repaired the broken chair yesterday afternoon.",
+    "He repairs broken chairs every week.",
+    "He is repairing the broken chair now.",
+    "He has repaired the broken chair already."
+   ],
+   "options_by_letter": {
+    "A": "He repaired the broken chair yesterday afternoon.",
+    "B": "He repairs broken chairs every week.",
+    "C": "He is repairing the broken chair now.",
+    "D": "He has repaired the broken chair already."
+   },
+   "correct_index": 3,
+   "correct_letter": "D",
+   "explanation": {
+    "answer": "He has repaired the broken chair already.",
+    "evidence_or_rule": "Has repaired uses repaired as a past participle with has.",
+    "distractor_note": "Repaired alone is the past form.",
+    "strategy": "Look for have, has, or had before the word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u8-review-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 47,
+   "lesson_ref": "Lesson 47: Participles and Participial Phrases",
+   "type": "mcq",
+   "shape": "clear-placement",
+   "stem": "Which sentence clearly shows the boy carrying the bag?",
+   "question": "Which sentence clearly shows the boy carrying the bag?",
+   "options": [
+    "Carrying a heavy bag, the road seemed long.",
+    "Carrying a heavy bag, the boy walked home.",
+    "Carrying a heavy bag, the house was nearby.",
+    "Carrying a heavy bag, the sun was shining."
+   ],
+   "options_by_letter": {
+    "A": "Carrying a heavy bag, the road seemed long.",
+    "B": "Carrying a heavy bag, the boy walked home.",
+    "C": "Carrying a heavy bag, the house was nearby.",
+    "D": "Carrying a heavy bag, the sun was shining."
+   },
+   "correct_index": 1,
+   "correct_letter": "B",
+   "explanation": {
+    "answer": "Carrying a heavy bag, the boy walked home.",
+    "evidence_or_rule": "The phrase carrying a heavy bag describes the boy, the subject after it.",
+    "distractor_note": "Roads, houses, and the sun cannot carry a bag.",
+    "strategy": "The phrase must describe the subject that follows it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u8-review-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 47,
+   "lesson_ref": "Lesson 47: Participles and Participial Phrases",
+   "type": "mcq",
+   "shape": "identify-participle",
+   "stem": "The excited fans cheered for their team. Which word is a past participle used as an adjective?",
+   "question": "The excited fans cheered for their team. Which word is a past participle used as an adjective?",
+   "options": [
+    "fans",
+    "cheered",
+    "excited",
+    "team"
+   ],
+   "options_by_letter": {
+    "A": "fans",
+    "B": "cheered",
+    "C": "excited",
+    "D": "team"
+   },
+   "correct_index": 2,
+   "correct_letter": "C",
+   "explanation": {
+    "answer": "excited",
+    "evidence_or_rule": "Excited describes the fans, so it is a past participle used as an adjective.",
+    "distractor_note": "Cheered is the main verb of the sentence.",
+    "strategy": "Look for an -ed word describing a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u8-review-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 48,
+   "lesson_ref": "Lesson 48: Gerunds and Gerund Phrases",
+   "type": "mcq",
+   "shape": "identify-verbal",
+   "stem": "Riding a bicycle is good exercise. Riding a bicycle is a ___.",
+   "question": "Riding a bicycle is good exercise. Riding a bicycle is a ___.",
+   "options": [
+    "gerund phrase used as subject",
+    "participial phrase describing bicycle",
+    "infinitive phrase telling why",
+    "prepositional phrase telling where"
+   ],
+   "options_by_letter": {
+    "A": "gerund phrase used as subject",
+    "B": "participial phrase describing bicycle",
+    "C": "infinitive phrase telling why",
+    "D": "prepositional phrase telling where"
+   },
+   "correct_index": 0,
+   "correct_letter": "A",
+   "explanation": {
+    "answer": "gerund phrase used as subject",
+    "evidence_or_rule": "Riding a bicycle names an activity and is the subject, so it is a gerund phrase.",
+    "distractor_note": "It does not describe the bicycle.",
+    "strategy": "Naming an activity as subject means gerund."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u8-review-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 48,
+   "lesson_ref": "Lesson 48: Gerunds and Gerund Phrases",
+   "type": "mcq",
+   "shape": "function-direct-object",
+   "stem": "Our class enjoys playing chess at lunch. How is playing chess used?",
+   "question": "Our class enjoys playing chess at lunch. How is playing chess used?",
+   "options": [
+    "as the subject of the sentence",
+    "as the direct object of enjoys",
+    "as an adjective describing class",
+    "as an adverb telling when"
+   ],
+   "options_by_letter": {
+    "A": "as the subject of the sentence",
+    "B": "as the direct object of enjoys",
+    "C": "as an adjective describing class",
+    "D": "as an adverb telling when"
+   },
+   "correct_index": 1,
+   "correct_letter": "B",
+   "explanation": {
+    "answer": "as the direct object of enjoys",
+    "evidence_or_rule": "Playing chess receives the action of enjoys.",
+    "distractor_note": "Our class is the subject.",
+    "strategy": "Ask: enjoys what?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u8-review-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 48,
+   "lesson_ref": "Lesson 48: Gerunds and Gerund Phrases",
+   "type": "mcq",
+   "shape": "function-predicate-noun",
+   "stem": "His favorite hobby is painting. How is painting used?",
+   "question": "His favorite hobby is painting. How is painting used?",
+   "options": [
+    "as the subject of the sentence",
+    "as an adjective describing hobby",
+    "as the main verb of the sentence",
+    "as a predicate noun after is"
+   ],
+   "options_by_letter": {
+    "A": "as the subject of the sentence",
+    "B": "as an adjective describing hobby",
+    "C": "as the main verb of the sentence",
+    "D": "as a predicate noun after is"
+   },
+   "correct_index": 3,
+   "correct_letter": "D",
+   "explanation": {
+    "answer": "as a predicate noun after is",
+    "evidence_or_rule": "Painting follows is and renames hobby, so it is a predicate noun.",
+    "distractor_note": "Hobby is the subject of the sentence.",
+    "strategy": "After a linking verb, a gerund can rename the subject."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u8-review-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 48,
+   "lesson_ref": "Lesson 48: Gerunds and Gerund Phrases",
+   "type": "mcq",
+   "shape": "function-object-of-preposition",
+   "stem": "He thanked his friend for helping him. How is helping used?",
+   "question": "He thanked his friend for helping him. How is helping used?",
+   "options": [
+    "as the object of the preposition for",
+    "as the subject of the sentence",
+    "as an adjective describing friend",
+    "as the main verb of the whole sentence"
+   ],
+   "options_by_letter": {
+    "A": "as the object of the preposition for",
+    "B": "as the subject of the sentence",
+    "C": "as an adjective describing friend",
+    "D": "as the main verb of the whole sentence"
+   },
+   "correct_index": 0,
+   "correct_letter": "A",
+   "explanation": {
+    "answer": "as the object of the preposition for",
+    "evidence_or_rule": "Helping follows the preposition for, so it is its object.",
+    "distractor_note": "Helping names an activity here.",
+    "strategy": "A gerund after a preposition is its object."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u8-review-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 48,
+   "lesson_ref": "Lesson 48: Gerunds and Gerund Phrases",
+   "type": "mcq",
+   "shape": "gerund-vs-participle",
+   "stem": "In which sentence is dancing used as a gerund?",
+   "question": "In which sentence is dancing used as a gerund?",
+   "options": [
+    "The dancing flames lit the camp.",
+    "He is dancing at the school show.",
+    "Dancing is a fun way to exercise.",
+    "The boy dancing fast smiled widely."
+   ],
+   "options_by_letter": {
+    "A": "The dancing flames lit the camp.",
+    "B": "He is dancing at the school show.",
+    "C": "Dancing is a fun way to exercise.",
+    "D": "The boy dancing fast smiled widely."
+   },
+   "correct_index": 2,
+   "correct_letter": "C",
+   "explanation": {
+    "answer": "Dancing is a fun way to exercise.",
+    "evidence_or_rule": "Dancing is the subject, so it is used as a noun: a gerund.",
+    "distractor_note": "In the other sentences dancing describes a noun or is in the verb phrase.",
+    "strategy": "A gerund does a noun's job."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u8-review-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 48,
+   "lesson_ref": "Lesson 48: Gerunds and Gerund Phrases",
+   "type": "mcq",
+   "shape": "complete-sentence",
+   "stem": "He finished ___ his homework before dinner. Which gerund completes the sentence?",
+   "question": "He finished ___ his homework before dinner. Which gerund completes the sentence?",
+   "options": [
+    "to do",
+    "does",
+    "doing",
+    "did yesterday"
+   ],
+   "options_by_letter": {
+    "A": "to do",
+    "B": "does",
+    "C": "doing",
+    "D": "did yesterday"
+   },
+   "correct_index": 2,
+   "correct_letter": "C",
+   "explanation": {
+    "answer": "doing",
+    "evidence_or_rule": "Finished is followed by a gerund: finished doing.",
+    "distractor_note": "Finished to do is not correct English.",
+    "strategy": "Use a gerund after finish."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u8-review-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 48,
+   "lesson_ref": "Lesson 48: Gerunds and Gerund Phrases",
+   "type": "mcq",
+   "shape": "function-subject",
+   "stem": "Learning a new language takes time. How is learning a new language used?",
+   "question": "Learning a new language takes time. How is learning a new language used?",
+   "options": [
+    "as the subject of the sentence",
+    "as the direct object of takes",
+    "as an adjective describing language",
+    "as an adverb telling how"
+   ],
+   "options_by_letter": {
+    "A": "as the subject of the sentence",
+    "B": "as the direct object of takes",
+    "C": "as an adjective describing language",
+    "D": "as an adverb telling how"
+   },
+   "correct_index": 0,
+   "correct_letter": "A",
+   "explanation": {
+    "answer": "as the subject of the sentence",
+    "evidence_or_rule": "Learning a new language is what takes time, so it is the subject.",
+    "distractor_note": "Time receives the action of takes.",
+    "strategy": "Ask what takes time."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u8-review-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 49,
+   "lesson_ref": "Lesson 49: Infinitives and Infinitive Phrases",
+   "type": "mcq",
+   "shape": "identify-verbal",
+   "stem": "To win the match requires practice and speed. To win the match is a ___.",
+   "question": "To win the match requires practice and speed. To win the match is a ___.",
+   "options": [
+    "gerund phrase used as subject",
+    "participial phrase describing match",
+    "prepositional phrase telling where",
+    "infinitive phrase used as subject"
+   ],
+   "options_by_letter": {
+    "A": "gerund phrase used as subject",
+    "B": "participial phrase describing match",
+    "C": "prepositional phrase telling where",
+    "D": "infinitive phrase used as subject"
+   },
+   "correct_index": 3,
+   "correct_letter": "D",
+   "explanation": {
+    "answer": "infinitive phrase used as subject",
+    "evidence_or_rule": "To win the match is to plus a verb and is the subject, so it is an infinitive phrase.",
+    "distractor_note": "It does not end in -ing, so it is not a gerund or participle.",
+    "strategy": "To plus a base verb is an infinitive."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u8-review-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 49,
+   "lesson_ref": "Lesson 49: Infinitives and Infinitive Phrases",
+   "type": "mcq",
+   "shape": "function-direct-object",
+   "stem": "The teammates agreed to practice every week. How is to practice every week used?",
+   "question": "The teammates agreed to practice every week. How is to practice every week used?",
+   "options": [
+    "as the subject of the sentence",
+    "as the direct object of agreed",
+    "as an adjective describing teammates",
+    "as an adverb telling when"
+   ],
+   "options_by_letter": {
+    "A": "as the subject of the sentence",
+    "B": "as the direct object of agreed",
+    "C": "as an adjective describing teammates",
+    "D": "as an adverb telling when"
+   },
+   "correct_index": 1,
+   "correct_letter": "B",
+   "explanation": {
+    "answer": "as the direct object of agreed",
+    "evidence_or_rule": "To practice every week receives the action of agreed.",
+    "distractor_note": "The teammates is the subject.",
+    "strategy": "Ask: agreed what?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u8-review-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 49,
+   "lesson_ref": "Lesson 49: Infinitives and Infinitive Phrases",
+   "type": "mcq",
+   "shape": "infinitive-vs-preposition",
+   "stem": "In which sentence is to part of an infinitive?",
+   "question": "In which sentence is to part of an infinitive?",
+   "options": [
+    "He learned to fix his bicycle.",
+    "He rode to the park yesterday.",
+    "He walked to school this morning.",
+    "He gave the book to his friend."
+   ],
+   "options_by_letter": {
+    "A": "He learned to fix his bicycle.",
+    "B": "He rode to the park yesterday.",
+    "C": "He walked to school this morning.",
+    "D": "He gave the book to his friend."
+   },
+   "correct_index": 0,
+   "correct_letter": "A",
+   "explanation": {
+    "answer": "He learned to fix his bicycle.",
+    "evidence_or_rule": "To fix is to plus a base verb, so it is an infinitive.",
+    "distractor_note": "To the park, to school, and to his friend are prepositional phrases.",
+    "strategy": "To plus a verb is an infinitive; to plus a noun is a preposition."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u8-review-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 49,
+   "lesson_ref": "Lesson 49: Infinitives and Infinitive Phrases",
+   "type": "mcq",
+   "shape": "function-adverb",
+   "stem": "We hurried to catch the early bus. How is to catch the early bus used?",
+   "question": "We hurried to catch the early bus. How is to catch the early bus used?",
+   "options": [
+    "as the subject of the sentence",
+    "as an adjective describing bus",
+    "as the direct object of the verb hurried",
+    "as an adverb telling why we hurried"
+   ],
+   "options_by_letter": {
+    "A": "as the subject of the sentence",
+    "B": "as an adjective describing bus",
+    "C": "as the direct object of the verb hurried",
+    "D": "as an adverb telling why we hurried"
+   },
+   "correct_index": 3,
+   "correct_letter": "D",
+   "explanation": {
+    "answer": "as an adverb telling why we hurried",
+    "evidence_or_rule": "To catch the early bus tells why we hurried, so it works as an adverb.",
+    "distractor_note": "Bus is inside the infinitive phrase.",
+    "strategy": "An infinitive telling why works as an adverb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u8-review-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 49,
+   "lesson_ref": "Lesson 49: Infinitives and Infinitive Phrases",
+   "type": "mcq",
+   "shape": "function-adjective",
+   "stem": "He needs a pen to write with. How is to write used?",
+   "question": "He needs a pen to write with. How is to write used?",
+   "options": [
+    "as the subject of the sentence",
+    "as an adjective describing pen",
+    "as the direct object of needs",
+    "as an adverb telling when"
+   ],
+   "options_by_letter": {
+    "A": "as the subject of the sentence",
+    "B": "as an adjective describing pen",
+    "C": "as the direct object of needs",
+    "D": "as an adverb telling when"
+   },
+   "correct_index": 1,
+   "correct_letter": "B",
+   "explanation": {
+    "answer": "as an adjective describing pen",
+    "evidence_or_rule": "To write tells what kind of pen, so it works as an adjective.",
+    "distractor_note": "Pen receives the action of needs.",
+    "strategy": "An infinitive after a noun can describe it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u8-review-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 49,
+   "lesson_ref": "Lesson 49: Infinitives and Infinitive Phrases",
+   "type": "mcq",
+   "shape": "complete-sentence",
+   "stem": "They planned ___ a science fair this year. Which infinitive completes the sentence?",
+   "question": "They planned ___ a science fair this year. Which infinitive completes the sentence?",
+   "options": [
+    "holding",
+    "holds",
+    "to hold",
+    "held yesterday"
+   ],
+   "options_by_letter": {
+    "A": "holding",
+    "B": "holds",
+    "C": "to hold",
+    "D": "held yesterday"
+   },
+   "correct_index": 2,
+   "correct_letter": "C",
+   "explanation": {
+    "answer": "to hold",
+    "evidence_or_rule": "Planned is followed by an infinitive: planned to hold.",
+    "distractor_note": "Planned holding is not correct English here.",
+    "strategy": "Use to plus a base verb after plan."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}
