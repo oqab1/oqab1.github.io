@@ -20,7 +20,7 @@
 </script>
 <link rel='preconnect' href='https://fonts.googleapis.com'>
 <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
-<link href='https://fonts.googleapis.com/css2?family=Bree+Serif&display=swap' rel='stylesheet'>
+<link href='https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap' rel='stylesheet'>
 <style>
 :root{--yellow:#ffc800;--teal:#1a9fb7;--red:#f5513e;--blue:#1a6fbf;--pink:#ee3a72;--green:#2fb36a;--ink:#2b2b2b}
 *{box-sizing:border-box}
@@ -114,6 +114,75 @@ border-radius:.5rem;padding:.5rem 1rem;font-size:.98rem}
 footer .mapfoot{margin:.2rem 0 .5rem}
 footer .mapfoot a{display:inline-flex;align-items:center;gap:.35rem;background:#ece8fb;color:#37307f;border-radius:2rem;padding:.42rem .9rem;text-decoration:none;font-size:.95rem}
 footer .mapfoot a:hover{background:#ddd6fb}
+/* parent offer block: Arabic RTL, one block, no direction mixing */
+.parents{grid-column:1/-1;display:grid;gap:1rem;background:#0b2545;color:#fff;border-radius:.9rem;padding:1.3rem 1rem 1.4rem;
+  background-image:radial-gradient(circle at 12px 12px,rgba(255,255,255,.07) 3px,transparent 4px);background-size:34px 34px;
+  font-family:'Cairo','Bree Serif',system-ui,sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.parents h2{font-family:'Cairo','Bree Serif',sans-serif;font-size:1.5rem;line-height:1.5;margin:.2rem 0 .7rem;letter-spacing:0}
+.pkw{display:inline-block;margin:0;background:rgba(255,200,0,.16);border:1px solid rgba(255,200,0,.5);color:#ffd84d;
+  border-radius:2rem;padding:.28rem .8rem;font-size:.88rem;font-weight:600}
+.plead{margin:0;color:#dfe7f4;font-size:1.02rem;line-height:1.85}
+.ppoints{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.55rem}
+.ppoints li{position:relative;padding-right:1.85rem;color:#eef3fa;font-size:1rem;line-height:1.7}
+.ppoints li::before{content:"";position:absolute;right:.15rem;top:.55rem;width:.85rem;height:.85rem;border-radius:50%;
+  background:#2fb36a;box-shadow:inset 0 0 0 2px rgba(255,255,255,.85)}
+.pprice{margin:1rem 0 0;font-size:1.1rem;font-weight:700;color:#ffd84d}
+.pprice[hidden]{display:none}
+.pactions{display:grid;gap:.6rem;margin-top:1.15rem;justify-items:start}
+.pcta{display:inline-flex;align-items:center;gap:.55rem;background:#25d366;color:#06301a;text-decoration:none;
+  border-radius:.7rem;padding:.85rem 1.3rem;font-weight:700;font-size:1.05rem;box-shadow:0 4px 12px rgba(0,0,0,.25);
+  transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.pcta:hover,.pcta:focus-visible{background:#2ee06f;transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.palt{color:#cfe0f7;font-size:.95rem;text-decoration:underline;text-underline-offset:3px}
+.proof{list-style:none;margin:.4rem 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.proof li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:.7rem;
+  padding:.75rem .6rem;text-align:center;display:grid;gap:.15rem}
+.proof li:last-child{grid-column:1/-1}
+.pnum{display:block;font-family:'Bree Serif',Georgia,serif;font-size:1.7rem;line-height:1.1;color:#ffd84d;font-variant-numeric:tabular-nums}
+.proof span{font-size:.9rem;color:#e7eefb;line-height:1.45}
+.proof em{display:block;font-style:normal;font-size:.78rem;color:#b9c8de;margin-top:.1rem}
+.psec{margin:1.4rem 0 .1rem;font-family:'Cairo','Bree Serif',sans-serif;font-size:1.15rem;color:#fff}
+.psteps{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.psteps li{background:#fffdf7;color:var(--ink);border-radius:.7rem;padding:.85rem .9rem;display:grid;gap:.15rem;
+  grid-template-columns:auto 1fr;align-items:center;column-gap:.7rem}
+.psteps .pic{grid-row:1/3;display:inline-flex;align-items:center;justify-content:center;width:2.6rem;height:2.6rem;
+  border-radius:.6rem;background:#e7f3ec;color:#1f6b4f}
+.psteps b{font-family:'Cairo','Bree Serif',sans-serif;font-size:1.05rem;color:#0b2545}
+.psteps p{margin:0;font-size:.95rem;color:#5f5648;line-height:1.6}
+.faq{display:grid;gap:.5rem;margin-top:.2rem}
+.fq{background:#fffdf7;border-radius:.7rem;overflow:hidden;color:var(--ink)}
+.fqh{width:100%;display:flex;align-items:center;justify-content:space-between;gap:.6rem;background:none;border:0;
+  padding:.9rem;font:inherit;font-family:'Cairo','Bree Serif',sans-serif;font-size:1rem;font-weight:700;color:#0b2545;
+  text-align:right;cursor:pointer;line-height:1.6}
+.fqh:hover{background:#f7f2e6}
+.fqi{flex:none;width:1.4rem;height:1.4rem;position:relative;border-radius:50%;background:#ece8fb}
+.fqi::before,.fqi::after{content:"";position:absolute;inset-inline-start:50%;top:50%;width:.75rem;height:2px;background:#4a3fa8;
+  border-radius:2px;transform:translate(-50%,-50%)}
+.fqi::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .25s ease,opacity .25s ease}
+.fqh[aria-expanded='true'] .fqi::after{transform:translate(-50%,-50%) rotate(0);opacity:0}
+.fqp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}
+.fqp.open{grid-template-rows:1fr}
+.fqin{overflow:hidden}
+.fqin p{margin:0;padding:0 .9rem .9rem;color:#4a4438;font-size:.98rem;line-height:1.75}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease var(--d,0s),transform .5s ease var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+@media(min-width:640px){
+  .parents{padding:1.6rem 1.5rem 1.7rem;gap:1.1rem}
+  .parents h2{font-size:1.8rem}
+  .proof{grid-template-columns:repeat(3,1fr)}
+  .proof li:last-child{grid-column:auto}
+  .psteps{grid-template-columns:1fr 1fr}
+  .pactions{grid-auto-flow:column;justify-content:start;align-items:center}
+}
+@media(min-width:900px){
+  .proof{grid-template-columns:repeat(5,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .fqp{transition:none}
+  .pcta{transition:none}
+  .pcta:hover,.pcta:focus-visible{transform:none}
+}
 </style>
 </head>
 <body>
@@ -201,6 +270,83 @@ footer .mapfoot a:hover{background:#ddd6fb}
       </div>
     </div>
   </section>
+  <section class='parents' id='parents' dir='rtl' lang='ar' aria-labelledby='ptitle'>
+    <div class='pblock'>
+      <p class='pkw'>تدريب إنجليزي · للمرحلة المتوسطة</p>
+      <h2 id='ptitle'>تدريب إنجليزي لابنك، بخطة واضحة ومتابعة مستمرة</h2>
+      <p class='plead'>أنا مستر أحمد عقاب، مدرس لغة إنجليزية معتمد CELTA، خبرة 10 سنين في مدارس دولية في السعودية ومصر، ومنسق اختبارات MAP سابقًا. التدريب مبني على موقعي: تشخيص يحدد مستوى ابنك، خطة مهارات، تدريب تفاعلي، وتقرير يوضح تقدمه.</p>
+      <ul class='ppoints'>
+        <li>مجموعات صغيرة أونلاين لطلاب المرحلة المتوسطة</li>
+        <li>تركيز على القراءة والمفردات والقواعد والاستعداد لاختبار MAP</li>
+        <li>تدريب يومي على الموقع بين الحصص، بأسئلة وشرح فوري</li>
+        <li>تقرير تقدم لولي الأمر يوضح نقاط القوة وما يحتاج تحسينًا</li>
+      </ul>
+      <p class='pprice' id='pprice' hidden>السعر يبدأ من <span class='pslot'>___</span></p>
+      <div class='pactions'>
+        <a class='pcta' href='https://wa.me/966599840950' target='_blank' rel='noopener'>
+          <svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true' focusable='false'><path fill='currentColor' d='M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.23-.17-.48-.29z'/></svg>
+          <span>اسأل عن الحجز على واتساب</span>
+        </a>
+        <a class='palt' href='https://wa.me/201154348709' target='_blank' rel='noopener'>أو على رقم مصر</a>
+      </div>
+    </div>
+
+    <ul class='proof' aria-label='أرقام من الموقع'>
+      <li class='reveal' style='--d:.0s'><b class='pnum' data-count='300'>300</b><span>كلمة في المفردات</span></li>
+      <li class='reveal' style='--d:.06s'><b class='pnum' data-count='240'>240</b><span>سؤال MAP</span></li>
+      <li class='reveal' style='--d:.12s'><b class='pnum' data-count='720'>720</b><span>سؤال سكيل براكتس</span></li>
+      <li class='reveal' style='--d:.18s'><b class='pnum' data-count='840'>840</b><span>سؤال جرامر<em>740 درس + 100 مراجعة</em></span></li>
+      <li class='reveal' style='--d:.24s'><b class='pnum' data-count='10'>10</b><span>سنين خبرة</span></li>
+    </ul>
+
+    <h3 class='psec'>إزاي التدريب بيمشي؟</h3>
+    <ol class='psteps'>
+      <li class='reveal' style='--d:.0s'>
+        <span class='pic' aria-hidden='true'><svg viewBox='0 0 24 24' width='24' height='24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round'><circle cx='11' cy='11' r='6.5'/><path d='M16 16l4.5 4.5'/></svg></span>
+        <b>التشخيص</b>
+        <p>نحدد مستوى ابنك ونقاط قوته وضعفه</p>
+      </li>
+      <li class='reveal' style='--d:.08s'>
+        <span class='pic' aria-hidden='true'><svg viewBox='0 0 24 24' width='24' height='24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M4 5.5h6.5M4 12h6.5M4 18.5h6.5'/><path d='M14 7h6M14 13h6M14 19h4'/></svg></span>
+        <b>الخطة</b>
+        <p>خطة مهارات مناسبة لمستواه</p>
+      </li>
+      <li class='reveal' style='--d:.16s'>
+        <span class='pic' aria-hidden='true'><svg viewBox='0 0 24 24' width='24' height='24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M5 5.5h14v13H5z'/><path d='M8.5 10h7M8.5 14h4.5'/></svg></span>
+        <b>التدريب</b>
+        <p>حصص وتدريب تفاعلي على الموقع</p>
+      </li>
+      <li class='reveal' style='--d:.24s'>
+        <span class='pic' aria-hidden='true'><svg viewBox='0 0 24 24' width='24' height='24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M4 19.5h16'/><path d='M7 19.5V12M12 19.5V7M17 19.5v-5'/></svg></span>
+        <b>التقرير</b>
+        <p>تقرير تقدم واضح لولي الأمر</p>
+      </li>
+    </ol>
+
+    <h3 class='psec'>أسئلة تتكرر</h3>
+    <div class='faq' id='faq'>
+      <div class='fq reveal' style='--d:.0s'>
+        <button type='button' class='fqh' aria-expanded='false' aria-controls='fa1' id='fb1'>ابني في أي مرحلة يناسبه التدريب؟<span class='fqi' aria-hidden='true'></span></button>
+        <div class='fqp' id='fa1' role='region' aria-labelledby='fb1'><div class='fqin'><p>طلاب المرحلة المتوسطة أساسًا، وتدريب MAP يناسب الصفوف 5–8.</p></div></div>
+      </div>
+      <div class='fq reveal' style='--d:.06s'>
+        <button type='button' class='fqh' aria-expanded='false' aria-controls='fa2' id='fb2'>الحصص أونلاين ولا حضورية؟<span class='fqi' aria-hidden='true'></span></button>
+        <div class='fqp' id='fa2' role='region' aria-labelledby='fb2'><div class='fqin'><p>أونلاين في مجموعات صغيرة.</p></div></div>
+      </div>
+      <div class='fq reveal' style='--d:.12s'>
+        <button type='button' class='fqh' aria-expanded='false' aria-controls='fa3' id='fb3'>هل التدريب يضمن درجة معينة في MAP؟<span class='fqi' aria-hidden='true'></span></button>
+        <div class='fqp' id='fa3' role='region' aria-labelledby='fb3'><div class='fqin'><p>لا نعد بدرجة، لكننا نبني المهارات التي يقيسها الاختبار ونتابع التقدم.</p></div></div>
+      </div>
+      <div class='fq reveal' style='--d:.18s'>
+        <button type='button' class='fqh' aria-expanded='false' aria-controls='fa4' id='fb4'>كيف أتابع تقدم ابني؟<span class='fqi' aria-hidden='true'></span></button>
+        <div class='fqp' id='fa4' role='region' aria-labelledby='fb4'><div class='fqin'><p>بتقرير تقدم يوضح المهارات المتقنة وما يحتاج تدريبًا.</p></div></div>
+      </div>
+      <div class='fq reveal' style='--d:.24s'>
+        <button type='button' class='fqh' aria-expanded='false' aria-controls='fa5' id='fb5'>كيف أبدأ؟<span class='fqi' aria-hidden='true'></span></button>
+        <div class='fqp' id='fa5' role='region' aria-labelledby='fb5'><div class='fqin'><p>أرسل رسالة واتساب وسنحدد موعد التشخيص.</p></div></div>
+      </div>
+    </div>
+  </section>
   <section class='card about'>
     <div class='body'>
       <h2>About</h2>
@@ -283,5 +429,54 @@ footer .mapfoot a:hover{background:#ddd6fb}
 })();
 </script>
 
+<script>
+(function(){
+  var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var block=document.getElementById('parents'); if(!block) return;
+  var reveals=block.querySelectorAll('.reveal');
+  var nums=block.querySelectorAll('.pnum');
+  function countUp(el){
+    var target=parseInt(el.getAttribute('data-count'),10)||0;
+    if(rm){ el.textContent=String(target); return; }
+    var start=null, dur=1100;
+    function step(ts){
+      if(start===null) start=ts;
+      var p=Math.min(1,(ts-start)/dur);
+      var eased=1-Math.pow(1-p,3);
+      el.textContent=String(Math.round(target*eased));
+      if(p<1) requestAnimationFrame(step); else el.textContent=String(target);
+    }
+    requestAnimationFrame(step);
+  }
+  if(!('IntersectionObserver' in window)){
+    reveals.forEach(function(e){e.classList.add('in');});
+    nums.forEach(function(e){e.textContent=e.getAttribute('data-count');});
+  } else {
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        en.target.classList.add('in');
+        io.unobserve(en.target);
+      });
+    },{rootMargin:'0px 0px -8% 0px',threshold:.15});
+    reveals.forEach(function(e){io.observe(e);});
+    var io2=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        countUp(en.target); io2.unobserve(en.target);
+      });
+    },{threshold:.5});
+    nums.forEach(function(e){io2.observe(e);});
+  }
+  block.querySelectorAll('.fqh').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var open=btn.getAttribute('aria-expanded')==='true';
+      var panel=document.getElementById(btn.getAttribute('aria-controls'));
+      btn.setAttribute('aria-expanded',open?'false':'true');
+      if(panel) panel.classList.toggle('open',!open);
+    });
+  });
+})();
+</script>
 </body>
 </html>
