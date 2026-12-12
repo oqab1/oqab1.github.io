@@ -40,3 +40,10 @@ html[dir='rtl'] .oqnav a[aria-current='page']{box-shadow:inset -3px 0 0 #1f6b4f}
   margin-inline-start:.4rem;white-space:nowrap}
 .oqnav-chip:hover,.oqnav-chip:focus-visible{background:rgba(255,255,255,.24);color:#fff}
 .oqnav .code{font-size:.75rem;background:#e7f3ec;color:#17543e;border-radius:1rem;padding:.1rem .5rem;margin-inline-end:.9rem;flex:none}
+/* shared footer */
+.oqfoot{max-width:760px;margin:0 auto;padding:1.2rem .9rem 2.2rem;color:#6d6455;font-size:.88rem;text-align:center;line-height:1.7}
+.oqfoot p{margin:.3rem 0}
+.oqfoot a{color:#1f6b4f}
+.oqfoot-wa{display:inline-block;background:#25d366;color:#06301a!important;border-radius:1.2rem;padding:.3rem .8rem;
+  text-decoration:none;font-size:.85rem;font-weight:700;margin:.35rem 0}
+.oqfoot-ver{display:block;font-size:.72rem;letter-spacing:.04em;margin-top:.3rem;opacity:.8}
