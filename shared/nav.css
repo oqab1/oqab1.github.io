@@ -54,3 +54,5 @@ html[dir='rtl'] .oqnav a[aria-current='page']{box-shadow:inset -3px 0 0 #1f6b4f}
   .mt-top .mt-name{flex:1 1 100%;order:3;white-space:normal;overflow:visible}
   .mt-top .oqnav-btn.in,.mt-top .oqnav-chip{flex:none}
 }
+/* the account strip is hidden whenever the header chip already shows the state */
+#oq-account-strip[hidden]{display:none!important}

@@ -334,6 +334,9 @@
   function renderStrip() {
     var strip = document.getElementById('oq-account-strip');
     if (!strip) return;
+    /* The shared header carries the sign-in state now, so the strip only
+       appears when there is something the header cannot show: a pending sync. */
+    var needsStrip = !!state.user && state.lastResult === 'pending';
     strip.innerHTML = '';
     strip.dir = lang === 'ar' ? 'rtl' : 'ltr';
     strip.lang = lang;
@@ -349,6 +352,7 @@
       left.appendChild(el('span', 'oq-as-tag', M.t('notSignedIn')));
     }
     strip.appendChild(left);
+    strip.hidden = !needsStrip;
     var right = el('div', 'oq-as-right');
     var link = el('a', 'oq-as-link', state.user ? M.t('account') : M.t('signin'));
     link.href = '/account/';
