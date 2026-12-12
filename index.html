@@ -268,7 +268,7 @@ footer .mapfoot a:hover{background:#ddd6fb}
     <div class='top'>Oqab Grammar &ndash; Grade 7</div>
     <div class='body'>
       <div class='big'>The grammar book, lesson by lesson</div>
-      <div class='small'>Units 1&ndash;5 open now: the rule in simple steps, then 20 questions with an explanation after every answer, or a team game for class.</div>
+      <div class='small'>Units 1&ndash;8 open now: the rule in simple steps, then 20 questions with an explanation after every answer, or a team game for class.</div>
       <span class='go'>Open Grammar</span>
     </div>
   </a>
@@ -337,7 +337,7 @@ footer .mapfoot a:hover{background:#ddd6fb}
       <li class='reveal' style='--d:.0s'><b class='pnum' data-count='300'>300</b><span>كلمة في المفردات</span></li>
       <li class='reveal' style='--d:.06s'><b class='pnum' data-count='240'>240</b><span>سؤال MAP</span></li>
       <li class='reveal' style='--d:.12s'><b class='pnum' data-count='720'>720</b><span>سؤال سكيل براكتس</span></li>
-      <li class='reveal' style='--d:.18s'><b class='pnum' data-count='840'>840</b><span>سؤال جرامر<em>740 درس + 100 مراجعة</em></span></li>
+      <li class='reveal' style='--d:.18s'><b class='pnum' data-count='1140'>1,140</b><span>سؤال جرامر<em>980 درس + 160 مراجعة</em></span></li>
       <li class='reveal' style='--d:.24s'><b class='pnum' data-count='10'>10</b><span>سنين خبرة</span></li>
     </ul>
 
@@ -415,7 +415,7 @@ footer .mapfoot a:hover{background:#ddd6fb}
       <li class='reveal' style='--d:.0s'><b class='pnum' data-count='300'>300</b><span>vocabulary words</span></li>
       <li class='reveal' style='--d:.06s'><b class='pnum' data-count='240'>240</b><span>MAP questions</span></li>
       <li class='reveal' style='--d:.12s'><b class='pnum' data-count='720'>720</b><span>skill-practice questions</span></li>
-      <li class='reveal' style='--d:.18s'><b class='pnum' data-count='840'>840</b><span>grammar questions<em>740 lesson + 100 review</em></span></li>
+      <li class='reveal' style='--d:.18s'><b class='pnum' data-count='1140'>1,140</b><span>grammar questions<em>980 lesson + 160 review</em></span></li>
       <li class='reveal' style='--d:.24s'><b class='pnum' data-count='10'>10</b><span>years of experience</span></li>
     </ul>
 
@@ -513,14 +513,15 @@ footer .mapfoot a:hover{background:#ddd6fb}
     if(el.getAttribute('data-counted')==='1') return;
     el.setAttribute('data-counted','1');
     var target=parseInt(el.getAttribute('data-count'),10)||0;
-    if(rm){ el.textContent=String(target); return; }
+    function fmt(n){ try { return n.toLocaleString('en-US'); } catch(e) { return String(n); } }
+    if(rm){ el.textContent=fmt(target); return; }
     var start=null, dur=1100;
     function step(ts){
       if(start===null) start=ts;
       var p=Math.min(1,(ts-start)/dur);
       var eased=1-Math.pow(1-p,3);
-      el.textContent=String(Math.round(target*eased));
-      if(p<1) requestAnimationFrame(step); else el.textContent=String(target);
+      el.textContent=fmt(Math.round(target*eased));
+      if(p<1) requestAnimationFrame(step); else el.textContent=fmt(target);
     }
     requestAnimationFrame(step);
   }
