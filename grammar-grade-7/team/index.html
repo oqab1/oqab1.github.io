@@ -249,7 +249,8 @@ const store={
   del(k){delete mem[k];try{localStorage.removeItem(k)}catch(e){}}
 };
 const defNames=n=>Array.from({length:10},(_,i)=>'Team '+String.fromCharCode(65+i));
-let settings=Object.assign({n:5,names:defNames(),sound:true,dark:false,timer:0,surprise:true,scale:1,mode:'board'},store.get('oqg.grammar.settings.v1',{}));
+let settings=Object.assign({n:3,names:defNames(),sound:true,dark:false,timer:0,surprise:true,scale:1,mode:'board'},store.get('oqg.grammar.settings.v1',{}));
+settings.n=Math.max(2,Math.min(4,settings.n||3));
 if(!Array.isArray(settings.names)||settings.names.length<10)settings.names=defNames().map((d,i)=>(settings.names&&settings.names[i])||d);
 let games=store.get('oqg.grammar.games.v1',null);
 if(!Array.isArray(games)){games=[]}
@@ -420,7 +421,7 @@ function renderSetup(){
   if(g.read)h+=readPanel(g.read,'setup');
   h+='<h2>1. Mode</h2><div class="modes">'+
   [['board','🔢 Board','Teams take turns picking numbers. Optional surprise tiles.'],['quick','⚡ Quick Fire','Questions come one after another, teams rotate. Best with a timer.']].map(m=>'<button class="mode'+(settings.mode===m[0]?' on':'')+'" data-act="mode" data-m="'+m[0]+'"><b>'+m[1]+'</b><span>'+m[2]+'</span></button>').join('')+'</div>';
-  h+='<h2 style="margin-top:1rem">2. Teams</h2><div class="stepper"><button data-act="teams" data-d="-1" '+(n<=1?'disabled':'')+' aria-label="Fewer teams">−</button><b id="tc">'+n+'</b><button data-act="teams" data-d="1" '+(n>=10?'disabled':'')+' aria-label="More teams">+</button><span class="small">1 to 10 teams. Tap a name to rename.</span></div><div class="names">';
+  h+='<h2 style="margin-top:1rem">2. Teams</h2><div class="stepper"><button data-act="teams" data-d="-1" '+(n<=2?'disabled':'')+' aria-label="Fewer teams">−</button><b id="tc">'+n+'</b><button data-act="teams" data-d="1" '+(n>=4?'disabled':'')+' aria-label="More teams">+</button><span class="small">2 to 4 teams. Tap a name to rename.</span></div><div class="names">';
   for(let i=0;i<n;i++)h+='<label class="nm" style="border-color:'+COLORS[i]+'"><span class="dot" style="background:'+COLORS[i]+'"></span><input data-f="name" data-i="'+i+'" maxlength="16" value="'+esc(settings.names[i])+'" aria-label="Team '+(i+1)+' name"></label>';
   h+='</div><h2 style="margin-top:1rem">3. Settings</h2><div class="row"><label class="sw">Timer per question <select data-f="timer">'+[0,10,15,20,30,45,60,90].map(t=>'<option value="'+t+'"'+(settings.timer===t?' selected':'')+'>'+(t?t+' seconds':'Off')+'</option>').join('')+'</select></label>'+
   (settings.mode==='board'?'<label class="sw"><input type="checkbox" data-f="surprise" '+(settings.surprise?'checked':'')+' style="width:1.3rem;height:1.3rem"> Surprise tiles (steal, swap, freeze)</label>':'')+'</div>'+
@@ -721,7 +722,7 @@ document.addEventListener('click',e=>{
     case 'discard':session=null;saveSession();render();break;
     case 'setup':go('setup',{gid:id});break;
     case 'mode':settings.mode=b.dataset.m;saveSettings();render();break;
-    case 'teams':settings.n=Math.max(1,Math.min(10,settings.n+(+b.dataset.d)));saveSettings();render();break;
+    case 'teams':settings.n=Math.max(2,Math.min(4,settings.n+(+b.dataset.d)));saveSettings();render();break;
     case 'start':startGame();break;
     case 'tile':sClick();openQ(i);{const sp=session&&session.special&&session.special[i];if(sp)setTimeout(sPower,150)}break;
     case 'nextq':openQ(session.order[session.pos]);break;
