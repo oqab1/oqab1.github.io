@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -34,15 +34,15 @@ footer{max-width:760px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);f
 </head>
 <body>
 <header class="top">
-  <a class="home" href="/"><span data-l="ar">الرئيسية</span><span data-l="en" hidden>Home</span></a>
+  <a class="home" href="/"><span data-l="ar" hidden>الرئيسية</span><span data-l="en">Home</span></a>
   <div class="langtoggle" role="group" aria-label="Language / اللغة">
-    <button type="button" data-lang="ar" aria-pressed="true">عربي</button>
-    <button type="button" data-lang="en" aria-pressed="false">English</button>
+    <button type="button" data-lang="ar" aria-pressed="false">عربي</button>
+    <button type="button" data-lang="en" aria-pressed="true">English</button>
   </div>
 </header>
 <main class="wrap">
   <div class="card">
-    <div data-l="ar">
+    <div data-l="ar" hidden>
       <h1>مستر أحمد عُقاب</h1>
       <p>مدرس لغة إنجليزية حاصل على شهادة CELTA، بخبرة 10 سنوات في مدارس دولية في السعودية ومصر. حاصل على بكالوريوس اللغة الإنجليزية من جامعة الأزهر وشهادة CELTA من كامبريدج إنجليش.</p>
       <p>يدرّس اللغة الإنجليزية في الرياض، وعمل منسقًا لاختبارات MAP. يبني مواده التعليمية بنفسه، ومنها هذه المجموعات التدريبية وتطبيق المفردات، ليتدرّب الطالب على ما يدرسه في الفصل بالضبط.</p>
@@ -57,7 +57,7 @@ footer{max-width:760px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);f
       <h2>التواصل</h2>
       <p>واتساب السعودية: <a href="https://wa.me/966599840950" target="_blank" rel="noopener">+966 59 984 0950</a></p>
     </div>
-    <div data-l="en" hidden>
+    <div data-l="en">
       <h1>Mr. Ahmed Oqab</h1>
       <p>A CELTA-certified English teacher with 10 years of experience teaching in international schools in Saudi Arabia and Egypt. He holds a BA in English from Al-Azhar University and a CELTA from Cambridge English.</p>
       <p>He teaches English Language Arts in Riyadh and has coordinated MAP testing. He builds his own classroom materials, including these practice sets and the vocabulary app, so students practice exactly what they learn in class.</p>
@@ -75,13 +75,13 @@ footer{max-width:760px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);f
   </div>
 </main>
 <footer>
-  <p><span data-l="ar">من إعداد مستر أحمد عُقاب</span><span data-l="en" hidden>Created by Mr. Ahmed Oqab</span></p>
-  <p><a href="/suggestions/"><span data-l="ar">اقتراحات</span><span data-l="en" hidden>Suggestions</span></a></p>
+  <p><span data-l="ar" hidden>من إعداد مستر أحمد عُقاب</span><span data-l="en">Created by Mr. Ahmed Oqab</span></p>
+  <p><a href="/suggestions/"><span data-l="ar" hidden>اقتراحات</span><span data-l="en">Suggestions</span></a></p>
   <span class="ver">v0.1 &middot; 12 Dec 2026</span>
 </footer>
 <script>
 (function(){
-  var LANG='ar';
+  var LANG='en';
   function apply(lang){
     LANG=(lang==='en')?'en':'ar';
     var h=document.documentElement;
@@ -90,7 +90,7 @@ footer{max-width:760px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);f
     Array.prototype.forEach.call(document.querySelectorAll('.langtoggle button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===LANG?'true':'false');});
     try{localStorage.setItem('oqab-page-lang',LANG);}catch(e){}
   }
-  try{var s=localStorage.getItem('oqab-page-lang');if(s==='en')LANG='en';}catch(e){}
+  try{var s=localStorage.getItem('oqab-page-lang');if(s==='ar')LANG='ar';}catch(e){}
   Array.prototype.forEach.call(document.querySelectorAll('.langtoggle button'),function(b){
     b.addEventListener('click',function(){apply(b.getAttribute('data-lang'));});
   });

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -44,19 +44,19 @@ footer{max-width:640px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);f
 </head>
 <body>
 <header class="top">
-  <a class="home" href="/"><span data-l="ar">الرئيسية</span><span data-l="en" hidden>Home</span></a>
+  <a class="home" href="/"><span data-l="ar" hidden>الرئيسية</span><span data-l="en">Home</span></a>
   <div class="langtoggle" role="group" aria-label="Language / اللغة">
-    <button type="button" data-lang="ar" aria-pressed="true">عربي</button>
-    <button type="button" data-lang="en" aria-pressed="false">English</button>
+    <button type="button" data-lang="ar" aria-pressed="false">عربي</button>
+    <button type="button" data-lang="en" aria-pressed="true">English</button>
   </div>
 </header>
 <main class="wrap">
   <div class="card">
-    <div data-l="ar">
+    <div data-l="ar" hidden>
       <h1>اقتراح لمستر أحمد عُقاب</h1>
       <p>اكتب اقتراحك عن الموقع أو الدروس أو أي شيء تحبه أن تراه. يصل الاقتراح إلى مستر أحمد مباشرة.</p>
     </div>
-    <div data-l="en" hidden>
+    <div data-l="en">
       <h1>A suggestion for Mr. Ahmed Oqab</h1>
       <p>Tell him what you would like to see on the site or in the lessons. Your suggestion goes straight to him.</p>
     </div>
@@ -70,33 +70,33 @@ footer{max-width:640px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);f
         <input id="sg-extra" type="text" name="_honey" tabindex="-1" autocomplete="off">
       </div>
 
-      <label for="sg-name"><span data-l="ar">اسمك <span class="opt">(اختياري)</span></span><span data-l="en" hidden>Your name <span class="opt">(optional)</span></span></label>
+      <label for="sg-name"><span data-l="ar" hidden>اسمك <span class="opt">(اختياري)</span></span><span data-l="en">Your name <span class="opt">(optional)</span></span></label>
       <input id="sg-name" name="name" type="text" autocomplete="name" maxlength="60">
 
-      <label for="sg-class"><span data-l="ar">الصف <span class="opt">(اختياري)</span></span><span data-l="en" hidden>Class <span class="opt">(optional)</span></span></label>
+      <label for="sg-class"><span data-l="ar" hidden>الصف <span class="opt">(اختياري)</span></span><span data-l="en">Class <span class="opt">(optional)</span></span></label>
       <input id="sg-class" name="class" type="text" autocomplete="off" maxlength="30">
 
-      <label for="sg-text"><span data-l="ar">اقتراحك</span><span data-l="en" hidden>Your suggestion</span></label>
+      <label for="sg-text"><span data-l="ar" hidden>اقتراحك</span><span data-l="en">Your suggestion</span></label>
       <textarea id="sg-text" name="message" required maxlength="2000"></textarea>
 
       <button class="btn" id="sg-send" type="submit">
-        <span data-l="ar">إرسال الاقتراح</span><span data-l="en" hidden>Send the suggestion</span>
+        <span data-l="ar" hidden>إرسال الاقتراح</span><span data-l="en">Send the suggestion</span>
       </button>
-      <p class="note"><span data-l="ar">يُرسل النموذج عبر خدمة FormSubmit مباشرة إلى بريد مستر أحمد. لا يُحفظ شيء على الموقع.</span><span data-l="en" hidden>The form is sent through FormSubmit straight to Mr. Ahmed's inbox. Nothing is stored on the site.</span></p>
+      <p class="note"><span data-l="ar" hidden>يُرسل النموذج عبر خدمة FormSubmit مباشرة إلى بريد مستر أحمد. لا يُحفظ شيء على الموقع.</span><span data-l="en">The form is sent through FormSubmit straight to Mr. Ahmed's inbox. Nothing is stored on the site.</span></p>
     </form>
 
     <a class="btn wa" href="https://wa.me/966599840950" target="_blank" rel="noopener">
-      <span data-l="ar">أو أرسله على واتساب</span><span data-l="en" hidden>Or send it on WhatsApp</span>
+      <span data-l="ar" hidden>أو أرسله على واتساب</span><span data-l="en">Or send it on WhatsApp</span>
     </a>
   </div>
 </main>
 <footer>
-  <p><span data-l="ar">من إعداد مستر أحمد عُقاب</span><span data-l="en" hidden>Created by Mr. Ahmed Oqab</span></p>
+  <p><span data-l="ar" hidden>من إعداد مستر أحمد عُقاب</span><span data-l="en">Created by Mr. Ahmed Oqab</span></p>
   <span class="ver">v0.1 &middot; 12 Dec 2026</span>
 </footer>
 <script>
 (function(){
-  var LANG='ar';
+  var LANG='en';
   function apply(lang){
     LANG=(lang==='en')?'en':'ar';
     var h=document.documentElement;
@@ -105,7 +105,7 @@ footer{max-width:640px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);f
     Array.prototype.forEach.call(document.querySelectorAll('.langtoggle button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===LANG?'true':'false');});
     try{localStorage.setItem('oqab-page-lang',LANG);}catch(e){}
   }
-  try{var s=localStorage.getItem('oqab-page-lang');if(s==='en')LANG='en';}catch(e){}
+  try{var s=localStorage.getItem('oqab-page-lang');if(s==='ar')LANG='ar';}catch(e){}
   Array.prototype.forEach.call(document.querySelectorAll('.langtoggle button'),function(b){
     b.addEventListener('click',function(){apply(b.getAttribute('data-lang'));});
   });
