@@ -57,6 +57,12 @@
     if(n&&name) n.textContent=name;
   }
   function barProgress(pct){var b=document.querySelector('#hbar b'); if(b) b.style.width=Math.max(0,Math.min(100,pct))+'%';}
+  function nameForLesson(m,id){
+    if(m){ if(m.name) return m.name; if(m.title) return m.title; if(m.short) return m.short; }
+    var s=String(id||'').replace(/^grammar-/,'').replace(/-/g,' ').replace(/([a-z])(\d)/i,'$1 $2').trim();
+    if(!s) return 'Grammar';
+    return s.replace(/\b\w/g,function(c){return c.toUpperCase()});
+  }
   function scrollToCard(){
     if(window.innerWidth>640) return;
     var c=document.querySelector('#screen .card'); if(!c) return;
@@ -74,7 +80,7 @@
   }
   G.load().then(function(){
     meta=G.lesson(id);
-    var name=(meta&&meta.name)||'This lesson';
+    var name=nameForLesson(meta,id);
     var st=G.state(p,id);
     document.title='Practice · '+name+' | Oqab Grammar – Grade 7';
     screen.innerHTML='<section class="card"><h2>'+MAP.esc(name)+'</h2>'+
@@ -134,7 +140,7 @@
   function summary(){
     focusMode(false); barProgress(100);
     var st=G.state(p,id);
-    var name=(meta&&meta.name)||'This lesson';
+    var name=nameForLesson(meta,id);
     var correct=S.answers.filter(function(a){return a.correct;}).length;
     var missed=S.answers.filter(function(a){return !a.correct;});
     var review=missed.length
