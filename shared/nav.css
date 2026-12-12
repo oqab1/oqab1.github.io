@@ -100,3 +100,13 @@ header.top > .oqbrand{grid-area:oqbrand;justify-self:start}
 .oqfoot-brand{display:flex;align-items:center;justify-content:center;gap:.45rem;margin:0 0 .55rem}
 .oqfoot-mark{display:block;width:28px;height:28px;flex:none}
 .oqfoot-word{font-family:'Bree Serif',Georgia,serif;font-size:1.02rem;color:#0b2545}
+
+/* Home hero: the brand sits top-left, the menu button top-right, so the two
+   never share a line and the wordmark keeps its cream pill on navy. */
+header.hero{position:relative}
+header.hero .oqbrand{position:absolute;top:.55rem;inset-inline-start:.55rem;z-index:60;background:#f6f2ea!important;color:#0b2545!important}
+header.hero .oqbrand .oqbrand-word{color:#0b2545!important}
+header.hero .oqbrand .oqbrand-e{color:#a8801f!important}
+header.hero .oqnav-btn.in{position:absolute;top:.55rem;inset-inline-end:.55rem;margin:0;z-index:60}
+header.hero{padding-top:3.4rem}
+@media(max-width:520px){header.hero{padding-top:3.2rem}header.hero .oqbrand{max-width:calc(100% - 4.4rem)}header.hero .oqbrand-word{font-size:.9rem}}
