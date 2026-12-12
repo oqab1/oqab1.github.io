@@ -124,7 +124,11 @@ service cloud.firestore {
     // Only the teacher who owns the class can read or write it; students prove a
     // code by hashing it against classCodes instead.
     match /classInfo/{classId} {
-      allow read, write: if isTeacher()
+      // read has no request.resource, so the shape checks live on the write rule
+      allow read: if isTeacher()
+        && exists(/databases/$(database)/documents/classes/$(classId))
+        && get(/databases/$(database)/documents/classes/$(classId)).data.teacherUid == request.auth.uid;
+      allow create, update: if isTeacher()
         && exists(/databases/$(database)/documents/classes/$(classId))
         && get(/databases/$(database)/documents/classes/$(classId)).data.teacherUid == request.auth.uid
         && request.resource.data.keys().hasOnly(['joinCode'])

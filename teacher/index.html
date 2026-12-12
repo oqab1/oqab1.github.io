@@ -342,7 +342,7 @@ td.code{font-weight:700}
           }).catch(function () { r.code = ''; });
         });
       });
-      return chain.then(function () { drawClasses(rows); });
+      return chain.then(function () { drawClasses(rows); return true; });
     }).catch(function (e) { msg.textContent = 'Could not load classes: ' + (e.message || e); });
   }
   function drawClasses(rows) {
@@ -376,10 +376,11 @@ td.code{font-weight:700}
     }).then(function () {
       return OQTeacher.audit('class-create', 'classes/' + classId, name + ' created');
     }).then(function () {
-      msg.textContent = 'Class ' + name + ' created. Join code: ' + code + '. Give both to the students.';
       document.getElementById('cname').value = '';
       document.getElementById('ccode').value = '';
-      loadClasses();
+      return loadClasses().then(function () {
+        document.getElementById('cmsg').textContent = 'Class ' + name + ' created. Join code: ' + code + '. Give both to the students.';
+      });
     }).catch(function (e) { msg.textContent = 'Could not create the class: ' + (e.message || e); });
   });
   document.getElementById('ctable').addEventListener('click', function (e) {
