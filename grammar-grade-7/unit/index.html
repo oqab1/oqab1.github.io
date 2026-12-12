@@ -75,6 +75,12 @@
             '<div class="lmeta">'+(l.review?'Unit review · on the way':'On the way')+'</div></div></div>';
         }
         var lab=G.meter.label(st.meter,st.attempts).en;
+        if(l.review){
+          return '<a class="glesson review" href="/grammar-grade-7/lesson/?lesson='+l.id+'">'+
+            '<span class="ln">&#9733;</span><div class="lt"><div class="lname">'+MAP.esc(l.name)+'</div>'+
+            '<div class="lmeta">'+lab+(st.attempts?' · '+G.nAnswers(st.attempts):'')+'</div>'+
+            '<div class="gmeter"><i style="width:'+st.meter+'%"></i></div></div></a>';
+        }
         return '<a class="glesson" href="/grammar-grade-7/lesson/?lesson='+l.id+'">'+
           '<span class="ln">'+l.n+'</span><div class="lt"><div class="lname">'+MAP.esc(l.name)+'</div>'+
           '<div class="lmeta">'+lab+(st.attempts?' · '+G.nAnswers(st.attempts):'')+'</div>'+

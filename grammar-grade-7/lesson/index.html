@@ -109,7 +109,7 @@
     var nextLabel = last ? 'Start practice' : (c.type==='practice-entry' ? (c.button||'Start practice') : 'Next');
     document.getElementById('lesson').innerHTML=
       '<section class="lessoncard">'+
-        '<div class="eyebrow">'+(META&&META.n?'LESSON '+META.n:'LESSON')+'</div>'+
+        '<div class="eyebrow">'+(META&&META.review?'UNIT '+(META.unit_n||'')+' REVIEW':(META&&META.n?'LESSON '+META.n:'LESSON'))+'</div>'+
         '<h2>'+esc(c.title||'')+'</h2>'+
         body(c)+
         '<div class="dots" aria-hidden="true">'+L.cards.map(function(_,k){return '<i class="'+(k<=i?'on':'')+'"></i>';}).join('')+'</div>'+

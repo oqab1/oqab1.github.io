@@ -1,0 +1,684 @@
+{
+ "items": [
+  {
+   "id": "grammar-u1-review-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_ref": 1,
+   "lesson_number": 1,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The falcon flies over the desert at sunrise. What kind of sentence is this?",
+   "question": "The falcon flies over the desert at sunrise. What kind of sentence is this?",
+   "options": [
+    "interrogative (asks a question for information)",
+    "exclamatory (shows strong feeling about something)",
+    "declarative (makes a statement)",
+    "imperative (gives a command or a request)"
+   ],
+   "options_by_letter": {
+    "A": "interrogative (asks a question for information)",
+    "B": "exclamatory (shows strong feeling about something)",
+    "C": "declarative (makes a statement)",
+    "D": "imperative (gives a command or a request)"
+   },
+   "correct_index": 2,
+   "correct_letter": "C",
+   "explanation": {
+    "answer": "declarative (makes a statement)",
+    "evidence_or_rule": "A declarative sentence makes a statement and ends with a period. This sentence states where and when the falcon flies.",
+    "distractor_note": "It asks nothing, shows no strong feeling, and gives no command, so the other kinds do not fit.",
+    "strategy": "Ask what the sentence does first: tell, ask, command, or show strong feeling?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u1-review-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_ref": 1,
+   "lesson_number": 1,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Choose the interrogative sentence.",
+   "question": "Choose the interrogative sentence.",
+   "options": [
+    "The book has two hundred pages in total.",
+    "How many pages are in this book?",
+    "The students read ten pages every single day.",
+    "Our teacher gave us a new book yesterday."
+   ],
+   "options_by_letter": {
+    "A": "The book has two hundred pages in total.",
+    "B": "How many pages are in this book?",
+    "C": "The students read ten pages every single day.",
+    "D": "Our teacher gave us a new book yesterday."
+   },
+   "correct_index": 1,
+   "correct_letter": "B",
+   "explanation": {
+    "answer": "How many pages are in this book?",
+    "evidence_or_rule": "An interrogative sentence asks a question and ends with a question mark. This one asks about the number of pages.",
+    "distractor_note": "The other sentences may mention pages or a book, but they only make statements.",
+    "strategy": "Look for the sentence that asks for information, not just one about the same topic."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u1-review-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_ref": 1,
+   "lesson_number": 1,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The museum opens at nine. Which revision turns this statement into a question?",
+   "question": "The museum opens at nine. Which revision turns this statement into a question?",
+   "options": [
+    "The museum opens at nine in the morning.",
+    "What a large museum this is in our city!",
+    "Please open the museum doors at nine.",
+    "Does the museum open at nine?"
+   ],
+   "options_by_letter": {
+    "A": "The museum opens at nine in the morning.",
+    "B": "What a large museum this is in our city!",
+    "C": "Please open the museum doors at nine.",
+    "D": "Does the museum open at nine?"
+   },
+   "correct_index": 3,
+   "correct_letter": "D",
+   "explanation": {
+    "answer": "Does the museum open at nine?",
+    "evidence_or_rule": "An interrogative sentence asks a question and ends with a question mark. Adding 'Does' and a question mark makes it ask about the opening time.",
+    "distractor_note": "The first choice is still a statement, the second shows strong feeling, and the third gives a request.",
+    "strategy": "A question usually needs question word order and a question mark, not just new words."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u1-review-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_ref": 2,
+   "lesson_number": 2,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "How deep this valley is! What kind of sentence is this?",
+   "question": "How deep this valley is! What kind of sentence is this?",
+   "options": [
+    "exclamatory (shows strong feeling)",
+    "declarative (makes a plain statement about something)",
+    "interrogative (asks a direct question for information)",
+    "imperative (gives a command or makes a request)"
+   ],
+   "options_by_letter": {
+    "A": "exclamatory (shows strong feeling)",
+    "B": "declarative (makes a plain statement about something)",
+    "C": "interrogative (asks a direct question for information)",
+    "D": "imperative (gives a command or makes a request)"
+   },
+   "correct_index": 0,
+   "correct_letter": "A",
+   "explanation": {
+    "answer": "exclamatory (shows strong feeling)",
+    "evidence_or_rule": "An exclamatory sentence expresses strong feeling and ends with an exclamation point.",
+    "distractor_note": "It gives no command and asks no question; the exclamation point matches the strong feeling.",
+    "strategy": "Check the purpose: strong feeling points to exclamatory."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u1-review-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_ref": 2,
+   "lesson_number": 2,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Choose the imperative sentence.",
+   "question": "Choose the imperative sentence.",
+   "options": [
+    "What a bright morning this is today!",
+    "The students opened their books quietly.",
+    "Did you bring your ruler to class today?",
+    "Please bring your ruler to class."
+   ],
+   "options_by_letter": {
+    "A": "What a bright morning this is today!",
+    "B": "The students opened their books quietly.",
+    "C": "Did you bring your ruler to class today?",
+    "D": "Please bring your ruler to class."
+   },
+   "correct_index": 3,
+   "correct_letter": "D",
+   "explanation": {
+    "answer": "Please bring your ruler to class.",
+    "evidence_or_rule": "An imperative sentence gives a command or makes a request, with 'you' understood as the subject.",
+    "distractor_note": "One choice shows strong feeling, one makes a statement, and one asks a question.",
+    "strategy": "Ask whether the sentence tells someone to do something."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u1-review-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_ref": 2,
+   "lesson_number": 2,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "Watch out for the wet floor___ Choose the end mark that shows this is a strong command.",
+   "question": "Watch out for the wet floor___ Choose the end mark that shows this is a strong command.",
+   "options": [
+    "an exclamation point (!)",
+    "a question mark at the end (?)",
+    "a period at the end of it (.)",
+    "a comma at the end of it (,)"
+   ],
+   "options_by_letter": {
+    "A": "an exclamation point (!)",
+    "B": "a question mark at the end (?)",
+    "C": "a period at the end of it (.)",
+    "D": "a comma at the end of it (,)"
+   },
+   "correct_index": 0,
+   "correct_letter": "A",
+   "explanation": {
+    "answer": "an exclamation point (!)",
+    "evidence_or_rule": "An imperative sentence usually ends with a period, but a strong command may end with an exclamation point. 'Watch out' is a strong command.",
+    "distractor_note": "A question mark would make it a question, and a comma cannot end the sentence.",
+    "strategy": "Decide whether the command is polite and calm or strong and urgent."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u1-review-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_ref": 3,
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The old bridge over the river carries heavy trucks. What is the simple subject?",
+   "question": "The old bridge over the river carries heavy trucks. What is the simple subject?",
+   "options": [
+    "bridge",
+    "river",
+    "trucks",
+    "carries"
+   ],
+   "options_by_letter": {
+    "A": "bridge",
+    "B": "river",
+    "C": "trucks",
+    "D": "carries"
+   },
+   "correct_index": 0,
+   "correct_letter": "A",
+   "explanation": {
+    "answer": "bridge",
+    "evidence_or_rule": "The simple subject is the main noun in the complete subject. The sentence is about the bridge.",
+    "distractor_note": "'River' is tempting because it is close to the verb, but it is part of a phrase describing the bridge; 'trucks' is in the predicate.",
+    "strategy": "Find the verb, then ask who or what carries the trucks."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u1-review-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_ref": 3,
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "The complete subject is 'The tall lighthouse' in which sentence?",
+   "question": "The complete subject is 'The tall lighthouse' in which sentence?",
+   "options": [
+    "The tall lighthouse light shines across the water.",
+    "The tall lighthouse stands near the harbor.",
+    "We saw the tall lighthouse from the boat yesterday.",
+    "The light from the tall lighthouse shines brightly."
+   ],
+   "options_by_letter": {
+    "A": "The tall lighthouse light shines across the water.",
+    "B": "The tall lighthouse stands near the harbor.",
+    "C": "We saw the tall lighthouse from the boat yesterday.",
+    "D": "The light from the tall lighthouse shines brightly."
+   },
+   "correct_index": 1,
+   "correct_letter": "B",
+   "explanation": {
+    "answer": "The tall lighthouse stands near the harbor.",
+    "evidence_or_rule": "The complete subject is the simple subject with all its modifiers. Here 'The tall lighthouse' tells what the sentence is about, and the rest is the predicate.",
+    "distractor_note": "In the other sentences the complete subject is longer or different, such as 'The light from the tall lighthouse'.",
+    "strategy": "Split the sentence into who or what it is about, and what is said about it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u1-review-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_ref": 3,
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The gardener ___ the young trees every morning. Choose the simple predicate that completes the sentence.",
+   "question": "The gardener ___ the young trees every morning. Choose the simple predicate that completes the sentence.",
+   "options": [
+    "quickly",
+    "watered",
+    "garden",
+    "yesterday"
+   ],
+   "options_by_letter": {
+    "A": "quickly",
+    "B": "watered",
+    "C": "garden",
+    "D": "yesterday"
+   },
+   "correct_index": 1,
+   "correct_letter": "B",
+   "explanation": {
+    "answer": "watered",
+    "evidence_or_rule": "The simple predicate is always a verb. 'Watered' tells what the gardener did.",
+    "distractor_note": "'Quickly' and 'yesterday' describe when or how, and 'garden' is a noun; none of them is the verb.",
+    "strategy": "The predicate needs a verb, so test each choice as the action word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u1-review-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_ref": 3,
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "In which choice is the named word NOT the simple subject?",
+   "question": "In which choice is the named word NOT the simple subject?",
+   "options": [
+    "wind, in 'The strong wind shook the tall trees.'",
+    "students, in 'The students opened their books.'",
+    "desert, in 'The hot desert covers a wide area.'",
+    "gate, in 'The boys closed the gate.'"
+   ],
+   "options_by_letter": {
+    "A": "wind, in 'The strong wind shook the tall trees.'",
+    "B": "students, in 'The students opened their books.'",
+    "C": "desert, in 'The hot desert covers a wide area.'",
+    "D": "gate, in 'The boys closed the gate.'"
+   },
+   "correct_index": 3,
+   "correct_letter": "D",
+   "explanation": {
+    "answer": "gate, in 'The boys closed the gate.'",
+    "evidence_or_rule": "The simple subject tells whom or what the sentence is about. That sentence is about the boys, so 'boys' is the simple subject, not 'gate'.",
+    "distractor_note": "'Gate' is tempting because it is an important noun, but it receives the action instead of doing it.",
+    "strategy": "Ask who or what does the verb; the object of the verb is not the subject."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u1-review-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_ref": 4,
+   "lesson_number": 4,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The baker mixed the dough and baked the bread. What are the two simple predicates?",
+   "question": "The baker mixed the dough and baked the bread. What are the two simple predicates?",
+   "options": [
+    "mixed the dough",
+    "baked the bread",
+    "mixed and baked",
+    "dough and bread"
+   ],
+   "options_by_letter": {
+    "A": "mixed the dough",
+    "B": "baked the bread",
+    "C": "mixed and baked",
+    "D": "dough and bread"
+   },
+   "correct_index": 2,
+   "correct_letter": "C",
+   "explanation": {
+    "answer": "mixed and baked",
+    "evidence_or_rule": "A compound predicate has two or more verbs with the same subject. The baker both mixed and baked.",
+    "distractor_note": "'Dough and bread' looks compound, but those are things, not verbs; each single choice names only one part.",
+    "strategy": "Find the subject, then list every verb that subject does."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u1-review-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_ref": 4,
+   "lesson_number": 4,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Choose the sentence with a compound subject joined by 'or'.",
+   "question": "Choose the sentence with a compound subject joined by 'or'.",
+   "options": [
+    "The students read maps and charts in class.",
+    "Rice and beans are served at lunch today.",
+    "A bus or a train stops at this station.",
+    "Omar walks to school and rides home later."
+   ],
+   "options_by_letter": {
+    "A": "The students read maps and charts in class.",
+    "B": "Rice and beans are served at lunch today.",
+    "C": "A bus or a train stops at this station.",
+    "D": "Omar walks to school and rides home later."
+   },
+   "correct_index": 2,
+   "correct_letter": "C",
+   "explanation": {
+    "answer": "A bus or a train stops at this station.",
+    "evidence_or_rule": "Two simple subjects, 'bus' and 'train', share the same predicate and are joined by 'or'.",
+    "distractor_note": "The first sentence joins two objects, the second joins subjects with 'and', and the last joins two verbs.",
+    "strategy": "Check what 'or' joins: it must join two subjects sharing one predicate."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u1-review-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_ref": 4,
+   "lesson_number": 4,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "He practiced every day ___ still lost the final match. Choose the word that shows contrast in the compound predicate.",
+   "question": "He practiced every day ___ still lost the final match. Choose the word that shows contrast in the compound predicate.",
+   "options": [
+    "and",
+    "but",
+    "or",
+    "so"
+   ],
+   "options_by_letter": {
+    "A": "and",
+    "B": "but",
+    "C": "or",
+    "D": "so"
+   },
+   "correct_index": 1,
+   "correct_letter": "B",
+   "explanation": {
+    "answer": "but",
+    "evidence_or_rule": "The parts of a compound predicate are connected by 'and', 'or', or 'but'. 'But' shows the contrast between practicing and still losing.",
+    "distractor_note": "'And' is tempting because it often joins verbs, but it does not show the surprising contrast here.",
+    "strategy": "Read the meaning first: addition, choice, or contrast?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u1-review-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_ref": 4,
+   "lesson_number": 4,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Choose the sentence without a compound predicate.",
+   "question": "Choose the sentence without a compound predicate.",
+   "options": [
+    "Ali and Omar kicked the ball across the field.",
+    "The cat stretched slowly and yawned in the warm sun.",
+    "The farmer planted seeds and watered the young plants.",
+    "Our team trained hard but lost the final match yesterday."
+   ],
+   "options_by_letter": {
+    "A": "Ali and Omar kicked the ball across the field.",
+    "B": "The cat stretched slowly and yawned in the warm sun.",
+    "C": "The farmer planted seeds and watered the young plants.",
+    "D": "Our team trained hard but lost the final match yesterday."
+   },
+   "correct_index": 0,
+   "correct_letter": "A",
+   "explanation": {
+    "answer": "Ali and Omar kicked the ball across the field.",
+    "evidence_or_rule": "This sentence has a compound subject, 'Ali and Omar', but only one verb, 'kicked'.",
+    "distractor_note": "The word 'and' is tempting, but here it joins two subjects, not two verbs.",
+    "strategy": "Count the verbs for one subject; two verbs are needed for a compound predicate."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u1-review-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_ref": 5,
+   "lesson_number": 5,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "Because the rain stopped. Which revision makes this a complete sentence?",
+   "question": "Because the rain stopped. Which revision makes this a complete sentence?",
+   "options": [
+    "Because the heavy rain finally stopped suddenly.",
+    "After the rain stopped outside the school.",
+    "When the rain stopped at noon today.",
+    "The rain stopped, and we played outside."
+   ],
+   "options_by_letter": {
+    "A": "Because the heavy rain finally stopped suddenly.",
+    "B": "After the rain stopped outside the school.",
+    "C": "When the rain stopped at noon today.",
+    "D": "The rain stopped, and we played outside."
+   },
+   "correct_index": 3,
+   "correct_letter": "D",
+   "explanation": {
+    "answer": "The rain stopped, and we played outside.",
+    "evidence_or_rule": "A sentence must have a subject and a predicate and express a complete thought. The last choice has two complete thoughts joined correctly.",
+    "distractor_note": "The other choices still begin with words like 'Because', 'After', or 'When' and leave the thought unfinished.",
+    "strategy": "After revising, check that the thought can stand alone."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u1-review-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_ref": 5,
+   "lesson_number": 5,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Walking through the busy market. Why is this a fragment?",
+   "question": "Walking through the busy market. Why is this a fragment?",
+   "options": [
+    "It has no capital letter at the start.",
+    "It ends with the wrong punctuation mark.",
+    "It has no subject and no predicate.",
+    "It is much too long to be a sentence."
+   ],
+   "options_by_letter": {
+    "A": "It has no capital letter at the start.",
+    "B": "It ends with the wrong punctuation mark.",
+    "C": "It has no subject and no predicate.",
+    "D": "It is much too long to be a sentence."
+   },
+   "correct_index": 2,
+   "correct_letter": "C",
+   "explanation": {
+    "answer": "It has no subject and no predicate.",
+    "evidence_or_rule": "A fragment does not have both a subject and a predicate. These words name no subject and give no complete verb.",
+    "distractor_note": "It does begin with a capital and end with a period, but punctuation alone cannot make it a sentence.",
+    "strategy": "Check for a subject, a predicate, and a complete thought."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u1-review-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_ref": 5,
+   "lesson_number": 5,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Choose the complete sentence.",
+   "question": "Choose the complete sentence.",
+   "options": [
+    "The train crossed the long bridge slowly.",
+    "The long bridge over the wide river near town.",
+    "Crossing the long bridge over the river slowly.",
+    "Over the wide river near the town at sunrise."
+   ],
+   "options_by_letter": {
+    "A": "The train crossed the long bridge slowly.",
+    "B": "The long bridge over the wide river near town.",
+    "C": "Crossing the long bridge over the river slowly.",
+    "D": "Over the wide river near the town at sunrise."
+   },
+   "correct_index": 0,
+   "correct_letter": "A",
+   "explanation": {
+    "answer": "The train crossed the long bridge slowly.",
+    "evidence_or_rule": "This group has a subject, 'train', and a predicate, 'crossed the long bridge slowly', and it expresses a complete thought.",
+    "distractor_note": "The other groups sound descriptive, but they have no subject and predicate pair.",
+    "strategy": "Do not judge by length; look for the subject and the verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u1-review-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_ref": 6,
+   "lesson_number": 6,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The engineers and workers designed and built the bridge. What kind of sentence is this?",
+   "question": "The engineers and workers designed and built the bridge. What kind of sentence is this?",
+   "options": [
+    "a compound sentence (two simple sentences joined together)",
+    "a simple sentence",
+    "a run-on sentence (two sentences written as one incorrectly)",
+    "a sentence fragment (missing a subject or a predicate)"
+   ],
+   "options_by_letter": {
+    "A": "a compound sentence (two simple sentences joined together)",
+    "B": "a simple sentence",
+    "C": "a run-on sentence (two sentences written as one incorrectly)",
+    "D": "a sentence fragment (missing a subject or a predicate)"
+   },
+   "correct_index": 1,
+   "correct_letter": "B",
+   "explanation": {
+    "answer": "a simple sentence",
+    "evidence_or_rule": "A simple sentence has one subject and one predicate, but it may have a compound subject, a compound predicate, or both, as here.",
+    "distractor_note": "The two uses of 'and' are tempting, but they join subjects and verbs, not two simple sentences.",
+    "strategy": "Count subject-predicate pairs, not the number of times 'and' appears."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u1-review-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_ref": 6,
+   "lesson_number": 6,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The library was quiet. The students read their books. Which revision joins them into a compound sentence?",
+   "question": "The library was quiet. The students read their books. Which revision joins them into a compound sentence?",
+   "options": [
+    "The library was very quiet the students read all their books.",
+    "The library was quiet, the students read their books silently.",
+    "The library was quiet, and the students read their books.",
+    "The quiet library, and the students reading their books."
+   ],
+   "options_by_letter": {
+    "A": "The library was very quiet the students read all their books.",
+    "B": "The library was quiet, the students read their books silently.",
+    "C": "The library was quiet, and the students read their books.",
+    "D": "The quiet library, and the students reading their books."
+   },
+   "correct_index": 2,
+   "correct_letter": "C",
+   "explanation": {
+    "answer": "The library was quiet, and the students read their books.",
+    "evidence_or_rule": "A compound sentence contains two simple sentences joined by a comma and a coordinating conjunction such as 'and'.",
+    "distractor_note": "Joining with no punctuation or with only a comma makes a run-on, and the last choice has no complete predicate.",
+    "strategy": "Two complete thoughts need a comma plus a joining word, or a semicolon."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u1-review-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_ref": 6,
+   "lesson_number": 6,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "The wind was strong ___ the small boat stayed near the shore. Choose the correct joining punctuation.",
+   "question": "The wind was strong ___ the small boat stayed near the shore. Choose the correct joining punctuation.",
+   "options": [
+    "a comma by itself (,)",
+    "a question mark (?)",
+    "an exclamation point (!)",
+    "a semicolon (;)"
+   ],
+   "options_by_letter": {
+    "A": "a comma by itself (,)",
+    "B": "a question mark (?)",
+    "C": "an exclamation point (!)",
+    "D": "a semicolon (;)"
+   },
+   "correct_index": 3,
+   "correct_letter": "D",
+   "explanation": {
+    "answer": "a semicolon (;)",
+    "evidence_or_rule": "A compound sentence can join two simple sentences with a semicolon. Each side here can stand alone as a sentence.",
+    "distractor_note": "A comma by itself is tempting, but two complete sentences need stronger joining punctuation or a conjunction.",
+    "strategy": "Check both sides: if each side is complete, a comma alone is not enough."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

@@ -107,6 +107,8 @@ body.focus .hbar{display:block}
 .mt-wrap .stem{font-weight:700;color:var(--navy)}
 
 /* a lesson whose content has not arrived yet: listed, never linked */
+.glesson.review{background:#f4f8f4;border-left:3px solid var(--gram)}
+.glesson.review .ln{background:var(--gram);color:#fff;font-size:.95rem;line-height:1.9rem;text-align:center}
 .glesson.soon{background:#f7f2e6;box-shadow:none;border:1px dashed #c9bda3;color:#6d6455}
 .glesson.soon .ln{background:#efe8da;color:#6d6455}
 .glesson.soon .lname{color:#5d5648;font-weight:600}

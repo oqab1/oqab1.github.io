@@ -1,0 +1,544 @@
+{
+ "items": [
+  {
+   "id": "grammar-u4r-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 22,
+   "lesson_ref": 22,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "Omar and Yusuf arrived early, so the coach gave the tickets to ___. Which pronoun completes the sentence?",
+   "options": [
+    "they",
+    "them",
+    "he",
+    "we"
+   ],
+   "correct_index": 1,
+   "correct_letter": "B",
+   "explanation": {
+    "answer": "them",
+    "evidence_or_rule": "An object pronoun is used as the object of a preposition. 'Them' follows 'to' and replaces the plural 'Omar and Yusuf'.",
+    "distractor_note": "'They' and 'we' are subject pronouns, and 'he' is singular, so none of them fit after 'to' for two people.",
+    "strategy": "Ask: after a preposition, use an object form; then check singular or plural."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u4r-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 22,
+   "lesson_ref": 22,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "We finished the project, and the teacher displayed it in the hall. Which word is an object pronoun?",
+   "options": [
+    "We",
+    "project",
+    "it",
+    "hall"
+   ],
+   "correct_index": 2,
+   "correct_letter": "C",
+   "explanation": {
+    "answer": "it",
+    "evidence_or_rule": "An object pronoun receives the action of a verb. 'It' is the object of 'displayed' and replaces 'the project'.",
+    "distractor_note": "'We' is tempting because it is also a pronoun, but it is the subject of 'finished'; 'project' and 'hall' are nouns.",
+    "strategy": "Find the pronoun that receives the action, not the one that does it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u4r-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 22,
+   "lesson_ref": 22,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which word is NOT a subject pronoun?",
+   "options": [
+    "him",
+    "I",
+    "they",
+    "he"
+   ],
+   "correct_index": 0,
+   "correct_letter": "A",
+   "explanation": {
+    "answer": "him",
+    "evidence_or_rule": "Subject pronouns include I, you, he, it, we, and they. 'Him' is an object pronoun.",
+    "distractor_note": "'He' is tempting because it looks like 'him', but 'he' is the subject form and 'him' is the object form.",
+    "strategy": "Say a short sentence: 'He runs' works as a subject; 'Him runs' does not."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u4r-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 23,
+   "lesson_ref": 23,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The students put their notebooks in the classroom lockers. What is the antecedent of 'their'?",
+   "options": [
+    "their notebooks",
+    "the classroom lockers",
+    "the lockers",
+    "the students"
+   ],
+   "correct_index": 3,
+   "correct_letter": "D",
+   "explanation": {
+    "answer": "the students",
+    "evidence_or_rule": "An antecedent is the noun or group of words a pronoun refers to. 'Their' refers back to 'the students', and both are plural.",
+    "distractor_note": "'Their notebooks' is tempting because it stands right after 'their', but the notebooks are what is owned, not the owners.",
+    "strategy": "Ask: whose notebooks? The answer names the antecedent."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u4r-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 23,
+   "lesson_ref": 23,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Each of the players brought ___ own water bottle to practice. Which pronoun completes the sentence?",
+   "options": [
+    "their",
+    "theirs",
+    "his",
+    "them"
+   ],
+   "correct_index": 2,
+   "correct_letter": "C",
+   "explanation": {
+    "answer": "his",
+    "evidence_or_rule": "A pronoun must agree in number with its antecedent. 'Each' is singular, so the singular possessive 'his' is used before the noun phrase 'own water bottle'.",
+    "distractor_note": "'Their' is tempting because 'players' is plural and nearby, but the antecedent is 'each', which is singular.",
+    "strategy": "Find the real antecedent first; do not just look at the nearest noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u4r-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 23,
+   "lesson_ref": 23,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "Khalid told Samir that he had won the race. Which revision makes it clear that Khalid won?",
+   "options": [
+    "Khalid told Samir, \"I have won the race.\"",
+    "Khalid told Samir that Samir had won the race by a wide margin.",
+    "Khalid and Samir told the coach that he had won the race.",
+    "He told Samir that he had won the race."
+   ],
+   "correct_index": 0,
+   "correct_letter": "A",
+   "explanation": {
+    "answer": "Khalid told Samir, \"I have won the race.\"",
+    "evidence_or_rule": "An antecedent must be clear. In the revision, 'I' can only refer to Khalid, the speaker, so the winner is clear.",
+    "distractor_note": "The second option is clear too, but it changes the meaning and makes Samir the winner; the others still leave 'he' unclear.",
+    "strategy": "Check every pronoun: can it point to more than one person? If yes, rewrite it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u4r-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 24,
+   "lesson_ref": 24,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses a pronoun correctly?",
+   "options": [
+    "Me and Yusuf carried the boxes upstairs today.",
+    "Yusuf and me carried the boxes upstairs.",
+    "Him and Yusuf carried the boxes upstairs.",
+    "Yusuf and I carried the boxes upstairs."
+   ],
+   "correct_index": 3,
+   "correct_letter": "D",
+   "explanation": {
+    "answer": "Yusuf and I carried the boxes upstairs.",
+    "evidence_or_rule": "Subject pronouns are used in compound subjects. 'Yusuf and I' is the compound subject of 'carried', so the subject form 'I' is correct.",
+    "distractor_note": "'Yusuf and me' sounds natural in casual speech, but 'me' is an object form and cannot be part of a subject.",
+    "strategy": "Cover the other name and test it alone: 'I carried' works; 'me carried' does not."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u4r-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 24,
+   "lesson_ref": 24,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The teacher gave Omar and ___ a new set of markers. Which pronoun completes the sentence?",
+   "options": [
+    "I",
+    "me",
+    "he",
+    "we"
+   ],
+   "correct_index": 1,
+   "correct_letter": "B",
+   "explanation": {
+    "answer": "me",
+    "evidence_or_rule": "Object pronouns are used in compound objects. 'Omar and me' is the compound object of 'gave', so the object form 'me' is correct.",
+    "distractor_note": "'I' is tempting because students are often corrected to say 'and I', but here the pronoun receives the action, so 'me' is right.",
+    "strategy": "Cover 'Omar and' and test it alone: 'The teacher gave me' works."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u4r-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 24,
+   "lesson_ref": 24,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "In formal writing, which pronoun completes this sentence? The winner of the contest was ___.",
+   "options": [
+    "him",
+    "me",
+    "them",
+    "he"
+   ],
+   "correct_index": 3,
+   "correct_letter": "D",
+   "explanation": {
+    "answer": "he",
+    "evidence_or_rule": "In formal writing and speech, a subject pronoun is used after a linking verb. 'Was' is a linking verb, so the subject form 'he' is used.",
+    "distractor_note": "'Him' is tempting because it is common in everyday speech, but formal writing uses the subject form after 'was'.",
+    "strategy": "Spot the linking verb 'was'; in formal writing, follow it with a subject pronoun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u4r-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 24,
+   "lesson_ref": 24,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which sentence does NOT use a pronoun correctly?",
+   "options": [
+    "The coach spoke to Yusuf and me about the new practice schedule.",
+    "The coach spoke to Yusuf and I after practice.",
+    "The coach spoke to him after practice.",
+    "The coach spoke to us after practice."
+   ],
+   "correct_index": 1,
+   "correct_letter": "B",
+   "explanation": {
+    "answer": "The coach spoke to Yusuf and I after practice.",
+    "evidence_or_rule": "An object pronoun is used as the object of a preposition and in compound objects. After 'to', the compound object should be 'Yusuf and me', not 'Yusuf and I'.",
+    "distractor_note": "'Yusuf and I' is tempting because it is correct in a subject, but here it follows the preposition 'to'.",
+    "strategy": "Cover the other name: 'spoke to me' works; 'spoke to I' does not."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u4r-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 25,
+   "lesson_ref": 25,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "No one else uses this notebook. I wrote my name inside the cover, so it is ___, not Omar's. Which pronoun completes the sentence?",
+   "options": [
+    "mine",
+    "yours",
+    "theirs",
+    "ours"
+   ],
+   "correct_index": 0,
+   "correct_letter": "A",
+   "explanation": {
+    "answer": "mine",
+    "evidence_or_rule": "A possessive pronoun can be used alone to show ownership. 'Mine' stands alone and shows the notebook belongs to the speaker.",
+    "distractor_note": "'Yours', 'theirs', and 'ours' are also possessive pronouns used alone, but the name inside the cover shows the notebook belongs to 'I', so only 'mine' fits the meaning.",
+    "strategy": "Check both form and meaning: the pronoun must stand alone and name the right owner."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u4r-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 25,
+   "lesson_ref": 25,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "Everyone in the class ___ ready for the quiz. Which verb completes the sentence?",
+   "options": [
+    "are",
+    "were",
+    "is",
+    "have been"
+   ],
+   "correct_index": 2,
+   "correct_letter": "C",
+   "explanation": {
+    "answer": "is",
+    "evidence_or_rule": "Some indefinite pronouns are singular. 'Everyone' is a singular indefinite pronoun, so it takes the singular verb 'is'.",
+    "distractor_note": "'Are' is tempting because a class has many students, but the subject is 'everyone', which is singular.",
+    "strategy": "Treat 'everyone' as 'every one person' and choose a singular verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u4r-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 25,
+   "lesson_ref": 25,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Several of the students finished the puzzle early. Which word is an indefinite pronoun?",
+   "options": [
+    "Several",
+    "students",
+    "finished",
+    "early"
+   ],
+   "correct_index": 0,
+   "correct_letter": "A",
+   "explanation": {
+    "answer": "Several",
+    "evidence_or_rule": "An indefinite pronoun does not refer to a particular person, place, or thing. 'Several' is a plural indefinite pronoun.",
+    "distractor_note": "'Students' is tempting because 'several' refers to students, but 'students' is a noun, not a pronoun.",
+    "strategy": "Look for a word that stands in for people in general, without naming anyone in particular."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u4r-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 25,
+   "lesson_ref": 25,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses a possessive pronoun correctly?",
+   "options": [
+    "The small robot lost it's front wheel during the race.",
+    "Its a difficult puzzle for the whole class to solve.",
+    "The team celebrated it's first win of the season.",
+    "The robot turned its head toward the light."
+   ],
+   "correct_index": 3,
+   "correct_letter": "D",
+   "explanation": {
+    "answer": "The robot turned its head toward the light.",
+    "evidence_or_rule": "Possessive pronouns never take an apostrophe. 'Its' shows possession, while 'it's' means 'it is'.",
+    "distractor_note": "\"It's\" is tempting because possessive nouns take apostrophes, but possessive pronouns do not.",
+    "strategy": "Expand it: if 'it is' does not make sense, use 'its' with no apostrophe."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u4r-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 26,
+   "lesson_ref": 26,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Yusuf taught ___ to juggle by practicing every day. Which pronoun completes the sentence?",
+   "options": [
+    "themselves",
+    "himself",
+    "yourselves",
+    "myself"
+   ],
+   "correct_index": 1,
+   "correct_letter": "B",
+   "explanation": {
+    "answer": "himself",
+    "evidence_or_rule": "A reflexive pronoun refers back to the subject and shows the same person is involved. Yusuf taught Yusuf, so the singular reflexive 'himself' is correct.",
+    "distractor_note": "'Themselves' and 'yourselves' are tempting because they end in '-selves', but they are plural; 'myself' points to the speaker, not Yusuf.",
+    "strategy": "Match the reflexive pronoun to the subject in person and number."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u4r-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 26,
+   "lesson_ref": 26,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The coach himself checked every player's shoes before the game. Which word is an intensive pronoun?",
+   "options": [
+    "coach",
+    "players",
+    "himself",
+    "checked"
+   ],
+   "correct_index": 2,
+   "correct_letter": "C",
+   "explanation": {
+    "answer": "himself",
+    "evidence_or_rule": "An intensive pronoun adds emphasis to a noun or pronoun that has already been named. 'Himself' emphasizes 'the coach' and can be removed without changing the basic meaning.",
+    "distractor_note": "'Himself' can look reflexive, but the coach is not checking himself; he is checking the shoes, so it only adds emphasis.",
+    "strategy": "Try removing the word: if the sentence still makes sense, it is intensive."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u4r-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 26,
+   "lesson_ref": 26,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "Omar and myself finished the project. Which revision uses a pronoun correctly?",
+   "options": [
+    "Omar and myself finished the project together.",
+    "Myself and Omar finished the project together in class.",
+    "Omar finished the project with myself.",
+    "Omar and I finished the project."
+   ],
+   "correct_index": 3,
+   "correct_letter": "D",
+   "explanation": {
+    "answer": "Omar and I finished the project.",
+    "evidence_or_rule": "A reflexive pronoun must refer back to a noun or pronoun already named. There is no 'I' in the sentence for 'myself' to refer to, and the compound subject needs the subject pronoun 'I'.",
+    "distractor_note": "'Myself' is tempting because it sounds formal, but it cannot stand in for 'I' as a subject.",
+    "strategy": "Use 'myself' only when 'I' is already in the sentence; otherwise use 'I' or 'me'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u4r-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "lesson_ref": 27,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which question uses an interrogative pronoun correctly?",
+   "options": [
+    "Who wrote this report about the desert?",
+    "Whom wrote this report about the desert?",
+    "Whose wrote this report about the desert?",
+    "Which wrote this report about the desert animals?"
+   ],
+   "correct_index": 0,
+   "correct_letter": "A",
+   "explanation": {
+    "answer": "Who wrote this report about the desert?",
+    "evidence_or_rule": "An interrogative pronoun introduces a question. 'Who' refers to a person and is the subject of 'wrote'.",
+    "distractor_note": "'Whom' is tempting because it also refers to people, but 'whom' is an object form and cannot be the subject.",
+    "strategy": "Answer the question: 'He wrote it' uses a subject form, so choose 'who'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u4r-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "lesson_ref": 27,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which question does NOT use an interrogative pronoun correctly?",
+   "options": [
+    "Whose jacket is this?",
+    "Which of these maps is the newest?",
+    "Whom is leading the team today?",
+    "What did you learn during the science lesson today?"
+   ],
+   "correct_index": 2,
+   "correct_letter": "C",
+   "explanation": {
+    "answer": "Whom is leading the team today?",
+    "evidence_or_rule": "'Who' is used as a subject and 'whom' as an object. The blank is the subject of 'is leading', so 'who' is needed, not 'whom'.",
+    "distractor_note": "'Whom' is tempting because it sounds formal, but formality does not change its job in the sentence.",
+    "strategy": "Answer it: 'He is leading' needs a subject form, so use 'who', not 'whom'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u4r-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "lesson_ref": 27,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "Who did you give the keys to? Which revision is correct in formal writing?",
+   "options": [
+    "Who did you give the keys to yesterday?",
+    "To whom did you give the keys?",
+    "Whose did you give the keys to?",
+    "Who's did you give the keys to yesterday?"
+   ],
+   "correct_index": 1,
+   "correct_letter": "B",
+   "explanation": {
+    "answer": "To whom did you give the keys?",
+    "evidence_or_rule": "'Whom' refers to a person and is used as an object, including after a preposition. In formal writing, 'to whom' is the correct form.",
+    "distractor_note": "'Whose' shows possession and 'who's' means 'who is', so neither can follow 'to' here; the first option keeps the informal form.",
+    "strategy": "After a preposition like 'to', use the object form 'whom' for a person."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

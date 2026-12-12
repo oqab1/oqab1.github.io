@@ -1,0 +1,42 @@
+{
+ "id": "grammar-unit4-review",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 4",
+ "lesson_number": null,
+ "type": "review",
+ "title": "Unit 4 Review: Pronouns",
+ "book_pages": "103-113",
+ "covers_lessons": [
+  22,
+  23,
+  24,
+  25,
+  26,
+  27
+ ],
+ "estimated_minutes": 10,
+ "goal_en": "I can use personal, possessive, indefinite, reflexive, intensive, and interrogative pronouns correctly and keep pronouns clear and in agreement with their antecedents.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can use personal, possessive, indefinite, reflexive, intensive, and interrogative pronouns correctly and keep pronouns clear and in agreement with their antecedents."
+  },
+  {
+   "type": "rule",
+   "title": "Review checklist",
+   "text": "Before you answer, ask: What job does the pronoun do in the sentence? Who or what does it refer to? Does it agree in number? Is its meaning clear?",
+   "steps": [
+    "Subject pronouns do the action; object pronouns receive it or follow a preposition.",
+    "A pronoun must agree with a clear antecedent.",
+    "Possessive pronouns show ownership and never take an apostrophe; some indefinite pronouns are singular and some are plural.",
+    "Reflexive pronouns refer back to the subject; intensive pronouns only add emphasis.",
+    "Who is a subject, whom is an object, whose shows possession, and which or what asks about things."
+   ],
+   "hint": "Name the pronoun's job and its antecedent before you look at the options."
+  }
+ ],
+ "book_page": null
+}

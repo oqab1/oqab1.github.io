@@ -16,7 +16,8 @@
      "name": "Kinds of Sentences: Declarative and Interrogative",
      "short": "Lesson 1",
      "book_page": 47,
-     "ready": true
+     "ready": true,
+     "unit": "G1"
     },
     {
      "id": "grammar-lesson-02",
@@ -24,7 +25,8 @@
      "name": "Kinds of Sentences: Exclamatory and Imperative",
      "short": "Lesson 2",
      "book_page": 49,
-     "ready": true
+     "ready": true,
+     "unit": "G1"
     },
     {
      "id": "grammar-lesson-03",
@@ -32,7 +34,8 @@
      "name": "Subjects and Predicates",
      "short": "Lesson 3",
      "book_page": 51,
-     "ready": true
+     "ready": true,
+     "unit": "G1"
     },
     {
      "id": "grammar-lesson-04",
@@ -40,7 +43,8 @@
      "name": "Compound Subjects and Predicates",
      "short": "Lesson 4",
      "book_page": 53,
-     "ready": true
+     "ready": true,
+     "unit": "G1"
     },
     {
      "id": "grammar-lesson-05",
@@ -48,7 +52,8 @@
      "name": "Sentence Fragments",
      "short": "Lesson 5",
      "book_page": 55,
-     "ready": true
+     "ready": true,
+     "unit": "G1"
     },
     {
      "id": "grammar-lesson-06",
@@ -56,16 +61,19 @@
      "name": "Simple and Compound Sentences",
      "short": "Lesson 6",
      "book_page": 57,
-     "ready": true
+     "ready": true,
+     "unit": "G1"
     },
     {
-     "id": "grammar-review-1",
+     "id": "grammar-unit1-review",
      "n": null,
      "name": "Unit 1 Review",
      "short": "Unit 1 Review",
      "book_page": 59,
-     "ready": false,
-     "review": true
+     "ready": true,
+     "review": true,
+     "unit": "G1",
+     "unit_n": 1
     }
    ]
   },
@@ -81,7 +89,8 @@
      "name": "Nouns: Proper and Common",
      "short": "Lesson 7",
      "book_page": 61,
-     "ready": true
+     "ready": true,
+     "unit": "G2"
     },
     {
      "id": "grammar-lesson-08",
@@ -89,7 +98,8 @@
      "name": "Nouns: Concrete, Abstract, and Collective",
      "short": "Lesson 8",
      "book_page": 63,
-     "ready": true
+     "ready": true,
+     "unit": "G2"
     },
     {
      "id": "grammar-lesson-09",
@@ -97,7 +107,8 @@
      "name": "Nouns: Compound and Possessive",
      "short": "Lesson 9",
      "book_page": 65,
-     "ready": true
+     "ready": true,
+     "unit": "G2"
     },
     {
      "id": "grammar-lesson-10",
@@ -105,7 +116,8 @@
      "name": "Nouns: Distinguishing Plurals, Possessives, and Contractions",
      "short": "Lesson 10",
      "book_page": 67,
-     "ready": true
+     "ready": true,
+     "unit": "G2"
     },
     {
      "id": "grammar-lesson-11",
@@ -113,16 +125,19 @@
      "name": "Appositives",
      "short": "Lesson 11",
      "book_page": 69,
-     "ready": true
+     "ready": true,
+     "unit": "G2"
     },
     {
-     "id": "grammar-review-2",
+     "id": "grammar-unit2-review",
      "n": null,
      "name": "Unit 2 Review",
      "short": "Unit 2 Review",
      "book_page": 71,
-     "ready": false,
-     "review": true
+     "ready": true,
+     "review": true,
+     "unit": "G2",
+     "unit_n": 2
     }
    ]
   },
@@ -138,7 +153,8 @@
      "name": "Action Verbs",
      "short": "Lesson 12",
      "book_page": 73,
-     "ready": true
+     "ready": true,
+     "unit": "G3"
     },
     {
      "id": "grammar-lesson-13",
@@ -146,7 +162,8 @@
      "name": "Verbs: Transitive and Intransitive",
      "short": "Lesson 13",
      "book_page": 75,
-     "ready": true
+     "ready": true,
+     "unit": "G3"
     },
     {
      "id": "grammar-lesson-14",
@@ -154,7 +171,8 @@
      "name": "Verbs with Indirect Objects",
      "short": "Lesson 14",
      "book_page": 77,
-     "ready": true
+     "ready": true,
+     "unit": "G3"
     },
     {
      "id": "grammar-lesson-15",
@@ -162,7 +180,8 @@
      "name": "Linking Verbs and Predicate Words",
      "short": "Lesson 15",
      "book_page": 79,
-     "ready": true
+     "ready": true,
+     "unit": "G3"
     },
     {
      "id": "grammar-lesson-16",
@@ -170,7 +189,8 @@
      "name": "Verb Tenses: Present, Past, and Future",
      "short": "Lesson 16",
      "book_page": 83,
-     "ready": true
+     "ready": true,
+     "unit": "G3"
     },
     {
      "id": "grammar-lesson-17",
@@ -178,7 +198,8 @@
      "name": "Main Verbs and Helping Verbs",
      "short": "Lesson 17",
      "book_page": 87,
-     "ready": true
+     "ready": true,
+     "unit": "G3"
     },
     {
      "id": "grammar-lesson-18",
@@ -186,7 +207,8 @@
      "name": "Progressive Forms: Present and Past",
      "short": "Lesson 18",
      "book_page": 91,
-     "ready": true
+     "ready": true,
+     "unit": "G3"
     },
     {
      "id": "grammar-lesson-19",
@@ -194,7 +216,8 @@
      "name": "Perfect Tenses: Present and Past",
      "short": "Lesson 19",
      "book_page": 93,
-     "ready": true
+     "ready": true,
+     "unit": "G3"
     },
     {
      "id": "grammar-lesson-20",
@@ -202,7 +225,8 @@
      "name": "Irregular Verbs I",
      "short": "Lesson 20",
      "book_page": 95,
-     "ready": true
+     "ready": true,
+     "unit": "G3"
     },
     {
      "id": "grammar-lesson-21",
@@ -210,16 +234,19 @@
      "name": "Irregular Verbs II",
      "short": "Lesson 21",
      "book_page": 97,
-     "ready": true
+     "ready": true,
+     "unit": "G3"
     },
     {
-     "id": "grammar-review-3",
+     "id": "grammar-unit3-review",
      "n": null,
      "name": "Unit 3 Review",
      "short": "Unit 3 Review",
      "book_page": 101,
-     "ready": false,
-     "review": true
+     "ready": true,
+     "review": true,
+     "unit": "G3",
+     "unit_n": 3
     }
    ]
   },
@@ -235,7 +262,8 @@
      "name": "Pronouns: Personal",
      "short": "Lesson 22",
      "book_page": 103,
-     "ready": true
+     "ready": true,
+     "unit": "G4"
     },
     {
      "id": "grammar-lesson-23",
@@ -243,7 +271,8 @@
      "name": "Pronouns and Antecedents",
      "short": "Lesson 23",
      "book_page": 105,
-     "ready": true
+     "ready": true,
+     "unit": "G4"
     },
     {
      "id": "grammar-lesson-24",
@@ -251,7 +280,8 @@
      "name": "Using Pronouns Correctly",
      "short": "Lesson 24",
      "book_page": 107,
-     "ready": true
+     "ready": true,
+     "unit": "G4"
     },
     {
      "id": "grammar-lesson-25",
@@ -259,7 +289,8 @@
      "name": "Pronouns: Possessive and Indefinite",
      "short": "Lesson 25",
      "book_page": 109,
-     "ready": true
+     "ready": true,
+     "unit": "G4"
     },
     {
      "id": "grammar-lesson-26",
@@ -267,7 +298,8 @@
      "name": "Pronouns: Reflexive and Intensive",
      "short": "Lesson 26",
      "book_page": 111,
-     "ready": true
+     "ready": true,
+     "unit": "G4"
     },
     {
      "id": "grammar-lesson-27",
@@ -275,16 +307,19 @@
      "name": "Pronouns: Interrogative",
      "short": "Lesson 27",
      "book_page": 113,
-     "ready": true
+     "ready": true,
+     "unit": "G4"
     },
     {
-     "id": "grammar-review-4",
+     "id": "grammar-unit4-review",
      "n": null,
      "name": "Unit 4 Review",
      "short": "Unit 4 Review",
      "book_page": 115,
-     "ready": false,
-     "review": true
+     "ready": true,
+     "review": true,
+     "unit": "G4",
+     "unit_n": 4
     }
    ]
   },
@@ -300,7 +335,8 @@
      "name": "Adjectives",
      "short": "Lesson 28",
      "book_page": 117,
-     "ready": true
+     "ready": true,
+     "unit": "G5"
     },
     {
      "id": "grammar-lesson-29",
@@ -308,7 +344,8 @@
      "name": "Articles and Proper Adjectives",
      "short": "Lesson 29",
      "book_page": 119,
-     "ready": true
+     "ready": true,
+     "unit": "G5"
     },
     {
      "id": "grammar-lesson-30",
@@ -316,7 +353,8 @@
      "name": "Comparative and Superlative Adjectives",
      "short": "Lesson 30",
      "book_page": 121,
-     "ready": true
+     "ready": true,
+     "unit": "G5"
     },
     {
      "id": "grammar-lesson-31",
@@ -324,7 +362,8 @@
      "name": "More Comparative and Superlative Adjectives",
      "short": "Lesson 31",
      "book_page": 123,
-     "ready": true
+     "ready": true,
+     "unit": "G5"
     },
     {
      "id": "grammar-lesson-32",
@@ -332,7 +371,8 @@
      "name": "Demonstratives",
      "short": "Lesson 32",
      "book_page": 125,
-     "ready": true
+     "ready": true,
+     "unit": "G5"
     },
     {
      "id": "grammar-lesson-33",
@@ -340,7 +380,8 @@
      "name": "Adverbs",
      "short": "Lesson 33",
      "book_page": 127,
-     "ready": true
+     "ready": true,
+     "unit": "G5"
     },
     {
      "id": "grammar-lesson-34",
@@ -348,7 +389,8 @@
      "name": "Intensifiers",
      "short": "Lesson 34",
      "book_page": 129,
-     "ready": true
+     "ready": true,
+     "unit": "G5"
     },
     {
      "id": "grammar-lesson-35",
@@ -356,7 +398,8 @@
      "name": "Adverbs: Comparative and Superlative",
      "short": "Lesson 35",
      "book_page": 131,
-     "ready": true
+     "ready": true,
+     "unit": "G5"
     },
     {
      "id": "grammar-lesson-36",
@@ -364,7 +407,8 @@
      "name": "Using Adverbs and Adjectives",
      "short": "Lesson 36",
      "book_page": 133,
-     "ready": true
+     "ready": true,
+     "unit": "G5"
     },
     {
      "id": "grammar-lesson-37",
@@ -372,16 +416,19 @@
      "name": "Avoiding Double Negatives",
      "short": "Lesson 37",
      "book_page": 135,
-     "ready": true
+     "ready": true,
+     "unit": "G5"
     },
     {
-     "id": "grammar-review-5",
+     "id": "grammar-unit5-review",
      "n": null,
      "name": "Unit 5 Review",
      "short": "Unit 5 Review",
      "book_page": 137,
-     "ready": false,
-     "review": true
+     "ready": true,
+     "review": true,
+     "unit": "G5",
+     "unit_n": 5
     }
    ]
   },
