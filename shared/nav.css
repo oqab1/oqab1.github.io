@@ -243,3 +243,16 @@ html.dark .oqfoot-credit,html.dark .oqfoot-ver{color:#f6f2ea;opacity:1}
 nav.oqnav{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important}
 nav.oqnav > ul{width:100%!important;flex:1 1 auto!important;overflow-y:auto!important;margin:0!important}
 nav.oqnav > ul > li{width:100%!important;flex:0 0 auto!important}
+
+/* Bigger marks, his sheet: header 56, footer 96. The header mark is centred on the
+   existing band so the band does not grow; the footer mark sits at its 96px size. */
+header.oq-has-brand .oqbrand{top:-2px!important}
+header.oq-has-brand .oqbrand-mark,.oqbrand-bar .oqbrand-mark{width:56px!important;height:56px!important}
+.oqfoot-mark{width:96px!important;height:96px!important}
+.oqfoot-brand{gap:.7rem}
+.oqfoot-word{font-size:1.35rem}
+/* drawer header: larger emblem and name, close button and panel width unchanged */
+.oqnav-head{display:flex!important;align-items:center!important;gap:.6rem!important}
+.oqnav-head .oqnav-mark{width:44px!important;height:44px!important;flex:none!important;display:block!important}
+.oqnav-head .t{font-size:1.18rem!important;line-height:1.2!important}
+.oqnav-head .t .s{font-size:.9rem!important;display:block!important}
