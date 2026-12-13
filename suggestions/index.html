@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>اقتراحات | Suggestions</title>
+<title>Suggestions | اقتراحات</title>
 <meta name="description" content="أرسل اقتراحًا لمستر أحمد عُقاب عن الموقع أو الدروس.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,8 +15,9 @@
 body{margin:0;font-family:'Cairo','Bree Serif',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.8}
 html[lang='en'] body{font-family:'Bree Serif',Georgia,serif;line-height:1.65}
 .top{background:var(--navy);color:#fff;padding:.7rem .9rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
-.top a.home{color:#cfe0f7;text-decoration:none;font-size:.95rem;border:1px solid rgba(255,255,255,.3);border-radius:2rem;padding:.25rem .7rem}
+.top a.home{color:#cfe0f7;text-decoration:none;font-size:.95rem;display:inline-flex;align-items:center;min-height:44px;border:1px solid rgba(255,255,255,.3);border-radius:2rem;padding:.25rem .7rem}
 .langtoggle{display:flex;gap:.35rem;margin-inline-start:auto}
+.langtoggle button{min-height:44px}
 .langtoggle button{font:inherit;font-size:.85rem;font-weight:600;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.32);
   color:#dfe7f4;border-radius:2rem;padding:.25rem .8rem;cursor:pointer}
 .langtoggle button[aria-pressed='true']{background:#ffd84d;border-color:#ffd84d;color:#0b2545}
@@ -49,6 +50,12 @@ footer{max-width:640px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);f
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/logo/apple-touch-icon-180.png">
 <link rel="manifest" href="/assets/logo/site.webmanifest">
 <!-- /oq:icons -->
+<style id="oq-tap-targets">
+/* tap targets: language switches and the tool row are at least 44px on a phone */
+.langswitch button,.langbtn{min-height:44px}
+.tool{min-height:44px}
+.tool.icon-only{min-width:44px}
+</style>
 </head>
 <body>
 <header class="top">
