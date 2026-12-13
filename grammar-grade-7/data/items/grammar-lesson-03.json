@@ -15,6 +15,12 @@
     "the mouse"
    ],
    "correct_index": 0,
+   "option_notes": [
+    "Yes: the sentence is about the cat, which is the simple subject.",
+    "Small describes the cat, so it is a modifier.",
+    "Chased is the verb, so it is the simple predicate.",
+    "The mouse is what was chased, so it belongs to the predicate."
+   ],
    "explanation": {
     "answer": "cat",
     "evidence_or_rule": "The simple subject is the main noun in the complete subject. The sentence is about the cat.",
@@ -40,6 +46,12 @@
     "We watched the river from the top of the hill."
    ],
    "correct_index": 2,
+   "option_notes": [
+    "River is the object of crossed here.",
+    "River is the object of the preposition across.",
+    "Yes: the sentence is about the river, and flows is its verb.",
+    "River is the object of watched."
+   ],
    "explanation": {
     "answer": "The wide river flows to the sea.",
     "evidence_or_rule": "The subject tells what the sentence is about; here the sentence is about the river.",
@@ -65,6 +77,12 @@
     "dog"
    ],
    "correct_index": 3,
+   "option_notes": [
+    "Barking loudly cannot be the subject.",
+    "Near the gate is a prepositional phrase.",
+    "Very loudly is an adverb phrase.",
+    "Yes: dog is the noun the sentence is about."
+   ],
    "explanation": {
     "answer": "dog",
     "evidence_or_rule": "The simple subject is usually a noun or pronoun; 'dog' tells what the sentence is about.",
@@ -90,6 +108,12 @@
     "understands"
    ],
    "correct_index": 1,
+   "option_notes": [
+    "Whispers is a verb, so it can be a predicate.",
+    "Yes: quickly is an adverb, so it cannot be the predicate.",
+    "Remembers is a verb, so it can be a predicate.",
+    "Understands is a verb, so it can be a predicate."
+   ],
    "explanation": {
     "answer": "quickly",
     "evidence_or_rule": "The simple predicate is always a verb. 'Quickly' describes how an action is done, so it is not a verb.",
@@ -115,6 +139,12 @@
     "Reading a book, the student sat quietly."
    ],
    "correct_index": 1,
+   "option_notes": [
+    "This changes the subject to student.",
+    "Yes: the subject stays boy and the predicate becomes writes a story.",
+    "This keeps the same action in the passive voice.",
+    "This changes the subject to student as well."
+   ],
    "explanation": {
     "answer": "The boy writes a story.",
     "evidence_or_rule": "The simple subject stays 'boy', while the predicate changes from 'reads a book' to 'writes a story'.",
@@ -140,6 +170,12 @@
     "The fastest runner"
    ],
    "correct_index": 3,
+   "option_notes": [
+    "Won the race belongs to the predicate.",
+    "Yesterday morning tells when.",
+    "The race yesterday is not the doer of won.",
+    "Yes: the fastest runner is the complete subject."
+   ],
    "explanation": {
     "answer": "The fastest runner",
     "evidence_or_rule": "The complete subject is the simple subject with its modifiers: 'The fastest runner'.",
@@ -165,6 +201,12 @@
     "every Friday"
    ],
    "correct_index": 0,
+   "option_notes": [
+    "Yes: plays is the verb, the simple predicate.",
+    "Brother is the simple subject.",
+    "Soccer is the object of plays.",
+    "Every Friday tells when."
+   ],
    "explanation": {
     "answer": "plays",
     "evidence_or_rule": "The simple predicate is the verb; 'plays' tells what the brother does.",
@@ -190,6 +232,12 @@
     "The man told us a story about the old town."
    ],
    "correct_index": 2,
+   "option_notes": [
+    "The old man is the object of helped here.",
+    "The complete subject is only the man.",
+    "Yes: the old man is the complete subject before walked.",
+    "The complete subject is only the man here."
+   ],
    "explanation": {
     "answer": "The old man walked slowly.",
     "evidence_or_rule": "The complete subject is the simple subject with its modifiers, and it comes before the verb 'walked'.",
@@ -215,6 +263,12 @@
     "in the classroom"
    ],
    "correct_index": 2,
+   "option_notes": [
+    "The lesson is the object of the verb.",
+    "Very clearly tells how the teacher did it.",
+    "Yes: explained is the verb, so it is the simple predicate.",
+    "In the classroom is a prepositional phrase."
+   ],
    "explanation": {
     "answer": "explained",
     "evidence_or_rule": "The simple predicate is always a verb; 'explained' tells what the teacher did.",
@@ -240,6 +294,12 @@
     "the red car"
    ],
    "correct_index": 0,
+   "option_notes": [
+    "Yes: runs very fast is a predicate, not a subject.",
+    "The tall boy can name who the sentence is about.",
+    "My best friend can be a complete subject.",
+    "The red car can be a complete subject."
+   ],
    "explanation": {
     "answer": "runs very fast",
     "evidence_or_rule": "A complete subject names whom or what the sentence is about; 'runs very fast' is a predicate.",
@@ -265,6 +325,12 @@
     "In winter, birds fly south every year."
    ],
    "correct_index": 1,
+   "option_notes": [
+    "This adds a modifier to the predicate, not the subject.",
+    "Yes: small modifies birds, so the complete subject grows.",
+    "This modifies the predicate.",
+    "This moves a phrase but leaves the subject alone."
+   ],
    "explanation": {
     "answer": "Small birds fly south in winter.",
     "evidence_or_rule": "Adding 'small' modifies the subject, so the complete subject becomes 'Small birds'.",
@@ -290,6 +356,12 @@
     "noise"
    ],
    "correct_index": 3,
+   "option_notes": [
+    "Thunder sits inside the phrase of the thunder.",
+    "Scared is the verb.",
+    "Boys is the object of scared.",
+    "Yes: noise is the main noun of the complete subject."
+   ],
    "explanation": {
     "answer": "noise",
     "evidence_or_rule": "The simple subject is the main noun in the complete subject, 'The noise of the thunder'.",
@@ -315,6 +387,12 @@
     "The library near our school"
    ],
    "correct_index": 3,
+   "option_notes": [
+    "Opens early is the predicate.",
+    "Library is only the simple subject.",
+    "This mixes the phrase with the verb.",
+    "Yes: the library near our school is the whole complete subject."
+   ],
    "explanation": {
     "answer": "The library near our school",
     "evidence_or_rule": "The complete subject is the simple subject 'library' with all its modifiers.",
@@ -340,6 +418,12 @@
     "Hot soup is served at lunch every day."
    ],
    "correct_index": 1,
+   "option_notes": [
+    "Smells is the simple predicate in that sentence.",
+    "Yes: is is the whole simple predicate here.",
+    "Tasted is the simple predicate there.",
+    "The simple predicate there is is served."
+   ],
    "explanation": {
     "answer": "The soup is hot.",
     "evidence_or_rule": "The simple predicate is the verb; here 'is' tells what the soup is like.",
@@ -365,6 +449,12 @@
     "Very happy"
    ],
    "correct_index": 2,
+   "option_notes": [
+    "Are playing soccer is a predicate.",
+    "In the park is a prepositional phrase.",
+    "Yes: Ali and Omar are the complete subject.",
+    "Very happy describes someone but names no subject."
+   ],
    "explanation": {
     "answer": "Ali and Omar",
     "evidence_or_rule": "The complete subject tells whom the sentence is about: 'Ali and Omar'.",
@@ -390,6 +480,12 @@
     "sun, in 'The sun rose early.'"
    ],
    "correct_index": 0,
+   "option_notes": [
+    "Yes: ball is the object of kicked, so it is not the subject.",
+    "Boy is the simple subject of that sentence.",
+    "Cat is the simple subject of that sentence.",
+    "Sun is the simple subject of that sentence."
+   ],
    "explanation": {
     "answer": "ball, in 'The boy kicked the ball.'",
     "evidence_or_rule": "In that sentence the sentence is about the boy, so 'boy' is the simple subject and 'ball' is in the predicate.",
@@ -415,6 +511,12 @@
     "The wind was blowing very hard."
    ],
    "correct_index": 0,
+   "option_notes": [
+    "Yes: blew stays and the subject becomes storm.",
+    "This keeps the wind and changes the predicate.",
+    "This is not a correct sentence.",
+    "This changes the predicate to was blowing."
+   ],
    "explanation": {
     "answer": "The storm blew hard.",
     "evidence_or_rule": "The simple predicate stays 'blew', while the subject changes from 'wind' to 'storm'.",
@@ -440,6 +542,12 @@
     "chirped in the nest"
    ],
    "correct_index": 3,
+   "option_notes": [
+    "This repeats the subject instead of the predicate.",
+    "In the nest is only a phrase.",
+    "This includes the subject as well.",
+    "Yes: chirped in the nest is the complete predicate."
+   ],
    "explanation": {
     "answer": "chirped in the nest",
     "evidence_or_rule": "The complete predicate is the verb with its modifiers: 'chirped in the nest'.",
@@ -465,6 +573,12 @@
     "his brother"
    ],
    "correct_index": 1,
+   "option_notes": [
+    "Runs is the verb.",
+    "Yes: he is the pronoun that acts as subject.",
+    "Faster is an adverb.",
+    "His brother is part of the comparison."
+   ],
    "explanation": {
     "answer": "He",
     "evidence_or_rule": "The simple subject is usually a noun or a pronoun; here the pronoun 'he' is the subject.",
@@ -490,11 +604,327 @@
     "Water fills the lake in winter."
    ],
    "correct_index": 2,
+   "option_notes": [
+    "This tells what the water does.",
+    "This tells what the boys do.",
+    "Yes: is cold tells what the water is like.",
+    "This tells what water does in winter."
+   ],
    "explanation": {
     "answer": "The water is cold.",
     "evidence_or_rule": "A predicate can tell what the subject is or is like; 'is cold' tells what the water is like.",
     "distractor_note": "The other predicates tell what the subject does.",
     "strategy": "Split each sentence into who or what it is about, and what is said about it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l03-021",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The students in the front row answered every question. What is the simple subject?",
+   "options": [
+    "students",
+    "row",
+    "The students",
+    "question"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: students is the noun the sentence is about.",
+    "Row sits inside the phrase that describes the students, so it is not the main noun.",
+    "This is the complete subject, not the simple one.",
+    "Question is the object of the verb, not part of the subject."
+   ],
+   "explanation": {
+    "answer": "students",
+    "evidence_or_rule": "The complete subject is 'The students in the front row'. The main noun in it is students, so that is the simple subject.",
+    "distractor_note": "\"row\": Row sits inside the phrase that describes the students, so it is not the main noun. \"The students\": This is the complete subject, not the simple one. \"question\": Question is the object of the verb, not part of the subject.",
+    "strategy": "Find the whole subject first, then pick the noun inside it that names whom the sentence is about."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l03-022",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The choir sang beautifully at the concert. What is the simple predicate?",
+   "options": [
+    "beautifully",
+    "at the concert",
+    "The choir",
+    "sang"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "This tells how the choir sang, so it is an adverb.",
+    "This tells where, so it is a phrase inside the predicate.",
+    "This is the subject, not the predicate.",
+    "Yes: sang is the verb."
+   ],
+   "explanation": {
+    "answer": "sang",
+    "evidence_or_rule": "The complete predicate is 'sang beautifully at the concert'. The verb in it is sang, so that is the simple predicate.",
+    "distractor_note": "\"beautifully\": This tells how the choir sang, so it is an adverb. \"at the concert\": This tells where, so it is a phrase inside the predicate. \"The choir\": This is the subject, not the predicate.",
+    "strategy": "Find the verb that tells what the subject did."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l03-023",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence has a one-word complete subject and a one-word complete predicate?",
+   "options": [
+    "The birds sing in the morning.",
+    "Small birds sing loudly.",
+    "Birds sing.",
+    "Birds sing every morning."
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "The subject has two words and the predicate has four.",
+    "The subject has two words.",
+    "Yes: Birds and sing, one word each.",
+    "The predicate has two words."
+   ],
+   "explanation": {
+    "answer": "Birds sing.",
+    "evidence_or_rule": "In 'Birds sing.' the complete subject is Birds and the complete predicate is sing, one word each.",
+    "distractor_note": "\"The birds sing in the morning.\": The subject has two words and the predicate has four. \"Small birds sing loudly.\": The subject has two words. \"Birds sing every morning.\": The predicate has two words.",
+    "strategy": "Count the words on each side of the verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l03-024",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The tall boy kicked the ball hard. Which revision changes the simple subject?",
+   "options": [
+    "The tall boy kicked the ball very hard.",
+    "The tall girl kicked the ball hard.",
+    "The tall boy threw the ball hard.",
+    "Hard, the tall boy kicked the ball."
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "The simple subject is still boy; only the adverb changed.",
+    "Yes: girl replaces boy as the simple subject.",
+    "The simple subject is still boy; only the verb changed.",
+    "The simple subject is still boy; only the word order changed."
+   ],
+   "explanation": {
+    "answer": "The tall girl kicked the ball hard.",
+    "evidence_or_rule": "The simple subject of the original sentence is boy. Only the choice with girl changes that word.",
+    "distractor_note": "\"The tall boy kicked the ball very hard.\": The simple subject is still boy; only the adverb changed. \"The tall boy threw the ball hard.\": The simple subject is still boy; only the verb changed. \"Hard, the tall boy kicked the ball.\": The simple subject is still boy; only the word order changed.",
+    "strategy": "Find the simple subject in the original, then check that same word in each choice."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l03-025",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The old train moved slowly through the tunnel. What is the simple predicate?",
+   "options": [
+    "moved",
+    "slowly",
+    "tunnel",
+    "old train"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: moved is the verb.",
+    "This tells how the train moved.",
+    "This is the object of the preposition through.",
+    "This belongs to the complete subject."
+   ],
+   "explanation": {
+    "answer": "moved",
+    "evidence_or_rule": "The complete predicate is 'moved slowly through the tunnel'. Its verb is moved.",
+    "distractor_note": "\"slowly\": This tells how the train moved. \"tunnel\": This is the object of the preposition through. \"old train\": This belongs to the complete subject.",
+    "strategy": "Ask what the train did: moved."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l03-026",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Which group of words can be the complete predicate of 'The children ___'?",
+   "options": [
+    "in the park near the wide river",
+    "the children in the park",
+    "played happily in the park",
+    "very happily in the park"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "This has no verb, only places.",
+    "This repeats the subject and has no verb.",
+    "Yes: it has the verb played.",
+    "This has no verb, only adverbs and a place."
+   ],
+   "explanation": {
+    "answer": "played happily in the park",
+    "evidence_or_rule": "A complete predicate must contain the verb. 'Played happily in the park' has the verb played plus the words that go with it.",
+    "distractor_note": "\"in the park near the wide river\": This has no verb, only places. \"the children in the park\": This repeats the subject and has no verb. \"very happily in the park\": This has no verb, only adverbs and a place.",
+    "strategy": "Look for a verb in every choice."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l03-027",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which word is NOT the simple predicate of its sentence?",
+   "options": [
+    "sang, in 'The choir sang loudly.'",
+    "opened, in 'She opened the box.'",
+    "bought, in 'We bought fresh bread.'",
+    "very, in 'She is very tall.'"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Sang is the verb of that sentence.",
+    "Opened is the verb of that sentence.",
+    "Bought is the verb of that sentence.",
+    "Yes: very tells how tall, and is is the verb."
+   ],
+   "explanation": {
+    "answer": "very, in 'She is very tall.'",
+    "evidence_or_rule": "The simple predicate is always the verb. In 'She is very tall' the verb is is, so very cannot be the predicate.",
+    "distractor_note": "\"sang, in 'The choir sang loudly.'\": Sang is the verb of that sentence. \"opened, in 'She opened the box.'\": Opened is the verb of that sentence. \"bought, in 'We bought fresh bread.'\": Bought is the verb of that sentence.",
+    "strategy": "Find the verb in each sentence, then check whether the quoted word is that verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l03-028",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "In 'The small bird in the nest chirped loudly,' what is the complete subject?",
+   "options": [
+    "chirped loudly",
+    "the nest chirped loudly",
+    "The small bird in the nest",
+    "The small bird in the nest chirped loudly"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "This is the complete predicate.",
+    "This mixes part of the subject with the predicate.",
+    "Yes: this is everything before the verb chirped.",
+    "This is the whole sentence, subject and predicate together."
+   ],
+   "explanation": {
+    "answer": "The small bird in the nest",
+    "evidence_or_rule": "The complete subject is everything before the verb that tells whom or what the sentence is about.",
+    "distractor_note": "\"chirped loudly\": This is the complete predicate. \"the nest chirped loudly\": This mixes part of the subject with the predicate. \"The small bird in the nest chirped loudly\": This is the whole sentence, subject and predicate together.",
+    "strategy": "Find the verb, then read everything in front of it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l03-029",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "In 'Ali and his brother play football,' which word is the simple predicate?",
+   "options": [
+    "play",
+    "Ali",
+    "brother",
+    "football"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: play is the verb.",
+    "Ali is part of the compound subject Ali and his brother.",
+    "Brother is part of the compound subject Ali and his brother.",
+    "Football is the object of the verb play."
+   ],
+   "explanation": {
+    "answer": "play",
+    "evidence_or_rule": "The verb that tells what Ali and his brother do is play, so play is the simple predicate.",
+    "distractor_note": "\"Ali\": Ali is part of the compound subject Ali and his brother. \"brother\": Brother is part of the compound subject Ali and his brother. \"football\": Football is the object of the verb play.",
+    "strategy": "Ask what the subject does."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l03-030",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 1",
+   "lesson_number": 3,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which group of words is NOT a complete predicate?",
+   "options": [
+    "sang a song",
+    "the tall boy",
+    "is very tall",
+    "plays football"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Sang is a verb.",
+    "Yes: there is no verb here, so it cannot be a predicate.",
+    "Is is a verb.",
+    "Plays is a verb."
+   ],
+   "explanation": {
+    "answer": "the tall boy",
+    "evidence_or_rule": "A complete predicate must contain a verb. 'The tall boy' has no verb, so it is a subject, not a predicate.",
+    "distractor_note": "\"sang a song\": Sang is a verb. \"is very tall\": Is is a verb. \"plays football\": Plays is a verb.",
+    "strategy": "Look for the verb in each choice."
    },
    "cultural_checked": true,
    "version": 1,
