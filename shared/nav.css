@@ -259,3 +259,7 @@ header.oq-has-brand .oqbrand-mark,.oqbrand-bar .oqbrand-mark{width:56px!importan
 .oqnav-head .t{font-size:1.1rem!important;line-height:1.15!important;flex:1 1 auto!important;min-width:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 .oqnav-head .t .s{font-size:.85rem!important;display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 .oqnav-head .oqnav-close{width:36px!important;height:36px!important;min-width:36px!important;flex:none!important}
+
+/* ---- header band height: the 56px emblem sits inside the navy bar, with the
+   same space above it as below, instead of crossing the band top edge ---- */
+.oqbrand-bar{min-height:calc(56px + 8px)}
