@@ -233,7 +233,7 @@ button.big{font-size:1.15rem;padding:.9rem 1.5rem;min-height:3.4rem}
 .faq h2{margin:0 0 .5rem;font-size:1.25rem;color:var(--navy);font-family:"Cairo",sans-serif}
 .faq details{border-top:1px solid var(--line);padding:.55rem 0}
 .faq details:first-of-type{border-top:0}
-.faq summary{cursor:pointer;font-size:1.02rem;font-weight:700;color:#243b5c;line-height:1.7}
+.faq summary{cursor:pointer;font-size:1.02rem;font-weight:700;color:#243b5c;line-height:1.7;min-height:44px;display:flex;align-items:center}
 .faq p{margin:.4rem 0 0;font-size:1rem;line-height:1.85;color:#2f2b25}
 .ex-cta{background:var(--indigo);color:#fff;border-radius:.9rem;padding:1.1rem;margin-top:1rem;text-align:center}
 .ex-cta p{margin:0 0 .8rem;font-size:1.02rem;line-height:1.8}
@@ -388,3 +388,24 @@ html.dark .step .sn{background:#3a4054;color:#fff}
 html.dark .step.current .sn{background:#8fb3ff;color:#151824}
 html.dark .ex-cta a,html.dark .ex-cta a:visited{color:#2b2b2b}
 html.dark .mt-wrap .ex-cta a,html.dark .mt-wrap .ex-cta a:visited{color:#2b2b2b}
+
+/* mobile: the step boxes and their meaning strips must never be wider than the card */
+.step,.faq{max-width:100%;box-sizing:border-box}
+.step .mean{max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.step ul,.faq ul{padding-inline-start:1.1rem;padding-inline-end:0;margin-inline:0}
+.step li,.faq li{overflow-wrap:anywhere}
+@media(max-width:400px){
+  .mt-wrap{padding-left:.6rem;padding-right:.6rem}
+  .step,.faq{padding:.8rem}
+}
+
+/* the section home's primary actions are real buttons on a phone, not 21px text links */
+a.btn,a.btn.big,a.btn.ghost{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+
+/* phones: the step card stacks - heading, then the points, then the meaning strip
+   full width under them. Above the phone breakpoint it keeps its three columns. */
+@media(max-width:600px){
+  .step{flex-direction:column;align-items:stretch}
+  .step .sh{margin-bottom:.3rem}
+  .step .mean{width:100%;max-width:100%;margin-top:.7rem}
+}
