@@ -168,7 +168,6 @@
   }
   function open() {
     lastFocus = document.activeElement;
-    renderTools();
     ov.classList.add('open');
     nav.classList.add('open');
     nav.setAttribute('aria-hidden', 'false');
@@ -191,36 +190,6 @@
     back.focus();
   }
 
-  // ---- page tools in the drawer ----
-  // A page registers its own controls here (text size, sound, dark mode) instead of
-  // floating a "..." panel under the header. OQNavTools() returns an array of
-  // { label, on, run }.
-  var toolsBox = document.createElement('div');
-  toolsBox.className = 'oqnav-tools';
-  toolsBox.hidden = true;
-  nav.insertBefore(toolsBox, nav.querySelector('.oqnav-wa'));
-  function renderTools() {
-    var list = [];
-    try { if (typeof window.OQNavTools === 'function') list = window.OQNavTools() || []; } catch (e) { list = []; }
-    toolsBox.innerHTML = '';
-    if (!list.length) { toolsBox.hidden = true; return; }
-    var h = document.createElement('h3');
-    h.textContent = 'Page tools';
-    toolsBox.appendChild(h);
-    list.forEach(function (t) {
-      if (!t || !t.label) return;
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'oqnav-tool' + (t.on ? ' on' : '');
-      b.textContent = t.label;
-      b.addEventListener('click', function () {
-        try { if (t.run) t.run(); } catch (e) {}
-        close();
-      });
-      toolsBox.appendChild(b);
-    });
-    toolsBox.hidden = false;
-  }
   btn.addEventListener('click', open);
   ov.addEventListener('click', close);
   closeBtn.addEventListener('click', close);
