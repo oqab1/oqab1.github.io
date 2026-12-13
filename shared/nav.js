@@ -104,7 +104,7 @@
     brand.className = 'oqbrand';
     brand.href = '/';
     brand.setAttribute('aria-label', 'Oqab English - home');
-    brand.innerHTML = '<img class="oqbrand-mark" src="/assets/logo/oqab-emblem.svg" width="30" height="30" alt="Oqab English logo" decoding="async">' +
+    brand.innerHTML = '<img class="oqbrand-mark" src="/assets/logo/header-dark.png" width="30" height="30" alt="Oqab English logo" decoding="async">' +
       '<span class="oqbrand-word"><span class="oqbrand-o">Oqab</span> <span class="oqbrand-e">English</span></span>';
   }
   // the emblem has no tile behind it, so the wordmark must follow the surface it sits on
