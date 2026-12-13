@@ -202,6 +202,6 @@ header nav a,.oqbrand-bar nav a{min-height:44px!important}
 html.oq-drawer-open{overflow-x:clip}
 @supports not (overflow:clip){html.oq-drawer-open{overflow-x:hidden}}
 
-/* the sign-in and teacher chips on a games-style page: their own row under the bar */
-.oq-chiprow{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.45rem .7rem;background:rgba(0,0,0,.28)}
-.oq-chiprow .oqnav-chip{min-height:44px;display:inline-flex;align-items:center}
+/* the text-size buttons are gone from every header: the phone's own zoom covers it,
+   and the space goes to the sign-in and teacher chips */
+.mt-scale,.mt-top .mt-scale,.tool[data-act="scale"]{display:none!important}
