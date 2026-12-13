@@ -201,3 +201,7 @@ header nav a,.oqbrand-bar nav a{min-height:44px!important}
    phone screen and the whole page can be swiped sideways into empty space. */
 html.oq-drawer-open{overflow-x:clip}
 @supports not (overflow:clip){html.oq-drawer-open{overflow-x:hidden}}
+
+/* the sign-in and teacher chips on a games-style page: their own row under the bar */
+.oq-chiprow{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.45rem .7rem;background:rgba(0,0,0,.28)}
+.oq-chiprow .oqnav-chip{min-height:44px;display:inline-flex;align-items:center}
