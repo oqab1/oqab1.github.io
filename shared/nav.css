@@ -19,7 +19,7 @@ html[dir='rtl'] .oqnav.open{transform:translateX(0)}
 .oqnav-head .t{font-size:1.05rem;line-height:1.3}
 .oqnav-head .s{font-size:.8rem;color:#9fc3b2;display:block}
 .oqnav-close{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:.6rem;
-  width:2.4rem;height:2.4rem;font-size:1.2rem;line-height:1;cursor:pointer}
+  width:2.75rem;height:2.75rem;min-width:44px;min-height:44px;font-size:1.2rem;line-height:1;cursor:pointer}
 .oqnav-close:hover,.oqnav-close:focus-visible{background:rgba(255,255,255,.24)}
 .oqnav ul{list-style:none;margin:0;padding:.5rem 0}
 .oqnav li{margin:0;display:flex;align-items:center}
@@ -180,3 +180,24 @@ body.play .oqfoot-word,body.mode-bg .oqfoot-word{color:#f6f2ea}
 body.play .oqfoot-word .oqbrand-e,body.mode-bg .oqfoot-word .oqbrand-e{color:#e6c46a}
 body.play .oqfoot-credit,body.play .oqfoot-ver,body.mode-bg .oqfoot-credit,body.mode-bg .oqfoot-ver{color:#f6f2ea;opacity:1}
 body.play .oqfoot a,body.mode-bg .oqfoot a{color:#9fd8bd}
+
+/* every header control is a real tap target on a phone */
+.oqbrand{min-height:44px;display:inline-flex;align-items:center}
+.oqbrand-bar a,.oqbrand-bar button{min-height:44px;display:inline-flex;align-items:center;padding-block:.35rem}
+@media(max-width:420px){
+  .oqbrand{min-height:44px}
+}
+
+/* tap targets: every header chip, footer link and language switch is at least 44px
+   or, for inline footer links, at least the 24px AA minimum */
+.oqnav-chip{min-height:44px}
+.oqfoot-links a{display:inline-block;padding-block:.3rem;min-height:24px}
+.oqfoot-wa{min-height:44px;display:inline-flex;align-items:center}
+header nav a,.oqbrand-bar nav a,.mt-sub a{min-height:44px;display:inline-flex;align-items:center}
+header nav a,.oqbrand-bar nav a{min-height:44px!important}
+
+/* the push drawer translates the page content to the right, so while it is open the
+   document must not grow with it: without this the page is 234px wider than a 390
+   phone screen and the whole page can be swiped sideways into empty space. */
+html.oq-drawer-open{overflow-x:clip}
+@supports not (overflow:clip){html.oq-drawer-open{overflow-x:hidden}}
