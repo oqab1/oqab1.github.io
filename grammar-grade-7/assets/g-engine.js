@@ -104,7 +104,7 @@
 
   /* a session is the lesson's own questions, in order of level */
   G.session = {
-    LENGTH: 20,
+    LENGTH: 30,
     build: function (lessonId, p) {
       return G.bank.load(lessonId).then(function (items) {
         var st = G.state(p, lessonId);
