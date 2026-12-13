@@ -53,9 +53,9 @@ body.focus .hbar{display:block}
 @media(max-width:640px){
   body.focus .mt-sub{display:none}
   body.focus .mt-top{position:sticky;top:0;z-index:40;padding:.35rem .55rem;gap:.45rem;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-  body.focus .mt-top .mt-home{font-size:.92rem;padding:.25rem .4rem;min-height:2.5rem}
+  body.focus .mt-top .mt-home{font-size:.92rem;padding:.25rem .4rem;min-height:2.75rem}
   body.focus .mt-top .mt-name{font-size:.95rem;font-weight:700}
-  body.focus .mt-scale button{min-height:2.5rem;min-width:2.5rem;font-size:.92rem}
+  body.focus .mt-scale button{min-height:2.75rem;min-width:2.75rem;font-size:.92rem}
   body.focus .mt-wrap{padding-top:.5rem}
 }
 /* ---------- passage box: capped height, mini-bar stays reachable, tap to hide ---------- */
@@ -121,3 +121,8 @@ a.big.teamlink{display:inline-flex;align-items:center;justify-content:center;bac
   color:#fff;border-radius:.5rem;padding:.9rem 1.5rem;min-height:3.6rem;text-decoration:none;font-size:1.15rem}
 a.big.teamlink:hover{filter:brightness(1.07)}
 a.big.teamlink:focus-visible{outline:3px solid var(--gold,#ffc800);outline-offset:2px}
+/* tap targets: the tool row buttons are at least 44px tall and icon-only ones 44 wide */
+.tool{min-height:44px}
+.tool:not(.tool-text){min-width:44px}
+.tool{min-height:44px!important;min-width:44px}
+.tool.icon{min-width:44px}
