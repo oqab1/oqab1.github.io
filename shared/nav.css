@@ -224,3 +224,15 @@ html.oq-drawer-open{overflow-x:clip}
     margin:0!important;z-index:61!important;min-height:44px;
   }
 }
+
+/* Dark mode footer: the page body stays cream in dark mode, so the footer carries
+   its own dark band. The ringed footer mark, the light wordmark and the green links
+   are the dark-footer design; light mode keeps the cream footer and the ring-free mark. */
+html.dark .oqfoot{
+  background:#12233d;color:#d9d3c6;
+  box-shadow:0 0 0 100vmax #12233d;clip-path:inset(0 -100vmax);
+}
+html.dark .oqfoot-word{color:#f6f2ea}
+html.dark .oqfoot-word .oqbrand-e{color:#e6c46a}
+html.dark .oqfoot a{color:#9fd8bd}
+html.dark .oqfoot-credit,html.dark .oqfoot-ver{color:#f6f2ea;opacity:1}
