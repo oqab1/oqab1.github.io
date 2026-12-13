@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إشعار الخصوصية | Privacy notice | Mr. Ahmed Oqab</title>
+<title>Privacy notice | إشعار الخصوصية | Mr. Ahmed Oqab</title>
 <meta name="description" content="What a student account stores, why, who processes it, how long it is kept, and how to ask for deletion.">
 <meta name="author" content="Mr. Ahmed Oqab">
 <link rel="canonical" href="https://oqab1.github.io/privacy/">
@@ -16,7 +16,7 @@
 body{margin:0;font-family:'Cairo','Bree Serif',Georgia,serif;color:var(--ink);background:var(--cream);line-height:1.8}
 [dir=ltr] body{font-family:'Bree Serif',Georgia,serif}
 .top{background:var(--navy);color:#fff;padding:.7rem .9rem;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
-.top .home{color:#cfe0f7;text-decoration:none;font-size:.95rem;border:1px solid rgba(255,255,255,.3);border-radius:2rem;padding:.25rem .7rem}
+.top .home{color:#cfe0f7;text-decoration:none;font-size:.95rem;border:1px solid rgba(255,255,255,.3);border-radius:2rem;padding:.25rem .7rem;display:inline-flex;align-items:center;min-height:44px}
 .top .spacer{flex:1}
 .langswitch{display:flex;gap:.35rem;direction:rtl}
 .langswitch button{font:inherit;font-size:.85rem;background:rgba(255,255,255,.1);color:#dfe7f4;border:1px solid rgba(255,255,255,.32);border-radius:2rem;padding:.22rem .75rem;cursor:pointer}
@@ -40,6 +40,12 @@ footer{max-width:720px;margin:0 auto;padding:0 .9rem 2rem;color:var(--muted);fon
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/logo/apple-touch-icon-180.png">
 <link rel="manifest" href="/assets/logo/site.webmanifest">
 <!-- /oq:icons -->
+<style id="oq-tap-targets">
+/* tap targets: language switches and the tool row are at least 44px on a phone */
+.langswitch button,.langbtn{min-height:44px}
+.tool{min-height:44px}
+.tool.icon-only{min-width:44px}
+</style>
 </head>
 <body>
 <header class="top">
@@ -58,7 +64,7 @@ footer{max-width:720px;margin:0 auto;padding:0 .9rem 2rem;color:var(--muted);fon
       <p>الموقع ده بيستخدمه طلاب المدارس. التسجيل اختياري تمامًا، والتقدم بيتحفظ على جهازك حتى من غير حساب.</p>
       <h2>إيه اللي بيتحفظ لما تعمل حساب؟</h2>
       <ul>
-        <li>كود الطالب اللي المدرس أداه لك (زي 7d-014) — من غير اسمك الكامل.</li>
+        <li>كود الطالب اللي المدرس أداه لك — من غير اسمك الكامل.</li>
         <li>الصف اللي انت فيه.</li>
         <li>اسمك الأول أو لقبك لو اخترت تكتبه (اختياري).</li>
         <li>تقدمك في التدريبات: المهارات، عدد الأسئلة، النقاط، آخر نشاط.</li>
@@ -84,7 +90,7 @@ footer{max-width:720px;margin:0 auto;padding:0 .9rem 2rem;color:var(--muted);fon
       <p>This site is used by school students. An account is optional, and progress is saved on the device even without one.</p>
       <h2>What is stored when you create an account</h2>
       <ul>
-        <li>Your student code, issued by the teacher (for example 7d-014), not your full name.</li>
+        <li>Your student code, issued by the teacher, not your full name.</li>
         <li>Your class.</li>
         <li>Your first name or nickname, only if you choose to type it (optional).</li>
         <li>Your practice progress: skills, question counts, points, last activity.</li>
