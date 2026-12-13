@@ -38,7 +38,7 @@
   nav.setAttribute('aria-label', 'Site menu');
   nav.setAttribute('aria-hidden', 'true');
   nav.innerHTML =
-    '<div class="oqnav-head"><div class="t">Oqab English<span class="s">Mr. Ahmed Oqab</span></div>' +
+    '<div class="oqnav-head"><img class="oqnav-mark" src="/assets/logo/header-56-3x.png" width="44" height="44" alt="" decoding="async"><div class="t">Oqab English<span class="s">Mr. Ahmed Oqab</span></div>' +
     '<button type="button" class="oqnav-close" aria-label="Close menu">&times;</button></div><ul></ul>' +
     '<a class="oqnav-wa wa" href="' + WA + '" target="_blank" rel="noopener">WhatsApp +966 59 984 0950</a>';
 
@@ -104,7 +104,7 @@
     brand.className = 'oqbrand';
     brand.href = '/';
     brand.setAttribute('aria-label', 'Oqab English - home');
-    brand.innerHTML = '<img class="oqbrand-mark" src="/assets/logo/header-dark.png" width="30" height="30" alt="Oqab English logo" decoding="async">' +
+    brand.innerHTML = '<img class="oqbrand-mark" src="/assets/logo/header-56-3x.png" srcset="/assets/logo/header-56-3x.png 3x" width="56" height="56" alt="Oqab English logo" decoding="async">' +
       '<span class="oqbrand-word"><span class="oqbrand-o">Oqab</span> <span class="oqbrand-e">English</span></span>';
   }
   // the emblem has no tile behind it, so the wordmark must follow the surface it sits on
