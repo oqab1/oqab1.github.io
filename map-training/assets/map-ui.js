@@ -47,6 +47,32 @@
       });
       return h + '</div>';
     },
+    /* Answer feedback for the Grammar and Skill Practice players.
+       It explains the answer the student actually chose when the item carries a
+       note for that option (option_notes or distractor_index). Items that only
+       carry one general distractor_note get it under a neutral heading, so the
+       page never claims a general line is about the choice the student made. */
+    feedback: function (item, chosen, correct) {
+      var ex = item.explanation || {};
+      var h = '<div class="fb ' + (correct ? 'right' : 'wrong') + '" role="status">';
+      if (correct) {
+        h += '<h3>Correct: ' + MAP.esc(item.options[item.correct_index]) + '</h3>';
+        h += '<p class="en"><b>Why:</b> ' + MAP.esc(ex.evidence_or_rule || '') + '</p>';
+        if (ex.strategy) h += '<p class="en"><b>Next time:</b> ' + MAP.esc(ex.strategy) + '</p>';
+      } else {
+        var pick = item.options[chosen] || '';
+        var notes = ex.option_notes || item.option_notes || null;
+        var own = notes ? (notes[chosen] || notes[String(chosen)]) : null;
+        if (!own && typeof item.distractor_index === 'number' && item.distractor_index === chosen) own = ex.distractor_note;
+        h += '<h3>Not this one. You picked: ' + MAP.esc(pick) + '</h3>';
+        if (own) h += '<p class="en"><b>Why your choice is wrong:</b> ' + MAP.esc(own) + '</p>';
+        h += '<p class="en"><b>Correct answer:</b> ' + MAP.esc(item.options[item.correct_index]) + '</p>';
+        h += '<p class="en"><b>Why:</b> ' + MAP.esc(ex.evidence_or_rule || '') + '</p>';
+        if (!own && ex.distractor_note) h += '<p class="en"><b>About the other choices:</b> ' + MAP.esc(ex.distractor_note) + '</p>';
+        if (ex.strategy) h += '<p class="en"><b>Next time:</b> ' + MAP.esc(ex.strategy) + '</p>';
+      }
+      return h + '</div>';
+    },
     passageBox: function (p) {
       if (!p) return '';
       return '<details class="passage" open><summary>' + esc(p.title) + ' <span class="muted">(' + p.word_count + ' words)</span></summary><p>' + esc(p.text) + '</p></details>';

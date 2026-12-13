@@ -149,7 +149,7 @@ footer a{color:var(--green)}
     function showSignIn(){
       b1.setAttribute('aria-selected','true'); b2.setAttribute('aria-selected','false');
       body.innerHTML='';
-      body.appendChild(field('in-code',M.t('code'),'text','7d-014'));
+      body.appendChild(field('in-code',M.t('code'),'text',''));
       body.appendChild(field('in-pin',M.t('pin'),'password',''));
       var go=el('button','btn',M.t('signin')); go.type='button';
       go.addEventListener('click',function(){
@@ -169,7 +169,7 @@ footer a{color:var(--green)}
     function showCreate(){
       b1.setAttribute('aria-selected','false'); b2.setAttribute('aria-selected','true');
       body.innerHTML='';
-      body.appendChild(field('c-code',M.t('code'),'text','7d-014'));
+      body.appendChild(field('c-code',M.t('code'),'text',''));
       body.appendChild(field('c-join',M.t('joinCode'),'text',''));
       body.appendChild(field('c-name',M.t('displayName'),'text',''));
       body.appendChild(field('c-pin',M.t('pin'),'password',''));
