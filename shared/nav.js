@@ -156,18 +156,8 @@
   paintChip(ST);
   document.body.appendChild(ov);
   document.body.appendChild(nav);
-  /* a games-style page has no site header of its own. Its top bar is already full at 360,
-     so the chips get their own tidy row directly under that bar - a sibling the page's own
-     re-render of the bar cannot wipe. */
-  var chipHost = host;
-  if (!chipHost) {
-    var gamesBar = document.querySelector('.nav, #main-header, .topbar');
-    if (gamesBar) {
-      chipHost = document.createElement('div');
-      chipHost.className = 'oq-chiprow';
-      gamesBar.insertAdjacentElement('afterend', chipHost);
-    }
-  }
+  /* a games-style page has no site header of its own; its top bar is the place for the chips */
+  var chipHost = host || document.querySelector('.nav, #main-header, .topbar');
   if (!noChip) { if (chipHost) chipHost.appendChild(chip); else document.body.appendChild(chip); }
 
   var closeBtn = nav.querySelector('.oqnav-close');
@@ -372,6 +362,18 @@
     });
     showTeacher({ isTeacher: false });
     if (window.OQTeacher) OQTeacher.onChange(showTeacher);
+  }
+
+  /* games-style pages rebuild their own top bar, so the chips are put back into it
+     whenever the bar is replaced */
+  if (chipHost && !host) {
+    var keepChips = function () {
+      [noChip ? null : chip, tchip, tout].forEach(function (el) {
+        if (el && el.parentNode !== chipHost) chipHost.appendChild(el);
+      });
+    };
+    keepChips();
+    new MutationObserver(keepChips).observe(chipHost, { childList: true });
   }
 
   nav.addEventListener('click', function (e) {
