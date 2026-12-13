@@ -236,3 +236,10 @@ html.dark .oqfoot-word{color:#f6f2ea}
 html.dark .oqfoot-word .oqbrand-e{color:#e6c46a}
 html.dark .oqfoot a{color:#9fd8bd}
 html.dark .oqfoot-credit,html.dark .oqfoot-ver{color:#f6f2ea;opacity:1}
+
+/* The drawer keeps its own column layout on every page. The Vocabulary app sets
+   flex-wrap on nav elements, which pushed the drawer's list sideways out of the
+   panel and left an empty drawer with a stray scrollbar. */
+nav.oqnav{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important}
+nav.oqnav > ul{width:100%!important;flex:1 1 auto!important;overflow-y:auto!important;margin:0!important}
+nav.oqnav > ul > li{width:100%!important;flex:0 0 auto!important}
