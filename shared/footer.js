@@ -15,12 +15,12 @@
     f.className = 'oqfoot';
     var brand = document.createElement('div');
     brand.className = 'oqfoot-brand';
-    brand.innerHTML = '<img class="oqfoot-mark" src="/assets/logo/footer-light.png" width="28" height="28" alt="Oqab English logo" decoding="async">' +
+    brand.innerHTML = '<img class="oqfoot-mark" src="/assets/logo/footer-light-96-2x.png" width="96" height="96" alt="Oqab English logo" decoding="async">' +
       '<span class="oqfoot-word"><span class="oqbrand-o">Oqab</span> <span class="oqbrand-e">English</span></span>';
     /* the cream footer takes the ring-free mark, the dark footer the ringed one */
     var mark = brand.querySelector('.oqfoot-mark');
     var syncMark = function () {
-      var want = document.documentElement.classList.contains('dark') ? '/assets/logo/footer-dark.png' : '/assets/logo/footer-light.png';
+      var want = document.documentElement.classList.contains('dark') ? '/assets/logo/footer-dark-96-2x.png' : '/assets/logo/footer-light-96-2x.png';
       if (mark.getAttribute('src') !== want) mark.setAttribute('src', want);
     };
     syncMark();
