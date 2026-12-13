@@ -252,7 +252,10 @@ header.oq-has-brand .oqbrand-mark,.oqbrand-bar .oqbrand-mark{width:56px!importan
 .oqfoot-brand{gap:.7rem}
 .oqfoot-word{font-size:1.35rem}
 /* drawer header: larger emblem and name, close button and panel width unchanged */
-.oqnav-head{display:flex!important;align-items:center!important;gap:.6rem!important}
+.oqnav-head{display:flex!important;align-items:center!important;gap:.5rem!important;padding-left:.85rem!important;padding-right:.5rem!important}
 .oqnav-head .oqnav-mark{width:44px!important;height:44px!important;flex:none!important;display:block!important}
-.oqnav-head .t{font-size:1.18rem!important;line-height:1.2!important}
-.oqnav-head .t .s{font-size:.9rem!important;display:block!important}
+/* the name stays on one line at 390: the text takes the free width, the close
+   button shrinks to 36px, and the sizes step down just enough to fit */
+.oqnav-head .t{font-size:1.1rem!important;line-height:1.15!important;flex:1 1 auto!important;min-width:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.oqnav-head .t .s{font-size:.85rem!important;display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.oqnav-head .oqnav-close{width:36px!important;height:36px!important;min-width:36px!important;flex:none!important}
