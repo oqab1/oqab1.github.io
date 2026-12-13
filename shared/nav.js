@@ -40,8 +40,7 @@
   nav.innerHTML =
     '<div class="oqnav-head"><div class="t">Oqab English<span class="s">Mr. Ahmed Oqab</span></div>' +
     '<button type="button" class="oqnav-close" aria-label="Close menu">&times;</button></div><ul></ul>' +
-    '<a class="oqnav-wa wa" href="' + WA + '" target="_blank" rel="noopener">WhatsApp +966 59 984 0950</a>' +
-    '<div class="oqnav-foot">Created by Mr. Ahmed Oqab<br>v1.9 - 12 Dec 2026</div>';
+    '<a class="oqnav-wa wa" href="' + WA + '" target="_blank" rel="noopener">WhatsApp +966 59 984 0950</a>';
 
   var ul = nav.querySelector('ul');
   function accountState() {
@@ -157,7 +156,9 @@
   paintChip(ST);
   document.body.appendChild(ov);
   document.body.appendChild(nav);
-  if (!noChip) { if (host) host.appendChild(chip); else document.body.appendChild(chip); }
+  /* a games-style page has no site header of its own; its top bar is the place for the chips */
+  var chipHost = host || document.querySelector('.nav, #main-header, .topbar');
+  if (!noChip) { if (chipHost) chipHost.appendChild(chip); else document.body.appendChild(chip); }
 
   var closeBtn = nav.querySelector('.oqnav-close');
   var lastFocus = null;
@@ -303,7 +304,7 @@
       '</div>';
 
     function place(el) {
-      if (host) host.appendChild(el); else document.body.appendChild(el);
+      if (chipHost) chipHost.appendChild(el); else document.body.appendChild(el);
     }
     place(tchip); place(tout);
     document.body.appendChild(tmodal);
@@ -361,6 +362,18 @@
     });
     showTeacher({ isTeacher: false });
     if (window.OQTeacher) OQTeacher.onChange(showTeacher);
+  }
+
+  /* games-style pages rebuild their own top bar, so the chips are put back into it
+     whenever the bar is replaced, instead of being left loose at the end of the page */
+  if (chipHost && !host) {
+    var keepChips = function () {
+      [noChip ? null : chip, tchip, tout].forEach(function (el) {
+        if (el && el.parentNode !== chipHost) chipHost.appendChild(el);
+      });
+    };
+    keepChips();
+    new MutationObserver(keepChips).observe(chipHost, { childList: true });
   }
 
   nav.addEventListener('click', function (e) {
