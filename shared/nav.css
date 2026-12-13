@@ -214,3 +214,13 @@ html.oq-drawer-open{overflow-x:clip}
 /* the text-size buttons are gone from every header: the phone's own zoom covers it,
    and the space goes to the sign-in and teacher chips */
 .mt-scale,.mt-top .mt-scale,.tool[data-act="scale"]{display:none!important}
+
+/* Teacher and Sign in sit side by side in the header band on wide screens.
+   Below 760px the band has no room between the centred brand and the menu
+   button, so the sign-in chip stays on the row under it. */
+@media(min-width:760px){
+  header.oq-has-brand:not(.hero) > .oqnav-chip:not(.oqteacher-chip):not(.oqteacher-out){
+    position:absolute!important;top:.6rem!important;left:auto!important;right:6rem!important;
+    margin:0!important;z-index:61!important;min-height:44px;
+  }
+}
