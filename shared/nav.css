@@ -346,3 +346,16 @@ html.oq-unified #nav.nav{display:none!important}
 .oqhead .oqbrand-word{line-height:1.2!important}
 .oqhead-menu svg{width:24px!important;height:24px!important;flex:none!important;min-width:24px!important}
 .oqhead-menu svg path{stroke-width:2.2!important}
+
+/* ===== the header keeps its own colours whatever theme the page is in =====
+   The Vocabulary app has a dark theme that restyles every button on the page,
+   including the menu button in the shared header. These pins keep the header
+   identical to the rest of the site in both themes. */
+.oqhead-menu,.oqhead-menu:hover,.oqhead-menu:focus-visible{background:#1f9d55!important;color:#fff!important;opacity:1!important}
+.oqhead-menu svg,.oqhead-menu svg *{stroke:#fff!important;color:#fff!important;opacity:1!important}
+.oqhead,.oqhead-bar{background:#0b2545!important}
+.oqhead-nav{background:#0f3057!important}
+.oqhead-nav a{color:#cfe0f7!important}
+.oqhead-nav a[aria-current=page]{color:#fff!important}
+.oqhead-acct{color:#f6f2ea!important;border-color:rgba(255,255,255,.35)!important}
+.oqhead .oqbrand-word{color:#f6f2ea!important}
