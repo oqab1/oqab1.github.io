@@ -344,15 +344,6 @@ footer a{color:var(--green)}
         .catch(function(){ sn.disabled=false; msg(setBox,M.t('netErr'),'err'); });
     });
     setBox.appendChild(sn);
-    setBox.appendChild(field('set-class',M.t('className'),'text',''));
-    var sc=el('button','btn ghost',M.t('saveClass')); sc.type='button';
-    sc.addEventListener('click',function(){
-      var cid=val('set-class');
-      sc.disabled=true;
-      M.saveProfile({classId:cid.slice(0,40)}).then(function(){ sc.disabled=false; msg(setBox,M.t('classSaved'),'ok'); })
-        .catch(function(){ sc.disabled=false; msg(setBox,M.t('classFailed'),'err'); });
-    });
-    setBox.appendChild(sc);
     if(pendingMerge){
       pendingMerge=false;
       msg(c,M.t('mergeNew'),'ok');
