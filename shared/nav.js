@@ -348,6 +348,41 @@
     if (window.OQTeacher) OQTeacher.onChange(showTeacher);
   }
 
+  /* ---- Practice page wording: the sets page says "on this device" in its own
+     code, so the shared header keeps the sentence true when a student is signed in
+     without touching that page. Only runs on the Practice app. ---- */
+  if (location.pathname.indexOf('/oqab-games') === 0) {
+    if (!document.querySelector('script[src*="/shared/account.js"]')) {
+      var acc = document.createElement('script');
+      acc.src = '/shared/account.js';
+      acc.defer = true;
+      document.head.appendChild(acc);
+    }
+    function signedIn() { return !!accountState().signedIn; }
+    function fixWording() {
+      var on = signedIn();
+      var from = on ? 'on this device' : 'to your account';
+      var to = on ? 'to your account' : 'on this device';
+      var walk = document.querySelectorAll('p, span, div');
+      for (var i = 0; i < walk.length; i++) {
+        var el = walk[i];
+        if (el.children.length > 1) continue;
+        var t = el.textContent || '';
+        if (t.length > 160) continue;
+        if (t.indexOf('Progress is saved ' + from + '.') >= 0) {
+          el.textContent = t.replace('Progress is saved ' + from + '.', 'Progress is saved ' + to + '.');
+        } else if (/^\d+ games? saved /.test(t.trim()) && t.indexOf('saved ' + from + '.') >= 0) {
+          el.textContent = t.replace('saved ' + from + '.', 'saved ' + to + '.');
+        }
+      }
+    }
+    try { new MutationObserver(fixWording).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+    document.addEventListener('oq-account-ready', fixWording);
+    document.addEventListener('oq:identity', fixWording);
+    setInterval(fixWording, 1500);
+    fixWording();
+  }
+
   nav.addEventListener('click', function (e) {
     var a = e.target.closest ? e.target.closest('a') : null;
     if (a) close();
