@@ -885,7 +885,8 @@
             var rows = [];
             snap.forEach(function (d) {
               var u = d.data() || {};
-              rows.push({ uid: d.id, username: u.username || u.code || '', displayName: u.displayName || '',
+              rows.push({ uid: d.id, username: u.username || u.code || '', email: u.email || '',
+                emailVerified: u.emailVerified === true, displayName: u.displayName || '',
                 createdAt: u.createdAt || '', lastSeenAt: u.lastSeenAt || '', classId: u.classId || '' });
             });
             return Promise.all(rows.map(function (r) {
