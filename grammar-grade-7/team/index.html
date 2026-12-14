@@ -29,10 +29,10 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .ch[data-s=dim]:disabled{opacity:.82}
 input,textarea,select{font-family:inherit;font-size:1rem;color:var(--ink)}
 .nav{background:var(--dark);color:#ddd;display:flex;align-items:center;gap:.25rem;padding:0 .75rem;min-height:2.8rem;flex-wrap:wrap}
-.nav .brand{font-size:1.25rem;color:#fff;margin-right:1rem;background:none;padding:.4rem 0;min-height:44px;display:inline-flex;align-items:center}
+.nav .brand{font-size:1.25rem;color:#fff;margin-right:1rem;background:none;padding:.4rem 0;min-height:0}
 .nav button{background:none;color:#ddd;padding:.5rem .6rem;min-height:2.5rem}
 .nav .sp{flex:1}
-.nav .navhome{color:#ddd;text-decoration:none;margin-left:.3rem;padding:.5rem .6rem;min-height:2.75rem;display:inline-flex;align-items:center;border-radius:.4rem;font-size:1rem}.navhome:hover,.navhome:focus-visible{color:#fff;text-decoration:underline}.navhome:focus-visible{outline:2px solid #fff;outline-offset:2px}.tool{border:1px solid #666;margin-left:.3rem;padding:.3rem .55rem;min-height:2.75rem;min-width:44px}
+.nav .navhome{color:#ddd;text-decoration:none;margin-left:.3rem;padding:.5rem .6rem;min-height:2.5rem;display:inline-flex;align-items:center;border-radius:.4rem;font-size:1rem}.navhome:hover,.navhome:focus-visible{color:#fff;text-decoration:underline}.navhome:focus-visible{outline:2px solid #fff;outline-offset:2px}.tool{border:1px solid #666;margin-left:.3rem;padding:.3rem .55rem;min-height:2.2rem}
 .hero{background:#0b2545;text-align:center;padding:1rem .75rem;box-shadow:0 2px 6px rgba(0,0,0,.3);background-image:radial-gradient(circle at 10px 10px,rgba(255,255,255,.18) 3px,transparent 4px);background-size:34px 34px}
 .hero h1{margin:0;font-size:1.9rem;color:#fff}
 .hero p{margin:.2rem 0 0;color:#cfe0f7}
@@ -171,7 +171,7 @@ html{font-size:calc(var(--scale) * clamp(16px, min(1.35vw, 2.4vh), 44px))}
 .team{max-width:none;border-width:5px;padding:.4rem .8rem}
 .team .tn{font-size:1.4rem;min-height:1.7rem}.team .sc{font-size:2.8rem}
 .team .adj button{min-height:1.9rem;width:2.8rem;font-size:1.1rem}
-.nav .brand{font-size:1.5rem}.nav button{font-size:1.2rem}.nav .tool{font-size:1.2rem;min-height:2.75rem}
+.nav .brand{font-size:1.5rem}.nav button{font-size:1.2rem}.nav .tool{font-size:1.2rem;min-height:2.6rem}
 .hero h1{font-size:3.2rem}.hero p{font-size:1.3rem}
 .grid{grid-template-columns:repeat(auto-fill,minmax(22rem,1fr));gap:1.4rem}
 .card .hd{font-size:1.5rem}.desc{font-size:1.1rem}.btns button{font-size:1.2rem}
@@ -215,11 +215,11 @@ html.dark .sp-earn{background:#4a3c12;color:#ffe9a8}
 </style>
 <style id="oq-publish-11dec">body.play .wrap{padding-bottom:6rem}@media(max-width:719px){body.play .wrap{padding-bottom:.5rem}}.topbar h2{padding:.15rem .45rem;border-radius:.35rem;line-height:1.25}@media(max-width:700px){.topbar{flex-wrap:wrap!important}.topbar h2{flex:1 1 100%!important;order:-1;font-size:.95rem!important;line-height:1.25!important;padding:.25rem .45rem!important;overflow-wrap:anywhere}.topbar .pill,.topbar button{flex:0 0 auto}}</style><link rel="stylesheet" href="/shared/nav.css">
 <!-- oq:icons - one shared brand icon set for every section -->
-<link rel="icon" href="/assets/logo/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/logo/favicon-16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/favicon-32.png">
-<link rel="icon" type="image/png" sizes="48x48" href="/assets/logo/favicon-48.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/logo/apple-touch-icon-180.png">
+<link rel="icon" href="/assets/logo/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/logo/favicon-16.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/logo/favicon-48.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/logo/apple-touch-icon-180.png?v=2">
 <link rel="manifest" href="/assets/logo/site.webmanifest">
 <!-- /oq:icons -->
 <style id="oq-tap-targets">
@@ -261,8 +261,7 @@ const store={
   del(k){delete mem[k];try{localStorage.removeItem(k)}catch(e){}}
 };
 const defNames=n=>Array.from({length:10},(_,i)=>'Team '+String.fromCharCode(65+i));
-let settings=Object.assign({n:3,names:defNames(),sound:true,dark:false,timer:0,surprise:true,scale:1,mode:'board'},store.get('oqg.grammar.settings.v1',{}));
-settings.n=Math.max(1,Math.min(10,settings.n||3));
+let settings=Object.assign({n:5,names:defNames(),sound:true,dark:false,timer:0,surprise:true,scale:1,mode:'board'},store.get('oqg.grammar.settings.v1',{}));
 if(!Array.isArray(settings.names)||settings.names.length<10)settings.names=defNames().map((d,i)=>(settings.names&&settings.names[i])||d);
 let games=store.get('oqg.grammar.games.v1',null);
 if(!Array.isArray(games)){games=[]}
@@ -693,7 +692,9 @@ function render(){
     if(unlocked){
       $('#app').insertAdjacentHTML('beforeend','<div class="lockwrap"><div class="lockbox" role="dialog" aria-label="Teacher panel"><h2>\u2699\uFE0F Teacher</h2><p class="small">Signed in as the teacher.</p><p class="small" style="margin-top:.6rem">Editing, importing and deleting games are open while this panel is unlocked.</p><p class="small" style="margin-top:.6rem;opacity:.7">Nothing else here yet. More teacher settings will be added into this panel.</p><div class="row" style="justify-content:center;margin-top:.7rem"><button class="b-dark" data-act="lockoff">Lock</button><button class="b-green" data-act="lockdone">Done</button></div></div></div>');
     } else {
-    $('#app').insertAdjacentHTML('beforeend','<div class="lockwrap"><div class="lockbox" role="dialog" aria-label="Teacher panel"><h2>\u2699\uFE0F Teacher</h2><p class="small">This panel is for the teacher. Sign in with your teacher email and password using the Teacher button at the top of the page, then open this panel again.</p><div class="row" style="justify-content:center;margin-top:.7rem"><button class="b-green" data-act="lockok">I am signed in</button><button class="b-dark" data-act="lockcancel">Close</button></div></div></div>');
+    $('#app').insertAdjacentHTML('beforeend','<div class="lockwrap"><div class="lockbox" role="dialog" aria-label="Teacher panel"><h2>\u2699\uFE0F Teacher</h2><p class="small">Enter the teacher code to open the teacher panel.</p><input id="lockcode" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="Code"><div class="row" style="justify-content:center;margin-top:.7rem"><button class="b-green" data-act="lockok">Unlock</button><button class="b-dark" data-act="lockcancel">Cancel</button></div></div></div>');
+    const inp=document.getElementById('lockcode');
+    if(inp){inp.focus();inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();const ok=document.querySelector('[data-act=lockok]');if(ok)ok.click()}})}
     }
   }
 }
@@ -718,7 +719,7 @@ function go(screen,extra){clearInterval(timerId);cur=null;S=Object.assign({scree
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;
   const a=b.dataset.act,i=+b.dataset.i,id=b.dataset.id;
-  if(!unlocked&&MANAGE_ACTIONS.indexOf(a)>=0){toast('Locked — sign in as the teacher to open this panel');return}
+  if(!unlocked&&MANAGE_ACTIONS.indexOf(a)>=0){toast('Locked — tap 🔒 and enter the code');return}
   switch(a){
     case 'home':go('home');break;
     case 'help':showHelp();break;
@@ -727,7 +728,7 @@ document.addEventListener('click',e=>{
     case 'lockoff':unlocked=false;S.lockDlg=false;S={screen:'home'};render();toast('Locked');break;
     case 'lockdone':S.lockDlg=false;render();break;
     case 'lockcancel':S.lockDlg=false;render();break;
-    case 'lockok':{if(window.OQTeacher&&OQTeacher.state&&OQTeacher.state.isTeacher){unlocked=true;S.lockDlg=true;render();toast('Unlocked — editing is on')}else{toast('Sign in as the teacher first, with the Teacher button at the top of the page.')}break}
+    case 'lockok':{const inp=document.getElementById('lockcode');const v=inp?inp.value.trim():'';if(v&&sha256hex(LOCK_SALT+':'+v)===LOCK_HASH){unlocked=true;S.lockDlg=true;render();toast('Unlocked — editing is on')}else{toast('Wrong code');if(inp){inp.value='';inp.focus()}}break}
     case 'resume':S={screen:'play'};cur=null;render();if(session.mode==='quick'&&session.pos<session.order.length)openQ(session.order[session.pos]);break;
     case 'discard':session=null;saveSession();render();break;
     case 'setup':go('setup',{gid:id});break;
