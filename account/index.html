@@ -102,7 +102,7 @@ footer a{color:var(--green)}
 <div data-oqfooter></div>
 <script src="/shared/footer.js"></script>
 <script src="/shared/firebase-config.js"></script>
-<script src="/shared/account.js?v=4"></script>
+<script src="/shared/account.js?v=5"></script>
 <script>
 (function(){
   var app=document.getElementById('app');
@@ -297,6 +297,62 @@ footer a{color:var(--green)}
     who.appendChild(el('span','code',u.code||''));
     if(u.classId) who.appendChild(el('span','cls',(lang==='ar'?'الصف: ':'Class: ')+u.classId));
     c.appendChild(who);
+    /* the name: shown when we have one, asked for once when we do not */
+    var nameBox=el('div',null,'');
+    c.appendChild(nameBox);
+    function renderName(){
+      nameBox.innerHTML='';
+      if(u.displayName){
+        var nm=el('p',null,M.t('signedInName')+u.displayName);
+        nm.style.cssText='margin:.1rem 0 .5rem;font-weight:700;font-size:1.05rem';
+        nameBox.appendChild(nm);
+        return;
+      }
+      var box=el('div',null,'');
+      box.style.cssText='border:2px solid #b8860b;border-radius:.6rem;padding:.7rem .8rem;margin:.6rem 0;background:#fff8e6';
+      var q=el('p',null,M.t('nameAsk')); q.style.cssText='margin:0 0 .5rem;font-weight:700';
+      box.appendChild(q);
+      box.appendChild(field('set-name',M.t('yourName'),'text',''));
+      var cons=el('label','consent');
+      cons.innerHTML='<input type="checkbox" id="set-consent"><span>'+M.t('consent')+' <a href="/privacy/" target="_blank" rel="noopener">'+M.t('privacy')+'</a></span>';
+      box.appendChild(cons);
+      var sb=el('button','btn',M.t('saveName')); sb.type='button';
+      sb.addEventListener('click',function(){
+        var n=val('set-name');
+        if(!n){ msg(box,M.t('nameNeeded'),'err'); return; }
+        if(!document.getElementById('set-consent').checked){ msg(box,M.t('needConsent'),'err'); return; }
+        sb.disabled=true;
+        M.saveProfile({displayName:n.slice(0,40)}).then(function(){ sb.disabled=false; renderName(); msg(c,M.t('nameSaved'),'ok'); })
+          .catch(function(){ sb.disabled=false; msg(box,M.t('netErr'),'err'); });
+      });
+      box.appendChild(sb);
+      nameBox.appendChild(box);
+    }
+    renderName();
+
+    /* settings: the two fields a student owns, then the password and the exit */
+    c.appendChild(el('h2',null,M.t('settings')));
+    var setBox=el('div',null,'');
+    c.appendChild(setBox);
+    setBox.appendChild(field('set-name2',M.t('yourName'),'text',''));
+    var sn=el('button','btn ghost',M.t('saveName')); sn.type='button';
+    sn.addEventListener('click',function(){
+      var n=val('set-name2');
+      if(!n){ msg(setBox,M.t('nameNeeded'),'err'); return; }
+      sn.disabled=true;
+      M.saveProfile({displayName:n.slice(0,40)}).then(function(){ sn.disabled=false; msg(setBox,M.t('nameSaved'),'ok'); renderName(); })
+        .catch(function(){ sn.disabled=false; msg(setBox,M.t('netErr'),'err'); });
+    });
+    setBox.appendChild(sn);
+    setBox.appendChild(field('set-class',M.t('className'),'text',''));
+    var sc=el('button','btn ghost',M.t('saveClass')); sc.type='button';
+    sc.addEventListener('click',function(){
+      var cid=val('set-class');
+      sc.disabled=true;
+      M.saveProfile({classId:cid.slice(0,40)}).then(function(){ sc.disabled=false; msg(setBox,M.t('classSaved'),'ok'); })
+        .catch(function(){ sc.disabled=false; msg(setBox,M.t('classFailed'),'err'); });
+    });
+    setBox.appendChild(sc);
     if(pendingMerge){
       pendingMerge=false;
       msg(c,M.t('mergeNew'),'ok');
