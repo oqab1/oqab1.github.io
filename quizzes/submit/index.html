@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Submit a quiz | Oqab English</title>
+<meta name="description" content="Send a quiz you wrote to Mr. Ahmed Oqab. Seven lines per question.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shared/nav.css">
+<style>
+:root{--green:#1f6b4f;--green-d:#17543e;--navy:#0b2545;--ink:#2b2b2b;--muted:#5f5648;--cream:#f6f2ea;--card:#fffdf7;--line:#d9d1c0}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Bree Serif',Georgia,serif;color:var(--ink);background:var(--cream);line-height:1.6}
+.hero{background:var(--navy);color:#fff;padding:1.5rem .9rem 1.2rem}
+.hero .in{max-width:760px;margin:0 auto}
+.hero h1{margin:0 0 .25rem;font-size:1.55rem}
+.hero p{margin:0;color:#cfe0f7;font-size:.95rem}
+.wrap{max-width:760px;margin:0 auto;padding:1rem .9rem 2.4rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.8rem;padding:1rem;margin-bottom:.9rem}
+label{display:block;margin:.7rem 0 .25rem;color:var(--navy);font-size:.95rem}
+.row{display:flex;gap:.6rem;flex-wrap:wrap}
+.row>div{flex:1 1 180px}
+input,select,textarea{width:100%;font:inherit;font-size:1rem;padding:.6rem .65rem;border:1px solid var(--line);border-radius:.5rem;background:#fff;color:var(--ink)}
+textarea{min-height:15rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.5;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--green);outline-offset:1px}
+.btn{display:inline-block;font:inherit;font-size:1rem;padding:.7rem 1rem;border-radius:.6rem;border:1px solid var(--green);background:var(--green);color:#fff;cursor:pointer}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--green-d)}
+.state{display:flex;align-items:center;gap:.5rem;font-size:.95rem;padding:.6rem .75rem;border-radius:.6rem;margin-top:.6rem}
+.state.ok{background:#e7f3ec;border:1px solid #bfdccc;color:var(--green-d)}
+.state.bad{background:#fdeee9;border:1px solid #e6b8a8;color:#8a3418}
+.state ul{margin:.2rem 0 0 1.1rem;padding:0}
+.state li{margin:.15rem 0;font-size:.9rem}
+.hint{font-size:.85rem;color:var(--muted);margin:.35rem 0 0}
+.preview{background:#fff8e1;border:1px solid #ecd9a8;color:#6b4d09;border-radius:.6rem;padding:.55rem .7rem;font-size:.85rem;margin-bottom:.9rem}
+footer{max-width:760px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);font-size:.85rem;text-align:center}
+</style>
+</head>
+<body>
+<div data-oqnav></div>
+
+<section class="hero">
+  <div class="in">
+    <h1>Submit a quiz</h1>
+    <p>Seven lines per question. Mr. Ahmed Oqab reads every quiz before it appears on the site.</p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <form class="card" id="form" novalidate>
+    <div class="row">
+      <div>
+        <label for="first">First name</label>
+        <input id="first" name="first" autocomplete="given-name" maxlength="24" required>
+      </div>
+      <div>
+        <label for="klass">Class</label>
+        <input id="klass" name="klass" maxlength="8" placeholder="7D" required>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="subject">Subject</label>
+        <select id="subject" name="subject" required></select>
+      </div>
+      <div>
+        <label for="grade">Grade</label>
+        <select id="grade" name="grade" required></select>
+      </div>
+    </div>
+    <label for="title">Quiz title</label>
+    <input id="title" name="title" maxlength="70" placeholder="Past simple or past continuous" required>
+
+    <label for="text">The quiz</label>
+    <textarea id="text" name="text" spellcheck="false" placeholder="Q: What is the past simple of &quot;go&quot;?&#10;A) goed&#10;B) went&#10;C) gone&#10;D) going&#10;ANSWER: B&#10;WHY: &quot;Went&quot; is the past simple form of &quot;go&quot;."></textarea>
+    <p class="hint">One empty line between questions. Between 5 and 30 questions. <a href="/oqab-games/how-to-make-a-quiz.html">How to make a quiz</a></p>
+
+    <div id="state"></div>
+    <button class="btn" id="send" type="submit" disabled>Send to Mr. Ahmed Oqab</button>
+  </form>
+</main>
+
+<div data-oqfooter></div>
+<script src="/shared/quizzes.js"></script>
+<script src="/shared/nav.js"></script>
+<script src="/shared/footer.js"></script>
+<script>
+(function () {
+  var f = document.getElementById('form'), st = document.getElementById('state'), send = document.getElementById('send');
+  var subj = document.getElementById('subject'), gr = document.getElementById('grade');
+  OQZ.SUBJECTS.forEach(function (s) { var o = document.createElement('option'); o.value = s; o.textContent = s; subj.appendChild(o); });
+  OQZ.GRADES.forEach(function (g) { var o = document.createElement('option'); o.value = g; o.textContent = 'Grade ' + g; gr.appendChild(o); });
+  subj.value = 'English'; gr.value = '7';
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+
+  function check() {
+    var text = document.getElementById('text').value;
+    var r = OQZ.parse(text);
+    var n = r.questions.length;
+    var problems = r.problems.slice();
+    if (!problems.length && n < OQZ.MIN_Q) problems.push({ line: 1, msg: 'a quiz needs at least ' + OQZ.MIN_Q + ' questions (this has ' + n + ')' });
+    if (n > OQZ.MAX_Q) problems.push({ line: 1, msg: 'a quiz can have at most ' + OQZ.MAX_Q + ' questions (this has ' + n + ')' });
+    var warns = problems.length ? [] : OQZ.lengthWarnings(r.questions);
+    var meta = ['first', 'klass', 'title'].every(function (id) { return document.getElementById(id).value.trim(); });
+
+    if (problems.length) {
+      st.className = 'state bad';
+      st.innerHTML = '<div><strong>' + problems.length + ' problem' + (problems.length === 1 ? '' : 's') + '</strong><ul>' +
+        problems.slice(0, 8).map(function (p) { return '<li>Line ' + p.line + ': ' + esc(p.msg) + '</li>'; }).join('') + '</ul></div>';
+    } else {
+      st.className = 'state ok';
+      st.innerHTML = '<div><strong>' + n + ' question' + (n === 1 ? '' : 's') + ' ready</strong>' +
+        (warns.length ? '<ul>' + warns.slice(0, 5).map(function (p) { return '<li>Line ' + p.line + ': ' + esc(p.msg) + ' (Mr. Ahmed will see this)</li>'; }).join('') + '</ul>' : '') +
+        (meta ? '' : '<div class="hint">Add your first name, class and a title to send it.</div>') + '</div>';
+    }
+    send.disabled = !!(problems.length || !meta);
+    return { ok: !problems.length && meta, questions: r.questions };
+  }
+
+  document.getElementById('text').addEventListener('input', check);
+  ['first', 'klass', 'title'].forEach(function (id) { document.getElementById(id).addEventListener('input', check); });
+
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var res = check();
+    if (!res.ok) return;
+    send.disabled = true;
+    st.className = 'state ok';
+    st.innerHTML = '<div><strong>Sending...</strong></div>';
+    OQZ.submit({
+      title: document.getElementById('title').value.trim(),
+      subject: subj.value, grade: gr.value,
+      firstName: document.getElementById('first').value.trim(),
+      className: document.getElementById('klass').value.trim().toUpperCase(),
+      text: document.getElementById('text').value, questions: res.questions
+    }).then(function () {
+      st.className = 'state ok';
+      st.innerHTML = '<div><strong>Sent.</strong><div class="hint">Mr. Ahmed Oqab reads it first. When he approves it, it appears on the Student Quizzes page with your first name and class.</div></div>';
+      f.reset(); subj.value = 'English'; gr.value = '7';
+    }).catch(function (err) {
+      st.className = 'state bad';
+      st.innerHTML = '<div><strong>Not sent.</strong><div class="hint">' + esc(err && err.code === 'auth' ? 'Sign in with your student code first, then send the quiz.' : (err && err.message) || 'Something went wrong. Try again.') + '</div></div>';
+      send.disabled = false;
+    });
+  });
+
+  check();
+  OQZ.ready.then(function () {
+    if (!OQZ.user()) {
+      st.className = 'state bad';
+      st.innerHTML = '<div><strong>Sign in first.</strong><div class="hint">Sign in with your student code, then paste your quiz. <a href="/account/">Sign in</a></div></div>';
+    }
+  });
+})();
+</script>
+</body>
+</html>
