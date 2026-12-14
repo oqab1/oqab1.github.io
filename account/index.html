@@ -102,7 +102,7 @@ footer a{color:var(--green)}
 <div data-oqfooter></div>
 <script src="/shared/footer.js"></script>
 <script src="/shared/firebase-config.js"></script>
-<script src="/shared/account.js?v=6"></script>
+<script src="/shared/account.js?v=7"></script>
 <script>
 (function(){
   var app=document.getElementById('app');
@@ -374,7 +374,9 @@ footer a{color:var(--green)}
       phBox.appendChild(rm);
     }
     setBox.appendChild(phBox);
-    setBox.appendChild(field('set-name2',M.t('yourName'),'text',''));
+    var nameField=field('set-name2',M.t('yourName'),'text','');
+    setBox.appendChild(nameField);
+    nameField.querySelector('input').value=u.displayName||'';
     var sn=el('button','btn ghost',M.t('saveName')); sn.type='button';
     sn.addEventListener('click',function(){
       var n=val('set-name2');
