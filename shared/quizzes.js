@@ -30,12 +30,9 @@
   function parse(text) {
     var problems = [];
     var questions = [];
-    var src = String(text || '').replace(/
-/g, '
-');
+    var src = String(text || '').replace(/\r\n/g, '\n');
     if (!src.trim()) return { questions: [], problems: [{ line: 1, msg: 'Paste your quiz here.' }] };
-    var lines = src.split('
-');
+    var lines = src.split('\n');
     var block = [], blockStart = 1;
 
     function closeBlock() {
@@ -193,7 +190,7 @@
         grade: String(sub.grade),
         firstName: sub.firstName,
         className: sub.className,
-        displayName: sub.firstName + ' · ' + sub.className,
+        displayName: sub.firstName + ' \u00b7 ' + sub.className,
         text: sub.text,
         count: sub.questions.length,
         questions: sub.questions,
