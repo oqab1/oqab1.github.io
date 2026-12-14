@@ -145,7 +145,7 @@ html[dir='rtl'].oq-drawer-open header.oq-has-brand,html[dir='rtl'].oq-drawer-ope
   .oqbrand-bar .oqnav-btn.in{position:absolute;left:.5rem;top:50%;transform:translateY(-50%);margin:0;z-index:61}
 
 html.oq-drawer-open{--oq-brand-shift:calc(var(--oqnav-shift,0px)/2)}
-@media(max-width:520px){.oqnav{width:min(17rem,60vw)!important}}
+@media(max-width:520px){.oqnav{width:min(17rem,78vw)!important}}
 html.oq-drawer-open .oqnav-btn{opacity:0;pointer-events:none}
 .oqnav-btn{transition:opacity .18s ease}
 
