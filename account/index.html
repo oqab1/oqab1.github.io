@@ -102,7 +102,7 @@ footer a{color:var(--green)}
 <div data-oqfooter></div>
 <script src="/shared/footer.js"></script>
 <script src="/shared/firebase-config.js"></script>
-<script src="/shared/account.js?v=7"></script>
+<script src="/shared/account.js?v=8"></script>
 <script>
 (function(){
   var app=document.getElementById('app');
@@ -339,7 +339,7 @@ footer a{color:var(--green)}
     var phBox=el('div','photo');
     phBox.appendChild(el('p','muted',M.t('photo')));
     var img=el('img'); img.alt='';
-    img.style.cssText='width:72px;height:72px;border-radius:50%;object-fit:cover;background:#e8e3d6;display:block';
+    img.style.cssText='width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:center;background:#e8e3d6;display:block';
     if(u.photo) img.src=u.photo;
     phBox.appendChild(img);
     var pick=el('label','btn ghost',M.t('changePhoto'));
