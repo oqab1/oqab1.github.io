@@ -56,33 +56,37 @@ service cloud.firestore {
 
     // ---- students ----
     match /users/{uid} {
-      allow read: if isSelf(uid) || teachesStudent(uid) || isTeacher();
+      allow read: if isSelf(uid) || isTeacher();
       allow list: if isTeacher();
 
+      /* Exactly the document sign-up writes. Nothing that could carry a role
+         upgrade, and no field the page does not send. */
       allow create: if isSelf(uid)
-        && request.resource.data.keys().hasOnly(['code', 'classId', 'role', 'displayName', 'createdAt', 'lastSeenAt', 'consent'])
+        && request.resource.data.keys().hasOnly(['username', 'email', 'displayName', 'role', 'createdAt', 'lastSeenAt', 'consent', 'emailVerified'])
         && request.resource.data.role == 'student'
-        && validCode(request.resource.data.code)
-        && request.resource.data.classId is string
-        && request.resource.data.classId.size() <= 32
+        && request.resource.data.username is string
+        && request.resource.data.username.size() <= 60
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 120
         && request.resource.data.displayName is string
         && request.resource.data.displayName.size() <= 40
+        && request.resource.data.createdAt is string
+        && request.resource.data.lastSeenAt is string
+        && request.resource.data.emailVerified is bool
         && validConsent(request.resource.data.consent);
 
-      // role, code and classId are fixed at creation
+      /* A student may refresh their own lastSeen, name and confirmed flag.
+         Role, username, email and the creation date are frozen at sign-up, so
+         nobody can promote themselves. */
       allow update: if isSelf(uid)
         && request.resource.data.role == resource.data.role
-        && request.resource.data.code == resource.data.code
-        && request.resource.data.classId == resource.data.classId
-        && request.resource.data.keys().hasOnly(['code', 'classId', 'role', 'displayName', 'createdAt', 'lastSeenAt', 'consent']);
+        && request.resource.data.username == resource.data.username
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.keys().hasOnly(['username', 'email', 'displayName', 'role', 'createdAt', 'lastSeenAt', 'consent', 'emailVerified', 'disabled', 'disabledAt', 'disabledBy']);
 
-      // A teacher can disable an account (no sign-in to the site's own data) but
-      // cannot rewrite a student's code, class or role.
-      allow update: if isTeacher()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['disabled', 'disabledAt', 'disabledBy'])
-        && request.resource.data.disabled is bool;
-
-      allow delete: if isTeacher();
+      /* The teacher account controls the site's data. */
+      allow update, delete: if isTeacher();
     }
 
     /* One document per username, created once and never updated, so two people
@@ -91,12 +95,15 @@ service cloud.firestore {
        create rule is what actually decides. */
     match /usernames/{key} {
       allow read: if true;
-      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;
-      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow create: if isTeacher() || (request.auth != null && request.resource.data.uid in ['', request.auth.uid]);
+      allow delete: if isTeacher() || (request.auth != null && resource.data.uid == request.auth.uid);
     }
 
     match /progress/{uid}/sections/{section} {
-      allow read: if isSelf(uid) || teachesStudent(uid);
+      // a student reads his own, a class teacher reads his class, and the
+      // teacher role reads every student (the teacher section lists them)
+      allow read: if isSelf(uid) || teachesStudent(uid) || isTeacher();
+      allow write: if isTeacher();
 
       allow write: if isSelf(uid)
         && knownSection(section)
@@ -119,7 +126,7 @@ service cloud.firestore {
 
     // ---- classes and join codes ----
     match /classes/{classId} {
-      allow read: if signedIn();
+      allow read: if signedIn() || isTeacher();
       allow create, update: if isTeacher()
         && request.resource.data.keys().hasOnly(['label', 'teacherUid', 'active'])
         && request.resource.data.teacherUid == request.auth.uid
