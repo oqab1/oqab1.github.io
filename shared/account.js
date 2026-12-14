@@ -158,6 +158,80 @@
   /* Skill Practice reuses the MAP Training profile store, so it syncs through
      the same document instead of writing a duplicate copy on every save. */
   ADAPTERS.skillPractice = { alias: 'map' };
+  /* Practice app (the games repo, same origin): every key it owns starts oqg.
+     Its payload is the saved game sets, the team settings and the session in
+     progress, so a signed-in student carries all three between devices. */
+  ADAPTERS.practice = {
+    key: 'oqg.*', doc: 'practice', label: { ar: '\u0627\u0644\u062a\u062f\u0631\u064a\u0628', en: 'Practice' },
+    gap: 45000, cap: 60,
+    read: function () {
+      var out = {}, i, k;
+      try {
+        for (i = 0; i < localStorage.length; i++) {
+          k = localStorage.key(i);
+          if (k && k.indexOf('oqg.') === 0) out[k] = readJSON(k, null);
+        }
+      } catch (e) {}
+      return Object.keys(out).length ? out : null;
+    },
+    write: function (data) {
+      if (!data || typeof data !== 'object') return;
+      Object.keys(data).forEach(function (k) {
+        if (k.indexOf('oqg.') !== 0 || data[k] == null) return;
+        set(k, JSON.stringify(data[k]));
+      });
+    },
+    /* A live session is one game on one device: two sessions are never blended.
+       The further-along one wins, and a tie keeps the local copy. */
+    merge: function (local, cloud) {
+      local = local || null; cloud = cloud || null;
+      if (!local && !cloud) return null;
+      if (!local) return cloud;
+      if (!cloud) return local;
+      var out = {}, keys = {}, k;
+      Object.keys(local).forEach(function (x) { keys[x] = 1; });
+      Object.keys(cloud).forEach(function (x) { keys[x] = 1; });
+      Object.keys(keys).forEach(function (name) {
+        var a = local[name], b = cloud[name];
+        if (name === 'oqg.session.v1') { out[name] = pickSession(a, b); return; }
+        if (name === 'oqg.games.v1') { out[name] = pickGames(a, b); return; }
+        out[name] = mergeValue(a, b);
+      });
+      return out;
+    },
+    summary: function (d) {
+      var g = d && d['oqg.games.v1'], s = d && d['oqg.session.v1'];
+      var n = Array.isArray(g) ? g.length : 0;
+      return { masteryPct: 0, itemsDone: n, lastActivityAt: (s && (s.updatedAt || s.startedAt)) || null };
+    }
+  };
+  function sessionDone(x) { try { return x && x.used ? Object.keys(x.used).length : 0; } catch (e) { return 0; } }
+  function pickSession(a, b) {
+    if (!a) return b; if (!b) return a;
+    var da = sessionDone(a), db = sessionDone(b);
+    if (da !== db) return da > db ? a : b;
+    var ta = a.updatedAt || a.startedAt || '', tb = b.updatedAt || b.startedAt || '';
+    if (ta === tb) return a;
+    return ta > tb ? a : b;
+  }
+  /* Game sets merge by id: a set on both sides keeps the local copy (that is
+     the one being edited here), and a set only one side has is added. */
+  function pickGames(a, b) {
+    if (!Array.isArray(a)) return Array.isArray(b) ? b : a;
+    if (!Array.isArray(b)) return a;
+    var byId = {}, order = [];
+    a.forEach(function (g) { var id = g && g.id; if (id == null) return; byId[id] = g; order.push(id); });
+    b.forEach(function (g) {
+      var id = g && g.id; if (id == null) return;
+      if (!(id in byId)) { byId[id] = g; order.push(id); }
+    });
+    return order.map(function (id) { return byId[id]; });
+  }
+  function mergeSection(name, local, cloud) {
+    var a = M.adapter(name);
+    if (a && a.merge) { try { return a.merge(local, cloud); } catch (e) {} }
+    return mergeValue(local, cloud);
+  }
   ADAPTERS.diagnostic = {
     key: 'oqab-diag-*', doc: 'diagnostic', label: { ar: 'اختبار تحديد المستوى', en: 'Placement diagnostic' },
     read: function () {
@@ -188,11 +262,15 @@
       return { masteryPct: 0, itemsDone: items, lastActivityAt: last };
     }
   };
-  M.sections = ['map', 'skillPractice', 'vocabulary', 'grammar', 'diagnostic'];
+  M.sections = ['map', 'skillPractice', 'vocabulary', 'grammar', 'diagnostic', 'practice'];
   M.adapter = function (name) {
     var a = ADAPTERS[name];
     return a && a.alias ? ADAPTERS[a.alias] : a;
   };
+  /* The documents that sync. One list, so no path can drift from another. */
+  var SECTION_DOCS = ['map', 'vocabulary', 'grammar', 'diagnostic', 'practice'];
+  M.SECTION_DOCS = SECTION_DOCS;
+  M.mergeSection = mergeSection;
   var ALIAS_LABEL = { skillPractice: { ar: 'سكيل براكتس', en: 'Skill Practice' } };
   M.sectionLabel = function (name, lang) {
     if (ALIAS_LABEL[name]) return ALIAS_LABEL[name][lang] || ALIAS_LABEL[name].en;
@@ -206,7 +284,7 @@
       signin: 'دخول', signout: 'خروج', account: 'حسابي', create: 'إنشاء حساب',
       code: 'كود الطالب', pin: 'الرقم السري', confirmPin: 'تأكيد الرقم السري', joinCode: 'كود الصف',
       displayName: 'اسمك الأول (اختياري)', consent: 'أوافق على حفظ بياناتي كما هو موضح في',
-      privacy: 'إشعار الخصوصية', save: 'حفظ', cancel: 'إلغاء', changePin: 'تغيير الرقم السري',
+      privacy: 'إشعار الخصوصية', save: 'حفظ', cancel: 'إلغاء', changePin: 'تغيير كلمة السر',
       signedInAs: 'مسجّل', notSignedIn: 'غير مسجّل', clearDevice: 'تسجيل الخروج ومسح هذا الجهاز',
       signoutKeep: 'تسجيل الخروج', mergeLine: 'تم حفظ تقدمك في حسابك.', mergeNew: 'تم حفظ تقدمك في حسابك.',
       firstTime: 'أول مرة؟ أنشئ حسابك', haveAccount: 'عندك حساب؟ سجّل الدخول',
@@ -215,15 +293,19 @@
       wrong: 'الكود أو الرقم السري غير صحيح.', exists: 'الحساب موجود بالفعل، سجّل الدخول.', taken: 'الكود مستخدم بالفعل.',
       noConfig: 'الحسابات غير مفعّلة على هذا الموقع بعد.', netErr: 'تعذّر الاتصال. جرّب تاني.',
       saved: 'محفوظ في حسابك', pending: 'هيتزامن لما يرجع الاتصال', syncing: 'جاري الحفظ…',
-      pinChanged: 'تم تغيير الرقم السري.', pinWrong: 'الرقم السري الحالي غير صحيح.',
-      changePinHint: 'اختر رقماً سرياً من 6 أرقام.', signOutDone: 'تم تسجيل الخروج.', cleared: 'تم مسح هذا الجهاز.',
-      note: 'التسجيل اختياري. التقدم بيتحفظ على جهازك، والحساب بيخليه يتزامن على أجهزة تانية.'
+      pinChanged: 'تم تغيير الرقم السري.', pinWrong: 'كلمة السر الحالية غير صحيحة.',
+      changePinHint: 'اختر كلمة سر من 6 حروف على الأقل.', signOutDone: 'تم تسجيل الخروج.', cleared: 'تم مسح هذا الجهاز.',
+      note: 'التسجيل اختياري. التقدم بيتحفظ على جهازك، والحساب بيخليه يتزامن على أجهزة تانية.',
+      userName: 'اسمك', userUser: 'اسم المستخدم أو الإيميل', userPass: 'رقم سري أو كلمة سر',
+      userPass2: 'تأكيده', userTaken: 'اسم المستخدم ده محجوز. جرّب اسم تاني.',
+      userFree: 'اسم المستخدم ده متاح.', userChecking: 'بنتأكد...', badUser: 'اكتب اسم مستخدم من 3 إلى 20 حرف أو رقم، أو إيميل كامل.',
+      badPass: 'كلمة السر لازم 6 حروف على الأقل.', passMismatch: 'الكلمتين مش متطابقتين.', needName: 'اكتب اسمك.'
     },
     en: {
       signin: 'Sign in', signout: 'Sign out', account: 'My account', create: 'Create account',
-      code: 'Student code', pin: 'PIN', confirmPin: 'Confirm PIN', joinCode: 'Class join code',
+      code: 'Student code', pin: 'Password', confirmPin: 'Confirm PIN', joinCode: 'Class join code',
       displayName: 'First name (optional)', consent: 'I agree to my data being stored as described in the',
-      privacy: 'privacy notice', save: 'Save', cancel: 'Cancel', changePin: 'Change PIN',
+      privacy: 'privacy notice', save: 'Save', cancel: 'Cancel', changePin: 'Change password',
       signedInAs: 'Signed in', notSignedIn: 'Not signed in', clearDevice: 'Sign out and clear this device',
       signoutKeep: 'Sign out', mergeLine: 'Your progress is saved to your account.', mergeNew: 'Your progress is saved to your account.',
       firstTime: 'First time? Create your account', haveAccount: 'Already have an account? Sign in',
@@ -232,9 +314,13 @@
       wrong: 'That code or PIN is not right.', exists: 'That account already exists. Sign in instead.', taken: 'That code is already taken.',
       noConfig: 'Accounts are not switched on for this site yet.', netErr: 'Could not connect. Try again.',
       saved: 'Saved to your account', pending: 'Will sync when you are back online', syncing: 'Saving...',
-      pinChanged: 'PIN changed.', pinWrong: 'The current PIN is not right.',
-      changePinHint: 'Choose a 6-digit PIN.', signOutDone: 'Signed out.', cleared: 'This device was cleared.',
-      note: 'Signing in is optional. Progress stays on this device, and an account syncs it to other devices.'
+      pinChanged: 'PIN changed.', pinWrong: 'The current password is not right.',
+      changePinHint: 'Choose a password of at least 6 characters.', signOutDone: 'Signed out.', cleared: 'This device was cleared.',
+      note: 'Signing in is optional. Progress stays on this device, and an account syncs it to other devices.',
+      userName: 'Your name', userUser: 'Username or email', userPass: 'Secret number or password',
+      userPass2: 'Confirm it', userTaken: 'This username is already taken. Try another one.',
+      userFree: 'That username is free.', userChecking: 'Checking...', badUser: 'Use 3-20 letters or numbers for the username, or a full email address.',
+      badPass: 'The password needs at least 6 characters.', passMismatch: 'The two passwords do not match.', needName: 'Type your name.'
     }
   };
   var lang = get(LANG_KEY, 'en') === 'ar' ? 'ar' : 'en';
@@ -253,6 +339,14 @@
      One browser, one identity: device copies of section data and any in-flight
      session belong to whoever is signed in, so they are namespaced by that
      identity and never inherited by the next person on a shared device. */
+  /* Which student the copies on this device belong to. Without this, the next
+     student to sign in on a shared device would inherit the last one's work. */
+  var OWNER_KEY = 'oqab-acct-owner';
+  function ownerOf() { return get(OWNER_KEY, ''); }
+  function setOwner(v) { set(OWNER_KEY, v || ''); }
+  M.ownerOf = ownerOf;
+  M.setOwner = setOwner;
+
   M.scope = function () {
     try { if (state.user && state.user.uid) return 'u-' + state.user.uid; } catch (e) {}
     try { return 'd-' + deviceId(); } catch (e) { return 'd-anon'; }
@@ -295,6 +389,7 @@
   };
 
   /* Signing in as a student ends a teacher session: one identity per browser. */
+  M.replaceTeacherIdentity = replaceTeacherIdentity;
   function replaceTeacherIdentity() {
     try {
       if (window.OQTeacher && OQTeacher.state && OQTeacher.state.isTeacher && OQTeacher.signOut) {
@@ -324,7 +419,7 @@
       state.queued = true; state.lastResult = 'pending'; renderStrip();
     });
   }
-  function sectionNames() { return ['map', 'vocabulary', 'grammar', 'diagnostic']; }
+  function sectionNames() { return SECTION_DOCS.slice(); }
   function flush(force) {
     if (!state.user || !state.backend || state.flushing) return Promise.resolve();
     var now = Date.now();
@@ -333,8 +428,8 @@
       var data = a.read();
       if (!data) return false;
       if (signature(data) === state.pushed[n]) return false;
-      if ((state.writesThisSession[n] || 0) >= WRITE_SESSION_CAP) return false;
-      return force || (now - (state.lastWrite[n] || 0)) >= WRITE_MIN_GAP;
+      if ((state.writesThisSession[n] || 0) >= (a.cap || WRITE_SESSION_CAP)) return false;
+      return force || (now - (state.lastWrite[n] || 0)) >= (a.gap || WRITE_MIN_GAP);
     });
     if (!names.length) return Promise.resolve();
     state.flushing = true;
@@ -380,13 +475,13 @@
   /* ---------------- sign-in merge ---------------- */
   function readAllSections(uid) {
     return state.backend.getSections(uid).then(function (docs) {
-      var merged = {}, changed = false, names = ['map', 'vocabulary', 'grammar', 'diagnostic'];
+      var merged = {}, changed = false, names = SECTION_DOCS.slice();
       names.forEach(function (name) {
         var a = M.adapter(name); if (!a) return;
         var local = a.read();
         var cloud = docs && docs[a.doc] ? docs[a.doc].data : null;
         if (!local && !cloud) return;
-        var m = mergeValue(local || null, cloud || null);
+        var m = mergeSection(name, local || null, cloud || null);
         if (m) {
           a.write(m);
           merged[name] = m;
@@ -502,7 +597,7 @@
         state.user = u || null;
         state.ready = true;
         identityEvent('');
-        if (u) mergeAndSync().then(renderStrip);
+        if (u) { M.setOwner(u.uid); mergeAndSync().then(function () { renderStrip(); identityEvent('merged'); }); }
         renderStrip();
         return state;
       });
@@ -515,7 +610,16 @@
   var M = window.OQAccount;
   var state = M.state;
 
-  function emailFor(code) { return String(code || '').trim().toLowerCase() + '@students.oqab.invalid'; }
+  /* An account is a username or an email address plus a password.
+     A username is turned into a non-deliverable address; a real email is used as it is. */
+  function emailFor(id) {
+    var v = String(id || '').trim().toLowerCase();
+    if (v.indexOf('@') > 0) return v;
+    return v + '@students.oqab.invalid';
+  }
+  function isEmail(id) { return String(id || '').indexOf('@') > 0; }
+  function usernameKey(id) { return String(id || '').trim().toLowerCase(); }
+  function validUsername(id) { return /^[a-z0-9][a-z0-9._-]{2,19}$/.test(usernameKey(id)); }
   function normCode(c) { return String(c || '').trim().toLowerCase(); }
   function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
   function sha256(s) {
@@ -525,6 +629,8 @@
     return Promise.reject(new Error('no-crypto'));
   }
   M.emailFor = emailFor;
+  M.isEmail = isEmail;
+  M.validUsername = validUsername;
 
   /* ---------------- mock backend (local test server, never used in production) ---------------- */
   function mockBackend(base) {
@@ -547,6 +653,9 @@
           try { localStorage.setItem('oqm-session', JSON.stringify(u)); } catch (e) {}
           window.__OQ_MOCK_USER = u; return u;
         });
+      },
+      usernameFree: function (key) {
+        return call('/__mock/username/' + encodeURIComponent(key)).then(function (j) { return !!j.free; }).catch(function () { return null; });
       },
       createAccount: function (o) {
         return call('/__mock/create', o).then(function (u) {
@@ -600,24 +709,57 @@
           return a.authMod.signInWithEmailAndPassword(a.auth, emailFor(code), pin);
         }).then(function (cred) { return loadUser(cred.user.uid); });
       },
+      /* Is this username free? A read of the reservation document: the answer is
+         only a hint for the form, the create rule below is what actually decides. */
+      usernameFree: function (key) {
+        return load().then(function (a) {
+          return a.dbMod.getDoc(a.dbMod.doc(a.db, 'usernames', key));
+        }).then(function (snap) { return !snap.exists(); })
+          .catch(function () { return null; });
+      },
       createAccount: function (o) {
-        return this.joinClass(o.joinCode).then(function (cls) {
-          return load().then(function (a) {
-            return a.authMod.createUserWithEmailAndPassword(a.auth, emailFor(o.code), o.pin);
-          }).then(function (cred) {
-            var uid = cred.user.uid;
-            var userDoc = {
-              code: normCode(o.code), classId: cls.classId, role: 'student',
-              displayName: (o.displayName || '').slice(0, 40), createdAt: new Date().toISOString(),
-              lastSeenAt: new Date().toISOString(),
-              consent: { version: '2026-12-12', at: new Date().toISOString(), by: 'student' }
-            };
-            return load().then(function (a) {
-              return a.dbMod.setDoc(a.dbMod.doc(a.db, 'users', uid), userDoc);
-            }).then(function () {
-              return { uid: uid, code: userDoc.code, classId: userDoc.classId, role: 'student', displayName: userDoc.displayName };
+        var id = String(o.identifier || '').trim().toLowerCase();
+        var key = usernameKey(id), viaEmail = isEmail(id);
+        var auth = null, uid = null;
+        return load().then(function (a) {
+          auth = a;
+          /* the reservation first: if the name is gone, no auth user is created */
+          if (viaEmail) return null;
+          return a.dbMod.setDoc(a.dbMod.doc(a.db, 'usernames', key), { uid: '', createdAt: new Date().toISOString() })
+            .catch(function (e) {
+              var c = (e && (e.code || e.message)) || '';
+              /* the reservation document is a second lock. If its rules are not
+                 deployed yet the name is still unique, because the account's
+                 address is built from it and Firebase Auth refuses a repeat. */
+              if (/permission-denied|insufficient/i.test(c)) return null;
+              var x = new Error('username-taken'); x.code = 'username-taken'; throw x;
             });
+        }).then(function () {
+          return auth.authMod.createUserWithEmailAndPassword(auth.auth, emailFor(id), o.password);
+        }).then(function (cred) {
+          uid = cred.user.uid;
+          var userDoc = {
+            username: viaEmail ? '' : key, email: viaEmail ? id : '',
+            displayName: (o.name || '').slice(0, 40), role: 'student',
+            createdAt: new Date().toISOString(), lastSeenAt: new Date().toISOString(),
+            consent: { version: '2026-12-13', at: new Date().toISOString(), by: 'student' }
+          };
+          var chain = Promise.resolve();
+          if (!viaEmail) {
+            chain = chain.then(function () {
+              return auth.dbMod.setDoc(auth.dbMod.doc(auth.db, 'usernames', key), { uid: uid, createdAt: userDoc.createdAt })
+                .catch(function () {});
+            });
+          }
+          return chain.then(function () {
+            return auth.dbMod.setDoc(auth.dbMod.doc(auth.db, 'users', uid), userDoc);
+          }).then(function () {
+            return { uid: uid, username: userDoc.username, email: userDoc.email, code: userDoc.username, classId: '', role: 'student', displayName: userDoc.displayName };
           });
+        }).catch(function (e) {
+          /* a name taken at the last moment must not leave a half account behind */
+          if (uid && auth && auth.authMod) { try { auth.authMod.deleteUser(auth.auth.currentUser).catch(function () {}); } catch (e2) {} }
+          throw e;
         });
       },
       joinClass: function (joinCode) {
@@ -654,7 +796,7 @@
       },
       getSections: function (uid) {
         return load().then(function (a) {
-          var names = ['map', 'vocabulary', 'grammar'];
+          var names = M.SECTION_DOCS.slice();
           return Promise.all(names.map(function (n) {
             return a.dbMod.getDoc(a.dbMod.doc(a.db, 'progress', uid, 'sections', n))
               .then(function (s) { return [n, s.exists() ? s.data() : null]; })
@@ -684,12 +826,22 @@
   function friendly(err) {
     var c = (err && (err.code || err.message)) || '';
     if (/wrong-password|invalid-credential|user-not-found|invalid-login/.test(c)) return M.t('wrong');
-    if (/email-already-in-use/.test(c)) return M.t('exists');
+    if (c === 'username-taken') return M.t('userTaken');
+    if (/email-already-in-use/.test(c)) return M.t('userTaken');
     if (/network|offline|unavailable/.test(c)) return M.t('netErr');
     if (c === 'bad-join') return M.t('badJoin');
     return M.t('netErr');
   }
   M.friendly = friendly;
+
+  M.usernameFree = function (id) {
+    var v = String(id || '').trim().toLowerCase();
+    if (!v || isEmail(v) || !validUsername(v)) return Promise.resolve(null);
+    return M.ready().then(function () {
+      if (!state.backend || !state.backend.usernameFree) return null;
+      return state.backend.usernameFree(v);
+    });
+  };
 
   M.signIn = function (code, pin) {
     return M.ready().then(function () {
@@ -697,14 +849,17 @@
       var previous = state.user && state.user.uid;
       return state.backend.signIn(code, pin).then(function (u) {
         window.__OQ_MOCK_USER = state.mode === 'mock' ? u : window.__OQ_MOCK_USER;
-        if (previous && previous !== u.uid) M.clearDeviceCopies();
+        var owner = M.ownerOf();
+        var stranger = (previous && previous !== u.uid) || (owner && owner !== u.uid);
+        if (stranger) M.clearDeviceCopies();
+        M.setOwner(u.uid);
         state.user = u; state.writesThisSession = {}; state.queued = false;
         M.notice = '';
-        return replaceTeacherIdentity().then(function (wasTeacher) {
+        return M.replaceTeacherIdentity().then(function (wasTeacher) {
           if (wasTeacher) M.notice = 'You are signed in as a student now, so the teacher session on this device was signed out.';
           return M.mergeAndSync().then(function (changed) {
             M.renderStrip();
-            identityEvent(wasTeacher ? 'teacher' : (previous && previous !== u.uid ? 'student' : ''));
+            M.identityEvent(wasTeacher ? 'teacher' : (stranger ? 'student' : ''));
             return { user: u, merged: changed, replaced: wasTeacher ? 'teacher' : '' };
           });
         });
@@ -716,19 +871,22 @@
     return M.ready().then(function () {
       if (!state.backend) throw new Error('no-config');
       return state.backend.createAccount({
-        code: normCode(o.code), pin: o.pin, joinCode: o.joinCode,
-        displayName: o.displayName || '', consent: true
+        identifier: String(o.identifier || '').trim().toLowerCase(), password: o.password,
+        name: o.name || '', consent: true
       }).then(function (u) {
         window.__OQ_MOCK_USER = state.mode === 'mock' ? u : window.__OQ_MOCK_USER;
         var previous = state.user && state.user.uid;
-        if (previous && previous !== u.uid) M.clearDeviceCopies();
+        var owner2 = M.ownerOf();
+        var stranger2 = (previous && previous !== u.uid) || (owner2 && owner2 !== u.uid);
+        if (stranger2) M.clearDeviceCopies();
+        M.setOwner(u.uid);
         state.user = u; state.writesThisSession = {}; state.queued = false;
         M.notice = '';
-        return replaceTeacherIdentity().then(function (wasTeacher) {
+        return M.replaceTeacherIdentity().then(function (wasTeacher) {
           if (wasTeacher) M.notice = 'You are signed in as a student now, so the teacher session on this device was signed out.';
           return M.mergeAndSync().then(function (changed) {
             M.renderStrip();
-            identityEvent(wasTeacher ? 'teacher' : '');
+            M.identityEvent(wasTeacher ? 'teacher' : (stranger2 ? 'student' : ''));
             return { user: u, merged: changed, replaced: wasTeacher ? 'teacher' : '' };
           });
         });
@@ -746,11 +904,11 @@
   M.signOut = function (clearDevice) {
     return M.ready().then(function () {
       return (state.backend ? state.backend.signOut() : Promise.resolve()).then(function () {
-        if (clearDevice) M.clearDeviceCopies();
+        if (clearDevice) { M.clearDeviceCopies(); M.setOwner(''); }
         window.__OQ_MOCK_USER = null;
         state.user = null; state.lastResult = null; state.dirty = {}; state.pushed = {}; state.writesThisSession = {};
         M.renderStrip();
-        identityEvent('signed-out');
+        M.identityEvent('signed-out');
         return { cleared: !!clearDevice };
       });
     });
@@ -758,13 +916,13 @@
 
   M.mergeAndSync = function () {
     if (!state.user || !state.backend) return Promise.resolve(false);
-    var names = ['map', 'vocabulary', 'grammar'], changed = false;
+    var names = M.SECTION_DOCS.slice(), changed = false;
     return state.backend.getSections(state.user.uid).then(function (docs) {
       names.forEach(function (n) {
         var a = M.adapter(n); if (!a) return;
         var local = a.read(), cloud = docs && docs[a.doc] ? docs[a.doc].data : null;
         if (!local && !cloud) return;
-        var m = M.merge(local || null, cloud || null);
+        var m = M.mergeSection(n, local || null, cloud || null);
         if (!m) return;
         a.write(m);
         if (!cloud || JSON.stringify(cloud) !== JSON.stringify(m)) changed = true;
