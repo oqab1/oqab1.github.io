@@ -86,13 +86,13 @@
     a.className = 'oqnav-acct';
     a.href = '/account/';
     if (st.signedIn) {
-      a.style.display = 'flex'; a.style.alignItems = 'center'; a.style.gap = '.5rem';
+      a.style.display = 'flex'; a.style.alignItems = 'center'; a.style.gap = '.5rem'; a.style.flexWrap = 'wrap';
       a.appendChild(accountAvatar(st, 'oqnav-acct-av'));
       var t = document.createElement('span');
       t.textContent = st.name || 'My account';
       /* the name gets the room: it shortens with an ellipsis, the sign-out
          label keeps its width */
-      t.style.cssText = 'flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
+      t.style.cssText = 'flex:1 1 60%;min-width:6ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
       a.appendChild(t);
       var out = document.createElement('span');
       out.className = 'oqnav-acct-out';
