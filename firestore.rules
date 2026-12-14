@@ -62,7 +62,7 @@ service cloud.firestore {
       /* Exactly the document sign-up writes. Nothing that could carry a role
          upgrade, and no field the page does not send. */
       allow create: if isSelf(uid)
-        && request.resource.data.keys().hasOnly(['username', 'email', 'displayName', 'role', 'createdAt', 'lastSeenAt', 'consent', 'emailVerified'])
+        && request.resource.data.keys().hasOnly(['username', 'email', 'displayName', 'role', 'createdAt', 'lastSeenAt', 'consent', 'emailVerified', 'photo'])
         && request.resource.data.role == 'student'
         && request.resource.data.username is string
         && request.resource.data.username.size() <= 60
@@ -83,7 +83,8 @@ service cloud.firestore {
         && request.resource.data.username == resource.data.username
         && request.resource.data.email == resource.data.email
         && request.resource.data.createdAt == resource.data.createdAt
-        && request.resource.data.keys().hasOnly(['username', 'email', 'displayName', 'role', 'createdAt', 'lastSeenAt', 'consent', 'emailVerified', 'disabled', 'disabledAt', 'disabledBy']);
+        && request.resource.data.keys().hasOnly(['username', 'email', 'displayName', 'role', 'createdAt', 'lastSeenAt', 'consent', 'emailVerified', 'photo', 'disabled', 'disabledAt', 'disabledBy'])
+        && (!request.resource.data.keys().hasAny(['photo']) || (request.resource.data.photo is string && request.resource.data.photo.size() <= 200000));
 
       /* The teacher account controls the site's data. */
       allow update, delete: if isTeacher();
