@@ -293,6 +293,9 @@
       resetNoEmail: 'الحساب ده مالوش إيميل، فمش ممكن نبعت رابط تغييره.',
       resetSent: 'بص على إيميلك، بعتنالك رابط تغيير كلمة السر.',
       resetUnknown: 'مفيش حساب بالإيميل ده.', resetSending: 'بنبعت…',
+      googleBtn: 'الدخول بحساب جوجل',
+      usePassword: 'الإيميل ده عليه حساب بكلمة سر. سجّل الدخول بكلمة السر مرة واحدة، وبعدها جوجل هيتربط بالحساب.',
+      googleCancel: 'تسجيل الدخول بجوجل اتقفل قبل ما يخلص.', googleFail: 'تسجيل الدخول بجوجل ماحصلش. جرّب تاني.',
       badPin: 'الرقم السري لازم يكون 6 أرقام.', pinMismatch: 'الرقمين مش متطابقين.', needConsent: 'لازم توافق على إشعار الخصوصية.',
       wrong: 'الإيميل أو كلمة السر غير صحيح.', exists: 'الحساب موجود بالفعل، سجّل الدخول.', taken: 'الكود مستخدم بالفعل.',
       noConfig: 'الحسابات غير مفعّلة على هذا الموقع بعد.', netErr: 'تعذّر الاتصال. جرّب تاني.',
@@ -318,6 +321,9 @@
       resetNoEmail: 'That account has no email address, so a reset link cannot be sent.',
       resetSent: 'Check your email for the reset link.',
       resetUnknown: 'We do not have an account with that email.', resetSending: 'Sending...',
+      googleBtn: 'Continue with Google',
+      usePassword: 'That email already has a password account. Sign in with your password once and Google will be connected to it.',
+      googleCancel: 'Google sign-in was closed before it finished.', googleFail: 'Google sign-in did not go through. Try again.',
       badPin: 'The PIN must be 6 digits.', pinMismatch: 'The two PINs do not match.', needConsent: 'Please agree to the privacy notice.',
       wrong: 'That email or password is not right.', exists: 'That account already exists. Sign in instead.', taken: 'That code is already taken.',
       noConfig: 'Accounts are not switched on for this site yet.', netErr: 'Could not connect. Try again.',
@@ -779,6 +785,15 @@
           return a.authMod.signInWithEmailAndPassword(a.auth, emailFor(code), pin);
         }).then(function (cred) { return loadUser(cred.user.uid); });
       },
+      /* Google. The project links accounts that share an email, so a Google
+         sign-in on an address that already has a password account lands on
+         that same uid - no second account, no lost role. */
+      signInWithGoogle: function () {
+        return load().then(function (a) {
+          var provider = new a.authMod.GoogleAuthProvider();
+          return a.authMod.signInWithPopup(a.auth, provider);
+        }).then(function (cred) { return loadUser(cred.user.uid); });
+      },
       /* Is this username free? A read of the reservation document: the answer is
          only a hint for the form, the create rule below is what actually decides. */
       usernameFree: function (key) {
@@ -961,6 +976,9 @@
     if (/email-already-in-use/.test(c)) return M.t('userTaken');
     if (/network|offline|unavailable/.test(c)) return M.t('netErr');
     if (c === 'bad-join') return M.t('badJoin');
+    if (/account-exists-with-different-credential/.test(c)) return M.t('usePassword');
+    if (/popup-closed-by-user|cancelled-popup-request/.test(c)) return M.t('googleCancel');
+    if (/popup-blocked|operation-not-supported|unauthorized-domain/.test(c)) return M.t('googleFail');
     return M.t('netErr');
   }
   M.friendly = friendly;
@@ -1034,11 +1052,9 @@
     return M.friendly(err);
   };
 
-  M.signIn = function (code, pin) {
-    return M.ready().then(function () {
-      if (!state.backend) throw new Error('no-config');
-      var previous = state.user && state.user.uid;
-      return state.backend.signIn(code, pin).then(function (u) {
+  /* One path for both sign-in methods: everything after the credential is
+     verified lives here, so Google and password cannot drift apart. */
+  function finishSignIn(u, previous) {
         window.__OQ_MOCK_USER = state.mode === 'mock' ? u : window.__OQ_MOCK_USER;
         var owner = M.ownerOf();
         var stranger = (previous && previous !== u.uid) || (owner && owner !== u.uid);
@@ -1055,7 +1071,20 @@
             return { user: u, merged: changed, replaced: wasTeacher ? 'teacher' : '' };
           });
         });
-      });
+  }
+  M.signIn = function (code, pin) {
+    return M.ready().then(function () {
+      if (!state.backend) throw new Error('no-config');
+      var previous = state.user && state.user.uid;
+      return state.backend.signIn(code, pin).then(function (u) { return finishSignIn(u, previous); });
+    });
+  };
+  M.signInWithGoogle = function () {
+    return M.ready().then(function () {
+      if (!state.backend) throw new Error('no-config');
+      if (!state.backend.signInWithGoogle) throw new Error('no-google');
+      var previous = state.user && state.user.uid;
+      return state.backend.signInWithGoogle().then(function (u) { return finishSignIn(u, previous); });
     });
   };
 
