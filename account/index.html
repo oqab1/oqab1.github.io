@@ -101,7 +101,7 @@ footer a{color:var(--green)}
 <div data-oqfooter></div>
 <script src="/shared/footer.js"></script>
 <script src="/shared/firebase-config.js"></script>
-<script src="/shared/account.js"></script>
+<script src="/shared/account.js?v=3"></script>
 <script>
 (function(){
   var app=document.getElementById('app');
@@ -174,14 +174,21 @@ footer a{color:var(--green)}
          teacher: the link uses the email already typed above */
       var fp=el('p','forgot');
       var fpl=el('button','linkbtn',M.t('forgot')); fpl.type='button'; fpl.id='in-forgot';
+      /* the label never changes while sending: a label set from a key that is
+         not in the table would show the key name itself on the page */
       fpl.addEventListener('click',function(){
+        if(fpl.disabled) return;
         var id=val('in-user');
-        fpl.disabled=true; fpl.textContent=M.t('resetSending');
+        fpl.disabled=true; fpl.setAttribute('aria-busy','true');
+        if(typeof M.resetPassword!=='function'){
+          fpl.disabled=false; fpl.removeAttribute('aria-busy');
+          msg(body,M.t('netErr'),'err'); return;
+        }
         M.resetPassword(id).then(function(){
-          fpl.disabled=false; fpl.textContent=M.t('forgot');
+          fpl.disabled=false; fpl.removeAttribute('aria-busy');
           msg(body,M.t('resetSent'),'ok');
         }).catch(function(e){
-          fpl.disabled=false; fpl.textContent=M.t('forgot');
+          fpl.disabled=false; fpl.removeAttribute('aria-busy');
           msg(body,M.resetMessage(e),'err');
         });
       });
