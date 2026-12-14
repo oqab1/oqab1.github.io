@@ -263,3 +263,54 @@ header.oq-has-brand .oqbrand-mark,.oqbrand-bar .oqbrand-mark{width:56px!importan
 /* ---- header band height: the 56px emblem sits inside the navy bar, with the
    same space above it as below, instead of crossing the band top edge ---- */
 .oqbrand-bar{min-height:calc(56px + 8px)}
+
+/* ================= one header for the whole site =================
+   Two rows on every page: a 64px bar (menu left, emblem + wordmark centred,
+   account slot right) and one row of section links with the current page
+   marked. Page-own headers keep their content and lose their reserved top
+   space, so nothing sits under a second brand. */
+html.oq-unified{padding-top:0}
+.oqhead{position:sticky;top:0;z-index:80;background:#0b2545;color:#f6f2ea;
+  font-family:"Bree Serif",Georgia,serif;box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.oqhead-bar{position:relative;display:flex;align-items:center;min-height:64px;padding:0 .6rem;gap:.5rem}
+.oqhead-menu{width:46px;height:46px;flex:none;border:0;border-radius:.7rem;background:#1f9d55;color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.oqhead-menu svg{width:24px;height:24px;display:block}
+.oqhead-menu:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.oqhead .oqbrand{position:absolute;left:50%;top:4px;transform:translateX(-50%);
+  display:inline-flex;align-items:center;gap:.45rem;text-decoration:none;background:none;border:0;padding:0;min-height:0}
+.oqhead .oqbrand-mark{width:56px;height:56px;display:block;flex:none}
+.oqhead .oqbrand-word{color:#f6f2ea;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw}
+.oqhead .oqbrand-e{color:#e6c46a}
+.oqhead-right{margin-inline-start:auto;display:flex;align-items:center;gap:.4rem;min-height:46px}
+.oqhead-acct{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:44px;padding:.2rem .75rem;
+  border-radius:2rem;border:1px solid rgba(255,255,255,.35);color:#f6f2ea;text-decoration:none;font-size:.9rem;white-space:nowrap}
+.oqhead-acct.on{padding:.15rem;border-color:transparent;background:none}
+.oqhead-av{width:44px;height:44px;border-radius:50%;background:#e6c46a;color:#0b2545;
+  display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:1.05rem}
+.oqhead-nav{display:flex;align-items:center;gap:.15rem;overflow-x:auto;overflow-y:hidden;
+  padding:.2rem .5rem;background:#0f3057;scrollbar-width:none;-ms-overflow-style:none}
+.oqhead-nav::-webkit-scrollbar{display:none}
+.oqhead-nav a{color:#cfe0f7;text-decoration:none;padding:.5rem .7rem;border-radius:.4rem;
+  white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;font-size:.95rem}
+.oqhead-nav a:hover,.oqhead-nav a:focus-visible{background:rgba(255,255,255,.12);color:#fff}
+.oqhead-nav a[aria-current=page]{background:rgba(255,255,255,.18);color:#fff;font-weight:700}
+.oqhead-nav .oqteacher-chip,.oqhead-nav .oqteacher-out{margin:0 0 0 .3rem;min-height:44px}
+/* the page keeps its own content, not its own top band */
+html.oq-unified header.hero{padding-top:1.2rem!important}
+html.oq-unified header.top{padding-top:.9rem!important}
+html.oq-unified header.mt-top{padding-top:.9rem!important}
+html.oq-unified .oqnav-band{display:none!important}
+html.oq-unified header:not(.oqhead) .oqbrand,html.oq-unified header:not(.oqhead) .oqnav-btn.in,html.oq-unified .nav .oqnav-chip{display:none!important}
+@media(max-width:520px){
+  .oqhead .oqbrand-word{font-size:.88rem}
+  .oqhead-nav a{padding:.45rem .55rem;font-size:.9rem}
+}
+
+/* the games app's own dark sub-bar is gone: the shared header is the only bar */
+html.oq-unified #nav.nav{display:none!important}
+/* every item stays on screen: the row wraps instead of running off the edge */
+@media(max-width:700px){
+  .oqhead-nav{flex-wrap:wrap;justify-content:center;row-gap:.1rem;overflow-x:visible}
+  .oqhead-nav a{padding:.4rem .5rem;font-size:.86rem}
+}
