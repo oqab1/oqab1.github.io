@@ -333,7 +333,14 @@
   };
   var lang = get(LANG_KEY, 'en') === 'ar' ? 'ar' : 'en';
   M.lang = function (l) { if (l === 'ar' || l === 'en') { lang = l; set(LANG_KEY, l); } return lang; };
-  M.t = function (k) { return (T[lang] && T[lang][k]) || (T.en[k] || k); };
+  /* A missing key must never reach the page as raw text ("resetSending"): the
+     last resort is the key split into words, not the key itself. */
+  function humanKey(k) {
+    var s = String(k == null ? '' : k).replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+      .replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
+    return s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+  }
+  M.t = function (k) { return (T[lang] && T[lang][k]) || T.en[k] || humanKey(k); };
 
   /* ---------------- sync engine ---------------- */
   var state = {
