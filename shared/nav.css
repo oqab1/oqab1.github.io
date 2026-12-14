@@ -365,3 +365,18 @@ html.oq-unified #nav.nav{display:none!important}
 .oqhead-nav a[aria-current=page]{color:#fff!important}
 .oqhead-acct{color:#f6f2ea!important;border-color:rgba(255,255,255,.35)!important}
 .oqhead .oqbrand-word{color:#f6f2ea!important}
+
+/* two balanced rows of four on a phone: eight items, four per row, nothing cut */
+@media(max-width:700px){
+  .oqhead-nav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));justify-items:center;align-items:center;column-gap:.1rem;row-gap:.15rem;overflow-x:visible}
+  .oqhead-nav a{padding:.4rem .2rem!important;font-size:13px!important;line-height:1.2;text-align:center;white-space:nowrap;max-width:100%}
+}
+@media(max-width:700px){
+  .oqhead-nav{padding:0 .45rem}
+}
+@media(max-width:430px){
+  .oqhead-nav a{font-size:12px!important;padding:.4rem .1rem!important}
+}
+@media(max-width:380px){
+  .oqhead-nav a{font-size:11px!important}
+}
