@@ -18,7 +18,7 @@
     { label: 'Privacy notice', href: '/privacy/' }
   ];
   var WA = 'https://wa.me/966599840950';
-  var path = location.pathname.replace(//index.html$/, '/');
+  var path = location.pathname.replace(/\/index\.html$/, '/');
   function current(href) {
     if (href === '/') return path === '/';
     if (href.indexOf('#') > -1) return false;
@@ -390,7 +390,7 @@
         if (t.length > 160) continue;
         if (t.indexOf('Progress is saved ' + from + '.') >= 0) {
           el.textContent = t.replace('Progress is saved ' + from + '.', 'Progress is saved ' + to + '.');
-        } else if (/^d+ games? saved /.test(t.trim()) && t.indexOf('saved ' + from + '.') >= 0) {
+        } else if (/^\d+ games? saved /.test(t.trim()) && t.indexOf('saved ' + from + '.') >= 0) {
           el.textContent = t.replace('saved ' + from + '.', 'saved ' + to + '.');
         }
       }
