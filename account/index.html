@@ -334,7 +334,7 @@ footer a{color:var(--green)}
           rows.sort(function(a,b){ return String(b.createdAt||'').localeCompare(String(a.createdAt||'')); });
           rows.forEach(function(r){
             var rowEl=el('div','trow');
-            var handle=String(r.username||r.uid||'');
+            var handle=String(r.username||r.email||r.uid||'');
             rowEl.appendChild(el('div','tname',(r.displayName? r.displayName+' · ':'')+(handle.indexOf('@')>0? handle : '@'+handle)));
             rowEl.appendChild(el('div','tmeta',(lang==='ar'?'سجّل: ':'Signed up: ')+when(r.createdAt)+' · '+(lang==='ar'?'آخر ظهور: ':'Last seen: ')+when(r.lastSeenAt)));
             var bits=[];
