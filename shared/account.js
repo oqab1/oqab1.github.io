@@ -288,7 +288,7 @@
       signedInAs: 'مسجّل', notSignedIn: 'غير مسجّل', clearDevice: 'تسجيل الخروج ومسح هذا الجهاز',
       signoutKeep: 'تسجيل الخروج', mergeLine: 'تم حفظ تقدمك في حسابك.', mergeNew: 'تم حفظ تقدمك في حسابك.',
       firstTime: 'أول مرة؟ أنشئ حسابك', haveAccount: 'عندك حساب؟ سجّل الدخول',
-      needFields: 'اكتب كود الطالب والرقم السري (6 أرقام).', badJoin: 'كود الصف غير صحيح.',
+      needFields: 'اكتب اسم المستخدم وكلمة السر.', badJoin: 'كود الصف غير صحيح.',
       badPin: 'الرقم السري لازم يكون 6 أرقام.', pinMismatch: 'الرقمين مش متطابقين.', needConsent: 'لازم توافق على إشعار الخصوصية.',
       wrong: 'الكود أو الرقم السري غير صحيح.', exists: 'الحساب موجود بالفعل، سجّل الدخول.', taken: 'الكود مستخدم بالفعل.',
       noConfig: 'الحسابات غير مفعّلة على هذا الموقع بعد.', netErr: 'تعذّر الاتصال. جرّب تاني.',
@@ -296,7 +296,7 @@
       pinChanged: 'تم تغيير الرقم السري.', pinWrong: 'كلمة السر الحالية غير صحيحة.',
       changePinHint: 'اختر كلمة سر من 6 حروف على الأقل.', signOutDone: 'تم تسجيل الخروج.', cleared: 'تم مسح هذا الجهاز.',
       note: 'التسجيل اختياري. التقدم بيتحفظ على جهازك، والحساب بيخليه يتزامن على أجهزة تانية.',
-      userName: 'اسمك', userUser: 'اسم المستخدم أو الإيميل', userPass: 'رقم سري أو كلمة سر',
+      userName: 'اسمك', userUser: 'اسم المستخدم أو الإيميل', userPass: 'كلمة السر',
       userPass2: 'تأكيده', userTaken: 'اسم المستخدم ده محجوز. جرّب اسم تاني.',
       userFree: 'اسم المستخدم ده متاح.', userChecking: 'بنتأكد...', badUser: 'اكتب اسم مستخدم من 3 إلى 20 حرف أو رقم، أو إيميل كامل.',
       badPass: 'كلمة السر لازم 6 حروف على الأقل.', passMismatch: 'الكلمتين مش متطابقتين.', needName: 'اكتب اسمك.'
@@ -309,7 +309,7 @@
       signedInAs: 'Signed in', notSignedIn: 'Not signed in', clearDevice: 'Sign out and clear this device',
       signoutKeep: 'Sign out', mergeLine: 'Your progress is saved to your account.', mergeNew: 'Your progress is saved to your account.',
       firstTime: 'First time? Create your account', haveAccount: 'Already have an account? Sign in',
-      needFields: 'Enter the student code and the 6-digit PIN.', badJoin: 'That class join code is not right.',
+      needFields: 'Enter your username and your password.', badJoin: 'That class join code is not right.',
       badPin: 'The PIN must be 6 digits.', pinMismatch: 'The two PINs do not match.', needConsent: 'Please agree to the privacy notice.',
       wrong: 'That code or PIN is not right.', exists: 'That account already exists. Sign in instead.', taken: 'That code is already taken.',
       noConfig: 'Accounts are not switched on for this site yet.', netErr: 'Could not connect. Try again.',
@@ -317,7 +317,7 @@
       pinChanged: 'PIN changed.', pinWrong: 'The current password is not right.',
       changePinHint: 'Choose a password of at least 6 characters.', signOutDone: 'Signed out.', cleared: 'This device was cleared.',
       note: 'Signing in is optional. Progress stays on this device, and an account syncs it to other devices.',
-      userName: 'Your name', userUser: 'Username or email', userPass: 'Secret number or password',
+      userName: 'Your name', userUser: 'Username or email', userPass: 'Password',
       userPass2: 'Confirm it', userTaken: 'This username is already taken. Try another one.',
       userFree: 'That username is free.', userChecking: 'Checking...', badUser: 'Use 3-20 letters or numbers for the username, or a full email address.',
       badPass: 'The password needs at least 6 characters.', passMismatch: 'The two passwords do not match.', needName: 'Type your name.'
@@ -363,6 +363,7 @@
   M.identityEvent = identityEvent;
 
   /* Drop the device copy of every section, so the next identity starts clean. */
+  M.stashGuest = stashGuest;
   M.clearDeviceCopies = function () {
     M.sections.forEach(function (n) {
       var a = M.adapter(n); if (!a || !a.key) return;
@@ -386,6 +387,55 @@
         if (key && (key.indexOf('map.train.session') === 0 || key.indexOf('oqab-map-profile') === 0)) localStorage.removeItem(key);
       }
     } catch (e) {}
+  };
+
+  /* Guest work belongs to nobody until a student says it is theirs. On the first
+     sign-in the device copy is put aside, the account is loaded on its own, and
+     the page asks before anything of the guest's is added to the account. */
+  var GUEST_KEY = 'oqab-acct-guest';
+  function guestSnapshot() {
+    var out = {}, any = false;
+    M.sections.forEach(function (n) {
+      var a = M.adapter(n); if (!a || !a.read) return;
+      var d = null;
+      try { d = a.read(); } catch (e) {}
+      if (!d) return;
+      /* the Practice app always holds the built-in game sets; only a session in
+         progress counts as work a student would want to keep */
+      if (n === 'practice' && !d['oqg.session.v1']) return;
+      out[n] = d; any = true;
+    });
+    return any ? out : null;
+  }
+  function stashGuest(uid) {
+    var snap = guestSnapshot();
+    if (!snap) return false;
+    try { localStorage.setItem(GUEST_KEY, JSON.stringify({ forUid: uid, at: new Date().toISOString(), data: snap })); } catch (e) {}
+    M.clearDeviceCopies();
+    return true;
+  }
+  M.guestStash = function () {
+    var s = readJSON(GUEST_KEY, null);
+    if (!s || !s.data) return null;
+    if (state.user && s.forUid && s.forUid !== state.user.uid) return null;
+    return s;
+  };
+  M.acceptGuest = function () {
+    var s = M.guestStash();
+    if (!s || !state.user) return Promise.resolve(false);
+    M.sections.forEach(function (n) {
+      var a = M.adapter(n); if (!a || !a.write || !s.data[n]) return;
+      var cur = null;
+      try { cur = a.read(); } catch (e) {}
+      var m = mergeSection(n, cur, s.data[n]);
+      if (m) { try { a.write(m); } catch (e) {} }
+    });
+    try { localStorage.removeItem(GUEST_KEY); } catch (e) {}
+    return M.mergeAndSync();
+  };
+  M.declineGuest = function () {
+    try { localStorage.removeItem(GUEST_KEY); } catch (e) {}
+    return Promise.resolve(false);
   };
 
   /* Signing in as a student ends a teacher session: one identity per browser. */
@@ -672,7 +722,12 @@
         return Promise.resolve(null);
       },
       getSections: function (uid) { return call('/__mock/sections/' + uid); },
-      setSection: function (uid, section, doc) { return call('/__mock/sections/' + uid + '/' + section, doc); }
+      setSection: function (uid, section, doc) { return call('/__mock/sections/' + uid + '/' + section, doc); },
+      isTeacher: function (uid) { return call('/__mock/teacher/' + uid).then(function (j) { return !!j.teacher; }).catch(function () { return false; }); },
+      listStudents: function () { return call('/__mock/students').then(function (j) { return j.students || []; }).catch(function () { return []; }); },
+      sendReset: function (email) { return call('/__mock/reset', { email: email }); },
+      emailVerified: function (uid) { return call('/__mock/verify/' + uid).then(function (j) { return !!j.verified; }).catch(function () { return false; }); },
+      sendVerification: function (uid) { return call('/__mock/sendverify', { uid: uid }).then(function () { return true; }); }
     };
   }
 
@@ -742,7 +797,8 @@
             username: viaEmail ? '' : key, email: viaEmail ? id : '',
             displayName: (o.name || '').slice(0, 40), role: 'student',
             createdAt: new Date().toISOString(), lastSeenAt: new Date().toISOString(),
-            consent: { version: '2026-12-13', at: new Date().toISOString(), by: 'student' }
+            consent: { version: '2026-12-13', at: new Date().toISOString(), by: 'student' },
+            emailVerified: false
           };
           var chain = Promise.resolve();
           if (!viaEmail) {
@@ -810,6 +866,65 @@
         return load().then(function (a) {
           return a.dbMod.setDoc(a.dbMod.doc(a.db, 'progress', uid, 'sections', section), doc);
         });
+      },
+      /* The teacher is whoever the project says is a teacher: the custom claim,
+         or an active document under /teachers. Never a button in the page. */
+      isTeacher: function (uid) {
+        return load().then(function (a) {
+          var byClaim = a.auth.currentUser ? a.auth.currentUser.getIdTokenResult()
+            .then(function (r) { return !!(r && r.claims && r.claims.teacher); }).catch(function () { return false; }) : Promise.resolve(false);
+          var byDoc = a.dbMod.getDoc(a.dbMod.doc(a.db, 'teachers', uid))
+            .then(function (snap) { return snap.exists() && snap.data().active === true; }).catch(function () { return false; });
+          return Promise.all([byClaim, byDoc]).then(function (r) { return r[0] || r[1]; });
+        }).catch(function () { return false; });
+      },
+      /* Every registered account, with its own section summaries. */
+      listStudents: function () {
+        return load().then(function (a) {
+          return a.dbMod.getDocs(a.dbMod.query(a.dbMod.collection(a.db, 'users'), a.dbMod.limit(500))).then(function (snap) {
+            var rows = [];
+            snap.forEach(function (d) {
+              var u = d.data() || {};
+              rows.push({ uid: d.id, username: u.username || u.code || '', displayName: u.displayName || '',
+                createdAt: u.createdAt || '', lastSeenAt: u.lastSeenAt || '', classId: u.classId || '' });
+            });
+            return Promise.all(rows.map(function (r) {
+              return a.dbMod.getDocs(a.dbMod.collection(a.db, 'progress', r.uid, 'sections')).then(function (ps) {
+                var out = {}; ps.forEach(function (pd) { out[pd.id] = (pd.data() || {}).summary || {}; });
+                r.sections = out; return r;
+              }).catch(function () { r.sections = {}; return r; });
+            }));
+          });
+        }).catch(function () { return []; });
+      },
+      sendReset: function (email) {
+        return load().then(function (a) {
+          if (!email) throw new Error('no-email');
+          return a.authMod.sendPasswordResetEmail(a.auth, email);
+        });
+      },
+      /* Firebase's own verification mail. No code, no outside mail service. */
+      emailVerified: function () {
+        return load().then(function (a) {
+          var u = a.auth.currentUser;
+          if (!u) return false;
+          return u.reload().catch(function () {}).then(function () { return !!u.emailVerified; });
+        }).catch(function () { return false; });
+      },
+      sendVerification: function () {
+        return load().then(function (a) {
+          var u = a.auth.currentUser;
+          if (!u) throw new Error('no-user');
+          if (u.emailVerified) return true;
+          return a.authMod.sendEmailVerification(u).then(function () { return true; });
+        });
+      },
+      /* The confirmation lives in Auth; the users document carries a copy so the
+         teacher's list can gate a reset on a real, working address. */
+      markVerified: function (uid) {
+        return load().then(function (a) {
+          return a.dbMod.setDoc(a.dbMod.doc(a.db, 'users', uid), { emailVerified: true }, { merge: true });
+        });
       }
     };
   }
@@ -843,6 +958,45 @@
     });
   };
 
+  M.isTeacher = function () {
+    return M.ready().then(function () {
+      if (!state.backend || !state.user || !state.backend.isTeacher) return false;
+      return state.backend.isTeacher(state.user.uid).then(function (t) { state.isTeacher = !!t; return state.isTeacher; });
+    }).catch(function () { return false; });
+  };
+  M.listStudents = function () {
+    return M.ready().then(function () {
+      if (!state.backend || !state.backend.listStudents || !state.isTeacher) return [];
+      return state.backend.listStudents();
+    }).catch(function () { return []; });
+  };
+  M.emailVerified = function () {
+    return M.ready().then(function () {
+      if (!state.backend || !state.user) return false;
+      if (!state.backend.emailVerified) return false;
+      return state.backend.emailVerified(state.user.uid).then(function (v) { state.emailVerified = !!v; return v; });
+    }).catch(function () { return false; });
+  };
+  M.markVerified = function () {
+    return M.ready().then(function () {
+      if (!state.backend || !state.user) return false;
+      if (!state.backend.markVerified) return false;
+      return state.backend.markVerified(state.user.uid).then(function () { return true; }).catch(function () { return false; });
+    });
+  };
+  M.sendVerification = function () {
+    return M.ready().then(function () {
+      if (!state.backend || !state.backend.sendVerification) throw new Error('no-verify');
+      return state.backend.sendVerification(state.user && state.user.uid);
+    });
+  };
+  M.sendReset = function (email) {
+    return M.ready().then(function () {
+      if (!state.backend || !state.backend.sendReset) throw new Error('no-reset');
+      return state.backend.sendReset(email);
+    });
+  };
+
   M.signIn = function (code, pin) {
     return M.ready().then(function () {
       if (!state.backend) throw new Error('no-config');
@@ -852,6 +1006,7 @@
         var owner = M.ownerOf();
         var stranger = (previous && previous !== u.uid) || (owner && owner !== u.uid);
         if (stranger) M.clearDeviceCopies();
+        else if (!owner) M.stashGuest(u.uid);
         M.setOwner(u.uid);
         state.user = u; state.writesThisSession = {}; state.queued = false;
         M.notice = '';
@@ -879,11 +1034,13 @@
         var owner2 = M.ownerOf();
         var stranger2 = (previous && previous !== u.uid) || (owner2 && owner2 !== u.uid);
         if (stranger2) M.clearDeviceCopies();
+        else if (!owner2) M.stashGuest(u.uid);
         M.setOwner(u.uid);
         state.user = u; state.writesThisSession = {}; state.queued = false;
         M.notice = '';
         return M.replaceTeacherIdentity().then(function (wasTeacher) {
           if (wasTeacher) M.notice = 'You are signed in as a student now, so the teacher session on this device was signed out.';
+          try { if (state.backend && state.backend.sendVerification) state.backend.sendVerification(u.uid).catch(function () {}); } catch (e) {}
           return M.mergeAndSync().then(function (changed) {
             M.renderStrip();
             M.identityEvent(wasTeacher ? 'teacher' : (stranger2 ? 'student' : ''));
