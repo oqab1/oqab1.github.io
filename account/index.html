@@ -56,6 +56,7 @@ p{margin:.4rem 0}
 .linkbtn{background:none;border:0;padding:.35rem 0;margin:0;color:var(--green-d);font:inherit;font-size:.95rem;
   text-decoration:underline;cursor:pointer}
 .linkbtn[disabled]{opacity:.55;text-decoration:none;cursor:default}
+.orline{margin:.7rem 0 .1rem;text-align:center;color:var(--muted);font-size:.9rem}
 .who{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.2rem 0 .6rem}
 .who .code{background:var(--green);color:#fff;border-radius:2rem;padding:.15rem .7rem;font-weight:700;letter-spacing:.04em}
 .who .cls{color:var(--muted);font-size:.95rem}
@@ -101,7 +102,7 @@ footer a{color:var(--green)}
 <div data-oqfooter></div>
 <script src="/shared/footer.js"></script>
 <script src="/shared/firebase-config.js"></script>
-<script src="/shared/account.js?v=3"></script>
+<script src="/shared/account.js?v=4"></script>
 <script>
 (function(){
   var app=document.getElementById('app');
@@ -168,6 +169,20 @@ footer a{color:var(--green)}
     function showSignIn(){
       b1.setAttribute('aria-selected','true'); b2.setAttribute('aria-selected','false');
       body.innerHTML='';
+      /* Google first: a student who signed up with Google never has a password
+         to forget. The project links accounts that share an email, so this
+         lands on the same uid as a password account with the same address. */
+      var gbtn=el('button','btn ghost',M.t('googleBtn')); gbtn.type='button'; gbtn.id='in-google';
+      gbtn.addEventListener('click',function(){
+        if(gbtn.disabled) return;
+        gbtn.disabled=true;
+        if(typeof M.signInWithGoogle!=='function'){ gbtn.disabled=false; msg(body,M.t('googleFail'),'err'); return; }
+        M.signInWithGoogle().then(function(){
+          gbtn.disabled=false; pendingMerge=true; render(); setTimeout(render,60);
+        }).catch(function(e){ gbtn.disabled=false; msg(body,M.friendly(e),'err'); });
+      });
+      body.appendChild(gbtn);
+      body.appendChild(el('p','orline',M.lang()==='ar'?'أو':'or'));
       body.appendChild(field('in-user',M.t('userUser'),'text',''));
       body.appendChild(field('in-pass',M.t('userPass'),'password',''));
       /* a student who forgot the password should not have to go hunting for a
