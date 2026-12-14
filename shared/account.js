@@ -295,6 +295,7 @@
       resetUnknown: 'مفيش حساب بالإيميل ده.', resetSending: 'بنبعت…',
       googleBtn: 'الدخول بحساب جوجل',
       yourName: 'اسمك', nameAsk: 'نسميك إيه؟', settings: 'إعدادات الحساب',
+      changePhoto: 'غيّر الصورة', removePhoto: 'امسح الصورة', photoSaved: 'الصورة اتحفظت.', photoFailed: 'مش قادر أحفظ الصورة دلوقتي.', photo: 'الصورة الشخصية',
       saveName: 'احفظ الاسم', nameSaved: 'الاسم اتحفظ.', nameNeeded: 'اكتب اسمك الأول.',
       className: 'الصف أو الفصل', saveClass: 'احفظ الصف', classSaved: 'الصف اتحفظ.', classFailed: 'مش قادر أحفظ الصف دلوقتي.',
       signedInName: 'أهلاً، ',
@@ -327,6 +328,7 @@
       resetUnknown: 'We do not have an account with that email.', resetSending: 'Sending...',
       googleBtn: 'Continue with Google',
       yourName: 'Your name', nameAsk: 'What should we call you?', settings: 'Account settings',
+      changePhoto: 'Change photo', removePhoto: 'Remove photo', photoSaved: 'Photo saved.', photoFailed: 'The photo could not be saved just now.', photo: 'Profile picture',
       saveName: 'Save name', nameSaved: 'Name saved.', nameNeeded: 'Type your name first.',
       className: 'Class or section', saveClass: 'Save class', classSaved: 'Class saved.', classFailed: 'The class could not be saved just now.',
       signedInName: 'Signed in as ',
@@ -783,7 +785,7 @@
         return a.dbMod.getDoc(a.dbMod.doc(a.db, 'users', uid)).then(function (snap) {
           var d = snap.exists() ? snap.data() : {};
           return { uid: uid, code: d.code || '', classId: d.classId || '', role: d.role || 'student',
-                   displayName: d.displayName || '', email: d.email || (a.auth.currentUser && a.auth.currentUser.email) || '',
+                   displayName: d.displayName || '', photo: d.photo || '', email: d.email || (a.auth.currentUser && a.auth.currentUser.email) || '',
                    hasDoc: snap.exists() };
         }).catch(function () { return { uid: uid, code: '', classId: '' }; });
       });
