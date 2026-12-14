@@ -289,6 +289,10 @@
       signoutKeep: 'تسجيل الخروج', mergeLine: 'تم حفظ تقدمك في حسابك.', mergeNew: 'تم حفظ تقدمك في حسابك.',
       firstTime: 'أول مرة؟ أنشئ حسابك', haveAccount: 'عندك حساب؟ سجّل الدخول',
       needFields: 'اكتب اسم المستخدم وكلمة السر.', badJoin: 'كود الصف غير صحيح.',
+      forgot: 'نسيت كلمة السر؟', resetNeedEmail: 'اكتب إيميلك فوق الأول.',
+      resetNoEmail: 'الحساب ده مالوش إيميل، فمش ممكن نبعت رابط تغييره.',
+      resetSent: 'بص على إيميلك، بعتنالك رابط تغيير كلمة السر.',
+      resetUnknown: 'مفيش حساب بالإيميل ده.', resetSending: 'بنبعت…',
       badPin: 'الرقم السري لازم يكون 6 أرقام.', pinMismatch: 'الرقمين مش متطابقين.', needConsent: 'لازم توافق على إشعار الخصوصية.',
       wrong: 'الإيميل أو كلمة السر غير صحيح.', exists: 'الحساب موجود بالفعل، سجّل الدخول.', taken: 'الكود مستخدم بالفعل.',
       noConfig: 'الحسابات غير مفعّلة على هذا الموقع بعد.', netErr: 'تعذّر الاتصال. جرّب تاني.',
@@ -310,6 +314,10 @@
       signoutKeep: 'Sign out', mergeLine: 'Your progress is saved to your account.', mergeNew: 'Your progress is saved to your account.',
       firstTime: 'First time? Create your account', haveAccount: 'Already have an account? Sign in',
       needFields: 'Enter your username and your password.', badJoin: 'That class join code is not right.',
+      forgot: 'Forgot password?', resetNeedEmail: 'Type your email above first.',
+      resetNoEmail: 'That account has no email address, so a reset link cannot be sent.',
+      resetSent: 'Check your email for the reset link.',
+      resetUnknown: 'We do not have an account with that email.', resetSending: 'Sending...',
       badPin: 'The PIN must be 6 digits.', pinMismatch: 'The two PINs do not match.', needConsent: 'Please agree to the privacy notice.',
       wrong: 'That email or password is not right.', exists: 'That account already exists. Sign in instead.', taken: 'That code is already taken.',
       noConfig: 'Accounts are not switched on for this site yet.', netErr: 'Could not connect. Try again.',
@@ -996,6 +1004,27 @@
       if (!state.backend || !state.backend.sendReset) throw new Error('no-reset');
       return state.backend.sendReset(email);
     });
+  };
+
+  /* "Forgot password?" from the sign-in form. It takes whatever is typed in the
+     identifier field so the student does not have to type it twice, and it
+     refuses an empty or non-email identifier before touching Firebase. */
+  M.resetPassword = function (identifier) {
+    var id = String(identifier == null ? '' : identifier).trim();
+    if (!id) return Promise.reject(new Error('need-email'));
+    if (!isEmail(id)) return Promise.reject(new Error('no-email'));
+    return M.sendReset(id).catch(function (err) {
+      var c = (err && (err.code || err.message)) || '';
+      if (/user-not-found/.test(c)) throw new Error('unknown-email');
+      throw err;
+    });
+  };
+  M.resetMessage = function (err) {
+    var c = (err && (err.code || err.message)) || '';
+    if (c === 'need-email') return M.t('resetNeedEmail');
+    if (c === 'no-email') return M.t('resetNoEmail');
+    if (c === 'unknown-email') return M.t('resetUnknown');
+    return M.friendly(err);
   };
 
   M.signIn = function (code, pin) {
