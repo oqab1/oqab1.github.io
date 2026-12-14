@@ -53,6 +53,9 @@ p{margin:.4rem 0}
 .msg.err{background:#fdeee9;border:1px solid #e6b8a8;color:#8a3418}
 .msg.ok{background:#e7f3ec;border:1px solid #bfdccc;color:var(--green-d)}
 .msg.info{background:#eef5f1;border:1px solid #cfe0d7;color:#26493a}
+.linkbtn{background:none;border:0;padding:.35rem 0;margin:0;color:var(--green-d);font:inherit;font-size:.95rem;
+  text-decoration:underline;cursor:pointer}
+.linkbtn[disabled]{opacity:.55;text-decoration:none;cursor:default}
 .who{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.2rem 0 .6rem}
 .who .code{background:var(--green);color:#fff;border-radius:2rem;padding:.15rem .7rem;font-weight:700;letter-spacing:.04em}
 .who .cls{color:var(--muted);font-size:.95rem}
@@ -167,6 +170,22 @@ footer a{color:var(--green)}
       body.innerHTML='';
       body.appendChild(field('in-user',M.t('userUser'),'text',''));
       body.appendChild(field('in-pass',M.t('userPass'),'password',''));
+      /* a student who forgot the password should not have to go hunting for a
+         teacher: the link uses the email already typed above */
+      var fp=el('p','forgot');
+      var fpl=el('button','linkbtn',M.t('forgot')); fpl.type='button'; fpl.id='in-forgot';
+      fpl.addEventListener('click',function(){
+        var id=val('in-user');
+        fpl.disabled=true; fpl.textContent=M.t('resetSending');
+        M.resetPassword(id).then(function(){
+          fpl.disabled=false; fpl.textContent=M.t('forgot');
+          msg(body,M.t('resetSent'),'ok');
+        }).catch(function(e){
+          fpl.disabled=false; fpl.textContent=M.t('forgot');
+          msg(body,M.resetMessage(e),'err');
+        });
+      });
+      fp.appendChild(fpl); body.appendChild(fp);
       var go=el('button','btn',M.t('signin')); go.type='button';
       go.addEventListener('click',function(){
         var id=val('in-user'), pass=document.getElementById('in-pass')?document.getElementById('in-pass').value:'';
