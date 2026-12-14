@@ -294,6 +294,10 @@
       resetSent: 'بص على إيميلك، بعتنالك رابط تغيير كلمة السر.',
       resetUnknown: 'مفيش حساب بالإيميل ده.', resetSending: 'بنبعت…',
       googleBtn: 'الدخول بحساب جوجل',
+      yourName: 'اسمك', nameAsk: 'نسميك إيه؟', settings: 'إعدادات الحساب',
+      saveName: 'احفظ الاسم', nameSaved: 'الاسم اتحفظ.', nameNeeded: 'اكتب اسمك الأول.',
+      className: 'الصف أو الفصل', saveClass: 'احفظ الصف', classSaved: 'الصف اتحفظ.', classFailed: 'مش قادر أحفظ الصف دلوقتي.',
+      signedInName: 'أهلاً، ',
       usePassword: 'الإيميل ده عليه حساب بكلمة سر. سجّل الدخول بكلمة السر مرة واحدة، وبعدها جوجل هيتربط بالحساب.',
       googleCancel: 'تسجيل الدخول بجوجل اتقفل قبل ما يخلص.', googleFail: 'تسجيل الدخول بجوجل ماحصلش. جرّب تاني.',
       badPin: 'الرقم السري لازم يكون 6 أرقام.', pinMismatch: 'الرقمين مش متطابقين.', needConsent: 'لازم توافق على إشعار الخصوصية.',
@@ -322,6 +326,10 @@
       resetSent: 'Check your email for the reset link.',
       resetUnknown: 'We do not have an account with that email.', resetSending: 'Sending...',
       googleBtn: 'Continue with Google',
+      yourName: 'Your name', nameAsk: 'What should we call you?', settings: 'Account settings',
+      saveName: 'Save name', nameSaved: 'Name saved.', nameNeeded: 'Type your name first.',
+      className: 'Class or section', saveClass: 'Save class', classSaved: 'Class saved.', classFailed: 'The class could not be saved just now.',
+      signedInName: 'Signed in as ',
       usePassword: 'That email already has a password account. Sign in with your password once and Google will be connected to it.',
       googleCancel: 'Google sign-in was closed before it finished.', googleFail: 'Google sign-in did not go through. Try again.',
       badPin: 'The PIN must be 6 digits.', pinMismatch: 'The two PINs do not match.', needConsent: 'Please agree to the privacy notice.',
@@ -774,7 +782,9 @@
       return load().then(function (a) {
         return a.dbMod.getDoc(a.dbMod.doc(a.db, 'users', uid)).then(function (snap) {
           var d = snap.exists() ? snap.data() : {};
-          return { uid: uid, code: d.code || '', classId: d.classId || '', role: d.role || 'student', displayName: d.displayName || '' };
+          return { uid: uid, code: d.code || '', classId: d.classId || '', role: d.role || 'student',
+                   displayName: d.displayName || '', email: d.email || (a.auth.currentUser && a.auth.currentUser.email) || '',
+                   hasDoc: snap.exists() };
         }).catch(function () { return { uid: uid, code: '', classId: '' }; });
       });
     }
@@ -784,6 +794,27 @@
         return load().then(function (a) {
           return a.authMod.signInWithEmailAndPassword(a.auth, emailFor(code), pin);
         }).then(function (cred) { return loadUser(cred.user.uid); });
+      },
+      /* Writes the profile fields the page owns. A missing document is created
+         with the same shape sign-up writes, so the rules stay as they are. */
+      saveProfile: function (uid, patch, u) {
+        return load().then(function (a) {
+          var ref = a.dbMod.doc(a.db, 'users', uid);
+          return a.dbMod.getDoc(ref).then(function (snap) {
+            if (snap.exists()) return a.dbMod.setDoc(ref, patch, { merge: true }).then(function () { return patch; });
+            var doc = {
+              username: String((u && u.email) || '').toLowerCase().slice(0, 60),
+              email: String((u && u.email) || '').slice(0, 120),
+              displayName: String(patch.displayName || '').slice(0, 40),
+              role: 'student',
+              createdAt: new Date().toISOString(),
+              lastSeenAt: new Date().toISOString(),
+              consent: { version: '2026-12-13', at: new Date().toISOString(), by: 'student' },
+              emailVerified: false
+            };
+            return a.dbMod.setDoc(ref, doc).then(function () { return doc; });
+          });
+        });
       },
       /* Google. The project links accounts that share an email, so a Google
          sign-in on an address that already has a password account lands on
@@ -1077,6 +1108,18 @@
       if (!state.backend) throw new Error('no-config');
       var previous = state.user && state.user.uid;
       return state.backend.signIn(code, pin).then(function (u) { return finishSignIn(u, previous); });
+    });
+  };
+  /* Name and class are the two profile fields a student owns. */
+  M.saveProfile = function (patch) {
+    return M.ready().then(function () {
+      var u = state.user;
+      if (!u || !u.uid) throw new Error('no-user');
+      if (!state.backend || !state.backend.saveProfile) throw new Error('no-backend');
+      return state.backend.saveProfile(u.uid, patch, u).then(function () {
+        Object.keys(patch).forEach(function (k) { u[k] = patch[k]; });
+        return u;
+      });
     });
   };
   M.signInWithGoogle = function () {
