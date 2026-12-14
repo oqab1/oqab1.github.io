@@ -1,18 +1,20 @@
 /* Site navigation drawer. Injects a menu button and a side drawer on any page.
    Items marked soon:true render as plain text, never as a dead link. */
 (function () {
-  var ITEMS = [
+  var NAV_ITEMS = [
     { label: 'Home', href: '/' },
     { label: 'Practice', href: '/oqab-games/' },
-    { label: 'Vocabulary (300 words)', href: '/english-vocabulary/' },
-    { label: 'MAP Training', href: '/map-training/' },
+    { label: 'Vocabulary', href: '/english-vocabulary/' },
+    { label: 'MAP', href: '/map-training/' },
     { label: 'Skill Practice', href: '/skill-practice/' },
-    { label: 'Grammar - Grade 7', href: '/grammar-grade-7/' },
-    { label: 'Placement Diagnostic', href: '/diagnostic/' },
+    { label: 'Grammar', href: '/grammar-grade-7/' },
+    { label: 'Diagnostic', href: '/diagnostic/' }
+  ];
+  var DRAWER_EXTRA = [
     { label: 'For parents', href: '/#parents' },
     { label: 'About Mr. Ahmed Oqab', href: '/about/' },
     { label: 'Suggestions', href: '/suggestions/' },
-    { label: 'Sign in', href: '/account/', signin: true }
+    { label: 'Privacy notice', href: '/privacy/' }
   ];
   var WA = 'https://wa.me/966599840950';
   var path = location.pathname.replace(/\/index\.html$/, '/');
@@ -43,6 +45,7 @@
     '<a class="oqnav-wa wa" href="' + WA + '" target="_blank" rel="noopener">WhatsApp +966 59 984 0950</a>';
 
   var ul = nav.querySelector('ul');
+  var drawerAccountRow = null;
   function accountState() {
     try {
       var A = window.OQAccount;
@@ -61,104 +64,115 @@
   var signinRow = null;
   function paintSignin(st) {
     if (!signinRow) return;
-    var a = signinRow.querySelector('a');
-    if (!a) return;
-    a.textContent = st.signedIn ? 'Sign out' : 'Sign in';
-    var code = signinRow.querySelector('.code');
-    if (st.signedIn && st.code) {
-      if (!code) { code = document.createElement('span'); code.className = 'code'; signinRow.appendChild(code); }
-      code.textContent = st.code;
-    } else if (code) { code.remove(); }
-  }
-  paintSignin(ST);
-  ITEMS.forEach(function (it) {
-    if (it.hidden) return;
-    if (it.signin) {
-      it = { label: ST.signedIn ? 'Sign out' : 'Sign in', href: '/account/' };
-      it.isSignin = true;
-    }
-    var li = document.createElement('li');
-    if (it.soon) {
-      var s = document.createElement('div');
-      s.className = 'soon';
-      s.innerHTML = '<span></span><span class="tag">Coming soon</span>';
-      s.firstChild.textContent = it.label;
-      li.appendChild(s);
+    signinRow.innerHTML = '';
+    var a = document.createElement('a');
+    a.className = 'oqnav-acct';
+    a.href = '/account/';
+    if (st.signedIn) {
+      var av = document.createElement('span');
+      av.className = 'oqnav-acct-av';
+      av.textContent = (st.code || 'S').replace(/[^A-Za-z0-9]/g, '').slice(0, 1).toUpperCase() || 'S';
+      a.appendChild(av);
+      var t = document.createElement('span');
+      t.textContent = st.code ? st.code : 'My account';
+      a.appendChild(t);
+      var out = document.createElement('span');
+      out.className = 'oqnav-acct-out';
+      out.textContent = 'Sign out';
+      a.appendChild(out);
+      a.setAttribute('aria-label', 'Signed in as ' + (st.code || 'student') + '. Open the account page.');
     } else {
-      var a = document.createElement('a');
-      a.href = it.href;
-      a.textContent = it.label;
-      if (current(it.href)) a.setAttribute('aria-current', 'page');
-      li.appendChild(a);
-      if (it.isSignin) signinRow = li;
+      a.textContent = 'Sign in';
+      a.setAttribute('aria-label', 'Sign in to a student account');
     }
+    signinRow.appendChild(a);
+  }
+  function addRow(it, extraClass) {
+    var li = document.createElement('li');
+    var a = document.createElement('a');
+    a.href = it.href;
+    a.textContent = it.label;
+    if (extraClass) a.className = extraClass;
+    if (current(it.href)) a.setAttribute('aria-current', 'page');
+    li.appendChild(a);
     ul.appendChild(li);
+    return li;
+  }
+  NAV_ITEMS.forEach(function (it) { addRow(it); });
+  DRAWER_EXTRA.forEach(function (it) { addRow(it); });
+  drawerAccountRow = document.createElement('li');
+  drawerAccountRow.className = 'oqnav-account';
+  ul.appendChild(drawerAccountRow);
+  signinRow = drawerAccountRow;
+  paintSignin(ST);
+  /* ---- one header for the whole site ----
+     Every page gets the same two rows: a 64px bar with the menu button, the
+     emblem and wordmark centred and the account slot on the right, then one row
+     of section links with the current page marked. No page title, no second icon. */
+  document.documentElement.classList.add('oq-unified');
+
+  var head = document.createElement('header');
+  head.className = 'oqhead';
+  head.setAttribute('role', 'banner');
+
+  var barEl = document.createElement('div');
+  barEl.className = 'oqhead-bar';
+
+  btn.className = 'oqhead-menu';
+  barEl.appendChild(btn);
+
+  var brand = document.createElement('a');
+  brand.className = 'oqbrand';
+  brand.href = '/';
+  brand.setAttribute('aria-label', 'Oqab English - home');
+  brand.innerHTML = '<img class="oqbrand-mark" src="/assets/logo/header-56-3x.png" srcset="/assets/logo/header-56-3x.png 3x" width="56" height="56" alt="Oqab English logo" decoding="async">' +
+    '<span class="oqbrand-word"><span class="oqbrand-o">Oqab</span> <span class="oqbrand-e">English</span></span>';
+  barEl.appendChild(brand);
+
+  var right = document.createElement('div');
+  right.className = 'oqhead-right';
+  barEl.appendChild(right);
+
+  var row = document.createElement('nav');
+  row.className = 'oqhead-nav';
+  row.setAttribute('aria-label', 'Sections');
+  NAV_ITEMS.forEach(function (it) {
+    var a = document.createElement('a');
+    a.href = it.href;
+    a.textContent = it.label;
+    if (current(it.href)) a.setAttribute('aria-current', 'page');
+    row.appendChild(a);
   });
 
-  var host = document.querySelector('header.top') || document.querySelector('header.mt-top') || document.querySelector('header.hero') || document.querySelector('header');
+  head.appendChild(barEl);
+  head.appendChild(row);
+  document.body.insertBefore(head, document.body.firstChild);
 
-  // ---- brand: the emblem and the wordmark, from this one shared component ----
-  var brand = null;
-  if (!document.querySelector('.oqbrand')) {
-    brand = document.createElement('a');
-    brand.className = 'oqbrand';
-    brand.href = '/';
-    brand.setAttribute('aria-label', 'Oqab English - home');
-    brand.innerHTML = '<img class="oqbrand-mark" src="/assets/logo/header-56-3x.png" srcset="/assets/logo/header-56-3x.png 3x" width="56" height="56" alt="Oqab English logo" decoding="async">' +
-      '<span class="oqbrand-word"><span class="oqbrand-o">Oqab</span> <span class="oqbrand-e">English</span></span>';
-  }
-  // the emblem has no tile behind it, so the wordmark must follow the surface it sits on
-  function surfaceIsDark(el) {
-    var node = el;
-    while (node && node.nodeType === 1) {
-      var bg = getComputedStyle(node).backgroundColor || '';
-      var m = bg.match(/rgba?\(([^)]+)\)/);
-      if (m) {
-        var p = m[1].split(',').map(function (v) { return parseFloat(v); });
-        if (p.length < 4 || p[3] > 0.35) {
-          return (0.299 * p[0] + 0.587 * p[1] + 0.114 * p[2]) < 140;
-        }
-      }
-      node = node.parentElement;
-    }
-    return false;
-  }
-  if (host) {
-    host.classList.add('oq-has-brand');
-    if (surfaceIsDark(host)) host.classList.add('oq-brand-on-dark');
-    btn.className = 'oqnav-btn in';
-    // a real spacer element, so the page's own header content always starts below the
-    // band no matter how that page styles its own header
-    var band = document.createElement('div');
-    band.className = 'oqnav-band';
-    band.setAttribute('aria-hidden', 'true');
-    host.insertBefore(band, host.firstChild);
-    if (brand) host.insertBefore(brand, host.firstChild);
-    host.insertBefore(btn, brand ? brand.nextSibling : host.firstChild);
-  } else {
-    // pages with no header of their own get a slim brand bar at the top
-    var bar = document.createElement('div');
-    bar.className = 'oqbrand-bar';
-    if (brand) bar.appendChild(brand);
-    btn.className = 'oqnav-btn in';
-    bar.appendChild(btn);
-    document.documentElement.classList.add('oq-brandbar');
-    document.body.insertBefore(bar, document.body.firstChild);
-  }
-  var noChip = document.documentElement.hasAttribute('data-no-chip');
+  var noChip = false;   /* the account slot is part of the one header, on every page */
   var chip = document.createElement('a');
-  chip.className = 'oqnav-chip';
   chip.href = '/account/';
+  if (!noChip) right.appendChild(chip);
   function paintChip(st) {
-    chip.textContent = st.signedIn ? (st.code ? st.code + ' \u00b7 Sign out' : 'Sign out') : 'Sign in';
-    chip.setAttribute('aria-label', st.signedIn ? 'Signed in as ' + (st.code || 'student') + '. Open the account page.' : 'Sign in to a student account');
+    if (noChip) return;
+    chip.className = st.signedIn ? 'oqhead-acct on' : 'oqhead-acct';
+    chip.innerHTML = '';
+    if (st.signedIn) {
+      var av = document.createElement('span');
+      av.className = 'oqhead-av';
+      av.textContent = (String(st.code || 'S').replace(/[^A-Za-z0-9]/g, '').slice(0, 1) || 'S').toUpperCase();
+      chip.appendChild(av);
+      chip.setAttribute('aria-label', 'Signed in as ' + (st.code || 'student') + '. Open the account page.');
+      chip.title = st.code || '';
+    } else {
+      chip.textContent = 'Sign in';
+      chip.setAttribute('aria-label', 'Sign in to a student account');
+    }
   }
   paintChip(ST);
+
   document.body.appendChild(ov);
   document.body.appendChild(nav);
-  /* a games-style page has no site header of its own; its top bar is the place for the chips */
-  var chipHost = host || document.querySelector('.nav, #main-header, .topbar');
-  if (!noChip) { if (chipHost) chipHost.appendChild(chip); else document.body.appendChild(chip); }
+  var chipHost = row;
 
   var closeBtn = nav.querySelector('.oqnav-close');
   var lastFocus = null;
@@ -279,7 +293,8 @@
     document.body.appendChild(tmodal);
 
     function showTeacher(st) {
-      tchip.textContent = st.isTeacher ? 'Teacher tools' : 'Teacher';
+      tchip.hidden = !st.isTeacher;
+      tchip.textContent = 'Teacher';
       tchip.classList.toggle('on', !!st.isTeacher);
       tout.hidden = !st.isTeacher;
       document.documentElement.classList.toggle('oq-teacher-mode', !!st.isTeacher);
@@ -331,18 +346,6 @@
     });
     showTeacher({ isTeacher: false });
     if (window.OQTeacher) OQTeacher.onChange(showTeacher);
-  }
-
-  /* games-style pages rebuild their own top bar, so the chips are put back into it
-     whenever the bar is replaced */
-  if (chipHost && !host) {
-    var keepChips = function () {
-      [noChip ? null : chip, tchip, tout].forEach(function (el) {
-        if (el && el.parentNode !== chipHost) chipHost.appendChild(el);
-      });
-    };
-    keepChips();
-    new MutationObserver(keepChips).observe(chipHost, { childList: true });
   }
 
   nav.addEventListener('click', function (e) {
