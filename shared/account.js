@@ -785,7 +785,9 @@
         return a.dbMod.getDoc(a.dbMod.doc(a.db, 'users', uid)).then(function (snap) {
           var d = snap.exists() ? snap.data() : {};
           return { uid: uid, code: d.code || '', classId: d.classId || '', role: d.role || 'student',
-                   displayName: d.displayName || '', photo: d.photo || '', email: d.email || (a.auth.currentUser && a.auth.currentUser.email) || '',
+                   displayName: d.displayName || (a.auth.currentUser && a.auth.currentUser.displayName) || '',
+                   photo: d.photo || (a.auth.currentUser && a.auth.currentUser.photoURL) || '',
+                   email: d.email || (a.auth.currentUser && a.auth.currentUser.email) || '',
                    hasDoc: snap.exists() };
         }).catch(function () { return { uid: uid, code: '', classId: '' }; });
       });
