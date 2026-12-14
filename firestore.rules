@@ -2,7 +2,9 @@ rules_version = '2';
 
 // Oqab student accounts - Firestore security rules (Phase 1 MVP).
 // Default deny everywhere. Students touch only their own user doc and their own
-// progress. Teachers read the classes they own and never write student progress.
+// progress. Teachers read every student account and every student's section
+// summaries, because the accounts admin lists the whole roster, and they never
+// write student progress.
 // Join codes are never stored in readable form: only sha256('oqab-join:'+code)
 // is stored, under classCodes, and a single get by exact id is allowed so a
 // student can prove they were given the code.
@@ -86,8 +88,14 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['username', 'email', 'displayName', 'role', 'createdAt', 'lastSeenAt', 'consent', 'emailVerified', 'photo', 'disabled', 'disabledAt', 'disabledBy'])
         && (!request.resource.data.keys().hasAny(['photo']) || (request.resource.data.photo is string && request.resource.data.photo.size() <= 200000));
 
-      /* The teacher account controls the site's data. */
-      allow update, delete: if isTeacher();
+      /* The teacher account controls the site's data, but only through the
+         fields the accounts admin actually writes: disabling an account and
+         correcting a display name. A teacher cannot rewrite a student's code,
+         username, email or role. */
+      allow update: if isTeacher()
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['disabled', 'disabledAt', 'disabledBy', 'displayName']);
+      allow delete: if isTeacher();
     }
 
     /* One document per username, created once and never updated, so two people
@@ -102,9 +110,10 @@ service cloud.firestore {
 
     match /progress/{uid}/sections/{section} {
       // a student reads his own, a class teacher reads his class, and the
-      // teacher role reads every student (the teacher section lists them)
+      // teacher role reads every student (the accounts admin lists the whole
+      // roster with each student's section summaries). No teacher writes
+      // progress: the write below is the student's own.
       allow read: if isSelf(uid) || teachesStudent(uid) || isTeacher();
-      allow write: if isTeacher();
 
       allow write: if isSelf(uid)
         && knownSection(section)
