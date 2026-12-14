@@ -51,14 +51,31 @@
       var A = window.OQAccount;
       if (A && A.state) {
         var u = A.state.user;
-        return { signedIn: !!u, code: (u && u.code) || '' };
+        return { signedIn: !!u, code: (u && u.code) || '', name: (u && u.displayName) || '', photo: (u && u.photo) || '' };
       }
     } catch (e) {}
     try {
       var raw = localStorage.getItem('oqm-session');
-      if (raw) { var m = JSON.parse(raw); if (m && (m.code || m.uid)) return { signedIn: true, code: m.code || '' }; }
+      if (raw) { var m = JSON.parse(raw); if (m && (m.code || m.uid)) return { signedIn: true, code: m.code || '', name: m.displayName || '', photo: '' }; }
     } catch (e) {}
     return { signedIn: false, code: '' };
+  }
+  /* The account mark: the student's own picture when they have one, otherwise
+     a person glyph. Never a single letter, never an initial taken from an
+     email or a uid. */
+  function accountAvatar(st, cls) {
+    var span = document.createElement('span');
+    span.className = cls;
+    if (st && st.photo) {
+      var img = document.createElement('img');
+      img.src = st.photo; img.alt = '';
+      img.style.cssText = 'width:100%;height:100%;border-radius:50%;object-fit:cover;display:block';
+      span.appendChild(img);
+    } else {
+      span.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:60%;height:60%;fill:currentColor"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-4 0-7 2-7 4.5V21h14v-2.5C19 16 16 14 12 14z"/></svg>';
+      span.style.display = 'inline-flex'; span.style.alignItems = 'center'; span.style.justifyContent = 'center';
+    }
+    return span;
   }
   var ST = accountState();
   var signinRow = null;
@@ -69,18 +86,15 @@
     a.className = 'oqnav-acct';
     a.href = '/account/';
     if (st.signedIn) {
-      var av = document.createElement('span');
-      av.className = 'oqnav-acct-av';
-      av.textContent = (st.code || 'S').replace(/[^A-Za-z0-9]/g, '').slice(0, 1).toUpperCase() || 'S';
-      a.appendChild(av);
+      a.appendChild(accountAvatar(st, 'oqnav-acct-av'));
       var t = document.createElement('span');
-      t.textContent = st.code ? st.code : 'My account';
+      t.textContent = st.name || 'My account';
       a.appendChild(t);
       var out = document.createElement('span');
       out.className = 'oqnav-acct-out';
       out.textContent = 'Sign out';
       a.appendChild(out);
-      a.setAttribute('aria-label', 'Signed in as ' + (st.code || 'student') + '. Open the account page.');
+      a.setAttribute('aria-label', 'Signed in as ' + (st.name || 'your account') + '. Open the account page.');
     } else {
       a.textContent = 'Sign in';
       a.setAttribute('aria-label', 'Sign in to a student account');
@@ -157,12 +171,9 @@
     chip.className = st.signedIn ? 'oqhead-acct on' : 'oqhead-acct';
     chip.innerHTML = '';
     if (st.signedIn) {
-      var av = document.createElement('span');
-      av.className = 'oqhead-av';
-      av.textContent = (String(st.code || 'S').replace(/[^A-Za-z0-9]/g, '').slice(0, 1) || 'S').toUpperCase();
-      chip.appendChild(av);
-      chip.setAttribute('aria-label', 'Signed in as ' + (st.code || 'student') + '. Open the account page.');
-      chip.title = st.code || '';
+      chip.appendChild(accountAvatar(st, 'oqhead-av'));
+      chip.setAttribute('aria-label', 'Signed in as ' + (st.name || 'your account') + '. Open the account page.');
+      chip.title = st.name || '';
     } else {
       chip.textContent = 'Sign in';
       chip.setAttribute('aria-label', 'Sign in to a student account');
