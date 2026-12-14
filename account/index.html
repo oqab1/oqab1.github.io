@@ -67,6 +67,12 @@ footer a{color:var(--green)}
 @media(min-width:640px){.wrap{padding:1.4rem 1.2rem 2.8rem}.card{padding:1.4rem 1.5rem}.btn{width:auto;display:inline-block;min-width:13rem}.btn+.btn{margin-left:.6rem}}
 [dir=rtl] .btn+.btn{margin-left:0;margin-right:.6rem}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.tlist{display:grid;gap:.5rem;margin:.4rem 0 .2rem}
+.trow{background:#f4f0e6;border-radius:.6rem;padding:.55rem .7rem;display:grid;gap:.15rem}
+.tname{font-weight:700}
+.tmeta{font-size:.85rem;color:#526477}
+.tprog{font-size:.9rem}
+.tnoemail{font-size:.82rem;color:#8a5a00}
 </style>
 <link rel="stylesheet" href="/shared/nav.css">
 <!-- oq:icons - one shared brand icon set for every section -->
@@ -180,8 +186,10 @@ footer a{color:var(--green)}
       b1.setAttribute('aria-selected','false'); b2.setAttribute('aria-selected','true');
       body.innerHTML='';
       body.appendChild(field('c-name',M.t('userName'),'text',''));
-      var fu=field('c-user',M.t('userUser'),'text','');
-      var hint=el('p','hint'); hint.id='c-user-hint'; fu.appendChild(hint);
+      /* the email is mandatory now: it is the account's address and the only
+         way a reset or a confirmation can reach the student */
+      var fu=field('c-user',lang==='ar'?'الإيميل':'Email','email','you@example.com');
+      fu.querySelector('input').setAttribute('required','required');
       body.appendChild(fu);
       body.appendChild(field('c-pass',M.t('userPass'),'password',''));
       body.appendChild(field('c-pass2',M.t('userPass2'),'password',''));
@@ -189,30 +197,12 @@ footer a{color:var(--green)}
       cons.innerHTML='<input type="checkbox" id="c-consent"><span>'+M.t('consent')+' <a href="/privacy/" target="_blank" rel="noopener">'+M.t('privacy')+'</a></span>';
       body.appendChild(cons);
 
-      var timer=null, lastCheck='';
-      function check(){
-        var v=val('c-user');
-        hint.className='hint';
-        if(!v||M.isEmail(v)||!M.validUsername(v)){ hint.textContent=''; return; }
-        if(v===lastCheck) return;
-        lastCheck=v; hint.textContent=M.t('userChecking');
-        M.usernameFree(v).then(function(free){
-          if(val('c-user')!==v) return;
-          if(free===null){ hint.textContent=''; return; }
-          hint.textContent=free?M.t('userFree'):M.t('userTaken');
-          hint.className='hint '+(free?'ok':'taken');
-        });
-      }
-      var inp=document.getElementById('c-user');
-      inp.addEventListener('input',function(){ clearTimeout(timer); timer=setTimeout(check,450); });
-      inp.addEventListener('blur',function(){ clearTimeout(timer); check(); });
-
       var go=el('button','btn',M.t('create')); go.type='button';
       go.addEventListener('click',function(){
         var name=val('c-name'), id=val('c-user'), pass=document.getElementById('c-pass')?document.getElementById('c-pass').value:'',
             pass2=document.getElementById('c-pass2')?document.getElementById('c-pass2').value:'';
         if(!name){ msg(body,M.t('needName'),'err'); return; }
-        if(!id||(!M.isEmail(id)&&!M.validUsername(id))){ msg(body,M.t('badUser'),'err'); return; }
+        if(!M.isEmail(id)){ msg(body,lang==='ar'?'اكتب إيميل صحيح.':'Enter a valid email address.','err'); return; }
         if(!pass||pass.length<6){ msg(body,M.t('badPass'),'err'); return; }
         if(pass!==pass2){ msg(body,M.t('passMismatch'),'err'); return; }
         if(!document.getElementById('c-consent').checked){ msg(body,M.t('needConsent'),'err'); return; }
@@ -252,6 +242,48 @@ footer a{color:var(--green)}
       pendingMerge=false;
       msg(c,M.t('mergeNew'),'ok');
     }
+    /* the address has to be confirmed before anything that depends on it */
+    var vbox=el('div',null,'');
+    c.appendChild(vbox);
+    if(M.emailVerified){
+      M.emailVerified().then(function(ok){
+        vbox.innerHTML='';
+        if(ok){ if(M.markVerified) M.markVerified(); return; }
+        var box=el('div',null,'');
+        box.style.cssText='border:2px solid #b8860b;border-radius:.6rem;padding:.7rem .8rem;margin:.6rem 0;background:#fff8e6';
+        var q=el('p',null,lang==='ar'
+          ? 'إيميلك لسه مش متأكد. افتح اللينك اللي اتبعتلك عشان الحساب يبقى مفعّل.'
+          : 'Your email is not confirmed yet. Open the link we sent you to activate the account.');
+        q.style.cssText='margin:0 0 .5rem;font-weight:700';
+        box.appendChild(q);
+        var rs=el('button','btn ghost',lang==='ar'?'ابعت اللينك تاني':'Resend the confirmation link'); rs.type='button';
+        rs.addEventListener('click',function(){
+          rs.disabled=true;
+          M.sendVerification().then(function(){ rs.textContent=lang==='ar'?'اتبعت':'Sent'; msg(c,lang==='ar'?'اتبعت لينك تأكيد جديد.':'A new confirmation link was sent.','ok'); })
+            .catch(function(){ rs.disabled=false; msg(c,lang==='ar'?'تعذّر الإرسال.':'It could not be sent.','err'); });
+        });
+        box.appendChild(rs);
+        vbox.appendChild(box);
+      });
+    }
+    var stash = (M.guestStash && M.guestStash());
+    if (stash) {
+      var box = el('div','guestask');
+      box.style.cssText='border:2px solid #b8860b;border-radius:.6rem;padding:.7rem .8rem;margin:.6rem 0;background:#fff8e6';
+      var q = el('p',null, lang==='ar'
+        ? 'في تقدم على الجهاز ده من قبل ما تسجّل الدخول. تحبه يتحفظ في حسابك؟'
+        : 'This device has progress from before you signed in. Add it to your account?');
+      q.style.cssText='margin:0 0 .6rem;font-weight:700';
+      box.appendChild(q);
+      var rowEl=el('div','row'); rowEl.style.cssText='display:flex;gap:.5rem;flex-wrap:wrap';
+      var yes=el('button','btn',lang==='ar'?'أيوه، ضيفه':'Yes, add it'); yes.type='button';
+      var no=el('button','btn ghost',lang==='ar'?'لأ، امسحه':'No, discard it'); no.type='button';
+      yes.addEventListener('click',function(){ yes.disabled=true; no.disabled=true; M.acceptGuest().then(function(){ render(); }); });
+      no.addEventListener('click',function(){ yes.disabled=true; no.disabled=true; M.declineGuest().then(function(){ render(); }); });
+      rowEl.appendChild(yes); rowEl.appendChild(no); box.appendChild(rowEl);
+      c.appendChild(box);
+    }
+
     var ul=el('ul','sections');
     ['map','skillPractice','vocabulary','grammar','practice'].forEach(function(n){
       var li=el('li');
@@ -275,6 +307,60 @@ footer a{color:var(--green)}
         .catch(function(e){ cp.disabled=false; msg(c,M.t('pinWrong'),'err'); });
     });
     c.appendChild(cp);
+
+    /* ---- teacher section: only for an account the project marks as teacher ---- */
+    var teacherBox=el('div',null,'');
+    c.appendChild(teacherBox);
+    if(M.state.user&&M.state.user.uid){
+      M.isTeacher().then(function(isT){
+        if(!isT) return;
+        teacherBox.appendChild(el('h2',null,lang==='ar'?'الطلاب المسجّلون':'Registered students'));
+        var note=el('p','muted',lang==='ar'
+          ? 'الحسابات اللي سجّلت على الموقع، مع آخر ظهور والتقدم في كل قسم.'
+          : 'Every account registered on the site, with when it signed up, when it was last seen, and its progress in each section.');
+        teacherBox.appendChild(note);
+        var list=el('div','tlist');
+        teacherBox.appendChild(list);
+        var loading=el('p','muted',lang==='ar'?'جاري التحميل…':'Loading…');
+        list.appendChild(loading);
+        var when=function(v){ if(!v) return '—'; var d=new Date(v); if(isNaN(d)) return '—';
+          return d.toLocaleDateString('en-GB')+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}); };
+        var LAB={map:'MAP',skillPractice:'Skill Practice',vocabulary:'Vocabulary',grammar:'Grammar',diagnostic:'Diagnostic',practice:'Practice'};
+        M.listStudents().then(function(rows){
+          list.innerHTML='';
+          if(!rows||!rows.length){ list.appendChild(el('p','muted',lang==='ar'?'لا يوجد طلاب بعد.':'No students have signed up yet.')); return; }
+          var me=(M.state.user&&M.state.user.uid)||'';
+          rows=rows.filter(function(r){ return r.uid!==me && r.role!=='teacher'; });
+          rows.sort(function(a,b){ return String(b.createdAt||'').localeCompare(String(a.createdAt||'')); });
+          rows.forEach(function(r){
+            var rowEl=el('div','trow');
+            var handle=String(r.username||r.uid||'');
+            rowEl.appendChild(el('div','tname',(r.displayName? r.displayName+' · ':'')+(handle.indexOf('@')>0? handle : '@'+handle)));
+            rowEl.appendChild(el('div','tmeta',(lang==='ar'?'سجّل: ':'Signed up: ')+when(r.createdAt)+' · '+(lang==='ar'?'آخر ظهور: ':'Last seen: ')+when(r.lastSeenAt)));
+            var bits=[];
+            Object.keys(r.sections||{}).forEach(function(k){
+              var sm=r.sections[k]||{}; var n=Number(sm.itemsDone||0);
+              if(n>0) bits.push((LAB[k]||k)+': '+n);
+            });
+            rowEl.appendChild(el('div','tprog',bits.length? bits.join(' · ') : (lang==='ar'?'لا تقدم بعد':'No progress yet')));
+            if(r.email&&r.emailVerified){
+              var rb=el('button','btn ghost','Reset password'); rb.type='button';
+              rb.addEventListener('click',function(){
+                rb.disabled=true;
+                M.sendReset(r.email).then(function(){ rb.textContent='Reset link sent'; msg(c,(lang==='ar'?'اتبعت رابط إعادة التعيين إلى ':'A reset link was sent to ')+r.email,'ok'); })
+                  .catch(function(){ rb.disabled=false; msg(c,lang==='ar'?'تعذّر إرسال الرابط.':'The reset link could not be sent.','err'); });
+              });
+              rowEl.appendChild(rb);
+            } else {
+              rowEl.appendChild(el('div','tnoemail',r.email
+                ? (lang==='ar'?'الإيميل لسه مش متأكد، فمفيش رابط يتعتمد عليه.':'The email is not confirmed yet, so a reset link has nothing to land on.')
+                : (lang==='ar'?'لا يوجد بريد على الحساب، فلا مكان لإرسال رابط.':'No email on this account, so a reset link has nowhere to go.')));
+            }
+            list.appendChild(rowEl);
+          });
+        });
+      });
+    }
 
     var out=el('button','btn ghost',M.t('signoutKeep')); out.type='button';
     out.addEventListener('click',function(){ M.signOut(false).then(function(){ render(); }); });
