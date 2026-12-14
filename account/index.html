@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,7 +17,7 @@
 body{margin:0;font-family:'Cairo','Bree Serif',Georgia,serif;color:var(--ink);background:var(--cream);line-height:1.65}
 [dir=ltr] body,.oq-ltr{font-family:'Bree Serif',Georgia,serif}
 .top{background:var(--navy);color:#fff;padding:.7rem .9rem;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
-.top .home{color:#cfe0f7;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-size:.95rem;border:1px solid rgba(255,255,255,.3);border-radius:2rem;padding:.25rem .7rem}
+.top .home{color:#cfe0f7;text-decoration:none;font-size:.95rem;border:1px solid rgba(255,255,255,.3);border-radius:2rem;padding:.25rem .7rem}
 .top .home:hover{background:rgba(255,255,255,.14);color:#fff}
 .top .brand{font-size:1.12rem}
 .top .spacer{flex:1}
@@ -119,7 +119,17 @@ footer a{color:var(--green)}
   function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
   function msg(card,text,kind){ var m=el('p','msg '+(kind||'info')); m.textContent=text; card.appendChild(m); return m; }
 
+  /* a late sync event must not wipe a form the visitor is filling in */
+  var shownUid='';
+  function renderIfIdentityChanged(){
+    var uid=(M.state.user&&M.state.user.uid)||'';
+    if(uid===shownUid) return;
+    render();
+  }
+  document.addEventListener('oq:identity',renderIfIdentityChanged);
+  document.addEventListener('oq-account-ready',renderIfIdentityChanged);
   function render(){
+    shownUid=(M.state.user&&M.state.user.uid)||'';
     app.innerHTML='';
     var st=M.state;
     if(st.mode==='off'){ renderUnconfigured(); return; }
@@ -149,15 +159,15 @@ footer a{color:var(--green)}
     function showSignIn(){
       b1.setAttribute('aria-selected','true'); b2.setAttribute('aria-selected','false');
       body.innerHTML='';
-      body.appendChild(field('in-code',M.t('code'),'text',''));
-      body.appendChild(field('in-pin',M.t('pin'),'password',''));
+      body.appendChild(field('in-user',M.t('userUser'),'text',''));
+      body.appendChild(field('in-pass',M.t('userPass'),'password',''));
       var go=el('button','btn',M.t('signin')); go.type='button';
       go.addEventListener('click',function(){
-        var code=val('in-code'), pin=val('in-pin');
-        if(!code||!/^\d{6}$/.test(pin)){ msg(body,M.t('needFields'),'err'); return; }
+        var id=val('in-user'), pass=document.getElementById('in-pass')?document.getElementById('in-pass').value:'';
+        if(!id||!pass){ msg(body,M.t('needFields'),'err'); return; }
         go.disabled=true; go.textContent=M.t('syncing');
-        M.signIn(code,pin).then(function(r){
-          pendingMerge=true; go.disabled=false; render();
+        M.signIn(id,pass).then(function(r){
+          pendingMerge=true; go.disabled=false; render(); setTimeout(render,60);
           if(window.OQIdentityNotice&&r&&r.replaced) OQIdentityNotice(M.notice||'The teacher session on this device was signed out.');
         }).catch(function(e){ go.disabled=false; go.textContent=M.t('signin'); msg(body,M.friendly(e),'err'); });
       });
@@ -169,24 +179,46 @@ footer a{color:var(--green)}
     function showCreate(){
       b1.setAttribute('aria-selected','false'); b2.setAttribute('aria-selected','true');
       body.innerHTML='';
-      body.appendChild(field('c-code',M.t('code'),'text',''));
-      body.appendChild(field('c-join',M.t('joinCode'),'text',''));
-      body.appendChild(field('c-name',M.t('displayName'),'text',''));
-      body.appendChild(field('c-pin',M.t('pin'),'password',''));
-      body.appendChild(field('c-pin2',M.t('confirmPin'),'password',''));
+      body.appendChild(field('c-name',M.t('userName'),'text',''));
+      var fu=field('c-user',M.t('userUser'),'text','');
+      var hint=el('p','hint'); hint.id='c-user-hint'; fu.appendChild(hint);
+      body.appendChild(fu);
+      body.appendChild(field('c-pass',M.t('userPass'),'password',''));
+      body.appendChild(field('c-pass2',M.t('userPass2'),'password',''));
       var cons=el('label','consent');
       cons.innerHTML='<input type="checkbox" id="c-consent"><span>'+M.t('consent')+' <a href="/privacy/" target="_blank" rel="noopener">'+M.t('privacy')+'</a></span>';
       body.appendChild(cons);
+
+      var timer=null, lastCheck='';
+      function check(){
+        var v=val('c-user');
+        hint.className='hint';
+        if(!v||M.isEmail(v)||!M.validUsername(v)){ hint.textContent=''; return; }
+        if(v===lastCheck) return;
+        lastCheck=v; hint.textContent=M.t('userChecking');
+        M.usernameFree(v).then(function(free){
+          if(val('c-user')!==v) return;
+          if(free===null){ hint.textContent=''; return; }
+          hint.textContent=free?M.t('userFree'):M.t('userTaken');
+          hint.className='hint '+(free?'ok':'taken');
+        });
+      }
+      var inp=document.getElementById('c-user');
+      inp.addEventListener('input',function(){ clearTimeout(timer); timer=setTimeout(check,450); });
+      inp.addEventListener('blur',function(){ clearTimeout(timer); check(); });
+
       var go=el('button','btn',M.t('create')); go.type='button';
       go.addEventListener('click',function(){
-        var code=val('c-code'), join=val('c-join'), pin=val('c-pin'), pin2=val('c-pin2');
-        if(!code||!join){ msg(body,M.t('needFields'),'err'); return; }
-        if(!/^\d{6}$/.test(pin)){ msg(body,M.t('badPin'),'err'); return; }
-        if(pin!==pin2){ msg(body,M.t('pinMismatch'),'err'); return; }
+        var name=val('c-name'), id=val('c-user'), pass=document.getElementById('c-pass')?document.getElementById('c-pass').value:'',
+            pass2=document.getElementById('c-pass2')?document.getElementById('c-pass2').value:'';
+        if(!name){ msg(body,M.t('needName'),'err'); return; }
+        if(!id||(!M.isEmail(id)&&!M.validUsername(id))){ msg(body,M.t('badUser'),'err'); return; }
+        if(!pass||pass.length<6){ msg(body,M.t('badPass'),'err'); return; }
+        if(pass!==pass2){ msg(body,M.t('passMismatch'),'err'); return; }
         if(!document.getElementById('c-consent').checked){ msg(body,M.t('needConsent'),'err'); return; }
         go.disabled=true; go.textContent=M.t('syncing');
-        M.createAccount({code:code,joinCode:join,pin:pin,displayName:val('c-name')}).then(function(res){
-          pendingMerge=true; go.disabled=false; render();
+        M.createAccount({name:name,identifier:id,password:pass}).then(function(res){
+          pendingMerge=true; go.disabled=false; render(); setTimeout(render,60);
           if(window.OQIdentityNotice&&res&&res.replaced) OQIdentityNotice(M.notice||'The teacher session on this device was signed out.');
         }).catch(function(e){ go.disabled=false; go.textContent=M.t('create'); msg(body,M.friendly(e),'err'); });
       });
@@ -201,10 +233,9 @@ footer a{color:var(--green)}
     var f=el('div','field');
     var l=el('label',null,label); l.setAttribute('for',id);
     var i=el('input'); i.id=id; i.type=type||'text';
-    if(type==='password'){i.inputMode='numeric';i.maxLength=6;i.autocomplete='off';}
+    if(type==='password'){i.autocomplete='off';}
     if(ph)i.placeholder=ph;
     f.appendChild(l); f.appendChild(i);
-    if(id==='c-join'){ var h=el('p','hint',lang==='ar'?'من المدرس':'From your teacher'); f.appendChild(h); }
     return f;
   }
   function val(id){ var e=document.getElementById(id); return e?String(e.value||'').trim():''; }
@@ -215,14 +246,14 @@ footer a{color:var(--green)}
     c.appendChild(el('h1',null,lang==='ar'?'حسابي':'My account'));
     var who=el('div','who');
     who.appendChild(el('span','code',u.code||''));
-    who.appendChild(el('span','cls',(lang==='ar'?'الصف: ':'Class: ')+(u.classId||'')));
+    if(u.classId) who.appendChild(el('span','cls',(lang==='ar'?'الصف: ':'Class: ')+u.classId));
     c.appendChild(who);
     if(pendingMerge){
       pendingMerge=false;
       msg(c,M.t('mergeNew'),'ok');
     }
     var ul=el('ul','sections');
-    ['map','skillPractice','vocabulary','grammar'].forEach(function(n){
+    ['map','skillPractice','vocabulary','grammar','practice'].forEach(function(n){
       var li=el('li');
       li.appendChild(el('span',null,M.sectionLabel(n,lang)));
       li.appendChild(el('span','ok',lang==='ar'?'متزامن':'synced'));
@@ -238,7 +269,7 @@ footer a{color:var(--green)}
     var cp=el('button','btn ghost',M.t('changePin')); cp.type='button';
     cp.addEventListener('click',function(){
       var cur=val('p-cur'), nx=val('p-new');
-      if(!/^\d{6}$/.test(nx)){ msg(c,M.t('badPin'),'err'); return; }
+      if(!nx||nx.length<6){ msg(c,M.t('badPass'),'err'); return; }
       cp.disabled=true;
       M.changePin(cur,nx).then(function(){ cp.disabled=false; msg(c,M.t('pinChanged'),'ok'); })
         .catch(function(e){ cp.disabled=false; msg(c,M.t('pinWrong'),'err'); });
