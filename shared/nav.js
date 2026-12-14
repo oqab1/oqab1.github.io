@@ -69,16 +69,13 @@
     if (st && st.photo) {
       var img = document.createElement('img');
       img.src = st.photo; img.alt = '';
-      img.style.cssText = 'width:100%;height:100%;border-radius:50%;object-fit:cover;display:block';
+      img.style.cssText = 'width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center;display:block';
       span.appendChild(img);
     } else {
       span.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:60%;height:60%;fill:currentColor"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-4 0-7 2-7 4.5V21h14v-2.5C19 16 16 14 12 14z"/></svg>';
+      /* size and shape come from the stylesheet, so the header and the drawer
+         cannot drift apart */
       span.style.display = 'inline-flex'; span.style.alignItems = 'center'; span.style.justifyContent = 'center';
-      if (cls === 'oqnav-acct-av') {
-        /* the drawer row has no size of its own for this mark */
-        span.style.width = '26px'; span.style.height = '26px';
-        span.style.borderRadius = '50%'; span.style.background = '#e6c46a'; span.style.color = '#0b2545';
-      }
     }
     return span;
   }
