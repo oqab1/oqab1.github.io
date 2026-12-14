@@ -102,7 +102,7 @@ footer a{color:var(--green)}
 <div data-oqfooter></div>
 <script src="/shared/footer.js"></script>
 <script src="/shared/firebase-config.js"></script>
-<script src="/shared/account.js?v=5"></script>
+<script src="/shared/account.js?v=6"></script>
 <script>
 (function(){
   var app=document.getElementById('app');
@@ -334,6 +334,46 @@ footer a{color:var(--green)}
     c.appendChild(el('h2',null,M.t('settings')));
     var setBox=el('div',null,'');
     c.appendChild(setBox);
+    /* profile picture: resized here, stored as a small data URL on the
+       student's own document - no storage bucket, no billing plan */
+    var phBox=el('div','photo');
+    phBox.appendChild(el('p','muted',M.t('photo')));
+    var img=el('img'); img.alt='';
+    img.style.cssText='width:72px;height:72px;border-radius:50%;object-fit:cover;background:#e8e3d6;display:block';
+    if(u.photo) img.src=u.photo;
+    phBox.appendChild(img);
+    var pick=el('label','btn ghost',M.t('changePhoto'));
+    pick.style.cssText='display:inline-block;text-align:center;cursor:pointer;margin-top:.5rem';
+    var fin=el('input'); fin.type='file'; fin.accept='image/*'; fin.style.display='none';
+    pick.appendChild(fin);
+    fin.addEventListener('change',function(){
+      var f=fin.files&&fin.files[0]; if(!f) return;
+      var rd=new FileReader();
+      rd.onload=function(){
+        var im=new Image();
+        im.onload=function(){
+          var S=128, cv=document.createElement('canvas'); cv.width=S; cv.height=S;
+          var cx=cv.getContext('2d');
+          var side=Math.min(im.width,im.height);
+          cx.drawImage(im,(im.width-side)/2,(im.height-side)/2,side,side,0,0,S,S);
+          var data=cv.toDataURL('image/jpeg',0.82);
+          M.saveProfile({photo:data}).then(function(){ img.src=data; msg(setBox,M.t('photoSaved'),'ok'); })
+            .catch(function(){ msg(setBox,M.t('photoFailed'),'err'); });
+        };
+        im.src=rd.result;
+      };
+      rd.readAsDataURL(f);
+    });
+    phBox.appendChild(pick);
+    if(u.photo){
+      var rm=el('button','btn ghost',M.t('removePhoto')); rm.type='button';
+      rm.addEventListener('click',function(){
+        M.saveProfile({photo:''}).then(function(){ img.removeAttribute('src'); rm.remove(); msg(setBox,M.t('photoSaved'),'ok'); })
+          .catch(function(){ msg(setBox,M.t('photoFailed'),'err'); });
+      });
+      phBox.appendChild(rm);
+    }
+    setBox.appendChild(phBox);
     setBox.appendChild(field('set-name2',M.t('yourName'),'text',''));
     var sn=el('button','btn ghost',M.t('saveName')); sn.type='button';
     sn.addEventListener('click',function(){
