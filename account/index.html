@@ -183,7 +183,24 @@ footer a{color:var(--green)}
       });
       body.appendChild(gbtn);
       body.appendChild(el('p','orline',M.lang()==='ar'?'أو':'or'));
-      body.appendChild(field('in-user',M.t('userUser'),'text',''));
+      var userField=field('in-user',M.t('userUser'),'text','');
+      body.appendChild(userField);
+      /* the field can hold text the page did not see arrive: browser autofill
+         sometimes paints the saved address without a value the DOM reports at
+         click time, so keep the last address we did see and fall back to it */
+      var lastId='';
+      var uinput=userField.querySelector('input');
+      ['input','change','blur','keyup'].forEach(function(ev){
+        uinput.addEventListener(ev,function(){
+          var v=String(uinput.value||'').trim(); if(v) lastId=v;
+        });
+      });
+      function currentId(){
+        var v=val('in-user'); if(v) return v;
+        var alt=document.querySelector('.card input[type="text"], .card input[type="email"]');
+        if(alt && String(alt.value||'').trim()) return String(alt.value).trim();
+        return lastId;
+      }
       body.appendChild(field('in-pass',M.t('userPass'),'password',''));
       /* a student who forgot the password should not have to go hunting for a
          teacher: the link uses the email already typed above */
@@ -193,8 +210,9 @@ footer a{color:var(--green)}
          not in the table would show the key name itself on the page */
       fpl.addEventListener('click',function(){
         if(fpl.disabled) return;
-        var id=val('in-user');
+        var id=currentId();
         fpl.disabled=true; fpl.setAttribute('aria-busy','true');
+        if(!id){ uinput.focus(); }
         if(typeof M.resetPassword!=='function'){
           fpl.disabled=false; fpl.removeAttribute('aria-busy');
           msg(body,M.t('netErr'),'err'); return;
