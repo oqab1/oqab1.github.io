@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Bree+Serif&display=swap");
 /* Site navigation drawer: one component, every page. Green #1f6b4f identity. */
 .oqnav-btn{position:fixed;top:.55rem;inset-inline-start:.55rem;z-index:70;width:2.9rem;height:2.9rem;min-width:44px;min-height:44px;border-radius:.7rem;
   border:1px solid rgba(255,255,255,.45);background:var(--green,#1f6b4f);color:#fff;display:inline-flex;align-items:center;
@@ -314,3 +315,34 @@ html.oq-unified #nav.nav{display:none!important}
   .oqhead-nav{flex-wrap:wrap;justify-content:center;row-gap:.1rem;overflow-x:visible}
   .oqhead-nav a{padding:.4rem .5rem;font-size:.86rem}
 }
+
+/* the header's own type and contrast win on every page, including pages whose
+   own CSS styles its links differently (the Vocabulary app did) */
+/* px, not rem: the Vocabulary app sets a larger root font size, and rem sizes
+   would render bigger there than on the rest of the site */
+.oqhead-nav a{font-family:"Bree Serif",Georgia,serif!important;font-size:15px!important;font-weight:400!important;color:#cfe0f7!important}
+.oqhead-nav a:hover,.oqhead-nav a:focus-visible{color:#fff!important}
+.oqhead-nav a[aria-current=page]{font-weight:700!important;color:#fff!important}
+.oqhead-menu,.oqhead-menu svg{color:#fff!important;stroke:#fff!important;opacity:1!important}
+.oqhead .oqbrand-word{font-family:"Bree Serif",Georgia,serif!important;font-size:15px!important}
+@media(max-width:700px){.oqhead-nav a{font-size:14px!important}.oqhead .oqbrand-word{font-size:14px!important}}
+
+/* ===== header metrics in px, not rem =====
+   Some sections (the Vocabulary app) set a larger root font size, so every rem
+   in the header rendered larger there: same rules, different geometry. These
+   pins give the header one fixed set of measurements on every page, and the
+   @import at the top of this file makes sure the header's own typeface is
+   available even on pages that do not load it themselves. */
+.oqhead{font-size:16px!important}
+.oqhead .oqbrand{gap:7px!important}
+.oqhead-bar{padding:0 10px!important;gap:8px!important}
+.oqhead-right{gap:6px!important}
+.oqhead-nav{gap:2px!important;padding:3px 8px!important}
+.oqhead-nav a{padding:8px 11px!important;font-size:14px!important}
+.oqhead-nav .oqteacher-chip,.oqhead-nav .oqteacher-out{margin:0 0 0 5px!important}
+.oqhead-acct{font-size:14px!important;padding:3px 12px!important}
+.oqhead-menu{border-radius:11px!important}
+.oqhead-nav a{line-height:1.2!important}
+.oqhead .oqbrand-word{line-height:1.2!important}
+.oqhead-menu svg{width:24px!important;height:24px!important;flex:none!important;min-width:24px!important}
+.oqhead-menu svg path{stroke-width:2.2!important}
