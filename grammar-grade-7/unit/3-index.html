@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit | Oqab Grammar – Grade 7</title>
+<meta name="description" content="One unit of Oqab Grammar – Grade 7: its lessons, each with an explanation and 30 questions.">
+<meta name="author" content="Mr. Ahmed Oqab">
+<link rel="canonical" href="https://oqab1.github.io/grammar-grade-7/unit/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/map-training/assets/map.css">
+<link rel="stylesheet" href="/grammar-grade-7/assets/g.css">
+<link rel="stylesheet" href="/shared/nav.css">
+<!-- oq:icons - one shared brand icon set for every section -->
+<link rel="icon" href="/assets/logo/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/logo/favicon-16.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/logo/favicon-48.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/logo/apple-touch-icon-180.png?v=2">
+<link rel="manifest" href="/assets/logo/site.webmanifest">
+<!-- /oq:icons -->
+</head>
+<body class="map-page">
+<header class="mt-top">
+  <a class="mt-home" href="/grammar-grade-7/">&larr; Grammar</a>
+  <div class="mt-name">Grammar – Grade 7</div>
+  <div class="mt-scale"><button id="fminus" type="button" aria-label="Smaller text">A&minus;</button><button id="fplus" type="button" aria-label="Larger text">A+</button></div>
+</header>
+<nav class="mt-sub" aria-label="Grammar sections">
+  <a href="/grammar-grade-7/">Start</a>
+  <a href="/grammar-grade-7/#units" aria-current="page">Units</a>
+  <a class="what" href="/map-training/">MAP Training</a>
+</nav>
+
+<main class="mt-wrap">
+  <section class="card" id="unitHead"></section>
+  <div id="unitLessons"></div>
+</main>
+
+<div class="oq-disc-wrap" style="max-width:760px;margin:0 auto;padding:0 16px 8px"><p class="disc">Original practice. Not affiliated with, sponsored, or endorsed by NWEA/HMH or IXL. All lessons and questions are original.</p></div>
+
+<script src="/map-training/assets/map-engine.js"></script>
+<script src="/map-training/assets/map-ui.js"></script>
+<script src="/grammar-grade-7/assets/g-engine.js"></script>
+<script>
+(function(){
+  MAP.ui.init();
+  var p=G.store();
+  var id=new URLSearchParams(location.search).get('unit');
+  G.load().then(function(){
+    var u=G.unit(id)||(G.data.units||[])[0];
+    if(!u){ /* an empty unit list means the list itself failed to load (a dropped or throttled request), not that this unit is missing */document.getElementById('unitHead').innerHTML=((G.data&&(G.data.units||[]).length)?'<h2>Unit not found</h2><p><a href="/grammar-grade-7/">Back to the units</a></p>':'<h2>This page could not load</h2><p>The unit list did not arrive. Check your connection, then reload.</p>'); return; }
+    document.title='Unit '+u.n+' · '+u.name+' | Oqab Grammar – Grade 7';
+    var nm=document.querySelector('.mt-top .mt-name'); if(nm) nm.textContent='Unit '+u.n;
+    var list=u.lessons||[];
+    var openCount=list.filter(function(l){return l.ready;}).length;
+    document.getElementById('unitHead').innerHTML='<h2>Unit '+u.n+' · '+MAP.esc(u.name)+'</h2>'+
+      '<p class="muted small">Grade 7 grammar · '+(u.open?(list.length?(openCount?openCount+' of '+list.length+' lessons open':list.length+' lessons, content on the way'):'Lessons are on the way'):'Coming soon')+'</p>';
+    if(!u.open){
+      document.getElementById('unitLessons').innerHTML='<section class="card"><div class="gempty"><b>Coming soon.</b> Unit '+u.n+' opens after Units 1–5. <a href="/grammar-grade-7/#units">Back to the units</a></div></section>';
+      return;
+    }
+    if(!list.length){
+      document.getElementById('unitLessons').innerHTML='<section class="card"><div class="gempty"><b>This unit is being built.</b> Its lessons arrive lesson by lesson, each with its explanation and 30 questions. <a href="/grammar-grade-7/#units">Back to the units</a></div></section>';
+      return;
+    }
+    document.getElementById('unitLessons').innerHTML='<section class="card"><h2>Lessons</h2><div class="glessons">'+
+      list.map(function(l){
+        var st=G.state(p,l.id);
+        if(!l.ready){
+          return '<div class="glesson soon"><span class="ln">'+(l.n||'&check;')+'</span><div class="lt">'+
+            '<div class="lname">'+MAP.esc(l.name)+'</div>'+
+            '<div class="lmeta">'+(l.review?'Unit review · on the way':'On the way')+'</div></div></div>';
+        }
+        var lab=G.meter.label(st.meter,st.attempts).en;
+        if(l.review){
+          return '<a class="glesson review" href="/grammar-grade-7/lesson/?lesson='+l.id+'">'+
+            '<span class="ln">&#9733;</span><div class="lt"><div class="lname">'+MAP.esc(l.name)+'</div>'+
+            '<div class="lmeta">'+lab+(st.attempts?' · '+G.nAnswers(st.attempts):'')+'</div>'+
+            '<div class="gmeter"><i style="width:'+st.meter+'%"></i></div></div></a>';
+        }
+        return '<a class="glesson" href="/grammar-grade-7/lesson/?lesson='+l.id+'">'+
+          '<span class="ln">'+l.n+'</span><div class="lt"><div class="lname">'+MAP.esc(l.name)+'</div>'+
+          '<div class="lmeta">'+lab+(st.attempts?' · '+G.nAnswers(st.attempts):'')+'</div>'+
+          '<div class="gmeter"><i style="width:'+st.meter+'%"></i></div></div></a>';
+      }).join('')+'</div></section>';
+  });
+})();
+</script>
+<div data-oqfooter></div>
+<script src="/shared/footer.js"></script>
+<script src="/shared/firebase-config.js"></script>
+<script src="/shared/teacher.js"></script>
+<script src="/shared/account.js"></script>
+<script src="/shared/nav.js"></script>
+</body>
+</html>
