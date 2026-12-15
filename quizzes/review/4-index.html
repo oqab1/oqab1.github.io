@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz review | Oqab English</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shared/nav.css">
+<style>
+:root{--green:#1f6b4f;--green-d:#17543e;--navy:#0b2545;--ink:#2b2b2b;--muted:#5f5648;--cream:#f6f2ea;--card:#fffdf7;--line:#d9d1c0;--red:#a3311a}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Bree Serif',Georgia,serif;color:var(--ink);background:var(--cream);line-height:1.6}
+.hero{background:var(--navy);color:#fff;padding:1.4rem .9rem 1.1rem}
+.hero .in{max-width:900px;margin:0 auto}
+.hero h1{margin:0 0 .2rem;font-size:1.5rem}
+.hero p{margin:0;color:#cfe0f7;font-size:.92rem}
+.wrap{max-width:900px;margin:0 auto;padding:1rem .9rem 2.4rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.8rem;padding:1rem;margin-bottom:.9rem}
+.card h2{margin:0 0 .25rem;font-size:1.12rem;color:var(--navy)}
+.meta{font-size:.86rem;color:var(--muted);display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.tag{font-size:.75rem;background:#eef2f8;color:#123566;border:1px solid #d5e0ef;border-radius:2rem;padding:.1rem .5rem}
+.tag.grade{background:#fdf4dc;border-color:#ecd9a8;color:#6b4d09}
+.q{border-top:1px solid #ece5d8;padding:.55rem 0}
+.q b{color:var(--navy)}
+.q .opt{font-size:.92rem;color:#3d3a33}
+.q .ans{color:var(--green-d);font-weight:bold}
+.q .why{font-size:.9rem;color:var(--muted)}
+.warn{color:#8a5a00;font-size:.85rem}
+.acts{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem}
+.btn{font:inherit;font-size:.95rem;padding:.55rem .9rem;border-radius:.55rem;border:1px solid var(--green);background:var(--green);color:#fff;cursor:pointer}
+.btn.no{background:#fff;border-color:#c9a196;color:var(--red)}
+.btn.ghost{background:#fff;color:var(--green-d)}
+.empty{background:#fffdf7;border:1px dashed var(--line);border-radius:.8rem;padding:1.2rem;text-align:center;color:var(--muted)}
+.preview{background:#fff8e1;border:1px solid #ecd9a8;color:#6b4d09;border-radius:.6rem;padding:.55rem .7rem;font-size:.85rem;margin-bottom:.9rem}
+.gate{background:#fff;border:1px solid var(--line);border-radius:.8rem;padding:1rem}
+h3.sect{font-size:.95rem;color:var(--navy);margin:1.3rem 0 .5rem;text-transform:uppercase;letter-spacing:.04em}
+footer{max-width:900px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);font-size:.85rem;text-align:center}
+</style>
+</head>
+<body>
+<div data-oqnav></div>
+
+<section class="hero">
+  <div class="in">
+    <h1>Quiz review</h1>
+    <p>Only Mr. Ahmed Oqab sees this page. Nothing appears on the site until a quiz is approved here.</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <div id="gate" class="gate" hidden>
+    <p style="margin:0 0 .4rem">Sign in with the teacher account to review submissions.</p>
+    <a class="btn" href="/account/">Sign in</a>
+  </div>
+  <div id="body" hidden>
+    <h3 class="sect">Waiting for you <span id="pending-count"></span></h3>
+    <div id="pending"></div>
+    <h3 class="sect">Decided</h3>
+    <div id="decided"></div>
+  </div>
+</main>
+
+<div data-oqfooter></div>
+<script src="/shared/firebase-config.js"></script>
+<script src="/shared/quizzes.js"></script>
+<script src="/shared/nav.js"></script>
+<script src="/shared/footer.js"></script>
+<script>
+(function () {
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function date(iso) { try { return new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } }
+
+  function questionsHtml(qs, warns) {
+    return qs.map(function (q, i) {
+      var w = warns.some(function (x) { return x.line === q.line; });
+      return '<div class="q"><b>' + (i + 1) + '. ' + esc(q.q) + '</b>' +
+        q.opts.map(function (o, k) {
+          return '<div class="opt' + (k === q.ans ? ' ans' : '') + '">' + 'ABCD'[k] + ') ' + esc(o) + (k === q.ans ? ' ✓' : '') + '</div>';
+        }).join('') +
+        '<div class="why">Why: ' + esc(q.why) + '</div>' +
+        (w ? '<div class="warn">The right answer is the longest option.</div>' : '') + '</div>';
+    }).join('');
+  }
+
+  function render() {
+    var pend = OQZ.pending();
+    var all = OQZ.submissions();
+    document.getElementById('pending-count').textContent = pend.length ? '(' + pend.length + ')' : '(none)';
+    var p = document.getElementById('pending');
+    if (!pend.length) p.innerHTML = '<div class="empty">Nothing waiting. New submissions appear here.</div>';
+    else p.innerHTML = pend.map(function (s) {
+      var parsed = s.questions && s.questions.length ? s.questions : OQZ.parse(s.text).questions;
+      var warns = OQZ.lengthWarnings(parsed);
+      return '<article class="card" data-id="' + s.id + '">' +
+        '<h2>' + esc(s.title) + '</h2>' +
+        '<div class="meta"><span class="tag">' + esc(s.subject) + '</span><span class="tag grade">Grade ' + esc(s.grade) + '</span>' +
+        '<span>' + esc(s.displayName) + '</span><span>· ' + s.count + ' questions</span><span>· ' + date(s.submittedAt) + '</span></div>' +
+        '<div style="margin-top:.5rem">' + questionsHtml(parsed, warns) + '</div>' +
+        '<div class="acts"><button class="btn" data-ok="' + s.id + '">Approve and publish</button>' +
+        '<button class="btn no" data-no="' + s.id + '">Send back</button></div></article>';
+    }).join('');
+
+    var done = all.filter(function (s) { return s.status !== 'pending'; }).slice(0, 8);
+    document.getElementById('decided').innerHTML = done.length ? done.map(function (s) {
+      return '<article class="card"><h2 style="font-size:1rem">' + esc(s.title) + '</h2><div class="meta">' +
+        '<span class="tag">' + esc(s.subject) + '</span><span class="tag grade">Grade ' + esc(s.grade) + '</span><span>' + esc(s.displayName) + '</span>' +
+        '<span>· ' + (s.status === 'approved' ? 'approved' : 'sent back') + ' ' + date(s.decidedAt) + '</span></div></article>';
+    }).join('') : '<div class="empty">No decisions yet.</div>';
+
+    p.querySelectorAll('[data-ok]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-ok');
+        b.disabled = true; b.textContent = 'Publishing...';
+        OQZ.approve(id).then(render, function () { b.disabled = false; b.textContent = 'Approve and publish'; });
+      });
+    });
+    p.querySelectorAll('[data-no]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-no');
+        b.disabled = true; b.textContent = 'Sending back...';
+        OQZ.reject(id, 'Read it again and send it when it is ready.').then(render, function () { b.disabled = false; b.textContent = 'Send back'; });
+      });
+    });
+  }
+
+  /* Only a signed-in teacher account gets past the gate; the rules enforce it too. */
+  function start() {
+    if (OQZ.error && OQZ.error()) {
+      document.getElementById('gate').hidden = false;
+      document.getElementById('gate').innerHTML = '<p style="margin:0 0 .4rem"><strong>The review page could not load.</strong><br>Check your connection and reload.</p>';
+      document.getElementById('body').hidden = true;
+      return;
+    }
+    var teacher = OQZ.isTeacher();
+    document.getElementById('gate').hidden = teacher;
+    document.getElementById('body').hidden = !teacher;
+    if (teacher) render();
+  }
+  OQZ.ready.then(start, start);
+})();
+</script>
+</body>
+</html>
