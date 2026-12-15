@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My progress | Oqab Skill Practice</title>
+<meta name="description" content="MAP Training and Skill Practice progress in one place: bands, mastery meters, review queue.">
+<meta name="author" content="Mr. Ahmed Oqab">
+<link rel="canonical" href="https://oqab1.github.io/skill-practice/progress/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/map-training/assets/map.css">
+<link rel="stylesheet" href="/skill-practice/assets/sp.css">
+<link rel="stylesheet" href="/shared/nav.css">
+<!-- oq:icons - one shared brand icon set for every section -->
+<link rel="icon" href="/assets/logo/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/logo/favicon-16.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/logo/favicon-48.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/logo/apple-touch-icon-180.png?v=2">
+<link rel="manifest" href="/assets/logo/site.webmanifest">
+<!-- /oq:icons -->
+</head>
+<body class="map-page">
+<header class="mt-top">
+  <a class="mt-home" href="/">&larr; Home</a>
+  <div class="mt-name">Skill Practice</div>
+  <div class="mt-scale"><button id="fminus" type="button" aria-label="Smaller text">A&minus;</button><button id="fplus" type="button" aria-label="Larger text">A+</button></div>
+</header>
+<nav class="mt-sub" aria-label="Skill Practice sections">
+  <a href="/skill-practice/" >Start</a>
+  <a href="/skill-practice/map/" >Skill Map</a>
+  <a href="/skill-practice/progress/" aria-current="page">My Progress</a>
+  <a href="/skill-practice/parents/" >For Parents</a>
+  <a class="what" href="/map-training/">MAP Training</a>
+</nav>
+
+
+<main class="mt-wrap">
+  <section class="card"><h2>My progress</h2><p>One progress page for MAP Training and Skill Practice. Saved on this device only.</p><div id="mapBlock"></div></section>
+  <section class="card"><h2>Skill Practice</h2><div id="spBlock"></div></section>
+  <section class="card"><h2>Review due</h2><div id="due"></div></section>
+</main>
+
+
+<div class="oq-disc-wrap" style="max-width:760px;margin:0 auto;padding:0 16px 8px"><p class="disc">Original practice. Not affiliated with, sponsored, or endorsed by NWEA/HMH or IXL. All lessons and questions are original.</p></div>
+
+<script src="/map-training/assets/map-engine.js"></script>
+<script src="/map-training/assets/map-ui.js"></script>
+<script src="/skill-practice/assets/sp-engine.js"></script>
+
+
+<script>
+(function(){
+  MAP.ui.init();
+  var p=SP.store();
+  SP.load().then(function(){
+    var d=p.diag||p.diagnostic; /* MAP writes the report to profile.diag */
+    document.getElementById('mapBlock').innerHTML=
+      '<div class="stat"><span>MAP diagnostic</span><b>'+(d?'Reading Band '+d.reading.band+' · Language Band '+d.language.band:'Not taken yet')+'</b></div>'+
+      '<div class="stat"><span>MAP answers</span><b>'+p.history.length+'</b></div>'+
+      '<div class="stat"><span>MAP review due</span><b>'+MAP.review.dueCount(p)+'</b></div>'+
+      '<p><a href="/map-training/skills/">Open the MAP skill map &rarr;</a></p>';
+    var secure=0,mastered=0,started=0;
+    SP.data.skills.forEach(function(s){var st=p.micro&&p.micro[s.id]; if(st){ if(st.attempts>0)started++; if(st.meter>=80&&st.meter<100)secure++; if(st.meter>=100)mastered++;}});
+    document.getElementById('spBlock').innerHTML=
+      '<div class="stat"><span>Skills started</span><b>'+started+' of 48</b></div>'+
+      '<div class="stat"><span>Secure (80+)</span><b>'+secure+'</b></div>'+
+      '<div class="stat"><span>Mastered (100)</span><b>'+mastered+'</b></div>'+
+      '<div class="units">'+SP.data.units.map(function(u){var pct=SP.unitProgress(p,u.id);return '<a class="unit" href="/skill-practice/unit/?unit='+u.id+'"><span class="ring">'+SP.ring(pct)+'</span><div class="ut"><div class="un">'+u.id+'</div><div class="uname">'+u.name+'</div><div class="umeta">'+pct+'%</div></div></a>';}).join('')+'</div>';
+    var due=SP.data.skills.filter(function(s){var st=p.micro&&p.micro[s.id]; return st&&st.due&&new Date(st.due)<=new Date();});
+    document.getElementById('due').innerHTML=due.length?due.map(function(s){return '<div class="stat"><span>'+s.name+'</span><b>Review</b></div>';}).join(''):'<p class="muted">Nothing due today.</p>';
+  });
+})();
+</script>
+<div data-oqfooter></div>
+<script src="/shared/footer.js"></script>
+<script src="/shared/firebase-config.js"></script>
+<script src="/shared/teacher.js"></script>
+<script src="/shared/account.js"></script>
+<script src="/shared/nav.js"></script>
