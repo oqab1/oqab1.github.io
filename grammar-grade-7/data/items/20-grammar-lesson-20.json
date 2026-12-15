@@ -1,0 +1,934 @@
+{
+ "items": [
+  {
+   "id": "grammar-l20-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The boys swam in the pool yesterday. Which word is the past form of 'swim'?",
+   "options": [
+    "swam",
+    "boys",
+    "pool",
+    "yesterday"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: swam is the past form of swim.",
+    "Boys is the subject.",
+    "Pool follows a preposition.",
+    "Yesterday tells when."
+   ],
+   "explanation": {
+    "answer": "swam",
+    "evidence_or_rule": "'Swim' changes its vowel: swim, swam, swum. 'Swam' is the past form.",
+    "distractor_note": "'Boys' and 'pool' are nouns, and 'yesterday' tells when.",
+    "strategy": "Look for the verb that shows the past action."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l20-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "Ahmed ___ his book to class yesterday. Choose the past form of 'bring'.",
+   "options": [
+    "bringed",
+    "brings",
+    "brought",
+    "bringing"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Bringed is not a word.",
+    "Brings is present tense.",
+    "Yes: brought is the past form of bring.",
+    "Bringing is the participle."
+   ],
+   "explanation": {
+    "answer": "brought",
+    "evidence_or_rule": "'Bring' is irregular: bring, brought, brought.",
+    "distractor_note": "'Bringed' adds -ed, 'brings' is present, and 'bringing' is a present participle.",
+    "strategy": "Do not add -ed to bring."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l20-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the past participle of 'begin': The lesson has ___.",
+   "options": [
+    "began",
+    "begun",
+    "beginned",
+    "begins"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Began is the past form.",
+    "Yes: begun is the past participle after has.",
+    "Beginned is not a word.",
+    "Begins is present tense."
+   ],
+   "explanation": {
+    "answer": "begun",
+    "evidence_or_rule": "After 'has', use the past participle 'begun': begin, began, begun.",
+    "distractor_note": "'Began' is the past form, and 'beginned' wrongly adds -ed.",
+    "strategy": "Has takes the past participle."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l20-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses 'win' correctly?",
+   "options": [
+    "The team winned the match last week.",
+    "The team has win the match last week.",
+    "The team wins the match last week.",
+    "The team won the match last week."
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Winned is not a word.",
+    "Has win is not correct after has.",
+    "Wins is present tense.",
+    "Yes: won is the past form of win."
+   ],
+   "explanation": {
+    "answer": "The team won the match last week.",
+    "evidence_or_rule": "'Win' is irregular: win, won, won. The past form 'won' fits 'last week'.",
+    "distractor_note": "'Winned' adds -ed, 'has win' pairs has with the base form, and 'wins' is present.",
+    "strategy": "Irregular past forms do not add -ed."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l20-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which verb does NOT follow the vowel-change pattern begin/began/begun?",
+   "options": [
+    "sing",
+    "swim",
+    "spring",
+    "bring"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Sing changes to sang and sung.",
+    "Swim changes to swam and swum.",
+    "Spring changes to sprang and sprung.",
+    "Yes: bring follows brought and brought."
+   ],
+   "explanation": {
+    "answer": "bring",
+    "evidence_or_rule": "'Bring' follows the second pattern: brought, brought. Sing, swim, and spring change one vowel.",
+    "distractor_note": "'Sing', 'swim', and 'spring' all change a vowel in the past form and participle.",
+    "strategy": "Check whether past and participle are the same."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l20-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The student thinks about the answer. Which revision puts the verb in the past form?",
+   "options": [
+    "The student thinked about the answer carefully.",
+    "The student thought about the answer carefully.",
+    "The student has think about the answer carefully.",
+    "The student thinking about the answer carefully."
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Thinked is not a word.",
+    "Yes: thought is the past form of think.",
+    "Has think is not correct.",
+    "Thinking is the participle."
+   ],
+   "explanation": {
+    "answer": "The student thought about the answer carefully.",
+    "evidence_or_rule": "'Think' is irregular: think, thought, thought.",
+    "distractor_note": "'Thinked' adds -ed, 'has think' pairs has with the base form, and 'thinking' alone is not a past form.",
+    "strategy": "Replace thinks with thought."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l20-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "We have kept the classroom clean all week. Which word is the past participle?",
+   "options": [
+    "kept",
+    "have",
+    "classroom",
+    "clean"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: kept is the past participle after have.",
+    "Have is the helping verb.",
+    "Classroom is a noun.",
+    "Clean is an adjective."
+   ],
+   "explanation": {
+    "answer": "kept",
+    "evidence_or_rule": "'Keep' is irregular: keep, kept, kept. After 'have', 'kept' is the past participle.",
+    "distractor_note": "'Have' is the helping verb, and 'classroom' and 'clean' are not verb forms here.",
+    "strategy": "Look after have for the participle."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l20-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the past form of 'leave': The bus ___ at seven.",
+   "options": [
+    "leaved",
+    "leaves",
+    "left",
+    "leaving"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Leaved is not a word.",
+    "Leaves is present tense.",
+    "Yes: left is the past form of leave.",
+    "Leaving is the participle."
+   ],
+   "explanation": {
+    "answer": "left",
+    "evidence_or_rule": "'Leave' is irregular: leave, left, left.",
+    "distractor_note": "'Leaved' adds -ed, 'leaves' is present, and 'leaving' is a present participle.",
+    "strategy": "Left is both past form and participle."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l20-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The coach ___ the team to victory. Choose the past form of 'lead'.",
+   "options": [
+    "leaded",
+    "leads",
+    "led",
+    "leading"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Leaded is not a word.",
+    "Leads is present tense.",
+    "Yes: led is the past form of lead.",
+    "Leading is the participle."
+   ],
+   "explanation": {
+    "answer": "led",
+    "evidence_or_rule": "'Lead' is irregular: lead, led, led.",
+    "distractor_note": "'Leaded' adds -ed, 'leads' is present, and 'leading' is a present participle.",
+    "strategy": "Lead changes to led in the past."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l20-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses 'make' correctly?",
+   "options": [
+    "The boys made a model bridge in science class.",
+    "The boys maked a model bridge in science class.",
+    "The boys has make a model bridge in science class.",
+    "The boys makes a model bridge in science class yesterday."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: made is the past form of make.",
+    "Maked is not a word.",
+    "Has make is not correct.",
+    "Makes is present tense, not past."
+   ],
+   "explanation": {
+    "answer": "The boys made a model bridge in science class.",
+    "evidence_or_rule": "'Make' is irregular: make, made, made.",
+    "distractor_note": "'Maked' adds -ed, 'has make' pairs has with the base form, and 'makes' is present.",
+    "strategy": "Made serves as past form and participle."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l20-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which form is NOT a correct form of an irregular verb in this lesson?",
+   "options": [
+    "brought",
+    "said",
+    "sat",
+    "payed"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Brought is correct for bring.",
+    "Said is correct for say.",
+    "Sat is correct for sit.",
+    "Yes: payed is wrong, because the past is paid."
+   ],
+   "explanation": {
+    "answer": "payed",
+    "evidence_or_rule": "'Pay' is irregular: pay, paid, paid. 'Payed' wrongly adds -ed.",
+    "distractor_note": "'Brought', 'said', and 'sat' are the correct past forms of bring, say, and sit.",
+    "strategy": "Watch for -ed added to irregular verbs."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l20-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "He says the answer. Which revision uses the past form?",
+   "options": [
+    "He sayed the answer in front of the class.",
+    "He said the answer in front of the class.",
+    "He has say the answer in front of the class.",
+    "He saying the answer in front of the class."
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Sayed is not a word.",
+    "Yes: said is the past form of say.",
+    "Has say is not correct.",
+    "Saying is the participle."
+   ],
+   "explanation": {
+    "answer": "He said the answer in front of the class.",
+    "evidence_or_rule": "'Say' is irregular: say, said, said.",
+    "distractor_note": "'Sayed' adds -ed, 'has say' pairs has with the base form, and 'saying' alone is not past.",
+    "strategy": "Said is the past form of say."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l20-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The students have sung the song twice. Why is 'sung' used instead of 'sang'?",
+   "options": [
+    "It shows an action happening right now.",
+    "It follows the helping verb have.",
+    "It is the base form of the verb sing.",
+    "It comes before the subject of the sentence."
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Sung does not show present action here.",
+    "Yes: the past participle follows have.",
+    "Sung is not the base form.",
+    "Sung comes after the subject."
+   ],
+   "explanation": {
+    "answer": "It follows the helping verb have.",
+    "evidence_or_rule": "'Sing' changes its vowel: sing, sang, sung. The past participle 'sung' follows have.",
+    "distractor_note": "'Sang' is the past form standing alone, and 'sung' is neither base form nor present action.",
+    "strategy": "Have takes the past participle."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l20-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the past participle of 'swim': He has ___ in the lake.",
+   "options": [
+    "swam",
+    "swimmed",
+    "swimming",
+    "swum"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Swam is the past form.",
+    "Swimmed is not a word.",
+    "Swimming is the participle.",
+    "Yes: swum is the past participle after has."
+   ],
+   "explanation": {
+    "answer": "swum",
+    "evidence_or_rule": "After 'has', use the past participle 'swum': swim, swam, swum.",
+    "distractor_note": "'Swam' is the past form, 'swimmed' adds -ed, and 'swimming' is a present participle.",
+    "strategy": "Has plus swum."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l20-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "We ___ for the lost keys everywhere. Choose the past form of 'seek'.",
+   "options": [
+    "seeked",
+    "seeks",
+    "sought",
+    "seeking"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Seeked is not a word.",
+    "Seeks is present tense.",
+    "Yes: sought is the past form of seek.",
+    "Seeking is the participle."
+   ],
+   "explanation": {
+    "answer": "sought",
+    "evidence_or_rule": "'Seek' is irregular: seek, sought, sought.",
+    "distractor_note": "'Seeked' adds -ed, 'seeks' is present, and 'seeking' is a present participle.",
+    "strategy": "Seek changes to sought."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l20-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses 'feel' correctly?",
+   "options": [
+    "The player felt tired after the long match.",
+    "The player feeled tired after the long match.",
+    "The player has feel tired after the long match.",
+    "The player feels tired after the long match yesterday."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: felt is the past form of feel.",
+    "Feeled is not a word.",
+    "Has feel is not correct.",
+    "Feels is present tense, not past."
+   ],
+   "explanation": {
+    "answer": "The player felt tired after the long match.",
+    "evidence_or_rule": "'Feel' is irregular: feel, felt, felt.",
+    "distractor_note": "'Feeled' adds -ed, 'has feel' pairs has with the base form, and 'feels' is present.",
+    "strategy": "Felt is the past form of feel."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l20-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which sentence does NOT use a correct past form?",
+   "options": [
+    "The boys getted a new ball yesterday.",
+    "The boys got a new ball yesterday.",
+    "The boys kept the ball in the box.",
+    "The boys lost the ball near the gate."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: getted is wrong, because the past is got.",
+    "Got is the correct past form.",
+    "Kept is the correct past form.",
+    "Lost is the correct past form."
+   ],
+   "explanation": {
+    "answer": "The boys getted a new ball yesterday.",
+    "evidence_or_rule": "'Get' is irregular: get, got, got or gotten. 'Getted' wrongly adds -ed.",
+    "distractor_note": "'Got', 'kept', and 'lost' are correct past forms.",
+    "strategy": "Look for -ed on an irregular verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l20-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "They sit near the window. Which revision uses the past form?",
+   "options": [
+    "They sitted near the window during the lesson.",
+    "They has sit near the window during the lesson.",
+    "They sitting near the window during the lesson.",
+    "They sat near the window during the lesson."
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Sitted is not a word.",
+    "Has sit is not correct.",
+    "Sitting is the participle.",
+    "Yes: sat is the past form of sit."
+   ],
+   "explanation": {
+    "answer": "They sat near the window during the lesson.",
+    "evidence_or_rule": "'Sit' is irregular: sit, sat, sat.",
+    "distractor_note": "'Sitted' adds -ed, 'has sit' pairs has with the base form, and 'sitting' alone is not past.",
+    "strategy": "Sat is the past form of sit."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l20-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The team has won three matches. Which word is the helping verb?",
+   "options": [
+    "won",
+    "has",
+    "team",
+    "matches"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Won is the past participle.",
+    "Yes: has helps the main verb won.",
+    "Team is the subject.",
+    "Matches is the object."
+   ],
+   "explanation": {
+    "answer": "has",
+    "evidence_or_rule": "'Has' helps the main verb; 'won' is the past participle of win.",
+    "distractor_note": "'Won' is the main verb, and 'team' and 'matches' are nouns.",
+    "strategy": "The helping verb stands before the participle."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l20-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the past form of 'lose': We ___ the game by one point.",
+   "options": [
+    "losed",
+    "loses",
+    "lost",
+    "losing"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Losed is not a word.",
+    "Loses is present tense.",
+    "Yes: lost is the past form of lose.",
+    "Losing is the participle."
+   ],
+   "explanation": {
+    "answer": "lost",
+    "evidence_or_rule": "'Lose' is irregular: lose, lost, lost.",
+    "distractor_note": "'Losed' adds -ed, 'loses' is present, and 'losing' is a present participle.",
+    "strategy": "Lost serves as past form and participle."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l20-021",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the past form of 'catch': The goalkeeper ___ the ball.",
+   "options": [
+    "caught",
+    "catched",
+    "catches",
+    "catching"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: caught is the past form.",
+    "Catched is not a word.",
+    "Catches is the present form with he, she or it.",
+    "Catching is the present participle."
+   ],
+   "explanation": {
+    "answer": "caught",
+    "evidence_or_rule": "Catch is irregular: its past form is caught.",
+    "distractor_note": "\"catched\": Catched is not a word. \"catches\": Catches is the present form with he, she or it. \"catching\": Catching is the present participle.",
+    "strategy": "Do not add ed to an irregular verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l20-022",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Which word is the past participle in 'The team has begun the match'?",
+   "options": [
+    "The team",
+    "begun",
+    "has",
+    "match"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "This is the subject.",
+    "Yes: begun follows has.",
+    "Has is the helping verb.",
+    "Match is the object."
+   ],
+   "explanation": {
+    "answer": "begun",
+    "evidence_or_rule": "Begun is the past participle that follows the helping verb has.",
+    "distractor_note": "\"The team\": This is the subject. \"has\": Has is the helping verb. \"match\": Match is the object.",
+    "strategy": "The past participle follows the form of have."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l20-023",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence uses 'bring' correctly?",
+   "options": [
+    "She bringed her notes to class yesterday.",
+    "She has bring her notes to class.",
+    "She brought her notes to class.",
+    "She brang her notes to class."
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Bringed is not a word.",
+    "Has needs the past participle brought.",
+    "Yes: brought is the past form.",
+    "Brang is not a word."
+   ],
+   "explanation": {
+    "answer": "She brought her notes to class.",
+    "evidence_or_rule": "Bring is irregular: its past form and past participle are both brought.",
+    "distractor_note": "\"She bringed her notes to class yesterday.\": Bringed is not a word. \"She has bring her notes to class.\": Has needs the past participle brought. \"She brang her notes to class.\": Brang is not a word.",
+    "strategy": "Check for brought in the past and after have or has."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l20-024",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Three of these are correct past forms. Which one is NOT?",
+   "options": [
+    "leaded",
+    "kept the box",
+    "paid",
+    "won"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: the past form of lead is led.",
+    "Kept is the past form of keep.",
+    "Paid is the past form of pay.",
+    "Won is the past form of win."
+   ],
+   "explanation": {
+    "answer": "leaded",
+    "evidence_or_rule": "Lead is irregular: its past form is led, so leaded is wrong. Kept, paid and won are all correct past forms.",
+    "distractor_note": "\"kept the box\": Kept is the past form of keep. \"paid\": Paid is the past form of pay. \"won\": Won is the past form of win.",
+    "strategy": "Check each irregular verb against the forms you learned."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l20-025",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The boys swim in the pool. Which revision uses the past participle?",
+   "options": [
+    "They swam in the pool yesterday.",
+    "They are swimming in the pool.",
+    "They swim in the pool every day.",
+    "They have swum in the pool."
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Swam is the past form, with no helping verb.",
+    "Swimming is the present participle.",
+    "Swim is the base form.",
+    "Yes: have swum uses the past participle."
+   ],
+   "explanation": {
+    "answer": "They have swum in the pool.",
+    "evidence_or_rule": "The past participle of swim is swum, and it follows the helping verb have.",
+    "distractor_note": "\"They swam in the pool yesterday.\": Swam is the past form, with no helping verb. \"They are swimming in the pool.\": Swimming is the present participle. \"They swim in the pool every day.\": Swim is the base form.",
+    "strategy": "Look for a form of have followed by swum."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l20-026",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Which word is the past form of 'lead' in 'The coach led the team'?",
+   "options": [
+    "coach",
+    "led",
+    "team",
+    "The"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Coach is the subject.",
+    "Yes: led is the past form of lead.",
+    "Team is the object.",
+    "The is an article."
+   ],
+   "explanation": {
+    "answer": "led",
+    "evidence_or_rule": "Lead is irregular and its past form is led.",
+    "distractor_note": "\"coach\": Coach is the subject. \"team\": Team is the object. \"The\": The is an article.",
+    "strategy": "Find the verb, then check whether it is the past form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l20-027",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence uses the past participle of 'say'?",
+   "options": [
+    "She has say nothing about the plan so far.",
+    "She said nothing about the plan.",
+    "She has said nothing about the plan.",
+    "She is saying nothing about the plan."
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Say is the base form, so it cannot follow has.",
+    "Said is the past form here, with no helping verb.",
+    "Yes: has said uses the past participle.",
+    "Saying is the present participle."
+   ],
+   "explanation": {
+    "answer": "She has said nothing about the plan.",
+    "evidence_or_rule": "The past participle of say is said, and here it follows the helping verb has.",
+    "distractor_note": "\"She has say nothing about the plan so far.\": Say is the base form, so it cannot follow has. \"She said nothing about the plan.\": Said is the past form here, with no helping verb. \"She is saying nothing about the plan.\": Saying is the present participle.",
+    "strategy": "Look for a form of have followed by the past participle."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l20-028",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the past form of 'seek': We ___ shelter from the rain.",
+   "options": [
+    "seeked",
+    "seeks",
+    "seeking",
+    "sought"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Seeked is not a word.",
+    "Seeks is the present form with he, she or it.",
+    "Seeking is the present participle.",
+    "Yes: sought is the past form."
+   ],
+   "explanation": {
+    "answer": "sought",
+    "evidence_or_rule": "Seek is irregular: its past form and past participle are both sought.",
+    "distractor_note": "\"seeked\": Seeked is not a word. \"seeks\": Seeks is the present form with he, she or it. \"seeking\": Seeking is the present participle.",
+    "strategy": "Use the irregular past form, not an ed ending."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l20-029",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence uses the past form of 'sit' correctly?",
+   "options": [
+    "We sat near the window during the lesson.",
+    "We sitted near the window during the lesson.",
+    "We have sat near the window yesterday.",
+    "We sitting near the window during the lesson."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: sat is the simple past form.",
+    "Sitted is not a word.",
+    "Have sat does not fit with yesterday.",
+    "Sitting is a participle, so the sentence has no main verb."
+   ],
+   "explanation": {
+    "answer": "We sat near the window during the lesson.",
+    "evidence_or_rule": "The past form of sit is sat, and yesterday or during the lesson calls for the simple past.",
+    "distractor_note": "\"We sitted near the window during the lesson.\": Sitted is not a word. \"We have sat near the window yesterday.\": Have sat does not fit with yesterday. \"We sitting near the window during the lesson.\": Sitting is a participle, so the sentence has no main verb.",
+    "strategy": "Check that the past form is used alone, without a helping verb that does not fit."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l20-030",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence uses 'pay' in the past form correctly?",
+   "options": [
+    "He payed for the tickets at the gate yesterday.",
+    "He has pay for the tickets.",
+    "He paid for the tickets yesterday.",
+    "He paying for the tickets."
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Payed is not a word.",
+    "Has needs the past participle paid.",
+    "Yes: paid is the past form.",
+    "Paying is a participle, so the sentence has no main verb."
+   ],
+   "explanation": {
+    "answer": "He paid for the tickets yesterday.",
+    "evidence_or_rule": "Pay is irregular: its past form and past participle are both paid.",
+    "distractor_note": "\"He payed for the tickets at the gate yesterday.\": Payed is not a word. \"He has pay for the tickets.\": Has needs the past participle paid. \"He paying for the tickets.\": Paying is a participle, so the sentence has no main verb.",
+    "strategy": "Use paid, not payed."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

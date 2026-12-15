@@ -1,0 +1,934 @@
+{
+ "items": [
+  {
+   "id": "grammar-l17-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The pilot is flying over the desert. Which word is the helping verb?",
+   "options": [
+    "is",
+    "flying",
+    "pilot",
+    "desert"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: is helps the main verb flying.",
+    "Flying is the main verb.",
+    "Pilot is the subject.",
+    "Desert follows a preposition."
+   ],
+   "explanation": {
+    "answer": "is",
+    "evidence_or_rule": "'Is' is a form of be helping the main verb 'flying'.",
+    "distractor_note": "'Flying' is the main verb, and 'pilot' and 'desert' are nouns.",
+    "strategy": "Look before the -ing word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l17-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The boys ___ practiced the drill many times. Choose the helping verb.",
+   "options": [
+    "was",
+    "were",
+    "have",
+    "is"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Was does not fit the plural boys with practiced.",
+    "Were does not combine with practiced this way.",
+    "Yes: have fits the plural boys before practiced.",
+    "Is does not fit the plural boys."
+   ],
+   "explanation": {
+    "answer": "have",
+    "evidence_or_rule": "Forms of have combine with the past participle 'practiced', and 'have' fits the plural subject 'boys'.",
+    "distractor_note": "Forms of be need a present participle such as 'practicing'.",
+    "strategy": "The past participle points to have, has, or had."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l17-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the main verb that completes the phrase: The teacher was ___.",
+   "options": [
+    "explanation",
+    "explaining",
+    "explained",
+    "explain"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Explanation is a noun.",
+    "Yes: explaining is the present participle after was.",
+    "Explained would need has or had.",
+    "Explain cannot follow was."
+   ],
+   "explanation": {
+    "answer": "explaining",
+    "evidence_or_rule": "'Was' is a form of be, so it combines with the present participle 'explaining'.",
+    "distractor_note": "'Explanation' is a noun and 'explain' is not a participle, and 'explained' is a past participle that needs a form of have.",
+    "strategy": "After was, choose the -ing form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l17-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence has a correct verb phrase?",
+   "options": [
+    "The students was listening to the story very carefully.",
+    "The students has listening to the story carefully.",
+    "The students were listened to the story carefully.",
+    "The students were listening to the story carefully."
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Was does not agree with the plural students.",
+    "Has does not fit before listening.",
+    "Were listened is not a correct verb phrase.",
+    "Yes: were listening fits the plural students."
+   ],
+   "explanation": {
+    "answer": "The students were listening to the story carefully.",
+    "evidence_or_rule": "'Were' is a form of be that fits 'students' and combines with the present participle 'listening'.",
+    "distractor_note": "'Was' does not fit the plural subject, 'has' needs a past participle, and 'were listened' mixes be with a past participle.",
+    "strategy": "Check subject fit and participle type together."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l17-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which word is NOT a form of the helping verb be?",
+   "options": [
+    "were",
+    "are",
+    "was",
+    "has"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Were is a form of be.",
+    "Are is a form of be.",
+    "Was is a form of be.",
+    "Yes: has is a form of have."
+   ],
+   "explanation": {
+    "answer": "has",
+    "evidence_or_rule": "Forms of be include am, is, are, was, and were. 'Has' is a form of have.",
+    "distractor_note": "'Were', 'are', and 'was' are all forms of be.",
+    "strategy": "Sort each word into the be family or the have family."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l17-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The team finished. Which revision uses a verb phrase with a helping verb and a past participle?",
+   "options": [
+    "The team finishes the final game today.",
+    "The team has finished the final game today.",
+    "The team finished the final game yesterday.",
+    "The team is finishing the final game today."
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Finishes is a simple present verb with no helping verb.",
+    "Yes: has finished is have plus a past participle.",
+    "Finished has no helping verb.",
+    "Is finishing uses a present participle, not a past participle."
+   ],
+   "explanation": {
+    "answer": "The team has finished the final game today.",
+    "evidence_or_rule": "'Has' is a form of have and 'finished' is the past participle, so 'has finished' is the verb phrase asked for.",
+    "distractor_note": "'Finishes' and 'finished' stand alone, and 'is finishing' uses be with a present participle.",
+    "strategy": "Look for have, has, or had before a past participle."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l17-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "We have visited the museum twice. Which words form the verb phrase?",
+   "options": [
+    "have visited",
+    "We have",
+    "visited the",
+    "museum twice"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: have visited is the verb phrase.",
+    "We is the subject.",
+    "This mixes the verb with the object.",
+    "This is the object with its adverb."
+   ],
+   "explanation": {
+    "answer": "have visited",
+    "evidence_or_rule": "A verb phrase is a helping verb followed by a main verb: 'have' plus the past participle 'visited'.",
+    "distractor_note": "The other pairs mix the subject, article, or time words with part of the phrase.",
+    "strategy": "Find the helping verb and the main verb together."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l17-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "The workers ___ repaired the road. Choose the helping verb that fits the past participle.",
+   "options": [
+    "are",
+    "were",
+    "have",
+    "was"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Are does not combine with repaired.",
+    "Were does not combine with repaired.",
+    "Yes: have fits workers before the past participle.",
+    "Was does not fit the plural workers."
+   ],
+   "explanation": {
+    "answer": "have",
+    "evidence_or_rule": "'Repaired' is a past participle, so it combines with a form of have; 'have' fits 'workers'.",
+    "distractor_note": "'Are', 'were', and 'was' are forms of be and need a present participle.",
+    "strategy": "Let the participle choose the helping verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l17-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "My brother ___ watching the match with us. Choose the helping verb.",
+   "options": [
+    "has",
+    "have",
+    "is",
+    "had"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Has would need a past participle, not watching.",
+    "Have does not fit the singular brother.",
+    "Yes: is fits brother before watching.",
+    "Had would need a past participle."
+   ],
+   "explanation": {
+    "answer": "is",
+    "evidence_or_rule": "'Watching' is a present participle, so it needs a form of be; 'is' fits 'brother'.",
+    "distractor_note": "Forms of have need a past participle such as 'watched'.",
+    "strategy": "An -ing word signals a form of be."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l17-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is correct?",
+   "options": [
+    "The boys had finished their homework early.",
+    "The boys had finishing their homework early.",
+    "The boys was finished their homework early.",
+    "The boys has finished their homework early."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: had finished is correct.",
+    "Finishing cannot follow had.",
+    "Was finished does not fit this meaning.",
+    "Has does not agree with the plural boys."
+   ],
+   "explanation": {
+    "answer": "The boys had finished their homework early.",
+    "evidence_or_rule": "'Had' combines with the past participle 'finished' to form the verb phrase.",
+    "distractor_note": "'Had finishing' mixes have with a present participle, 'was finished' mixes be with a past participle, and 'has' does not fit 'boys'.",
+    "strategy": "Match the helping verb family to the participle."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l17-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "In 'The coach was calling the players,' which word is NOT part of the verb phrase?",
+   "options": [
+    "was",
+    "calling",
+    "was calling",
+    "players"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Was is part of the verb phrase.",
+    "Calling is part of the verb phrase.",
+    "Was calling is the whole verb phrase.",
+    "Yes: players is the object, not part of the phrase."
+   ],
+   "explanation": {
+    "answer": "players",
+    "evidence_or_rule": "The verb phrase is 'was calling'; 'players' names who received the call, so it is not part of the phrase.",
+    "distractor_note": "'Was', 'calling', and 'was calling' are the helping verb, main verb, and full phrase.",
+    "strategy": "Find the helping verb plus main verb first."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l17-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The students open the book. Which revision uses be with a present participle?",
+   "options": [
+    "The students have opened the book now.",
+    "The students are opening the book now.",
+    "The students open the book every day.",
+    "The students had opened the book already."
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "This uses have with a past participle.",
+    "Yes: are opening is be plus a present participle.",
+    "This is simple present with no helping verb.",
+    "This uses had with a past participle."
+   ],
+   "explanation": {
+    "answer": "The students are opening the book now.",
+    "evidence_or_rule": "'Are' is a form of be and 'opening' is a present participle.",
+    "distractor_note": "'Have opened' and 'had opened' use have with a past participle, and 'open' stands alone.",
+    "strategy": "Look for a form of be before an -ing word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l17-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "They were climbing the mountain at noon. Which word is the main verb?",
+   "options": [
+    "were",
+    "climbing",
+    "mountain",
+    "noon"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Were is the helping verb.",
+    "Yes: climbing is the main verb.",
+    "Mountain is part of the object.",
+    "Noon tells when."
+   ],
+   "explanation": {
+    "answer": "climbing",
+    "evidence_or_rule": "'Climbing' is the present participle and main verb; 'were' is the helping verb.",
+    "distractor_note": "'Were' only helps, and 'mountain' and 'noon' are nouns.",
+    "strategy": "The main verb carries the action meaning."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l17-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the past participle: The team has ___ the trophy.",
+   "options": [
+    "lifting",
+    "lifts",
+    "lift",
+    "lifted"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Lifting is the present participle.",
+    "Lifts is a present tense verb.",
+    "Lift is the base form.",
+    "Yes: lifted is the past participle after has."
+   ],
+   "explanation": {
+    "answer": "lifted",
+    "evidence_or_rule": "After 'has', the main verb must be a past participle: 'lifted'.",
+    "distractor_note": "'Lifting' is a present participle, and 'lifts' and 'lift' are not past participles.",
+    "strategy": "After has, look for the past participle form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l17-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The sun ___ shining brightly this morning. Choose the helping verb.",
+   "options": [
+    "has",
+    "have",
+    "is",
+    "had"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Has would need a past participle.",
+    "Have does not fit the singular sun.",
+    "Yes: is fits the singular sun before shining.",
+    "Had would need a past participle."
+   ],
+   "explanation": {
+    "answer": "is",
+    "evidence_or_rule": "'Shining' is a present participle, so it combines with the form of be 'is'.",
+    "distractor_note": "Forms of have combine with a past participle, not with 'shining'.",
+    "strategy": "Match -ing with be."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l17-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses a helping verb correctly?",
+   "options": [
+    "I am studying for the science test tonight.",
+    "I has studying for the science test tonight.",
+    "I am studied for the science test tonight.",
+    "I have studying for the science test tonight."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: am studying is be plus a present participle.",
+    "Has does not agree with I.",
+    "Am studied is not a correct verb phrase.",
+    "Have does not fit before studying."
+   ],
+   "explanation": {
+    "answer": "I am studying for the science test tonight.",
+    "evidence_or_rule": "'Am' is a form of be and combines with the present participle 'studying'.",
+    "distractor_note": "'Has' and 'have' need a past participle, and 'am studied' mixes be with a past participle.",
+    "strategy": "Check both words of the verb phrase."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l17-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which verb phrase does NOT use a form of have with a past participle?",
+   "options": [
+    "are playing",
+    "has played",
+    "had played",
+    "have played"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: are playing uses be with a present participle.",
+    "Has played uses have with a past participle.",
+    "Had played uses have with a past participle.",
+    "Have played uses have with a past participle."
+   ],
+   "explanation": {
+    "answer": "are playing",
+    "evidence_or_rule": "'Are playing' uses a form of be with a present participle, not have with a past participle.",
+    "distractor_note": "'Has played', 'had played', and 'have played' all pair have-forms with 'played'.",
+    "strategy": "Find the phrase without have, has, or had."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l17-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "Ahmed finished the project. Which revision adds a helping verb before a past participle?",
+   "options": [
+    "Ahmed finishes the project every week.",
+    "Ahmed is finishing the project right now.",
+    "Ahmed finished the project yesterday morning.",
+    "Ahmed has finished the project already."
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "This is simple present with no helping verb.",
+    "Is finishing uses a present participle.",
+    "Finished has no helping verb.",
+    "Yes: has finished puts has before the past participle."
+   ],
+   "explanation": {
+    "answer": "Ahmed has finished the project already.",
+    "evidence_or_rule": "'Has' is the helping verb and 'finished' is the past participle.",
+    "distractor_note": "'Finishes' and 'finished' stand alone, and 'is finishing' uses be with a present participle.",
+    "strategy": "Look for has plus a past participle."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l17-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The four principal parts of 'call' are call, calling, called, and called. Which one is the present participle?",
+   "options": [
+    "call",
+    "calling",
+    "called",
+    "recalling"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Call is the base form.",
+    "Yes: calling is the present participle.",
+    "Called is the past participle.",
+    "Recalling is a different word."
+   ],
+   "explanation": {
+    "answer": "calling",
+    "evidence_or_rule": "The present participle is the -ing form: 'calling'.",
+    "distractor_note": "'Call' is the base form, 'called' is the past form and past participle, and 'recalling' is a different verb.",
+    "strategy": "Look for the -ing form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l17-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "The players ___ training hard this week. Choose the helping verb.",
+   "options": [
+    "has",
+    "have",
+    "are",
+    "had"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Has does not fit the plural players.",
+    "Have would need a past participle.",
+    "Yes: are fits players before training.",
+    "Had would need a past participle."
+   ],
+   "explanation": {
+    "answer": "are",
+    "evidence_or_rule": "'Training' is a present participle, so it needs a form of be; 'are' fits 'players'.",
+    "distractor_note": "Forms of have need a past participle such as 'trained'.",
+    "strategy": "Let the -ing form guide your choice."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l17-021",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The children were singing a song. Which words form the verb phrase?",
+   "options": [
+    "were singing",
+    "The children",
+    "singing a song",
+    "were"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: were is the helping verb and singing is the main verb.",
+    "This is the subject.",
+    "This is the main verb with its object, without the helping verb.",
+    "This is only the helping verb."
+   ],
+   "explanation": {
+    "answer": "were singing",
+    "evidence_or_rule": "A verb phrase is the helping verb plus the main verb: were singing.",
+    "distractor_note": "\"The children\": This is the subject. \"singing a song\": This is the main verb with its object, without the helping verb. \"were\": This is only the helping verb.",
+    "strategy": "Find the helping verb, then add the main verb that follows it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l17-022",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Which word is the main verb in 'She has finished her homework'?",
+   "options": [
+    "She",
+    "finished",
+    "has",
+    "her homework"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "She is the subject.",
+    "Yes: finished names the action.",
+    "Has only helps the main verb.",
+    "This is the object of the verb."
+   ],
+   "explanation": {
+    "answer": "finished",
+    "evidence_or_rule": "Has is the helping verb and finished is the main verb that carries the action.",
+    "distractor_note": "\"She\": She is the subject. \"has\": Has only helps the main verb. \"her homework\": This is the object of the verb.",
+    "strategy": "The main verb comes after the helping verb and names the action."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l17-023",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence uses a helping verb with the past participle correctly?",
+   "options": [
+    "The team has winning the cup.",
+    "The team is won the cup.",
+    "The team has won the cup.",
+    "The team has win the cup."
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Winning is a present participle, so it does not follow has.",
+    "Is takes a present participle, not a past participle.",
+    "Yes: has plus the past participle won.",
+    "Win is the base form, not the past participle."
+   ],
+   "explanation": {
+    "answer": "The team has won the cup.",
+    "evidence_or_rule": "Has combines with the past participle won: has won.",
+    "distractor_note": "\"The team has winning the cup.\": Winning is a present participle, so it does not follow has. \"The team is won the cup.\": Is takes a present participle, not a past participle. \"The team has win the cup.\": Win is the base form, not the past participle.",
+    "strategy": "Check that a form of have is followed by the past participle."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l17-024",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Three of these words are forms of the helping verb have. Which one is NOT?",
+   "options": [
+    "was",
+    "has",
+    "had",
+    "have"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: was comes from be, not have.",
+    "Has is a form of have.",
+    "Had is a form of have.",
+    "Have is a form of have."
+   ],
+   "explanation": {
+    "answer": "was",
+    "evidence_or_rule": "Has, had and have are all forms of have. Was is a form of be.",
+    "distractor_note": "\"has\": Has is a form of have. \"had\": Had is a form of have. \"have\": Have is a form of have.",
+    "strategy": "Check which verb each word comes from."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l17-025",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The girls sing. Which revision uses a form of be with a present participle?",
+   "options": [
+    "The girls have sung a new song.",
+    "The girls sang.",
+    "The girls are sung.",
+    "The girls are singing."
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Have with sung uses a past participle, not a present participle.",
+    "Sang is the simple past, with no helping verb.",
+    "Sung is a past participle, so it cannot follow are.",
+    "Yes: are with the present participle singing."
+   ],
+   "explanation": {
+    "answer": "The girls are singing.",
+    "evidence_or_rule": "Are plus the present participle singing makes the verb phrase are singing.",
+    "distractor_note": "\"The girls have sung a new song.\": Have with sung uses a past participle, not a present participle. \"The girls sang.\": Sang is the simple past, with no helping verb. \"The girls are sung.\": Sung is a past participle, so it cannot follow are.",
+    "strategy": "Look for a form of be followed by an ing verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l17-026",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "In 'The workers had repaired the road,' which word is the helping verb?",
+   "options": [
+    "workers",
+    "had",
+    "repaired",
+    "road"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Workers is the subject.",
+    "Yes: had helps repaired.",
+    "Repaired is the main verb.",
+    "Road is the object."
+   ],
+   "explanation": {
+    "answer": "had",
+    "evidence_or_rule": "Had comes before the main verb repaired and helps it, so had is the helping verb.",
+    "distractor_note": "\"workers\": Workers is the subject. \"repaired\": Repaired is the main verb. \"road\": Road is the object.",
+    "strategy": "The helping verb comes before the main verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l17-027",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence has a verb phrase with two helping verbs?",
+   "options": [
+    "The gate will paint itself by Friday morning.",
+    "The gate has painted itself by Friday morning.",
+    "The gate will have been painted by Friday.",
+    "The gate was painted by the workers on Friday."
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "This has one helping verb, will.",
+    "This has one helping verb, has.",
+    "Yes: will and have are the two helping verbs.",
+    "This has one helping verb, was."
+   ],
+   "explanation": {
+    "answer": "The gate will have been painted by Friday.",
+    "evidence_or_rule": "Will have been are two helping verbs, will and have, followed by the helping verb been and the main verb painted.",
+    "distractor_note": "\"The gate will paint itself by Friday morning.\": This has one helping verb, will. \"The gate has painted itself by Friday morning.\": This has one helping verb, has. \"The gate was painted by the workers on Friday.\": This has one helping verb, was.",
+    "strategy": "Count the helping verbs before the main verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l17-028",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "In 'We have been waiting for an hour,' how many helping verbs are there?",
+   "options": [
+    "one",
+    "three",
+    "none",
+    "two"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "There are two, not one.",
+    "There are two, not three.",
+    "Have and been are helping verbs, so there are some.",
+    "Yes: have and been."
+   ],
+   "explanation": {
+    "answer": "two",
+    "evidence_or_rule": "Have and been are both helping verbs, and waiting is the main verb.",
+    "distractor_note": "\"one\": There are two, not one. \"three\": There are two, not three. \"none\": Have and been are helping verbs, so there are some.",
+    "strategy": "Count the verbs before the main verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l17-029",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence uses 'do' as a helping verb?",
+   "options": [
+    "The boys do not know the answer.",
+    "The boys do their homework every day.",
+    "The boys are doing their homework.",
+    "The boys did their homework."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: do helps the main verb know.",
+    "Here do is the main verb, meaning complete.",
+    "Here doing is the main verb.",
+    "Here did is the main verb."
+   ],
+   "explanation": {
+    "answer": "The boys do not know the answer.",
+    "evidence_or_rule": "In do not know, do helps the main verb know, so it is a helping verb.",
+    "distractor_note": "\"The boys do their homework every day.\": Here do is the main verb, meaning complete. \"The boys are doing their homework.\": Here doing is the main verb. \"The boys did their homework.\": Here did is the main verb.",
+    "strategy": "Check whether do stands alone as the action or helps another verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l17-030",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Which words form the verb phrase in 'The match had been stopped by the referee'?",
+   "options": [
+    "by the referee at noon",
+    "The match",
+    "had been stopped",
+    "stopped by"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "This is a prepositional phrase, not part of the verb.",
+    "This is the subject.",
+    "Yes: two helping verbs and the main verb.",
+    "This mixes the main verb with a preposition."
+   ],
+   "explanation": {
+    "answer": "had been stopped",
+    "evidence_or_rule": "Had and been are helping verbs and stopped is the main verb, so the verb phrase is had been stopped.",
+    "distractor_note": "\"by the referee at noon\": This is a prepositional phrase, not part of the verb. \"The match\": This is the subject. \"stopped by\": This mixes the main verb with a preposition.",
+    "strategy": "Start at the first helping verb and end at the main verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

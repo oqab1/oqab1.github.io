@@ -1,0 +1,934 @@
+{
+ "items": [
+  {
+   "id": "grammar-l27-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Who will bring the ball to practice? In this question, 'who' is used as which part?",
+   "options": [
+    "the subject",
+    "the object of a verb",
+    "the object of a preposition",
+    "a possessive pronoun"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: who is the subject of will bring.",
+    "Who is not the object here.",
+    "There is no preposition before who.",
+    "Who does not show possession."
+   ],
+   "explanation": {
+    "answer": "the subject",
+    "evidence_or_rule": "'Who' is the subject of 'will bring'; it asks which person will act.",
+    "distractor_note": "'Who' is not receiving an action, does not follow a preposition, and shows no possession.",
+    "strategy": "Ask who does the action."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l27-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "For ___ does the coach make those drills? Choose the correct pronoun.",
+   "options": [
+    "who",
+    "whom",
+    "whose",
+    "what"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Who is a subject form.",
+    "Yes: whom is the object of the preposition for.",
+    "Whose shows possession.",
+    "What asks about a thing."
+   ],
+   "explanation": {
+    "answer": "whom",
+    "evidence_or_rule": "'Whom' refers to a person and is the object of the preposition 'for'.",
+    "distractor_note": "'Who' is a subject form, 'whose' shows possession, and 'what' refers to things.",
+    "strategy": "After 'for', use 'whom' for a person."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l27-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "___ of the cars in the lot is yours? Choose the correct pronoun.",
+   "options": [
+    "What",
+    "Who",
+    "Which",
+    "Whose"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "What asks about a thing in general.",
+    "Who asks about a person.",
+    "Yes: which asks for a choice from the cars.",
+    "Whose asks about ownership."
+   ],
+   "explanation": {
+    "answer": "Which",
+    "evidence_or_rule": "'Which' asks for a choice from a known set, the cars in the lot.",
+    "distractor_note": "'What' is more general, 'who' refers to people, and 'whose' shows possession.",
+    "strategy": "A choice from a set takes 'which'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l27-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which question is correct in formal English?",
+   "options": [
+    "Who do you trust with the key today?",
+    "Whose do you trust with the key today?",
+    "What do you trust with the key today?",
+    "Whom do you trust with the key?"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Who is the subject form, but here it is the object.",
+    "Whose shows possession.",
+    "What asks about a thing.",
+    "Yes: whom is the object of trust."
+   ],
+   "explanation": {
+    "answer": "Whom do you trust with the key?",
+    "evidence_or_rule": "'Whom' is the object of 'trust' and refers to a person.",
+    "distractor_note": "'Who' is a subject form, 'whose' shows possession, and 'what' refers to a thing.",
+    "strategy": "Answer with 'him', so the question needs 'whom'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l27-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which question does NOT use an interrogative pronoun correctly?",
+   "options": [
+    "Who is the captain of the team today?",
+    "Whose ball is this on the field today?",
+    "Whom is the captain of the team?",
+    "What is the score of the game today?"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Who is correct as the subject.",
+    "Whose correctly asks about ownership.",
+    "Yes: whom cannot be the subject of is.",
+    "What correctly asks about a thing."
+   ],
+   "explanation": {
+    "answer": "Whom is the captain of the team?",
+    "evidence_or_rule": "The blank is the subject of 'is', so 'who' is needed, not the object form 'whom'.",
+    "distractor_note": "The other questions correctly use 'who' as subject, 'whose' for possession, and 'what' for a thing.",
+    "strategy": "Check whether the pronoun is a subject or an object."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l27-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "Who did you give the message to? Which revision is correct in formal English?",
+   "options": [
+    "To whom did you give the message?",
+    "To who did you give the message today?",
+    "Whose did you give the message to today?",
+    "What did you give the message to today?"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: to whom puts the preposition first in formal style.",
+    "Who cannot follow the preposition here.",
+    "Whose shows possession.",
+    "What asks about a thing."
+   ],
+   "explanation": {
+    "answer": "To whom did you give the message?",
+    "evidence_or_rule": "In formal English, 'whom' is the object of the preposition 'to' and refers to a person.",
+    "distractor_note": "'Who' is a subject form, 'whose' shows possession, and 'what' refers to a thing.",
+    "strategy": "After 'to', use 'whom' for a person."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l27-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Whose notebook is on the desk? What does 'whose' show in this question?",
+   "options": [
+    "a choice from a set",
+    "the subject of the verb",
+    "a thing in general",
+    "possession"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Which would ask for a choice from a set.",
+    "Whose is not the subject here.",
+    "What asks about a thing.",
+    "Yes: whose asks who owns the notebook."
+   ],
+   "explanation": {
+    "answer": "possession",
+    "evidence_or_rule": "'Whose' shows possession; the question asks who the notebook belongs to.",
+    "distractor_note": "'Which' shows a choice, 'who' can be a subject, and 'what' asks about a thing in general.",
+    "strategy": "Ownership questions use 'whose'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l27-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "With ___ does your brother work? Choose the correct pronoun.",
+   "options": [
+    "who",
+    "whom",
+    "whose",
+    "which"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Who is the subject form.",
+    "Yes: whom is the object of with.",
+    "Whose shows possession.",
+    "Which asks for a choice from a set."
+   ],
+   "explanation": {
+    "answer": "whom",
+    "evidence_or_rule": "'Whom' refers to a person and is the object of the preposition 'with'.",
+    "distractor_note": "'Who' is a subject form, 'whose' shows possession, and 'which' refers to things or choices.",
+    "strategy": "After 'with', use 'whom' for a person."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l27-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "___ is the name of the team in red? Choose the correct pronoun.",
+   "options": [
+    "Who",
+    "What",
+    "Whom",
+    "Whose"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Who asks about a person.",
+    "Yes: what asks about a thing, the name.",
+    "Whom refers to a person as an object.",
+    "Whose asks about ownership."
+   ],
+   "explanation": {
+    "answer": "What",
+    "evidence_or_rule": "'What' asks about a thing in general, here a name.",
+    "distractor_note": "'Who' and 'whom' refer to people, and 'whose' shows possession.",
+    "strategy": "A name is a thing, so use 'what'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l27-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which question is correct?",
+   "options": [
+    "Who of the recipes did you use today?",
+    "Whom of the recipes did you use today?",
+    "Whose of the recipes did you use today?",
+    "Which of the recipes did you use?"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Who of is not used for things.",
+    "Whom of is not used for things.",
+    "Whose of is not used for things.",
+    "Yes: which asks for a choice from the recipes."
+   ],
+   "explanation": {
+    "answer": "Which of the recipes did you use?",
+    "evidence_or_rule": "'Which' asks for a choice from a set of recipes.",
+    "distractor_note": "'Who' and 'whom' refer to people, and 'whose' shows possession.",
+    "strategy": "A choice from a set takes 'which'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l27-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which word is NOT an interrogative pronoun?",
+   "options": [
+    "that",
+    "who",
+    "which",
+    "whose"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: that is not an interrogative pronoun.",
+    "Who is an interrogative pronoun.",
+    "Which is an interrogative pronoun.",
+    "Whose is an interrogative pronoun."
+   ],
+   "explanation": {
+    "answer": "that",
+    "evidence_or_rule": "'That' does not introduce a question in this way; it is not one of the interrogative pronouns.",
+    "distractor_note": "'Who', 'which', and 'whose' are interrogative pronouns used to ask questions.",
+    "strategy": "Recall the set: who, whom, whose, which, what."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l27-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "Who's book is this on the table? Which revision is correct?",
+   "options": [
+    "Who's book is this on the table today?",
+    "Whom book is this on the table today?",
+    "Whose book is this on the table?",
+    "Whom's book is this on the table today?"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Who's means who is, not possession.",
+    "Whom cannot come before a noun as a possessive.",
+    "Yes: whose shows possession.",
+    "Whom's is not a word."
+   ],
+   "explanation": {
+    "answer": "Whose book is this on the table?",
+    "evidence_or_rule": "'Whose' shows possession; the question asks who the book belongs to.",
+    "distractor_note": "'Who's' means 'who is', 'whom' is an object form, and 'whom's' is not a correct possessive form.",
+    "strategy": "For ownership, use 'whose' with no apostrophe."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l27-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "What did you think of his speech? In this question, 'what' refers to which of these?",
+   "options": [
+    "a person as subject",
+    "a person as object",
+    "possession",
+    "a thing"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "What does not refer to a person here.",
+    "What does not refer to a person as object.",
+    "What does not show possession.",
+    "Yes: what refers to a thing, the opinion."
+   ],
+   "explanation": {
+    "answer": "a thing",
+    "evidence_or_rule": "'What' refers to a thing, here the opinion about the speech.",
+    "distractor_note": "'Who' refers to a person as subject, 'whom' to a person as object, and 'whose' to possession.",
+    "strategy": "Things in general take 'what'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l27-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "___ can you see on the stage? Choose the pronoun for a person as the object of 'see'.",
+   "options": [
+    "Who",
+    "Whose",
+    "Whom",
+    "Which"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Who is the subject form.",
+    "Whose shows possession.",
+    "Yes: whom is the object of see.",
+    "Which asks for a choice from a set."
+   ],
+   "explanation": {
+    "answer": "Whom",
+    "evidence_or_rule": "'Whom' refers to a person and is the object of the verb 'see'.",
+    "distractor_note": "'Who' is a subject form, 'whose' shows possession, and 'which' refers to things or choices.",
+    "strategy": "Answer with 'him', so use 'whom'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l27-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "___ are you doing after school today? Choose the correct pronoun.",
+   "options": [
+    "Who",
+    "What",
+    "Whom",
+    "Whose"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Who asks about a person.",
+    "Yes: what asks about a thing or activity.",
+    "Whom refers to a person as an object.",
+    "Whose asks about ownership."
+   ],
+   "explanation": {
+    "answer": "What",
+    "evidence_or_rule": "'What' asks about a thing or activity in general.",
+    "distractor_note": "'Who' and 'whom' refer to people, and 'whose' shows possession.",
+    "strategy": "An activity is a thing, so use 'what'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l27-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which question uses the subject form correctly?",
+   "options": [
+    "Who wrote the story about the sailor?",
+    "Whom wrote the story about the sailor?",
+    "Whose wrote the story about the sailor?",
+    "Which wrote the story about the sailor?"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: who is the subject of wrote.",
+    "Whom is the object form.",
+    "Whose shows possession.",
+    "Which asks for a choice from a set."
+   ],
+   "explanation": {
+    "answer": "Who wrote the story about the sailor?",
+    "evidence_or_rule": "'Who' refers to a person and is the subject of 'wrote'.",
+    "distractor_note": "'Whom' is an object form, 'whose' shows possession, and 'which' refers to things or choices.",
+    "strategy": "The writer does the action, so use 'who'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l27-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which question does NOT ask about possession?",
+   "options": [
+    "Who is coming to practice today?",
+    "Whose gloves are on the bench today?",
+    "Whose turn is it to read today?",
+    "Whose bike is locked outside today?"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: who asks which person is coming.",
+    "Whose gloves asks about ownership.",
+    "Whose turn asks about ownership.",
+    "Whose bike asks about ownership."
+   ],
+   "explanation": {
+    "answer": "Who is coming to practice today?",
+    "evidence_or_rule": "'Who' asks which person is coming; it does not ask about ownership.",
+    "distractor_note": "Each 'whose' question asks who something belongs to or whose turn it is.",
+    "strategy": "Possession questions use 'whose'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l27-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "What of these shirts will you wear? Which revision is correct?",
+   "options": [
+    "What of these shirts will you wear today?",
+    "Who of these shirts will you wear today?",
+    "Which of these shirts will you wear?",
+    "Whose of these shirts will you wear today?"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "What of is not used for a choice from a set.",
+    "Who of is not used for shirts.",
+    "Yes: which asks for a choice from the shirts.",
+    "Whose of is not used for shirts."
+   ],
+   "explanation": {
+    "answer": "Which of these shirts will you wear?",
+    "evidence_or_rule": "'Which' is used for a choice from a known set, 'these shirts'.",
+    "distractor_note": "'What' is too general before 'of these', 'who' refers to people, and 'whose' shows possession.",
+    "strategy": "'Of these' signals a choice, so use 'which'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l27-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "From whom did you get that bracelet? In this question, 'whom' is used as which part?",
+   "options": [
+    "the subject of the main verb",
+    "a possessive pronoun",
+    "a choice from a set",
+    "the object of a preposition"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Whom is not the subject here.",
+    "Whom does not show possession.",
+    "Whom does not ask for a choice from a set.",
+    "Yes: whom is the object of the preposition from."
+   ],
+   "explanation": {
+    "answer": "the object of a preposition",
+    "evidence_or_rule": "'Whom' follows the preposition 'from', so it is the object of that preposition.",
+    "distractor_note": "'You' is the subject, and 'whom' shows neither possession nor a choice.",
+    "strategy": "Look at the word before 'whom': 'from'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l27-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "___ is your favorite musical performer? Choose the correct pronoun.",
+   "options": [
+    "Whom",
+    "Who",
+    "Whose",
+    "Which"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Whom is the object form.",
+    "Yes: who is the subject of is.",
+    "Whose shows possession.",
+    "Which asks for a choice from a set."
+   ],
+   "explanation": {
+    "answer": "Who",
+    "evidence_or_rule": "'Who' refers to a person and is the subject of 'is'.",
+    "distractor_note": "'Whom' is an object form, 'whose' shows possession, and 'which' refers to things or choices.",
+    "strategy": "A person as subject takes 'who'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l27-021",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "___ wrote this letter? Choose the pronoun for a person as the subject.",
+   "options": [
+    "Who",
+    "Whom",
+    "Whose",
+    "Which"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: who is the subject of wrote.",
+    "Whom is the object form.",
+    "Whose shows possession.",
+    "Which asks about things, not a person as subject."
+   ],
+   "explanation": {
+    "answer": "Who",
+    "evidence_or_rule": "Who is the subject form for a person, so it is used here where the person does the writing.",
+    "distractor_note": "\"Whom\": Whom is the object form. \"Whose\": Whose shows possession. \"Which\": Which asks about things, not a person as subject.",
+    "strategy": "Use who when the pronoun is the subject."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l27-022",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the correct pronoun: With ___ did you study?",
+   "options": [
+    "who",
+    "whom",
+    "whose",
+    "which"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Who is the subject form.",
+    "Yes: whom follows the preposition with.",
+    "Whose shows possession.",
+    "Which asks about things."
+   ],
+   "explanation": {
+    "answer": "whom",
+    "evidence_or_rule": "Whom is the object form, and it is needed after the preposition with.",
+    "distractor_note": "\"who\": Who is the subject form. \"whose\": Whose shows possession. \"which\": Which asks about things.",
+    "strategy": "After a preposition, use whom for a person."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l27-023",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which word means 'who is'?",
+   "options": [
+    "whose book",
+    "whom",
+    "who's",
+    "which"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Whose shows possession.",
+    "Whom is the object form of who.",
+    "Yes: who's stands for who is.",
+    "Which asks about things."
+   ],
+   "explanation": {
+    "answer": "who's",
+    "evidence_or_rule": "Who's is the contraction of who is, while whose shows possession.",
+    "distractor_note": "\"whose book\": Whose shows possession. \"whom\": Whom is the object form of who. \"which\": Which asks about things.",
+    "strategy": "If you can replace the word with who is, use who's."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l27-024",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "In 'Which of these books is yours?', what does 'which' show?",
+   "options": [
+    "a choice from a known set",
+    "a person acting as the subject of the verb",
+    "possession",
+    "a thing in general"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: the books are a known set to choose from.",
+    "Which asks about a thing here, not a person.",
+    "Whose would show possession.",
+    "What asks about a thing in general, not a known set."
+   ],
+   "explanation": {
+    "answer": "a choice from a known set",
+    "evidence_or_rule": "Which asks the reader to choose among a known group, here the books.",
+    "distractor_note": "\"a person acting as the subject of the verb\": Which asks about a thing here, not a person. \"possession\": Whose would show possession. \"a thing in general\": What asks about a thing in general, not a known set.",
+    "strategy": "Use which when the choices are already known."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l27-025",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which question uses 'whom' correctly?",
+   "options": [
+    "Whom is coming to the party tonight?",
+    "Whom book is on the table?",
+    "Whom of these is yours?",
+    "Whom did you invite to the party?"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Whom cannot be the subject of is coming.",
+    "Whose is needed to show possession.",
+    "Which is needed for a choice from a set.",
+    "Yes: whom is the object of invite."
+   ],
+   "explanation": {
+    "answer": "Whom did you invite to the party?",
+    "evidence_or_rule": "Whom is the object form, and here it is the object of invite.",
+    "distractor_note": "\"Whom is coming to the party tonight?\": Whom cannot be the subject of is coming. \"Whom book is on the table?\": Whose is needed to show possession. \"Whom of these is yours?\": Which is needed for a choice from a set.",
+    "strategy": "Use whom only when the pronoun is an object."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l27-026",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Which word is an interrogative pronoun?",
+   "options": [
+    "quickly",
+    "what",
+    "because",
+    "under"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Quickly is an adverb.",
+    "Yes: what is an interrogative pronoun.",
+    "Because is a conjunction.",
+    "Under is a preposition."
+   ],
+   "explanation": {
+    "answer": "what",
+    "evidence_or_rule": "What is used to introduce a question about a thing, so it is an interrogative pronoun.",
+    "distractor_note": "\"quickly\": Quickly is an adverb. \"because\": Because is a conjunction. \"under\": Under is a preposition.",
+    "strategy": "Look for a word that can begin a question about a person or thing."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l27-027",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which question asks about a thing in general?",
+   "options": [
+    "Which of the answers is right?",
+    "Who knows the answer?",
+    "What is the answer?",
+    "Whose answer is this?"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Which asks for a choice from a known set.",
+    "Who asks about a person.",
+    "Yes: what asks about a thing in general.",
+    "Whose asks about possession."
+   ],
+   "explanation": {
+    "answer": "What is the answer?",
+    "evidence_or_rule": "What asks about a thing in general, with no known set to choose from.",
+    "distractor_note": "\"Which of the answers is right?\": Which asks for a choice from a known set. \"Who knows the answer?\": Who asks about a person. \"Whose answer is this?\": Whose asks about possession.",
+    "strategy": "Use what when nothing is being chosen from a known group."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l27-028",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the pronoun: ___ of the two roads leads to the beach?",
+   "options": [
+    "Who",
+    "Whom",
+    "Whose car",
+    "Which"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Who asks about a person.",
+    "Whom is the object form for a person.",
+    "This asks about a car, not the roads.",
+    "Yes: which asks which of the two roads."
+   ],
+   "explanation": {
+    "answer": "Which",
+    "evidence_or_rule": "Which asks for a choice between known things, here two roads.",
+    "distractor_note": "\"Who\": Who asks about a person. \"Whom\": Whom is the object form for a person. \"Whose car\": This asks about a car, not the roads.",
+    "strategy": "Use which when the choice is from a known set."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l27-029",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "In 'To whom did you give the letter?', which part of the sentence is 'whom'?",
+   "options": [
+    "the object of a preposition",
+    "the subject of the main verb in the sentence",
+    "a possessive pronoun",
+    "a choice from a set"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: whom follows to.",
+    "The subject is you.",
+    "Whose would show possession.",
+    "Which would ask for a choice from a set."
+   ],
+   "explanation": {
+    "answer": "the object of a preposition",
+    "evidence_or_rule": "Whom follows the preposition to, so it is the object of a preposition.",
+    "distractor_note": "\"the subject of the main verb in the sentence\": The subject is you. \"a possessive pronoun\": Whose would show possession. \"a choice from a set\": Which would ask for a choice from a set.",
+    "strategy": "Find the preposition and check the pronoun after it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l27-030",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 4",
+   "lesson_number": 27,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which question uses 'whose' correctly?",
+   "options": [
+    "Who's jacket is on the chair by the door?",
+    "Whom jacket is on the chair?",
+    "Whose jacket is on the chair?",
+    "Which jacket is on the chair?"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Who's means who is, which does not fit here.",
+    "Whom is an object form and shows no possession.",
+    "Yes: whose asks who owns the jacket.",
+    "Which asks for a choice, not ownership."
+   ],
+   "explanation": {
+    "answer": "Whose jacket is on the chair?",
+    "evidence_or_rule": "Whose shows possession, and the question asks who owns the jacket.",
+    "distractor_note": "\"Who's jacket is on the chair by the door?\": Who's means who is, which does not fit here. \"Whom jacket is on the chair?\": Whom is an object form and shows no possession. \"Which jacket is on the chair?\": Which asks for a choice, not ownership.",
+    "strategy": "Use whose when you can answer with a possessive such as Omar's."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

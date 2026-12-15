@@ -1,0 +1,934 @@
+{
+ "items": [
+  {
+   "id": "grammar-l16-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Polar bears often wander in Canada. What tense is 'wander'?",
+   "options": [
+    "present",
+    "past",
+    "future",
+    "none of these"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: wander is the base form used for a regular present action.",
+    "It does not end in -ed.",
+    "There is no will before it.",
+    "It is clearly present tense."
+   ],
+   "explanation": {
+    "answer": "present",
+    "evidence_or_rule": "'Often' shows a regular action, and 'wander' is the base form: present tense.",
+    "distractor_note": "No -ed or will marks past or future.",
+    "strategy": "Regular action means present."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l16-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The pilot landed the airplane last night. What tense is 'landed'?",
+   "options": [
+    "present",
+    "past",
+    "future",
+    "general truth"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "It uses neither the base form nor -s.",
+    "Yes: last night and -ed show past time.",
+    "There is no will before it.",
+    "It names one finished action, not a general truth."
+   ],
+   "explanation": {
+    "answer": "past",
+    "evidence_or_rule": "'Last night' and the -ed ending show an action that already happened.",
+    "distractor_note": "It is not now, later, or a general truth.",
+    "strategy": "Check time clue and ending."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l16-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the future tense form: They ___ the play tomorrow night.",
+   "options": [
+    "saw it yesterday",
+    "see",
+    "will see",
+    "sees it weekly"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Saw is past tense.",
+    "See is present tense.",
+    "Yes: will see is the future tense.",
+    "Sees is present tense."
+   ],
+   "explanation": {
+    "answer": "will see",
+    "evidence_or_rule": "The future tense uses will before the verb: will see.",
+    "distractor_note": "'Saw' is past, and 'see'/'sees' are present forms.",
+    "strategy": "Tomorrow plus will means future."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l16-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "We ___ be late. Choose the future tense word sometimes used with 'we'.",
+   "options": [
+    "shall",
+    "was going",
+    "were",
+    "are"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: shall is used for future time with I or we.",
+    "Was going is past.",
+    "Were is past.",
+    "Are is present."
+   ],
+   "explanation": {
+    "answer": "shall",
+    "evidence_or_rule": "Shall is sometimes used for future tense when the subject is I or we.",
+    "distractor_note": "'Was' and 'were' are past, and 'are' is present.",
+    "strategy": "Recall will, and shall with I or we."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l16-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is in the past tense?",
+   "options": [
+    "Squirrels gather nuts every autumn.",
+    "Bears hibernate in winter.",
+    "The puppy followed its owner.",
+    "The choir will visit next week."
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Gather is present tense.",
+    "Hibernate is present tense.",
+    "Yes: followed ends in -ed for past time.",
+    "Will visit is future."
+   ],
+   "explanation": {
+    "answer": "The puppy followed its owner.",
+    "evidence_or_rule": "'Followed' adds -ed for an action that already happened.",
+    "distractor_note": "'Gather' and 'hibernate' are present, and 'will visit' is future.",
+    "strategy": "Look for the -ed past form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l16-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which verb is NOT in the present tense?",
+   "options": [
+    "starts",
+    "visited",
+    "gather",
+    "contains"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Starts is present tense.",
+    "Yes: visited is past tense.",
+    "Gather is present tense.",
+    "Contains is present tense."
+   ],
+   "explanation": {
+    "answer": "visited",
+    "evidence_or_rule": "'Visited' is past tense with -ed.",
+    "distractor_note": "'Starts', 'gather', and 'contains' are present tense forms.",
+    "strategy": "Check each verb form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l16-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "Ali visits his uncle. Which revision puts the verb in the past tense?",
+   "options": [
+    "Ali visited his uncle.",
+    "Ali will visit his uncle.",
+    "Ali visits his uncle weekly.",
+    "Ali visit his uncle."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: visited is the past tense.",
+    "Will visit is future.",
+    "Visits is present.",
+    "Visit does not agree with Ali."
+   ],
+   "explanation": {
+    "answer": "Ali visited his uncle.",
+    "evidence_or_rule": "'Visited' adds -ed, naming an action that already happened.",
+    "distractor_note": "'Will visit' is future, 'visits' stays present, and 'visit' does not agree with Ali.",
+    "strategy": "Add -ed for past tense."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l16-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Canada contains one third of the fresh water. What tense is 'contains'?",
+   "options": [
+    "past",
+    "present",
+    "future",
+    "none of these"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "It does not use the past form.",
+    "Yes: a general truth uses the present tense.",
+    "There is no will before it.",
+    "It is clearly present."
+   ],
+   "explanation": {
+    "answer": "present",
+    "evidence_or_rule": "A general truth uses present tense, with -s for a singular subject.",
+    "distractor_note": "Nothing marks past or future time.",
+    "strategy": "General truth means present."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l16-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Our country will elect a new leader. What tense is 'will elect'?",
+   "options": [
+    "past",
+    "future",
+    "present",
+    "general truth"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "There is no past form here.",
+    "Yes: will elect is the future tense.",
+    "Will marks future time, not present.",
+    "It is future, not a general truth."
+   ],
+   "explanation": {
+    "answer": "future",
+    "evidence_or_rule": "Will before the verb names an action that will take place: future tense.",
+    "distractor_note": "The election has not happened yet.",
+    "strategy": "Will plus verb means future."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l16-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the correct present tense: He ___ to his uncle once a week.",
+   "options": [
+    "speak",
+    "spoke",
+    "speaks",
+    "will speak"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Speak does not agree with he.",
+    "Spoke is past.",
+    "Yes: speaks adds -s with he.",
+    "Will speak is future."
+   ],
+   "explanation": {
+    "answer": "speaks",
+    "evidence_or_rule": "With 'he', -s is added in the present tense: he speaks.",
+    "distractor_note": "'Speak' fits plural subjects, 'spoke' is past, and 'will speak' is future.",
+    "strategy": "Singular subject, add -s."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l16-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The students ___ nuts every autumn. Choose the present tense verb.",
+   "options": [
+    "gather",
+    "gathers",
+    "gathered",
+    "will gather"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: a plural subject takes gather.",
+    "Gathers is for a singular subject.",
+    "Gathered is past.",
+    "Will gather is future."
+   ],
+   "explanation": {
+    "answer": "gather",
+    "evidence_or_rule": "A plural subject takes the base form in the present tense: students gather.",
+    "distractor_note": "'Gathers' fits a singular subject, 'gathered' is past, and 'will gather' is future.",
+    "strategy": "Plural subject, base form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l16-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is in the future tense?",
+   "options": [
+    "The bus stops every single hour.",
+    "Storms often delay travel plans.",
+    "The puppy chased the ball yesterday.",
+    "They will travel next year."
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Stops is present.",
+    "Delay is present.",
+    "Chased is past.",
+    "Yes: will travel with next year is future."
+   ],
+   "explanation": {
+    "answer": "They will travel next year.",
+    "evidence_or_rule": "'Will travel' with 'next year' names a future action.",
+    "distractor_note": "'Stops' and 'delay' are present, and 'chased' is past.",
+    "strategy": "Look for will plus a verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l16-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which time clue does NOT fit the past tense?",
+   "options": [
+    "yesterday",
+    "last night",
+    "two years ago",
+    "tomorrow"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Yesterday points to past time.",
+    "Last night points to past time.",
+    "Two years ago points to past time.",
+    "Yes: tomorrow points to future time."
+   ],
+   "explanation": {
+    "answer": "tomorrow",
+    "evidence_or_rule": "'Tomorrow' points to future time, not past.",
+    "distractor_note": "'Yesterday', 'last night', and 'two years ago' all name completed time.",
+    "strategy": "Match the clue to the tense."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l16-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The choir visits the center. Which revision puts the verb in the future tense?",
+   "options": [
+    "The choir visited the center.",
+    "The choir visits the center weekly.",
+    "The choir will visit the center.",
+    "The choir visit the center."
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Visited is past.",
+    "Visits is present.",
+    "Yes: will visit is future.",
+    "Visit does not agree with the choir."
+   ],
+   "explanation": {
+    "answer": "The choir will visit the center.",
+    "evidence_or_rule": "Will before 'visit' makes the future tense.",
+    "distractor_note": "'Visited' is past, 'visits' stays present, and 'visit' does not agree with choir here.",
+    "strategy": "Add will for future tense."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l16-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "He hears the airplane overhead now. Why does 'hears' end in -s?",
+   "options": [
+    "The subject is plural.",
+    "The tense is past.",
+    "The tense is future.",
+    "The subject is 'he'."
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "The subject he is singular, not plural.",
+    "Hears is present, not past.",
+    "Hears is present, not future.",
+    "Yes: -s is added with he."
+   ],
+   "explanation": {
+    "answer": "The subject is 'he'.",
+    "evidence_or_rule": "In the present tense, -s is added with he, it, or a singular noun.",
+    "distractor_note": "The subject is singular, and the tense is present, not past or future.",
+    "strategy": "Check who the subject is."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l16-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Mai visited relatives two years ago. What tense is 'visited'?",
+   "options": [
+    "present",
+    "future",
+    "general truth",
+    "past"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "It does not use the present form.",
+    "There is no will before it.",
+    "It names one finished action.",
+    "Yes: two years ago and -ed show past time."
+   ],
+   "explanation": {
+    "answer": "past",
+    "evidence_or_rule": "'Two years ago' and -ed show an action that already happened.",
+    "distractor_note": "It is not now, later, or a general truth.",
+    "strategy": "Time clue plus -ed means past."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l16-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the past tense form of 'grade': The teacher ___ papers yesterday.",
+   "options": [
+    "grades",
+    "graded",
+    "will grade",
+    "grade"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Grades is present.",
+    "Yes: graded adds -ed for past time.",
+    "Will grade is future.",
+    "Grade does not agree with the teacher."
+   ],
+   "explanation": {
+    "answer": "graded",
+    "evidence_or_rule": "Many past tense verbs add -ed: graded.",
+    "distractor_note": "'Grades' and 'grade' are present forms, and 'will grade' is future.",
+    "strategy": "Yesterday calls for past tense."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l16-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "Tomorrow we ___ watch the eclipse. Choose the future tense word.",
+   "options": [
+    "watched",
+    "watches",
+    "watching",
+    "will"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Watched is past.",
+    "Watches is present.",
+    "Watching is not a tense form here.",
+    "Yes: will forms the future."
+   ],
+   "explanation": {
+    "answer": "will",
+    "evidence_or_rule": "Will before the verb forms the future tense: will watch.",
+    "distractor_note": "'Watched' is past, 'watches' is present, and 'watching' alone is not future.",
+    "strategy": "Tomorrow plus will means future."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l16-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses the present tense correctly?",
+   "options": [
+    "The newspaper lists names weekly.",
+    "The newspaper list names weekly.",
+    "The newspaper listing names weekly.",
+    "The newspaper will lists names."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: lists adds -s with the singular newspaper.",
+    "List does not agree with the singular subject.",
+    "Listing is not a tense form here.",
+    "Will lists is not correct."
+   ],
+   "explanation": {
+    "answer": "The newspaper lists names weekly.",
+    "evidence_or_rule": "A singular subject takes -s in the present tense: the newspaper lists.",
+    "distractor_note": "'List' fits plural subjects, and the other forms are incorrect.",
+    "strategy": "Singular subject, add -s."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l16-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which sentence is NOT in the present tense?",
+   "options": [
+    "Winter officially starts in December.",
+    "People enjoy family traditions together.",
+    "The stock market crashed in 1929.",
+    "Americans vote in elections every four years."
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Starts is present.",
+    "Enjoy is present.",
+    "Yes: crashed in 1929 is past.",
+    "Vote is present."
+   ],
+   "explanation": {
+    "answer": "The stock market crashed in 1929.",
+    "evidence_or_rule": "'Crashed' in 1929 names a past action.",
+    "distractor_note": "'Starts', 'enjoy', and 'vote' name present or regular actions and truths.",
+    "strategy": "Check verb form and time clue."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l16-021",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The baby sleeps for two hours every afternoon. What tense is 'sleeps'?",
+   "options": [
+    "present",
+    "past",
+    "future",
+    "present perfect"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: it happens regularly, so the tense is present.",
+    "The past form would be slept.",
+    "The future would use will sleep.",
+    "Present perfect would be has slept."
+   ],
+   "explanation": {
+    "answer": "present",
+    "evidence_or_rule": "Sleeps tells what happens regularly, so it is in the present tense.",
+    "distractor_note": "\"past\": The past form would be slept. \"future\": The future would use will sleep. \"present perfect\": Present perfect would be has slept.",
+    "strategy": "Ask whether the action happens now or regularly, already happened, or will happen."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l16-022",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "What is the past tense of 'carry'?",
+   "options": [
+    "carrys",
+    "carried",
+    "carrying",
+    "carries"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "This keeps the y and adds s, which is not the past tense.",
+    "Yes: y changes to i before ed.",
+    "Carrying is a participle, not the past tense.",
+    "Carries is the present tense with he, she or it."
+   ],
+   "explanation": {
+    "answer": "carried",
+    "evidence_or_rule": "A verb ending in a consonant and y changes the y to i before ed: carry becomes carried.",
+    "distractor_note": "\"carrys\": This keeps the y and adds s, which is not the past tense. \"carrying\": Carrying is a participle, not the past tense. \"carries\": Carries is the present tense with he, she or it.",
+    "strategy": "Change the y to i, then add ed."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l16-023",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The team plays well. Which revision puts the verb in the future tense?",
+   "options": [
+    "The team played very well yesterday.",
+    "The team plays very well.",
+    "The team will play well.",
+    "The team play well."
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Played is the past tense.",
+    "Plays is the present tense.",
+    "Yes: will play is the future tense.",
+    "Play with a plural-looking subject is not a future form."
+   ],
+   "explanation": {
+    "answer": "The team will play well.",
+    "evidence_or_rule": "The future tense uses will before the base verb: will play.",
+    "distractor_note": "\"The team played very well yesterday.\": Played is the past tense. \"The team plays very well.\": Plays is the present tense. \"The team play well.\": Play with a plural-looking subject is not a future form.",
+    "strategy": "Look for will plus the base form of the verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l16-024",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which time clue fits the future tense?",
+   "options": [
+    "tomorrow morning",
+    "yesterday morning",
+    "last week",
+    "two days ago"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: tomorrow points forward.",
+    "Yesterday points to the past.",
+    "Last week points to the past.",
+    "Ago points to the past."
+   ],
+   "explanation": {
+    "answer": "tomorrow morning",
+    "evidence_or_rule": "Tomorrow points to something that has not happened yet, so it fits the future tense.",
+    "distractor_note": "\"yesterday morning\": Yesterday points to the past. \"last week\": Last week points to the past. \"two days ago\": Ago points to the past.",
+    "strategy": "Ask whether the time word points forward or back."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l16-025",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the correct present tense: The girls ___ in the choir.",
+   "options": [
+    "sings",
+    "sang",
+    "will sing",
+    "sing"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Sings is for a singular subject.",
+    "Sang is the past tense.",
+    "Will sing is the future tense.",
+    "Yes: the girls sing, with no s."
+   ],
+   "explanation": {
+    "answer": "sing",
+    "evidence_or_rule": "A plural subject takes the base form of the verb in the present tense: the girls sing.",
+    "distractor_note": "\"sings\": Sings is for a singular subject. \"sang\": Sang is the past tense. \"will sing\": Will sing is the future tense.",
+    "strategy": "Match the verb to the subject: plural subjects take the base form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l16-026",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence states a general truth in the present tense?",
+   "options": [
+    "The kettle boiled a minute ago.",
+    "Water boils at 100 degrees.",
+    "The kettle will boil soon.",
+    "The kettle is boiling right now."
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Boiled is the past tense.",
+    "Yes: this is always true, so it takes the present tense.",
+    "Will boil is the future tense.",
+    "This describes only what is happening now, not a general truth."
+   ],
+   "explanation": {
+    "answer": "Water boils at 100 degrees.",
+    "evidence_or_rule": "Water boils at 100 degrees is always true, so it uses the present tense for a general truth.",
+    "distractor_note": "\"The kettle boiled a minute ago.\": Boiled is the past tense. \"The kettle will boil soon.\": Will boil is the future tense. \"The kettle is boiling right now.\": This describes only what is happening now, not a general truth.",
+    "strategy": "Look for a statement that is true at any time."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l16-027",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The students write the report. Which revision puts the verb in the past tense?",
+   "options": [
+    "The students will write the report.",
+    "The students write the report weekly.",
+    "The students wrote the report.",
+    "The students writing the report."
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Will write is the future tense.",
+    "This is still the present tense.",
+    "Yes: wrote is the past tense of write.",
+    "Writing is a participle, so the sentence has no main verb."
+   ],
+   "explanation": {
+    "answer": "The students wrote the report.",
+    "evidence_or_rule": "Write is irregular; its past tense is wrote.",
+    "distractor_note": "\"The students will write the report.\": Will write is the future tense. \"The students write the report weekly.\": This is still the present tense. \"The students writing the report.\": Writing is a participle, so the sentence has no main verb.",
+    "strategy": "Change the verb to its past form and keep the rest of the sentence."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l16-028",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence uses a future tense verb with 'shall'?",
+   "options": [
+    "We met at noon yesterday.",
+    "We meet at noon every day.",
+    "We are meeting at noon now.",
+    "We shall meet at noon."
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Met is the past tense.",
+    "Meet is the present tense.",
+    "This is the present progressive, not a future with shall.",
+    "Yes: shall meet is a future form used with we."
+   ],
+   "explanation": {
+    "answer": "We shall meet at noon.",
+    "evidence_or_rule": "Shall is sometimes used with I or we to show the future, as in we shall meet.",
+    "distractor_note": "\"We met at noon yesterday.\": Met is the past tense. \"We meet at noon every day.\": Meet is the present tense. \"We are meeting at noon now.\": This is the present progressive, not a future with shall.",
+    "strategy": "Look for shall with I or we."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l16-029",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Which verb is in the past tense?",
+   "options": [
+    "visited",
+    "gather",
+    "starts",
+    "contains"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: visited is the past tense.",
+    "Gather is the present tense.",
+    "Starts is the present tense.",
+    "Contains is the present tense."
+   ],
+   "explanation": {
+    "answer": "visited",
+    "evidence_or_rule": "Visited ends in ed and tells about something that already happened, so it is past tense.",
+    "distractor_note": "\"gather\": Gather is the present tense. \"starts\": Starts is the present tense. \"contains\": Contains is the present tense.",
+    "strategy": "Look for the ed ending, or an irregular past form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l16-030",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Which sentence uses the present tense with a plural subject correctly?",
+   "options": [
+    "The boys walks to school every day.",
+    "The boys walking to school every day.",
+    "The boys walk to school every day.",
+    "The boys will walks to school every day."
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Walks is for a singular subject.",
+    "Walking is a participle, so the sentence has no main verb.",
+    "Yes: the boys walk, with no s.",
+    "Will takes the base form, so will walks is wrong."
+   ],
+   "explanation": {
+    "answer": "The boys walk to school every day.",
+    "evidence_or_rule": "A plural subject takes the base form in the present tense, so the boys walk.",
+    "distractor_note": "\"The boys walks to school every day.\": Walks is for a singular subject. \"The boys walking to school every day.\": Walking is a participle, so the sentence has no main verb. \"The boys will walks to school every day.\": Will takes the base form, so will walks is wrong.",
+    "strategy": "Check that the verb has no s after a plural subject."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

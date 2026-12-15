@@ -1,0 +1,934 @@
+{
+ "items": [
+  {
+   "id": "grammar-l12-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 12,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The runner sprinted toward the finish line. Which word is the action verb?",
+   "options": [
+    "sprinted",
+    "runner",
+    "toward",
+    "finish line"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: sprinted tells what the runner does.",
+    "Runner is a noun.",
+    "Toward is a preposition.",
+    "Finish line is a noun phrase."
+   ],
+   "explanation": {
+    "answer": "sprinted",
+    "evidence_or_rule": "'Sprinted' tells what the runner does.",
+    "distractor_note": "'Runner' and 'finish' name people or things, and 'toward' tells direction.",
+    "strategy": "Ask what the subject does."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l12-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 12,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Yusuf understands the math problem now. What kind of action does 'understands' show?",
+   "options": [
+    "physical action",
+    "mental action",
+    "no action",
+    "movement only"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Understanding is not done with the body.",
+    "Yes: understanding happens in the mind.",
+    "It is an action, though a mental one.",
+    "No movement is involved."
+   ],
+   "explanation": {
+    "answer": "mental action",
+    "evidence_or_rule": "Understanding happens in the mind, so it is a mental action.",
+    "distractor_note": "No body movement is named, so the other choices do not fit.",
+    "strategy": "Ask: body or mind?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l12-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 12,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "The students ___ the answer before they speak. Choose the mental action verb.",
+   "options": [
+    "think about",
+    "kick a ball",
+    "carry",
+    "climb"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: think about names a mental action.",
+    "Kick a ball is a physical action.",
+    "Carry is a physical action.",
+    "Climb is a physical action."
+   ],
+   "explanation": {
+    "answer": "think about",
+    "evidence_or_rule": "'Think about' names a mental action the students do.",
+    "distractor_note": "'Kick', 'carry', and 'climb' name physical actions.",
+    "strategy": "Choose the action that happens in the mind."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l12-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 12,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The workers ___ the heavy boxes onto the truck. Choose the physical action verb.",
+   "options": [
+    "believe",
+    "remember",
+    "consider",
+    "lift"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Believe is a mental action.",
+    "Remember is a mental action.",
+    "Consider is a mental action.",
+    "Yes: lift is a physical action."
+   ],
+   "explanation": {
+    "answer": "lift",
+    "evidence_or_rule": "'Lift' names a physical action done with the body.",
+    "distractor_note": "'Believe', 'remember', and 'consider' are mental actions.",
+    "strategy": "Choose the action you could watch someone do."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l12-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 12,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence contains a mental action verb?",
+   "options": [
+    "Ali knows the correct answer.",
+    "The cat chased the mouse.",
+    "The boy jumped over the fence.",
+    "The team practiced all afternoon."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: knows happens in the mind.",
+    "Chased is a physical action.",
+    "Jumped is a physical action.",
+    "Practiced is a physical action."
+   ],
+   "explanation": {
+    "answer": "Ali knows the correct answer.",
+    "evidence_or_rule": "'Knows' names a mental action; knowing happens in the mind.",
+    "distractor_note": "'Chased', 'jumped', and 'practiced' name physical actions.",
+    "strategy": "Look for a verb of the mind, such as know or remember."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l12-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 12,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which word is NOT an action verb?",
+   "options": [
+    "build",
+    "imagine",
+    "carry",
+    "quickly"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Build is an action verb.",
+    "Imagine is an action verb.",
+    "Carry is an action verb.",
+    "Yes: quickly is an adverb, not a verb."
+   ],
+   "explanation": {
+    "answer": "quickly",
+    "evidence_or_rule": "'Quickly' tells how an action is done; it does not name an action.",
+    "distractor_note": "'Build' and 'carry' are physical actions, and 'imagine' is a mental action.",
+    "strategy": "Test each word: can a subject do it?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l12-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 12,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The player has a new glove. Which revision keeps 'has' as an action verb naming what he holds?",
+   "options": [
+    "The player has caught the ball.",
+    "The player has thrown the ball.",
+    "The player has two new gloves.",
+    "The player quickly has the ball."
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Here has is a helping verb before caught.",
+    "Here has is a helping verb before thrown.",
+    "Yes: has stands alone naming what he holds.",
+    "The word order is wrong here."
+   ],
+   "explanation": {
+    "answer": "The player has two new gloves.",
+    "evidence_or_rule": "'Has' stands alone and names what the player holds: two new gloves.",
+    "distractor_note": "In the first two, 'has' comes before another verb; 'quickly has the ball' is awkward and unclear.",
+    "strategy": "Look for has standing alone before something owned or held."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l12-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 12,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Our class has thirty desks. Which word is the action verb?",
+   "options": [
+    "class",
+    "thirty",
+    "has",
+    "desks"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Class is the subject.",
+    "Thirty is a number word.",
+    "Yes: has names what the class holds.",
+    "Desks is the object of has."
+   ],
+   "explanation": {
+    "answer": "has",
+    "evidence_or_rule": "'Has' stands alone as an action verb naming what the class holds.",
+    "distractor_note": "'Class' and 'desks' are nouns, and 'thirty' tells how many.",
+    "strategy": "Check whether 'has' stands alone."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l12-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 12,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The librarian arranged the books on the shelf. Which word is the action verb?",
+   "options": [
+    "librarian",
+    "arranged",
+    "books",
+    "shelf"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Librarian is the subject.",
+    "Yes: arranged tells what the librarian does.",
+    "Books is the object.",
+    "Shelf is inside a prepositional phrase."
+   ],
+   "explanation": {
+    "answer": "arranged",
+    "evidence_or_rule": "'Arranged' tells what the librarian does.",
+    "distractor_note": "'Librarian', 'books', and 'shelf' are nouns.",
+    "strategy": "Ask what the subject does."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l12-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 12,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "He ___ the story from last year. Choose the mental action verb that fits.",
+   "options": [
+    "kicks",
+    "remembers",
+    "carries",
+    "climbs stairs"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Kicks is a physical action.",
+    "Yes: remembers is a mental action.",
+    "Carries is a physical action.",
+    "Climbs stairs is a physical action."
+   ],
+   "explanation": {
+    "answer": "remembers",
+    "evidence_or_rule": "'Remembers' is a mental action and fits remembering a story.",
+    "distractor_note": "'Kicks', 'carries', and 'climbs' are physical and do not fit a story.",
+    "strategy": "Match the verb to the object: a story is remembered."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l12-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 12,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The boys ___ their bicycles to the park. Choose the physical action verb.",
+   "options": [
+    "believe",
+    "prefer",
+    "know",
+    "ride"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Believe is a mental action.",
+    "Prefer is a mental action.",
+    "Know is a mental action.",
+    "Yes: ride is a physical action."
+   ],
+   "explanation": {
+    "answer": "ride",
+    "evidence_or_rule": "'Ride' names a physical action the boys do.",
+    "distractor_note": "'Believe', 'prefer', and 'know' are mental actions and do not fit bicycles here.",
+    "strategy": "Choose the action done with the body."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l12-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 12,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence contains a physical action verb?",
+   "options": [
+    "The farmer planted seeds in rows.",
+    "Omar likes science lessons.",
+    "The students think carefully.",
+    "Ali believes the answer is correct."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: planted is a physical action.",
+    "Likes is a mental action.",
+    "Think is a mental action.",
+    "Believes is a mental action."
+   ],
+   "explanation": {
+    "answer": "The farmer planted seeds in rows.",
+    "evidence_or_rule": "'Planted' names a physical action the farmer does.",
+    "distractor_note": "'Likes', 'think', and 'believes' name mental actions.",
+    "strategy": "Look for an action you could see."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l12-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 12,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which verb does NOT show a mental action?",
+   "options": [
+    "remember",
+    "throw",
+    "believe",
+    "consider"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Remember is a mental action.",
+    "Yes: throw is done with the body.",
+    "Believe is a mental action.",
+    "Consider is a mental action."
+   ],
+   "explanation": {
+    "answer": "throw",
+    "evidence_or_rule": "'Throw' is a physical action done with the body.",
+    "distractor_note": "'Remember', 'believe', and 'consider' all happen in the mind.",
+    "strategy": "Ask: body or mind?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l12-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 12,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The team practiced. Which revision adds a mental action verb?",
+   "options": [
+    "The team practiced on the field today.",
+    "The team practiced and ran laps.",
+    "The team believes it can win.",
+    "The team practiced very hard today."
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "This adds a phrase, not a mental verb.",
+    "Ran is a physical action.",
+    "Yes: believes is a mental action verb.",
+    "This adds an adverb, not a mental verb."
+   ],
+   "explanation": {
+    "answer": "The team believes it can win.",
+    "evidence_or_rule": "'Believes' is a mental action verb added in the revision.",
+    "distractor_note": "The other revisions only add place, another physical action, or how hard they practiced.",
+    "strategy": "Look for a new verb of the mind."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l12-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 12,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "We have visited the museum twice. Which word names the main action?",
+   "options": [
+    "have",
+    "the museum",
+    "twice",
+    "visited"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Have is only the helping verb here.",
+    "The museum is the object.",
+    "Twice tells how often.",
+    "Yes: visited names the main action."
+   ],
+   "explanation": {
+    "answer": "visited",
+    "evidence_or_rule": "'Have' comes before 'visited'; the action is visiting.",
+    "distractor_note": "'Museum' is a noun and 'twice' tells how often; 'have' does not name owning here.",
+    "strategy": "When have comes before a verb, that verb names the action."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l12-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 12,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The stadium has four gates. What does 'has' name here?",
+   "options": [
+    "a physical movement",
+    "a mental action",
+    "what the stadium holds",
+    "where the gates are located"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Has names no movement here.",
+    "Has names no mental action here.",
+    "Yes: it names what the stadium holds.",
+    "It does not tell where the gates are."
+   ],
+   "explanation": {
+    "answer": "what the stadium holds",
+    "evidence_or_rule": "'Has' stands alone naming what the subject holds: four gates.",
+    "distractor_note": "No movement or thinking is named, and 'has' does not tell where.",
+    "strategy": "Check whether has stands alone before something held."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l12-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 12,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the sentence where the action verb contains more than one word.",
+   "options": [
+    "The boys play soccer daily.",
+    "The boys have played soccer.",
+    "The boys played soccer yesterday.",
+    "The boys play soccer at school."
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Play is a single-word verb here.",
+    "Yes: have played is a two-word action verb.",
+    "Played is a single-word verb.",
+    "Play is a single-word verb in this sentence."
+   ],
+   "explanation": {
+    "answer": "The boys have played soccer.",
+    "evidence_or_rule": "An action verb may contain more than one word; 'have played' works together.",
+    "distractor_note": "The other sentences use a single verb word: play or played.",
+    "strategy": "Count the verb words working together."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l12-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 12,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The teacher ___ every student to try again. Choose the mental action verb.",
+   "options": [
+    "carries",
+    "lifts heavy boxes",
+    "throws",
+    "encourages"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Carries is a physical action.",
+    "Lifts heavy boxes is a physical action.",
+    "Throws is a physical action.",
+    "Yes: encourages works through words and mind."
+   ],
+   "explanation": {
+    "answer": "encourages",
+    "evidence_or_rule": "'Encourages' works through words and mind, not physical movement of students.",
+    "distractor_note": "'Carries', 'lifts', and 'throws' would mean moving students physically, which does not fit.",
+    "strategy": "Choose the verb that fits students trying again."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l12-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 12,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses 'had' as an action verb by itself?",
+   "options": [
+    "He had a red bicycle.",
+    "We had finished the game.",
+    "They had won the match.",
+    "Ali had called his friend."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: had stands alone naming what he owned.",
+    "Here had is a helping verb before finished.",
+    "Here had is a helping verb before won.",
+    "Here had is a helping verb before called."
+   ],
+   "explanation": {
+    "answer": "He had a red bicycle.",
+    "evidence_or_rule": "'Had' stands alone naming what he held or owned: a red bicycle.",
+    "distractor_note": "In the others, 'had' comes before another verb: finished, won, called.",
+    "strategy": "Look for had standing alone before something owned."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l12-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 12,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which sentence does NOT contain a mental action verb?",
+   "options": [
+    "Ali prefers the blue notebook for class.",
+    "The students imagine a new design.",
+    "The worker repaired the broken gate.",
+    "Omar considers both answers."
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Prefers is a mental action.",
+    "Imagine is a mental action.",
+    "Yes: repaired is a physical action.",
+    "Considers is a mental action."
+   ],
+   "explanation": {
+    "answer": "The worker repaired the broken gate.",
+    "evidence_or_rule": "'Repaired' is a physical action, so that sentence has no mental action verb.",
+    "distractor_note": "'Prefers', 'imagine', and 'considers' are mental actions.",
+    "strategy": "Check each verb: body or mind?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l12-021",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 12,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The chef chopped the vegetables carefully. Which word is the action verb?",
+   "options": [
+    "chopped",
+    "chef",
+    "vegetables",
+    "carefully"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: chopped tells what the chef did.",
+    "Chef is the subject.",
+    "Vegetables is the object of the verb.",
+    "Carefully tells how, so it is an adverb."
+   ],
+   "explanation": {
+    "answer": "chopped",
+    "evidence_or_rule": "Chopped tells what the chef did, so it is the action verb.",
+    "distractor_note": "\"chef\": Chef is the subject. \"vegetables\": Vegetables is the object of the verb. \"carefully\": Carefully tells how, so it is an adverb.",
+    "strategy": "Find the subject, then ask what it does."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l12-022",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 12,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which word is a mental action verb?",
+   "options": [
+    "carries the box",
+    "believes",
+    "climbs",
+    "builds"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Carrying is a physical action.",
+    "Yes: believing happens in the mind.",
+    "Climbing is a physical action.",
+    "Building is a physical action."
+   ],
+   "explanation": {
+    "answer": "believes",
+    "evidence_or_rule": "Believing happens in the mind, so believes is a mental action verb.",
+    "distractor_note": "\"carries the box\": Carrying is a physical action. \"climbs\": Climbing is a physical action. \"builds\": Building is a physical action.",
+    "strategy": "Ask whether the action can be seen with the body or only happens in the mind."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l12-023",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 12,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The pupils memorised the poem. Does 'memorised' show a physical or a mental action?",
+   "options": [
+    "a physical action",
+    "no action at all here",
+    "a mental action",
+    "a physical action of the hands"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Nothing physical is being done to the poem.",
+    "Memorised is an action verb, so there is an action.",
+    "Yes: memorising happens in the mind.",
+    "The hands do nothing here; the work is in the mind."
+   ],
+   "explanation": {
+    "answer": "a mental action",
+    "evidence_or_rule": "Memorising happens in the mind, so memorised is a mental action verb.",
+    "distractor_note": "\"a physical action\": Nothing physical is being done to the poem. \"no action at all here\": Memorised is an action verb, so there is an action. \"a physical action of the hands\": The hands do nothing here; the work is in the mind.",
+    "strategy": "Ask whether the action can be seen happening."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l12-024",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 12,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The students read the chapter. Which revision adds a mental action verb?",
+   "options": [
+    "The students remembered the facts.",
+    "The students read the chapter quickly.",
+    "The students read the long chapter at home.",
+    "The students read and discussed the chapter."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: remembering is a mental action.",
+    "Reading quickly adds an adverb, not a mental verb.",
+    "This only adds details about where and which chapter.",
+    "Discussed is a physical action of speaking."
+   ],
+   "explanation": {
+    "answer": "The students remembered the facts.",
+    "evidence_or_rule": "Remembered happens in the mind, so it is a mental action verb.",
+    "distractor_note": "\"The students read the chapter quickly.\": Reading quickly adds an adverb, not a mental verb. \"The students read the long chapter at home.\": This only adds details about where and which chapter. \"The students read and discussed the chapter.\": Discussed is a physical action of speaking.",
+    "strategy": "Look for the choice with a verb you cannot see happening."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l12-025",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 12,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Which word in 'She imagines a better design' is the action verb?",
+   "options": [
+    "She",
+    "a better design",
+    "design",
+    "imagines"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "She is the subject.",
+    "This is the object of the verb.",
+    "Design is a noun inside the object.",
+    "Yes: imagines tells what she does."
+   ],
+   "explanation": {
+    "answer": "imagines",
+    "evidence_or_rule": "Imagines tells what she does, and it happens in the mind, so it is the action verb.",
+    "distractor_note": "\"She\": She is the subject. \"a better design\": This is the object of the verb. \"design\": Design is a noun inside the object.",
+    "strategy": "Find the subject, then ask what it does."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l12-026",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 12,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence contains both a physical action verb and a mental action verb?",
+   "options": [
+    "He ran quickly down the road.",
+    "He ran and thought.",
+    "He thought about the problem.",
+    "He ran to the shop for milk."
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Ran is the only verb here, and it is a physical action.",
+    "Yes: ran is physical and thought is mental.",
+    "Thought is the only verb, and it is mental.",
+    "Ran is the only verb here; nothing in the sentence happens in the mind."
+   ],
+   "explanation": {
+    "answer": "He ran and thought.",
+    "evidence_or_rule": "Ran is a physical action and thought is a mental action, so this sentence has one of each.",
+    "distractor_note": "\"He ran quickly down the road.\": Ran is the only verb here, and it is a physical action. \"He thought about the problem.\": Thought is the only verb, and it is mental. \"He ran to the shop for milk.\": Ran is the only verb here; nothing in the sentence happens in the mind.",
+    "strategy": "Check each verb and decide whether it is done with the body or the mind."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l12-027",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 12,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Which word is the action verb in 'The children have three cats'?",
+   "options": [
+    "children",
+    "three",
+    "have",
+    "cats"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Children is the subject.",
+    "Three tells how many.",
+    "Yes: have tells what the children own.",
+    "Cats is the object."
+   ],
+   "explanation": {
+    "answer": "have",
+    "evidence_or_rule": "Here have names what the children own, so it stands alone as the action verb.",
+    "distractor_note": "\"children\": Children is the subject. \"three\": Three tells how many. \"cats\": Cats is the object.",
+    "strategy": "Ask whether have names owning or holding something."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l12-028",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 12,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the mental action verb: The team ___ the plan carefully.",
+   "options": [
+    "carries the bags",
+    "throws",
+    "pushes",
+    "considers"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Carrying is a physical action and does not fit the sentence.",
+    "Throwing is a physical action.",
+    "Pushing is a physical action.",
+    "Yes: considering is a mental action."
+   ],
+   "explanation": {
+    "answer": "considers",
+    "evidence_or_rule": "Considering happens in the mind, so considers is the mental action verb that fits.",
+    "distractor_note": "\"carries the bags\": Carrying is a physical action and does not fit the sentence. \"throws\": Throwing is a physical action. \"pushes\": Pushing is a physical action.",
+    "strategy": "Pick the verb you cannot see happening."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l12-029",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 12,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence contains an action verb that names what the subject owns?",
+   "options": [
+    "Our school has a large library.",
+    "Our school needs a larger library.",
+    "Our school library is very large.",
+    "Our school has built a library."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: has names what the school owns.",
+    "Needs is an action verb, but it does not name owning.",
+    "Is is a linking verb, not an action verb.",
+    "Has built is a helping verb with an action verb, not owning."
+   ],
+   "explanation": {
+    "answer": "Our school has a large library.",
+    "evidence_or_rule": "Has names what the school owns, so it stands alone as an action verb.",
+    "distractor_note": "\"Our school needs a larger library.\": Needs is an action verb, but it does not name owning. \"Our school library is very large.\": Is is a linking verb, not an action verb. \"Our school has built a library.\": Has built is a helping verb with an action verb, not owning.",
+    "strategy": "Check whether the verb tells what the subject has."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l12-030",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 12,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Which word is the action verb in 'The goalkeeper caught the ball'?",
+   "options": [
+    "goalkeeper",
+    "the ball",
+    "caught",
+    "The"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Goalkeeper is the subject.",
+    "The ball is the object of the verb.",
+    "Yes: caught tells what the goalkeeper did.",
+    "The is an article."
+   ],
+   "explanation": {
+    "answer": "caught",
+    "evidence_or_rule": "Caught tells what the goalkeeper did, so it is the action verb.",
+    "distractor_note": "\"goalkeeper\": Goalkeeper is the subject. \"the ball\": The ball is the object of the verb. \"The\": The is an article.",
+    "strategy": "Find the subject, then ask what it did."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

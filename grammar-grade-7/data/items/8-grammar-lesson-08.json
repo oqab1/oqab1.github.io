@@ -1,0 +1,934 @@
+{
+ "items": [
+  {
+   "id": "grammar-l08-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The smell of fresh bread filled the kitchen. Which word is a concrete noun naming something you can smell?",
+   "options": [
+    "fresh",
+    "filled",
+    "smell",
+    "kitchen"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Fresh is an adjective.",
+    "Filled is a verb.",
+    "Yes: a smell is recognised by smelling.",
+    "Kitchen names a place you can see, not something you smell."
+   ],
+   "explanation": {
+    "answer": "smell",
+    "evidence_or_rule": "Concrete nouns can be recognized with your senses. A smell is recognized by smelling.",
+    "distractor_note": "'Kitchen' is concrete too, but it names a place, not something smelled. 'Fresh' describes and 'filled' is the action.",
+    "strategy": "Check both parts: concrete, and recognized by smell."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l08-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Patience helped the boys finish the puzzle. Which word is an abstract noun?",
+   "options": [
+    "Patience",
+    "helped",
+    "boys",
+    "the difficult puzzle"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: patience names a quality.",
+    "Helped is a verb.",
+    "Boys names people you can see.",
+    "The puzzle is a thing you can touch."
+   ],
+   "explanation": {
+    "answer": "Patience",
+    "evidence_or_rule": "Abstract nouns name qualities. 'Patience' names a quality.",
+    "distractor_note": "'Boys' and 'the difficult puzzle' name people and a thing you can see, and 'helped' is the action.",
+    "strategy": "Ask whether you can sense it directly."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l08-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "The crowd ___ toward the gate as one group. Choose the verb that treats the crowd as a unit.",
+   "options": [
+    "were moving",
+    "have moved separately",
+    "are arguing",
+    "was moving"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Were moving treats the crowd as separate members.",
+    "Have moved separately splits the group apart.",
+    "Are arguing treats the crowd as separate people.",
+    "Yes: was moving treats the crowd as one unit."
+   ],
+   "explanation": {
+    "answer": "was moving",
+    "evidence_or_rule": "When a collective noun refers to the group as a unit, it is singular, so 'was moving' fits.",
+    "distractor_note": "The plural verbs treat the members separately, which clashes with 'as one group'.",
+    "strategy": "'As one group' signals a singular collective noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l08-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "His ___ made the difficult climb possible. Choose the abstract noun.",
+   "options": [
+    "backpack",
+    "determination",
+    "rope",
+    "climbing boots"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Backpack is a thing you can touch.",
+    "Yes: determination names a quality.",
+    "Rope is a thing you can touch.",
+    "Boots are things you can touch."
+   ],
+   "explanation": {
+    "answer": "determination",
+    "evidence_or_rule": "'Determination' names a quality, so it is an abstract noun.",
+    "distractor_note": "A backpack, rope, and boots are concrete things you can touch.",
+    "strategy": "The blank needs a quality, not equipment."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l08-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses a collective noun as a unit correctly?",
+   "options": [
+    "The family are traveling together this week.",
+    "The family is traveling together this week.",
+    "The family have traveling together this week.",
+    "The family were travels together this week."
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Are traveling treats the family as separate members.",
+    "Yes: is traveling treats the family as one unit.",
+    "Have traveling is not correct English.",
+    "Were travels mixes two verb forms."
+   ],
+   "explanation": {
+    "answer": "The family is traveling together this week.",
+    "evidence_or_rule": "The family travels together as a unit, so the singular verb 'is traveling' is correct.",
+    "distractor_note": "The plural verb 'are' clashes with 'together' as a unit, and the other verb forms are incorrect.",
+    "strategy": "Match the verb to the group acting as one unit."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l08-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which word is NOT an abstract noun?",
+   "options": [
+    "freedom",
+    "kindness",
+    "success",
+    "bridge"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Freedom is an idea.",
+    "Kindness is a quality.",
+    "Success is an idea.",
+    "Yes: bridge is a thing you can see and touch."
+   ],
+   "explanation": {
+    "answer": "bridge",
+    "evidence_or_rule": "'Bridge' names a thing you can see and touch, so it is concrete, not abstract.",
+    "distractor_note": "'Freedom', 'kindness', and 'success' name an idea, a quality, and a result you cannot sense directly.",
+    "strategy": "Test each word with your senses."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l08-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The boys worked. Which revision adds an abstract noun naming a quality?",
+   "options": [
+    "The boys worked with great patience yesterday.",
+    "The boys worked beside the wooden table in the classroom.",
+    "Yesterday the boys worked in the garden.",
+    "The boys worked quickly after lunch today."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: patience names a quality.",
+    "Table and classroom are concrete things.",
+    "Garden is a concrete place.",
+    "Quickly is an adverb."
+   ],
+   "explanation": {
+    "answer": "The boys worked with great patience yesterday.",
+    "evidence_or_rule": "'Patience' names a quality, so it is an abstract noun added to the sentence.",
+    "distractor_note": "The other revisions add a concrete thing, a place, or a time, not a quality.",
+    "strategy": "Look for a quality word such as patience or honesty."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l08-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "A flock of birds crossed the lake. Which word is a collective noun?",
+   "options": [
+    "birds",
+    "crossed",
+    "flock",
+    "lake"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Birds names the animals themselves.",
+    "Crossed is a verb.",
+    "Yes: flock gives one name to the group of birds.",
+    "Lake is a place, not a group."
+   ],
+   "explanation": {
+    "answer": "flock",
+    "evidence_or_rule": "A collective noun gives a single name to a group. 'Flock' names the group of birds.",
+    "distractor_note": "'Birds' names the individual members, 'lake' is a place, and 'crossed' is the action.",
+    "strategy": "Find the one word naming the whole group."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l08-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "The panel ___ with each other about the results. Choose the verb for members acting separately.",
+   "options": [
+    "is disagreeing",
+    "was disagreeing",
+    "has disagreed",
+    "are disagreeing"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Is disagreeing treats the panel as one unit.",
+    "Was disagreeing treats the panel as one unit.",
+    "Has disagreed treats the panel as one unit.",
+    "Yes: with each other shows separate members, so are disagreeing."
+   ],
+   "explanation": {
+    "answer": "are disagreeing",
+    "evidence_or_rule": "'With each other' shows individual members, so the collective noun is plural and takes 'are disagreeing'.",
+    "distractor_note": "The singular verbs treat the panel as one unit, which does not fit members disagreeing with each other.",
+    "strategy": "'With each other' signals separate members."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l08-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The ___ cheered when the goal was scored. Choose the collective noun.",
+   "options": [
+    "goalkeeper",
+    "stadium",
+    "crowd",
+    "whistle"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Goalkeeper names one player.",
+    "Stadium names a place.",
+    "Yes: crowd gives one name to a group of people.",
+    "Whistle names a thing."
+   ],
+   "explanation": {
+    "answer": "crowd",
+    "evidence_or_rule": "'Crowd' gives a single name to a group of people, so it is a collective noun.",
+    "distractor_note": "A goalkeeper is one person, and a stadium and whistle are concrete things, not groups.",
+    "strategy": "The blank needs one word naming a group."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l08-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is correct?",
+   "options": [
+    "The team have won its last three matches this season.",
+    "The team has won its last three matches.",
+    "The team are won its last three matches.",
+    "The team were winning its last match yesterday together."
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Have won does not agree with its as a unit.",
+    "Yes: has won treats the team as one unit.",
+    "Are won is not correct English.",
+    "Were winning treats the team as separate members."
+   ],
+   "explanation": {
+    "answer": "The team has won its last three matches.",
+    "evidence_or_rule": "The team acts as a unit, so the singular verb 'has won' and 'its' are correct.",
+    "distractor_note": "Plural verbs clash with the unit meaning and with 'its'.",
+    "strategy": "Keep the verb and pronoun singular for a unit."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l08-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which word is NOT a collective noun?",
+   "options": [
+    "player",
+    "team",
+    "class",
+    "committee"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: player names one individual.",
+    "Team names a group.",
+    "Class names a group.",
+    "Committee names a group."
+   ],
+   "explanation": {
+    "answer": "player",
+    "evidence_or_rule": "'Player' names one individual, not a group, so it is not collective.",
+    "distractor_note": "'Team', 'class', and 'committee' each give a single name to a group.",
+    "strategy": "Ask whether the word names a whole group."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l08-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The audience sat quietly. Which revision shows the members acting separately?",
+   "options": [
+    "The audience were talking among themselves.",
+    "The audience was sitting quietly together.",
+    "The audience is watching the play together.",
+    "The audience has entered the hall together."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: were talking among themselves shows separate members.",
+    "Was sitting together treats the audience as one unit.",
+    "Is watching treats the audience as one unit.",
+    "Has entered treats the audience as one unit."
+   ],
+   "explanation": {
+    "answer": "The audience were talking among themselves.",
+    "evidence_or_rule": "'Were talking among themselves' shows individual members, so the collective noun is plural.",
+    "distractor_note": "The other revisions show the audience acting together as one unit with singular verbs.",
+    "strategy": "Look for 'among themselves' and a plural verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l08-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Music from the hall reached the street. Which word is a concrete noun naming something you can hear?",
+   "options": [
+    "hall",
+    "Music",
+    "reached",
+    "street"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Hall names a place you can see.",
+    "Yes: music is recognised by hearing.",
+    "Reached is a verb.",
+    "Street names a place you can see."
+   ],
+   "explanation": {
+    "answer": "Music",
+    "evidence_or_rule": "Concrete nouns can be recognized with your senses. Music is recognized by hearing.",
+    "distractor_note": "'Hall' and 'street' are concrete places, not sounds, and 'reached' is the action.",
+    "strategy": "Check both parts: concrete, and heard."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l08-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the abstract noun: ___ grows when students practice every day.",
+   "options": [
+    "Notebook",
+    "Pencil case",
+    "Confidence",
+    "Classroom"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Notebook is a thing you can touch.",
+    "Pencil case is a thing you can touch.",
+    "Yes: confidence names a feeling.",
+    "Classroom is a place you can see."
+   ],
+   "explanation": {
+    "answer": "Confidence",
+    "evidence_or_rule": "'Confidence' names a quality or feeling, so it is abstract.",
+    "distractor_note": "A notebook, pencil case, and classroom are concrete things you can see and touch.",
+    "strategy": "Choose the word you cannot sense directly."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l08-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The ___ of the soup made everyone hungry. Choose the concrete noun naming something you can smell.",
+   "options": [
+    "idea",
+    "kindness",
+    "success",
+    "aroma"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Idea is abstract.",
+    "Kindness is abstract.",
+    "Success is abstract.",
+    "Yes: an aroma is recognised by smelling."
+   ],
+   "explanation": {
+    "answer": "aroma",
+    "evidence_or_rule": "An aroma is recognized by smelling, so it is a concrete noun.",
+    "distractor_note": "'Idea', 'kindness', and 'success' are abstract nouns.",
+    "strategy": "The blank must name something smelled."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l08-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence treats the collective noun as separate members correctly?",
+   "options": [
+    "The committee has shared their different opinions today.",
+    "The committee is sharing their different opinions.",
+    "The committee have shared their different opinions.",
+    "The committee was sharing their opinions with each other."
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Has shared does not match their and separate opinions.",
+    "Is sharing does not match their.",
+    "Yes: have shared matches their and the separate opinions.",
+    "Was sharing does not match their."
+   ],
+   "explanation": {
+    "answer": "The committee have shared their different opinions.",
+    "evidence_or_rule": "Different opinions and 'their' show individual members, so the plural verb 'have shared' is correct.",
+    "distractor_note": "Singular verbs clash with 'their' and the separate opinions.",
+    "strategy": "Match a plural verb with members acting separately."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l08-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which sentence does NOT contain a collective noun?",
+   "options": [
+    "The team celebrated with their coach after the final match.",
+    "Our class visited the science museum today.",
+    "A crowd gathered near the school gate.",
+    "The captain lifted the heavy trophy yesterday."
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Team is a collective noun.",
+    "Class is a collective noun.",
+    "Crowd is a collective noun.",
+    "Yes: captain and trophy name an individual and a thing."
+   ],
+   "explanation": {
+    "answer": "The captain lifted the heavy trophy yesterday.",
+    "evidence_or_rule": "'Captain' and 'trophy' name an individual and a thing; no word names a group.",
+    "distractor_note": "'Team', 'class', and 'crowd' are collective nouns in the other sentences.",
+    "strategy": "Search each sentence for a group word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l08-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The boys crossed the river. Which revision adds a collective noun?",
+   "options": [
+    "The group of boys crossed the river together.",
+    "The boys crossed the wide river yesterday.",
+    "Yesterday the boys crossed the river quickly.",
+    "The boys crossed the river near the bridge."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: group gives one name to the boys together.",
+    "This adds an adjective, not a collective noun.",
+    "This adds an adverb, not a collective noun.",
+    "This adds a prepositional phrase, not a collective noun."
+   ],
+   "explanation": {
+    "answer": "The group of boys crossed the river together.",
+    "evidence_or_rule": "'Group' gives a single name to the boys as a group, so it is a collective noun.",
+    "distractor_note": "The other revisions add describing words, time, or place, but no group word.",
+    "strategy": "Look for one word naming the whole group."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l08-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Justice matters in every court. Which word is an abstract noun?",
+   "options": [
+    "matters",
+    "Justice",
+    "every",
+    "courthouse"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Matters is a verb.",
+    "Yes: justice names an idea.",
+    "Every is a determiner.",
+    "Courthouse is a place you can see."
+   ],
+   "explanation": {
+    "answer": "Justice",
+    "evidence_or_rule": "Abstract nouns name ideas. 'Justice' names an idea you cannot recognize with your senses.",
+    "distractor_note": "'Courthouse' names a concrete building, 'matters' is the action, and 'every' tells how many.",
+    "strategy": "Ask whether the noun names an idea."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l08-021",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "A pack of wolves crossed the road. Which word is the collective noun?",
+   "options": [
+    "pack",
+    "wolves",
+    "crossed",
+    "road"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: pack names the whole group.",
+    "Wolves names the animals, not the group as one thing.",
+    "Crossed is the verb.",
+    "Road names a place."
+   ],
+   "explanation": {
+    "answer": "pack",
+    "evidence_or_rule": "Pack is one word that names the whole group of wolves, so it is a collective noun.",
+    "distractor_note": "\"wolves\": Wolves names the animals, not the group as one thing. \"crossed\": Crossed is the verb. \"road\": Road names a place.",
+    "strategy": "Find the single word that names a group."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l08-022",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The soldiers showed great bravery in the storm. Which word is an abstract noun?",
+   "options": [
+    "soldiers",
+    "bravery",
+    "storm",
+    "showed"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Soldiers are people you can see.",
+    "Yes: bravery is a quality, not something you can see or touch.",
+    "A storm can be seen and heard.",
+    "Showed is the verb."
+   ],
+   "explanation": {
+    "answer": "bravery",
+    "evidence_or_rule": "Bravery is a quality you cannot see or touch, so it is an abstract noun.",
+    "distractor_note": "\"soldiers\": Soldiers are people you can see. \"storm\": A storm can be seen and heard. \"showed\": Showed is the verb.",
+    "strategy": "Ask whether you can recognize it with your senses."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l08-023",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Three of these words are concrete nouns. Which one is abstract?",
+   "options": [
+    "thunderstorm",
+    "bread",
+    "courage",
+    "bridge"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "You can see and hear a thunderstorm.",
+    "You can see, touch and taste bread.",
+    "Yes: courage is a quality, not a thing.",
+    "You can see and touch a bridge."
+   ],
+   "explanation": {
+    "answer": "courage",
+    "evidence_or_rule": "Courage is a quality, so you cannot recognize it with your senses. A thunderstorm, bread and a bridge can all be seen, heard, touched or tasted.",
+    "distractor_note": "\"thunderstorm\": You can see and hear a thunderstorm. \"bread\": You can see, touch and taste bread. \"bridge\": You can see and touch a bridge.",
+    "strategy": "Ask which word names a feeling or quality rather than a thing."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l08-024",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence uses a collective noun as one unit with the correct verb?",
+   "options": [
+    "The class have finished their projects today.",
+    "The class were finished their project.",
+    "The class finishing its project today.",
+    "The class has finished its project."
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Have and their treat the class as separate members, so they do not match the unit meaning.",
+    "Were finished is not a correct verb form here.",
+    "Finishing is not a main verb, so the sentence has no predicate.",
+    "Yes: has and its treat the class as one unit."
+   ],
+   "explanation": {
+    "answer": "The class has finished its project.",
+    "evidence_or_rule": "When the group acts as one unit, the collective noun is singular and takes a singular verb and pronoun: the class has finished its project.",
+    "distractor_note": "\"The class have finished their projects today.\": Have and their treat the class as separate members, so they do not match the unit meaning. \"The class were finished their project.\": Were finished is not a correct verb form here. \"The class finishing its project today.\": Finishing is not a main verb, so the sentence has no predicate.",
+    "strategy": "Check that the verb and the pronoun match the group acting as one."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l08-025",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Her honesty impressed the whole committee. Which word is an abstract noun?",
+   "options": [
+    "honesty",
+    "committee",
+    "impressed",
+    "whole"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: honesty is a quality you cannot see or touch.",
+    "Committee is a collective noun naming a group.",
+    "Impressed is the verb.",
+    "Whole is an adjective describing the committee."
+   ],
+   "explanation": {
+    "answer": "honesty",
+    "evidence_or_rule": "Honesty is a quality, so it is an abstract noun. Committee is a collective noun naming a group of people.",
+    "distractor_note": "\"committee\": Committee is a collective noun naming a group. \"impressed\": Impressed is the verb. \"whole\": Whole is an adjective describing the committee.",
+    "strategy": "Ask which word names a quality rather than a group or an action."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l08-026",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The players were happy. Which revision uses a collective noun for the players?",
+   "options": [
+    "The happy players were very pleased.",
+    "The team was happy.",
+    "Each player was happy after the match.",
+    "The players and the coach were happy."
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Players is still a plural noun, not a collective one.",
+    "Yes: team names the whole group.",
+    "Each player points to the members one by one.",
+    "This adds a second person instead of naming the group."
+   ],
+   "explanation": {
+    "answer": "The team was happy.",
+    "evidence_or_rule": "Team is one word that names the whole group of players, so it is a collective noun.",
+    "distractor_note": "\"The happy players were very pleased.\": Players is still a plural noun, not a collective one. \"Each player was happy after the match.\": Each player points to the members one by one. \"The players and the coach were happy.\": This adds a second person instead of naming the group.",
+    "strategy": "Look for a single word that names the group."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l08-027",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "A large audience enjoyed the performance. Which word is the collective noun?",
+   "options": [
+    "performance",
+    "enjoyed",
+    "audience",
+    "large"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Performance names the show they watched.",
+    "Enjoyed is the verb.",
+    "Yes: audience names the whole group of people.",
+    "Large is an adjective."
+   ],
+   "explanation": {
+    "answer": "audience",
+    "evidence_or_rule": "Audience is one word that names the whole group of people watching, so it is a collective noun.",
+    "distractor_note": "\"performance\": Performance names the show they watched. \"enjoyed\": Enjoyed is the verb. \"large\": Large is an adjective.",
+    "strategy": "Find the word that names a group of people as one."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l08-028",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence uses a collective noun with a plural verb because the members act separately?",
+   "options": [
+    "The jury is still arguing about it.",
+    "The jury has argued about the case.",
+    "The jury was arguing about the case.",
+    "The jury are still arguing."
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Is treats the jury as one unit.",
+    "Has argued treats the jury as one unit.",
+    "Was arguing treats the jury as one unit.",
+    "Yes: are arguing shows the members disagreeing with each other."
+   ],
+   "explanation": {
+    "answer": "The jury are still arguing.",
+    "evidence_or_rule": "When the members of a group act as separate individuals, the collective noun can take a plural verb: the jury are arguing.",
+    "distractor_note": "\"The jury is still arguing about it.\": Is treats the jury as one unit. \"The jury has argued about the case.\": Has argued treats the jury as one unit. \"The jury was arguing about the case.\": Was arguing treats the jury as one unit.",
+    "strategy": "Look for the choice whose verb shows the members acting as separate people."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l08-029",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The salty soup tasted good. Which word is a concrete noun naming something you can taste?",
+   "options": [
+    "soup",
+    "salty",
+    "tasted",
+    "good"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: you can taste the soup.",
+    "Salty describes the taste; it is an adjective.",
+    "Tasted is the verb.",
+    "Good is an adjective."
+   ],
+   "explanation": {
+    "answer": "soup",
+    "evidence_or_rule": "Soup is something you can taste, so it is a concrete noun.",
+    "distractor_note": "\"salty\": Salty describes the taste; it is an adjective. \"tasted\": Tasted is the verb. \"good\": Good is an adjective.",
+    "strategy": "Ask which word names a thing your senses can recognize."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l08-030",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "He felt proud. Which revision names the abstract noun for that feeling?",
+   "options": [
+    "He was a proud student in our class.",
+    "He felt very proud of his work today.",
+    "His pride was clear to everyone.",
+    "Everyone saw that he was proud."
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Proud is an adjective describing the student.",
+    "Proud is still an adjective describing how he felt.",
+    "Yes: pride is the noun that names the feeling.",
+    "Proud is still an adjective in this sentence."
+   ],
+   "explanation": {
+    "answer": "His pride was clear to everyone.",
+    "evidence_or_rule": "Pride is the abstract noun that names the feeling of being proud.",
+    "distractor_note": "\"He was a proud student in our class.\": Proud is an adjective describing the student. \"He felt very proud of his work today.\": Proud is still an adjective describing how he felt. \"Everyone saw that he was proud.\": Proud is still an adjective in this sentence.",
+    "strategy": "Look for the noun form of the feeling, not the adjective."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}
