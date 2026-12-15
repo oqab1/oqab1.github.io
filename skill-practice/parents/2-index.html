@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For parents | Oqab Skill Practice</title>
+<meta name="description" content="A parent summary: what your child practiced, one strength, one target and one thing to do at home.">
+<meta name="author" content="Mr. Ahmed Oqab">
+<link rel="canonical" href="https://oqab1.github.io/skill-practice/parents/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/map-training/assets/map.css">
+<link rel="stylesheet" href="/skill-practice/assets/sp.css">
+<link rel="stylesheet" href="/shared/nav.css">
+<!-- oq:icons - one shared brand icon set for every section -->
+<link rel="icon" href="/assets/logo/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/logo/favicon-16.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/logo/favicon-48.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/logo/apple-touch-icon-180.png?v=2">
+<link rel="manifest" href="/assets/logo/site.webmanifest">
+<!-- /oq:icons -->
+</head>
+<body class="map-page">
+<header class="mt-top">
+  <a class="mt-home" href="/">&larr; Home</a>
+  <div class="mt-name">Skill Practice</div>
+  <div class="mt-scale"><button id="fminus" type="button" aria-label="Smaller text">A&minus;</button><button id="fplus" type="button" aria-label="Larger text">A+</button></div>
+</header>
+<nav class="mt-sub" aria-label="Skill Practice sections">
+  <a href="/skill-practice/" >Start</a>
+  <a href="/skill-practice/map/" >Skill Map</a>
+  <a href="/skill-practice/progress/" >My Progress</a>
+  <a href="/skill-practice/parents/" >For Parents</a>
+  <a class="what" href="/map-training/">MAP Training</a>
+</nav>
+
+
+<main class="mt-wrap">
+  <section class="card">
+    <h2>Parent report</h2>
+    <p>A summary of what your child has practiced in Skill Practice and MAP Training, saved on this device.</p>
+    <div id="summary"></div>
+    <h2 style="margin-top:1rem" id="troubleHead">Skills to review together</h2>
+    <div id="trouble"></div>
+    <h2 style="margin-top:1rem">One thing to do at home</h2>
+    <p>Ask your child to explain one skill from the list: what is the rule, and what is the evidence in the text? Ten minutes is enough.</p>
+    <p class="small">To print: use your browser's print button. <button type="button" class="ghost" onclick="window.print()">Print</button></p>
+  </section>
+</main>
+
+
+<div class="oq-disc-wrap" style="max-width:760px;margin:0 auto;padding:0 16px 8px"><p class="disc">Original practice. Not affiliated with, sponsored, or endorsed by NWEA/HMH or IXL. All lessons and questions are original.</p></div>
+
+<script src="/map-training/assets/map-engine.js"></script>
+<script src="/map-training/assets/map-ui.js"></script>
+<script src="/skill-practice/assets/sp-engine.js"></script>
+
+
+<script>
+(function(){
+  var p=SP.store();
+  SP.load().then(function(){
+    var d=p.diag||p.diagnostic; /* MAP writes the report to profile.diag */
+    var started=SP.data.skills.filter(function(s){var st=p.micro&&p.micro[s.id];return st&&st.attempts;});
+    var byMeterDesc=function(a,b){return (p.micro[b.id].meter||0)-(p.micro[a.id].meter||0);};
+    var byMeterAsc=function(a,b){return (p.micro[a.id].meter||0)-(p.micro[b.id].meter||0);};
+    /* a strength needs at least one correct answer: a skill with only misses is never a strength */
+    /* one skill only: show it once, in the review, and point at the next step instead of a strength */
+    var solo=started.length===1;
+    var best=solo?null:started.filter(function(s){return (p.micro[s.id].correct||0)>0;}).sort(byMeterDesc)[0];
+    /* the target and the review list never repeat the strength while other skills have data */
+    var others=started.filter(function(s){return !best||s.id!==best.id;});
+    var weak=(solo||!others.length)?null:others.slice().sort(byMeterAsc)[0];
+    document.getElementById('summary').innerHTML=
+      '<div class="stat"><span>MAP Training</span><b>'+(SP.diagLine(d)||(d?'Diagnostic in progress':'Diagnostic not taken yet'))+'</b></div>'+
+      '<div class="stat"><span>Skills started</span><b>'+started.length+' of 48</b></div>'+
+      (solo?'<p class="keepgoing"><b>Keep going:</b> finish a second skill to see strengths and targets.</p>':(best?'<div class="stat"><span>One strength</span><b>'+best.name+'</b></div>':''))+
+      (weak?'<div class="stat"><span>One target</span><b>'+weak.name+'</b></div>':'');
+    var review=(others.length?others:started).slice().sort(byMeterAsc).slice(0,3);
+    var words=['no skills','One skill','Two skills','Three skills'];
+    document.getElementById('troubleHead').textContent=(review.length?words[review.length]:'Skills')+' to review together';
+    document.getElementById('trouble').innerHTML=review.map(function(s){
+      var st=p.micro[s.id];return '<div class="stat"><span>'+s.name+'</span><b>'+st.meter+'/100 · '+SP.nAnswers(st.attempts)+'</b></div>';}).join('')||'<p>No practice yet.</p>';
+  });
+})();
+</script>
+<div data-oqfooter></div>
+<script src="/shared/footer.js"></script>
+<script src="/shared/firebase-config.js"></script>
+<script src="/shared/teacher.js"></script>
+<script src="/shared/nav.js"></script>
