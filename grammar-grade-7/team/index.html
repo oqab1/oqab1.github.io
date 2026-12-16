@@ -220,6 +220,7 @@ body.play #teamrow .team .tn{font-size:clamp(.95rem,1.5vw,1.3rem);font-weight:80
 body.play #teamrow .team .sc{font-size:clamp(1.5rem,3vw,2.3rem);font-weight:800;line-height:1.05}
 body.play .turn{order:-1}
 body:has(#teamrow){padding-bottom:0}
+body.play:has(#teamrow){padding-bottom:7.5rem}
 
 body.play .oqfoot,body.play [data-oqfooter]{display:none}
 </style>
@@ -257,7 +258,7 @@ body.play .oqfoot,body.play [data-oqfooter]{display:none}
 @media (min-width:900px){
  body.play .wrap{display:flex;flex-direction:column}
  body.play .topbar{order:-3}
- body.play #teamrow{order:-2;position:static;margin:.45rem 0 .1rem;padding:.25rem .45rem;max-height:none}
+ body.play #teamrow{order:-3;position:sticky;top:0;margin:.45rem 0 .1rem;padding:.25rem .45rem;max-height:none}
  body.play .turn{order:-1}
  body:has(#teamrow){padding-bottom:0}
  body.play #teamrow .team .sc{font-size:1.6rem}
