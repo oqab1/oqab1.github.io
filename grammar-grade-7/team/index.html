@@ -205,6 +205,24 @@ html.dark #nav-more-panel .tool{background:#1b1d2a;color:#eee;border-color:#3a41
 .sp-hint{color:#a63512;font-weight:700;margin:0 0 .5rem}
 .sp-earn{font-size:1.7rem;font-weight:800;text-align:center;color:#0b2545;background:#ffe9a8;border-radius:.7rem;padding:.8rem 1rem;margin:0 0 .9rem;line-height:1.2}
 html.dark .sp-earn{background:#4a3c12;color:#ffe9a8}
+<style id="oq-pinned-bar">
+/* Pinned score bar during play: the team row sticks to the top of the screen
+   for the whole game, the site header and the play sub-bar scroll away, and the
+   row keeps a fixed compact height so names and scores stay readable across a room. */
+body.play .oqhead{position:static}
+body.play .topbar{position:static}
+body.play .wrap{display:flex;flex-direction:column}
+body.play #teamrow{order:-3;position:sticky;top:0;z-index:80;margin:0 0 .35rem;padding:.25rem .45rem;max-height:none;
+  background:rgba(40,40,40,.98);border-bottom:1px solid rgba(255,255,255,.18);box-shadow:0 4px 12px rgba(0,0,0,.28);
+  display:flex;flex-wrap:nowrap;gap:.4rem;align-items:stretch;overflow:hidden}
+body.play #teamrow .team{flex:1 1 0;min-width:0;padding:.12rem .35rem;border-width:4px;display:flex;flex-direction:column;justify-content:center}
+body.play #teamrow .team .tn{font-size:clamp(.95rem,1.5vw,1.3rem);font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.play #teamrow .team .sc{font-size:clamp(1.5rem,3vw,2.3rem);font-weight:800;line-height:1.05}
+body.play .turn{order:-1}
+body:has(#teamrow){padding-bottom:0}
+
+body.play .oqfoot,body.play [data-oqfooter]{display:none}
+</style>
 </style>
 <style id="oq-photo-css">
 .oq-avatar{border-radius:50%;object-fit:cover;display:inline-block;vertical-align:middle;border:2px solid rgba(255,255,255,.55);background:#fff}
@@ -914,6 +932,17 @@ document.addEventListener('keydown',e=>{
 function applyDark(){document.documentElement.classList.toggle('dark',!!settings.dark)}
 function applyScale(){document.documentElement.style.setProperty('--scale',settings.scale)}
 applyScale();applyDark();render();
+
+/* A new question must never start hidden under the pinned score bar. */
+var _oqRender = render;
+render = function () {
+  _oqRender.apply(null, arguments);
+  try {
+    if (!document.body.classList.contains('play')) return;
+    var row = document.getElementById('teamrow'), card = document.querySelector('.qcard');
+    if (row && card && card.getBoundingClientRect().top < row.getBoundingClientRect().bottom - 2) window.scrollTo(0, 0);
+  } catch (e) {}
+};
 </script>
 
 <script>
