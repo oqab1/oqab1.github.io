@@ -3,7 +3,7 @@
    One footer only: no per-section visit counter. The single site-wide total
    lives in the home hero. */
 (function () {
-  var VERSION = 'v1.11 - 13 Dec 2026';
+  var VERSION = 'v1.12 - 16 Dec 2026';
   var WA = 'https://wa.me/966599840950';
   var LINKS = [
     { label: 'About', href: '/about/' },
