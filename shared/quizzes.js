@@ -114,6 +114,22 @@
     });
   }
 
+  /* One definition of "teacher" for the whole site. /shared/teacher.js (the
+     console) accepts the custom claim, or an active teachers/{uid} document.
+     This is the same two checks, so the review page and the console can never
+     disagree about who a teacher is. */
+  function teacherCheck(a, u) {
+    var claimed = (u && u.getIdTokenResult) ? u.getIdTokenResult().then(function (tok) {
+      return !!(tok && tok.claims && tok.claims.teacher === true);
+    }).catch(function () { return false; }) : Promise.resolve(false);
+    return claimed.then(function (isClaimed) {
+      if (isClaimed) return true;
+      return a.dbMod.getDoc(a.dbMod.doc(a.db, 'teachers', u.uid)).then(function (snap) {
+        return !!(snap.exists() && snap.data() && snap.data().active === true);
+      }).catch(function () { return false; });
+    });
+  }
+
   function readQuizzes() {
     return load().then(function (a) {
       var q = a.dbMod.query(a.dbMod.collection(a.db, 'quizzes'), a.dbMod.orderBy('approvedAt', 'desc'), a.dbMod.limit(200));
@@ -138,7 +154,7 @@
 
   function refresh() {
     var jobs = [quiet(readQuizzes())];
-    if (cache.user && cache.user.role === 'teacher') jobs.push(quiet(readSubs()));
+    if (cache.user && (cache.user.teacher === true || cache.user.role === 'teacher')) jobs.push(quiet(readSubs()));
     return Promise.all(jobs);
   }
 
@@ -157,7 +173,11 @@
             code: d.code || '',
             classId: d.classId || ''
           };
-        }).catch(function () { cache.user = { uid: u.uid, role: 'student', displayName: '', code: '', classId: '' }; });
+        }).catch(function () { cache.user = { uid: u.uid, role: 'student', displayName: '', code: '', classId: '' }; })
+          .then(function () { return teacherCheck(a, u); })
+          .then(function (isT) {
+            if (cache.user) { cache.user.teacher = isT; cache.user.role = isT ? 'teacher' : 'student'; }
+          });
       });
     })
     .then(function () { return refresh(); })
@@ -186,7 +206,7 @@
     ready: ready,
     error: function () { return cache.error; },
     user: function () { return cache.user; },
-    isTeacher: function () { return !!(cache.user && cache.user.role === 'teacher'); },
+    isTeacher: function () { return !!(cache.user && (cache.user.teacher === true || cache.user.role === 'teacher')); },
     approved: function () { return cache.quizzes.slice(); },
     submissions: function () { return cache.subs.slice(); },
     pending: function () { return cache.subs.filter(function (s) { return s.status === 'pending'; }); },
@@ -200,7 +220,10 @@
           return a.dbMod.getDoc(a.dbMod.doc(a.db, 'users', u.uid)).then(function (snap) {
             var d = snap.exists() ? snap.data() : {};
             cache.user = { uid: u.uid, role: d.role === 'teacher' ? 'teacher' : 'student', displayName: d.displayName || '', code: d.code || '', classId: d.classId || '' };
-            return cache.user;
+            return teacherCheck(a, u).then(function (isT) {
+              cache.user.teacher = isT; cache.user.role = isT ? 'teacher' : 'student';
+              return cache.user;
+            });
           });
         });
       });
