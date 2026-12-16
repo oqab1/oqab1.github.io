@@ -363,6 +363,8 @@ function sha256hex(msg){
 
 try{const sv=store.get('oqg.grammar.seedv',null);if(sv!==SEEDV){const byId={};SEED.forEach(sg=>byId[sg.id]=sg);games=games.map(g=>byId[g.id]?JSON.parse(JSON.stringify(byId[g.id])):g);const have=new Set(games.map(g=>g.id));SEED.forEach(sg=>{if(!have.has(sg.id))games.push(JSON.parse(JSON.stringify(sg)))});store.set('oqg.grammar.seedv',SEEDV);store.set('oqg.grammar.games.v1',games)}}catch(e){}
 let session=store.get('oqg.grammar.session.v1',null);
+/* a session only belongs to a quiz this page actually has */
+if(session&&!(Array.isArray(games)&&games.some(function(g){return g&&g.id===session.gid})))session=null;
 if(session&&session.special){const okSp={steal:1,swap:1,freeze:1,double:1,fifty:1};for(const k in session.special){if(!okSp[session.special[k]])delete session.special[k]}}
 let S={screen:'home'};   // UI state (not persisted)
 let unlocked=false;      // editing and deleting are locked on every visit; the lock button asks for the code and compares its hash to LOCK_HASH
@@ -396,6 +398,20 @@ const saveSession=()=>session?store.set('oqg.grammar.session.v1',session):store.
 const gameById=id=>games.find(g=>g.id===id);
 const uid=()=>'g'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* a replay gets a new answer-option order: the correct answer and its reasons move with the choice, never separately */
+function shuffleOpts(g){
+  if(!g||!Array.isArray(g.qs))return;
+  g.qs.forEach(function(q){
+    if(!q||!Array.isArray(q.c)||q.c.length<2)return;
+    var idx=q.c.map(function(_,i){return i});
+    for(var i=idx.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=idx[i];idx[i]=idx[j];idx[j]=t}
+    var c=[],e=Array.isArray(q.e)?[]:null;
+    idx.forEach(function(k){c.push(q.c[k]);if(e)e.push(q.e[k]===undefined?'':q.e[k])});
+    var old=q.a;
+    q.c=c;if(e)q.e=e;
+    q.a=idx.indexOf(old);
+  });
+}
 
 /* sound */
 let ac=null;
@@ -495,6 +511,7 @@ function renderSetup(){
 }
 function startGame(){
   const g=gameById(S.gid);const n=settings.n;
+  shuffleOpts(g);
   const teams=Array.from({length:n},(_,i)=>({name:(settings.names[i]||'').trim()||'Team '+String.fromCharCode(65+i),score:0}));
   const special={},challenge={};
   const order0=shuffle(g.qs.map((_,i)=>i));
