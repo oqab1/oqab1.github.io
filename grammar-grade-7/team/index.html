@@ -221,6 +221,9 @@ body.play #teamrow .team .sc{font-size:clamp(1.5rem,3vw,2.3rem);font-weight:800;
 body.play .turn{order:-1}
 body:has(#teamrow){padding-bottom:0}
 body.play:has(#teamrow){padding-bottom:7.5rem}
+/* one counter and one End button at desktop: the pinned row carries them */
+@media (min-width:900px){body.play .topbar [data-testid="progress"]{display:none}body.play .topbar .endbtn{display:none}}
+
 /* compact end-session button inside the pinned row (desktop only) */
 body.play #teamrow .oqend{display:flex;align-items:center;gap:.45rem;flex:0 0 auto;margin-left:.35rem}
 body.play #teamrow .oqprog{font-size:.82rem;font-weight:800;color:#dbe4ef;letter-spacing:.02em}
