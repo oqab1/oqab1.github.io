@@ -97,7 +97,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);
         return '<article class="card">' +
           '<h2>' + esc(q.title) + '</h2>' +
           '<div class="tags"><span class="tag">' + esc(q.subject) + '</span><span class="tag grade">Grade ' + esc(q.grade) + '</span><span class="tag">' + q.count + ' questions</span></div>' +
-          '<div class="by">by ' + esc(q.displayName) + '</div>' +
+          '<div class="by">' + esc(q.subject) + ' · Grade ' + esc(q.grade) + '</div>' +
           '<div class="acts">' +
             '<a class="btn small" href="/quizzes/play/?id=' + encodeURIComponent(q.id) + '&mode=solo">Play solo</a>' +
             '<a class="btn small ghost" href="/quizzes/play/?id=' + encodeURIComponent(q.id) + '&mode=team">Team game</a>' +
