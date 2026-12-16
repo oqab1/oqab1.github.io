@@ -192,6 +192,19 @@
     pending: function () { return cache.subs.filter(function (s) { return s.status === 'pending'; }); },
     get: function (id) { return cache.quizzes.filter(function (q) { return q.id === id; })[0] || null; },
     refresh: refresh,
+    /* after a sign-in on another page element, re-read who is signed in */
+    refreshUser: function () {
+      return load().then(currentUser).then(function (u) {
+        if (!u) { cache.user = null; return null; }
+        return load().then(function (a) {
+          return a.dbMod.getDoc(a.dbMod.doc(a.db, 'users', u.uid)).then(function (snap) {
+            var d = snap.exists() ? snap.data() : {};
+            cache.user = { uid: u.uid, role: d.role === 'teacher' ? 'teacher' : 'student', displayName: d.displayName || '', code: d.code || '', classId: d.classId || '' };
+            return cache.user;
+          });
+        });
+      });
+    },
 
     submit: function (sub) {
       if (!cache.user) return Promise.reject(fail('auth', 'Sign in with your student code first, then send the quiz.'));
