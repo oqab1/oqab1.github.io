@@ -224,11 +224,10 @@
         var quizRef = dbMod.doc(dbMod.collection(db, 'quizzes'));
         var quiz = {
           sourceId: s.id,
-          uid: s.uid || '',
+          /* no uid, no name, no class: a quiz may be public, a student may not */
           title: s.title,
           subject: s.subject,
           grade: String(s.grade),
-          displayName: s.displayName,
           count: s.count,
           questions: (s.questions && s.questions.length ? s.questions : parse(s.text).questions),
           approvedAt: approvedAt
