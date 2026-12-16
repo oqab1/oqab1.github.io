@@ -121,9 +121,10 @@ td.code{font-weight:700}
     <section class="card" id="tab-results" hidden>
       <h2>Progress by student</h2>
       <p class="muted">Read from each student's saved progress, the same data their own device shows. Only students in your classes appear here.</p>
+      <p class="muted">MAP and Skill Practice share one progress record, so they are shown as one column.</p>
       <div class="row" style="margin:0 0 12px"><button class="btn" id="rreload">Refresh results</button></div>
       <p class="muted" id="rmsg"></p>
-      <div style="overflow-x:auto"><table id="rtable"><thead><tr><th>Student</th><th>MAP</th><th>Skill Practice</th><th>Grammar</th><th>Vocabulary</th><th>Diagnostic</th><th>Last activity</th></tr></thead><tbody></tbody></table></div>
+      <div style="overflow-x:auto"><table id="rtable"><thead><tr><th>Student</th><th>MAP / Skill Practice</th><th>Grammar</th><th>Vocabulary</th><th>Diagnostic</th><th>Last activity</th></tr></thead><tbody></tbody></table></div>
     </section>
 
     <section class="card" id="tab-site" hidden>
@@ -461,8 +462,7 @@ td.code{font-weight:700}
       }
       return '<tr>' +
         '<td data-l="Student"><b>' + esc(r.st.code || '—') + '</b> <span class="muted">' + esc(r.st.name || '') + '</span></td>' +
-        cell('map').replace('<td>', '<td data-l="MAP">') +
-        cell('map').replace('<td>', '<td data-l="Skill Practice">') +
+        cell('map').replace('<td>', '<td data-l="MAP / Skill Practice">') +
         cell('grammar').replace('<td>', '<td data-l="Grammar">') +
         cell('vocabulary').replace('<td>', '<td data-l="Vocabulary">') +
         cell('diagnostic').replace('<td>', '<td data-l="Diagnostic">') +
