@@ -70,7 +70,17 @@
     'punctuation': 'mechanics-punctuation', 'spelling': 'mechanics-spelling',
     'vocabulary': 'vocab-context', 'writing-organisation': 'writing-organization'
   };
-  MAP.normSkill = function (id) { return MAP.SKILL_ALIASES[id] || id; };
+  /* The short codes (R1-R6, L1-L6) are printed on the progress page and in the
+     reports, so a student can arrive with ?skill=R1 in the address. They have to
+     resolve to the same skill as the long id, in any case. */
+  MAP.SKILLS.forEach(function (s) {
+    if (s.short) MAP.SKILL_ALIASES[String(s.short).toLowerCase()] = s.id;
+    MAP.SKILL_ALIASES[String(s.id).toLowerCase()] = s.id;
+  });
+  MAP.normSkill = function (id) {
+    var k = String(id == null ? '' : id).trim();
+    return MAP.SKILL_ALIASES[k.toLowerCase()] || MAP.SKILL_ALIASES[k] || k;
+  };
   MAP.skill = function (id) { id = MAP.normSkill(id); for (var i = 0; i < MAP.SKILLS.length; i++) if (MAP.SKILLS[i].id === id) return MAP.SKILLS[i]; return null; };
   MAP.skillsOf = function (subject) { return MAP.SKILLS.filter(function (s) { return !subject || s.subject === subject; }); };
   MAP.bandIndex = function (id) {
@@ -851,6 +861,8 @@
       var mode = opts.mode || 'mixed';
       var subject = opts.subject || null;
       var skill = opts.skill ? MAP.normSkill(opts.skill) : null;
+      /* an address we do not recognise must give a mixed session, not a crash */
+      if (skill && !MAP.skill(skill)) skill = null;
       var count = opts.count || (skill ? MAP.LENGTH.trainSkill : MAP.LENGTH.train);
       if (mode === 'probe') count = MAP.LENGTH.probe;
       if (mode === 'review') count = MAP.LENGTH.review;

@@ -345,7 +345,7 @@
       var mode = q.get('mode') || 'mixed';
       var skill = q.get('skill') || null;
       var section = q.get('section') || null;
-      if (section) {
+      if (section && MAP.section(section)) {
         var sec = MAP.section(section);
         /* Build at the section's own level. At the default level every item came
            back band A, so the band filter left Intermediate with one question and
