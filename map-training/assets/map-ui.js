@@ -337,17 +337,25 @@
     var el = $('#app'), p = MAP.profile.load();
     var q = new URLSearchParams(location.search);
     var sess = sload();
-    if (!sess || sess.done || sess.mode === 'mock') {
+    /* The session carries the request that built it. Without this a student who
+       moved from one skill to another kept the first skill's questions, and the
+       same for the sections. */
+    var want = [q.get('mode') || 'mixed', q.get('skill') || '', q.get('section') || '', q.get('step') || ''].join('|');
+    if (!sess || sess.done || sess.mode === 'mock' || sess.req !== want) {
       var mode = q.get('mode') || 'mixed';
       var skill = q.get('skill') || null;
       var section = q.get('section') || null;
       if (section) {
         var sec = MAP.section(section);
-        sess = MAP.train.build(p, { mode: 'mixed', subject: null, count: 12 });
+        /* Build at the section's own level. At the default level every item came
+           back band A, so the band filter left Intermediate with one question and
+           Advanced with none at all. */
+        sess = MAP.train.build(p, { mode: 'mixed', subject: null, count: 12, E: sec.start });
         sess.items = sess.items.filter(function (x) { return sec.bands.indexOf(x.item.band) >= 0; });
       } else {
         sess = MAP.train.build(p, { mode: mode, skill: skill });
       }
+      sess.req = want;
       sess.i = 0; sess.answers = []; sess.done = false; sess.at = MAP.now();
       /* the plan links carry ?step=N; without it the step count was never credited */
       sess.stepN = +(q.get('step') || 0) || null;
@@ -431,8 +439,11 @@
       sess.done = true; ssave(sess, 'mock'); return;
     }
     var item = sess.items[sess.i].item;
+    /* a reading question in the mock test needs its passage, the same way the
+       training session shows it */
+    var mpas = MAP.bank.passage(item.passage_id);
     el.innerHTML = '<section class="card mock"><div class="qbar"><span class="tag">Question ' + (sess.i + 1) + ' of 40</span></div>' + MAP.ui.bar(sess.i, 40) +
-      '<p class="stem">' + esc(item.stem) + '</p>' + MAP.ui.options(item, {}) + '<div class="row"><button class="btn" id="next" disabled>Next</button></div></section>';
+      (mpas ? MAP.ui.passageBox(mpas) : '') + '<p class="stem">' + esc(item.stem) + '</p>' + MAP.ui.options(item, {}) + '<div class="row"><button class="btn" id="next" disabled>Next</button></div></section>';
     var chosen = null, t0 = Date.now();
     Array.prototype.forEach.call(el.querySelectorAll('.opt'), function (b) {
       b.addEventListener('click', function () {

@@ -855,8 +855,8 @@
       if (mode === 'probe') count = MAP.LENGTH.probe;
       if (mode === 'review') count = MAP.LENGTH.review;
       var rep = profile.diag || {};
-      var E = skill ? (MAP.skillState(profile, skill).E || (MAP.skill(skill).subject === 'reading' ? rep.reading && rep.reading.level : rep.language && rep.language.level) || 140)
-        : (subject === 'reading' ? (rep.reading && rep.reading.level) : subject === 'language' ? (rep.language && rep.language.level) : null) || rep.overall || 140;
+      var E = opts.E || (skill ? (MAP.skillState(profile, skill).E || (MAP.skill(skill).subject === 'reading' ? rep.reading && rep.reading.level : rep.language && rep.language.level) || 140)
+        : (subject === 'reading' ? (rep.reading && rep.reading.level) : subject === 'language' ? (rep.language && rep.language.level) : null) || rep.overall || 140);
       var pool = MAP.bank.tagged(skill ? MAP.skill(skill).subject : subject);
       var used = {}, out = [];
       var roles = [];
