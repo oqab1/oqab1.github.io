@@ -4,7 +4,7 @@
   var NAV_ITEMS = [
     { label: 'Home', href: '/' },
     { label: 'Practice', href: '/oqab-games/' },
-    { label: 'Vocabulary', href: '/english-vocabulary/' },
+    { label: 'Vocabulary', href: '/oqab-games/#vocab-teams' },
     { label: 'MAP', href: '/map-training/' },
     { label: 'Skill Practice', href: '/skill-practice/' },
     { label: 'Grammar', href: '/grammar-grade-7/' },
