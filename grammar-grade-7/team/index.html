@@ -621,7 +621,7 @@ function returnPowerUp(from,kind){
 function resolveQ(ok){
   const g=gameById(session.gid);const q=g.qs[cur.i];const sp=session.special[cur.i];const base=q.p||15;
   const t=session.teams;
-  session.used[cur.i]=ok?'ok':'no';
+  session.used[cur.i]=ok?'ok':'no';session.pendingTurn=cur.i;
   if(!ok){
     sNo();
     const tt=t[session.turn];if(!cur.paid){addScore(tt,-qWrong());cur.paid=1;}
@@ -639,6 +639,10 @@ function resolveQ(ok){
   finishTurn(false,msg);
 }
 function finishTurn(bonus,msg){
+  delete session.pendingTurn;
+  session.rebound=null;
+  clearTimeout(reboundT);reboundT=null;
+  disarmSp();disarmDbl();
   const t=session.teams;const g=gameById(session.gid);
   if(session.frozen&&session.frozen[session.turn])delete session.frozen[session.turn];
   if(!bonus){
@@ -864,14 +868,20 @@ document.addEventListener('click',e=>{
     case 'lockdone':S.lockDlg=false;render();break;
     case 'lockcancel':S.lockDlg=false;render();break;
     case 'lockok':{const inp=document.getElementById('lockcode');const v=inp?inp.value.trim():'';if(v&&sha256hex(LOCK_SALT+':'+v)===LOCK_HASH){unlocked=true;S.lockDlg=true;render();toast('Unlocked — editing is on')}else{toast('Wrong code');if(inp){inp.value='';inp.focus()}}break}
-    case 'resume':S={screen:'play'};cur=null;render();window.scrollTo(0,0);
-      /* Resume at the first question that was not answered yet. Reopening the one
-         that was already scored is what produced the -15 twice. */
-      if(session.mode==='quick'){
-        while(session.pos<session.order.length&&session.used&&session.used[session.order[session.pos]])session.pos++;
-        if(session.pos<session.order.length)openQ(session.order[session.pos]);
+    case 'resume':{
+      S={screen:'play'};cur=null;window.scrollTo(0,0);
+      const quick=session.mode==='quick';
+      /* A question already scored must hand the turn on, not reopen for the same team. */
+      const i=quick?session.order[session.pos]:session.pendingTurn;
+      if(quick&&session.pos>=session.order.length){endGame();break}
+      if(i!=null&&session.used&&session.used[i]){
+        finishTurn(false,'Turn passed');
+      }else{
+        render();
+        if(quick)openQ(i);
       }
       break;
+    }
     case 'discard':session=null;saveSession();render();break;
     case 'setup':go('setup',{gid:id});break;
     case 'mode':settings.mode=b.dataset.m;saveSettings();render();break;
@@ -880,9 +890,18 @@ document.addEventListener('click',e=>{
     case 'tile':{sClick();const sp0=session&&session.special&&session.special[i];openQ(i);if(sp0==='double'){cur.dbl='pending';armDbl();render();break}if(sp0==='fifty'){cur.fifty=1;render();break}if(sp0)setTimeout(sPower,150);break}
     case 'nextq':openQ(session.order[session.pos]);break;
     case 'read':readOpen=!readOpen;render();break;
-    case 'closeq':if(session.mode==='quick'){go('home')}else{cur=null;clearInterval(timerId);render()}break;
+    case 'closeq':{
+      if(!cur)break;
+      if(session.mode==='quick'){go('home');break}
+      if(session.used[cur.i]){
+        finishTurn(false,'Turn passed');
+      }else{
+        clearInterval(timerId);disarmDbl();cur=null;render();
+      }
+      break;
+    }
     case 'pick':if(cur&&cur.rebound&&!cur.revealed){const _q2=gameById(session.gid).qs[cur.i];cur.picked=i;if(i===_q2.a){addScore(session.teams[cur.to],5);sOk()}else sNo();endRebound(i===_q2.a,'');break}
-    case 'pick':if(cur&&!cur.revealed){sPick();cur.picked=i;cur.revealed=true;clearInterval(timerId);cur.ans=i===gameById(session.gid).qs[cur.i].a;if(!cur.paid){cur.paid=1;var _q=gameById(session.gid).qs[cur.i];if(cur.ans)addScore(session.teams[cur.to],qBase(_q));else addScore(session.teams[session.turn],-qWrong());session.used[cur.i]=cur.ans?'ok':'no';saveSession();if(!cur.ans&&!cur.rebound&&!cur.reboundDone&&session.teams.length>1){var _sp=session.special[cur.i];if(_sp&&!cur.spReturned){cur.spReturned=1;returnPowerUp(cur.i,_sp);}var _tt=session.teams[session.turn];startRebound(_tt.name+' -'+WRONG+' (wrong answer)');break;}}render();setTimeout(function(){var b=document.querySelector('[data-act="qcont"]');if(b)try{b.scrollIntoView({block:'nearest'})}catch(e){}},60)}break;
+    case 'pick':if(cur&&!cur.revealed){sPick();cur.picked=i;cur.revealed=true;clearInterval(timerId);cur.ans=i===gameById(session.gid).qs[cur.i].a;if(!cur.paid){cur.paid=1;var _q=gameById(session.gid).qs[cur.i];if(cur.ans)addScore(session.teams[cur.to],qBase(_q));else addScore(session.teams[session.turn],-qWrong());session.used[cur.i]=cur.ans?'ok':'no';session.pendingTurn=cur.i;saveSession();if(!cur.ans&&!cur.rebound&&!cur.reboundDone&&session.teams.length>1){var _sp=session.special[cur.i];if(_sp&&!cur.spReturned){cur.spReturned=1;returnPowerUp(cur.i,_sp);}var _tt=session.teams[session.turn];startRebound(_tt.name+' -'+WRONG+' (wrong answer)');break;}}render();setTimeout(function(){var b=document.querySelector('[data-act="qcont"]');if(b)try{b.scrollIntoView({block:'nearest'})}catch(e){}},60)}break;
     case 'qcont':if(cur&&cur.afterRebound){cur.afterRebound=0;finishTurn(false,'');break}if(cur&&cur.revealed)resolveQ(cur.ans);break;
     case 'check':revealQ();break;
     case 'to':cur.to=i;render();break;
