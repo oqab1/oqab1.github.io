@@ -258,6 +258,14 @@
     /* Brief v3: any registered account can open a room - student, teacher or
        parent. The teacher signal no longer decides; a signed-in session does.
        An explicit page flag still wins, and a teacher is always allowed. */
+
+    /* His rule, 20 Dec: any registered account can host a room, and a guest
+       only joins and plays. A signed-in account is the whole test - teacher
+       status is not, and never was meant to be. */
+    try {
+      var A = w.OQAccount;
+      if (A && A.state && A.state.user && A.state.user.uid) return true;
+    } catch (e) {}
     try { if (typeof w.OQ_HOST_PERMISSION === 'boolean') return w.OQ_HOST_PERMISSION; } catch (e) {}
     try {
       if (w.OQTeacher && w.OQTeacher.state) {
@@ -559,9 +567,44 @@
     '</details>';
   }
 
+  /* The launcher is built before the account has finished signing in, so the
+     host row is painted into a slot and repainted when the account resolves.
+     Without this the panel kept saying "anyone with an account" to an account. */
+  function hostSlotHTML() {
+    return canHost()
+      ? '<div class="oqe-row"><button data-testid="live-host">Host a room</button></div>'
+      : '<p class="oqe-note" data-testid="host-note">Anyone with an account can open a room. Players join with its code, link or QR, and need no account.</p>';
+  }
+  /* One click handler, used wherever the host row is painted: the repaint
+     replaces the node, so a listener attached once at render would be lost. */
+  function hostClick() {
+    try {
+      saveHostHandoff(shownQuiz || {});
+      location.href = hostURL(shownQuiz || {});
+    } catch (e) {}
+  }
+  function paintHostSlot() {
+    try {
+      var el = document.querySelector('[data-testid="host-slot"]');
+      if (!el) return;
+      el.innerHTML = hostSlotHTML();
+      var hb = el.querySelector('[data-testid="live-host"]');
+      if (hb) hb.addEventListener('click', hostClick);
+    } catch (e) {}
+  }
+  function scheduleHostPaint() {
+    try { setTimeout(paintHostSlot, 0); setTimeout(paintHostSlot, 400); setTimeout(paintHostSlot, 1500); } catch (e) {}
+    try {
+      if (w.OQAccount && typeof w.OQAccount.ready === 'function') {
+        w.OQAccount.ready().then(function () { paintHostSlot(); setTimeout(paintHostSlot, 300); }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+
   function chooserHTML(quiz) {
     ensureStyles();
     shownQuiz = quiz || null;
+    scheduleHostPaint();
     var n = quiz.questions ? quiz.questions.length : (quiz.count || 0);
     var L = modeLines(SETTINGS);
     var hostOk = canHost();
@@ -581,9 +624,7 @@
           '<button class="oqe-btn oqe-live-btn" data-oqe-live="1" data-testid="launch-live" aria-expanded="false" aria-controls="oqe-live"><b>Live Quiz</b><span>Everyone on their own device</span></button>' +
         '</div>' +
         '<div class="oqe-live" id="oqe-live" data-testid="live-panel" hidden>' +
-          (hostOk
-            ? '<div class="oqe-row"><button data-testid="live-host">Host a room</button></div>'
-            : '<p class="oqe-note" data-testid="host-note">Anyone with an account can open a room. Players join with its code, link or QR, and need no account.</p>') +
+          '<div data-testid="host-slot">' + hostSlotHTML() + '</div>' +
           '<label class="oqe-field">Room code<input id="oqe-code" data-testid="live-code" maxlength="6" inputmode="latin" autocapitalize="characters" autocomplete="off" placeholder="ABCDEF"></label>' +
           '<div class="oqe-row"><button data-testid="live-join">Join the room</button></div>' +
           '<p class="oqe-sr" id="oqe-live-say" role="status" aria-live="polite" data-testid="live-say"></p>' +
@@ -639,9 +680,8 @@
     var hostBtn = root.querySelector('[data-testid="live-host"]');
     if (hostBtn) {
       hostBtn.addEventListener('click', function () {
-        saveHostHandoff(shownQuiz || {});
         announce('Opening the room.');
-        location.href = hostURL(shownQuiz || {});
+        hostClick();
       });
     }
 

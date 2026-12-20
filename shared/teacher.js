@@ -156,6 +156,15 @@
     });
   }
 
+  /* Pages that exist only for teachers: there a non-teacher account is a
+     mistake and is signed out, as before. */
+  function teacherOnlyPage() {
+    try {
+      if (window.OQ_TEACHER_ONLY === true) return true;
+      return /(^|\/)teacher(\/|\.html|$)/.test(location.pathname);
+    } catch (e) { return false; }
+  }
+
   function refresh(user) {
     if (!user) {
       state = { signedIn: false, isTeacher: false, email: '', uid: '', name: '', ready: true, error: '' };
@@ -182,6 +191,15 @@
       state.name = res.name || '';
       state.ready = true;
       if (!res.active) {
+        /* Only the teacher console may throw an ordinary account out. Every
+           other page that loads this file still needs that account signed in
+           (he wants any registered account to host a room), so here it is
+           simply "not a teacher", and the account stays. */
+        if (!teacherOnlyPage()) {
+          state.error = '';
+          emit();
+          return state;
+        }
         state.error = 'This account is not a teacher on this site.';
         return auth.signOut().then(function () {
           state.signedIn = false; state.isTeacher = false;
