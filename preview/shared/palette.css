@@ -1,0 +1,31 @@
+/* One palette for the whole site: navy #102944, cream #FAF7EF, green #1F6B4F,
+   gold #D9A441, card #FFFDF8, body #24364B, borders #E5E1D8.
+   Loaded after each section's own stylesheet, so it only remaps tokens and
+   colours; no layout rule lives here. */
+
+/* sections built on map.css: MAP Training, Grammar Grade 7, Skill Practice */
+:root{
+  --navy:#102944;
+  --navy2:#102944;
+  --indigo:#1F6B4F;        /* section accent becomes the one green */
+  --indigo-dark:#195840;
+  --gold:#D9A441;
+  --teal:#1F6B4F;
+  --green:#1F6B4F;
+  --ink:#24364B;
+  --muted:#5a6472;
+  --card:#FFFDF8;
+  --cream:#FAF7EF;
+  --line:#E5E1D8;
+}
+body,body.map-page{background-color:#FAF7EF}
+body.map-page{background-image:radial-gradient(circle at 20px 20px,#ece5d6 2px,transparent 3px);background-size:40px 40px}
+a{color:#1F6B4F}
+button{background:#1F6B4F}
+button.gold{background:#D9A441;color:#2b2b2b}
+a:focus-visible,button:focus-visible{outline-color:#D9A441}
+
+/* small pills follow the palette instead of the old lavender */
+.tag{background:#E9F2ED;color:#1F6B4F}
+.tag.warn{background:#FBF3E0;color:#102944}
+.tag.ok{background:#E9F2ED;color:#1F6B4F}

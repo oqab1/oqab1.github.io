@@ -10,7 +10,9 @@
 
   function flagOn() {
     try {
-      if (new URLSearchParams(location.search).get('uqe') === '1') return true;
+      /* Preview build: the unified engine is on unless the URL says ?uqe=0. */
+      if (new URLSearchParams(location.search).get('uqe') === '0') return false;
+      return true;
       return localStorage.getItem(FLAG_KEY) === '1';
     } catch (e) { return false; }
   }
@@ -494,7 +496,7 @@
     try {
       if (w.qrcode) { cb(); return; }
       var s = document.createElement('script');
-      s.src = '/oqab-games/qr.min.js';
+      s.src = '/preview/oqab-games/qr.min.js';
       s.onload = function () { try { cb(); } catch (e) {} };
       s.onerror = function () {};
       document.head.appendChild(s);

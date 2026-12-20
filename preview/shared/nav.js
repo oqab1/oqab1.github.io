@@ -3,10 +3,10 @@
 (function () {
   var NAV_ITEMS = [
     { label: 'Home', href: '/' },
-    { label: 'Practice', href: '/oqab-games/' },
-    { label: 'Vocabulary', href: '/oqab-games/#vocab-teams' },
+    { label: 'Quiz Sets', href: '/oqab-games/' },
+    { label: 'Vocabulary', href: '/english-vocabulary/' },
     { label: 'MAP', href: '/map-training/' },
-    { label: 'Skill Practice', href: '/skill-practice/' },
+    { label: 'Skill Lessons', href: '/skill-practice/' },
     { label: 'Grammar', href: '/grammar-grade-7/' },
     { label: 'Student Quizzes', href: '/quizzes/' },
     { label: 'Diagnostic', href: '/diagnostic/' }
@@ -20,7 +20,7 @@
   var WA = 'https://wa.me/966599840950';
   var path = location.pathname.replace(/\/index\.html$/, '/');
   function current(href) {
-    if (href === '/') return path === '/';
+    if (href === '/preview/') return path === '/preview/';
     if (href.indexOf('#') > -1) return false;
     return path.indexOf(href) === 0;
   }
@@ -41,7 +41,7 @@
   nav.setAttribute('aria-label', 'Site menu');
   nav.setAttribute('aria-hidden', 'true');
   nav.innerHTML =
-    '<div class="oqnav-head"><img class="oqnav-mark" src="/assets/logo/header-56-3x.png" width="44" height="44" alt="" decoding="async"><div class="t">Oqab English<span class="s">Mr. Ahmed Oqab</span></div>' +
+    '<div class="oqnav-head"><img class="oqnav-mark" src="/preview/assets/logo/header-56-3x.png" width="44" height="44" alt="" decoding="async"><div class="t">Oqab English<span class="s">Mr. Ahmed Oqab</span></div>' +
     '<button type="button" class="oqnav-close" aria-label="Close menu">&times;</button></div><ul></ul>' +
     '<a class="oqnav-wa wa" href="' + WA + '" target="_blank" rel="noopener">WhatsApp +966 59 984 0950</a>';
 
@@ -87,7 +87,7 @@
     signinRow.innerHTML = '';
     var a = document.createElement('a');
     a.className = 'oqnav-acct';
-    a.href = '/account/';
+    a.href = '/preview/account/';
     if (st.signedIn) {
       a.style.display = 'flex'; a.style.alignItems = 'center'; a.style.gap = '.45rem'; a.style.flexWrap = 'wrap';
       a.appendChild(accountAvatar(st, 'oqnav-acct-av'));
@@ -143,11 +143,28 @@
   btn.className = 'oqhead-menu';
   barEl.appendChild(btn);
 
+  /* Variant B: a visible desktop row of the main sections inside the same bar.
+     Secondary sections stay in the menu under More. Hidden below 900px, so the
+     phone header is unchanged. */
+  var inline = document.createElement('nav');
+  inline.className = 'oqhead-inline';
+  inline.setAttribute('aria-label', 'Main sections');
+  ['Home|/', 'Quiz Sets|/oqab-games/', 'Vocabulary|/oqab-games/#vocab-teams', 'MAP|/map-training/', 'Grammar|/grammar-grade-7/'].forEach(function (pair) {
+    var bits = pair.split('|');
+    var a = document.createElement('a');
+    a.href = bits[1];
+    a.textContent = bits[0];
+    if (current(bits[1])) a.setAttribute('aria-current', 'page');
+    inline.appendChild(a);
+  });
+  barEl.appendChild(inline);
+
+
   var brand = document.createElement('a');
   brand.className = 'oqbrand';
-  brand.href = '/';
+  brand.href = '/preview/';
   brand.setAttribute('aria-label', 'Oqab English - home');
-  brand.innerHTML = '<img class="oqbrand-mark" src="/assets/logo/header-56-3x.png" srcset="/assets/logo/header-56-3x.png 3x" width="56" height="56" alt="Oqab English logo" decoding="async">' +
+  brand.innerHTML = '<img class="oqbrand-mark" src="/preview/assets/logo/header-56-3x.png" srcset="/preview/assets/logo/header-56-3x.png 3x" width="56" height="56" alt="Oqab English logo" decoding="async">' +
     '<span class="oqbrand-word"><span class="oqbrand-o">Oqab</span> <span class="oqbrand-e">English</span></span>';
   barEl.appendChild(brand);
 
@@ -155,24 +172,24 @@
   right.className = 'oqhead-right';
   barEl.appendChild(right);
 
-  var row = document.createElement('nav');
-  row.className = 'oqhead-nav';
-  row.setAttribute('aria-label', 'Sections');
-  NAV_ITEMS.forEach(function (it) {
-    var a = document.createElement('a');
-    a.href = it.href;
-    a.textContent = it.label;
-    if (current(it.href)) a.setAttribute('aria-current', 'page');
-    row.appendChild(a);
-  });
+  /* One 64px bar and nothing under it: the eight sections live in the menu.
+     On desktop a More control in the bar opens that same menu, so no link is
+     reachable only by guessing. */
+  var more = document.createElement('button');
+  more.type = 'button';
+  more.className = 'oqhead-more';
+  more.textContent = 'More';
+  more.setAttribute('aria-haspopup', 'true');
+  more.setAttribute('aria-controls', 'oqnav');
+  more.addEventListener('click', function () { open(); });
+  right.appendChild(more);
 
   head.appendChild(barEl);
-  head.appendChild(row);
   document.body.insertBefore(head, document.body.firstChild);
 
   var noChip = false;   /* the account slot is part of the one header, on every page */
   var chip = document.createElement('a');
-  chip.href = '/account/';
+  chip.href = '/preview/account/';
   if (!noChip) right.appendChild(chip);
   function paintChip(st) {
     if (noChip) return;
@@ -191,7 +208,7 @@
 
   document.body.appendChild(ov);
   document.body.appendChild(nav);
-  var chipHost = row;
+  var chipHost = right;
 
   var closeBtn = nav.querySelector('.oqnav-close');
   var lastFocus = null;
@@ -246,6 +263,7 @@
   }
   setInterval(checkState, 1500);
   document.addEventListener('oq-account-ready', checkState);
+  document.addEventListener('oq:identity', checkState);
   document.addEventListener('oq-account-state', checkState);
 
 
@@ -324,7 +342,7 @@
       if (window.OQTeacher && OQTeacher.state.isTeacher) {
         // a page that owns its own teacher tools (Vocabulary) can take over here
         if (typeof window.OQTeacherPanel === 'function') { window.OQTeacherPanel(); return; }
-        location.href = '/teacher/'; return;
+        location.href = '/preview/teacher/'; return;
       }
       var e = document.getElementById('oqteacher-err');
       if (e) e.textContent = '';
@@ -370,10 +388,10 @@
   /* ---- Practice page wording: the sets page says "on this device" in its own
      code, so the shared header keeps the sentence true when a student is signed in
      without touching that page. Only runs on the Practice app. ---- */
-  if (location.pathname.indexOf('/oqab-games') === 0) {
-    if (!document.querySelector('script[src*="/shared/account.js"]')) {
+  if (location.pathname.indexOf('/preview/oqab-games') === 0) {
+    if (!document.querySelector('script[src*="/preview/shared/account.js"]')) {
       var acc = document.createElement('script');
-      acc.src = '/shared/account.js';
+      acc.src = '/preview/shared/account.js';
       acc.defer = true;
       document.head.appendChild(acc);
     }
