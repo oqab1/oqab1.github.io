@@ -61,7 +61,13 @@
     if (state === 'saving') status('Saving...');
     else if (state === 'saved') { status('Saved to your account.'); retry = null; }
     else if (state === 'offline') { status('You are offline. Your change is kept here and can be retried.'); retry = what; }
-    else if (state === 'failed') { status('That did not save. ' + (what && what.msg ? what.msg : '') ); retry = what; }
+    else if (state === 'failed') {
+      /* Never leave a refusal silent: the reason goes on screen and stays there
+         until the next action, because a write that fails quietly reads as a
+         write that worked. */
+      status('That did not save: ' + ((what && what.msg) ? what.msg : 'the account refused the write') + '. Nothing was changed.');
+      retry = what;
+    }
     else status('');
   }
   function run(what) {
@@ -116,11 +122,14 @@
   }
 
   function draw() {
+    var keep = $('status') ? $('status').textContent : '';
     var user = (window.OQZ && OQZ.user) ? OQZ.user() : null;
     $('list').innerHTML = user ? cloudRows() : '<div class="empty"><b>Sign in to see the quizzes saved to your account.</b><p class="small">Your drafts on this device are below.</p></div>';
     $('localwrap').innerHTML = localRows();
     $('note').innerHTML = (window.OQZ && OQZ.error && OQZ.error() ? '<b>' + esc(OQZ.error()) + '</b><br>' : '') +
       (retry ? retryButton() : '');
+    /* A failure message survives a redraw; a success message does not. */
+    if (keep && keep.indexOf('did not save') >= 0 && $('status')) $('status').textContent = keep;
     if (!mine().length && user && !(OQZ.mine() || []).length) {
       $('list').innerHTML = '<div class="empty"><b>No quizzes in your account yet.</b><p class="small">Create one and it appears here on every device you sign in on.</p></div>';
     }
@@ -153,10 +162,6 @@
     } else if (act === 'cloud-delete' && cloud) {
       if (!confirm('Delete "' + (cloud.title || 'this quiz') + '" from your account? This cannot be undone.')) return;
       run({ go: function () { return OQZ.remove(cloud.id); } }).then(draw, draw);
-    } else if (act === 'cloud-vis' && cloud) {
-      var v = b.value || b.getAttribute('data-v');
-      if (!v) return;
-      run({ go: function () { return OQZ.setVisibility(cloud.id, v); } }).then(draw, draw);
     }
   });
   document.addEventListener('change', function (e) {
