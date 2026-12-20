@@ -485,6 +485,9 @@
   /* ---------- boot ---------- */
   MAP.boot = function () {
     MAP.scale.init();
+    /* this file also loads on Grammar and Skill Practice, which use it only for
+       the text-size helper; without the MAP mount there is nothing to render */
+    if (!document.getElementById('app')) return;
     var page = document.body.getAttribute('data-page') || 'home';
     var run = function () {
       try {
