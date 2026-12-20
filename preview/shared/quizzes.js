@@ -310,6 +310,9 @@
     ready: ready,
     error: function () { return cache.error; },
     user: function () { return cache.user; },
+    /* The live session, not the value cached at load: a page opened from a link
+       can load before the account layer has signed in. */
+    whoami: whoami,
     isTeacher: function () { return !!(cache.user && (cache.user.teacher === true || cache.user.role === 'teacher')); },
     approved: function () { return cache.quizzes.slice(); },
     submissions: function () { return cache.subs.slice(); },
