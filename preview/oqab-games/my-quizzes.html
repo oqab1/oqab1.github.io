@@ -94,14 +94,14 @@
       return '<div class="row" data-testid="cloud-row-' + i + '">' +
         '<div class="meta"><b>' + esc(g.title || 'Untitled') + '<span class="pill" data-testid="cloud-vis-' + i + '">' + label + '</span></b>' +
         '<span class="small">' + esc(g.subject || 'No subject') + ' · Grade ' + esc(g.grade || '-') + ' · ' + n + ' questions</span></div>' +
-        '<a class="btn b-dark" data-testid="cloud-open-' + i + '" href="/preview/quizzes/play/?id=' + encodeURIComponent(g.id) + '">Play</a>' +
-        '<a class="btn b-blue" data-testid="cloud-edit-' + i + '" href="create-quiz.html?edit=' + encodeURIComponent(g.id) + '">Edit</a>' +
-        '<button class="btn b-green" data-act="cloud-share" data-i="' + i + '" data-testid="cloud-share-' + i + '">Share</button>' +
-        '<button class="btn b-dark" data-act="cloud-copy" data-i="' + i + '" data-testid="cloud-copy-' + i + '">Duplicate</button>' +
-        '<select class="btn b-dark" data-act="cloud-vis" data-i="' + i + '" data-testid="cloud-privacy-' + i + '" style="color:#fff">' +
+        '<a class="btn b-dark" data-testid="cloud-open-' + i + '" data-id="' + esc(g.id) + '" href="/preview/quizzes/play/?id=' + encodeURIComponent(g.id) + '">Play</a>' +
+        '<a class="btn b-blue" data-testid="cloud-edit-' + i + '" data-id="' + esc(g.id) + '" href="create-quiz.html?edit=' + encodeURIComponent(g.id) + '">Edit</a>' +
+        '<button class="btn b-green" data-act="cloud-share" data-i="' + i + '" data-id="' + esc(g.id) + '" data-testid="cloud-share-' + i + '">Share</button>' +
+        '<button class="btn b-dark" data-act="cloud-copy" data-i="' + i + '" data-id="' + esc(g.id) + '" data-testid="cloud-copy-' + i + '">Duplicate</button>' +
+        '<select class="btn b-dark" data-act="cloud-vis" data-i="' + i + '" data-id="' + esc(g.id) + '" data-testid="cloud-privacy-' + i + '" style="color:#fff">' +
           ['public', 'private', 'draft'].map(function (v) { return '<option value="' + v + '"' + (v === vis ? ' selected' : '') + '>' + (v === 'public' ? 'Public' : v === 'draft' ? 'Draft' : 'Private') + '</option>'; }).join('') +
         '</select>' +
-        '<button class="btn b-red" data-act="cloud-delete" data-i="' + i + '" data-testid="cloud-delete-' + i + '">Delete</button>' +
+        '<button class="btn b-red" data-act="cloud-delete" data-i="' + i + '" data-id="' + esc(g.id) + '" data-testid="cloud-delete-' + i + '">Delete</button>' +
         '</div>';
     }).join('');
   }
@@ -127,8 +127,8 @@
           '<a class="btn b-blue" data-testid="edit-' + i + '" href="create-quiz.html?edit=' + encodeURIComponent(g.id) + '">Edit</a>' +
           (g.adoptedBy
             ? (g.adoptedId ? '<a class="btn b-green" data-testid="in-account-' + i + '" href="/preview/quizzes/play/?id=' + encodeURIComponent(g.adoptedId) + '">Open in your account</a>' : '')
-            : '<button class="btn b-green" data-act="import" data-i="' + i + '" data-testid="import-' + i + '">Save to my account</button>') +
-          '<button class="btn b-red" data-act="delete" data-i="' + i + '" data-testid="delete-' + i + '">Delete</button>' +
+            : '<button class="btn b-green" data-act="import" data-i="' + i + '" data-id="' + esc(g.id) + '" data-testid="import-' + i + '">Save to my account</button>') +
+          '<button class="btn b-red" data-act="delete" data-i="' + i + '" data-id="' + esc(g.id) + '" data-testid="delete-' + i + '">Delete</button>' +
           '</div>';
       }).join('');
   }
@@ -169,9 +169,24 @@
     var b = e.target.closest ? e.target.closest('[data-act]') : null;
     if (!b) return;
     var act = b.getAttribute('data-act'), i = parseInt(b.getAttribute('data-i'), 10);
+    var wantId = b.getAttribute('data-id') || '';
     if (act === 'retry') { if (retry) run(retry).then(draw, draw); return; }
     var all = read(), list = mine(), g = list[i];
-    var cloud = (window.OQZ && OQZ.mine) ? OQZ.mine()[i] : null;
+    /* The row is found by its quiz id, not by where it sat when the page drew:
+       a redraw between the click and this handler used to leave the lookup empty
+       and the action did nothing, with nothing said. */
+    var cloudList = (window.OQZ && OQZ.mine) ? OQZ.mine() : [];
+    var cloud = (wantId && cloudList.filter(function (q) { return q && q.id === wantId; })[0]) || cloudList[i] || null;
+    if (wantId && g && g.id !== wantId) {
+      g = list.filter(function (x) { return x && x.id === wantId; })[0] || g;
+      if (g) { at = all.findIndex(function (x) { return x && x.id === g.id; }); }
+    }
+    var isCloudAct = act && act.indexOf('cloud-') === 0;
+    if (isCloudAct && !cloud) {
+      status('That quiz is not in your account any more. Reloading the list.');
+      draw();
+      return;
+    }
     var at = g ? all.findIndex(function (x) { return x && x.id === g.id; }) : -1;
 
     if (act === 'delete' && g) {
@@ -205,7 +220,17 @@
         '<div style="margin-top:.5rem"><button class="btn b-green" data-testid="share-copy" data-url="' + esc(url) + '">Copy the link</button>' +
         '<span class="small" data-testid="share-copied" style="margin-left:.6rem"></span></div></div>';
       box.scrollIntoView({ block: 'nearest' });
-      if (navigator.share) navigator.share({ title: cloud.title, url: url }).catch(function () {});
+      /* The panel is the result, always. If the system share sheet is missing or
+         refuses, say which, so the button never reads as dead. */
+      var say = box.querySelector('[data-testid="share-copied"]');
+      if (navigator.share) {
+        try {
+          var pr = navigator.share({ title: cloud.title, url: url });
+          if (pr && pr.catch) pr.catch(function () { if (say) say.textContent = 'The share sheet is not available here. Copy the link above.'; });
+        } catch (e) { if (say) say.textContent = 'The share sheet is not available here. Copy the link above.'; }
+      } else if (say) {
+        say.textContent = 'Copy the link above and send it to your students.';
+      }
     } else if (act === 'cloud-copy' && cloud) {
       /* A copy is a new private draft; the original is never touched. */
       run({ go: function () { return OQZ.duplicate(cloud.id); } })
@@ -228,36 +253,49 @@
   document.addEventListener('change', function (e) {
     var b = e.target.closest ? e.target.closest('select[data-act="cloud-vis"]') : null;
     if (!b) return;
-    var i = parseInt(b.getAttribute('data-i'), 10);
-    var cloud = (window.OQZ && OQZ.mine) ? OQZ.mine()[i] : null;
-    if (!cloud) return;
+    var i = parseInt(b.getAttribute('data-i'), 10), wantId = b.getAttribute('data-id') || '';
+    var list = (window.OQZ && OQZ.mine) ? OQZ.mine() : [];
+    var cloud = (wantId && list.filter(function (q) { return q && q.id === wantId; })[0]) || list[i] || null;
+    if (!cloud) { status('That quiz is not in your account any more. Reloading the list.'); draw(); return; }
     run({ go: function () { return OQZ.setVisibility(cloud.id, b.value); } }).then(draw, draw);
   });
 
   /* The cached user can be empty if this module loaded before the account layer
-     finished signing in, so ask the live session before deciding what to draw. */
-  if (window.OQZ && OQZ.ready) {
-    OQZ.ready.then(function () {
-      return (OQZ.refreshUser ? OQZ.refreshUser() : Promise.resolve(null));
-    }).then(function () { return (OQZ.refresh ? OQZ.refresh() : null); })
-      /* Quizzes made on this device before signing in belong in the account.
-         One at a time, once each, and never one that another account already
-         took (shared laptops). Says what it did, then redraws. */
-      .then(function () { return (OQZ.adoptDevice ? OQZ.adoptDevice() : null); })
-      .then(function (r) {
-        if (r && r.adopted) {
-          status(r.adopted === 1 ? '1 quiz from this device was added to your account.' : r.adopted + ' quizzes from this device were added to your account.');
-          adoptedNote = r.adopted;
-        } else if (r && r.failed) {
-          status('Your quizzes on this device could not be added to your account yet: ' + (r.stopped || 'the account refused it') + '. They are still on this device.');
-        }
-      })
-      /* An owner record with no body can only come from a write that was cut
-         short between the two steps. It is harmless but it shows as an empty
-         quiz, so it is cleared here rather than left for the student to wonder
-         about. */
-      .then(draw, draw);
-  } else draw();
+     finished signing in, and OQZ.ready fires before Firebase has restored a
+     saved session - so a page opened straight after signing in used to run the
+     adoption while it still looked signed out, and give up. Ask the live session
+     instead, and wait for it to answer before deciding there is nothing to do. */
+  var adoptRan = false;
+  function accountWork(tries) {
+    if (!window.OQZ || !OQZ.whoami) { draw(); return; }
+    OQZ.whoami().then(function (me) {
+      if (!me) {
+        draw();
+        if (tries < 12) setTimeout(function () { accountWork(tries + 1); }, 700);
+        return;
+      }
+      signedIn = true;
+      draw();
+      if (adoptRan) return;
+      adoptRan = true;
+      (OQZ.refreshUser ? OQZ.refreshUser() : Promise.resolve(null))
+        .then(function () { return (OQZ.refresh ? OQZ.refresh() : null); })
+        /* Quizzes made on this device before signing in belong in the account.
+           One at a time, once each, and never one that another account already
+           took (shared laptops). Says what it did, then redraws. */
+        .then(function () { return (OQZ.adoptDevice ? OQZ.adoptDevice() : null); })
+        .then(function (r) {
+          if (r && r.adopted) {
+            status(r.adopted === 1 ? '1 quiz from this device was added to your account.' : r.adopted + ' quizzes from this device were added to your account.');
+            adoptedNote = r.adopted;
+          } else if (r && r.failed) {
+            status('Your quizzes on this device could not be added to your account yet: ' + (r.stopped || 'the account refused it') + '. They are still on this device.');
+          }
+          draw();
+        }, draw);
+    }, function () { draw(); });
+  }
+  accountWork(0);
   draw();
 })();
 </script>

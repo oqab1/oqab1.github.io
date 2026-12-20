@@ -1199,7 +1199,7 @@ function doImport(){
 /* start choice: solo or team */
 let solo=store.get('oqg.solo.v1',null);
 /* a stored solo run only belongs to a set this page has */
-if(solo&&!(Array.isArray(games)&&games.some(function(g){return g&&g.id===solo.gid})))solo=null;
+if(solo&&!((Array.isArray(games)&&games.some(function(g){return g&&g.id===solo.gid}))||gameById(solo.gid)))solo=null; /* A run that was left mid-question comes back where it was: the Solo intro */ /* promises the game saves on this device and can be continued later. */ if(solo&&solo.gid&&(solo.pos>0||solo.picked!=null||solo.revealed)){S={screen:'solo',gid:solo.gid};window.__soloResumedGid=solo.gid;}
 function renderChoice(){
   const g=gameById(S.gid);document.body.className='mode-bg';
   if(window.OQE&&OQE.flagOn()){renderLauncher(g);return}
@@ -1493,15 +1493,22 @@ render = function () {
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start); else start();
 })();</script>
-<script>/* Content link: ?quiz=<id> opens the chooser for that quiz (flag on only). */
+<script>/* Content link: ?quiz=<id> is the shape older Share buttons produced, and it must
+   open that quiz. Wait for the sets to load, then open the chooser; if the id is
+   an account quiz (which lives in the other player), hand over to that address
+   instead of leaving the visitor on the sets page. */
 document.addEventListener('DOMContentLoaded',function(){
-  setTimeout(function(){
-    try{
-      if(!window.OQE||!OQE.flagOn())return;
-      var q=new URLSearchParams(location.search).get('quiz');
-      if(q&&typeof go==='function')go('choose',{gid:q});
-    }catch(e){}
-  },60);
+  var tries=0;
+  (function open(){
+    var q;try{q=new URLSearchParams(location.search).get('quiz')}catch(e){return}
+    if(!q)return;
+    var g=null;try{g=(typeof gameById==='function')?gameById(q):null}catch(e){}
+    /* A run already resumed on this page keeps the player in it, for that quiz. */
+    if(window.__soloResumedGid&&window.__soloResumedGid===q)return;
+    if(g&&typeof go==='function'){try{go('choose',{gid:q})}catch(e){}return}
+    if(tries++<25){setTimeout(open,200);return}
+    location.replace('/preview/quizzes/play/?id='+encodeURIComponent(q));
+  })();
 });
 </script>
 <script id="oq-enhance">

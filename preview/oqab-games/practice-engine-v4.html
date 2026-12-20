@@ -915,7 +915,7 @@ function doImport(){
 /* start choice: solo or team */
 let solo=store.get('oqg.solo.v1',null);
 /* a stored solo run only belongs to a set this page has */
-if(solo&&!(Array.isArray(games)&&games.some(function(g){return g&&g.id===solo.gid})))solo=null;
+if(solo&&!((Array.isArray(games)&&games.some(function(g){return g&&g.id===solo.gid}))||gameById(solo.gid)))solo=null; /* A run that was left mid-question comes back where it was: the Solo intro */ /* promises the game saves on this device and can be continued later. */ if(solo&&solo.gid&&(solo.pos>0||solo.picked!=null||solo.revealed)){S={screen:'solo',gid:solo.gid};window.__soloResumedGid=solo.gid;}
 function renderChoice(){
   const g=gameById(S.gid);document.body.className='mode-bg';
   $('#app').innerHTML='<div class="wrap"><div class="panel" data-testid="choice"><div class="topbar"><button class="b-dark" data-act="home">\u2190 Sets</button><h2>'+esc(g.title)+'</h2><span class="pill">'+g.qs.length+' questions</span></div>'+
