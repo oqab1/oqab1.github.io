@@ -110,9 +110,9 @@ D. Run</pre>
   <p class="hint">Need help? <a href="how-to-make-a-quiz.html" style="color:var(--navy)">How to make a quiz</a> explains the format, with an example you can copy.</p>
 </div>
 
-<script src="/preview/shared/firebase-config.js?v=v1.15"></script>
-<script src="/preview/shared/quizzes.js?v=v1.15"></script>
-<script src="/preview/shared/account.js?v=v1.15"></script>
+<script src="/preview/shared/firebase-config.js?v=v1.16"></script>
+<script src="/preview/shared/quizzes.js?v=v1.16"></script>
+<script src="/preview/shared/account.js?v=v1.16"></script>
 <script>
 (function () {
   'use strict';
@@ -295,10 +295,12 @@ D. Run</pre>
       if (!window.OQZ) { st.textContent = 'The account service is not available on this page.'; return; }
       if (!OQZ.user()) {
         /* Signed out: say so and offer the way in. No success state, ever. */
-        st.innerHTML = 'Sign in to save this quiz to your account. <a href="/preview/account/">Sign in</a>';
+        st.setAttribute('data-testid','publish-refusal');
+        st.innerHTML = '<b>Not saved.</b> Sign in to save this quiz to your account. <a href="/preview/account/">Sign in</a>';
         return;
       }
       saveBtn.disabled = true;
+      st.setAttribute('data-testid','publish-state');
       st.textContent = 'Saving...';
       var vis = game.visibility === 'public' ? 'public' : 'private';
       OQZ.publish({ title: game.title, subject: game.subject, grade: game.grade, level: game.level,
@@ -308,7 +310,12 @@ D. Run</pre>
           st.innerHTML = 'Saved to your account. <a href="/preview/quizzes/play/?id=' + encodeURIComponent(id) + '">Open it from your account</a>';
           $('where').textContent = 'This quiz is in your account now, and the link above still works.';
         }, function (e) {
-          st.textContent = 'That did not save: ' + ((e && e.message) || 'the account did not answer') + '. Try again.';
+          /* A refusal must say why and must stay on screen: a publish that fails
+             silently reads as a publish that worked, and a student would walk
+             away believing their quiz was saved. */
+          var why = (e && (e.code ? e.code + ': ' : '') + (e.message || '')) || 'the account did not answer';
+          st.setAttribute('data-testid','publish-refusal');
+          st.innerHTML = '<b>That did not save.</b> ' + esc(why) + '. Nothing was changed.';
           saveBtn.disabled = false;
         });
     };
