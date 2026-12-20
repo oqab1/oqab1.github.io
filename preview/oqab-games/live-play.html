@@ -46,16 +46,6 @@ button:disabled{opacity:.5}
 <script src="/preview/shared/footer.js"></script>
 <script src="/preview/shared/nav.js"></script>
 <script src="/preview/shared/firebase-config.js"></script>
-<script src="/preview/shared/live-contract.js"></script>
-<script>(function(){var of=window.fetch;window.fetch=function(u,o){try{if(typeof u==='string'&&u.indexOf('http://127.0.0.1:9000')===0&&u.indexOf('ns=')<0){u+=(u.indexOf('?')>=0?'&':'?')+'ns=demo-oqab-default-rtdb';}}catch(e){}return of.call(this,u,o)}})();</script>
-<script>/* The lab addresses are kept behind ?lab=1. Without it this page talks to the real
-   quiz service, the same one the live pages used before the merge. */
-if(new URLSearchParams(location.search).get('lab')==='1'){
-  window.OQ_LIVE_DB='http://127.0.0.1:8097/emu';
-  window.OQ_LIVE_AUTH_BASE='http://127.0.0.1:8097/auth/identitytoolkit.googleapis.com';
-}
-if(!window.OQ_LIVE_DB)window.OQ_LIVE_DB='https://oqab-students-default-rtdb.europe-west1.firebasedatabase.app';
-if(!window.OQ_LIVE_AUTH_BASE)window.OQ_LIVE_AUTH_BASE='https://identitytoolkit.googleapis.com';</script>
 
 <script>
 /* Live quiz - player page.
@@ -103,7 +93,8 @@ if(!window.OQ_LIVE_AUTH_BASE)window.OQ_LIVE_AUTH_BASE='https://identitytoolkit.g
   })();
 
   var params=new URLSearchParams(location.search);
-  var LS_CODE='oqlive.code', LS_NAME='oqlive.name', LS_PID='oqlive.pid';
+  var LS_CODE='oqlive.code', LS_NAME='oqlive.name', LS_PID='oqlive.pid', LS_JOIN='oqlive.joined';
+  var myJoined=0; try{myJoined=parseInt(localStorage.getItem(LS_JOIN)||'0',10)||0}catch(e){}
   var code=(params.get('code')||localStorage.getItem(LS_CODE)||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,6);
   var name=localStorage.getItem(LS_NAME)||'';
   var pid=null;   /* set from the silent sign-in: a student owns the entry carrying their id */
@@ -113,6 +104,26 @@ if(!window.OQ_LIVE_AUTH_BASE)window.OQ_LIVE_AUTH_BASE='https://identitytoolkit.g
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function setPath(o,p,v){var k=p.split('/').filter(Boolean),t=o;for(var i=0;i<k.length-1;i++){t[k[i]]=t[k[i]]||{};t=t[k[i]]}t[k[k.length-1]]=v}
   function getPath(o,p){var k=p.split('/').filter(Boolean),t=o;for(var i=0;i<k.length;i++){if(!t)return null;t=t[k[i]]}return t}
+
+  /* One way to read a stored answer, used by every screen on this page.
+     An answer may name its option by position (c, older quizzes) or by option
+     id (optionId, the current shape). The host resolves both to a position;
+     this page resolves them the same way, so the player and the host can never
+     disagree about which option a student chose. */
+  function answerIndex(m,a){
+    if(!a)return -1;
+    if(typeof a.c==='number')return a.c;
+    if(typeof a.optionId!=='string')return -1;
+    var ids=(m&&m.q&&m.q.optionIds)||null;
+    if(ids){var k=ids.indexOf(a.optionId);if(k>=0)return k}
+    return 'ABCD'.indexOf(a.optionId);
+  }
+  function answerMs(a){
+    if(!a)return 0;
+    if(typeof a.at==='number')return a.at;
+    if(typeof a.ms==='number')return a.ms;
+    return 0;
+  }
 
   /* ---- relay: real database when configured, otherwise tabs on this device ---- */
   function localRelay(c,onRoom){
@@ -124,13 +135,27 @@ if(!window.OQ_LIVE_AUTH_BASE)window.OQ_LIVE_AUTH_BASE='https://identitytoolkit.g
     window.addEventListener('storage',function(e){if(e.key===key)emit()});
     return {mode:'local',get:read,
       put:function(path,value){var r=read();setPath(r,path,value);localStorage.setItem(key,JSON.stringify(r));if(bc)bc.postMessage({t:'put'});emit()},
+      patch:function(path,value){var r=read();var t=getPath(r,path)||{};Object.keys(value).forEach(function(k){t[k]=value[k]});setPath(r,path,t);localStorage.setItem(key,JSON.stringify(r));if(bc)bc.postMessage({t:'put'});emit()},
       remove:function(){localStorage.removeItem(key);if(bc)bc.postMessage({t:'put'});emit()}};
   }
   function rtdbRelay(c,onRoom){
     var base=String(window.OQ_LIVE_DB).replace(/\/+$/,'')+'/liveQuiz/'+c;
     function auth(){var t=oqAuth.token();return t?('?auth='+encodeURIComponent(t)):''}
     var state={};
-    function apply(d){ if(d.path==='/'||d.path===''||d.path==null){state=d.data||{}} else {setPath(state,d.path,d.data)} onRoom(state); }
+    /* A "put" event carries the whole node at that path; a "patch" event carries
+       only the fields a PATCH touched, so those fields are merged into what we
+       already hold instead of replacing the node (which would drop the answers
+       stored under the same player). */
+    function apply(d,merge){
+      if(d.path==='/'||d.path===''||d.path==null){state=d.data||{}}
+      else if(merge&&d.data&&typeof d.data==='object'&&!Array.isArray(d.data)){
+        var cur=getPath(state,d.path);
+        if(!cur||typeof cur!=='object'||Array.isArray(cur)){setPath(state,d.path,d.data)}
+        else{Object.keys(d.data).forEach(function(k){if(d.data[k]===null)delete cur[k];else cur[k]=d.data[k]})}
+      }
+      else{setPath(state,d.path,d.data)}
+      onRoom(state);
+    }
     function stream(){
       if(dead)return;
       fetch(base+'.json'+auth(),{headers:{Accept:'text/event-stream'}}).then(function(res){
@@ -156,7 +181,8 @@ if(!window.OQ_LIVE_AUTH_BASE)window.OQ_LIVE_AUTH_BASE='https://identitytoolkit.g
                 if(l.indexOf('event:')===0)ev=l.slice(6).trim();
                 else if(l.indexOf('data:')===0)data=l.slice(5).trim();
               });
-              if(ev==='put'&&data){try{apply(JSON.parse(data))}catch(e){}}
+              /* A PUT arrives as "put", a multi-field PATCH as "patch"; both carry one changed path. */
+              if((ev==='put'||ev==='patch')&&data){try{apply(JSON.parse(data),ev==='patch')}catch(e){}}
               else if(ev==='cancel'||ev==='auth_revoked'){setTimeout(stream,2000);return}
             }
             pump();
@@ -167,6 +193,9 @@ if(!window.OQ_LIVE_AUTH_BASE)window.OQ_LIVE_AUTH_BASE='https://identitytoolkit.g
     stream();
     return {mode:'rtdb',get:function(){return state},
       put:function(path,value){return fetch(base+'/'+path+'.json'+auth(),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(value)})},
+      /* PATCH changes only the named fields. A rejoin must never rewrite the
+         whole player node: the student's answers live under it. */
+      patch:function(path,value){return fetch(base+'/'+path+'.json'+auth(),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(value)})},
       remove:function(){return fetch(base+'.json'+auth(),{method:'DELETE'})}};
   }
   function makeRelay(c,onRoom){ return window.OQ_LIVE_DB ? rtdbRelay(c,onRoom) : localRelay(c,onRoom); }
@@ -197,6 +226,7 @@ if(!window.OQ_LIVE_AUTH_BASE)window.OQ_LIVE_AUTH_BASE='https://identitytoolkit.g
   }
   window.OQ_LIVE_INVITE_CHECK=showInviteMismatch;
 
+  /* ---- screens ---- */
   function screenCode(msg){
     app.innerHTML='<div class="panel"><h1>Join a live quiz</h1>'+
       '<p class="small">Type the code from the board.</p>'+
@@ -227,7 +257,7 @@ if(!window.OQ_LIVE_AUTH_BASE)window.OQ_LIVE_AUTH_BASE='https://identitytoolkit.g
       '<p>'+esc(name)+'</p><p class="small">Waiting for the teacher to start. Keep this page open.</p>'+
       '<p class="small" style="margin-top:1rem">Room <b>'+esc(code)+'</b> <span class="dots">...</span></p></div>';
   }
-  function screenQuestion(m,q,left){
+  function screenQuestion(m,q){
     var h='<div class="panel"><p class="small">Question '+(m.qIndex+1)+' of '+m.total+'</p>'+
       '<h1 style="font-size:1.3rem">'+esc(q.text)+'</h1>'+
       '<div class="bar"><div id="pb"></div></div>';
@@ -239,18 +269,26 @@ if(!window.OQ_LIVE_AUTH_BASE)window.OQ_LIVE_AUTH_BASE='https://identitytoolkit.g
     Array.prototype.forEach.call(document.querySelectorAll('.opt'),function(b){
       b.onclick=function(){answer(parseInt(b.getAttribute('data-i'),10));};
     });
-    startTimer(m,left);
+    startTimer(m);
   }
-  function startTimer(m,left){
+  /* Every tick comes from one deadline: the question's own start time plus its
+     limit. The bar cannot run ahead of the clock, and a paused question holds
+     the bar where the teacher paused it. */
+  function startTimer(m){
     clearInterval(tick);
     var total=(m.limit||20)*1000;
-    tick=setInterval(function(){
-      var l=left-(Date.now()-m.qStart);
-      var pct=Math.max(0,Math.min(100,l/total*100));
-      var pb=document.getElementById('pb'); if(pb)pb.style.width=pct+'%';
+    function leftNow(){
+      var until=(typeof m.pausedAt==='number'&&m.pausedAt>0)?m.pausedAt:Date.now();
+      return Math.max(0,total-(until-m.qStart));
+    }
+    function draw(){
+      var l=leftNow();
+      var pb=document.getElementById('pb');
+      if(pb)pb.style.width=Math.max(0,Math.min(100,l/total*100))+'%';
       if(l<=0)clearInterval(tick);
-    },100);
-    var pb=document.getElementById('pb'); if(pb)pb.style.width=Math.max(0,Math.min(100,left/total*100))+'%';
+    }
+    draw();
+    tick=setInterval(draw,100);
   }
   function screenAnswered(q,choice){
     var h='<div class="panel"><p class="small">Question</p><h1 style="font-size:1.25rem">'+esc(q.text)+'</h1>';
@@ -261,13 +299,14 @@ if(!window.OQ_LIVE_AUTH_BASE)window.OQ_LIVE_AUTH_BASE='https://identitytoolkit.g
     app.innerHTML=h;
   }
   function screenResult(m,q,mine){
-    var right=mine&&mine.c===m.correct;
+    var ci=answerIndex(m,mine);
+    var right=mine&&ci===m.correct;
     var h='<div class="panel"><p class="small">Question '+(m.qIndex+1)+' of '+m.total+'</p>'+
       '<div class="big '+(right?'ok':'no')+'">'+(mine?(right?'Correct':'Not this time'):'No answer')+'</div>';
     if(right){h+='<p class="big" style="font-size:1.3rem;color:var(--green)">+'+pts(m,mine)+' points</p>';}
     h+='<h1 style="font-size:1.2rem">'+esc(q.text)+'</h1>';
     q.options.forEach(function(o,i){
-      var cls=i===m.correct?' right':(mine&&i===mine.c?' wrong':'');
+      var cls=i===m.correct?' right':(mine&&i===ci?' wrong':'');
       h+='<div class="opt'+cls+'"><i style="background:'+['#f5513e','#1a8fd6','#2fb36a','#f2a900'][i]+'">'+'ABCD'[i]+'</i><span>'+esc(o)+'</span></div>';
     });
     if(m.why)h+='<p class="small" style="margin-top:.8rem"><b>Why it is right:</b> '+esc(m.why)+'</p>';
@@ -290,10 +329,14 @@ if(!window.OQ_LIVE_AUTH_BASE)window.OQ_LIVE_AUTH_BASE='https://identitytoolkit.g
       '<p class="small">Well done, '+esc(shown)+'. Nothing is saved about this game.</p>'+
       (shown!==name?'<p class="small">You appear as <b>'+esc(shown)+'</b> on the board because another student used that name.</p>':'')+'</div>';
   }
+  /* The same scoring rule the host uses for the board: the question's points,
+     plus a speed bonus only when the room has the bonus switched on. */
   function pts(m,mine){
-    if(!mine||mine.c!==m.correct)return 0;
+    var ci=answerIndex(m,mine);
+    if(ci<0||ci!==m.correct)return 0;
     var P=m.points||15,T=(m.limit||20)*1000;
-    var t=Math.min(Math.max(0,mine.ms||0),T);
+    if(!m.bonus)return P;
+    var t=Math.min(Math.max(0,answerMs(mine)),T);
     return P+Math.round(0.5*P*(1-t/T));
   }
   function myRow(){
@@ -311,8 +354,15 @@ if(!window.OQ_LIVE_AUTH_BASE)window.OQ_LIVE_AUTH_BASE='https://identitytoolkit.g
     var existing=getPath(room||{},'players/'+pid);
     /* "You are in" is shown only after the room has actually taken the join. */
     screenJoining();
-    var rec={name:name,joinedAt:existing&&existing.joinedAt||Date.now(),seen:Date.now()};
-    var pr=relay.put('players/'+pid,rec);
+    /* Presence only. A rejoin writes these three fields and nothing else, so a
+       student who refreshes keeps the answers already stored under their node.
+       joinedAt is kept from the room, or from this device, so a rejoin never
+       moves the student down the join order. */
+    var joinedAt=(existing&&existing.joinedAt)||myJoined||Date.now();
+    myJoined=joinedAt;
+    try{localStorage.setItem(LS_JOIN,String(joinedAt))}catch(e){}
+    var rec={name:name,joinedAt:joinedAt,seen:Date.now()};
+    var pr=relay.patch?relay.patch('players/'+pid,rec):relay.put('players/'+pid,rec);
     if(pr&&pr.then){
       pr.then(function(res){
         if(res&&res.ok===false){screenJoinFailed('The room did not accept the join. Try again.');return}
@@ -366,17 +416,17 @@ if(!window.OQ_LIVE_AUTH_BASE)window.OQ_LIVE_AUTH_BASE='https://identitytoolkit.g
   function render(){
     clearInterval(tick);
     var m=room&&room.meta;
-  showInviteMismatch(room);
+    showInviteMismatch(room);
     if(!m||!getPath(room,'players/'+pid)){screenWait();return}
     if(m.phase==='lobby'){screenWait();return}
     var q=m.q;
     if(m.phase==='question'&&q){
       shownQid=m.questionId||null;
       var mine=getPath(room,'players/'+pid+'/answers/'+m.qIndex);
-      if(mine){screenAnswered(q,mine.c);return}
+      if(mine){screenAnswered(q,answerIndex(m,mine));return}
       var left=(m.limit||20)*1000-(Date.now()-m.qStart);
-      if(left<=0){screenWait();return}
-      screenQuestion(m,q,left);return;
+      if(left<=0&&!(typeof m.pausedAt==='number'&&m.pausedAt>0)){screenWait();return}
+      screenQuestion(m,q);return;
     }
     if(m.phase==='reveal'&&q){
       /* A reveal is only shown for the question it was written with. */

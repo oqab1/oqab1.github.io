@@ -666,9 +666,24 @@ function addTeamGame(){
 function b64e(bytes){var s='';for(var i=0;i<bytes.length;i++)s+=String.fromCharCode(bytes[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function b64d(str){var s=String(str).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var bin=atob(s);var out=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out}
 
+/* The questions to share: the ones being played, or, on the paste screen, the
+   ones the checker can read from the box right now. Sharing must never depend on
+   having pressed Play first. */
+function shareQuestions(){
+  if(S.screen==='paste'){
+    var res=parse(S.text);
+    if(res.errors.length||!res.qs.length)return {qs:null,reason:'fix'};
+    return {qs:res.qs,reason:''};
+  }
+  if(S.quiz&&S.quiz.length)return {qs:S.quiz,reason:''};
+  return {qs:null,reason:'empty'};
+}
+
 function packQuiz(){
   /* The share link carries no name: a quiz link gets forwarded, and a student's name must not ride in a URL. The maker's own screen still shows it. */
-  var obj={v:1,a:'',t:String(S.title||'My quiz').slice(0,60),q:S.quiz.map(function(q){return [q.q,q.opts,q.a,q.why]})};
+  var pick=shareQuestions();
+  if(!pick.qs)return Promise.reject(new Error(pick.reason||'empty'));
+  var obj={v:1,a:'',t:String(S.title||'My quiz').slice(0,60),q:pick.qs.map(function(q){return [q.q,q.opts,q.a,q.why]})};
   var raw=new TextEncoder().encode(JSON.stringify(obj));
   if(typeof CompressionStream==='function'){
     try{
@@ -710,8 +725,10 @@ function unpackQuiz(payload){
 }
 
 function quizLink(){
-  return packQuiz().then(function(p){
-    return location.origin+location.pathname+'#q='+p;
+  var p;
+  try{p=packQuiz()}catch(e){return Promise.reject(e)}
+  return p.then(function(payload){
+    return location.origin+location.pathname+'#q='+payload;
   });
 }
 
@@ -723,7 +740,10 @@ function showShare(){
     var warn=url.length>6000?'<p class="hint" style="color:#a63512">This quiz is big, so the link is long. Some apps cut long links.</p>':'';
     box.innerHTML='<div class="sharebox"><p class="hint" style="margin:.7rem 0 .3rem">Send this link. Your friend gets your quiz; your name is not in the link.</p><input id="linkin" readonly value="'+esc(url)+'"><div class="actions"><button class="b-blue" data-act="copy">Copy link</button><span class="hint" id="copied" style="margin:0"></span></div>'+warn+'</div>';
     var inp=$('#linkin');if(inp){inp.focus();inp.select()}
-  }).catch(function(){box.innerHTML='<p class="hint">The link could not be made in this browser.</p>'});
+  }).catch(function(e){
+    var why=String((e&&e.message)||'');
+    box.innerHTML='<p class="hint" style="color:#a63512">'+(why==='fix'?'Fix the problems above first, then make the link.':why==='empty'?'Write the questions above first, then make the link.':'The link could not be made in this browser.')+'</p>';
+  });
 }
 
 function copyLink(){

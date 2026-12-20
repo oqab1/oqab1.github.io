@@ -57,15 +57,6 @@ td.num,th.num{text-align:right}
 <script src="/preview/shared/footer.js"></script>
 <script src="/preview/shared/nav.js"></script>
 <script src="/preview/shared/firebase-config.js"></script>
-<script>(function(){var of=window.fetch;window.fetch=function(u,o){try{if(typeof u==='string'&&u.indexOf('http://127.0.0.1:9000')===0&&u.indexOf('ns=')<0){u+=(u.indexOf('?')>=0?'&':'?')+'ns=demo-oqab-default-rtdb';}}catch(e){}return of.call(this,u,o)}})();</script>
-<script>/* The lab addresses are kept behind ?lab=1. Without it this page talks to the real
-   quiz service, the same one the live pages used before the merge. */
-if(new URLSearchParams(location.search).get('lab')==='1'){
-  window.OQ_LIVE_DB='http://127.0.0.1:8097/emu';
-  window.OQ_LIVE_AUTH_BASE='http://127.0.0.1:8097/auth/identitytoolkit.googleapis.com';
-}
-if(!window.OQ_LIVE_DB)window.OQ_LIVE_DB='https://oqab-students-default-rtdb.europe-west1.firebasedatabase.app';
-if(!window.OQ_LIVE_AUTH_BASE)window.OQ_LIVE_AUTH_BASE='https://identitytoolkit.googleapis.com';</script>
 
 <script>
 /* Live quiz - host page.
@@ -141,7 +132,18 @@ if(!window.OQ_LIVE_AUTH_BASE)window.OQ_LIVE_AUTH_BASE='https://identitytoolkit.g
     var base=String(window.OQ_LIVE_DB).replace(/\/+$/,'')+'/liveQuiz/'+c;
     function auth(){var t=oqAuth.token();return t?('?auth='+encodeURIComponent(t)):''}
     var s={};
-    function apply(d){if(d.path==='/'||d.path===''||d.path==null){s=d.data||{}}else{setPath(s,d.path,d.data)}onRoom(s)}
+    /* A "patch" event carries only the fields a PATCH touched, so those fields
+       are merged rather than replacing the node. */
+    function apply(d,merge){
+      if(d.path==='/'||d.path===''||d.path==null){s=d.data||{}}
+      else if(merge&&d.data&&typeof d.data==='object'&&!Array.isArray(d.data)){
+        var cur=getPath(s,d.path);
+        if(!cur||typeof cur!=='object'||Array.isArray(cur)){setPath(s,d.path,d.data)}
+        else{Object.keys(d.data).forEach(function(k){if(d.data[k]===null)delete cur[k];else cur[k]=d.data[k]})}
+      }
+      else{setPath(s,d.path,d.data)}
+      onRoom(s);
+    }
     function stream(){
       fetch(base+'.json'+auth(),{headers:{Accept:'text/event-stream'}}).then(function(res){
         var rd=res.body.getReader(),dec=new TextDecoder(),buf='';
@@ -153,7 +155,8 @@ if(!window.OQ_LIVE_AUTH_BASE)window.OQ_LIVE_AUTH_BASE='https://identitytoolkit.g
             while((i=buf.indexOf('\n\n'))>=0){
               var frame=buf.slice(0,i);buf=buf.slice(i+2);var ev='',data='';
               frame.split('\n').forEach(function(l){if(l.indexOf('event:')===0)ev=l.slice(6).trim();else if(l.indexOf('data:')===0)data=l.slice(5).trim();});
-              if(ev==='put'&&data){try{apply(JSON.parse(data))}catch(e){}}
+              /* A PUT arrives as "put", a multi-field PATCH as "patch"; both carry one changed path. */
+              if((ev==='put'||ev==='patch')&&data){try{apply(JSON.parse(data),ev==='patch')}catch(e){}}
             }
             pump();
           }).catch(function(){setTimeout(stream,2000)});
@@ -219,7 +222,7 @@ if(!window.OQ_LIVE_AUTH_BASE)window.OQ_LIVE_AUTH_BASE='https://identitytoolkit.g
       try{localStorage.setItem('oqlive.host',code)}catch(e){}
       state.runId='r'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6);
       state.rev=0;
-      var meta={createdAt:Date.now(),hostUid:oqAuth.uid(),title:quiz.title,total:quiz.qs.length,phase:'lobby',qIndex:-1,points:state.points,limit:state.limit,runId:state.runId,revision:0,rulesVersion:state.rulesVersion||null};
+      var meta={createdAt:Date.now(),hostUid:oqAuth.uid(),title:quiz.title,quizId:quiz.id||null,total:quiz.qs.length,phase:'lobby',qIndex:-1,points:state.points,limit:state.limit,runId:state.runId,revision:0,rulesVersion:state.rulesVersion||null};
       state.relay=makeRelay(code,onRoom);
       save('meta',meta,function(){app.innerHTML='<div class="panel"><h1>Host a live quiz</h1><p class="err">The room could not be created on the server, so it would not have been real. Nothing was started.</p></div>';return false});
       screenLobby();
@@ -349,15 +352,15 @@ if(!window.OQ_LIVE_AUTH_BASE)window.OQ_LIVE_AUTH_BASE='https://identitytoolkit.g
       '<h2>Who is in ('+names.length+')</h2><div class="players" id="pl">'+
       (names.length?names.map(function(p){
         var pl=players[p.pid]||{};var seen=pl.seen||0;var live=(Date.now()-(state.clockOffset||0))-seen<20000;
-        return '<span class="chip"><i title="'+(live?'connected':'not connected')+'" style="display:inline-block;width:.55rem;height:.55rem;border-radius:50%;margin-right:.4rem;background:'+(live?'#2fb36a':'#9aa4ae')+'"></i>'+esc(p.name)+'<!-- kick hidden in the test build: the deployed rules refuse a host write to a player -->'+'</span>';
+        /* The kick control is not offered in this build: the deployed rules refuse a host
+           write to another player's node, so a button here would fail in front of the class. */
+        return '<span class="chip"><i title="'+(live?'connected':'not connected')+'" style="display:inline-block;width:.55rem;height:.55rem;border-radius:50%;margin-right:.4rem;background:'+(live?'#2fb36a':'#9aa4ae')+'"></i>'+esc(p.name)+'</span>';
       }).join(''):'<span class="small">Nobody yet.</span>')+
       '</div>'+
       '<div style="margin-top:1rem"><button class="go" id="start" '+(names.length?'':'disabled')+'>Start the game</button>'+
       '<button class="ghost" id="cancel">Close room</button></div></div>';
     drawQR(playerUrl());
-    Array.prototype.forEach.call(app.querySelectorAll('[data-kick]'),function(b){
-      b.onclick=function(){var pid=b.getAttribute('data-kick');var pl=state.room.players||{};if(pl[pid]){state.relay.put('players/'+pid,null);}};
-    });
+    /* No kick control is rendered, so nothing is wired for one. */
     document.getElementById('start').onclick=function(){startGame();};
     document.getElementById('cancel').onclick=function(){closeRoom();};
   }
@@ -388,10 +391,14 @@ if(!window.OQ_LIVE_AUTH_BASE)window.OQ_LIVE_AUTH_BASE='https://identitytoolkit.g
     state.rev=(state.rev||0)+1;
     var opens=Date.now();
     var meta={createdAt:old.createdAt||Date.now(),hostUid:oqAuth.uid(),title:state.quiz.title,
+      quizId:old.quizId||(state.quiz&&state.quiz.id)||null,
       total:state.quiz.qs.length,phase:'question',qIndex:state.qIndex,questionId:questionId,
       runId:state.runId||old.runId||null,revision:state.rev,
       q:{text:q.q,options:q.c.slice(),optionIds:(q.optionIds||null)},qStart:opens,closesAt:opens+state.limit*1000,
       openedAt:{'.sv':'timestamp'},
+      /* The speed bonus is a room setting, published with the question so the
+         player page scores exactly the way the board does. */
+      bonus:state.bonus?1:0,
       limit:state.limit,points:state.points,correct:null,why:null};
     save('meta',meta);
     /* The deadline is the server's, not this laptop's: read the stored opening
@@ -436,7 +443,9 @@ if(!window.OQ_LIVE_AUTH_BASE)window.OQ_LIVE_AUTH_BASE='https://identitytoolkit.g
       /* Never act on a question whose own data has not landed yet: a stale
          copy carries the previous question's start time and would fire at once. */
       if(!m.questionId||m.questionId!==state.questionId)return;
-      if(left<=0||(n>0&&a>=n)){clearInterval(state.tick);reveal();}
+      /* Reveal only when the window closes. The teacher's own button is the
+         other route; a class where everyone answers early keeps its window. */
+      if(left<=0){clearInterval(state.tick);reveal();}
     },150);
   }
   /* Teacher controls. Pause freezes the clock for everyone by moving the room's
@@ -530,6 +539,8 @@ if(!window.OQ_LIVE_AUTH_BASE)window.OQ_LIVE_AUTH_BASE='https://identitytoolkit.g
   }
   function computeBoard(correctOverride){
     var m=state.room.meta||{};var P=m.points||P_DEFAULT;var T=(m.limit||LIMIT_DEFAULT)*1000;
+    /* The room's own setting wins, so a resumed room keeps the rule it started with. */
+    var bonusOn=(typeof m.bonus==='number')?!!m.bonus:!!state.bonus;
     var key=state.answersKey.slice();
     if(typeof correctOverride==='number')key[m.qIndex]=correctOverride;
     var players=state.room.players||{};
@@ -540,7 +551,7 @@ if(!window.OQ_LIVE_AUTH_BASE)window.OQ_LIVE_AUTH_BASE='https://identitytoolkit.g
         var a=ans[k];var kk=key[parseInt(k,10)];
         var ci=answerIndex(parseInt(k,10),a);
         var el=(a&&typeof a.ms==='number')?a.ms:(a&&typeof a.at==='number'?a.at:0);
-        if(a&&typeof kk==='number'&&ci===kk){correct++;var ms=Math.min(Math.max(0,el||0),T);tsum+=ms;if(state.bonus)bonus+=Math.round(0.5*P*(1-ms/T));}
+        if(a&&typeof kk==='number'&&ci===kk){correct++;var ms=Math.min(Math.max(0,el||0),T);tsum+=ms;if(bonusOn)bonus+=Math.round(0.5*P*(1-ms/T));}
       });
       var score=correct*P+bonus;
       return {pid:pid,name:dn[pid]||p.name||'?',correct:correct,score:score,avg:correct?tsum/correct:Number.MAX_SAFE_INTEGER};
