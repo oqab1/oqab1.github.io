@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Quizzes | Oqab English</title>
+<meta name="description" content="Quizzes written by students and approved by Mr. Ahmed Oqab. Play solo or as a team.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/preview/shared/nav.css">
+<style>
+:root{--green:#1f6b4f;--green-d:#17543e;--navy:#0b2545;--navy2:#123566;--ink:#2b2b2b;--muted:#5f5648;--cream:#f6f2ea;--card:#fffdf7;--line:#d9d1c0;--gold:#e6c46a}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Bree Serif',Georgia,serif;color:var(--ink);background:var(--cream);line-height:1.6}
+.hero{background:var(--navy);color:#fff;padding:1.6rem .9rem 1.4rem}
+.hero .in{max-width:1000px;margin:0 auto}
+.hero h1{margin:0 0 .3rem;font-size:1.7rem;line-height:1.25}
+.hero p{margin:0;color:#cfe0f7;font-size:1rem;max-width:38rem}
+.wrap{max-width:1000px;margin:0 auto;padding:1.1rem .9rem 2.4rem}
+.bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:0 0 1rem}
+.bar label{font-size:.9rem;color:var(--navy);display:flex;align-items:center;gap:.4rem}
+select{font:inherit;font-size:.95rem;padding:.45rem .6rem;border:1px solid var(--line);border-radius:.5rem;background:#fff;color:var(--ink)}
+.btn{display:inline-block;font:inherit;font-size:1rem;padding:.6rem .95rem;border-radius:.6rem;border:1px solid var(--green);background:var(--green);color:#fff;text-decoration:none;cursor:pointer;text-align:center}
+.btn.ghost{background:#fff;color:var(--green-d)}
+.btn.small{font-size:.9rem;padding:.4rem .7rem}
+.bar .submit{margin-inline-start:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.8rem;padding:.9rem;display:flex;flex-direction:column;gap:.5rem}
+.card h2{margin:0;font-size:1.08rem;line-height:1.3;color:var(--navy)}
+.tags{display:flex;gap:.35rem;flex-wrap:wrap}
+.tag{font-size:.76rem;background:#eef2f8;color:var(--navy2);border:1px solid #d5e0ef;border-radius:2rem;padding:.12rem .5rem}
+.tag.grade{background:#fdf4dc;border-color:#ecd9a8;color:#6b4d09}
+.by{font-size:.85rem;color:var(--muted)}
+.acts{display:flex;gap:.5rem;margin-top:auto;padding-top:.4rem}
+.acts .btn{flex:1}
+.empty{background:#fffdf7;border:1px dashed var(--line);border-radius:.8rem;padding:1.4rem;text-align:center;color:var(--muted)}
+footer{max-width:1000px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);font-size:.85rem;text-align:center}
+.note{font-size:.85rem;color:var(--muted)}
+@media(max-width:520px){.hero h1{font-size:1.4rem}.bar .submit{width:100%;margin:0}}
+</style>
+</head>
+<body>
+<div data-oqnav></div>
+
+<section class="hero">
+  <div class="in">
+    <h1>Student Quizzes</h1>
+    <p>Quizzes written by students, checked by Mr. Ahmed Oqab. Play on your own or as a team.</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="bar">
+    <label>Subject
+      <select id="f-sub"><option value="">All subjects</option></select>
+    </label>
+    <label>Grade
+      <select id="f-grade"><option value="">All grades</option></select>
+    </label>
+    <a class="btn ghost submit" href="/quizzes/submit/">Submit a quiz</a>
+  </div>
+
+  <div id="list" class="grid"></div>
+  <p class="note" id="count"></p>
+</main>
+
+<div data-oqfooter></div>
+<script src="/preview/shared/firebase-config.js"></script>
+<script>/* isolated build: ?fixture= swaps the Firestore layer for a synthetic record */
+document.write('<script src="'+(new URLSearchParams(location.search).get('fixture')?'/shared/uqe-fixture.js':'/shared/quizzes.js')+'"><\/script>');</script>
+<script src="/preview/shared/uqe.js"></script>
+<script src="/preview/shared/nav.js"></script>
+<script src="/preview/shared/footer.js"></script>
+<script>
+(function () {
+  var sub = document.getElementById('f-sub'), gr = document.getElementById('f-grade');
+  OQZ.SUBJECTS.forEach(function (s) { var o = document.createElement('option'); o.value = s; o.textContent = s; sub.appendChild(o); });
+  OQZ.GRADES.forEach(function (g) { var o = document.createElement('option'); o.value = g; o.textContent = 'Grade ' + g; gr.appendChild(o); });
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+
+  function render() {
+    var err = OQZ.error && OQZ.error();
+    if (err) {
+      document.getElementById('list').innerHTML = '<div class="empty"><strong>The quizzes could not load.</strong><br>Check your connection and reload the page.</div>';
+      document.getElementById('count').textContent = '';
+      return;
+    }
+    var qs = OQZ.approved().slice();
+    var s = sub.value, g = gr.value;
+    if (s) qs = qs.filter(function (q) { return q.subject === s; });
+    if (g) qs = qs.filter(function (q) { return String(q.grade) === g; });
+    var list = document.getElementById('list');
+    if (!qs.length) {
+      list.innerHTML = '<div class="empty">No quizzes here yet' + (s || g ? ' for that filter' : '') + '.<br>Ask a student to submit one.</div>';
+    } else {
+      list.innerHTML = qs.map(function (q) {
+        return '<article class="card">' +
+          '<h2>' + esc(q.title) + '</h2>' +
+          '<div class="tags"><span class="tag">' + esc(q.subject) + '</span><span class="tag grade">Grade ' + esc(q.grade) + '</span><span class="tag">' + q.count + ' questions</span></div>' +
+          '<div class="by">' + esc(q.subject) + ' · Grade ' + esc(q.grade) + '</div>' +
+          '<div class="acts">' +
+            (window.OQE && OQE.flagOn()
+              ? '<a class="btn small" data-testid="play" href="/quizzes/play/?id=' + encodeURIComponent(q.id) + (new URLSearchParams(location.search).get('fixture') ? '&fixture=' + encodeURIComponent(new URLSearchParams(location.search).get('fixture')) : '') + '">Play</a>'
+              : '<a class="btn small" href="/quizzes/play/?id=' + encodeURIComponent(q.id) + '&mode=solo">Play solo</a>' +
+                '<a class="btn small ghost" href="/quizzes/play/?id=' + encodeURIComponent(q.id) + '&mode=team">Team game</a>') +
+          '</div></article>';
+      }).join('');
+    }
+    document.getElementById('count').textContent = qs.length + ' quiz' + (qs.length === 1 ? '' : 'zes') + ' shown';
+  }
+  sub.addEventListener('change', render);
+  gr.addEventListener('change', render);
+  OQZ.ready.then(render, render);
+})();
+</script>
+</body>
+</html>
