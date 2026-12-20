@@ -201,6 +201,28 @@
     });
   }
 
+  /* Who is signed in, right now.
+     The cached user is filled when this module first loads, which can be before
+     the account layer finishes signing in - that is exactly how a signed-in
+     student got "Sign in first" from the publish button. So every write asks the
+     live auth state when the cache is empty, instead of trusting it. */
+  function whoami() {
+    if (cache.user) return Promise.resolve(cache.user);
+    return load().then(currentUser).then(function (u) {
+      if (!u) return null;
+      return load().then(function (a) {
+        return a.dbMod.getDoc(a.dbMod.doc(a.db, 'users', u.uid)).then(function (snap) {
+          var d = snap.exists() ? snap.data() : {};
+          cache.user = { uid: u.uid, role: d.role === 'teacher' ? 'teacher' : 'student', displayName: d.displayName || '', code: d.code || '', classId: d.classId || '' };
+          return teacherCheck(a, u).then(function (isT) {
+            cache.user.teacher = isT; cache.user.role = isT ? 'teacher' : 'student';
+            return cache.user;
+          });
+        });
+      });
+    }).catch(function () { return null; });
+  }
+
   function quiet(p) { return p.catch(function () { return null; }); }
 
   function refresh() {
@@ -349,7 +371,8 @@
        body or a body without an owner. The owner record carries ownerUid from
        the signed-in account, never from a field a page supplied. */
     publish: function (quiz, visibility) {
-      if (!cache.user) return Promise.reject(fail('auth', 'Sign in first, then save the quiz to your account.'));
+      return whoami().then(function (me) {
+      if (!me) throw fail('auth', 'Sign in first, then save the quiz to your account.');
       var vis = visibility === 'private' ? 'private' : (visibility === 'draft' ? 'draft' : 'public');
       var wanted = String((quiz && quiz.id) || '').replace(/[^A-Za-z0-9_-]/g, '');
       var body = contentOnly(quiz, { approvedAt: new Date().toISOString() });
@@ -359,16 +382,18 @@
         var ownerRef = dbMod.doc(db, 'quizOwners', quizRef.id);
         var privRef = dbMod.doc(db, 'quizPrivate', quizRef.id);
         var batch = dbMod.writeBatch(db);
-        batch.set(ownerRef, { ownerUid: cache.user.uid, visibility: vis, createdAt: new Date().toISOString() });
+        batch.set(ownerRef, { ownerUid: me.uid, visibility: vis, createdAt: new Date().toISOString() });
         if (vis === 'public') batch.set(quizRef, body);
         else batch.set(privRef, body);
         return batch.commit().then(function () { return quizRef.id; });
+      });
       }).then(function (id) { return refresh().then(function () { return id; }); });
     },
 
     /* Editing keeps the id, so every link already shared keeps working. */
     update: function (id, quiz, visibility) {
-      if (!cache.user) return Promise.reject(fail('auth', 'Sign in first.'));
+      return whoami().then(function (me) {
+      if (!me) throw fail('auth', 'Sign in first.');
       var cur = cache.mine.filter(function (q) { return q.id === id; })[0];
       if (!cur) return Promise.reject(fail('missing', 'That quiz is not in your account.'));
       var vis = visibility || cur.visibility || 'private';
@@ -379,10 +404,11 @@
         var privRef = dbMod.doc(db, 'quizPrivate', id);
         var ownerRef = dbMod.doc(db, 'quizOwners', id);
         var batch = dbMod.writeBatch(db);
-        batch.set(ownerRef, { ownerUid: cache.user.uid, visibility: vis, createdAt: cur.createdAt || new Date().toISOString(), updatedAt: new Date().toISOString() }, { merge: true });
+        batch.set(ownerRef, { ownerUid: me.uid, visibility: vis, createdAt: cur.createdAt || new Date().toISOString(), updatedAt: new Date().toISOString() }, { merge: true });
         if (vis === 'public') { batch.set(quizRef, body); batch.delete(privRef); }
         else { batch.set(privRef, body); batch.delete(quizRef); }
         return batch.commit();
+      });
       }).then(refresh);
     },
 
@@ -396,7 +422,8 @@
     },
 
     remove: function (id) {
-      if (!cache.user) return Promise.reject(fail('auth', 'Sign in first.'));
+      return whoami().then(function (me) {
+      if (!me) throw fail('auth', 'Sign in first.');
       var cur = cache.mine.filter(function (q) { return q.id === id; })[0];
       if (!cur) return Promise.reject(fail('missing', 'That quiz is not in your account.'));
       return load().then(function (a) {
@@ -406,6 +433,7 @@
         batch.delete(dbMod.doc(db, 'quizzes', id));
         batch.delete(dbMod.doc(db, 'quizPrivate', id));
         return batch.commit();
+      });
       }).then(refresh);
     },
 
@@ -413,7 +441,7 @@
        that names somebody else (permission). The rules cannot tell those apart,
        so the page has to. */
     ownershipOf: function (id) {
-      return load().then(function (a) {
+      return whoami().then(function () { return load(); }).then(function (a) {
         return a.dbMod.getDoc(a.dbMod.doc(a.db, 'quizOwners', id)).then(function (snap) {
           if (!snap.exists()) return { state: 'none' };
           var d = snap.data() || {};
