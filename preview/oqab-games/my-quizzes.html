@@ -23,6 +23,7 @@
   .empty{background:var(--card);border:2px dashed var(--line);border-radius:.7rem;padding:1.2rem;text-align:center}
   .note{margin-top:1rem;font-size:.9rem;color:#5b5347}
 </style>
+<script src="/preview/shared/count-guard.js?v=v1.22"></script>
 </head>
 <body>
 <div class="wrap">
@@ -35,9 +36,9 @@
   <p class="note" id="note"></p>
   <p><a class="btn b-green" href="create-quiz.html">Create another quiz</a></p>
 </div>
-<script src="/preview/shared/firebase-config.js?v=v1.21"></script>
-<script src="/preview/shared/quizzes.js?v=v1.21"></script>
-<script src="/preview/shared/account.js?v=v1.21"></script>
+<script src="/preview/shared/firebase-config.js?v=v1.22"></script>
+<script src="/preview/shared/quizzes.js?v=v1.22"></script>
+<script src="/preview/shared/account.js?v=v1.22"></script>
 <script>
 (function () {
   'use strict';
@@ -194,12 +195,29 @@
       if (at >= 0) all.splice(at, 1);
       write(all); draw();
     } else if (act === 'import' && g) {
-      /* Consent is the click itself, and it always lands as a NEW private copy:
-         nothing already published is claimed. */
+      /* Consent is the click itself, and it saves THIS draft only. The sign-in
+         adoption must not then sweep every other draft in the same visit, and
+         the draft must remember it is in the account so it stops offering to
+         save itself again. */
+      adoptRan = true;
+      var draft = g;
       run({ go: function () {
-        return OQZ.publish({ title: g.title, subject: g.subject, grade: g.grade, count: g.qs.length,
-          questions: g.qs.map(function (q) { return { q: q.q, opts: q.c, ans: q.a, why: q.w || '' }; }) }, 'private');
-      } }).then(function () { $('note').textContent = 'Saved to your account as a private quiz. The draft stays here.'; draw(); }, draw);
+        return OQZ.publish({ title: draft.title, subject: draft.subject, grade: draft.grade, count: draft.qs.length,
+          questions: draft.qs.map(function (q) { return { q: q.q, opts: q.c, ans: q.a, why: q.w || '' }; }) }, 'private');
+      } }).then(function (acctId) {
+        try {
+          var lib = read();
+          var at2 = -1;
+          for (var k = 0; k < lib.length; k++) if (lib[k] && lib[k].id === draft.id) { at2 = k; break; }
+          if (at2 >= 0 && acctId) {
+            lib[at2].adoptedBy = (window.OQZ && OQZ.user && OQZ.user()) ? OQZ.user().uid : 'me';
+            lib[at2].adoptedId = acctId;
+            write(lib);
+          }
+        } catch (e) {}
+        $('note').textContent = 'Saved to your account as a private quiz. This draft is in your account now, so there is nothing left to save from here.';
+        draw();
+      }, draw);
     } else if (act === 'cloud-share' && cloud) {
       /* Pressing Share must show the link, not just try to copy it: a teacher who
          cannot see the result cannot tell whether anything happened. The link is
