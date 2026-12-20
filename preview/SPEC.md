@@ -169,10 +169,11 @@ A tile can be a body-weight challenge instead of a question (push-ups, squats, j
 - Skip = no points, no penalty.
 
 ## Gift card (team games)
-- Fires after a **correct** answer, 25% of the time, never twice in a row for the same team.
-- The team takes **15 points from one other team**, chosen on a card in the middle of the screen.
+- It is a **roll chance**, not a share of anybody's points: after a correct answer the card rolls once at **10%**. It never fires twice in a row, at most **3 times in a game of 30**, and never on a question that already carries a power-up or a physical challenge.
+- The team takes up to **15 points from one other team**, chosen on a card in the middle of the screen. If the other team has fewer than 15, the card shows the amount that would actually move.
 - Only teams that still have points are offered as targets. A team on zero is not an option.
-- If every other team is on zero the card does not appear at all: no empty card, no fallback to taking nothing.
+- If no other team has points, the card does not appear at all: no empty card, no fallback, no deduction, and the correct-answer points stay.
+- The gift log records the question number, both teams, the amount, and both balances before and after. It is kept after the round ends, on the results screen.
 - Scores never go negative. This replaces the older rule that a team could be taken below zero (ruled by Ahmed, 2026-12-20).
 
 ## Look
