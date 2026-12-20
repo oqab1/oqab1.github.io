@@ -1,0 +1,1204 @@
+{
+ "items": [
+  {
+   "id": "grammar-u5-review-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 28,
+   "lesson_ref": "Lesson 28: Adjectives",
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "After the marathon race, the runners felt tired. Which word is a predicate adjective?",
+   "question": "After the marathon race, the runners felt tired. Which word is a predicate adjective?",
+   "options": [
+    "marathon",
+    "race",
+    "felt",
+    "tired"
+   ],
+   "options_by_letter": {
+    "A": "marathon",
+    "B": "race",
+    "C": "felt",
+    "D": "tired"
+   },
+   "correct_index": 3,
+   "correct_letter": "D",
+   "option_notes": [
+    "Marathon describes race.",
+    "Race is the noun.",
+    "Felt is the linking verb.",
+    "Yes: tired describes the runners after felt."
+   ],
+   "explanation": {
+    "answer": "tired",
+    "evidence_or_rule": "'Tired' follows the linking verb 'felt' and describes the subject, 'runners,' so it is a predicate adjective.",
+    "distractor_note": "'Marathon' is tempting because it describes the race, but it does not follow a linking verb or describe the subject.",
+    "strategy": "For a predicate adjective, look after a linking verb such as feel, seem, or be, then check what describes the subject."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u5-review-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 28,
+   "lesson_ref": "Lesson 28: Adjectives",
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "The ___ gate blocked the path to the garden. (repair)",
+   "question": "The ___ gate blocked the path to the garden. (repair)",
+   "options": [
+    "repairing",
+    "repaired",
+    "repairs",
+    "repair"
+   ],
+   "options_by_letter": {
+    "A": "repairing",
+    "B": "repaired",
+    "C": "repairs",
+    "D": "repair"
+   },
+   "correct_index": 1,
+   "correct_letter": "B",
+   "option_notes": [
+    "Repairing would describe something doing the repairing.",
+    "Yes: repaired describes the gate's condition.",
+    "Repairs is a verb form.",
+    "Repair is the base verb."
+   ],
+   "explanation": {
+    "answer": "repaired",
+    "evidence_or_rule": "The past participle 'repaired' works as an adjective describing the condition of the gate.",
+    "distractor_note": "'Repairing' is tempting because -ing forms can be adjectives, but the gate is not doing the repairing; it received the repair.",
+    "strategy": "Ask whether the noun does the action (-ing) or receives it (usually -ed) before choosing a participle adjective."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u5-review-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 29,
+   "lesson_ref": "Lesson 29: Articles and Proper Adjectives",
+   "type": "mcq",
+   "shape": "correct-phrase",
+   "stem": "Which phrase uses the correct article?",
+   "question": "Which phrase uses the correct article?",
+   "options": [
+    "an university",
+    "a honest answer",
+    "an European map",
+    "a uniform"
+   ],
+   "options_by_letter": {
+    "A": "an university",
+    "B": "a honest answer",
+    "C": "an European map",
+    "D": "a uniform"
+   },
+   "correct_index": 3,
+   "correct_letter": "D",
+   "option_notes": [
+    "An cannot come before the yoo sound in university.",
+    "A cannot come before the vowel sound in honest.",
+    "An cannot come before the yoo sound in European.",
+    "Yes: a comes before the yoo sound in uniform."
+   ],
+   "explanation": {
+    "answer": "a uniform",
+    "evidence_or_rule": "'Uniform' begins with a 'yoo' consonant sound, so it takes 'a,' not 'an.'",
+    "distractor_note": "'An university' is tempting because university starts with a vowel letter, but its first sound is a consonant sound.",
+    "strategy": "Listen to the first sound, not the first letter: use 'an' only before a vowel sound."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u5-review-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 29,
+   "lesson_ref": "Lesson 29: Articles and Proper Adjectives",
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence capitalizes the proper adjective correctly?",
+   "question": "Which sentence capitalizes the proper adjective correctly?",
+   "options": [
+    "We tasted egyptian dates at the market.",
+    "The Saudi flag flew above the school.",
+    "The moroccan tiles covered the fountain wall.",
+    "A japanese camera sat on the desk."
+   ],
+   "options_by_letter": {
+    "A": "We tasted egyptian dates at the market.",
+    "B": "The Saudi flag flew above the school.",
+    "C": "The moroccan tiles covered the fountain wall.",
+    "D": "A japanese camera sat on the desk."
+   },
+   "correct_index": 1,
+   "correct_letter": "B",
+   "option_notes": [
+    "Egyptian needs a capital letter.",
+    "Yes: Saudi is a proper adjective with a capital.",
+    "Moroccan needs a capital letter.",
+    "Japanese needs a capital letter."
+   ],
+   "explanation": {
+    "answer": "The Saudi flag flew above the school.",
+    "evidence_or_rule": "'Saudi' is a proper adjective formed from a proper noun, so it begins with a capital letter.",
+    "distractor_note": "The other sentences are tempting because the describing words are real proper adjectives, but they are written with small letters.",
+    "strategy": "Whenever a describing word comes from a place or people name, check that it starts with a capital letter."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u5-review-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 30,
+   "lesson_ref": "Lesson 30: Comparative and Superlative Adjectives",
+   "type": "mcq",
+   "shape": "choose-irregular-form",
+   "stem": "Of the three plans, this one is the ___. (good)",
+   "question": "Of the three plans, this one is the ___. (good)",
+   "options": [
+    "best",
+    "better",
+    "goodest",
+    "more good"
+   ],
+   "options_by_letter": {
+    "A": "best",
+    "B": "better",
+    "C": "goodest",
+    "D": "more good"
+   },
+   "correct_index": 0,
+   "correct_letter": "A",
+   "option_notes": [
+    "Yes: best is the superlative of good.",
+    "Better compares only two.",
+    "Goodest is not a word.",
+    "More good is not correct."
+   ],
+   "explanation": {
+    "answer": "best",
+    "evidence_or_rule": "Three plans are compared, so use the superlative of 'good,' which is the irregular form 'best.'",
+    "distractor_note": "'Better' is tempting because it is a real form of 'good,' but it compares only two things.",
+    "strategy": "Count what is compared: two takes the comparative, three or more takes the superlative."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u5-review-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 30,
+   "lesson_ref": "Lesson 30: Comparative and Superlative Adjectives",
+   "type": "mcq",
+   "shape": "complete-sentence",
+   "stem": "The second bridge is ___ than the first bridge. (long)",
+   "question": "The second bridge is ___ than the first bridge. (long)",
+   "options": [
+    "longest",
+    "more longest",
+    "longer",
+    "long"
+   ],
+   "options_by_letter": {
+    "A": "longest",
+    "B": "more longest",
+    "C": "longer",
+    "D": "long"
+   },
+   "correct_index": 2,
+   "correct_letter": "C",
+   "option_notes": [
+    "Longest compares three or more.",
+    "More longest doubles the comparison.",
+    "Yes: longer goes with than.",
+    "Long is the plain form."
+   ],
+   "explanation": {
+    "answer": "longer",
+    "evidence_or_rule": "Two bridges are compared and 'than' is used, so the comparative 'longer' is correct.",
+    "distractor_note": "'Longest' is tempting because it is a comparing form, but it is the superlative for more than two.",
+    "strategy": "When you see 'than,' think comparative: usually -er for a short adjective."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u5-review-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 31,
+   "lesson_ref": "Lesson 31: More Comparative and Superlative Adjectives",
+   "type": "mcq",
+   "shape": "complete-sentence",
+   "stem": "This puzzle is ___ than the last one. (difficult)",
+   "question": "This puzzle is ___ than the last one. (difficult)",
+   "options": [
+    "most difficult",
+    "difficulter",
+    "more difficult",
+    "difficultest"
+   ],
+   "options_by_letter": {
+    "A": "most difficult",
+    "B": "difficulter",
+    "C": "more difficult",
+    "D": "difficultest"
+   },
+   "correct_index": 2,
+   "correct_letter": "C",
+   "option_notes": [
+    "Most difficult compares three or more.",
+    "Difficulter is not a word.",
+    "Yes: difficult takes more in the comparative.",
+    "Difficultest is not a word."
+   ],
+   "explanation": {
+    "answer": "more difficult",
+    "evidence_or_rule": "'Difficult' has three syllables, so its comparative is formed with 'more': more difficult.",
+    "distractor_note": "'Most difficult' is tempting, but 'most' makes a superlative for a whole group, not a comparison of two with 'than.'",
+    "strategy": "Count the syllables first: a long adjective usually needs 'more' for two and 'most' for a group."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u5-review-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 31,
+   "lesson_ref": "Lesson 31: More Comparative and Superlative Adjectives",
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses a negative comparison correctly?",
+   "question": "Which sentence uses a negative comparison correctly?",
+   "options": [
+    "This road is less crowded than that road.",
+    "This road is more less crowded than that road.",
+    "This road is the least crowded than that road.",
+    "This road is more crowdedest than that road."
+   ],
+   "options_by_letter": {
+    "A": "This road is less crowded than that road.",
+    "B": "This road is more less crowded than that road.",
+    "C": "This road is the least crowded than that road.",
+    "D": "This road is more crowdedest than that road."
+   },
+   "correct_index": 0,
+   "correct_letter": "A",
+   "option_notes": [
+    "Yes: less crowded than makes the negative comparison.",
+    "More less doubles the comparison.",
+    "Least does not go with than.",
+    "More crowdedest doubles the comparison."
+   ],
+   "explanation": {
+    "answer": "This road is less crowded than that road.",
+    "evidence_or_rule": "'Less crowded than' correctly makes a negative comparison between two roads.",
+    "distractor_note": "'More less crowded' is tempting if you try to strengthen the comparison, but it doubles the comparison markers.",
+    "strategy": "Use only one comparison marker: more, most, less, or least, never two together."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u5-review-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "lesson_ref": "Lesson 32: Demonstratives",
+   "type": "mcq",
+   "shape": "identify-function",
+   "stem": "Those bicycles belong to the club. In this sentence, 'Those' is ___.",
+   "question": "Those bicycles belong to the club. In this sentence, 'Those' is ___.",
+   "options": [
+    "a pronoun that replaces a noun",
+    "a demonstrative adjective",
+    "an article before a noun",
+    "an adverb describing a verb"
+   ],
+   "options_by_letter": {
+    "A": "a pronoun that replaces a noun",
+    "B": "a demonstrative adjective",
+    "C": "an article before a noun",
+    "D": "an adverb describing a verb"
+   },
+   "correct_index": 1,
+   "correct_letter": "B",
+   "option_notes": [
+    "Those describes the noun bicycles here.",
+    "Yes: it comes before the noun bicycles.",
+    "An article would be the or a.",
+    "Those does not describe a verb."
+   ],
+   "explanation": {
+    "answer": "a demonstrative adjective",
+    "evidence_or_rule": "'Those' comes before and describes the noun 'bicycles,' so it is a demonstrative adjective.",
+    "distractor_note": "The pronoun choice is tempting because 'those' can stand alone, but here it does not replace a noun; it points out which bicycles.",
+    "strategy": "Check what follows the demonstrative: if a noun follows, it is working as an adjective."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u5-review-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "lesson_ref": "Lesson 32: Demonstratives",
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "___ books in my hands are heavy.",
+   "question": "___ books in my hands are heavy.",
+   "options": [
+    "Them",
+    "This",
+    "These here",
+    "These"
+   ],
+   "options_by_letter": {
+    "A": "Them",
+    "B": "This",
+    "C": "These here",
+    "D": "These"
+   },
+   "correct_index": 3,
+   "correct_letter": "D",
+   "option_notes": [
+    "Them cannot describe a noun.",
+    "This is singular.",
+    "Here is never added after these.",
+    "Yes: these is plural and close by."
+   ],
+   "explanation": {
+    "answer": "These",
+    "evidence_or_rule": "'Books' is plural and close by ('in my hands'), so the demonstrative adjective is 'these.'",
+    "distractor_note": "'These here' is tempting because it sounds emphatic, but 'here' should not be added to a demonstrative adjective.",
+    "strategy": "Match number and distance: this/these for close things, that/those for things farther away."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u5-review-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 33,
+   "lesson_ref": "Lesson 33: Adverbs",
+   "type": "mcq",
+   "shape": "identify-adverb",
+   "stem": "Our quite tall tower model won a prize. Which word is an adverb?",
+   "question": "Our quite tall tower model won a prize. Which word is an adverb?",
+   "options": [
+    "model",
+    "prize",
+    "quite",
+    "tall"
+   ],
+   "options_by_letter": {
+    "A": "model",
+    "B": "prize",
+    "C": "quite",
+    "D": "tall"
+   },
+   "correct_index": 2,
+   "correct_letter": "C",
+   "option_notes": [
+    "Model is a noun.",
+    "Prize is a noun.",
+    "Yes: quite modifies tall.",
+    "Tall is the adjective being modified."
+   ],
+   "explanation": {
+    "answer": "quite",
+    "evidence_or_rule": "'Quite' modifies the adjective 'tall' by telling how tall, so it is an adverb.",
+    "distractor_note": "'Tall' is tempting because it gives information, but it describes the noun 'model,' so it is an adjective.",
+    "strategy": "Find the word being described: an adverb can modify a verb, an adjective, or another adverb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u5-review-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 33,
+   "lesson_ref": "Lesson 33: Adverbs",
+   "type": "mcq",
+   "shape": "identify-adverb",
+   "stem": "The friendly coach spoke calmly to the team. Which word is an adverb?",
+   "question": "The friendly coach spoke calmly to the team. Which word is an adverb?",
+   "options": [
+    "friendly",
+    "coach",
+    "calmly",
+    "spoke"
+   ],
+   "options_by_letter": {
+    "A": "friendly",
+    "B": "coach",
+    "C": "calmly",
+    "D": "spoke"
+   },
+   "correct_index": 2,
+   "correct_letter": "C",
+   "option_notes": [
+    "Friendly is an adjective.",
+    "Coach is a noun.",
+    "Yes: calmly tells how he spoke.",
+    "Spoke is the verb it modifies."
+   ],
+   "explanation": {
+    "answer": "calmly",
+    "evidence_or_rule": "'Calmly' tells how the coach spoke, so it modifies the verb 'spoke' and is an adverb.",
+    "distractor_note": "'Friendly' is tempting because it ends in -ly, but it describes the noun 'coach,' so it is an adjective.",
+    "strategy": "Do not trust the -ly ending alone; check the word's job in the sentence."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u5-review-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 34,
+   "lesson_ref": "Lesson 34: Intensifiers",
+   "type": "mcq",
+   "shape": "word-modified",
+   "stem": "The mathematics test was quite hard today. The intensifier 'quite' modifies which word?",
+   "question": "The mathematics test was quite hard today. The intensifier 'quite' modifies which word?",
+   "options": [
+    "hard",
+    "mathematics",
+    "test",
+    "today"
+   ],
+   "options_by_letter": {
+    "A": "hard",
+    "B": "mathematics",
+    "C": "test",
+    "D": "today"
+   },
+   "correct_index": 0,
+   "correct_letter": "A",
+   "option_notes": [
+    "Yes: quite intensifies hard.",
+    "Mathematics describes test.",
+    "Test is the noun.",
+    "Today tells when."
+   ],
+   "explanation": {
+    "answer": "hard",
+    "evidence_or_rule": "'Quite' intensifies the adjective 'hard' by telling how hard the test was.",
+    "distractor_note": "'Today' is tempting because it is near the end, but it tells when, and 'quite' does not describe it.",
+    "strategy": "An intensifier strengthens an adjective or adverb, so look for the describing word right after it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u5-review-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 34,
+   "lesson_ref": "Lesson 34: Intensifiers",
+   "type": "mcq",
+   "shape": "not-intensifier",
+   "stem": "Which word is NOT an intensifier?",
+   "question": "Which word is NOT an intensifier?",
+   "options": [
+    "almost",
+    "nearly",
+    "yesterday",
+    "extremely"
+   ],
+   "options_by_letter": {
+    "A": "almost",
+    "B": "nearly",
+    "C": "yesterday",
+    "D": "extremely"
+   },
+   "correct_index": 2,
+   "correct_letter": "C",
+   "option_notes": [
+    "Almost is an intensifier.",
+    "Nearly is an intensifier.",
+    "Yes: yesterday tells when.",
+    "Extremely is an intensifier."
+   ],
+   "explanation": {
+    "answer": "yesterday",
+    "evidence_or_rule": "'Yesterday' tells when something happened; it does not intensify an adjective or adverb.",
+    "distractor_note": "'Almost' and 'nearly' are tempting because they seem weaker than 'extremely,' but they are still common intensifiers.",
+    "strategy": "Ask whether the word answers 'how much?' about a describing word; if it answers 'when,' it is not an intensifier."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u5-review-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 35,
+   "lesson_ref": "Lesson 35: Adverbs: Comparative and Superlative",
+   "type": "mcq",
+   "shape": "choose-form",
+   "stem": "Ali answered the questions ___ than Sami. (carefully)",
+   "question": "Ali answered the questions ___ than Sami. (carefully)",
+   "options": [
+    "most carefully",
+    "carefulier",
+    "carefullyer",
+    "more carefully"
+   ],
+   "options_by_letter": {
+    "A": "most carefully",
+    "B": "carefulier",
+    "C": "carefullyer",
+    "D": "more carefully"
+   },
+   "correct_index": 3,
+   "correct_letter": "D",
+   "option_notes": [
+    "Most carefully is the superlative.",
+    "Carefulier is not a word.",
+    "Carefullyer is not a word.",
+    "Yes: carefully takes more in the comparative."
+   ],
+   "explanation": {
+    "answer": "more carefully",
+    "evidence_or_rule": "'Carefully' is a long adverb, so its comparative uses 'more': more carefully.",
+    "distractor_note": "'Most carefully' is tempting, but 'most' is the superlative for comparing more than two actions.",
+    "strategy": "For a long -ly adverb, use 'more' with 'than' and 'most' for the top of a group."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u5-review-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 35,
+   "lesson_ref": "Lesson 35: Adverbs: Comparative and Superlative",
+   "type": "mcq",
+   "shape": "irregular-form",
+   "stem": "He swims ___ than his brother. (well)",
+   "question": "He swims ___ than his brother. (well)",
+   "options": [
+    "better",
+    "best",
+    "wellest",
+    "more well"
+   ],
+   "options_by_letter": {
+    "A": "better",
+    "B": "best",
+    "C": "wellest",
+    "D": "more well"
+   },
+   "correct_index": 0,
+   "correct_letter": "A",
+   "option_notes": [
+    "Yes: better is the comparative of well.",
+    "Best compares three or more.",
+    "Wellest is not a word.",
+    "More well is not correct."
+   ],
+   "explanation": {
+    "answer": "better",
+    "evidence_or_rule": "Two swimmers are compared, and the comparative of the adverb 'well' is the irregular form 'better.'",
+    "distractor_note": "'Best' is tempting because it belongs to the same family, but it is the superlative for more than two.",
+    "strategy": "Memorize the irregular set well, better, best, and match it to how many actions are compared."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u5-review-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 36,
+   "lesson_ref": "Lesson 36: Using Adverbs and Adjectives",
+   "type": "mcq",
+   "shape": "linking-vs-action",
+   "stem": "Choose the word that completes the sentence correctly: The soup tastes ___.",
+   "question": "Choose the word that completes the sentence correctly: The soup tastes ___.",
+   "options": [
+    "well",
+    "badly",
+    "nicely",
+    "good"
+   ],
+   "options_by_letter": {
+    "A": "well",
+    "B": "badly",
+    "C": "nicely",
+    "D": "good"
+   },
+   "correct_index": 3,
+   "correct_letter": "D",
+   "option_notes": [
+    "Well is an adverb.",
+    "Badly is an adverb.",
+    "Nicely is an adverb.",
+    "Yes: good describes the soup after tastes."
+   ],
+   "explanation": {
+    "answer": "good",
+    "evidence_or_rule": "'Tastes' is a linking verb here, so it takes the predicate adjective 'good' to describe the soup.",
+    "distractor_note": "'Well' is tempting because it is the adverb partner of 'good,' but the soup is not performing an action.",
+    "strategy": "After a linking verb such as taste, seem, or feel, describe the subject with an adjective."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u5-review-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 36,
+   "lesson_ref": "Lesson 36: Using Adverbs and Adjectives",
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "The goalkeeper moved ___ to catch the ball. (quick)",
+   "question": "The goalkeeper moved ___ to catch the ball. (quick)",
+   "options": [
+    "quick",
+    "quickly",
+    "quickness",
+    "quiet"
+   ],
+   "options_by_letter": {
+    "A": "quick",
+    "B": "quickly",
+    "C": "quickness",
+    "D": "quiet"
+   },
+   "correct_index": 1,
+   "correct_letter": "B",
+   "option_notes": [
+    "Quick is an adjective.",
+    "Yes: quickly tells how he moved.",
+    "Quickness is a noun.",
+    "Quiet is a different adjective."
+   ],
+   "explanation": {
+    "answer": "quickly",
+    "evidence_or_rule": "'Moved' is an action verb, so the adverb 'quickly' is needed to tell how the goalkeeper moved.",
+    "distractor_note": "'Quick' is tempting because it is the base word given, but an adjective cannot describe the action 'moved.'",
+    "strategy": "Ask what the word describes: a noun takes an adjective, an action verb takes an adverb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u5-review-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 37,
+   "lesson_ref": "Lesson 37: Avoiding Double Negatives",
+   "type": "mcq",
+   "shape": "choose-affirmative",
+   "stem": "No one ___ forget the safety rules.",
+   "question": "No one ___ forget the safety rules.",
+   "options": [
+    "would",
+    "wouldn't",
+    "never",
+    "can't"
+   ],
+   "options_by_letter": {
+    "A": "would",
+    "B": "wouldn't",
+    "C": "never",
+    "D": "can't"
+   },
+   "correct_index": 0,
+   "correct_letter": "A",
+   "option_notes": [
+    "Yes: no one with would keeps one negative.",
+    "Wouldn't would make a double negative.",
+    "Never would make a double negative.",
+    "Can't would make a double negative."
+   ],
+   "explanation": {
+    "answer": "would",
+    "evidence_or_rule": "'No one' is already negative, so the affirmative 'would' keeps only one negative word in the sentence.",
+    "distractor_note": "'Wouldn't' is tempting because it sounds strong, but it adds 'not' as a second negative.",
+    "strategy": "Count the negative words first; if one is already there, choose the affirmative form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u5-review-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 37,
+   "lesson_ref": "Lesson 37: Avoiding Double Negatives",
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence avoids a double negative?",
+   "question": "Which sentence avoids a double negative?",
+   "options": [
+    "I cannot find my keys nowhere in the house.",
+    "I cannot find my keys anywhere.",
+    "I cannot find none of my keys in the house.",
+    "Nobody cannot find the keys in the house."
+   ],
+   "options_by_letter": {
+    "A": "I cannot find my keys nowhere in the house.",
+    "B": "I cannot find my keys anywhere.",
+    "C": "I cannot find none of my keys in the house.",
+    "D": "Nobody cannot find the keys in the house."
+   },
+   "correct_index": 1,
+   "correct_letter": "B",
+   "option_notes": [
+    "Nowhere adds a second negative.",
+    "Yes: cannot with anywhere is correct.",
+    "None adds a second negative.",
+    "Nobody and cannot are two negatives."
+   ],
+   "explanation": {
+    "answer": "I cannot find my keys anywhere.",
+    "evidence_or_rule": "'Cannot' is negative, so the affirmative 'anywhere' avoids a double negative.",
+    "distractor_note": "'Nowhere' is tempting because it matches the negative feeling, but it creates a second negative with 'cannot.'",
+    "strategy": "One negative is enough: pair a negative verb with anywhere, anything, or anybody."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u5-review-021",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 28,
+   "lesson_ref": "Lesson 28: Adjectives",
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "In 'The icy wind blew through the valley,' which word is the adjective?",
+   "question": "In 'The icy wind blew through the valley,' which word is the adjective?",
+   "options": [
+    "icy",
+    "wind",
+    "blew",
+    "valley"
+   ],
+   "options_by_letter": {
+    "A": "icy",
+    "B": "wind",
+    "C": "blew",
+    "D": "valley"
+   },
+   "correct_index": 0,
+   "correct_letter": "A",
+   "option_notes": [
+    "Yes: icy describes the wind.",
+    "Wind is the noun being described.",
+    "Blew is the verb.",
+    "Valley is a noun."
+   ],
+   "explanation": {
+    "answer": "icy",
+    "evidence_or_rule": "Icy describes the wind, so it is an adjective.",
+    "distractor_note": "\"wind\": Wind is the noun being described. \"blew\": Blew is the verb. \"valley\": Valley is a noun.",
+    "strategy": "An adjective describes a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u5-review-022",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 30,
+   "lesson_ref": "Lesson 30: Comparative and Superlative Adjectives",
+   "type": "mcq",
+   "shape": "complete-sentence",
+   "stem": "This path is ___ than the one we took yesterday. (narrow)",
+   "question": "This path is ___ than the one we took yesterday. (narrow)",
+   "options": [
+    "narrowest",
+    "narrower",
+    "more narrow",
+    "narrow"
+   ],
+   "options_by_letter": {
+    "A": "narrowest",
+    "B": "narrower",
+    "C": "more narrow",
+    "D": "narrow"
+   },
+   "correct_index": 1,
+   "correct_letter": "B",
+   "option_notes": [
+    "Narrowest compares three or more.",
+    "Yes: narrower compares two paths.",
+    "Narrow takes -er, not more.",
+    "Narrow is the plain form."
+   ],
+   "explanation": {
+    "answer": "narrower",
+    "evidence_or_rule": "Than compares two things, so the comparative narrower is needed.",
+    "distractor_note": "\"narrowest\": Narrowest compares three or more. \"more narrow\": Narrow takes -er, not more. \"narrow\": Narrow is the plain form.",
+    "strategy": "Use the -er form when two things are compared."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u5-review-023",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 30,
+   "lesson_ref": "Lesson 30: Comparative and Superlative Adjectives",
+   "type": "mcq",
+   "shape": "choose-irregular-form",
+   "stem": "Of all the runners, Sami finished ___. (far)",
+   "question": "Of all the runners, Sami finished ___. (far)",
+   "options": [
+    "the most far away",
+    "farther",
+    "the farthest",
+    "far"
+   ],
+   "options_by_letter": {
+    "A": "the most far away",
+    "B": "farther",
+    "C": "the farthest",
+    "D": "far"
+   },
+   "correct_index": 2,
+   "correct_letter": "C",
+   "option_notes": [
+    "Far takes -ther, not most.",
+    "Farther compares only two.",
+    "Yes: farthest is the superlative of far.",
+    "Far is the plain form."
+   ],
+   "explanation": {
+    "answer": "the farthest",
+    "evidence_or_rule": "Comparing Sami with all the runners needs the superlative farthest.",
+    "distractor_note": "\"the most far away\": Far takes -ther, not most. \"farther\": Farther compares only two. \"far\": Far is the plain form.",
+    "strategy": "Use the superlative for three or more."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u5-review-024",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 31,
+   "lesson_ref": "Lesson 31: More Comparative and Superlative Adjectives",
+   "type": "mcq",
+   "shape": "identify-adverb",
+   "stem": "The choir sang beautifully at the concert. Which word is an adverb?",
+   "question": "The choir sang beautifully at the concert. Which word is an adverb?",
+   "options": [
+    "beautifully",
+    "choir members",
+    "sang",
+    "concert"
+   ],
+   "options_by_letter": {
+    "A": "beautifully",
+    "B": "choir members",
+    "C": "sang",
+    "D": "concert"
+   },
+   "correct_index": 0,
+   "correct_letter": "A",
+   "option_notes": [
+    "Yes: beautifully tells how they sang.",
+    "This is the subject phrase.",
+    "Sang is the verb.",
+    "Concert is a noun."
+   ],
+   "explanation": {
+    "answer": "beautifully",
+    "evidence_or_rule": "Beautifully tells how the choir sang, so it is an adverb.",
+    "distractor_note": "\"choir members\": This is the subject phrase. \"sang\": Sang is the verb. \"concert\": Concert is a noun.",
+    "strategy": "An adverb tells how, when or where an action happens."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u5-review-025",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "lesson_ref": "Lesson 32: Demonstratives",
+   "type": "mcq",
+   "shape": "word-modified",
+   "stem": "The extremely tall player blocked the shot. The intensifier 'extremely' modifies which word?",
+   "question": "The extremely tall player blocked the shot. The intensifier 'extremely' modifies which word?",
+   "options": [
+    "player",
+    "blocked",
+    "shot",
+    "tall"
+   ],
+   "options_by_letter": {
+    "A": "player",
+    "B": "blocked",
+    "C": "shot",
+    "D": "tall"
+   },
+   "correct_index": 3,
+   "correct_letter": "D",
+   "option_notes": [
+    "Player is the noun.",
+    "Blocked is the verb.",
+    "Shot is a noun.",
+    "Yes: extremely strengthens tall."
+   ],
+   "explanation": {
+    "answer": "tall",
+    "evidence_or_rule": "Extremely makes the adjective tall stronger, so it modifies tall.",
+    "distractor_note": "\"player\": Player is the noun. \"blocked\": Blocked is the verb. \"shot\": Shot is a noun.",
+    "strategy": "An intensifier strengthens the word right after it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u5-review-026",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 30,
+   "lesson_ref": "Lesson 30: Comparative and Superlative Adjectives",
+   "type": "mcq",
+   "shape": "choose-form",
+   "stem": "Of the two brothers, Hassan is the ___. (tall)",
+   "question": "Of the two brothers, Hassan is the ___. (tall)",
+   "options": [
+    "tallest",
+    "taller",
+    "most tall",
+    "tall"
+   ],
+   "options_by_letter": {
+    "A": "tallest",
+    "B": "taller",
+    "C": "most tall",
+    "D": "tall"
+   },
+   "correct_index": 1,
+   "correct_letter": "B",
+   "option_notes": [
+    "Tallest compares three or more.",
+    "Yes: taller compares the two brothers.",
+    "Tall takes -er, not most.",
+    "Tall is the plain form."
+   ],
+   "explanation": {
+    "answer": "taller",
+    "evidence_or_rule": "Two brothers are compared, so the comparative taller is correct even after the.",
+    "distractor_note": "\"tallest\": Tallest compares three or more. \"most tall\": Tall takes -er, not most. \"tall\": Tall is the plain form.",
+    "strategy": "Use the comparative for two things."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u5-review-027",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 31,
+   "lesson_ref": "Lesson 31: More Comparative and Superlative Adjectives",
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses 'well' correctly?",
+   "question": "Which sentence uses 'well' correctly?",
+   "options": [
+    "She sings good.",
+    "She is a well singer.",
+    "She sings well.",
+    "She sings goodly."
+   ],
+   "options_by_letter": {
+    "A": "She sings good.",
+    "B": "She is a well singer.",
+    "C": "She sings well.",
+    "D": "She sings goodly."
+   },
+   "correct_index": 2,
+   "correct_letter": "C",
+   "option_notes": [
+    "Good is an adjective.",
+    "Well cannot describe the noun singer here.",
+    "Yes: well tells how she sings.",
+    "Goodly is not the adverb of good."
+   ],
+   "explanation": {
+    "answer": "She sings well.",
+    "evidence_or_rule": "Well is the adverb that tells how she sings, so She sings well is correct.",
+    "distractor_note": "\"She sings good.\": Good is an adjective. \"She is a well singer.\": Well cannot describe the noun singer here. \"She sings goodly.\": Goodly is not the adverb of good.",
+    "strategy": "Use well to describe how an action is done."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u5-review-028",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 29,
+   "lesson_ref": "Lesson 29: Articles and Proper Adjectives",
+   "type": "mcq",
+   "shape": "linking-vs-action",
+   "stem": "Choose the word that completes the sentence correctly: The crowd grew ___ as the match went on.",
+   "question": "Choose the word that completes the sentence correctly: The crowd grew ___ as the match went on.",
+   "options": [
+    "noisily",
+    "noise",
+    "noisiness",
+    "noisy"
+   ],
+   "options_by_letter": {
+    "A": "noisily",
+    "B": "noise",
+    "C": "noisiness",
+    "D": "noisy"
+   },
+   "correct_index": 3,
+   "correct_letter": "D",
+   "option_notes": [
+    "Noisily is an adverb.",
+    "Noise is a noun.",
+    "Noisiness is a noun.",
+    "Yes: noisy describes the crowd."
+   ],
+   "explanation": {
+    "answer": "noisy",
+    "evidence_or_rule": "Grew links the crowd to a word that describes it, so the adjective noisy is needed.",
+    "distractor_note": "\"noisily\": Noisily is an adverb. \"noise\": Noise is a noun. \"noisiness\": Noisiness is a noun.",
+    "strategy": "After a linking verb, use an adjective."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u5-review-029",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 33,
+   "lesson_ref": "Lesson 33: Adverbs",
+   "type": "mcq",
+   "shape": "choose-affirmative",
+   "stem": "Which word correctly completes 'She didn't bring ___ pencils'?",
+   "question": "Which word correctly completes 'She didn't bring ___ pencils'?",
+   "options": [
+    "any",
+    "no",
+    "none",
+    "nothing"
+   ],
+   "options_by_letter": {
+    "A": "any",
+    "B": "no",
+    "C": "none",
+    "D": "nothing"
+   },
+   "correct_index": 0,
+   "correct_letter": "A",
+   "option_notes": [
+    "Yes: any avoids a double negative.",
+    "No would make a double negative.",
+    "None would make a double negative.",
+    "Nothing would make a double negative."
+   ],
+   "explanation": {
+    "answer": "any",
+    "evidence_or_rule": "Didn't is already negative, so any is used instead of a second negative word.",
+    "distractor_note": "\"no\": No would make a double negative. \"none\": None would make a double negative. \"nothing\": Nothing would make a double negative.",
+    "strategy": "Use any after a negative verb to avoid a double negative."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u5-review-030",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 27,
+   "lesson_ref": "Lesson 27: Pronouns: Interrogative",
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses 'a' and 'an' correctly?",
+   "question": "Which sentence uses 'a' and 'an' correctly?",
+   "options": [
+    "He ate a apple and then an banana.",
+    "He ate a apple and a banana.",
+    "He ate an apple and a banana.",
+    "He ate an apple and an banana."
+   ],
+   "options_by_letter": {
+    "A": "He ate a apple and then an banana.",
+    "B": "He ate a apple and a banana.",
+    "C": "He ate an apple and a banana.",
+    "D": "He ate an apple and an banana."
+   },
+   "correct_index": 2,
+   "correct_letter": "C",
+   "option_notes": [
+    "Both articles are the wrong way round.",
+    "A before apple is wrong.",
+    "Yes: an apple and a banana follow the sound rule.",
+    "An before banana is wrong."
+   ],
+   "explanation": {
+    "answer": "He ate an apple and a banana.",
+    "evidence_or_rule": "Use an before a vowel sound and a before a consonant sound, so an apple and a banana.",
+    "distractor_note": "\"He ate a apple and then an banana.\": Both articles are the wrong way round. \"He ate a apple and a banana.\": A before apple is wrong. \"He ate an apple and an banana.\": An before banana is wrong.",
+    "strategy": "Match the article to the first sound of the next word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

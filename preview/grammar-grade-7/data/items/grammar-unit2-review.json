@@ -1,0 +1,994 @@
+{
+ "items": [
+  {
+   "id": "grammar-unit2-review-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 7,
+   "lesson_ref": 7,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which pair does NOT show a common noun with a matching proper noun?",
+   "options": [
+    "desert — Sahara Desert",
+    "ocean — Atlantic Ocean",
+    "river — wide river",
+    "peak — Mount Everest"
+   ],
+   "correct_index": 2,
+   "correct_letter": "C",
+   "option_notes": [
+    "Sahara Desert matches desert as a proper noun.",
+    "Atlantic Ocean matches ocean.",
+    "Yes: wide river names any river, not a specific one.",
+    "Mount Everest matches peak."
+   ],
+   "explanation": {
+    "answer": "river — wide river",
+    "evidence_or_rule": "A proper noun names a specific example. 'Wide river' names any wide river, so it is not a proper noun.",
+    "distractor_note": "Each other pair gives a specific name, such as 'Sahara Desert' for one specific desert.",
+    "strategy": "Check that the second part is a specific name, not just a description."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit2-review-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 9,
+   "lesson_ref": 9,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Several ___ stopped to read the notice. Choose the correct plural of 'passer-by'.",
+   "options": [
+    "passers-by",
+    "passer-bys",
+    "passers-bys",
+    "passer-by's"
+   ],
+   "correct_index": 0,
+   "correct_letter": "A",
+   "option_notes": [
+    "Yes: the important part passer becomes passers.",
+    "Passer-bys pluralises the wrong part.",
+    "Passers-bys pluralises both parts.",
+    "This is a possessive, not a plural."
+   ],
+   "explanation": {
+    "answer": "passers-by",
+    "evidence_or_rule": "When a compound noun is hyphenated, make the most important part plural. The important part is 'passer', so the plural is 'passers-by'.",
+    "distractor_note": "'Passer-bys' is tempting because plurals often end in -s, but the -s belongs on 'passer', not on 'by'.",
+    "strategy": "Find the main noun in the compound and make that part plural."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit2-review-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 9,
+   "lesson_ref": 9,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The lighthouse keeper checked the signal at sunset. Which word is a compound noun naming a structure?",
+   "options": [
+    "the keeper",
+    "lighthouse",
+    "the signal",
+    "at sunset"
+   ],
+   "correct_index": 1,
+   "correct_letter": "B",
+   "option_notes": [
+    "Keeper names a person, and the is an article.",
+    "Yes: lighthouse combines light and house and names a structure.",
+    "Signal names a thing, not a structure.",
+    "Sunset follows a preposition."
+   ],
+   "explanation": {
+    "answer": "lighthouse",
+    "evidence_or_rule": "A compound noun is made up of two or more words. 'Lighthouse' combines 'light' and 'house' and names a structure.",
+    "distractor_note": "'Sunset' is also a compound noun, but it names a time, not a structure. 'Keeper' and 'signal' are single-word nouns.",
+    "strategy": "Check both parts of the question: compound, and naming a structure."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit2-review-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 10,
+   "lesson_ref": 10,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The ___ are ready for the science fair. Choose the plural noun.",
+   "options": [
+    "judge's",
+    "judges'",
+    "judge",
+    "judges"
+   ],
+   "correct_index": 3,
+   "correct_letter": "D",
+   "option_notes": [
+    "Judge's is possessive and singular.",
+    "Judges' is possessive.",
+    "Judge is singular.",
+    "Yes: judges names more than one judge with no apostrophe."
+   ],
+   "explanation": {
+    "answer": "judges",
+    "evidence_or_rule": "A plural noun names more than one and matches 'are'. 'Judges' names more than one judge, with no apostrophe.",
+    "distractor_note": "'Judges'' is tempting because it sounds like the plural, but the apostrophe would show possession.",
+    "strategy": "Match the verb 'are' and ask whether anything is owned."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit2-review-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "lesson_ref": 8,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Great patience during the long experiment impressed the class. Which word is an abstract noun?",
+   "options": [
+    "patience",
+    "experiment",
+    "impressed",
+    "the class"
+   ],
+   "correct_index": 0,
+   "correct_letter": "A",
+   "option_notes": [
+    "Yes: patience names a quality you cannot sense.",
+    "Experiment names a thing you can do and see.",
+    "Impressed is a verb.",
+    "The class names a group of people."
+   ],
+   "explanation": {
+    "answer": "patience",
+    "evidence_or_rule": "An abstract noun names an idea, quality, or feeling. 'Patience' names a quality that cannot be recognized with the senses.",
+    "distractor_note": "'Experiment' and 'class' name things you can observe, and 'impressed' is the action.",
+    "strategy": "Ask: can I see, hear, touch, smell, or taste it? If not, it may be abstract."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit2-review-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "lesson_ref": 11,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "Mount Everest, ___, attracts many climbers. Choose the appositive phrase.",
+   "options": [
+    "climbing high above the thick clouds",
+    "which rises far above the clouds",
+    "the highest mountain on Earth",
+    "very tall, cold, and covered with snow"
+   ],
+   "correct_index": 2,
+   "correct_letter": "C",
+   "option_notes": [
+    "This is a participial phrase, not an appositive.",
+    "This is a relative clause.",
+    "Yes: the highest mountain on Earth renames Mount Everest.",
+    "These are adjectives with no appositive noun."
+   ],
+   "explanation": {
+    "answer": "the highest mountain on Earth",
+    "evidence_or_rule": "An appositive phrase includes an appositive noun and words describing it. 'The highest mountain on Earth' renames Mount Everest.",
+    "distractor_note": "The describing phrases are tempting because they fit the commas, but none contains a noun renaming Mount Everest.",
+    "strategy": "An appositive must rename the noun, not only describe it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit2-review-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 10,
+   "lesson_ref": 10,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses the plural noun 'players' correctly?",
+   "options": [
+    "The player's warmed up before the match began.",
+    "The players warmed up before the match began.",
+    "The players' warmed up before the match began early.",
+    "The players's warmed up before the match began today."
+   ],
+   "correct_index": 1,
+   "correct_letter": "B",
+   "option_notes": [
+    "Player's is possessive and singular.",
+    "Yes: players names more than one player with no apostrophe.",
+    "Players' is possessive.",
+    "Players's is not correct."
+   ],
+   "explanation": {
+    "answer": "The players warmed up before the match began.",
+    "evidence_or_rule": "A plural noun names more than one and needs no apostrophe. 'Players' names more than one player.",
+    "distractor_note": "'Players'' is tempting because it sounds the same, but an apostrophe would show possession, and nothing is owned here.",
+    "strategy": "If the word only means more than one, use no apostrophe."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit2-review-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "lesson_ref": 11,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "Our coach spoke to the team before practice. Which revision adds an appositive phrase identifying the coach?",
+   "options": [
+    "Our coach spoke to the team before the long practice session.",
+    "Our coach, a former champion, spoke to the team.",
+    "Our coach spoke loudly to the team before practice today.",
+    "Our coach and the captain spoke to the team before practice."
+   ],
+   "correct_index": 1,
+   "correct_letter": "B",
+   "option_notes": [
+    "This adds a time phrase, not an appositive.",
+    "Yes: a former champion identifies the coach.",
+    "This adds an adverb, not an appositive.",
+    "This adds a second subject, not an appositive."
+   ],
+   "explanation": {
+    "answer": "Our coach, a former champion, spoke to the team.",
+    "evidence_or_rule": "An appositive phrase includes an appositive and words describing it. 'A former champion' identifies the coach.",
+    "distractor_note": "Adding 'long' or 'loudly' only adds detail; it does not rename or identify the coach with a noun phrase.",
+    "strategy": "Look for a noun phrase next to 'coach' that says who the coach is."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit2-review-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 7,
+   "lesson_ref": 7,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "Our class visited ___ during the geography trip. Choose the proper noun.",
+   "options": [
+    "a famous wide river",
+    "the wide sandy desert",
+    "the Sahara Desert",
+    "a large science museum"
+   ],
+   "correct_index": 2,
+   "correct_letter": "C",
+   "option_notes": [
+    "A famous wide river is a common noun phrase.",
+    "The wide sandy desert is a common noun phrase.",
+    "Yes: Sahara Desert names one specific desert.",
+    "A large science museum is a common noun phrase."
+   ],
+   "explanation": {
+    "answer": "the Sahara Desert",
+    "evidence_or_rule": "A proper noun names a specific place. 'Sahara Desert' names one specific desert.",
+    "distractor_note": "'River', 'desert', and 'museum' with describing words are tempting, but they name any river, desert, or museum.",
+    "strategy": "Look for the actual name of the place, not a description."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit2-review-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "lesson_ref": 8,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The committee ___ its final report on Monday. Choose the verb that treats the committee as one unit.",
+   "options": [
+    "have presented",
+    "present",
+    "are presenting",
+    "has presented"
+   ],
+   "correct_index": 3,
+   "correct_letter": "D",
+   "option_notes": [
+    "Have presented treats the committee as separate members.",
+    "Present is plural.",
+    "Are presenting treats the committee as separate members.",
+    "Yes: has presented treats the committee as one unit with its."
+   ],
+   "explanation": {
+    "answer": "has presented",
+    "evidence_or_rule": "A collective noun is singular when it refers to the group as a unit, so 'committee' takes 'has presented' with 'its'.",
+    "distractor_note": "'Have presented' and 'are presenting' are tempting because a committee has many members, but the sentence treats it as one unit.",
+    "strategy": "Check clues like 'its': one unit takes a singular verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit2-review-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 9,
+   "lesson_ref": 9,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses a possessive noun correctly?",
+   "options": [
+    "Idris's project won a prize at the science fair.",
+    "Idris' project won a prize at the science fair today.",
+    "Idriss project won a prize at the science fair.",
+    "Idris's projects' won a prize at the science fair."
+   ],
+   "correct_index": 0,
+   "correct_letter": "A",
+   "option_notes": [
+    "Yes: a singular noun takes an apostrophe and s even after s.",
+    "Idris' is not the usual form for one person here.",
+    "The apostrophe is missing.",
+    "Projects' is plural possessive and does not fit."
+   ],
+   "explanation": {
+    "answer": "Idris's project won a prize at the science fair.",
+    "evidence_or_rule": "To form the possessive of a singular noun, add an apostrophe and -s, even when the noun ends in -s: 'Idris's project'.",
+    "distractor_note": "An apostrophe alone is tempting because 'Idris' ends in -s, but that form is for plural nouns ending in -s.",
+    "strategy": "Decide singular or plural first; a singular owner takes apostrophe plus -s."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit2-review-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 9,
+   "lesson_ref": 9,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The ___ uniforms were washed after the match. Choose the possessive form of 'children'.",
+   "options": [
+    "childrens",
+    "childrens'",
+    "children's",
+    "children"
+   ],
+   "correct_index": 2,
+   "correct_letter": "C",
+   "option_notes": [
+    "Childrens is not a word.",
+    "Childrens' is wrong because children does not end in s.",
+    "Yes: children takes an apostrophe and s.",
+    "Children has no apostrophe, so it is not possessive."
+   ],
+   "explanation": {
+    "answer": "children's",
+    "evidence_or_rule": "For a plural noun not ending in -s, add an apostrophe and -s. 'Children' does not end in -s, so the possessive is 'children's'.",
+    "distractor_note": "'Childrens'' is tempting because many plural possessives end with an apostrophe only, but 'children' is already plural without -s.",
+    "strategy": "First write the plural, then check whether it ends in -s."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit2-review-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 10,
+   "lesson_ref": 10,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "Tariq's notebook is on the desk. Which revision uses 'Tariq's' as a contraction?",
+   "options": [
+    "Tariq's ready to present the notebook project.",
+    "Tariq's notebook project is ready on the desk today.",
+    "The notebook of Tariq is ready on the desk.",
+    "Tariq's notebooks are ready on the desk today."
+   ],
+   "correct_index": 0,
+   "correct_letter": "A",
+   "option_notes": [
+    "Yes: Tariq's ready means Tariq is ready.",
+    "Tariq's notebook shows possession here.",
+    "This is a phrase, not a contraction.",
+    "Tariq's notebooks shows possession here."
+   ],
+   "explanation": {
+    "answer": "Tariq's ready to present the notebook project.",
+    "evidence_or_rule": "A contraction combines two words. In the correct revision, 'Tariq's' means 'Tariq is'.",
+    "distractor_note": "'Tariq's notebooks' is tempting, but there the notebooks belong to Tariq, so it is possessive.",
+    "strategy": "Expand it to 'Tariq is' and see if the sentence still works."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit2-review-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 10,
+   "lesson_ref": 10,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The referee's ready for the match. What is 'referee's' in this sentence?",
+   "options": [
+    "a plural noun",
+    "a singular possessive",
+    "a contraction",
+    "a plural possessive"
+   ],
+   "correct_index": 2,
+   "correct_letter": "C",
+   "option_notes": [
+    "There is no plural meaning here.",
+    "Nothing belongs to the referee here.",
+    "Yes: referee's ready means referee is ready.",
+    "Only one referee is involved."
+   ],
+   "explanation": {
+    "answer": "a contraction",
+    "evidence_or_rule": "A contraction combines two words and leaves out letters. Here 'referee's' means 'referee is'.",
+    "distractor_note": "A singular possessive is tempting because of the apostrophe and -s, but nothing belongs to the referee here.",
+    "strategy": "Expand the word: if 'referee is' makes sense, it is a contraction."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit2-review-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "lesson_ref": 11,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The falcon, a swift hunter, circled above the desert camp. Which word is the appositive?",
+   "options": [
+    "circled above",
+    "desert camp",
+    "falcon",
+    "hunter"
+   ],
+   "correct_index": 3,
+   "correct_letter": "D",
+   "option_notes": [
+    "Circled above is the verb with a preposition.",
+    "Desert camp is where it circled.",
+    "Falcon is the noun being identified.",
+    "Yes: hunter identifies the falcon."
+   ],
+   "explanation": {
+    "answer": "hunter",
+    "evidence_or_rule": "An appositive is a noun placed next to another noun to identify it. 'Hunter' identifies the falcon.",
+    "distractor_note": "'Falcon' is tempting, but it is the noun being identified, not the appositive.",
+    "strategy": "Find the noun that renames or identifies the first noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit2-review-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "lesson_ref": 11,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence sets off the appositive phrase correctly?",
+   "options": [
+    "Omar the robotics leader, presented the model to the class.",
+    "Omar, the robotics leader, presented the model.",
+    "Omar, the robotics leader presented the model to the class.",
+    "Omar; the robotics leader; presented the model to the class."
+   ],
+   "correct_index": 1,
+   "correct_letter": "B",
+   "option_notes": [
+    "The comma before the phrase is missing.",
+    "Yes: commas go before and after the appositive phrase.",
+    "The comma after the phrase is missing.",
+    "Semicolons do not set off an appositive."
+   ],
+   "explanation": {
+    "answer": "Omar, the robotics leader, presented the model.",
+    "evidence_or_rule": "Many appositives are set off by commas. 'The robotics leader' identifies Omar, so commas go before and after the phrase.",
+    "distractor_note": "Using only one comma is tempting, but a phrase in the middle of a sentence needs a comma on each side.",
+    "strategy": "Bracket the appositive phrase and check for a comma at both ends."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit2-review-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 7,
+   "lesson_ref": 7,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence capitalizes proper nouns correctly?",
+   "options": [
+    "We crossed the nile River during our trip to Egypt last spring.",
+    "We crossed the Nile river during our trip to egypt.",
+    "We crossed the Nile River during our Trip to Egypt.",
+    "We crossed the Nile River during our trip to Egypt."
+   ],
+   "correct_index": 3,
+   "correct_letter": "D",
+   "option_notes": [
+    "Nile needs a capital letter.",
+    "River and Egypt need capital letters.",
+    "Trip should not be capitalised.",
+    "Yes: Nile River and Egypt are capitalised and trip is not."
+   ],
+   "explanation": {
+    "answer": "We crossed the Nile River during our trip to Egypt.",
+    "evidence_or_rule": "Proper nouns name specific places and begin with capital letters: 'Nile River' and 'Egypt'. 'Trip' is a common noun.",
+    "distractor_note": "Capitalizing 'Trip' is tempting, but a trip is not a specific named thing, so it stays lowercase.",
+    "strategy": "Capitalize specific names only, and check every capital letter."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit2-review-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "lesson_ref": 8,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the abstract noun.",
+   "options": [
+    "courage",
+    "calendar",
+    "captain",
+    "canyon"
+   ],
+   "correct_index": 0,
+   "correct_letter": "A",
+   "option_notes": [
+    "Yes: courage names a quality.",
+    "Calendar names a thing you can see.",
+    "Captain names a person.",
+    "Canyon names a place you can see."
+   ],
+   "explanation": {
+    "answer": "courage",
+    "evidence_or_rule": "An abstract noun names an idea, quality, or feeling. 'Courage' names a quality.",
+    "distractor_note": "'Calendar', 'captain', and 'canyon' are tempting as familiar nouns, but each can be recognized with the senses.",
+    "strategy": "Use the senses test: a quality you cannot touch or see is abstract."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit2-review-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "lesson_ref": 8,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which word is NOT a concrete noun?",
+   "options": [
+    "thunder",
+    "blanket",
+    "melody",
+    "honesty"
+   ],
+   "correct_index": 3,
+   "correct_letter": "D",
+   "option_notes": [
+    "Thunder can be heard.",
+    "A blanket can be touched.",
+    "A melody can be heard.",
+    "Yes: honesty names a quality, so it is abstract."
+   ],
+   "explanation": {
+    "answer": "honesty",
+    "evidence_or_rule": "Concrete nouns can be recognized with the senses. 'Honesty' names a quality, so it is abstract, not concrete.",
+    "distractor_note": "'Thunder' and 'melody' are tempting because they cannot be touched, but both can be heard.",
+    "strategy": "Test all the senses, including hearing, not only touch."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit2-review-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 7,
+   "lesson_ref": 7,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "We mapped the Euphrates River and a wide valley. Which words form a proper noun?",
+   "options": [
+    "and a wide valley",
+    "Euphrates River",
+    "mapped the river",
+    "a wide valley"
+   ],
+   "correct_index": 1,
+   "correct_letter": "B",
+   "option_notes": [
+    "This is a noun phrase with a conjunction.",
+    "Yes: Euphrates River names one specific river.",
+    "This is the verb with its object.",
+    "This is a common noun phrase."
+   ],
+   "explanation": {
+    "answer": "Euphrates River",
+    "evidence_or_rule": "A proper noun names a specific person, place, thing, or idea. 'Euphrates River' names one specific river.",
+    "distractor_note": "'Valley' names any valley, so it is common, and 'mapped' is the action.",
+    "strategy": "Ask: does it name any one, or one specific one?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u2-review-021",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "lesson_ref": 8,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "In 'The sailors reached the harbour before sunset,' which word is a common noun that names a place?",
+   "options": [
+    "harbour",
+    "The sailors",
+    "sunset",
+    "sailors reached"
+   ],
+   "correct_index": 0,
+   "correct_letter": "A",
+   "option_notes": [
+    "Yes: harbour is a general place.",
+    "This includes the article.",
+    "Sunset names a time, not a place.",
+    "This is a noun with its verb."
+   ],
+   "explanation": {
+    "answer": "harbour",
+    "evidence_or_rule": "Harbour names a general place, so it is a common noun; it is not capitalized for that reason.",
+    "distractor_note": "\"The sailors\": This includes the article. \"sunset\": Sunset names a time, not a place. \"sailors reached\": This is a noun with its verb.",
+    "strategy": "A common noun names a general person, place or thing."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u2-review-022",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 8,
+   "lesson_ref": 8,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "In 'Courage helped the team through the final match,' which word is an abstract noun?",
+   "options": [
+    "team of players",
+    "Courage",
+    "match",
+    "final match"
+   ],
+   "correct_index": 1,
+   "correct_letter": "B",
+   "option_notes": [
+    "A team is a group of people you can see.",
+    "Yes: courage is a quality, not a thing you can touch.",
+    "A match is an event you can watch.",
+    "Final only describes the match; the phrase still names an event you can watch."
+   ],
+   "explanation": {
+    "answer": "Courage",
+    "evidence_or_rule": "Courage names a quality you cannot see or touch, so it is an abstract noun.",
+    "distractor_note": "\"team of players\": A team is a group of people you can see. \"match\": A match is an event you can watch. \"final match\": Final only describes the match; the phrase still names an event you can watch.",
+    "strategy": "An abstract noun names a feeling, quality or idea."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u2-review-023",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 10,
+   "lesson_ref": 10,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The ___ were grazing near the river. Choose the correct plural of 'ox'.",
+   "options": [
+    "oxes and cows",
+    "oxs",
+    "oxen",
+    "ox"
+   ],
+   "correct_index": 2,
+   "correct_letter": "C",
+   "option_notes": [
+    "Oxes is not a word.",
+    "Oxs is not a word.",
+    "Yes: oxen is the plural of ox.",
+    "Ox is singular."
+   ],
+   "explanation": {
+    "answer": "oxen",
+    "evidence_or_rule": "The plural of ox is oxen, an old ending that a few nouns keep.",
+    "distractor_note": "\"oxes and cows\": Oxes is not a word. \"oxs\": Oxs is not a word. \"ox\": Ox is singular.",
+    "strategy": "Some nouns form the plural with -en."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u2-review-024",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "lesson_ref": 11,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The ___ coats were left in the hall. Choose the possessive form of 'women'.",
+   "options": [
+    "women's",
+    "womens'",
+    "womens",
+    "woman's own"
+   ],
+   "correct_index": 0,
+   "correct_letter": "A",
+   "option_notes": [
+    "Yes: women's is the possessive of women.",
+    "Womens is not a word.",
+    "This is not a possessive form.",
+    "Woman's is singular."
+   ],
+   "explanation": {
+    "answer": "women's",
+    "evidence_or_rule": "The plural women does not end in s, so the possessive adds 's to make women's.",
+    "distractor_note": "\"womens'\": Womens is not a word. \"womens\": This is not a possessive form. \"woman's own\": Woman's is singular.",
+    "strategy": "Add 's to a plural that does not end in s."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u2-review-025",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 12,
+   "lesson_ref": 12,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "In 'The chef, a patient teacher, showed us the kitchen,' which words form the appositive phrase?",
+   "options": [
+    "The chef",
+    "showed us the kitchen",
+    "us",
+    "a patient teacher"
+   ],
+   "correct_index": 3,
+   "correct_letter": "D",
+   "option_notes": [
+    "This is the noun being renamed.",
+    "This is the predicate.",
+    "This is the indirect object.",
+    "Yes: it renames the chef."
+   ],
+   "explanation": {
+    "answer": "a patient teacher",
+    "evidence_or_rule": "A patient teacher renames the chef right beside it, so it is the appositive phrase.",
+    "distractor_note": "\"The chef\": This is the noun being renamed. \"showed us the kitchen\": This is the predicate. \"us\": This is the indirect object.",
+    "strategy": "An appositive renames the noun next to it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u2-review-026",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 9,
+   "lesson_ref": 9,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which word is NOT an abstract noun?",
+   "options": [
+    "honesty",
+    "table",
+    "courage",
+    "freedom"
+   ],
+   "correct_index": 1,
+   "correct_letter": "B",
+   "option_notes": [
+    "Honesty is a quality.",
+    "Yes: a table is concrete.",
+    "Courage is a quality.",
+    "Freedom is an idea."
+   ],
+   "explanation": {
+    "answer": "table",
+    "evidence_or_rule": "A table is a thing you can see and touch, so it is concrete; the other three name qualities or ideas.",
+    "distractor_note": "\"honesty\": Honesty is a quality. \"courage\": Courage is a quality. \"freedom\": Freedom is an idea.",
+    "strategy": "Ask whether you can see or touch the thing."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u2-review-027",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 10,
+   "lesson_ref": 10,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "In 'The herd moved slowly across the valley,' what kind of noun is 'herd'?",
+   "options": [
+    "an abstract idea noun",
+    "a proper noun",
+    "a collective noun",
+    "a compound noun"
+   ],
+   "correct_index": 2,
+   "correct_letter": "C",
+   "option_notes": [
+    "A herd is a group you can see.",
+    "It is not capitalized as a name.",
+    "Yes: herd names a group of animals.",
+    "It is a single word, not two joined words."
+   ],
+   "explanation": {
+    "answer": "a collective noun",
+    "evidence_or_rule": "A herd is one word for a group of animals, which makes it a collective noun.",
+    "distractor_note": "\"an abstract idea noun\": A herd is a group you can see. \"a proper noun\": It is not capitalized as a name. \"a compound noun\": It is a single word, not two joined words.",
+    "strategy": "A collective noun names a group as one unit."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u2-review-028",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 10,
+   "lesson_ref": 10,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "Several ___ opened their shops early. Choose the correct plural of 'brother-in-law'.",
+   "options": [
+    "brother-in-laws",
+    "brothers-in-laws",
+    "brother-in-law's",
+    "brothers-in-law"
+   ],
+   "correct_index": 3,
+   "correct_letter": "D",
+   "option_notes": [
+    "The main noun should take the plural.",
+    "Only the main noun takes the plural.",
+    "This is a possessive, not a plural.",
+    "Yes: the main noun brother becomes brothers."
+   ],
+   "explanation": {
+    "answer": "brothers-in-law",
+    "evidence_or_rule": "In a compound noun made with a preposition, the main word brother takes the plural: brothers-in-law.",
+    "distractor_note": "\"brother-in-laws\": The main noun should take the plural. \"brothers-in-laws\": Only the main noun takes the plural. \"brother-in-law's\": This is a possessive, not a plural.",
+    "strategy": "Pluralize the main noun, not the whole compound."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u2-review-029",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 9,
+   "lesson_ref": 9,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "In 'We visited the Red Sea coast in July,' which words form a proper noun?",
+   "options": [
+    "Red Sea",
+    "the Red Sea coast",
+    "We visited",
+    "coast"
+   ],
+   "correct_index": 0,
+   "correct_letter": "A",
+   "option_notes": [
+    "Yes: Red Sea names a specific sea.",
+    "This includes the common noun coast.",
+    "These are a pronoun and a verb.",
+    "Coast is a common noun, not the proper noun asked for."
+   ],
+   "explanation": {
+    "answer": "Red Sea",
+    "evidence_or_rule": "Red Sea names one specific sea and is capitalized, so it is the proper noun.",
+    "distractor_note": "\"the Red Sea coast\": This includes the common noun coast. \"We visited\": These are a pronoun and a verb. \"coast\": Coast is a common noun, not the proper noun asked for.",
+    "strategy": "A proper noun names one particular person, place or thing."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-u2-review-030",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 12,
+   "lesson_ref": 12,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "In 'Sara bought three loaves of bread,' which word is a concrete noun?",
+   "options": [
+    "three",
+    "bought",
+    "bread",
+    "loaves of"
+   ],
+   "correct_index": 2,
+   "correct_letter": "C",
+   "option_notes": [
+    "Three is a number word.",
+    "Bought is a verb.",
+    "Yes: bread is a thing you can touch.",
+    "This is a noun with a preposition, not one noun on its own."
+   ],
+   "explanation": {
+    "answer": "bread",
+    "evidence_or_rule": "Bread is something you can see and touch, so it is a concrete noun.",
+    "distractor_note": "\"three\": Three is a number word. \"bought\": Bought is a verb. \"loaves of\": This is a noun with a preposition, not one noun on its own.",
+    "strategy": "A concrete noun names something you can see or touch."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

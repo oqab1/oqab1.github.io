@@ -1,0 +1,994 @@
+{
+ "items": [
+  {
+   "id": "grammar-unit3-review-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 12,
+   "lesson_ref": "grammar-lesson-12",
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Khalid remembered every step of the experiment. What kind of action does 'remembered' show?",
+   "options": [
+    "physical action",
+    "mental action",
+    "no action at all",
+    "movement only"
+   ],
+   "correct_index": 1,
+   "correct_letter": "B",
+   "option_notes": [
+    "Remembering is not done with the body.",
+    "Yes: remembering happens in the mind.",
+    "It is an action, though a mental one.",
+    "No movement is involved."
+   ],
+   "explanation": {
+    "answer": "mental action",
+    "evidence_or_rule": "Remembering happens in the mind, so 'remembered' is a mental action verb.",
+    "distractor_note": "'Physical action' is tempting because Khalid did something, but no body movement is named.",
+    "strategy": "Ask: is the action done with the body or in the mind?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit3-review-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "lesson_ref": "grammar-lesson-20",
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "Sami has ___ his library book at home.",
+   "options": [
+    "left",
+    "leaved",
+    "leaving",
+    "leaves"
+   ],
+   "correct_index": 0,
+   "correct_letter": "A",
+   "option_notes": [
+    "Yes: left is the past participle after has.",
+    "Leaved is not a word.",
+    "Leaving does not fit after has here.",
+    "Leaves is present tense."
+   ],
+   "explanation": {
+    "answer": "left",
+    "evidence_or_rule": "Leave follows leave, left, left. After 'has', use the past participle 'left'.",
+    "distractor_note": "'Leaved' is tempting, but leave is irregular and does not add -ed.",
+    "strategy": "After has or have, check the past participle, not the -ed guess."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit3-review-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 15,
+   "lesson_ref": "grammar-lesson-15",
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The soup tastes salty today. Which word is the predicate adjective?",
+   "options": [
+    "soup",
+    "tastes",
+    "today",
+    "salty"
+   ],
+   "correct_index": 3,
+   "correct_letter": "D",
+   "option_notes": [
+    "Soup is the subject.",
+    "Tastes is the linking verb.",
+    "Today tells when.",
+    "Yes: salty describes the soup."
+   ],
+   "explanation": {
+    "answer": "salty",
+    "evidence_or_rule": "'Tastes' is a linking verb here, and 'salty' describes the soup, so it is the predicate adjective.",
+    "distractor_note": "'Tastes' is tempting because it comes right before the answer, but it is the linking verb.",
+    "strategy": "Find the linking verb first, then look for the word describing the subject."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit3-review-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 18,
+   "lesson_ref": "grammar-lesson-18",
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Yesterday at noon, we ___ lunch in the cafeteria.",
+   "options": [
+    "are eating",
+    "will be eating",
+    "were eating",
+    "eat"
+   ],
+   "correct_index": 2,
+   "correct_letter": "C",
+   "option_notes": [
+    "Are eating is present progressive.",
+    "Will be eating is future progressive.",
+    "Yes: were eating fits yesterday at noon.",
+    "Eat is simple present."
+   ],
+   "explanation": {
+    "answer": "were eating",
+    "evidence_or_rule": "Yesterday at noon shows an action continuing in the past: was/were + -ing gives 'were eating'.",
+    "distractor_note": "'Are eating' is tempting because the -ing form looks right, but 'are' is present, not past.",
+    "strategy": "Check the time clue first, then choose am/is/are or was/were."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit3-review-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 13,
+   "lesson_ref": "grammar-lesson-13",
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "In which sentence is the verb intransitive?",
+   "options": [
+    "The cat slept soundly all afternoon.",
+    "Hassan opened the heavy gate.",
+    "Omar read an interesting story.",
+    "Tariq carried the wooden box upstairs."
+   ],
+   "correct_index": 0,
+   "correct_letter": "A",
+   "option_notes": [
+    "Yes: nothing answers slept what.",
+    "Gate answers opened what.",
+    "Story answers read what.",
+    "Box answers carried what."
+   ],
+   "explanation": {
+    "answer": "The cat slept soundly all afternoon.",
+    "evidence_or_rule": "'Slept' has no direct object answering 'slept what?', so it is intransitive.",
+    "distractor_note": "The other sentences tempt you with adverbs and details, but each has a direct object: gate, story, box.",
+    "strategy": "Ask 'verb what?' If nothing answers, the verb is intransitive."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit3-review-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 21,
+   "lesson_ref": "grammar-lesson-21",
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "Bilal has ___ a clear answer on the board.",
+   "options": [
+    "wrote",
+    "writes",
+    "writing",
+    "written"
+   ],
+   "correct_index": 3,
+   "correct_letter": "D",
+   "option_notes": [
+    "Wrote is the past form.",
+    "Writes is present tense.",
+    "Writing is the participle.",
+    "Yes: written is the past participle after has."
+   ],
+   "explanation": {
+    "answer": "written",
+    "evidence_or_rule": "Write follows write, wrote, written. After 'has', use the past participle 'written'.",
+    "distractor_note": "'Wrote' is tempting because it is the past form, but 'has' needs the past participle.",
+    "strategy": "Has or have plus a verb means: use the third form."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit3-review-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 14,
+   "lesson_ref": "grammar-lesson-14",
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The coach handed the captain a new playbook. What is the indirect object?",
+   "options": [
+    "coach",
+    "captain",
+    "handed",
+    "playbook"
+   ],
+   "correct_index": 1,
+   "correct_letter": "B",
+   "option_notes": [
+    "Coach is the subject.",
+    "Yes: captain answers to whom.",
+    "Handed is the verb.",
+    "Playbook is the direct object."
+   ],
+   "explanation": {
+    "answer": "captain",
+    "evidence_or_rule": "'Captain' answers 'to whom?' and comes between the verb 'handed' and the direct object 'playbook'.",
+    "distractor_note": "'Playbook' is tempting because it is an object, but it answers 'handed what?', so it is direct.",
+    "strategy": "Ask 'verb what?' first, then ask 'to whom?'"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit3-review-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "lesson_ref": "grammar-lesson-16",
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence about a museum trip is in the future tense?",
+   "options": [
+    "We visited the science museum last week.",
+    "We visit the museum every month.",
+    "We will visit the museum tomorrow.",
+    "We are visiting the museum right now."
+   ],
+   "correct_index": 2,
+   "correct_letter": "C",
+   "option_notes": [
+    "Visited is past tense.",
+    "Visit is present tense.",
+    "Yes: will visit with tomorrow is future.",
+    "Are visiting is present progressive."
+   ],
+   "explanation": {
+    "answer": "We will visit the museum tomorrow.",
+    "evidence_or_rule": "'Will visit' with 'tomorrow' shows an action that will take place: future tense.",
+    "distractor_note": "'Are visiting' is tempting because it is happening, but that is present, not future.",
+    "strategy": "Look for will plus the base verb for the future tense."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit3-review-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 19,
+   "lesson_ref": "grammar-lesson-19",
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The match had started before we reached the field. Which words form the past perfect tense?",
+   "options": [
+    "started",
+    "reached",
+    "before we reached",
+    "had started"
+   ],
+   "correct_index": 3,
+   "correct_letter": "D",
+   "option_notes": [
+    "Started alone is simple past.",
+    "Reached is simple past.",
+    "This is a clause, not a tense.",
+    "Yes: had started is the past perfect."
+   ],
+   "explanation": {
+    "answer": "had started",
+    "evidence_or_rule": "'Had' plus the past participle 'started' forms the past perfect, showing the earlier past action.",
+    "distractor_note": "'Started' alone is tempting, but without 'had' it is only simple past.",
+    "strategy": "Past perfect always needs had plus the past participle."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit3-review-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 12,
+   "lesson_ref": "grammar-lesson-12",
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which word in this list is NOT an action verb?",
+   "options": [
+    "under",
+    "think",
+    "carry",
+    "build"
+   ],
+   "correct_index": 0,
+   "correct_letter": "A",
+   "option_notes": [
+    "Yes: under is a preposition.",
+    "Think is an action verb.",
+    "Carry is an action verb.",
+    "Build is an action verb."
+   ],
+   "explanation": {
+    "answer": "under",
+    "evidence_or_rule": "'Under' is a preposition showing position; it names no action.",
+    "distractor_note": "'Think' is tempting because it is quiet, but it is a mental action verb.",
+    "strategy": "Check each word: does it tell what someone does, with body or mind?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit3-review-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "lesson_ref": "grammar-lesson-17",
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Ahmed has finished his homework already. Which word is the main verb?",
+   "options": [
+    "has",
+    "Ahmed",
+    "finished",
+    "homework"
+   ],
+   "correct_index": 2,
+   "correct_letter": "C",
+   "option_notes": [
+    "Has is the helping verb.",
+    "Ahmed is the subject.",
+    "Yes: finished is the main verb.",
+    "Homework is the object."
+   ],
+   "explanation": {
+    "answer": "finished",
+    "evidence_or_rule": "In the verb phrase 'has finished', 'finished' carries the main meaning, so it is the main verb.",
+    "distractor_note": "'Has' is tempting because it comes first, but it only helps the main verb.",
+    "strategy": "In a verb phrase, the last verb is usually the main verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit3-review-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "lesson_ref": "grammar-lesson-20",
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Yesterday, Yusuf ___ a heavy bag to school.",
+   "options": [
+    "bringed",
+    "brought",
+    "bringing",
+    "brings"
+   ],
+   "correct_index": 1,
+   "correct_letter": "B",
+   "option_notes": [
+    "Bringed is not a word.",
+    "Yes: brought is the past form.",
+    "Bringing is the participle.",
+    "Brings is present tense."
+   ],
+   "explanation": {
+    "answer": "brought",
+    "evidence_or_rule": "Bring follows bring, brought, brought, so the past form for yesterday is 'brought'.",
+    "distractor_note": "'Bringed' is tempting, but bring is irregular and never adds -ed.",
+    "strategy": "For irregular verbs, recall the three forms instead of adding -ed."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit3-review-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 15,
+   "lesson_ref": "grammar-lesson-15",
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The desert air ___ dry in the afternoon.",
+   "options": [
+    "feel",
+    "feeling",
+    "to feel",
+    "feels"
+   ],
+   "correct_index": 3,
+   "correct_letter": "D",
+   "option_notes": [
+    "Feel does not agree with the singular air.",
+    "Feeling is not a finite verb here.",
+    "To feel cannot be the verb here.",
+    "Yes: feels agrees with air and links it to dry."
+   ],
+   "explanation": {
+    "answer": "feels",
+    "evidence_or_rule": "'Feels' is a linking verb connecting 'air' to the predicate adjective 'dry', and it agrees with the singular subject.",
+    "distractor_note": "'Feel' is tempting, but the singular subject 'air' needs 'feels'.",
+    "strategy": "Match the linking verb to the subject, then check the describing word after it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit3-review-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 13,
+   "lesson_ref": "grammar-lesson-13",
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Omar painted a bright mural on the wall. What is the direct object?",
+   "options": [
+    "mural",
+    "painted",
+    "bright",
+    "wall"
+   ],
+   "correct_index": 0,
+   "correct_letter": "A",
+   "option_notes": [
+    "Yes: mural answers painted what.",
+    "Painted is the verb.",
+    "Bright describes the mural.",
+    "Wall follows a preposition."
+   ],
+   "explanation": {
+    "answer": "mural",
+    "evidence_or_rule": "'Mural' answers 'painted what?', so it is the direct object.",
+    "distractor_note": "'Wall' is tempting because it is a noun after the verb, but it follows the preposition 'on'.",
+    "strategy": "Ask 'verb what?' and ignore nouns inside prepositional phrases."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit3-review-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 21,
+   "lesson_ref": "grammar-lesson-21",
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses the correct past form of 'go'?",
+   "options": [
+    "We goed to the park yesterday.",
+    "We gone to the park yesterday.",
+    "We went to the park yesterday.",
+    "We going to the park yesterday afternoon."
+   ],
+   "correct_index": 2,
+   "correct_letter": "C",
+   "option_notes": [
+    "Goed is not a word.",
+    "Gone needs has or have before it.",
+    "Yes: went is the past form of go.",
+    "Going needs a helping verb."
+   ],
+   "explanation": {
+    "answer": "We went to the park yesterday.",
+    "evidence_or_rule": "Go follows go, went, gone, so 'went' is the correct past form.",
+    "distractor_note": "'Gone' is tempting because it is a real form of go, but it needs has, have, or had before it.",
+    "strategy": "Use the second form alone for past time; save the third form for has/have/had."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit3-review-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 18,
+   "lesson_ref": "grammar-lesson-18",
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "They were repairing the old bicycle at sunset. Which form is 'were repairing'?",
+   "options": [
+    "present progressive",
+    "past progressive",
+    "simple past tense",
+    "present perfect tense"
+   ],
+   "correct_index": 1,
+   "correct_letter": "B",
+   "option_notes": [
+    "Were is past, so this is not present progressive.",
+    "Yes: were repairing is past progressive.",
+    "This is not the simple past.",
+    "There is no have or has."
+   ],
+   "explanation": {
+    "answer": "past progressive",
+    "evidence_or_rule": "'Were' is a past form of be plus the present participle 'repairing': past progressive.",
+    "distractor_note": "'Present progressive' is tempting because of the -ing form, but 'were' makes it past.",
+    "strategy": "The form of be tells you present or past; the -ing word stays the same."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit3-review-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 14,
+   "lesson_ref": "grammar-lesson-14",
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "Sami gave Hassan a pencil. Which revision moves the indirect object after 'to'?",
+   "options": [
+    "Sami gave Hassan a pencil yesterday.",
+    "Sami gave to Hassan a pencil.",
+    "Sami gave Hassan to a pencil.",
+    "Sami gave a pencil to Hassan."
+   ],
+   "correct_index": 3,
+   "correct_letter": "D",
+   "option_notes": [
+    "This keeps the indirect object in place.",
+    "The word order is wrong here.",
+    "This reverses the meaning.",
+    "Yes: gave a pencil to Hassan moves Hassan after to."
+   ],
+   "explanation": {
+    "answer": "Sami gave a pencil to Hassan.",
+    "evidence_or_rule": "Moving 'Hassan' behind 'to' gives 'gave a pencil to Hassan', which proves Hassan was the indirect object.",
+    "distractor_note": "Keeping 'Hassan' before 'a pencil' is tempting, but that does not move it after 'to'.",
+    "strategy": "Test an indirect object by moving it behind to or for."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit3-review-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "lesson_ref": "grammar-lesson-16",
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "Every morning, Tariq ___ to school by bus.",
+   "options": [
+    "goes",
+    "go",
+    "going",
+    "gone"
+   ],
+   "correct_index": 0,
+   "correct_letter": "A",
+   "option_notes": [
+    "Yes: goes agrees with the singular Tariq.",
+    "Go does not agree with the singular subject.",
+    "Going needs a helping verb.",
+    "Gone needs has or have."
+   ],
+   "explanation": {
+    "answer": "goes",
+    "evidence_or_rule": "A regular present action with a singular subject takes the base verb plus -s or -es: 'goes'.",
+    "distractor_note": "'Go' is tempting because it is the base form, but Tariq is singular, so add -es.",
+    "strategy": "He, it, or one person in the present tense usually needs -s or -es."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit3-review-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 19,
+   "lesson_ref": "grammar-lesson-19",
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Khalid ___ his project already.",
+   "options": [
+    "have finished",
+    "is finish",
+    "has finished",
+    "had finish"
+   ],
+   "correct_index": 2,
+   "correct_letter": "C",
+   "option_notes": [
+    "Have does not agree with the singular Khalid.",
+    "Is finish is not correct.",
+    "Yes: has finished fits Khalid.",
+    "Had finish is not correct."
+   ],
+   "explanation": {
+    "answer": "has finished",
+    "evidence_or_rule": "Present perfect is have/has plus the past participle; singular Khalid takes 'has finished'.",
+    "distractor_note": "'Have finished' is tempting because the participle is right, but 'have' does not agree with Khalid.",
+    "strategy": "Check both parts: the right have-form and the past participle."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit3-review-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "lesson_ref": "grammar-lesson-17",
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "Which revision correctly fixes the verb phrase in 'Ahmed has went home early'?",
+   "options": [
+    "Ahmed has go home early.",
+    "Ahmed has gone home early.",
+    "Ahmed have gone home early.",
+    "Ahmed has going home early yesterday."
+   ],
+   "correct_index": 1,
+   "correct_letter": "B",
+   "option_notes": [
+    "Go cannot follow has.",
+    "Yes: gone is the past participle after has.",
+    "Have does not agree with the singular Ahmed.",
+    "Going cannot follow has."
+   ],
+   "explanation": {
+    "answer": "Ahmed has gone home early.",
+    "evidence_or_rule": "A form of have combines with the past participle, so 'has' needs 'gone', not 'went'.",
+    "distractor_note": "'Has went' sounds tempting because 'went' is past, but it is not the past participle.",
+    "strategy": "After has, have, or had, always use the third form of the verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit3-review-021",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 14,
+   "lesson_ref": "Lesson 14: Verbs with Indirect Objects",
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "In 'The soup smells wonderful,' is 'smells' an action verb or a linking verb?",
+   "options": [
+    "a linking verb",
+    "an action verb",
+    "a helping verb",
+    "a transitive verb"
+   ],
+   "correct_index": 0,
+   "correct_letter": "A",
+   "option_notes": [
+    "Yes: it links soup to wonderful.",
+    "Nobody is smelling anything here.",
+    "There is no main verb after it.",
+    "It takes no object."
+   ],
+   "explanation": {
+    "answer": "a linking verb",
+    "evidence_or_rule": "Smells links the soup to the adjective wonderful, so it is a linking verb here.",
+    "distractor_note": "\"an action verb\": Nobody is smelling anything here. \"a helping verb\": There is no main verb after it. \"a transitive verb\": It takes no object.",
+    "strategy": "If the verb links the subject to a word that describes it, it is a linking verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit3-review-022",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 16,
+   "lesson_ref": "Lesson 16: Verb Tenses: Present, Past, and Future",
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "In 'The coach handed the captain a new playbook,' which word is the direct object?",
+   "options": [
+    "captain",
+    "playbook",
+    "coach",
+    "new playbook"
+   ],
+   "correct_index": 1,
+   "correct_letter": "B",
+   "option_notes": [
+    "The captain receives the playbook, so it is the indirect object.",
+    "Yes: the playbook is what was handed.",
+    "The coach does the handing.",
+    "This includes the describing word."
+   ],
+   "explanation": {
+    "answer": "playbook",
+    "evidence_or_rule": "The direct object receives the action of handed, which is the playbook; the captain is the indirect object.",
+    "distractor_note": "\"captain\": The captain receives the playbook, so it is the indirect object. \"coach\": The coach does the handing. \"new playbook\": This includes the describing word.",
+    "strategy": "Ask handed what, and the answer is the direct object."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit3-review-023",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "lesson_ref": "Lesson 17: Main Verbs and Helping Verbs",
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "By the time we arrived, the film ___. Choose the correct past perfect form of 'start'.",
+   "options": [
+    "has already started",
+    "started",
+    "had started",
+    "was started"
+   ],
+   "correct_index": 2,
+   "correct_letter": "C",
+   "option_notes": [
+    "Has started is present perfect.",
+    "Started alone does not show which action came first.",
+    "Yes: had started shows it began before we arrived.",
+    "Was started is passive and changes the meaning."
+   ],
+   "explanation": {
+    "answer": "had started",
+    "evidence_or_rule": "The past perfect uses had plus the past participle for an action finished before another past action, so had started.",
+    "distractor_note": "\"has already started\": Has started is present perfect. \"started\": Started alone does not show which action came first. \"was started\": Was started is passive and changes the meaning.",
+    "strategy": "For the earlier of two past actions, use had plus the past participle."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit3-review-024",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 17,
+   "lesson_ref": "Lesson 17: Main Verbs and Helping Verbs",
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Next week, the team ___ its new jerseys. Choose the correct future tense of 'wear'.",
+   "options": [
+    "will wear",
+    "wore them all",
+    "wears",
+    "has worn"
+   ],
+   "correct_index": 0,
+   "correct_letter": "A",
+   "option_notes": [
+    "Yes: will wear is the future tense.",
+    "Wore is the past tense.",
+    "Wears is present tense.",
+    "Has worn is present perfect."
+   ],
+   "explanation": {
+    "answer": "will wear",
+    "evidence_or_rule": "Next week points to the future, and the future tense is will plus the base verb: will wear.",
+    "distractor_note": "\"wore them all\": Wore is the past tense. \"wears\": Wears is present tense. \"has worn\": Has worn is present perfect.",
+    "strategy": "Will plus the base verb makes the future tense."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit3-review-025",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 14,
+   "lesson_ref": "Lesson 14: Verbs with Indirect Objects",
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which word is NOT a linking verb?",
+   "options": [
+    "seem",
+    "become",
+    "appear",
+    "dance"
+   ],
+   "correct_index": 3,
+   "correct_letter": "D",
+   "option_notes": [
+    "Seem links the subject to a description.",
+    "Become links the subject to a description.",
+    "Appear can link the subject to a description.",
+    "Yes: dance shows an action."
+   ],
+   "explanation": {
+    "answer": "dance",
+    "evidence_or_rule": "Seem, become and appear can link a subject to a word that describes it; dance is an action verb.",
+    "distractor_note": "\"seem\": Seem links the subject to a description. \"become\": Become links the subject to a description. \"appear\": Appear can link the subject to a description.",
+    "strategy": "Linking verbs do not show action."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit3-review-026",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 19,
+   "lesson_ref": "Lesson 19: Perfect Tenses: Present and Past",
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The basket of apples ___ on the table. Choose the verb that agrees with the subject.",
+   "options": [
+    "sit",
+    "sits",
+    "are sitting",
+    "sit down"
+   ],
+   "correct_index": 1,
+   "correct_letter": "B",
+   "option_notes": [
+    "Sit is plural.",
+    "Yes: sits agrees with the singular basket.",
+    "Are sitting is plural.",
+    "Sit down is plural and adds a word."
+   ],
+   "explanation": {
+    "answer": "sits",
+    "evidence_or_rule": "The subject is basket, which is singular, so the verb must be sits; of apples is a prepositional phrase.",
+    "distractor_note": "\"sit\": Sit is plural. \"are sitting\": Are sitting is plural. \"sit down\": Sit down is plural and adds a word.",
+    "strategy": "Ignore the prepositional phrase when matching the verb to the subject."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit3-review-027",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 18,
+   "lesson_ref": "Lesson 18: Progressive Forms: Present and Past",
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "In 'She has finished her project,' which words form the present perfect tense?",
+   "options": [
+    "She has",
+    "finished her project",
+    "has finished",
+    "has finished her project"
+   ],
+   "correct_index": 2,
+   "correct_letter": "C",
+   "option_notes": [
+    "This leaves out the participle.",
+    "This leaves out the helping verb.",
+    "Yes: has finished is the present perfect.",
+    "This includes the object."
+   ],
+   "explanation": {
+    "answer": "has finished",
+    "evidence_or_rule": "The present perfect is has or have plus the past participle, so has finished.",
+    "distractor_note": "\"She has\": This leaves out the participle. \"finished her project\": This leaves out the helping verb. \"has finished her project\": This includes the object.",
+    "strategy": "The perfect tense is the helping verb plus the past participle."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit3-review-028",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 20,
+   "lesson_ref": "Lesson 20: Irregular Verbs I",
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "Which revision correctly fixes the verb phrase in 'He has ate his lunch'?",
+   "options": [
+    "He has ate lunch.",
+    "He ate has his lunch.",
+    "He have eaten his lunch already.",
+    "He has eaten his lunch."
+   ],
+   "correct_index": 3,
+   "correct_letter": "D",
+   "option_notes": [
+    "Ate is the simple past.",
+    "The helping verb must come first.",
+    "Have does not agree with he.",
+    "Yes: eaten is the past participle after has."
+   ],
+   "explanation": {
+    "answer": "He has eaten his lunch.",
+    "evidence_or_rule": "The present perfect needs the past participle eaten after has, so He has eaten his lunch is correct.",
+    "distractor_note": "\"He has ate lunch.\": Ate is the simple past. \"He ate has his lunch.\": The helping verb must come first. \"He have eaten his lunch already.\": Have does not agree with he.",
+    "strategy": "Use the past participle, not the simple past, after has or have."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit3-review-029",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 15,
+   "lesson_ref": "Lesson 15: Linking Verbs and Predicate Words",
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "In 'The driver stopped the bus quickly,' is 'stopped' transitive or intransitive?",
+   "options": [
+    "transitive, because it has an object",
+    "intransitive, because it has no object",
+    "linking, because it shows a state",
+    "helping, because it comes before a verb"
+   ],
+   "correct_index": 0,
+   "correct_letter": "A",
+   "option_notes": [
+    "Yes: the bus is the object.",
+    "It does have an object.",
+    "It shows an action, not a state.",
+    "There is no main verb after it."
+   ],
+   "explanation": {
+    "answer": "transitive, because it has an object",
+    "evidence_or_rule": "Stopped takes the bus as its direct object, so it is transitive.",
+    "distractor_note": "\"intransitive, because it has no object\": It does have an object. \"linking, because it shows a state\": It shows an action, not a state. \"helping, because it comes before a verb\": There is no main verb after it.",
+    "strategy": "A transitive verb needs a direct object."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-unit3-review-030",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 3",
+   "lesson_number": 13,
+   "lesson_ref": "Lesson 13: Verbs: Transitive and Intransitive",
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Yesterday, the girls ___ the whole garden. Choose the correct past tense of 'dig'.",
+   "options": [
+    "digged",
+    "digs",
+    "dug",
+    "digged it"
+   ],
+   "correct_index": 2,
+   "correct_letter": "C",
+   "option_notes": [
+    "Digged is not a word.",
+    "Digs is present tense.",
+    "Yes: dug is the past tense of dig.",
+    "This is not a real past form either."
+   ],
+   "explanation": {
+    "answer": "dug",
+    "evidence_or_rule": "Dig is irregular, and its past tense is dug.",
+    "distractor_note": "\"digged\": Digged is not a word. \"digs\": Digs is present tense. \"digged it\": This is not a real past form either.",
+    "strategy": "Learn the irregular past forms rather than adding -ed."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

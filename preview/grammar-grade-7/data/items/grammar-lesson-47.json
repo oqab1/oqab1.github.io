@@ -1,0 +1,934 @@
+{
+ "items": [
+  {
+   "id": "grammar-l47-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 47,
+   "type": "mcq",
+   "shape": "identify-participle",
+   "stem": "The barking dog woke the neighbors early. Which word is a present participle used as an adjective?",
+   "options": [
+    "barking",
+    "neighbors",
+    "woke",
+    "early"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: barking describes the dog.",
+    "Neighbors is the object.",
+    "Woke is the verb.",
+    "Early tells when."
+   ],
+   "explanation": {
+    "answer": "barking",
+    "evidence_or_rule": "Barking ends in -ing and describes the dog, so it is a present participle used as an adjective.",
+    "distractor_note": "Woke is the main verb, and neighbors is a noun.",
+    "strategy": "Look for an -ing word that describes a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l47-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 47,
+   "type": "mcq",
+   "shape": "function-main-verb",
+   "stem": "The boys were practicing after school. How is practicing used?",
+   "options": [
+    "as an adjective describing the boys",
+    "as a noun naming an activity",
+    "as the main verb in a verb phrase",
+    "as an adverb telling when"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Were practicing is the verb phrase, not an adjective.",
+    "Practicing does not name an activity here.",
+    "Yes: were practicing is the verb phrase.",
+    "Practicing does not tell when."
+   ],
+   "explanation": {
+    "answer": "as the main verb in a verb phrase",
+    "evidence_or_rule": "Were practicing is the verb phrase, and practicing is its main verb.",
+    "distractor_note": "There is no noun for practicing to describe here.",
+    "strategy": "A form of be plus an -ing word usually makes a verb phrase."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l47-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 47,
+   "type": "mcq",
+   "shape": "identify-participle",
+   "stem": "The broken window needs repair today. Which word is a past participle used as an adjective?",
+   "options": [
+    "window",
+    "broken",
+    "needs",
+    "repair"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Window is the noun being described.",
+    "Yes: broken describes the window.",
+    "Needs is the verb.",
+    "Repair is the object."
+   ],
+   "explanation": {
+    "answer": "broken",
+    "evidence_or_rule": "Broken describes the window, so it is a past participle used as an adjective.",
+    "distractor_note": "Needs is the main verb of the sentence.",
+    "strategy": "Ask which word describes the noun window."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l47-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 47,
+   "type": "mcq",
+   "shape": "function-main-verb",
+   "stem": "Omar has finished his science project. How is finished used?",
+   "options": [
+    "as an adjective describing project",
+    "as a noun naming a thing",
+    "as an adverb telling how",
+    "as the main verb in a verb phrase"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Project is the object, not what finished describes.",
+    "Finished does not name a thing here.",
+    "Finished does not tell how.",
+    "Yes: has finished is the verb phrase."
+   ],
+   "explanation": {
+    "answer": "as the main verb in a verb phrase",
+    "evidence_or_rule": "Has finished is the verb phrase, and finished is its main verb.",
+    "distractor_note": "Finished does not describe project here; it follows has.",
+    "strategy": "A form of have plus a past participle makes a verb phrase."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l47-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 47,
+   "type": "mcq",
+   "shape": "past-form-vs-participle",
+   "stem": "Which sentence uses joined as a past participle?",
+   "options": [
+    "Karim joined the chess club yesterday morning.",
+    "Karim joins the chess club every school year.",
+    "Karim is joining the chess club later today.",
+    "Karim has joined the chess club this year."
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Joined is the simple past tense here.",
+    "Joins is present tense.",
+    "Is joining is the present participle in a verb phrase.",
+    "Yes: has joined uses joined as a past participle."
+   ],
+   "explanation": {
+    "answer": "Karim has joined the chess club this year.",
+    "evidence_or_rule": "Has joined uses joined as a past participle with a form of have.",
+    "distractor_note": "Joined alone is the past form, and joining is a present participle.",
+    "strategy": "Look for have, has, or had before the word."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l47-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 47,
+   "type": "mcq",
+   "shape": "identify-phrase",
+   "stem": "Running across the field, Sami reached the ball first. Which words form the participial phrase?",
+   "options": [
+    "Sami reached the ball first today",
+    "Running across the field",
+    "reached the ball first",
+    "across the field today"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "This is the main clause.",
+    "Yes: running across the field includes the participle.",
+    "This is the predicate.",
+    "This is a prepositional phrase."
+   ],
+   "explanation": {
+    "answer": "Running across the field",
+    "evidence_or_rule": "Running across the field includes the participle running and words that complete its meaning.",
+    "distractor_note": "The other choices are the main part of the sentence or only part of the phrase.",
+    "strategy": "Find the participle, then take the words that go with it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l47-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 47,
+   "type": "mcq",
+   "shape": "noun-modified",
+   "stem": "The book lying on the desk belongs to Adam. Which noun does the participial phrase describe?",
+   "options": [
+    "desk",
+    "Adam",
+    "book",
+    "belongs"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Desk is inside the phrase.",
+    "Adam is later in the sentence.",
+    "Yes: lying on the desk describes the book.",
+    "Belongs is the verb."
+   ],
+   "explanation": {
+    "answer": "book",
+    "evidence_or_rule": "Lying on the desk describes the book.",
+    "distractor_note": "The phrase sits next to book and tells which book.",
+    "strategy": "Ask which noun the phrase gives information about."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l47-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 47,
+   "type": "mcq",
+   "shape": "noun-modified",
+   "stem": "The players waiting near the gate stretched their legs. Which noun does waiting near the gate describe?",
+   "options": [
+    "players",
+    "gate",
+    "legs",
+    "stretched"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: waiting near the gate describes the players.",
+    "Gate is inside the phrase.",
+    "Legs is the object.",
+    "Stretched is the verb."
+   ],
+   "explanation": {
+    "answer": "players",
+    "evidence_or_rule": "Waiting near the gate describes the players.",
+    "distractor_note": "Gate and legs are nouns, but the phrase does not describe them.",
+    "strategy": "The phrase follows players and tells which players."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l47-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 47,
+   "type": "mcq",
+   "shape": "clear-placement",
+   "stem": "Which sentence clearly shows the cat chasing the mouse?",
+   "options": [
+    "Chasing the mouse, the yard was crossed quickly.",
+    "Chasing the mouse, the cat ran across the yard.",
+    "The mouse, chasing the cat, ran across the yard.",
+    "Chasing the mouse, the fence stood near the yard."
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "The yard was not chasing the mouse.",
+    "Yes: the phrase sits next to cat.",
+    "This says the mouse chased the cat.",
+    "A fence cannot chase a mouse."
+   ],
+   "explanation": {
+    "answer": "Chasing the mouse, the cat ran across the yard.",
+    "evidence_or_rule": "The phrase chasing the mouse is next to cat, the word it describes.",
+    "distractor_note": "In the other sentences the phrase describes the yard, the mouse, or the fence.",
+    "strategy": "Place the phrase close to the word it describes."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l47-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 47,
+   "type": "mcq",
+   "shape": "complete-sentence",
+   "stem": "The ___ students raised their hands quickly. Which present participle completes the sentence?",
+   "options": [
+    "excitedly",
+    "smile",
+    "smiles",
+    "smiling"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Excitedly is an adverb.",
+    "Smile is a verb or a noun.",
+    "Smiles is a verb.",
+    "Yes: smiling describes the students."
+   ],
+   "explanation": {
+    "answer": "smiling",
+    "evidence_or_rule": "Smiling describes the students, so it works as an adjective.",
+    "distractor_note": "Excitedly is an adverb, and smile and smiles are verb forms.",
+    "strategy": "The blank needs a word that describes students."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l47-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 47,
+   "type": "mcq",
+   "shape": "complete-sentence",
+   "stem": "The ___ homework is on the teacher's desk. Which past participle completes the sentence?",
+   "options": [
+    "finished",
+    "finishing",
+    "finish",
+    "finishes"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: finished describes the homework as already done.",
+    "Finishing would describe something doing the finishing.",
+    "Finish is the base verb.",
+    "Finishes is a verb."
+   ],
+   "explanation": {
+    "answer": "finished",
+    "evidence_or_rule": "Finished describes the homework as already done.",
+    "distractor_note": "Finish and finishes are verb forms that do not fit before homework.",
+    "strategy": "The blank needs an adjective before homework."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l47-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 47,
+   "type": "mcq",
+   "shape": "identify-function",
+   "stem": "In 'The cheering fans waved flags,' how is cheering used?",
+   "options": [
+    "as the main verb in a verb phrase",
+    "as a noun naming an activity",
+    "as an adjective describing fans",
+    "as an adverb telling how they waved"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Cheering does not form a verb phrase here.",
+    "Cheering describes fans rather than naming an activity.",
+    "Yes: cheering describes the fans.",
+    "Cheering does not tell how they waved."
+   ],
+   "explanation": {
+    "answer": "as an adjective describing fans",
+    "evidence_or_rule": "Cheering describes the fans, so it is used as an adjective.",
+    "distractor_note": "Waved is the main verb of the sentence.",
+    "strategy": "Check whether the -ing word describes a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l47-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 47,
+   "type": "mcq",
+   "shape": "identify-function",
+   "stem": "The wind is blowing through the trees. How is blowing used?",
+   "options": [
+    "as an adjective describing trees",
+    "as a noun naming an activity",
+    "as the main verb in a verb phrase",
+    "as an adverb telling where it went"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Trees is not what blowing describes.",
+    "Blowing does not name an activity here.",
+    "Yes: is blowing is the verb phrase.",
+    "Blowing does not tell where."
+   ],
+   "explanation": {
+    "answer": "as the main verb in a verb phrase",
+    "evidence_or_rule": "Is blowing is the verb phrase, and blowing is its main verb.",
+    "distractor_note": "Blowing does not describe trees; it follows is.",
+    "strategy": "A form of be plus an -ing word makes a verb phrase."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l47-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 47,
+   "type": "mcq",
+   "shape": "identify-phrase",
+   "stem": "Which group of words is a participial phrase?",
+   "options": [
+    "Singing in the school choir",
+    "in the school hall today",
+    "after the big game ended",
+    "very loudly and clearly now"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: singing in the school choir begins with a participle.",
+    "This is a prepositional phrase.",
+    "This is a dependent clause.",
+    "This is an adverb phrase."
+   ],
+   "explanation": {
+    "answer": "Singing in the school choir",
+    "evidence_or_rule": "Singing in the school choir begins with a participle and completes its meaning.",
+    "distractor_note": "The other groups have no participle.",
+    "strategy": "A participial phrase must contain a participle."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l47-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 47,
+   "type": "mcq",
+   "shape": "complete-sentence",
+   "stem": "The captain ___ by the coach received a medal. Which past participle completes the sentence?",
+   "options": [
+    "choosing",
+    "chose",
+    "chooses",
+    "chosen"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Choosing would describe something doing the choosing.",
+    "Chose is the past tense verb.",
+    "Chooses is present tense.",
+    "Yes: chosen by the coach describes the captain."
+   ],
+   "explanation": {
+    "answer": "chosen",
+    "evidence_or_rule": "Chosen by the coach describes the captain.",
+    "distractor_note": "Chose and chooses are verb forms, and choosing does not fit with by the coach.",
+    "strategy": "The blank needs an adjective describing captain."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l47-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 47,
+   "type": "mcq",
+   "shape": "identify-participle",
+   "stem": "The man carrying a heavy box opened the door. Which word is the participle?",
+   "options": [
+    "heavy",
+    "carrying",
+    "opened",
+    "opened the door"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Heavy describes box.",
+    "Yes: carrying describes the man.",
+    "Opened is the main verb.",
+    "This is the predicate."
+   ],
+   "explanation": {
+    "answer": "carrying",
+    "evidence_or_rule": "Carrying begins the phrase that describes the man.",
+    "distractor_note": "Opened is the main verb of the sentence.",
+    "strategy": "Look for the -ing word describing a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l47-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 47,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence has a past participle used as an adjective?",
+   "options": [
+    "The painted fence looks new and bright.",
+    "The boys painted the fence yesterday afternoon.",
+    "The boys have painted the fence this week.",
+    "The boys are painting the fence right now."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: painted describes the fence.",
+    "Painted is the simple past verb.",
+    "Has painted is a verb phrase.",
+    "Are painting is a verb phrase."
+   ],
+   "explanation": {
+    "answer": "The painted fence looks new and bright.",
+    "evidence_or_rule": "Painted describes the fence, so it is used as an adjective.",
+    "distractor_note": "In the other sentences painted or painting is part of the verb phrase.",
+    "strategy": "Look for the participle right before a noun it describes."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l47-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 47,
+   "type": "mcq",
+   "shape": "identify-phrase",
+   "stem": "Climbing the tall hill, the hikers reached the top. Which words form the participial phrase?",
+   "options": [
+    "the hikers reached",
+    "reached the top of the hill",
+    "the tall hill nearby",
+    "Climbing the tall hill"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "This is the main clause.",
+    "This is the predicate.",
+    "This is part of the phrase with extra words.",
+    "Yes: climbing the tall hill includes the participle."
+   ],
+   "explanation": {
+    "answer": "Climbing the tall hill",
+    "evidence_or_rule": "Climbing the tall hill includes the participle climbing and its completing words.",
+    "distractor_note": "The other choices lack the participle or are the main clause.",
+    "strategy": "Start with the participle and include its completing words."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l47-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 47,
+   "type": "mcq",
+   "shape": "fix-placement",
+   "stem": "Which sentence fixes 'Walking to school, the rain started'?",
+   "options": [
+    "Walking to school, the rain fell on Adam's coat.",
+    "Walking to school, Adam got wet in the rain.",
+    "Walking to school, the street was wet with rain.",
+    "Walking to school, the clouds covered the sky."
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "The rain is not walking to school.",
+    "Yes: Adam is the one walking.",
+    "The street is not walking to school.",
+    "The clouds are not walking to school."
+   ],
+   "explanation": {
+    "answer": "Walking to school, Adam got wet in the rain.",
+    "evidence_or_rule": "Adam is the one walking, so the phrase clearly describes Adam.",
+    "distractor_note": "Rain, street, and clouds cannot walk to school.",
+    "strategy": "The phrase must describe the subject that follows it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l47-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 8",
+   "lesson_number": 47,
+   "type": "mcq",
+   "shape": "participle-forms",
+   "stem": "Which pair shows the present participle and the past participle of paint?",
+   "options": [
+    "painted, painting",
+    "paints, painted yesterday",
+    "painting, painted",
+    "painting, paints today"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Painted is the past participle, so the order is reversed.",
+    "These are present and past tense verbs.",
+    "Yes: painting then painted.",
+    "Paints is present tense."
+   ],
+   "explanation": {
+    "answer": "painting, painted",
+    "evidence_or_rule": "Painting adds -ing, and painted is the past participle.",
+    "distractor_note": "The order matters: present participle first, past participle second.",
+    "strategy": "Present participles end in -ing."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l47-021",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 47,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "In 'The smiling child waved,' which word is the participle?",
+   "options": [
+    "smiling",
+    "the smiling child",
+    "child",
+    "waved"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: smiling describes the child.",
+    "This includes the noun being described.",
+    "Child is the noun being described.",
+    "Waved is the main verb."
+   ],
+   "explanation": {
+    "answer": "smiling",
+    "evidence_or_rule": "Smiling describes the child, so it is a present participle used as an adjective.",
+    "distractor_note": "\"the smiling child\": This includes the noun being described. \"child\": Child is the noun being described. \"waved\": Waved is the main verb.",
+    "strategy": "A participle used as an adjective describes a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l47-022",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 47,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "In 'The window was broken by the ball,' how is 'broken' used?",
+   "options": [
+    "as an adjective describing the window",
+    "as the main verb in a verb phrase",
+    "as a noun naming a thing",
+    "as an adverb telling how"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Here it is the main verb of the passive verb phrase.",
+    "Yes: was broken is the verb phrase.",
+    "It does not name a thing.",
+    "It does not tell how."
+   ],
+   "explanation": {
+    "answer": "as the main verb in a verb phrase",
+    "evidence_or_rule": "Was broken is a verb phrase, so broken is the main verb here, not an adjective.",
+    "distractor_note": "\"as an adjective describing the window\": Here it is the main verb of the passive verb phrase. \"as a noun naming a thing\": It does not name a thing. \"as an adverb telling how\": It does not tell how.",
+    "strategy": "If a form of be comes before the participle, it is part of the verb phrase."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l47-023",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 47,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence has a dangling participial phrase?",
+   "options": [
+    "Walking to school, Adam got wet.",
+    "The rain started while Adam walked to school.",
+    "Walking to school, the rain started.",
+    "Adam walked to school in the rain."
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Here the phrase describes Adam.",
+    "This uses a clause instead of a phrase.",
+    "Yes: walking to school should describe Adam, not the rain.",
+    "This has no participial phrase."
+   ],
+   "explanation": {
+    "answer": "Walking to school, the rain started.",
+    "evidence_or_rule": "The rain was not walking to school, so the participial phrase does not sit next to the word it describes.",
+    "distractor_note": "\"Walking to school, Adam got wet.\": Here the phrase describes Adam. \"The rain started while Adam walked to school.\": This uses a clause instead of a phrase. \"Adam walked to school in the rain.\": This has no participial phrase.",
+    "strategy": "Check that the phrase describes the word right after it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l47-024",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 47,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "In 'The painted fence looks new,' which word is the past participle used as an adjective?",
+   "options": [
+    "painted",
+    "the painted fence",
+    "fence",
+    "looks"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: painted describes the fence.",
+    "This includes the noun being described.",
+    "Fence is the noun being described.",
+    "Looks is the linking verb."
+   ],
+   "explanation": {
+    "answer": "painted",
+    "evidence_or_rule": "Painted describes the fence, so it is a past participle used as an adjective.",
+    "distractor_note": "\"the painted fence\": This includes the noun being described. \"fence\": Fence is the noun being described. \"looks\": Looks is the linking verb.",
+    "strategy": "A participle used as an adjective describes a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l47-025",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 47,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "In 'The broken window needs repair,' how is 'broken' used?",
+   "options": [
+    "as the main verb inside a long verb phrase",
+    "as a noun naming a thing",
+    "as an adverb telling how",
+    "as an adjective describing the window"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "There is no helping verb here.",
+    "It does not name a thing.",
+    "It does not tell how.",
+    "Yes: broken describes the window."
+   ],
+   "explanation": {
+    "answer": "as an adjective describing the window",
+    "evidence_or_rule": "There is no form of be or have before broken, so it describes the window as an adjective.",
+    "distractor_note": "\"as the main verb inside a long verb phrase\": There is no helping verb here. \"as a noun naming a thing\": It does not name a thing. \"as an adverb telling how\": It does not tell how.",
+    "strategy": "Without be or have, a participle describes a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l47-026",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 47,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the correct participle: The ___ gate was repaired.",
+   "options": [
+    "damaging",
+    "damaged",
+    "damage",
+    "damages"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Damaging is the present participle.",
+    "Yes: damaged describes the gate.",
+    "Damage is the base verb or a noun.",
+    "Damages is a present tense verb."
+   ],
+   "explanation": {
+    "answer": "damaged",
+    "evidence_or_rule": "Damaged is the past participle, and it describes the gate.",
+    "distractor_note": "\"damaging\": Damaging is the present participle. \"damage\": Damage is the base verb or a noun. \"damages\": Damages is a present tense verb.",
+    "strategy": "Use the past participle to describe something that was acted on."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l47-027",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 47,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence has a participial phrase describing the subject?",
+   "options": [
+    "The girl who waved at the bus was smiling.",
+    "The girl waved brightly.",
+    "Smiling brightly, the girl waved.",
+    "The girl waved at the bus."
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "This uses a relative clause (who waved), not a participial phrase.",
+    "Brightly is an adverb, not a participial phrase.",
+    "Yes: smiling brightly describes the girl.",
+    "At the bus is a prepositional phrase, not a participial phrase."
+   ],
+   "explanation": {
+    "answer": "Smiling brightly, the girl waved.",
+    "evidence_or_rule": "Smiling brightly describes the girl, who is the subject, so the phrase describes the subject.",
+    "distractor_note": "\"The girl who waved at the bus was smiling.\": This uses a relative clause (who waved), not a participial phrase. \"The girl waved brightly.\": Brightly is an adverb, not a participial phrase. \"The girl waved at the bus.\": At the bus is a prepositional phrase, not a participial phrase.",
+    "strategy": "Check that the phrase describes the subject."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l47-028",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 47,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "In 'The players waiting near the gate stretched their legs,' which word is the participle?",
+   "options": [
+    "players",
+    "near the gate",
+    "legs",
+    "waiting"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Players is the noun being described.",
+    "This is part of the participial phrase.",
+    "Legs is the object.",
+    "Yes: waiting describes the players."
+   ],
+   "explanation": {
+    "answer": "waiting",
+    "evidence_or_rule": "Waiting describes the players, so it is the present participle in the phrase waiting near the gate.",
+    "distractor_note": "\"players\": Players is the noun being described. \"near the gate\": This is part of the participial phrase. \"legs\": Legs is the object.",
+    "strategy": "Find the -ing word that describes a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l47-029",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 47,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence has a participle used as the main verb in a verb phrase?",
+   "options": [
+    "The boys were practicing after school.",
+    "The practicing boys were very tired after school.",
+    "Practicing every day helps.",
+    "The boys practiced after school."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: were practicing is the verb phrase.",
+    "Here practicing describes the boys.",
+    "Here practicing is a gerund, the subject.",
+    "Practiced is the simple past verb."
+   ],
+   "explanation": {
+    "answer": "The boys were practicing after school.",
+    "evidence_or_rule": "Were practicing is a verb phrase with a form of be, so practicing is the main verb.",
+    "distractor_note": "\"The practicing boys were very tired after school.\": Here practicing describes the boys. \"Practicing every day helps.\": Here practicing is a gerund, the subject. \"The boys practiced after school.\": Practiced is the simple past verb.",
+    "strategy": "A form of be before the participle makes it part of the verb phrase."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l47-030",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 47,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "In 'The captain chosen by the coach received a medal,' which words form the participial phrase?",
+   "options": [
+    "The captain",
+    "received a medal",
+    "chosen by the coach",
+    "The captain chosen by the coach"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "This is only the noun being described.",
+    "This is the predicate.",
+    "Yes: it describes the captain.",
+    "This includes the noun being described."
+   ],
+   "explanation": {
+    "answer": "chosen by the coach",
+    "evidence_or_rule": "Chosen by the coach describes the captain, so it is the participial phrase.",
+    "distractor_note": "\"The captain\": This is only the noun being described. \"received a medal\": This is the predicate. \"The captain chosen by the coach\": This includes the noun being described.",
+    "strategy": "A participial phrase includes the participle and the words with it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

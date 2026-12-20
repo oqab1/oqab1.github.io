@@ -1,0 +1,934 @@
+{
+ "items": [
+  {
+   "id": "grammar-l11-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Yusuf, the goalkeeper, saved the final shot. Which word is the appositive?",
+   "options": [
+    "Yusuf",
+    "saved",
+    "goalkeeper",
+    "final shot"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Yusuf is the noun being identified.",
+    "Saved is the verb.",
+    "Yes: goalkeeper renames Yusuf.",
+    "Final shot is the object of saved."
+   ],
+   "explanation": {
+    "answer": "goalkeeper",
+    "evidence_or_rule": "An appositive is a noun next to another noun identifying it. 'Goalkeeper' identifies Yusuf.",
+    "distractor_note": "'Yusuf' is the noun being identified, 'saved' is the action, and 'shot' names what was saved.",
+    "strategy": "Find the noun that renames Yusuf."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l11-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Our school, a large building near the park, has a new library. Which words form the appositive phrase?",
+   "options": [
+    "a large building near the park",
+    "Our school",
+    "has a new library on the second floor",
+    "near the park"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: the phrase renames the school.",
+    "Our school is the noun being renamed.",
+    "This is the predicate.",
+    "This is only part of the appositive phrase."
+   ],
+   "explanation": {
+    "answer": "a large building near the park",
+    "evidence_or_rule": "The phrase is built around 'building' and renames the school, with describing words added.",
+    "distractor_note": "'Our school' is the noun being identified, and 'near the park' is only part of the phrase.",
+    "strategy": "Take the whole renaming group between the commas."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l11-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the appositive: My friend ___ won the race.",
+   "options": [
+    "quickly",
+    "yesterday",
+    "very fast",
+    "Bilal"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Quickly is an adverb.",
+    "Yesterday is an adverb.",
+    "Very fast is an adverb phrase.",
+    "Yes: Bilal identifies which friend."
+   ],
+   "explanation": {
+    "answer": "Bilal",
+    "evidence_or_rule": "'Bilal' is a noun next to 'friend' identifying which friend, so it is the appositive.",
+    "distractor_note": "The other choices tell how or when; they are not nouns renaming the friend.",
+    "strategy": "An appositive must be a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l11-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "The desert, ___, covers a huge area. Choose the appositive phrase.",
+   "options": [
+    "very dry today",
+    "a dry land of sand",
+    "covers a huge area",
+    "in the south"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Very dry today describes the desert but does not rename it.",
+    "Yes: it renames the desert.",
+    "This is the predicate.",
+    "In the south tells where."
+   ],
+   "explanation": {
+    "answer": "a dry land of sand",
+    "evidence_or_rule": "'A dry land of sand' is built around the noun 'land' and renames the desert.",
+    "distractor_note": "The other choices describe, locate, or state the action, but none renames the desert with a noun.",
+    "strategy": "Look for a noun renaming 'desert'."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l11-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence punctuates the appositive phrase correctly?",
+   "options": [
+    "Omar the team captain, scored the goal yesterday.",
+    "Omar, the team captain, scored the goal.",
+    "Omar, the team captain scored the goal yesterday.",
+    "Omar the team captain scored, the goal."
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "The comma before the appositive is missing.",
+    "Yes: commas set off the appositive on both sides.",
+    "The closing comma is missing.",
+    "The comma is in the wrong place."
+   ],
+   "explanation": {
+    "answer": "Omar, the team captain, scored the goal.",
+    "evidence_or_rule": "Many appositive phrases are set off by commas, one before and one after: 'Omar, the team captain, scored...'.",
+    "distractor_note": "The other sentences miss one comma or place a comma in the wrong place.",
+    "strategy": "Check for a comma on both sides of the phrase."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l11-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which word is NOT an appositive in this sentence? The coach, a former player, praised Sami, the captain.",
+   "options": [
+    "player",
+    "captain",
+    "former player",
+    "coach"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Player is part of the appositive former player.",
+    "Captain renames Sami.",
+    "Former player renames the coach.",
+    "Yes: coach is the noun being identified."
+   ],
+   "explanation": {
+    "answer": "coach",
+    "evidence_or_rule": "'Coach' is the noun being identified by 'a former player', so it is not itself an appositive.",
+    "distractor_note": "'Player' and 'captain' rename the coach and Sami, so they are appositives.",
+    "strategy": "The appositive renames another noun; it is not the first noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l11-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "Sami is our captain. He led the team. Which revision combines the sentences with an appositive phrase?",
+   "options": [
+    "Sami, our captain, led the team.",
+    "Sami led the team as captain yesterday.",
+    "Our captain led Sami and the team.",
+    "Sami led the team, and he is captain."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: our captain renames Sami.",
+    "This keeps two ideas in one clause, not as an appositive.",
+    "This changes the meaning of the sentence.",
+    "This is two clauses joined by and."
+   ],
+   "explanation": {
+    "answer": "Sami, our captain, led the team.",
+    "evidence_or_rule": "'Our captain' renames Sami and is set off by commas, combining both ideas in one sentence.",
+    "distractor_note": "The other revisions either drop the appositive phrase or change the meaning.",
+    "strategy": "Turn the second sentence into a renaming phrase."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l11-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "The city of Riyadh, the capital, has many wide roads. Which word is the appositive?",
+   "options": [
+    "city",
+    "many wide roads",
+    "capital",
+    "wide"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "City is the noun being identified.",
+    "Many wide roads belongs to the predicate.",
+    "Yes: capital renames Riyadh.",
+    "Wide describes roads."
+   ],
+   "explanation": {
+    "answer": "capital",
+    "evidence_or_rule": "'Capital' sits next to 'Riyadh' and identifies it, so it is the appositive.",
+    "distractor_note": "'City' is another noun, 'many wide roads' names something else, and 'wide' describes the roads.",
+    "strategy": "Find the noun renaming Riyadh."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l11-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the sentence with an appositive phrase.",
+   "options": [
+    "The museum opens early for students every day of the week.",
+    "Students visit the popular museum early today.",
+    "The museum is popular with students this year.",
+    "The museum, a popular place for students, opens early."
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "This is a plain sentence with no appositive.",
+    "Popular describes the museum without renaming it.",
+    "This is a plain statement with no appositive.",
+    "Yes: a popular place for students renames the museum."
+   ],
+   "explanation": {
+    "answer": "The museum, a popular place for students, opens early.",
+    "evidence_or_rule": "'A popular place for students' is built around 'place' and renames the museum.",
+    "distractor_note": "The other sentences describe the museum but contain no noun phrase renaming it.",
+    "strategy": "Look for a renaming noun phrase between commas."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l11-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "Mr. Tariq, ___, checked our homework. Choose the appositive phrase.",
+   "options": [
+    "very carefully",
+    "checked our homework",
+    "our English teacher",
+    "in the classroom"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Very carefully tells how he checked.",
+    "This is the predicate.",
+    "Yes: our English teacher renames Mr. Tariq.",
+    "In the classroom tells where."
+   ],
+   "explanation": {
+    "answer": "our English teacher",
+    "evidence_or_rule": "'Our English teacher' renames Mr. Tariq and is built around the noun 'teacher'.",
+    "distractor_note": "The other choices tell how, repeat the action, or tell where; none renames Mr. Tariq.",
+    "strategy": "The blank must rename the person."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l11-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence is correct?",
+   "options": [
+    "The Red Sea a warm sea, lies west of Jeddah today.",
+    "The Red Sea, a warm sea, lies west of Jeddah.",
+    "The Red Sea, a warm sea lies west of Jeddah.",
+    "The Red Sea, a warm sea, lies, west of Jeddah."
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "The comma before the appositive is missing.",
+    "Yes: commas on both sides set off the appositive.",
+    "The closing comma is missing.",
+    "There is an extra comma before west."
+   ],
+   "explanation": {
+    "answer": "The Red Sea, a warm sea, lies west of Jeddah.",
+    "evidence_or_rule": "The appositive phrase 'a warm sea' is set off by a comma before and after it.",
+    "distractor_note": "The other sentences miss a comma around the phrase or add an extra comma after 'lies'.",
+    "strategy": "One comma before and one after the phrase."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l11-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which sentence does NOT contain an appositive?",
+   "options": [
+    "The tall player scored the winning goal yesterday.",
+    "Omar, the tall player, scored the goal in the final match.",
+    "The goal, a late winner, decided the match.",
+    "Our captain, a tall player, scored first."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: tall describes the player but renames nobody.",
+    "The tall player renames Omar.",
+    "A late winner renames the goal.",
+    "A tall player renames our captain."
+   ],
+   "explanation": {
+    "answer": "The tall player scored the winning goal yesterday.",
+    "evidence_or_rule": "'Tall' describes the player but does not rename him, so there is no appositive.",
+    "distractor_note": "The other sentences contain renaming nouns: player, winner, and player.",
+    "strategy": "Describing is not the same as renaming."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l11-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The library is a quiet place. It opens early. Which revision uses an appositive phrase?",
+   "options": [
+    "The library, a quiet place, opens early.",
+    "The quiet library opens early every morning.",
+    "The library opens early and quietly today.",
+    "Early in the morning, the library opens."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: a quiet place renames the library.",
+    "Quiet describes the library without renaming it.",
+    "This adds an adverb, not an appositive.",
+    "This moves a phrase but adds no appositive."
+   ],
+   "explanation": {
+    "answer": "The library, a quiet place, opens early.",
+    "evidence_or_rule": "'A quiet place' renames the library and is set off by commas.",
+    "distractor_note": "The other revisions use describing words or time phrases, not a renaming noun phrase.",
+    "strategy": "Turn 'is a quiet place' into a phrase after the noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l11-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "My uncle, a skilled carpenter, built the table. Which noun does the appositive phrase identify?",
+   "options": [
+    "carpenter",
+    "uncle",
+    "table",
+    "skilled"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Carpenter is inside the appositive phrase.",
+    "Yes: the phrase identifies my uncle.",
+    "Table is the object of built.",
+    "Skilled is an adjective inside the phrase."
+   ],
+   "explanation": {
+    "answer": "uncle",
+    "evidence_or_rule": "'A skilled carpenter' renames and identifies my uncle.",
+    "distractor_note": "'Carpenter' is part of the appositive phrase itself, and 'table' is what he built.",
+    "strategy": "Look at the noun just before the commas."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l11-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the appositive phrase for 'the mountain'.",
+   "options": [
+    "very high and rocky",
+    "near the village",
+    "the highest peak in the area",
+    "climbed by the boys yesterday"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "This describes the mountain without renaming it.",
+    "This tells where the mountain is.",
+    "Yes: it renames the mountain.",
+    "This tells what was done to the mountain."
+   ],
+   "explanation": {
+    "answer": "the highest peak in the area",
+    "evidence_or_rule": "'The highest peak in the area' is built around the noun 'peak' and renames the mountain.",
+    "distractor_note": "The other choices describe or locate the mountain without a renaming noun.",
+    "strategy": "An appositive phrase is built around a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l11-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "Ahmed, ___, won the science prize. Choose the appositive phrase.",
+   "options": [
+    "very careful today",
+    "won the prize",
+    "in the science lab",
+    "a careful student"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Very careful today describes Ahmed without renaming him.",
+    "This is the predicate.",
+    "In the science lab tells where.",
+    "Yes: a careful student renames Ahmed."
+   ],
+   "explanation": {
+    "answer": "a careful student",
+    "evidence_or_rule": "'A careful student' renames Ahmed and is built around the noun 'student'.",
+    "distractor_note": "The other choices describe Ahmed, repeat the action, or tell where.",
+    "strategy": "The blank must rename Ahmed."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l11-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence punctuates the appositive correctly?",
+   "options": [
+    "We visited Jeddah a busy port city yesterday.",
+    "We visited, Jeddah, a busy port city.",
+    "We visited Jeddah, a busy port city.",
+    "We visited Jeddah, a busy port city yesterday,"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "The comma before the appositive is missing.",
+    "The comma before Jeddah is wrong.",
+    "Yes: a comma sets off the appositive here.",
+    "There is an extra comma at the end."
+   ],
+   "explanation": {
+    "answer": "We visited Jeddah, a busy port city.",
+    "evidence_or_rule": "The appositive phrase 'a busy port city' renames Jeddah and is set off by a comma.",
+    "distractor_note": "The other sentences miss the comma, add a wrong comma, or end with a comma instead of a period.",
+    "strategy": "Set the renaming phrase off with a comma."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l11-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which phrase is NOT an appositive phrase?",
+   "options": [
+    "a strong and fair leader",
+    "the team captain",
+    "a skilled player",
+    "very tall and strong"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "A strong and fair leader is built around the noun leader.",
+    "The team captain is built around the noun captain.",
+    "A skilled player is built around the noun player.",
+    "Yes: it has no noun renaming another noun."
+   ],
+   "explanation": {
+    "answer": "very tall and strong",
+    "evidence_or_rule": "'Very tall and strong' contains no noun renaming another noun, so it is not an appositive phrase.",
+    "distractor_note": "The other phrases are built around nouns: leader, captain, and player.",
+    "strategy": "An appositive phrase needs a noun at its center."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l11-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "The team won the cup. The cup is a silver trophy. Which revision uses an appositive phrase?",
+   "options": [
+    "The team won the cup, a silver trophy.",
+    "The team won the silver cup yesterday.",
+    "Yesterday the team won a trophy in the final.",
+    "The team won the cup and celebrated together."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: a silver trophy renames the cup.",
+    "Silver describes the cup without renaming it.",
+    "This adds a phrase but no appositive.",
+    "This is two clauses joined by and."
+   ],
+   "explanation": {
+    "answer": "The team won the cup, a silver trophy.",
+    "evidence_or_rule": "'A silver trophy' renames the cup, combining the two sentences with an appositive phrase.",
+    "distractor_note": "The other revisions describe the cup or add details without renaming it.",
+    "strategy": "Turn the second sentence into a renaming phrase."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l11-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Hamza, my neighbor, waters the garden every day. Which words form the appositive phrase?",
+   "options": [
+    "Hamza",
+    "my neighbor",
+    "waters the garden",
+    "every day"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Hamza is the noun being renamed.",
+    "Yes: my neighbor renames Hamza.",
+    "This is the predicate.",
+    "Every day tells when."
+   ],
+   "explanation": {
+    "answer": "my neighbor",
+    "evidence_or_rule": "'My neighbor' renames Hamza, so it is the appositive phrase set off by commas.",
+    "distractor_note": "'Hamza' is the noun being identified, and the other choices give the action and time.",
+    "strategy": "Find the renaming words between the commas."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l11-021",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Mr. Salim, our principal, gave a speech. Which words form the appositive phrase?",
+   "options": [
+    "our principal",
+    "Mr. Salim",
+    "gave a long speech",
+    "a speech"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: our principal renames Mr. Salim.",
+    "Mr. Salim is the noun the appositive describes.",
+    "This is the predicate.",
+    "A speech is the object of the verb."
+   ],
+   "explanation": {
+    "answer": "our principal",
+    "evidence_or_rule": "Our principal sits next to Mr. Salim and names who he is, so it is the appositive phrase.",
+    "distractor_note": "\"Mr. Salim\": Mr. Salim is the noun the appositive describes. \"gave a long speech\": This is the predicate. \"a speech\": A speech is the object of the verb.",
+    "strategy": "Find the words that rename the noun in front of them."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l11-022",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "Riyadh is the capital. Riyadh has many museums. Which revision uses an appositive phrase?",
+   "options": [
+    "Riyadh is the capital and has many museums.",
+    "Riyadh, the capital, has many museums.",
+    "The capital of the country has many museums.",
+    "Riyadh has many museums because it is the capital."
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "This joins two predicates and adds no appositive.",
+    "Yes: the capital renames Riyadh and sits between commas.",
+    "This drops the name Riyadh, so nothing is renamed.",
+    "This gives a reason, not an appositive."
+   ],
+   "explanation": {
+    "answer": "Riyadh, the capital, has many museums.",
+    "evidence_or_rule": "The capital sits beside Riyadh, renames it, and is set off by commas.",
+    "distractor_note": "\"Riyadh is the capital and has many museums.\": This joins two predicates and adds no appositive. \"The capital of the country has many museums.\": This drops the name Riyadh, so nothing is renamed. \"Riyadh has many museums because it is the capital.\": This gives a reason, not an appositive.",
+    "strategy": "Look for a phrase in commas that renames the noun before it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l11-023",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "In 'Our neighbour, a retired teacher, grows roses,' which noun does the appositive identify?",
+   "options": [
+    "teacher",
+    "roses",
+    "neighbour",
+    "Our neighbour"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Teacher is inside the appositive, not the noun it describes.",
+    "Roses is the object of the verb.",
+    "Yes: the phrase tells us the neighbour is a retired teacher.",
+    "This is the complete subject, not the noun being renamed."
+   ],
+   "explanation": {
+    "answer": "neighbour",
+    "evidence_or_rule": "A retired teacher sits next to neighbour and tells us who the neighbour is.",
+    "distractor_note": "\"teacher\": Teacher is inside the appositive, not the noun it describes. \"roses\": Roses is the object of the verb. \"Our neighbour\": This is the complete subject, not the noun being renamed.",
+    "strategy": "Ask which noun the appositive is describing."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l11-024",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence has an appositive that renames the subject?",
+   "options": [
+    "Huda, our best runner, won the race.",
+    "We met Huda, our best runner.",
+    "Our best runner won the race today.",
+    "Huda won the race and our team cheered."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: Huda is the subject and the phrase renames her.",
+    "Here the appositive follows the object Huda.",
+    "There is no appositive in this sentence.",
+    "This has two clauses and no appositive."
+   ],
+   "explanation": {
+    "answer": "Huda, our best runner, won the race.",
+    "evidence_or_rule": "Our best runner sits right after Huda, which is the subject, and renames her.",
+    "distractor_note": "\"We met Huda, our best runner.\": Here the appositive follows the object Huda. \"Our best runner won the race today.\": There is no appositive in this sentence. \"Huda won the race and our team cheered.\": This has two clauses and no appositive.",
+    "strategy": "Find the subject first, then check whether a phrase right after it renames it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l11-025",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Choose the appositive: The museum, ___, opens at nine.",
+   "options": [
+    "very early today",
+    "in the city centre",
+    "opens at nine",
+    "a modern building"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "This tells when, so it is an adverb phrase.",
+    "This tells where, so it is a prepositional phrase.",
+    "This is the predicate.",
+    "Yes: a modern building renames the museum."
+   ],
+   "explanation": {
+    "answer": "a modern building",
+    "evidence_or_rule": "The appositive must rename the museum, so it has to be a noun phrase such as a modern building.",
+    "distractor_note": "\"very early today\": This tells when, so it is an adverb phrase. \"in the city centre\": This tells where, so it is a prepositional phrase. \"opens at nine\": This is the predicate.",
+    "strategy": "Check that the words could stand for the noun before them."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l11-026",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "type": "mcq",
+   "shape": "revise",
+   "stem": "My brother plays football. He is a talented player. Which revision uses an appositive phrase?",
+   "options": [
+    "My brother plays football and he is a talented player.",
+    "My brother, a talented player, plays football.",
+    "My brother is a talented football player at school.",
+    "My brother plays football because he is talented."
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "This keeps two clauses and adds no appositive.",
+    "Yes: the phrase renames my brother.",
+    "This adds an adjective but renames nothing.",
+    "This gives a reason, not an appositive."
+   ],
+   "explanation": {
+    "answer": "My brother, a talented player, plays football.",
+    "evidence_or_rule": "A talented player sits beside my brother, renames him, and is set off by commas.",
+    "distractor_note": "\"My brother plays football and he is a talented player.\": This keeps two clauses and adds no appositive. \"My brother is a talented football player at school.\": This adds an adjective but renames nothing. \"My brother plays football because he is talented.\": This gives a reason, not an appositive.",
+    "strategy": "Look for a noun phrase in commas right after the noun it describes."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l11-027",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Which sentence has NO appositive?",
+   "options": [
+    "Omar, the tall boy, scored the goal.",
+    "The goal, a late winner, was scored by Omar.",
+    "The tall boy scored the goal.",
+    "Our captain, a tall boy, scored first."
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "The tall boy renames Omar.",
+    "A late winner renames the goal.",
+    "Yes: no second noun renames the boy.",
+    "A tall boy renames our captain."
+   ],
+   "explanation": {
+    "answer": "The tall boy scored the goal.",
+    "evidence_or_rule": "The tall boy scored the goal has one noun for the scorer and no second noun renaming it.",
+    "distractor_note": "\"Omar, the tall boy, scored the goal.\": The tall boy renames Omar. \"The goal, a late winner, was scored by Omar.\": A late winner renames the goal. \"Our captain, a tall boy, scored first.\": A tall boy renames our captain.",
+    "strategy": "Look for two nouns side by side naming the same person or thing."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l11-028",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Which word is the appositive in 'The surgeon, Dr. Nadia, arrived early'?",
+   "options": [
+    "the surgeon",
+    "arrived",
+    "early",
+    "Dr. Nadia"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "This is the noun being renamed.",
+    "This is the verb.",
+    "This is an adverb.",
+    "Yes: Dr. Nadia renames the surgeon."
+   ],
+   "explanation": {
+    "answer": "Dr. Nadia",
+    "evidence_or_rule": "Dr. Nadia sits next to the surgeon and names who she is, so it is the appositive.",
+    "distractor_note": "\"the surgeon\": This is the noun being renamed. \"arrived\": This is the verb. \"early\": This is an adverb.",
+    "strategy": "Find the second noun that names the same person as the first."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l11-029",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence sets off the appositive with commas correctly?",
+   "options": [
+    "The Nile, the longest river in Africa, flows north.",
+    "The Nile the longest river in Africa, flows north.",
+    "The Nile, the longest river in Africa flows north.",
+    "The Nile, the longest river in Africa, flows, north."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: one comma before the phrase and one after it.",
+    "The first comma is missing.",
+    "The closing comma is missing.",
+    "There is an extra comma before north."
+   ],
+   "explanation": {
+    "answer": "The Nile, the longest river in Africa, flows north.",
+    "evidence_or_rule": "An appositive phrase in the middle of a sentence needs a comma before it and a comma after it.",
+    "distractor_note": "\"The Nile the longest river in Africa, flows north.\": The first comma is missing. \"The Nile, the longest river in Africa flows north.\": The closing comma is missing. \"The Nile, the longest river in Africa, flows, north.\": There is an extra comma before north.",
+    "strategy": "Count the commas around the renaming phrase."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l11-030",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 2",
+   "lesson_number": 11,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the appositive phrase that fits: Our school, ___, has a new library.",
+   "options": [
+    "a very old and large building",
+    "in the city centre of Riyadh",
+    "a building near the park",
+    "has a new library upstairs"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "This describes the building without naming it as the school.",
+    "This tells where, so it is a prepositional phrase.",
+    "Yes: a building near the park names the school.",
+    "This repeats the predicate."
+   ],
+   "explanation": {
+    "answer": "a building near the park",
+    "evidence_or_rule": "The appositive has to rename our school, so it must be a noun phrase such as a building near the park.",
+    "distractor_note": "\"a very old and large building\": This describes the building without naming it as the school. \"in the city centre of Riyadh\": This tells where, so it is a prepositional phrase. \"has a new library upstairs\": This repeats the predicate.",
+    "strategy": "Check that the phrase could name the school."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

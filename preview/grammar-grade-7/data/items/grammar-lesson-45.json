@@ -1,0 +1,934 @@
+{
+ "items": [
+  {
+   "id": "grammar-l45-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "type": "mcq",
+   "shape": "identify-clause",
+   "stem": "In 'We cheered when our team scored,' which is the adverb clause?",
+   "options": [
+    "We cheered for our team",
+    "our team scored a goal",
+    "when our team scored",
+    "cheered when our team played"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "This is the main clause.",
+    "This is part of the clause with extra words.",
+    "Yes: when our team scored modifies cheered.",
+    "This mixes the two clauses."
+   ],
+   "explanation": {
+    "answer": "when our team scored",
+    "evidence_or_rule": "It tells when we cheered and modifies 'cheered.'",
+    "distractor_note": "The main clause is 'We cheered.'",
+    "strategy": "Ask how, when, where, why, or under what condition."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l45-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "type": "mcq",
+   "shape": "identify-clause",
+   "stem": "In 'Because the bridge was closed, we took another road,' which is the adverb clause?",
+   "options": [
+    "Because the bridge was closed",
+    "we took another road home today",
+    "the bridge was closed today",
+    "took another road to school"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: because the bridge was closed tells why.",
+    "This is the main clause.",
+    "This is the clause without because.",
+    "This is the predicate."
+   ],
+   "explanation": {
+    "answer": "Because the bridge was closed",
+    "evidence_or_rule": "It tells why we took another road.",
+    "distractor_note": "It opens the sentence and is set off by a comma.",
+    "strategy": "Ask how, when, where, why, or under what condition."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l45-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "type": "mcq",
+   "shape": "identify-clause",
+   "stem": "In 'Omar reads quietly while his brother studies,' which is the adverb clause?",
+   "options": [
+    "Omar reads quietly at home",
+    "his brother studies mathematics",
+    "reads quietly while studying",
+    "while his brother studies"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "This is the main clause.",
+    "This is part of the clause with extra words.",
+    "This mixes the two clauses.",
+    "Yes: while his brother studies tells when."
+   ],
+   "explanation": {
+    "answer": "while his brother studies",
+    "evidence_or_rule": "It tells when Omar reads.",
+    "distractor_note": " 'While' is a subordinating conjunction.",
+    "strategy": "Ask how, when, where, why, or under what condition."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l45-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "type": "mcq",
+   "shape": "identify-clause",
+   "stem": "In 'If the wind rises, the sailors will return,' which is the adverb clause?",
+   "options": [
+    "the sailors will return soon",
+    "If the wind rises",
+    "the wind rises over the sea",
+    "will return to the harbor"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "This is the main clause.",
+    "Yes: if the wind rises gives the condition.",
+    "This is the clause without if.",
+    "This is the predicate."
+   ],
+   "explanation": {
+    "answer": "If the wind rises",
+    "evidence_or_rule": "It gives the condition for returning.",
+    "distractor_note": "The main clause states the result.",
+    "strategy": "Ask how, when, where, why, or under what condition."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l45-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "type": "mcq",
+   "shape": "identify-clause",
+   "stem": "In 'The boys practiced until the sun set,' which is the adverb clause?",
+   "options": [
+    "The boys practiced passing drills",
+    "until the sun set",
+    "the sun set over the hills",
+    "practiced until the evening"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "This is the main clause.",
+    "Yes: until the sun set tells how long.",
+    "This is the clause without until.",
+    "This mixes the two clauses."
+   ],
+   "explanation": {
+    "answer": "until the sun set",
+    "evidence_or_rule": "It tells how long, or until when, they practiced.",
+    "distractor_note": " 'Until' introduces the subordinate clause.",
+    "strategy": "Ask how, when, where, why, or under what condition."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l45-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "type": "mcq",
+   "shape": "choose-conjunction",
+   "stem": "Choose the best word: ___ it was raining, the match continued.",
+   "options": [
+    "Because",
+    "Unless",
+    "Wherever",
+    "Although"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Because would give a reason for the match continuing.",
+    "Unless would give a condition.",
+    "Wherever tells place.",
+    "Yes: although shows the contrast."
+   ],
+   "explanation": {
+    "answer": "Although",
+    "evidence_or_rule": "'Although' shows contrast: rain, yet the match continued.",
+    "distractor_note": " 'Because' would give a reason that does not fit.",
+    "strategy": "Match the conjunction to the meaning."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l45-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "type": "mcq",
+   "shape": "choose-conjunction",
+   "stem": "Choose the best word: Wash your hands ___ you eat lunch.",
+   "options": [
+    "before",
+    "although",
+    "whereas",
+    "unless"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: before shows the time order.",
+    "Although shows contrast.",
+    "Whereas shows contrast.",
+    "Unless gives a condition."
+   ],
+   "explanation": {
+    "answer": "before",
+    "evidence_or_rule": "'Before' shows the time order of the actions.",
+    "distractor_note": "The clause tells when to wash.",
+    "strategy": "Ask how, when, where, why, or under what condition."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l45-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "type": "mcq",
+   "shape": "choose-conjunction",
+   "stem": "Choose the best word: He trained hard ___ he could join the team.",
+   "options": [
+    "although",
+    "whereas",
+    "so that",
+    "unless"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Although shows contrast.",
+    "Whereas shows contrast.",
+    "Yes: so that shows purpose.",
+    "Unless gives a condition."
+   ],
+   "explanation": {
+    "answer": "so that",
+    "evidence_or_rule": "'So that' shows purpose: the goal of training.",
+    "distractor_note": " 'Although' would show an unexpected contrast.",
+    "strategy": "Purpose is shown by 'so that.'"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l45-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "type": "mcq",
+   "shape": "choose-conjunction",
+   "stem": "Choose the best word: We will start ___ everyone is ready.",
+   "options": [
+    "although",
+    "whereas",
+    "unless",
+    "when"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Although shows contrast.",
+    "Whereas shows contrast.",
+    "Unless gives a condition.",
+    "Yes: when introduces the time."
+   ],
+   "explanation": {
+    "answer": "when",
+    "evidence_or_rule": "'When' introduces the time of starting.",
+    "distractor_note": "The clause answers 'when will we start?'",
+    "strategy": "Ask how, when, where, why, or under what condition."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l45-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "type": "mcq",
+   "shape": "choose-conjunction",
+   "stem": "Choose the best word: The game will be canceled ___ the rain stops.",
+   "options": [
+    "because",
+    "unless",
+    "whenever",
+    "so that"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Because would mean the rain causes the cancelling.",
+    "Yes: unless means if not.",
+    "Whenever tells every time.",
+    "So that shows purpose."
+   ],
+   "explanation": {
+    "answer": "unless",
+    "evidence_or_rule": "'Unless' means 'if not': canceled if the rain does not stop.",
+    "distractor_note": " 'Because' reverses the logic of the sentence.",
+    "strategy": " 'Unless' states a negative condition."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l45-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "type": "mcq",
+   "shape": "meaning",
+   "stem": "In 'Since the library was full, we studied outside,' the adverb clause tells ___.",
+   "options": [
+    "when we studied outside today",
+    "where we studied outside today",
+    "why we studied outside",
+    "how we studied outside today"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Since here does not tell when.",
+    "Since here does not tell where.",
+    "Yes: since means because and gives the reason.",
+    "Since here does not tell how."
+   ],
+   "explanation": {
+    "answer": "why we studied outside",
+    "evidence_or_rule": "'Since' here means 'because,' giving the reason.",
+    "distractor_note": " 'Since' can also show time, but here it gives a cause.",
+    "strategy": "Ask how, when, where, why, or under what condition."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l45-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "type": "mcq",
+   "shape": "meaning",
+   "stem": "In 'Wherever the team travels, fans follow,' the adverb clause tells ___.",
+   "options": [
+    "where fans follow",
+    "why the fans follow the team",
+    "when the fans follow the team",
+    "how the fans follow the team"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: wherever introduces a clause of place.",
+    "It does not give a reason.",
+    "It does not tell when.",
+    "It does not tell how."
+   ],
+   "explanation": {
+    "answer": "where fans follow",
+    "evidence_or_rule": "'Wherever' introduces a clause of place.",
+    "distractor_note": "It answers 'where?' about the main verb.",
+    "strategy": "Ask how, when, where, why, or under what condition."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l45-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "type": "mcq",
+   "shape": "meaning",
+   "stem": "In 'He runs faster than his brother does,' the adverb clause shows ___.",
+   "options": [
+    "a comparison",
+    "a reason for his running",
+    "a condition for his running",
+    "the place of his running"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: than introduces a comparison.",
+    "It does not give a reason.",
+    "It does not give a condition.",
+    "It does not give a place."
+   ],
+   "explanation": {
+    "answer": "a comparison",
+    "evidence_or_rule": "'Than' introduces a clause comparing two runners.",
+    "distractor_note": "It does not give a reason or condition.",
+    "strategy": "Ask how, when, where, why, or under what condition."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l45-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "type": "mcq",
+   "shape": "meaning",
+   "stem": "In 'Although the test was hard, Ali stayed calm,' the adverb clause shows ___.",
+   "options": [
+    "a purpose for staying calm",
+    "the time of staying calm",
+    "contrast",
+    "the place of staying calm"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Although does not show purpose.",
+    "Although does not tell time.",
+    "Yes: although sets up a contrast.",
+    "Although does not tell place."
+   ],
+   "explanation": {
+    "answer": "contrast",
+    "evidence_or_rule": "'Although' sets up an unexpected contrast.",
+    "distractor_note": "A hard test might upset someone, yet Ali stayed calm.",
+    "strategy": "Ask how, when, where, why, or under what condition."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l45-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "type": "mcq",
+   "shape": "punctuation",
+   "stem": "Which sentence punctuates the adverb clause correctly?",
+   "options": [
+    "When the bell rang we, left the hall quietly.",
+    "When the bell rang, we left the hall.",
+    "When, the bell rang, we left the hall quietly.",
+    "We left the hall, when the bell rang loudly today."
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "The comma is in the wrong place.",
+    "Yes: the opening clause takes a comma.",
+    "The commas split the clause wrongly.",
+    "The comma comes before the clause here."
+   ],
+   "explanation": {
+    "answer": "When the bell rang, we left the hall.",
+    "evidence_or_rule": "An opening adverb clause is usually followed by a comma.",
+    "distractor_note": "An adverb clause at the end usually takes no comma.",
+    "strategy": "Opening clause: comma after it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l45-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "type": "mcq",
+   "shape": "punctuation",
+   "stem": "Which sentence is punctuated correctly?",
+   "options": [
+    "We left the hall, when the bell rang loudly.",
+    "We, left the hall when the bell rang loudly.",
+    "When we left the hall, the bell rang, loudly.",
+    "We left the hall when the bell rang."
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "The comma before the clause is not needed.",
+    "The comma after we is wrong.",
+    "The comma before loudly is wrong.",
+    "Yes: a closing adverb clause needs no comma."
+   ],
+   "explanation": {
+    "answer": "We left the hall when the bell rang.",
+    "evidence_or_rule": "An adverb clause at the end usually needs no comma before it.",
+    "distractor_note": "Do not separate the main clause from its ending clause.",
+    "strategy": "Ending clause: usually no comma."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l45-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "type": "mcq",
+   "shape": "verb-modified",
+   "stem": "In 'The goalkeeper jumped because the ball was high,' the adverb clause modifies ___.",
+   "options": [
+    "goalkeeper near the goal",
+    "ball above the goal line",
+    "jumped",
+    "high above the goal line"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "It does not modify the goalkeeper.",
+    "It does not modify ball.",
+    "Yes: it tells why the goalkeeper jumped.",
+    "It does not modify high."
+   ],
+   "explanation": {
+    "answer": "jumped",
+    "evidence_or_rule": "It tells why the goalkeeper jumped.",
+    "distractor_note": "It modifies the verb, not a noun.",
+    "strategy": "Ask how, when, where, why, or under what condition."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l45-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "type": "mcq",
+   "shape": "concept",
+   "stem": "An adverb clause can modify ___.",
+   "options": [
+    "only a noun or a pronoun",
+    "only the subject of a sentence",
+    "only a prepositional phrase",
+    "a verb, adjective, or adverb"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "It can modify more than nouns.",
+    "It can modify more than the subject.",
+    "It does not modify a prepositional phrase.",
+    "Yes: a verb, an adjective, or an adverb."
+   ],
+   "explanation": {
+    "answer": "a verb, adjective, or adverb",
+    "evidence_or_rule": "That is the range of words an adverb clause can modify.",
+    "distractor_note": "Modifying a noun is an adjective clause's job.",
+    "strategy": "Ask how, when, where, why, or under what condition."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l45-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "type": "mcq",
+   "shape": "concept",
+   "stem": "The first word of an adverb clause is ___.",
+   "options": [
+    "a relative pronoun like who",
+    "a subordinating conjunction",
+    "a coordinating conjunction",
+    "a noun acting as subject"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "A relative pronoun begins an adjective clause.",
+    "Yes: because, when and if are subordinating conjunctions.",
+    "A coordinating conjunction joins main clauses.",
+    "The first word is not the subject."
+   ],
+   "explanation": {
+    "answer": "a subordinating conjunction",
+    "evidence_or_rule": "Words such as because, when, and if introduce adverb clauses.",
+    "distractor_note": " 'Who' usually begins an adjective clause.",
+    "strategy": "Ask how, when, where, why, or under what condition."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l45-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "type": "mcq",
+   "shape": "choose-completion",
+   "stem": "Which ending is an adverb clause? 'The farmers smiled ___'",
+   "options": [
+    "because the rain had come.",
+    "who worked in the green fields.",
+    "that crossed the green fields.",
+    "and they thanked the workers."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: because the rain had come tells why they smiled.",
+    "Who begins an adjective clause.",
+    "That begins an adjective clause.",
+    "And joins two main clauses."
+   ],
+   "explanation": {
+    "answer": "because the rain had come.",
+    "evidence_or_rule": "'Because the rain had come' tells why they smiled.",
+    "distractor_note": " 'Who' would begin an adjective clause.",
+    "strategy": "Ask how, when, where, why, or under what condition."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l45-021",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Which word is the subordinating conjunction in 'Although the test was hard, Ali stayed calm'?",
+   "options": [
+    "Although",
+    "the hard test",
+    "calm",
+    "hard"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: although introduces the adverb clause.",
+    "This is the subject phrase of the clause.",
+    "Calm is the predicate adjective.",
+    "Hard is an adjective inside the clause."
+   ],
+   "explanation": {
+    "answer": "Although",
+    "evidence_or_rule": "Although introduces the subordinate clause and makes it depend on the main clause, so it is the subordinating conjunction.",
+    "distractor_note": "\"the hard test\": This is the subject phrase of the clause. \"calm\": Calm is the predicate adjective. \"hard\": Hard is an adjective inside the clause.",
+    "strategy": "The first word of the adverb clause is the subordinating conjunction."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l45-022",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "In 'If the wind rises, the sailors will return,' what does the adverb clause tell?",
+   "options": [
+    "the exact time it happened",
+    "under what condition",
+    "why it happened",
+    "where it happened"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "If does not give a time.",
+    "Yes: if states the condition.",
+    "If does not give a reason.",
+    "If does not give a place."
+   ],
+   "explanation": {
+    "answer": "under what condition",
+    "evidence_or_rule": "If introduces a condition, so the clause tells under what condition the sailors will return.",
+    "distractor_note": "\"the exact time it happened\": If does not give a time. \"why it happened\": If does not give a reason. \"where it happened\": If does not give a place.",
+    "strategy": "If introduces a condition."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l45-023",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which group of words is an adverb clause?",
+   "options": [
+    "after the long match",
+    "who worked in the green fields all day",
+    "because the rain had come",
+    "in the morning before school"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "This has no subject and verb.",
+    "This is an adjective clause, introduced by who.",
+    "Yes: it has a subject, a verb and a conjunction.",
+    "This is a prepositional phrase with no verb."
+   ],
+   "explanation": {
+    "answer": "because the rain had come",
+    "evidence_or_rule": "Because the rain had come has a subject and a verb and begins with a subordinating conjunction, so it is an adverb clause.",
+    "distractor_note": "\"after the long match\": This has no subject and verb. \"who worked in the green fields all day\": This is an adjective clause, introduced by who. \"in the morning before school\": This is a prepositional phrase with no verb.",
+    "strategy": "An adverb clause needs a subject, a verb and a subordinating conjunction."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l45-024",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "In 'The boys practiced until the sun set,' what does the adverb clause tell?",
+   "options": [
+    "when",
+    "why",
+    "where",
+    "how"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: until the sun set tells when.",
+    "Why would be answered by because.",
+    "Where would be answered by where.",
+    "How would be answered by a clause telling the way."
+   ],
+   "explanation": {
+    "answer": "when",
+    "evidence_or_rule": "Until the sun set tells when they practiced, so the clause is one of time.",
+    "distractor_note": "\"why\": Why would be answered by because. \"where\": Where would be answered by where. \"how\": How would be answered by a clause telling the way.",
+    "strategy": "Until points to time."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l45-025",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence puts the adverb clause first and punctuates it correctly?",
+   "options": [
+    "Before the bell rang we finished the whole test together.",
+    "We finished the test, before the bell rang.",
+    "Before, the bell rang we finished the test.",
+    "Before the bell rang, we finished the test."
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "The comma is missing.",
+    "The comma is in the wrong place.",
+    "The comma splits the clause.",
+    "Yes: the comma follows the opening clause."
+   ],
+   "explanation": {
+    "answer": "Before the bell rang, we finished the test.",
+    "evidence_or_rule": "An opening adverb clause is followed by a comma, so Before the bell rang, we finished the test is correct.",
+    "distractor_note": "\"Before the bell rang we finished the whole test together.\": The comma is missing. \"We finished the test, before the bell rang.\": The comma is in the wrong place. \"Before, the bell rang we finished the test.\": The comma splits the clause.",
+    "strategy": "An opening adverb clause takes a comma after it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l45-026",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the best word: He stayed home ___ he was ill.",
+   "options": [
+    "although",
+    "since",
+    "unless",
+    "whereas"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Although shows contrast.",
+    "Yes: since gives the reason.",
+    "Unless gives a condition.",
+    "Whereas shows contrast."
+   ],
+   "explanation": {
+    "answer": "since",
+    "evidence_or_rule": "Since gives the reason he stayed home, which fits the meaning.",
+    "distractor_note": "\"although\": Although shows contrast. \"unless\": Unless gives a condition. \"whereas\": Whereas shows contrast.",
+    "strategy": "Choose the conjunction by the meaning of the two clauses."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l45-027",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence uses 'unless' correctly?",
+   "options": [
+    "We will play unless it will rain tomorrow.",
+    "We will play unless the rain.",
+    "We will play unless it rains.",
+    "We will play unless raining."
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "The clause after unless uses the present tense, not will.",
+    "This has no verb.",
+    "Yes: unless it rains has a subject and verb.",
+    "This has no subject."
+   ],
+   "explanation": {
+    "answer": "We will play unless it rains.",
+    "evidence_or_rule": "Unless introduces a condition and needs a clause with a subject and verb, so unless it rains is correct.",
+    "distractor_note": "\"We will play unless it will rain tomorrow.\": The clause after unless uses the present tense, not will. \"We will play unless the rain.\": This has no verb. \"We will play unless raining.\": This has no subject.",
+    "strategy": "Unless must be followed by a clause."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l45-028",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "type": "mcq",
+   "shape": "which-is-not",
+   "stem": "Three of these words are subordinating conjunctions. Which one is NOT?",
+   "options": [
+    "because",
+    "although",
+    "unless",
+    "and"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Because introduces an adverb clause.",
+    "Although introduces an adverb clause.",
+    "Unless introduces an adverb clause.",
+    "Yes: and is a coordinating conjunction."
+   ],
+   "explanation": {
+    "answer": "and",
+    "evidence_or_rule": "And is a coordinating conjunction joining equal parts. Because, although and unless all introduce adverb clauses.",
+    "distractor_note": "\"because\": Because introduces an adverb clause. \"although\": Although introduces an adverb clause. \"unless\": Unless introduces an adverb clause.",
+    "strategy": "Subordinating conjunctions make one clause depend on another."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l45-029",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence has an adverb clause that tells why?",
+   "options": [
+    "We stayed inside because the storm was strong.",
+    "We stayed inside until the storm ended in the evening.",
+    "We stayed inside while the storm passed.",
+    "If the storm comes, we will stay inside."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: because gives the reason.",
+    "Until tells when.",
+    "While tells when.",
+    "If gives a condition."
+   ],
+   "explanation": {
+    "answer": "We stayed inside because the storm was strong.",
+    "evidence_or_rule": "Because the storm was strong gives the reason, so the clause tells why.",
+    "distractor_note": "\"We stayed inside until the storm ended in the evening.\": Until tells when. \"We stayed inside while the storm passed.\": While tells when. \"If the storm comes, we will stay inside.\": If gives a condition.",
+    "strategy": "Look for the clause that gives a reason."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l45-030",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 45,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Which words are the adverb clause in 'Although the wind blew hard, the tent stood firm'?",
+   "options": [
+    "the tent stood firm all night",
+    "the wind blew hard",
+    "Although the wind blew hard",
+    "blew hard"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "This is the main clause.",
+    "This leaves out the conjunction.",
+    "Yes: although introduces this clause.",
+    "This has no subject."
+   ],
+   "explanation": {
+    "answer": "Although the wind blew hard",
+    "evidence_or_rule": "Although the wind blew hard begins with a subordinating conjunction and has a subject and verb, so it is the adverb clause.",
+    "distractor_note": "\"the tent stood firm all night\": This is the main clause. \"the wind blew hard\": This leaves out the conjunction. \"blew hard\": This has no subject.",
+    "strategy": "Find the clause that begins with the subordinating conjunction."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

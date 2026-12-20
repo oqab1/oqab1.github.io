@@ -1,0 +1,934 @@
+{
+ "items": [
+  {
+   "id": "grammar-l36-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 36,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "The soup tastes ___.",
+   "options": [
+    "delicious",
+    "deliciously",
+    "deliciousness",
+    "deliciousest"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: delicious describes the soup after tastes.",
+    "Deliciously is an adverb.",
+    "Deliciousness is a noun.",
+    "Deliciousest is a superlative that does not fit."
+   ],
+   "explanation": {
+    "answer": "delicious",
+    "evidence_or_rule": "Tastes is a linking verb here, so a predicate adjective describes the soup.",
+    "distractor_note": "The -ly form is an adverb and the -ness form is a noun.",
+    "strategy": "Ask: does the verb link to a description of the subject?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l36-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 36,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "The runner moved ___ around the track.",
+   "options": [
+    "swift",
+    "swiftly",
+    "swiftness",
+    "swiftlier"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Swift is an adjective.",
+    "Yes: swiftly tells how he moved.",
+    "Swiftness is a noun.",
+    "Swiftlier is not a word."
+   ],
+   "explanation": {
+    "answer": "swiftly",
+    "evidence_or_rule": "Moved is an action verb, so the adverb swiftly tells how he moved.",
+    "distractor_note": "Swift is an adjective; swiftness is a noun.",
+    "strategy": "Ask how the action was done."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l36-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 36,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "After a short rest, the boy felt ___.",
+   "options": [
+    "calmly",
+    "calmness",
+    "calm",
+    "calmify"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Calmly is an adverb.",
+    "Calmness is a noun.",
+    "Yes: calm describes the boy after felt.",
+    "Calmify is not a word."
+   ],
+   "explanation": {
+    "answer": "calm",
+    "evidence_or_rule": "Felt is a linking verb, so the predicate adjective calm describes the boy.",
+    "distractor_note": "Calmly is an adverb; calmness is a noun.",
+    "strategy": "After a linking verb, describe the subject."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l36-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 36,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "The boy spoke ___ during his presentation.",
+   "options": [
+    "clear",
+    "clearness",
+    "clearlier",
+    "clearly"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Clear is an adjective.",
+    "Clearness is a noun.",
+    "Clearlier is not a word.",
+    "Yes: clearly tells how he spoke."
+   ],
+   "explanation": {
+    "answer": "clearly",
+    "evidence_or_rule": "Spoke is an action verb, so the adverb clearly tells how he spoke.",
+    "distractor_note": "Clear is an adjective; clearness is a noun.",
+    "strategy": "Describe the action, not the boy."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l36-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 36,
+   "type": "mcq",
+   "shape": "identify-function",
+   "stem": "In 'The lake looked smooth in the morning,' smooth is a ___.",
+   "options": [
+    "adverb describing an action",
+    "action verb in past tense",
+    "noun naming a place",
+    "predicate adjective"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Smooth describes the lake, not an action.",
+    "Looked is the verb here.",
+    "This is not a noun naming a place.",
+    "Yes: it is a predicate adjective after looked."
+   ],
+   "explanation": {
+    "answer": "predicate adjective",
+    "evidence_or_rule": "Looked is a linking verb and smooth describes the lake.",
+    "distractor_note": "Smooth does not tell how an action was done.",
+    "strategy": "Find the linking verb, then what it describes."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l36-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 36,
+   "type": "mcq",
+   "shape": "identify-function",
+   "stem": "In 'He solved the puzzle quickly,' quickly is a ___.",
+   "options": [
+    "predicate adjective phrase",
+    "noun naming a thing",
+    "adverb",
+    "linking verb form"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Quickly is not an adjective phrase.",
+    "Quickly does not name a thing.",
+    "Yes: it modifies the verb solved.",
+    "Quickly is not a verb form."
+   ],
+   "explanation": {
+    "answer": "adverb",
+    "evidence_or_rule": "Quickly modifies the action verb solved and tells how.",
+    "distractor_note": "Quickly does not describe the subject after a linking verb.",
+    "strategy": "Ask: how did he solve it?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l36-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 36,
+   "type": "mcq",
+   "shape": "identify-function",
+   "stem": "In 'The bread smells fresh,' fresh is a ___.",
+   "options": [
+    "adverb describing an action",
+    "predicate adjective",
+    "action verb in present tense",
+    "pronoun replacing a noun"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Fresh describes the bread, not an action.",
+    "Yes: fresh is a predicate adjective after smells.",
+    "Smells is the linking verb.",
+    "Fresh is not a pronoun."
+   ],
+   "explanation": {
+    "answer": "predicate adjective",
+    "evidence_or_rule": "Smells is a linking verb and fresh describes the bread.",
+    "distractor_note": "Fresh is not telling how an action was done.",
+    "strategy": "Check whether the verb links or acts."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l36-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 36,
+   "type": "mcq",
+   "shape": "identify-function",
+   "stem": "In 'The fans cheered loudly,' loudly is a ___.",
+   "options": [
+    "adverb",
+    "predicate adjective phrase",
+    "noun naming a group",
+    "linking verb form"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: loudly modifies cheered.",
+    "Loudly is not an adjective phrase.",
+    "Loudly does not name a group.",
+    "Loudly is not a verb form."
+   ],
+   "explanation": {
+    "answer": "adverb",
+    "evidence_or_rule": "Loudly modifies the action verb cheered.",
+    "distractor_note": "Loudly does not describe the fans after a linking verb.",
+    "strategy": "Ask how they cheered."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l36-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 36,
+   "type": "mcq",
+   "shape": "good-bad-well-badly",
+   "stem": "The team played ___ in the final match.",
+   "options": [
+    "good",
+    "well",
+    "goodness",
+    "wellness"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Good is an adjective.",
+    "Yes: well is the adverb for played.",
+    "Goodness is a noun.",
+    "Wellness is a noun."
+   ],
+   "explanation": {
+    "answer": "well",
+    "evidence_or_rule": "Played is an action verb, so use the adverb well.",
+    "distractor_note": "Good is an adjective used after a linking verb.",
+    "strategy": "Action verb? Use well, not good."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l36-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 36,
+   "type": "mcq",
+   "shape": "good-bad-well-badly",
+   "stem": "The weather was ___ during our trip.",
+   "options": [
+    "badly",
+    "badness",
+    "badliest",
+    "bad"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Badly is an adverb.",
+    "Badness is a noun.",
+    "Badliest is not a word.",
+    "Yes: bad describes the weather after was."
+   ],
+   "explanation": {
+    "answer": "bad",
+    "evidence_or_rule": "Was is a linking verb, so the adjective bad describes the weather.",
+    "distractor_note": "Badly is an adverb for action verbs.",
+    "strategy": "Linking verb? Use bad, not badly."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l36-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 36,
+   "type": "mcq",
+   "shape": "good-bad-well-badly",
+   "stem": "After being sick, he feels ___ again.",
+   "options": [
+    "well",
+    "badly",
+    "wellness",
+    "sickly"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: well is the adjective of health after feels.",
+    "Badly is an adverb.",
+    "Wellness is a noun.",
+    "Sickly does not fit this sentence."
+   ],
+   "explanation": {
+    "answer": "well",
+    "evidence_or_rule": "Well can be an adjective describing health after the linking verb feels.",
+    "distractor_note": "Badly is an adverb; wellness is a noun.",
+    "strategy": "Health after feels can take well."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l36-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 36,
+   "type": "mcq",
+   "shape": "good-bad-well-badly",
+   "stem": "The storm ___ damaged the old fence.",
+   "options": [
+    "bad",
+    "badness",
+    "badly",
+    "badder"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Bad is an adjective.",
+    "Badness is a noun.",
+    "Yes: badly modifies damaged.",
+    "Badder is not standard English."
+   ],
+   "explanation": {
+    "answer": "badly",
+    "evidence_or_rule": "Badly is an adverb modifying the action verb damaged.",
+    "distractor_note": "Bad is an adjective for use after a linking verb.",
+    "strategy": "Ask how the storm damaged the fence."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l36-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 36,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses a predicate adjective after a linking verb?",
+   "options": [
+    "The runner seemed tiredly after the long race.",
+    "The runner ran tired after the long race.",
+    "The runner seemed tired after the race.",
+    "The runner seemed tiredness after the race."
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Tiredly is an adverb.",
+    "Ran needs an adverb, not tired.",
+    "Yes: tired is a predicate adjective after seemed.",
+    "Tiredness is a noun."
+   ],
+   "explanation": {
+    "answer": "The runner seemed tired after the race.",
+    "evidence_or_rule": "Seemed is a linking verb, so tired is a predicate adjective.",
+    "distractor_note": "Tiredly and tiredness cannot describe the runner after seemed.",
+    "strategy": "Match the describing word to the verb type."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l36-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 36,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses an adverb to tell how he writes?",
+   "options": [
+    "He writes neatly in his notebook.",
+    "He writes neat in his school notebook.",
+    "He is neatly in his school notebook.",
+    "He writes neatness in his notebook."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: neatly tells how he writes.",
+    "Neat is an adjective.",
+    "Neatly cannot follow is here.",
+    "Neatness is a noun."
+   ],
+   "explanation": {
+    "answer": "He writes neatly in his notebook.",
+    "evidence_or_rule": "Writes is an action verb, so neatly tells how he writes.",
+    "distractor_note": "Neat is an adjective and neatness is a noun.",
+    "strategy": "An action verb takes an adverb here."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l36-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 36,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses the adverb 'well' correctly?",
+   "options": [
+    "The team played good on Saturday morning.",
+    "The team played goodness on Saturday.",
+    "The team played goodly on Saturday morning.",
+    "The team played well on Saturday."
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Good is an adjective.",
+    "Goodness is a noun.",
+    "Goodly is not the adverb of good.",
+    "Yes: well is the adverb for played."
+   ],
+   "explanation": {
+    "answer": "The team played well on Saturday.",
+    "evidence_or_rule": "Played is an action verb, so the adverb well is correct.",
+    "distractor_note": "Good is an adjective; goodness is a noun.",
+    "strategy": "Use well with an action verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l36-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 36,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence describes the sky correctly after the linking verb?",
+   "options": [
+    "The sky became darkly before the heavy rain.",
+    "The sky became dark before the rain.",
+    "The sky became darkness before the rain.",
+    "The sky dark became before the heavy rain."
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Darkly is an adverb.",
+    "Yes: dark describes the sky after became.",
+    "Darkness is a noun.",
+    "The word order is wrong here."
+   ],
+   "explanation": {
+    "answer": "The sky became dark before the rain.",
+    "evidence_or_rule": "Became is a linking verb, so dark describes the sky.",
+    "distractor_note": "Darkly is an adverb and darkness is a noun.",
+    "strategy": "After became, describe the subject."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l36-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 36,
+   "type": "mcq",
+   "shape": "linking-vs-action",
+   "stem": "Which verb is a linking verb in 'The milk turned sour overnight'?",
+   "options": [
+    "milk",
+    "sour",
+    "overnight",
+    "turned"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Milk is the subject.",
+    "Sour is the predicate adjective.",
+    "Overnight tells when.",
+    "Yes: turned links the milk to sour."
+   ],
+   "explanation": {
+    "answer": "turned",
+    "evidence_or_rule": "Turned links the milk to the adjective sour.",
+    "distractor_note": "Milk is a noun, sour an adjective, and overnight an adverb.",
+    "strategy": "Find the verb connecting subject and description."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l36-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 36,
+   "type": "mcq",
+   "shape": "linking-vs-action",
+   "stem": "In 'He turned the page quickly,' turned is ___.",
+   "options": [
+    "a linking verb only",
+    "an action verb",
+    "a predicate adjective",
+    "an adverb of manner"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Turned takes the page as its object here.",
+    "Yes: he performs the action of turning.",
+    "Turned is not an adjective.",
+    "Turned is not an adverb."
+   ],
+   "explanation": {
+    "answer": "an action verb",
+    "evidence_or_rule": "He performs the action of turning the page.",
+    "distractor_note": "Turned does not link him to a description here.",
+    "strategy": "Ask whether the subject does something."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l36-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 36,
+   "type": "mcq",
+   "shape": "linking-vs-action",
+   "stem": "Which sentence uses a predicate adjective?",
+   "options": [
+    "He stirred the soup slowly and carefully.",
+    "The cook tasted the soup twice.",
+    "The soup smells spicy.",
+    "Steam rose above the hot soup bowl."
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Stirred is an action verb.",
+    "Tasted is an action verb here.",
+    "Yes: spicy describes the soup after smells.",
+    "This has no predicate adjective."
+   ],
+   "explanation": {
+    "answer": "The soup smells spicy.",
+    "evidence_or_rule": "Smells links the soup to the adjective spicy.",
+    "distractor_note": "The other sentences describe actions, not the subject after a linking verb.",
+    "strategy": "Look for linking verb plus adjective."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l36-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 36,
+   "type": "mcq",
+   "shape": "linking-vs-action",
+   "stem": "Which word is a linking verb?",
+   "options": [
+    "seem",
+    "run",
+    "quickly",
+    "happy"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: seem can link a subject to a predicate adjective.",
+    "Run is an action verb.",
+    "Quickly is an adverb.",
+    "Happy is an adjective."
+   ],
+   "explanation": {
+    "answer": "seem",
+    "evidence_or_rule": "Seem can link a subject to a predicate adjective.",
+    "distractor_note": "Run is an action verb; quickly and happy describe.",
+    "strategy": "Remember be, seem, appear, and become."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l36-021",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 36,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence uses 'turned' as an action verb?",
+   "options": [
+    "She turned the page quickly.",
+    "The milk turned sour overnight.",
+    "The leaves turned brown in autumn.",
+    "The weather turned cold at night."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: turned takes the direct object the page.",
+    "Here sour describes the milk, so turned is linking.",
+    "Here brown describes the leaves.",
+    "Here cold describes the weather."
+   ],
+   "explanation": {
+    "answer": "She turned the page quickly.",
+    "evidence_or_rule": "In She turned the page, turned takes the object the page, so it is an action verb.",
+    "distractor_note": "\"The milk turned sour overnight.\": Here sour describes the milk, so turned is linking. \"The leaves turned brown in autumn.\": Here brown describes the leaves. \"The weather turned cold at night.\": Here cold describes the weather.",
+    "strategy": "An action verb takes an object; a linking verb is followed by a word describing the subject."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l36-022",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 36,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence uses 'well' as an adjective for health?",
+   "options": [
+    "He plays the piano very well indeed.",
+    "He feels well enough to play today.",
+    "She sings well in the choir.",
+    "They worked well together."
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Here well describes how he plays.",
+    "Yes: well describes his health after feels.",
+    "Here well describes how she sings.",
+    "Here well describes how they worked."
+   ],
+   "explanation": {
+    "answer": "He feels well enough to play today.",
+    "evidence_or_rule": "After the linking verb feels, well describes how he is in health, so it works as an adjective.",
+    "distractor_note": "\"He plays the piano very well indeed.\": Here well describes how he plays. \"She sings well in the choir.\": Here well describes how she sings. \"They worked well together.\": Here well describes how they worked.",
+    "strategy": "After a linking verb, well can describe health."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l36-023",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 36,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "After the long match, the players felt ___.",
+   "options": [
+    "tiredly",
+    "tiredness",
+    "tired",
+    "tirelessly"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Tiredly is an adverb.",
+    "Tiredness is a noun.",
+    "Yes: tired describes the players.",
+    "Tirelessly is an adverb meaning the opposite."
+   ],
+   "explanation": {
+    "answer": "tired",
+    "evidence_or_rule": "Felt is a linking verb here, so an adjective describing the players is needed: tired.",
+    "distractor_note": "\"tiredly\": Tiredly is an adverb. \"tiredness\": Tiredness is a noun. \"tirelessly\": Tirelessly is an adverb meaning the opposite.",
+    "strategy": "Use an adjective after a linking verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l36-024",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 36,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "In 'She appeared calm before the test,' which word is the predicate adjective?",
+   "options": [
+    "calm",
+    "She",
+    "appeared",
+    "test"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: calm describes her.",
+    "She is the subject.",
+    "Appeared is the linking verb.",
+    "Test is part of a phrase of time."
+   ],
+   "explanation": {
+    "answer": "calm",
+    "evidence_or_rule": "Calm follows the linking verb appeared and describes her, so it is the predicate adjective.",
+    "distractor_note": "\"She\": She is the subject. \"appeared\": Appeared is the linking verb. \"test\": Test is part of a phrase of time.",
+    "strategy": "Look for the describing word after a linking verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l36-025",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 36,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence needs an adverb instead of an adjective?",
+   "options": [
+    "He ran quickly to the bus.",
+    "He is a quick runner.",
+    "He made a quick stop.",
+    "He ran quick to the bus."
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "This uses the adverb correctly.",
+    "Here quick describes the noun runner, which is correct.",
+    "Here quick describes the noun stop, which is correct.",
+    "Yes: quick should be quickly after ran."
+   ],
+   "explanation": {
+    "answer": "He ran quick to the bus.",
+    "evidence_or_rule": "Ran is an action verb, so it needs the adverb quickly, not the adjective quick.",
+    "distractor_note": "\"He ran quickly to the bus.\": This uses the adverb correctly. \"He is a quick runner.\": Here quick describes the noun runner, which is correct. \"He made a quick stop.\": Here quick describes the noun stop, which is correct.",
+    "strategy": "An action verb takes an adverb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l36-026",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 36,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the word: The bread smells ___.",
+   "options": [
+    "freshly",
+    "fresh",
+    "freshness",
+    "freshen"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Freshly is an adverb.",
+    "Yes: fresh describes the bread.",
+    "Freshness is a noun.",
+    "Freshen is a verb."
+   ],
+   "explanation": {
+    "answer": "fresh",
+    "evidence_or_rule": "Smells is a linking verb here, so the adjective fresh describes the bread.",
+    "distractor_note": "\"freshly\": Freshly is an adverb. \"freshness\": Freshness is a noun. \"freshen\": Freshen is a verb.",
+    "strategy": "Use an adjective after a linking verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l36-027",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 36,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence uses an adverb to describe an action?",
+   "options": [
+    "She is polite to everyone in her class.",
+    "She seems polite today.",
+    "She answered the question politely.",
+    "She became polite over time."
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Here polite follows is, a linking verb.",
+    "Here polite follows seems, a linking verb.",
+    "Yes: politely describes the action answered.",
+    "Here polite follows became, a linking verb."
+   ],
+   "explanation": {
+    "answer": "She answered the question politely.",
+    "evidence_or_rule": "Politely tells how she answered, so it is an adverb describing the action answered.",
+    "distractor_note": "\"She is polite to everyone in her class.\": Here polite follows is, a linking verb. \"She seems polite today.\": Here polite follows seems, a linking verb. \"She became polite over time.\": Here polite follows became, a linking verb.",
+    "strategy": "An adverb describes an action verb; an adjective follows a linking verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l36-028",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 36,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Which word completes 'The boys worked ___ on the project'?",
+   "options": [
+    "hardly",
+    "hardness",
+    "harder than",
+    "hard"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Hardly means almost not, which is the opposite.",
+    "Hardness is a noun.",
+    "Harder than needs a second thing to compare.",
+    "Yes: hard tells how they worked."
+   ],
+   "explanation": {
+    "answer": "hard",
+    "evidence_or_rule": "Hard is the adverb that tells how they worked. Hardly means almost not.",
+    "distractor_note": "\"hardly\": Hardly means almost not, which is the opposite. \"hardness\": Hardness is a noun. \"harder than\": Harder than needs a second thing to compare.",
+    "strategy": "Use hard for effort and hardly for almost not."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l36-029",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 36,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence uses 'good' correctly?",
+   "options": [
+    "That was a good game.",
+    "The team played good in the final.",
+    "He did good on the test.",
+    "She sings good."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: good describes the noun game.",
+    "Played needs the adverb well.",
+    "Did needs the adverb well.",
+    "Sings needs the adverb well."
+   ],
+   "explanation": {
+    "answer": "That was a good game.",
+    "evidence_or_rule": "Good is an adjective, so it can describe the noun game.",
+    "distractor_note": "\"The team played good in the final.\": Played needs the adverb well. \"He did good on the test.\": Did needs the adverb well. \"She sings good.\": Sings needs the adverb well.",
+    "strategy": "Good is an adjective and well is the adverb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l36-030",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 36,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the word: The children played ___ in the park.",
+   "options": [
+    "happy",
+    "happiness",
+    "happily",
+    "happier"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Happy is an adjective.",
+    "Happiness is a noun.",
+    "Yes: happily tells how they played.",
+    "Happier is a comparative adjective."
+   ],
+   "explanation": {
+    "answer": "happily",
+    "evidence_or_rule": "Played is an action verb, so the adverb happily tells how they played.",
+    "distractor_note": "\"happy\": Happy is an adjective. \"happiness\": Happiness is a noun. \"happier\": Happier is a comparative adjective.",
+    "strategy": "Use the -ly adverb after an action verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

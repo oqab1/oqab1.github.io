@@ -1,0 +1,934 @@
+{
+ "items": [
+  {
+   "id": "grammar-l32-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "___ notebook in my hand has my science notes.",
+   "options": [
+    "That",
+    "This",
+    "These",
+    "Those"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "That points to something further away.",
+    "Yes: this points to the notebook in my hand.",
+    "These is plural.",
+    "Those is plural and distant."
+   ],
+   "explanation": {
+    "answer": "This",
+    "evidence_or_rule": "This points to one thing close by, here in my hand.",
+    "distractor_note": "That is singular but distant; these and those are plural.",
+    "strategy": "Check number first, then distance: one + close = this."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l32-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "___ mountains far across the valley look blue.",
+   "options": [
+    "This",
+    "These",
+    "Those",
+    "That"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "This is singular and close.",
+    "These is plural and close.",
+    "Yes: those points to plural things far across the valley.",
+    "That is singular."
+   ],
+   "explanation": {
+    "answer": "Those",
+    "evidence_or_rule": "Those points to plural things at a distance.",
+    "distractor_note": "This and that are singular; these is plural but close.",
+    "strategy": "Mountains is plural and far away, so choose those."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l32-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "Please pass me ___ pencils right here beside me.",
+   "options": [
+    "these",
+    "this",
+    "that",
+    "those"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: these is plural and close beside me.",
+    "This is singular.",
+    "That is singular and distant.",
+    "Those is plural and distant."
+   ],
+   "explanation": {
+    "answer": "these",
+    "evidence_or_rule": "These describes plural nouns close by.",
+    "distractor_note": "This and that are singular; those means farther away.",
+    "strategy": "Pencils is plural and nearby, so use these."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l32-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "___ is the trophy our team won last week. (pointing across the hall)",
+   "options": [
+    "These",
+    "Those",
+    "This",
+    "That"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "These is plural.",
+    "Those is plural.",
+    "This points to something close.",
+    "Yes: that points to something across the hall."
+   ],
+   "explanation": {
+    "answer": "That",
+    "evidence_or_rule": "That is a singular demonstrative pronoun for something distant.",
+    "distractor_note": "These and those are plural; this suggests close by.",
+    "strategy": "One trophy, far away, standing alone: that."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l32-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "type": "mcq",
+   "shape": "identify-function",
+   "stem": "In 'These seeds will grow in spring,' the word These is a ___.",
+   "options": [
+    "demonstrative pronoun",
+    "interrogative adjective",
+    "demonstrative adjective",
+    "object pronoun"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "It comes before a noun, so it is not a pronoun.",
+    "It asks no question.",
+    "Yes: it describes the noun seeds.",
+    "It is not an object pronoun."
+   ],
+   "explanation": {
+    "answer": "demonstrative adjective",
+    "evidence_or_rule": "A demonstrative before a noun is a demonstrative adjective.",
+    "distractor_note": "It does not replace the noun; seeds follows it.",
+    "strategy": "If a noun follows the demonstrative, it works as an adjective."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l32-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "type": "mcq",
+   "shape": "identify-function",
+   "stem": "In 'Those are the fastest runners on the team,' the word Those is a ___.",
+   "options": [
+    "demonstrative adjective",
+    "demonstrative pronoun",
+    "possessive adjective",
+    "object pronoun"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "It stands alone, so it is not an adjective.",
+    "Yes: those stands in place of a noun.",
+    "It does not show possession.",
+    "It is not an object pronoun."
+   ],
+   "explanation": {
+    "answer": "demonstrative pronoun",
+    "evidence_or_rule": "Those stands in place of a noun, so it is a demonstrative pronoun.",
+    "distractor_note": "No noun follows those, so it is not an adjective here.",
+    "strategy": "Ask: does it describe a following noun, or replace one?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l32-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence points to several books at a distance correctly?",
+   "options": [
+    "Them books on the shelf are about space.",
+    "Those books on the shelf are about space.",
+    "Those there books on the shelf are about space.",
+    "This books on the shelf are about space."
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Them cannot describe a noun.",
+    "Yes: those describes the plural books.",
+    "There is never added after those.",
+    "This is singular, but books is plural."
+   ],
+   "explanation": {
+    "answer": "Those books on the shelf are about space.",
+    "evidence_or_rule": "Those correctly describes plural distant books, with no extra there.",
+    "distractor_note": "Them cannot describe books, and there is not added to those.",
+    "strategy": "Check plural, distance, and remove them or there."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l32-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence points to one thing nearby correctly?",
+   "options": [
+    "This here experiment needs clean water.",
+    "These experiment needs clean water.",
+    "This experiment needs clean water.",
+    "Them experiment needs clean water."
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Here is never added after this.",
+    "These is plural, but experiment is singular.",
+    "Yes: this describes one close experiment.",
+    "Them cannot describe a noun."
+   ],
+   "explanation": {
+    "answer": "This experiment needs clean water.",
+    "evidence_or_rule": "This describes one close experiment; here is not added.",
+    "distractor_note": "Here is unnecessary, these is plural, and them is wrong before a noun.",
+    "strategy": "One close noun takes this, with nothing added."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l32-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "type": "mcq",
+   "shape": "choose-word",
+   "stem": "A boy holds one rock and says: '___ rock feels smooth.'",
+   "options": [
+    "That",
+    "These",
+    "Those",
+    "This"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "That points to something further away.",
+    "These is plural.",
+    "Those is plural and distant.",
+    "Yes: this fits one rock held close."
+   ],
+   "explanation": {
+    "answer": "This",
+    "evidence_or_rule": "This fits one rock held close by.",
+    "distractor_note": "That is distant; these and those are plural.",
+    "strategy": "Held in the hand means close and singular."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l32-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "type": "mcq",
+   "shape": "choose-word",
+   "stem": "Pointing to birds high in a distant tree: '___ birds are building a nest.'",
+   "options": [
+    "Those",
+    "This",
+    "That",
+    "These"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: those fits plural birds at a distance.",
+    "This is singular and close.",
+    "That is singular.",
+    "These is plural and close."
+   ],
+   "explanation": {
+    "answer": "Those",
+    "evidence_or_rule": "Those fits plural birds at a distance.",
+    "distractor_note": "This and that are singular; these means close by.",
+    "strategy": "Plural plus far away equals those."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l32-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which pair is singular?",
+   "options": [
+    "these and those",
+    "this and that",
+    "this and these",
+    "that and those"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "These and those are both plural.",
+    "Yes: this and that are the singular pair.",
+    "These is the plural partner of this.",
+    "Those is the plural partner of that."
+   ],
+   "explanation": {
+    "answer": "this and that",
+    "evidence_or_rule": "This and that are the singular demonstratives.",
+    "distractor_note": "The other pairs include a plural form, these or those.",
+    "strategy": "Remember: this/that = one; these/those = more than one."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l32-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which pair points to things close by?",
+   "options": [
+    "that and those",
+    "this and that",
+    "these and those",
+    "this and these"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "That and those point to things at a distance.",
+    "That points to something distant.",
+    "Those points to things at a distance.",
+    "Yes: this and these point to things close by."
+   ],
+   "explanation": {
+    "answer": "this and these",
+    "evidence_or_rule": "This and these point out people or things close by.",
+    "distractor_note": "That and those point to things at a distance.",
+    "strategy": "Close pair: this (one) and these (many)."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l32-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "type": "mcq",
+   "shape": "error-correction",
+   "stem": "Fix the error: 'Them players practiced after school.'",
+   "options": [
+    "These here players practiced after school.",
+    "Those players practiced after school.",
+    "Them there players practiced after school.",
+    "This players practiced after school."
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Here is never added after these.",
+    "Yes: those describes the plural players.",
+    "There is never added after them.",
+    "This is singular, but players is plural."
+   ],
+   "explanation": {
+    "answer": "Those players practiced after school.",
+    "evidence_or_rule": "Those, not them, can describe the plural noun players.",
+    "distractor_note": "Adding here or there is wrong, and this is singular.",
+    "strategy": "Replace them before a noun with those or these."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l32-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "___ are my new soccer shoes by the door. (near me)",
+   "options": [
+    "That",
+    "This",
+    "These",
+    "Those"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "That is singular and distant.",
+    "This is singular.",
+    "Yes: these is plural and near.",
+    "Those is plural but distant."
+   ],
+   "explanation": {
+    "answer": "These",
+    "evidence_or_rule": "These is a plural pronoun for things close by.",
+    "distractor_note": "That and this are singular; those means farther away.",
+    "strategy": "Shoes is plural and near, so these fits."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l32-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "type": "mcq",
+   "shape": "identify-function",
+   "stem": "In 'That bridge crosses the river,' the word That answers which question?",
+   "options": [
+    "How many?",
+    "Whose?",
+    "What kind?",
+    "Which one?"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "It does not answer how many.",
+    "It does not answer whose.",
+    "It does not answer what kind.",
+    "Yes: it answers which one."
+   ],
+   "explanation": {
+    "answer": "Which one?",
+    "evidence_or_rule": "Demonstrative adjectives answer which one or which ones.",
+    "distractor_note": "It points out a specific bridge, not amount, kind, or owner.",
+    "strategy": "Pointing words answer: which one?"
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l32-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "type": "mcq",
+   "shape": "choose-word",
+   "stem": "'___ is my classroom,' said the boy, standing at its door.",
+   "options": [
+    "Those",
+    "These",
+    "That",
+    "This"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Those is plural.",
+    "These is plural.",
+    "That points to something distant.",
+    "Yes: this is singular and close."
+   ],
+   "explanation": {
+    "answer": "This",
+    "evidence_or_rule": "This is singular and close, matching the nearby classroom.",
+    "distractor_note": "Those and these are plural; that suggests distance.",
+    "strategy": "One place, right here: this."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l32-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses a demonstrative pronoun?",
+   "options": [
+    "This map shows the desert roads.",
+    "That mountain is covered with snow.",
+    "These are the tools for the project.",
+    "Those stars shine very brightly tonight."
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "This describes the noun map, so it is an adjective.",
+    "That describes the noun mountain.",
+    "Yes: these stands alone in place of a noun.",
+    "Those describes the noun stars."
+   ],
+   "explanation": {
+    "answer": "These are the tools for the project.",
+    "evidence_or_rule": "These stands alone and replaces a noun, so it is a pronoun.",
+    "distractor_note": "In the others, the demonstrative describes a following noun.",
+    "strategy": "Look for a demonstrative with no noun after it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l32-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "type": "mcq",
+   "shape": "fill-blank",
+   "stem": "Look at ___ comet far away in the night sky.",
+   "options": [
+    "that",
+    "these",
+    "this",
+    "those"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: that describes one distant comet.",
+    "These is plural and close.",
+    "This points to something close.",
+    "Those is plural."
+   ],
+   "explanation": {
+    "answer": "that",
+    "evidence_or_rule": "That describes one distant comet.",
+    "distractor_note": "These and those are plural; this means close by.",
+    "strategy": "One plus far away equals that."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l32-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which pair of words should not be used with demonstrative adjectives?",
+   "options": [
+    "now and then",
+    "here and there",
+    "inside and outside",
+    "up and down"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Now and then are time words, not the here and there pair that gets added wrongly.",
+    "Yes: this here and that there are the wrong pairs to add.",
+    "Inside and outside are place words, but not the pair added after a demonstrative.",
+    "Up and down are direction words, not the pair added after a demonstrative."
+   ],
+   "explanation": {
+    "answer": "here and there",
+    "evidence_or_rule": "Here and there are not used with demonstrative adjectives.",
+    "distractor_note": "The other pairs are not the pointing words paired with demonstratives.",
+    "strategy": "This already means here; that already means there."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l32-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "type": "mcq",
+   "shape": "error-correction",
+   "stem": "Fix the error: 'That there telescope belongs to the science club.'",
+   "options": [
+    "That telescope belongs to the science club.",
+    "Them telescope belongs to the science club.",
+    "These telescope belongs to the science club.",
+    "That here telescope belongs to the science club."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: that alone points to the distant telescope.",
+    "Them cannot describe a noun.",
+    "These is plural, but telescope is singular.",
+    "Here is never added after that."
+   ],
+   "explanation": {
+    "answer": "That telescope belongs to the science club.",
+    "evidence_or_rule": "That alone correctly points to the distant telescope.",
+    "distractor_note": "There and here are not added, them is wrong, and these is plural.",
+    "strategy": "Remove there; keep the singular demonstrative."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l32-021",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "In 'Those stars are bright,' which word is a demonstrative adjective?",
+   "options": [
+    "stars",
+    "bright",
+    "Those",
+    "are"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Stars is the noun it points to.",
+    "Bright is an adjective of quality.",
+    "Yes: those points out the stars.",
+    "Are is the verb."
+   ],
+   "explanation": {
+    "answer": "Those",
+    "evidence_or_rule": "Those points out which stars and comes before the noun, so it is a demonstrative adjective.",
+    "distractor_note": "\"stars\": Stars is the noun it points to. \"bright\": Bright is an adjective of quality. \"are\": Are is the verb.",
+    "strategy": "A demonstrative before a noun is an adjective."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l32-022",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "In 'This is my seat,' what is 'This'?",
+   "options": [
+    "a demonstrative adjective",
+    "a demonstrative pronoun",
+    "an article",
+    "a possessive pronoun"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "An adjective would come before a noun.",
+    "Yes: no noun follows this.",
+    "This is not a, an or the.",
+    "My is the possessive pronoun here."
+   ],
+   "explanation": {
+    "answer": "a demonstrative pronoun",
+    "evidence_or_rule": "This stands alone in place of a noun, so it is a demonstrative pronoun.",
+    "distractor_note": "\"a demonstrative adjective\": An adjective would come before a noun. \"an article\": This is not a, an or the. \"a possessive pronoun\": My is the possessive pronoun here.",
+    "strategy": "If no noun follows the demonstrative, it is a pronoun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l32-023",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence uses a demonstrative correctly?",
+   "options": [
+    "Them trees far up the hill are old.",
+    "Those there trees far up the hill are old.",
+    "Those trees far up the hill are old.",
+    "That trees far up the hill are old."
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Them cannot be used before a noun.",
+    "There should not follow a demonstrative.",
+    "Yes: plural and far.",
+    "That is singular but trees is plural."
+   ],
+   "explanation": {
+    "answer": "Those trees far up the hill are old.",
+    "evidence_or_rule": "Those is plural and points to things far away, which fits trees up the hill.",
+    "distractor_note": "\"Them trees far up the hill are old.\": Them cannot be used before a noun. \"Those there trees far up the hill are old.\": There should not follow a demonstrative. \"That trees far up the hill are old.\": That is singular but trees is plural.",
+    "strategy": "Match number and distance, and never add there."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l32-024",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Which word is a demonstrative pronoun in 'These are the best seats'?",
+   "options": [
+    "These",
+    "the best seats",
+    "best",
+    "seats"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: these stands in place of a noun.",
+    "This is the noun phrase it stands for.",
+    "Best is an adjective.",
+    "Seats is a noun."
+   ],
+   "explanation": {
+    "answer": "These",
+    "evidence_or_rule": "These stands alone for the seats, so it is a demonstrative pronoun.",
+    "distractor_note": "\"the best seats\": This is the noun phrase it stands for. \"best\": Best is an adjective. \"seats\": Seats is a noun.",
+    "strategy": "Look for a demonstrative with no noun right after it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l32-025",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence is wrong because it adds 'here' to a demonstrative?",
+   "options": [
+    "This book is mine.",
+    "These books are mine.",
+    "That book over there is mine.",
+    "This here book is mine."
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "This is used correctly.",
+    "These is used correctly.",
+    "Here there is part of a separate phrase, not added to that.",
+    "Yes: this here adds here where it is not needed."
+   ],
+   "explanation": {
+    "answer": "This here book is mine.",
+    "evidence_or_rule": "A demonstrative already shows distance, so here should not be added after it.",
+    "distractor_note": "\"This book is mine.\": This is used correctly. \"These books are mine.\": These is used correctly. \"That book over there is mine.\": Here there is part of a separate phrase, not added to that.",
+    "strategy": "Never put here or there after this, that, these or those."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l32-026",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "___ is the trophy our team won. (pointing to something near you)",
+   "options": [
+    "These",
+    "This",
+    "Those",
+    "Them"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "These is plural.",
+    "Yes: singular and near.",
+    "Those points to something far.",
+    "Them cannot stand as a subject."
+   ],
+   "explanation": {
+    "answer": "This",
+    "evidence_or_rule": "One thing near the speaker takes this.",
+    "distractor_note": "\"These\": These is plural. \"Those\": Those points to something far. \"Them\": Them cannot stand as a subject.",
+    "strategy": "Match number and distance."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l32-027",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence uses 'them' where a demonstrative is needed?",
+   "options": [
+    "Those boys are my friends.",
+    "These boys are my friends.",
+    "Them boys are my friends.",
+    "That boys are my friends."
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Those is correct before a plural noun.",
+    "These is correct before a plural noun.",
+    "Yes: them cannot be used before a noun.",
+    "That is singular, so it does not match boys."
+   ],
+   "explanation": {
+    "answer": "Them boys are my friends.",
+    "evidence_or_rule": "Them is an object pronoun and cannot come before a noun, so those or these is needed.",
+    "distractor_note": "\"Those boys are my friends.\": Those is correct before a plural noun. \"These boys are my friends.\": These is correct before a plural noun. \"That boys are my friends.\": That is singular, so it does not match boys.",
+    "strategy": "Before a noun, use this, that, these or those, never them."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l32-028",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "How many demonstratives are in 'This box is heavier than that box'?",
+   "options": [
+    "one",
+    "three",
+    "none",
+    "two"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "There are two, not one.",
+    "There are two, not three.",
+    "This and that are demonstratives, so there are some.",
+    "Yes: this and that."
+   ],
+   "explanation": {
+    "answer": "two",
+    "evidence_or_rule": "This and that both point out a box, so there are two demonstratives.",
+    "distractor_note": "\"one\": There are two, not one. \"three\": There are two, not three. \"none\": This and that are demonstratives, so there are some.",
+    "strategy": "Count the words that point out which one."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l32-029",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence uses a demonstrative adjective?",
+   "options": [
+    "These shoes fit well.",
+    "These are the shoes I bought yesterday.",
+    "That is my seat.",
+    "Those are old books."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: these comes before the noun shoes.",
+    "These stands alone here, so it is a pronoun.",
+    "That stands alone here.",
+    "Those stands alone here."
+   ],
+   "explanation": {
+    "answer": "These shoes fit well.",
+    "evidence_or_rule": "These comes before the noun shoes, so it is a demonstrative adjective.",
+    "distractor_note": "\"These are the shoes I bought yesterday.\": These stands alone here, so it is a pronoun. \"That is my seat.\": That stands alone here. \"Those are old books.\": Those stands alone here.",
+    "strategy": "A demonstrative followed by a noun is an adjective."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l32-030",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 5",
+   "lesson_number": 32,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "___ book on the far shelf is mine.",
+   "options": [
+    "This",
+    "These",
+    "That",
+    "Those"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "This points to something near.",
+    "These is plural.",
+    "Yes: singular and far.",
+    "Those is plural."
+   ],
+   "explanation": {
+    "answer": "That",
+    "evidence_or_rule": "One thing far from the speaker takes that.",
+    "distractor_note": "\"This\": This points to something near. \"These\": These is plural. \"Those\": Those is plural.",
+    "strategy": "Match number and distance."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}

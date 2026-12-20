@@ -1,0 +1,934 @@
+{
+ "items": [
+  {
+   "id": "grammar-l46-001",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "type": "mcq",
+   "shape": "identify-clause",
+   "stem": "In 'I know that the test is tomorrow,' which is the noun clause?",
+   "options": [
+    "I know the test schedule",
+    "the test is tomorrow morning",
+    "that the test is tomorrow",
+    "know that the test is hard"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "This is a main clause.",
+    "This is the clause without that.",
+    "Yes: that the test is tomorrow is the object of know.",
+    "This mixes the verb with the clause."
+   ],
+   "explanation": {
+    "answer": "that the test is tomorrow",
+    "evidence_or_rule": "It is the object of 'know,' acting as a noun.",
+    "distractor_note": "The main clause is 'I know.'",
+    "strategy": "Try replacing the clause with 'it': if it works, it acts as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l46-002",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "type": "mcq",
+   "shape": "identify-clause",
+   "stem": "In 'What Omar said surprised the class,' which is the noun clause?",
+   "options": [
+    "What Omar said",
+    "surprised the whole class",
+    "Omar said to the class",
+    "the class was surprised"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: what Omar said is the subject of surprised.",
+    "This is the predicate.",
+    "This is part of the clause with extra words.",
+    "This is a separate clause."
+   ],
+   "explanation": {
+    "answer": "What Omar said",
+    "evidence_or_rule": "It is the subject of 'surprised.'",
+    "distractor_note": "A noun clause can be a subject.",
+    "strategy": "Try replacing the clause with 'it': if it works, it acts as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l46-003",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "type": "mcq",
+   "shape": "identify-clause",
+   "stem": "In 'The question is why the river flooded,' which is the noun clause?",
+   "options": [
+    "The question is about rivers",
+    "the river flooded last spring",
+    "is why the river flooded",
+    "why the river flooded"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "This is the main clause.",
+    "This is the clause without why.",
+    "This mixes the verb with the clause.",
+    "Yes: why the river flooded follows is as a predicate noun."
+   ],
+   "explanation": {
+    "answer": "why the river flooded",
+    "evidence_or_rule": "It follows 'is' as a predicate noun.",
+    "distractor_note": "It renames 'the question.'",
+    "strategy": "Try replacing the clause with 'it': if it works, it acts as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l46-004",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "type": "mcq",
+   "shape": "identify-clause",
+   "stem": "In 'Listen to what the coach says,' which is the noun clause?",
+   "options": [
+    "Listen to the coach carefully",
+    "what the coach says",
+    "the coach says to the team",
+    "to what the coach says now"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "This is the main clause.",
+    "Yes: what the coach says is the object of to.",
+    "This is part of the clause with extra words.",
+    "This includes the preposition."
+   ],
+   "explanation": {
+    "answer": "what the coach says",
+    "evidence_or_rule": "It is the object of the preposition 'to.'",
+    "distractor_note": "The preposition itself is not part of the clause.",
+    "strategy": "Try replacing the clause with 'it': if it works, it acts as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l46-005",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "type": "mcq",
+   "shape": "identify-clause",
+   "stem": "In 'Whoever finishes first will ring the bell,' which is the noun clause?",
+   "options": [
+    "will ring the school bell",
+    "Whoever finishes first",
+    "finishes first in the race",
+    "ring the bell at school"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "This is the predicate.",
+    "Yes: whoever finishes first is the subject of will ring.",
+    "This is the clause without whoever.",
+    "This is the predicate with extra words."
+   ],
+   "explanation": {
+    "answer": "Whoever finishes first",
+    "evidence_or_rule": "It is the subject of 'will ring.'",
+    "distractor_note": " 'Whoever' introduces the noun clause.",
+    "strategy": "Try replacing the clause with 'it': if it works, it acts as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l46-006",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "type": "mcq",
+   "shape": "function",
+   "stem": "In 'Whatever you choose is fine,' the noun clause acts as ___.",
+   "options": [
+    "direct object of the verb",
+    "predicate noun after 'is'",
+    "object of a preposition",
+    "subject"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "It comes before the verb, so it is not the object.",
+    "It comes before is, so it is not the predicate noun.",
+    "There is no preposition before it.",
+    "Yes: it is what the sentence is about."
+   ],
+   "explanation": {
+    "answer": "subject",
+    "evidence_or_rule": "It comes before 'is' and is what the sentence is about.",
+    "distractor_note": "It is not receiving an action.",
+    "strategy": "Try replacing the clause with 'it': if it works, it acts as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l46-007",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "type": "mcq",
+   "shape": "function",
+   "stem": "In 'Sami explained how the pump works,' the noun clause acts as ___.",
+   "options": [
+    "direct object",
+    "subject of the whole sentence",
+    "predicate noun after a verb",
+    "object of a preposition"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: it receives the action of explained.",
+    "Sami is the subject.",
+    "It follows an action verb, not a linking verb.",
+    "There is no preposition before it."
+   ],
+   "explanation": {
+    "answer": "direct object",
+    "evidence_or_rule": "It receives the action of 'explained.'",
+    "distractor_note": "Ask 'explained what?' to find it.",
+    "strategy": "Try replacing the clause with 'it': if it works, it acts as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l46-008",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "type": "mcq",
+   "shape": "function",
+   "stem": "In 'This is where we planted the trees,' the noun clause acts as ___.",
+   "options": [
+    "subject of the whole sentence",
+    "direct object of the verb",
+    "predicate noun",
+    "object of a preposition"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "This is the subject.",
+    "Is has no action to receive an object.",
+    "Yes: it follows is and renames this.",
+    "There is no preposition before it."
+   ],
+   "explanation": {
+    "answer": "predicate noun",
+    "evidence_or_rule": "It follows 'is' and renames 'this.'",
+    "distractor_note": "A linking verb takes a predicate noun, not an object.",
+    "strategy": "Try replacing the clause with 'it': if it works, it acts as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l46-009",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "type": "mcq",
+   "shape": "function",
+   "stem": "In 'We talked about what happened at camp,' the noun clause acts as ___.",
+   "options": [
+    "subject of the whole sentence",
+    "direct object of the verb",
+    "predicate noun after a verb",
+    "object of a preposition"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "We is the subject.",
+    "Talked has no direct object here.",
+    "It follows a preposition, not a linking verb.",
+    "Yes: it follows the preposition about."
+   ],
+   "explanation": {
+    "answer": "object of a preposition",
+    "evidence_or_rule": "It follows the preposition 'about.'",
+    "distractor_note": "The clause completes the prepositional phrase.",
+    "strategy": "Try replacing the clause with 'it': if it works, it acts as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l46-010",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "type": "mcq",
+   "shape": "function",
+   "stem": "In 'That the road is closed is clear,' the noun clause acts as ___.",
+   "options": [
+    "direct object of the verb",
+    "subject",
+    "predicate noun after 'is'",
+    "object of a preposition"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Is has no action to receive an object.",
+    "Yes: the that clause is the subject of is.",
+    "The clause comes before the verb, not after it.",
+    "There is no preposition before it."
+   ],
+   "explanation": {
+    "answer": "subject",
+    "evidence_or_rule": "The whole 'that' clause is the subject of 'is.'",
+    "distractor_note": "It comes before the main verb.",
+    "strategy": "Try replacing the clause with 'it': if it works, it acts as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l46-011",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "type": "mcq",
+   "shape": "choose-introducer",
+   "stem": "Choose the best word: I wonder ___ the match will start.",
+   "options": [
+    "who",
+    "whose",
+    "when",
+    "whom"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Who asks about a person.",
+    "Whose asks about ownership.",
+    "Yes: when introduces a clause about time.",
+    "Whom refers to a person as an object."
+   ],
+   "explanation": {
+    "answer": "when",
+    "evidence_or_rule": "'When' introduces a noun clause about time.",
+    "distractor_note": "The clause is the object of 'wonder.'",
+    "strategy": "Try replacing the clause with 'it': if it works, it acts as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l46-012",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "type": "mcq",
+   "shape": "choose-introducer",
+   "stem": "Choose the best word: Tell me ___ you solved the puzzle.",
+   "options": [
+    "how",
+    "who",
+    "whose",
+    "whom"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: how introduces a clause about the method.",
+    "Who asks about a person.",
+    "Whose asks about ownership.",
+    "Whom refers to a person as an object."
+   ],
+   "explanation": {
+    "answer": "how",
+    "evidence_or_rule": "'How' introduces a noun clause about the method.",
+    "distractor_note": "The clause answers 'tell me what?'",
+    "strategy": "Try replacing the clause with 'it': if it works, it acts as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l46-013",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "type": "mcq",
+   "shape": "choose-introducer",
+   "stem": "Choose the best word: ___ needs a pencil may borrow one.",
+   "options": [
+    "Whoever",
+    "Whomever",
+    "Whose",
+    "Which"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: whoever is the subject of needs.",
+    "Whomever is the object form.",
+    "Whose shows possession.",
+    "Which asks for a choice from a set."
+   ],
+   "explanation": {
+    "answer": "Whoever",
+    "evidence_or_rule": "'Whoever' is the subject of 'needs' inside the clause.",
+    "distractor_note": " 'Whomever' is used as an object.",
+    "strategy": "Try replacing the clause with 'it': if it works, it acts as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l46-014",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "type": "mcq",
+   "shape": "choose-introducer",
+   "stem": "Choose the best word: You may invite ___ you like to the club.",
+   "options": [
+    "whoever",
+    "whose",
+    "whomever",
+    "whichever"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Whoever is the subject form.",
+    "Whose shows possession.",
+    "Yes: whomever is the object of like.",
+    "Whichever asks for a choice from a set."
+   ],
+   "explanation": {
+    "answer": "whomever",
+    "evidence_or_rule": "'Whomever' is the object of 'like' inside the clause.",
+    "distractor_note": " 'Whoever' would be a subject form.",
+    "strategy": "Try replacing the clause with 'it': if it works, it acts as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l46-015",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "type": "mcq",
+   "shape": "choose-completion",
+   "stem": "Which ending is a noun clause? 'The coach asked ___'",
+   "options": [
+    "because the field was ready.",
+    "why the field was wet.",
+    "when the field was ready, we played.",
+    "and the field was ready for us."
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Because makes this an adverb clause.",
+    "Yes: why the field was wet is the object of asked.",
+    "This is two clauses, not one noun clause.",
+    "And makes this a compound sentence."
+   ],
+   "explanation": {
+    "answer": "why the field was wet.",
+    "evidence_or_rule": "The clause is the object of 'asked.'",
+    "distractor_note": " 'Because' would begin an adverb clause.",
+    "strategy": "Try replacing the clause with 'it': if it works, it acts as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l46-016",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "type": "mcq",
+   "shape": "choose-completion",
+   "stem": "Which sentence contains a noun clause?",
+   "options": [
+    "We parked where the sign pointed.",
+    "The place where we parked is shady and quiet.",
+    "After we parked, we walked inside.",
+    "I remember where we parked the bicycles."
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "This is an adverb clause telling where.",
+    "Where we parked modifies the place, so it is an adjective clause.",
+    "This is an adverb clause telling when.",
+    "Yes: where we parked the bicycles is the object of remember."
+   ],
+   "explanation": {
+    "answer": "I remember where we parked the bicycles.",
+    "evidence_or_rule": "'Where we parked the bicycles' is the object of 'remember.'",
+    "distractor_note": "In the second sentence, 'where' modifies 'place.'",
+    "strategy": "Try replacing the clause with 'it': if it works, it acts as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l46-017",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "type": "mcq",
+   "shape": "concept",
+   "stem": "A noun clause is a subordinate clause used as ___.",
+   "options": [
+    "an adjective for a noun",
+    "an adverb for a verb",
+    "a noun",
+    "a second main clause"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "That describes an adjective clause.",
+    "That describes an adverb clause.",
+    "Yes: it does the jobs a noun can do.",
+    "A noun clause is subordinate, not a main clause."
+   ],
+   "explanation": {
+    "answer": "a noun",
+    "evidence_or_rule": "It does the jobs a noun can do in a sentence.",
+    "distractor_note": "It has a subject and verb, unlike a single noun.",
+    "strategy": "Try replacing the clause with 'it': if it works, it acts as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l46-018",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "type": "mcq",
+   "shape": "concept",
+   "stem": "Which word can introduce a noun clause?",
+   "options": [
+    "although the rain fell",
+    "because the road closed",
+    "unless the bell rings",
+    "whatever"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Although introduces an adverb clause.",
+    "Because introduces an adverb clause.",
+    "Unless introduces an adverb clause.",
+    "Yes: whatever introduces a noun clause."
+   ],
+   "explanation": {
+    "answer": "whatever",
+    "evidence_or_rule": "'Whatever' is one of the words that introduce noun clauses.",
+    "distractor_note": " 'Although,' 'because,' and 'unless' introduce adverb clauses.",
+    "strategy": "Try replacing the clause with 'it': if it works, it acts as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l46-019",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "type": "mcq",
+   "shape": "correct-sentence",
+   "stem": "Which sentence uses a noun clause correctly?",
+   "options": [
+    "What did he said made sense to everyone.",
+    "What he said made sense to everyone.",
+    "What he said, it made sense to everyone here.",
+    "He said what, made sense to everyone here today."
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Did said is not correct.",
+    "Yes: what he said is the subject of made.",
+    "The comma is not needed here.",
+    "The comma is in the wrong place."
+   ],
+   "explanation": {
+    "answer": "What he said made sense to everyone.",
+    "evidence_or_rule": "The noun clause is the subject of 'made.'",
+    "distractor_note": "Do not add a second subject, 'it,' after it.",
+    "strategy": "Try replacing the clause with 'it': if it works, it acts as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l46-020",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "type": "mcq",
+   "shape": "identify-introducer",
+   "stem": "In 'Do you know whose bag this is?' which word introduces the noun clause?",
+   "options": [
+    "whose",
+    "know the owner of the bag",
+    "bag on the classroom floor",
+    "this is on the floor here"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: whose introduces the noun clause.",
+    "This is the main verb with its object.",
+    "This is part of the clause with extra words.",
+    "This is the clause without whose."
+   ],
+   "explanation": {
+    "answer": "whose",
+    "evidence_or_rule": "'Whose bag this is' is the object of 'know.'",
+    "distractor_note": " 'Whose' begins that clause.",
+    "strategy": "Try replacing the clause with 'it': if it works, it acts as a noun."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l46-021",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "In 'The teacher asked why we were late,' which is the noun clause?",
+   "options": [
+    "why we were late",
+    "The teacher",
+    "asked",
+    "asked why we were late"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: it acts as the object of asked.",
+    "This is the subject.",
+    "This is the verb.",
+    "This includes the verb asked."
+   ],
+   "explanation": {
+    "answer": "why we were late",
+    "evidence_or_rule": "Why we were late is a subordinate clause used as the object of asked, so it is the noun clause.",
+    "distractor_note": "\"The teacher\": This is the subject. \"asked\": This is the verb. \"asked why we were late\": This includes the verb asked.",
+    "strategy": "Replace the clause with it and see whether the sentence still works."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l46-022",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "In 'What she said surprised everyone,' how is the noun clause used?",
+   "options": [
+    "as a direct object",
+    "as the subject",
+    "as a predicate noun",
+    "as an object of a preposition"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "Surprised has the subject what she said, not a direct object here.",
+    "Yes: the clause is the subject.",
+    "There is no linking verb.",
+    "There is no preposition before the clause."
+   ],
+   "explanation": {
+    "answer": "as the subject",
+    "evidence_or_rule": "What she said is the subject of surprised, so the noun clause acts as the subject.",
+    "distractor_note": "\"as a direct object\": Surprised has the subject what she said, not a direct object here. \"as a predicate noun\": There is no linking verb. \"as an object of a preposition\": There is no preposition before the clause.",
+    "strategy": "Replace the clause with it: it surprised everyone."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l46-023",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "In 'I do not know where he went,' how is the noun clause used?",
+   "options": [
+    "as the subject",
+    "as a predicate noun",
+    "as a direct object",
+    "as an object of a preposition"
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "I is the subject.",
+    "There is no linking verb.",
+    "Yes: the clause answers know what.",
+    "There is no preposition before the clause."
+   ],
+   "explanation": {
+    "answer": "as a direct object",
+    "evidence_or_rule": "Where he went is the direct object of know, so the noun clause acts as a direct object.",
+    "distractor_note": "\"as the subject\": I is the subject. \"as a predicate noun\": There is no linking verb. \"as an object of a preposition\": There is no preposition before the clause.",
+    "strategy": "Ask know what, and the answer is the clause."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l46-024",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence has no noun clause?",
+   "options": [
+    "The boy who won the race trains daily.",
+    "I know that he won the race last Saturday.",
+    "What he said was true.",
+    "Tell me why you were late."
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: who won the race describes the boy.",
+    "That he won the race is a noun clause as object.",
+    "What he said is a noun clause as subject.",
+    "Why you were late is a noun clause as object."
+   ],
+   "explanation": {
+    "answer": "The boy who won the race trains daily.",
+    "evidence_or_rule": "The boy who won the race trains daily has an adjective clause, not a noun clause.",
+    "distractor_note": "\"I know that he won the race last Saturday.\": That he won the race is a noun clause as object. \"What he said was true.\": What he said is a noun clause as subject. \"Tell me why you were late.\": Why you were late is a noun clause as object.",
+    "strategy": "A noun clause can be replaced by it; an adjective clause cannot."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l46-025",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "Which word introduces the noun clause in 'She asked whether we were ready'?",
+   "options": [
+    "asked",
+    "ready",
+    "we were ready",
+    "whether"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "Asked is the main verb.",
+    "Ready is an adjective inside the clause.",
+    "This is the clause itself.",
+    "Yes: whether introduces the clause."
+   ],
+   "explanation": {
+    "answer": "whether",
+    "evidence_or_rule": "Whether introduces the noun clause whether we were ready.",
+    "distractor_note": "\"asked\": Asked is the main verb. \"ready\": Ready is an adjective inside the clause. \"we were ready\": This is the clause itself.",
+    "strategy": "Find the word that starts the clause."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l46-026",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "type": "mcq",
+   "shape": "choose-correct-form",
+   "stem": "Choose the best word: ___ he said made us laugh.",
+   "options": [
+    "That",
+    "What",
+    "Which",
+    "Whose"
+   ],
+   "correct_index": 1,
+   "option_notes": [
+    "That would need a different structure.",
+    "Yes: what he said is the subject.",
+    "Which needs a set to choose from.",
+    "Whose shows possession."
+   ],
+   "explanation": {
+    "answer": "What",
+    "evidence_or_rule": "What introduces a noun clause that acts as the subject, so what he said made us laugh is correct.",
+    "distractor_note": "\"That\": That would need a different structure. \"Which\": Which needs a set to choose from. \"Whose\": Whose shows possession.",
+    "strategy": "What can stand for the thing said."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l46-027",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence uses a noun clause as a predicate noun?",
+   "options": [
+    "I know that we are late.",
+    "That we are late is a problem.",
+    "The problem is that we are late.",
+    "We are late for the match again today."
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Here the clause is a direct object.",
+    "Here the clause is the subject.",
+    "Yes: the clause follows the linking verb is.",
+    "There is no noun clause here."
+   ],
+   "explanation": {
+    "answer": "The problem is that we are late.",
+    "evidence_or_rule": "After the linking verb is, the clause that we are late acts as a predicate noun.",
+    "distractor_note": "\"I know that we are late.\": Here the clause is a direct object. \"That we are late is a problem.\": Here the clause is the subject. \"We are late for the match again today.\": There is no noun clause here.",
+    "strategy": "A predicate noun follows a linking verb."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l46-028",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "In 'Give the note to whoever answers the door,' how is the noun clause used?",
+   "options": [
+    "as the subject of the whole sentence",
+    "as a direct object",
+    "as a predicate noun",
+    "as an object of a preposition"
+   ],
+   "correct_index": 3,
+   "option_notes": [
+    "The subject is the understood you.",
+    "Give has the note as its object.",
+    "There is no linking verb.",
+    "Yes: it follows the preposition to."
+   ],
+   "explanation": {
+    "answer": "as an object of a preposition",
+    "evidence_or_rule": "Whoever answers the door follows the preposition to, so the noun clause is the object of a preposition.",
+    "distractor_note": "\"as the subject of the whole sentence\": The subject is the understood you. \"as a direct object\": Give has the note as its object. \"as a predicate noun\": There is no linking verb.",
+    "strategy": "Check for a preposition before the clause."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l46-029",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "type": "mcq",
+   "shape": "identify",
+   "stem": "In 'We believe that the team will win,' which is the noun clause?",
+   "options": [
+    "that the team will win",
+    "We believe",
+    "the team will win the cup",
+    "believe that"
+   ],
+   "correct_index": 0,
+   "option_notes": [
+    "Yes: the clause is the object of believe.",
+    "This is the subject and verb.",
+    "This is the clause without that.",
+    "This mixes the verb with the conjunction."
+   ],
+   "explanation": {
+    "answer": "that the team will win",
+    "evidence_or_rule": "That the team will win is the direct object of believe, so it is the noun clause.",
+    "distractor_note": "\"We believe\": This is the subject and verb. \"the team will win the cup\": This is the clause without that. \"believe that\": This mixes the verb with the conjunction.",
+    "strategy": "Replace the clause with it: we believe it."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  },
+  {
+   "id": "grammar-l46-030",
+   "section": "oqab-grammar-grade-7",
+   "unit": "Unit 7",
+   "lesson_number": 46,
+   "type": "mcq",
+   "shape": "classify",
+   "stem": "Which sentence uses a noun clause as a direct object?",
+   "options": [
+    "What the answer is matters.",
+    "The question is what the answer is.",
+    "She knows what the answer is.",
+    "We talked about what the answer is."
+   ],
+   "correct_index": 2,
+   "option_notes": [
+    "Here the clause is the subject.",
+    "Here the clause is a predicate noun.",
+    "Yes: the clause answers knows what.",
+    "Here the clause is the object of a preposition."
+   ],
+   "explanation": {
+    "answer": "She knows what the answer is.",
+    "evidence_or_rule": "What the answer is is the direct object of knows, so it is a noun clause as a direct object.",
+    "distractor_note": "\"What the answer is matters.\": Here the clause is the subject. \"The question is what the answer is.\": Here the clause is a predicate noun. \"We talked about what the answer is.\": Here the clause is the object of a preposition.",
+    "strategy": "Ask knows what, and the answer is the clause."
+   },
+   "cultural_checked": true,
+   "version": 1,
+   "status": "draft"
+  }
+ ]
+}
