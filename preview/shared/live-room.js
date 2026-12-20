@@ -86,7 +86,9 @@
      stamped and revision set to exactly one more than the room's own. The page
      never decides a revision; it reads back what this returned. */
   function stamp(prev, obj) {
-    var base = Number(prev && prev.revision) || 0;
+    /* revision 0 on creation, +1 on every write after it, which is the contract
+       in words. No previous meta means this is the first write. */
+    var base = (prev && typeof prev.revision === 'number' && isFinite(prev.revision)) ? prev.revision : -1;
     var out = obj || {};
     out.schema = SCHEMA;
     out.revision = base + 1;
