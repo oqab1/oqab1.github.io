@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-<head><script src="/preview/shared/env-scope.js?v=v1.24"></script>
+<head><script src="/preview/shared/env-scope.js?v=v1.25"></script>
 <meta charset="utf-8">
 <link rel="icon" href="../assets/logo/1-icon-512.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.24">
+<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.25">
 <style>
 :root{--navy:#0b2545;--navy2:#123566;--green:#1f6b4f;--red:#a63512;--ink:#12233b;--cream:#fbf7ee}
 *{box-sizing:border-box}
@@ -43,16 +43,16 @@ button:disabled{opacity:.5}
 .dots{display:inline-block;animation:pulse 1.4s infinite}
 @keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
 </style>
-<script src="/preview/shared/count-guard.js?v=v1.24"></script>
+<script src="/preview/shared/count-guard.js?v=v1.25"></script>
 </head>
 <body>
 <div class="nav" id="nav"></div>
 <div id="app"></div>
-<script src="/preview/shared/footer.js?v=v1.24"></script>
-<script src="/preview/shared/nav.js?v=v1.24"></script>
-<script src="/preview/shared/firebase-config.js?v=v1.24"></script>
-<script src="/preview/shared/live-contract.js?v=v1.24"></script>
-<script src="/preview/shared/live-room.js?v=v1.24"></script>
+<script src="/preview/shared/footer.js?v=v1.25"></script>
+<script src="/preview/shared/nav.js?v=v1.25"></script>
+<script src="/preview/shared/firebase-config.js?v=v1.25"></script>
+<script src="/preview/shared/live-contract.js?v=v1.25"></script>
+<script src="/preview/shared/live-room.js?v=v1.25"></script>
 
 <script>
 /* Live quiz - player page.
@@ -83,8 +83,27 @@ button:disabled{opacity:.5}
     function post(path,body){
       return fetch(base+'/v1/'+path+'?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
         .then(function(r){return r.json().catch(function(){return {}}).then(function(j){
-          if(!r.ok||!j.idToken)throw new Error((j&&j.error&&j.error.message)||('sign-in '+r.status));
+          if(!r.ok||!j.idToken){
+            var e=new Error((j&&j.error&&j.error.message)||('sign-in '+r.status));
+            e.code=(j&&j.error&&j.error.message)||String(r.status);
+            e.status=r.status;
+            throw e;
+          }
           return j})});
+    }
+    /* New anonymous accounts are capped per address per hour, and a class can
+       reach that cap. A refusal is not a dead end: wait and try again, and keep
+       trying while the student watches, because the room is the lesson. */
+    function startWithRetry(tries){
+      var waits=[0,2500,6000,12000];
+      tries=tries||0;
+      return start().catch(function(e){
+        var busy=/TOO_MANY_ATTEMPTS|QUOTA|429/i.test(String(e&&(e.code||e.message)));
+        if(tries<waits.length-1){
+          return new Promise(function(res){setTimeout(res,waits[tries+1]||8000)}).then(function(){return startWithRetry(tries+1)});
+        }
+        var err=new Error(busy?'busy':'offline'); err.code=busy?'busy':'offline'; throw err;
+      });
     }
     function take(j){
       st.token=j.idToken;st.uid=j.localId;st.refresh=j.refreshToken;
@@ -100,13 +119,15 @@ button:disabled{opacity:.5}
         .catch(function(){return post('accounts:signUp',{returnSecureToken:true}).then(take)});
       return post('accounts:signUp',{returnSecureToken:true}).then(take);
     }
-    var ready=start();
+    var ready=startWithRetry(0);
     ready.catch(function(){});
     setInterval(function(){
       if(!st.refresh||Date.now()<st.exp)return;
       post('token',{grant_type:'refresh_token',refreshToken:st.refresh}).then(take).catch(function(){});
     },60000);
-    return {ready:ready,uid:function(){return st.uid},token:function(){return st.token}};
+    return {ready:ready,uid:function(){return st.uid},token:function(){return st.token},
+      /* the page asks for one more go after the student taps Retry */
+      retry:function(){ready=startWithRetry(0);ready.catch(function(){});return ready}};
   })();
 
   var params=new URLSearchParams(location.search);
@@ -200,7 +221,7 @@ button:disabled{opacity:.5}
     /* One record per open stream, so a question's subscriptions can be closed
        when the player has moved past it. Spark plans cap concurrent connections,
        so a 30-question game must not hold 60 streams per player for the round. */
-    var subs={};
+    var subs={},authFails=0;
     function unsub(p){
       var rec=subs[p];
       if(!rec)return;
@@ -219,6 +240,12 @@ button:disabled{opacity:.5}
         if(!res.ok){
           /* 401/403 is an authorisation answer, not a hiccup: retrying it is how
              a page hangs in front of a class. Say it once and stop. */
+          if((res.status===401||res.status===403)&&authFails<6){
+            /* the token can arrive a moment after the stream starts */
+            authFails++;
+            if(!rec.stop)setTimeout(function(){stream(sub)},1500);
+            return;
+          }
           if(res.status===401||res.status===403){
             /* Only the root subscription speaks for the whole room. A single
                path can be refused because the question moved on, which is not a
@@ -230,6 +257,14 @@ button:disabled{opacity:.5}
               return;
             }
             if(!rec.stop){screenRefused();}
+            return;
+          }
+          /* 402 is the room server's own answer: no more concurrent streams.
+             Retrying it every two seconds is what turns one full room into a
+             class that never loads, so it stops here and the student is told
+             the one thing that matters - their answer did not go. */
+          if(res.status===402){
+            roomFull();
             return;
           }
           if(!rec.stop)setTimeout(function(){stream(sub)},2000);return;
@@ -285,9 +320,18 @@ button:disabled{opacity:.5}
     function setQuestion(qid){
       if(!qid)return;
       curQid=qid;
-      setPaths(['answers/'+qid+'/'+pid,'public/reveal/'+qid]);
+      /* No new stream per question: public/reveal/<qid> already arrives on the
+         one public stream. A question used to cost two more connections. */
     }
-    return {mode:'rtdb',get:function(){return state},base:base,setPaths:setPaths,setQuestion:setQuestion,
+    /* Everything this page holds, closed on purpose. A finished game, a player
+       who leaves and a hidden tab must not keep a connection open: those are
+       what filled the 100-stream ceiling. */
+    function close(){
+      dead=true;
+      Object.keys(subs).forEach(function(p){unsub(p)});
+      subs={};live=[];
+    }
+    return {mode:'rtdb',get:function(){return state},base:base,setPaths:setPaths,setQuestion:setQuestion,close:close,
       /* Read one node on its own. A small node is what a rejoin needs when the
          whole-room read comes back empty. */
       node:function(path){
@@ -587,9 +631,10 @@ button:disabled{opacity:.5}
         /* Join first, subscribe second: participation is proved by this roster
            node, so a stream opened before it would be refused and the player
            would sit on a blank room. */
-        /* Exactly what a player may read: the room's public meta, the board, and
-           its own record. Never the public subtree - that would hand one student
-           every other student's record. */
+        /* The room rules allow a joined player to read these three paths and
+           refuse the whole `public` node, so one stream per player is not
+           possible without a rules change. Three paths here, and nothing per
+           question (the reveal rides on public/reveal only when it opens). */
         if(relay&&relay.setPaths)relay.setPaths(['public/meta','public/board','public/players/'+pid]);
         if(relay&&relay.snapshot){
           relay.snapshot().then(function(){render()},function(){render()});
@@ -628,6 +673,7 @@ button:disabled{opacity:.5}
     if(finishedShown)return;
     finishedShown=true;
     try{clearInterval(tick)}catch(e){}
+    try{if(relay&&relay.close)relay.close()}catch(e){}
     app.innerHTML='<div class="panel wait"><div class="big">This room is closed</div>'+
       '<p>The teacher has finished this room, so there is nothing more to answer here. Your answers up to that point were already sent.</p>'+
       '<p class="small">Room <b>'+esc(code)+'</b></p>'+
@@ -639,6 +685,7 @@ button:disabled{opacity:.5}
     if(refusedShown)return;
     refusedShown=true;
     try{clearInterval(tick)}catch(e){}
+    try{if(relay&&relay.close)relay.close()}catch(e){}
     app.innerHTML='<div class="panel wait"><div class="big">This room is closed to this device</div>'+
       '<p>The room is there, but this page is not allowed to read it any more. That happens when a room is closed, or when the page was opened before the site was updated.</p>'+
       '<p><b>Reload the page.</b> If it still says this, ask your teacher for a new room code.</p>'+
@@ -648,6 +695,21 @@ button:disabled{opacity:.5}
     if(r)r.onclick=function(){location.reload()};
     var a=document.getElementById('another');
     if(a)a.onclick=function(){try{localStorage.removeItem(LS_CODE)}catch(e){}location.href='live-play.html'};
+  }
+  /* The room server has no room left for this device. One plain sentence, no
+     retry loop, and nothing pretended: the answer did not go. */
+  var fullShown=false;
+  function roomFull(){
+    if(fullShown)return;
+    fullShown=true;
+    try{clearInterval(tick)}catch(e){}
+    try{if(relay&&relay.close)relay.close()}catch(e){}
+    app.innerHTML='<div class="panel wait"><div class="big">The quiz server is full</div>'+
+      '<p>Your answer was not sent. Tell your teacher: the room has reached its limit of players right now.</p>'+
+      '<p class="small">Room <b>'+esc(code)+'</b></p>'+
+      '<button class="go" id="retryfull">Try again</button></div>';
+    var r=document.getElementById('retryfull');
+    if(r)r.onclick=function(){location.reload()};
   }
   function screenJoinFailed(msg){
     app.innerHTML='<div class="panel wait"><div class="big">Not in yet</div>'+
@@ -682,14 +744,17 @@ var have=getPath(room||{},'answers/'+m.questionId+'/'+pid);if(have){render();ret
     if(!joined){return}
     render();
   }
+  window.addEventListener('pagehide',function(){try{if(relay&&relay.close)relay.close()}catch(e){}});
   document.addEventListener('visibilitychange',function(){
     if(document.visibilityState==='visible'&&joined)render();
   });
   /* A quiet heartbeat, so the host can tell a student who is still here from
-     one who has dropped. It writes only the presence field. */
+     one who has dropped. It writes only the presence field, and it is the one
+     write a player makes while idle, so it is slow on purpose: once a minute,
+     not every fifteen seconds. The host's liveness window is set from this. */
   setInterval(function(){
     if(joined&&relay&&pid){try{relay.put(LR.path.playerSeen(pid),Date.now())}catch(e){}}
-  },15000);
+  },60000);
   /* After a reload the room state can arrive a moment after the rejoin is
      accepted. Rather than park the student on the waiting screen for good, keep
      asking the room for its state until it answers, then draw. Bounded to twelve
@@ -777,8 +842,27 @@ var have=getPath(room||{},'answers/'+m.questionId+'/'+pid);if(have){render();ret
     else if(code){screenName();}
     else{screenCode();}
   }
+  /* Never the service's own words. A student sees a sentence they can act on,
+     and a button that tries again - not "TOO_MANY_ATTEMPTS_TRY_LATER". */
+  function screenAuthBusy(){
+    app.innerHTML='<div class="panel wait"><div class="big">The quiz service is busy</div>'+
+      '<p>Too many players are joining at once right now. Nothing is lost: keep this page open and tap Try again.</p>'+
+      '<button class="go" id="authtry">Try again</button></div>';
+    var b=document.getElementById('authtry');
+    if(b)b.onclick=function(){
+      b.disabled=true;b.textContent='Trying…';
+      oqAuth.retry().then(boot).catch(function(){screenAuthBusy()});
+    };
+  }
   oqAuth.ready.then(boot).catch(function(e){
-    app.innerHTML='<div class="panel"><h1>Live quiz</h1><p class="err">This page could not sign in to the quiz service. '+esc(String((e&&e.message)||e))+'</p></div>';
+    try{window.__authErr={code:(e&&e.code)||'',msg:(e&&e.message)||String(e)}}catch(x){}
+    var busy=(e&&(e.code==='busy'||/TOO_MANY|QUOTA|429|busy/i.test(String(e.code||e.message||''))));
+    if(busy){screenAuthBusy();return}
+    app.innerHTML='<div class="panel wait"><div class="big">This page could not reach the quiz</div>'+
+      '<p>Check the connection on this device, then try again.</p>'+
+      '<button class="go" id="authretry">Try again</button></div>';
+    var r=document.getElementById('authretry');
+    if(r)r.onclick=function(){r.disabled=true;r.textContent='Trying…';oqAuth.retry().then(boot).catch(function(){location.reload()})};
   });
 })();
 </script>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-<head><script src="/preview/shared/env-scope.js?v=v1.24"></script>
+<head><script src="/preview/shared/env-scope.js?v=v1.25"></script>
 <meta charset="utf-8">
 <link rel="icon" href="../assets/logo/1-icon-512.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.24">
+<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.25">
 <style>
 :root{--navy:#0b2545;--navy2:#123566;--green:#1f6b4f;--red:#a63512;--ink:#12233b;--cream:#fbf7ee}
 *{box-sizing:border-box}
@@ -53,20 +53,20 @@ td.num,th.num{text-align:right}
 .big{font-family:'Bree Serif',Georgia,serif;font-size:1.5rem}
 .err{color:var(--red);font-weight:700;min-height:1.2rem}
 </style>
-<script src="/preview/shared/count-guard.js?v=v1.24"></script>
+<script src="/preview/shared/count-guard.js?v=v1.25"></script>
 </head>
 <body>
 <div class="nav" id="nav"></div>
 <div id="app"></div>
-<script src="qr.min.js?v=v1.24"></script>
-<script src="/preview/shared/footer.js?v=v1.24"></script>
-<script src="/preview/shared/nav.js?v=v1.24"></script>
-<script src="/preview/shared/firebase-config.js?v=v1.24"></script>
-<script src="/preview/shared/account.js?v=v1.24"></script>
-<script src="/preview/shared/quizzes.js?v=v1.24"></script>
-<script src="/preview/shared/quiz-validate.js?v=v1.24"></script>
-<script src="/preview/shared/live-room.js?v=v1.24"></script>
-<script src="/preview/shared/teacher.js?v=v1.24"></script>
+<script src="qr.min.js?v=v1.25"></script>
+<script src="/preview/shared/footer.js?v=v1.25"></script>
+<script src="/preview/shared/nav.js?v=v1.25"></script>
+<script src="/preview/shared/firebase-config.js?v=v1.25"></script>
+<script src="/preview/shared/account.js?v=v1.25"></script>
+<script src="/preview/shared/quizzes.js?v=v1.25"></script>
+<script src="/preview/shared/quiz-validate.js?v=v1.25"></script>
+<script src="/preview/shared/live-room.js?v=v1.25"></script>
+<script src="/preview/shared/teacher.js?v=v1.25"></script>
 
 <script>
 /* Live quiz - host page.
@@ -108,13 +108,36 @@ td.num,th.num{text-align:right}
       try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}
       return st;
     }
+    /* The host is already signed in on this page. Asking the identity service
+       for an anonymous account first spends one of the 100 an hour the project
+       allows, and then throws it away when the site session takes over. Use the
+       session's own token instead, and only fall back to a silent account when
+       there is no session at all. */
+    function sessionMint(){
+      var A=window.OQAccount;
+      if(!A)return null;
+      var rdy=(typeof A.ready==='function')?A.ready():Promise.resolve(A.state);
+      return rdy.then(function(s){
+        var u=(s&&s.user)||(A.state&&A.state.user);
+        if(!u||typeof u.getIdToken!=='function')return null;
+        return u.getIdToken().then(function(t){
+          return {idToken:t,localId:u.uid,refreshToken:'',expiresIn:'3300'};
+        });
+      }).catch(function(){return null});
+    }
     /* One identity per device, kept so a student who drops out and comes back
        is the same student, not a second entry on the board. */
-    function start(){
+    function anon(){
       if(st.refresh&&Date.now()<st.exp)return Promise.resolve(st);
       if(st.refresh)return post('token',{grant_type:'refresh_token',refreshToken:st.refresh}).then(take)
         .catch(function(){return post('accounts:signUp',{returnSecureToken:true}).then(take)});
       return post('accounts:signUp',{returnSecureToken:true}).then(take);
+    }
+    function start(){
+      if(st.refresh&&Date.now()<st.exp)return Promise.resolve(st);
+      var m=sessionMint();
+      if(m)return m.then(function(j){return j?take(j):anon()});
+      return anon();
     }
     var ready=start();
     ready.catch(function(){});
@@ -163,12 +186,31 @@ td.num,th.num{text-align:right}
       else{setPath(s,d.path,d.data)}
       onRoom(s);
     }
+    var dead=false,authFails=0,ctl=(typeof AbortController!=='undefined')?new AbortController():null;
+    function close(){dead=true;try{if(ctl)ctl.abort()}catch(e){}}
     function stream(){
-      fetch(base+'.json'+auth(),{headers:{Accept:'text/event-stream'}}).then(function(res){
+      if(dead)return;
+      var opts={headers:{Accept:'text/event-stream'}};if(ctl)opts.signal=ctl.signal;
+      fetch(base+'.json'+auth(),opts).then(function(res){
+        if(!res.ok){
+          /* A refusal is an answer, not a hiccup. 402 means the room server is
+             full: retrying every two seconds is what leaves a class staring at
+             a frozen board, so the host is told instead. */
+          if(res.status===402){dead=true;hostRoomFull();return}
+          /* A 401 before the token is attached is timing, not a refusal: the
+             relay starts as the page loads and the token arrives a moment
+             later. Retry a few times before calling it refused. */
+          if(res.status===401||res.status===403){
+            authFails++;
+            if(authFails<=6){if(!dead)setTimeout(stream,1500);return}
+            dead=true;return;
+          }
+          if(!dead)setTimeout(stream,2000);return;
+        }
         var rd=res.body.getReader(),dec=new TextDecoder(),buf='';
         (function pump(){
           rd.read().then(function(x){
-            if(x.done){setTimeout(stream,2000);return}
+            if(x.done){if(!dead)setTimeout(stream,2000);return}
             buf+=dec.decode(x.value,{stream:true});
             var i;
             while((i=buf.indexOf('\n\n'))>=0){
@@ -178,12 +220,12 @@ td.num,th.num{text-align:right}
               if((ev==='put'||ev==='patch')&&data){try{apply(JSON.parse(data),ev==='patch')}catch(e){}}
             }
             pump();
-          }).catch(function(){setTimeout(stream,2000)});
+          }).catch(function(){if(!dead)setTimeout(stream,2000)});
         })();
-      }).catch(function(){setTimeout(stream,2000)});
+      }).catch(function(){if(!dead)setTimeout(stream,2000)});
     }
     stream();
-    return {mode:'rtdb',get:function(){return s},
+    return {mode:'rtdb',get:function(){return s},close:close,
       /* Keep our own copy in step the moment we write, so a question never
          runs on the previous question's start time while the echo is on its
          way back from the server. */
@@ -492,7 +534,7 @@ td.num,th.num{text-align:right}
       '<div class="qr" id="qr"></div></div>'+
       '<h2>Who is in ('+names.length+')</h2><div class="players" id="pl">'+
       (names.length?names.map(function(p){
-        var pl=players[p.pid]||{};var seen=pl.seen||0;var live=(Date.now()-(state.clockOffset||0))-seen<20000;
+        var pl=players[p.pid]||{};var seen=pl.seen||0;var live=(Date.now()-(state.clockOffset||0))-seen<150000;   /* 2.5x the 60s heartbeat */
         /* The kick control is not offered in this build: the deployed rules refuse a host
            write to another player's node, so a button here would fail in front of the class. */
         return '<span class="chip"><i title="'+(live?'connected':'not connected')+'" style="display:inline-block;width:.55rem;height:.55rem;border-radius:50%;margin-right:.4rem;background:'+(live?'#2fb36a':'#9aa4ae')+'"></i>'+esc(p.name)+'</span>';
@@ -767,27 +809,45 @@ td.num,th.num{text-align:right}
       '<button class="ghost" id="export">Export results (CSV)</button>'+
       '<button class="warn" id="close">Close the room</button></div>'+
       '<p class="small" style="margin-top:.8rem">Closing ends the room for everyone. The room record stays in the database and is cleared separately; nothing is kept on the site.</p></div>';
-    document.getElementById('again').onclick=function(){state.relay.remove();state.room={};screenPick();};
+    document.getElementById('again').onclick=function(){try{state.relay.remove()}catch(e){}try{if(state.relay.close)state.relay.close()}catch(e){}state.relay=null;state.room={};screenPick();};
     var ex=document.getElementById('export');if(ex)ex.onclick=exportResults;
     document.getElementById('close').onclick=function(){closeRoom();};
   }
+  /* The room server is full. Say how many students are not connected and do not
+     pretend the round can go on. */
+  function hostRoomFull(){
+    try{
+      var b=document.getElementById('roomfull');
+      if(!b){
+        b=document.createElement('div');b.id='roomfull';
+        b.style.cssText='position:sticky;top:0;z-index:9;background:#7a1f1f;color:#fff;padding:.7rem 1rem;font-weight:700';
+        document.body.insertBefore(b,document.body.firstChild);
+      }
+      var pl=getPath(state.room||{},'public/players')||{};
+      var n=Object.keys(pl).length;
+      b.textContent='The quiz server is full, so some students are not connected ('+n+' in the room). Do not move to the next question yet.';
+    }catch(e){}
+  }
   function closeRoom(){
     clearInterval(state.tick);
-    /* The deployed rules for this node refuse a delete, so the room is closed by
-       marking it finished. The node stays until it is removed from the console. */
+    /* DELETE /liveQuiz/<code>.json is allowed for the host - the old comment
+       here claimed the rules refused it, which was wrong and left every room
+       behind. Deleting is what ends the students' streams too, so a finished
+       class stops holding connections. Host-only, and only this room's code. */
     try{
-      if(state.relay&&state.code&&state.room&&getPath(state.room,'public/meta')){
-        state.rev=(state.rev||0)+1;
-        state.relay.put('public/meta',Object.assign({},getPath(state.room,'public/meta'),{phase:'finished',revision:state.rev}));
-      }
+      if(state.relay&&state.relay.remove) state.relay.remove();
     }catch(e){}
+    try{if(state.relay&&state.relay.close)state.relay.close()}catch(e){}
     try{localStorage.removeItem('oqlive.host')}catch(e){}
     state.room={};state.code=null;state.relay=null;
     screenPick();
   }
   function onRoom(r){
     state.room=r||{};
-    var m=(r&&r.meta)||{};
+    /* The room state lives at public/meta. Reading r.meta here meant the host
+       never saw a phase change from its own stream, so the question screen was
+       rebuilt from the wrong source and the reveal button was re-armed. */
+    var m=getPath(r||{},'public/meta')||{};
     if(state.resuming){
       if(m.phase==='lobby'){state.phase='lobby';screenLobby();return}
       if(m.phase==='question'){screenQuestion(m);return}
@@ -795,7 +855,15 @@ td.num,th.num{text-align:right}
       if(m.phase==='end'){state.phase='end';renderEndFromRoom();return}
       return;
     }
-    if(state.phase==='lobby'){screenLobby();return}
+    if(state.phase==='lobby'){
+      /* Rebuild the lobby only when the roster itself changes. Presence writes
+         arrive constantly, and rebuilding on every one of them detached the
+         Start button under the teacher's finger. */
+      var pls=getPath(state.room||{},'public/players')||{};
+      var sig=Object.keys(pls).map(function(k){return k+':'+((pls[k]||{}).name||'')}).sort().join('|');
+      if(sig!==state.lobbySig){state.lobbySig=sig;screenLobby();}
+      return;
+    }
     if(state.phase==='question'){
       /* Rebuild the question screen only when the question itself changes.
          Rebuilding it for every answer update re-armed the reveal button, and
@@ -821,7 +889,7 @@ td.num,th.num{text-align:right}
       '<div style="margin-top:1rem"><button class="go" id="again">Play again (new room)</button>'+
       '<button class="ghost" id="export">Export results (CSV)</button>'+
       '<button class="warn" id="close">Close the room</button></div></div>';
-    document.getElementById('again').onclick=function(){state.relay.remove();state.room={};screenPick();};
+    document.getElementById('again').onclick=function(){try{state.relay.remove()}catch(e){}try{if(state.relay.close)state.relay.close()}catch(e){}state.relay=null;state.room={};screenPick();};
     var ex2=document.getElementById('export');if(ex2)ex2.onclick=exportResults;
     document.getElementById('close').onclick=function(){closeRoom();};
   }
