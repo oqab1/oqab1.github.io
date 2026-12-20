@@ -57,7 +57,15 @@ button:disabled{opacity:.5}
   /* ---- anonymous identity ----
      Each page signs itself in silently so the database knows who owns what:
      the host owns the room, each student owns their own entry. No prompt. */
-  if(!window.OQ_LIVE_DB)window.OQ_LIVE_DB='https://oqab-students-default-rtdb.europe-west1.firebasedatabase.app';
+  /* Where the room lives. ?db=<url> wins, then a global set before this
+     script, then the production database. liveDb() re-reads both on every
+     call, so a test rig can point the page at an emulator without having to
+     win a race with this line. */
+  function liveDb(){
+    try{var q=new URLSearchParams(location.search).get('db');if(q)window.OQ_LIVE_DB=q}catch(e){}
+    return window.OQ_LIVE_DB||'';
+  }
+  if(!liveDb())window.OQ_LIVE_DB='https://oqab-students-default-rtdb.europe-west1.firebasedatabase.app';
   var oqAuth=(function(){
     var base=window.OQ_LIVE_AUTH_BASE||'https://identitytoolkit.googleapis.com';
     var key=window.OQ_LIVE_KEY||((window.OQ_FIREBASE_CONFIG&&window.OQ_FIREBASE_CONFIG.apiKey)||'');
@@ -150,7 +158,7 @@ button:disabled{opacity:.5}
       remove:function(){localStorage.removeItem(key);if(bc)bc.postMessage({t:'put'});emit()}};
   }
   function rtdbRelay(c,onRoom){
-    var base=String(window.OQ_LIVE_DB).replace(/\/+$/,'')+'/liveQuiz/'+c;
+    var base=String(liveDb()).replace(/\/+$/,'')+'/liveQuiz/'+c;
     function auth(){var t=oqAuth.token();return t?('?auth='+encodeURIComponent(t)):''}
     var state={};
     /* A "put" event carries the whole node at that path; a "patch" event carries
@@ -225,7 +233,7 @@ button:disabled{opacity:.5}
       patch:function(path,value){return fetch(base+'/'+path+'.json'+auth(),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(value)})},
       remove:function(){return fetch(base+'.json'+auth(),{method:'DELETE'})}};
   }
-  function makeRelay(c,onRoom){ return window.OQ_LIVE_DB ? rtdbRelay(c,onRoom) : localRelay(c,onRoom); }
+  function makeRelay(c,onRoom){ return liveDb() ? rtdbRelay(c,onRoom) : localRelay(c,onRoom); }
 
   /* ---- screens ---- */
   /* An invite that names a different quiz is shown, never acted on silently.

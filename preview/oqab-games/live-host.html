@@ -72,7 +72,15 @@ td.num,th.num{text-align:right}
   /* ---- anonymous identity ----
      Each page signs itself in silently so the database knows who owns what:
      the host owns the room, each student owns their own entry. No prompt. */
-  if(!window.OQ_LIVE_DB)window.OQ_LIVE_DB='https://oqab-students-default-rtdb.europe-west1.firebasedatabase.app';
+  /* Where the room lives. ?db=<url> wins, then a global set before this
+     script, then the production database. liveDb() re-reads both on every
+     call, so a test rig can point the page at an emulator without having to
+     win a race with this line. */
+  function liveDb(){
+    try{var q=new URLSearchParams(location.search).get('db');if(q)window.OQ_LIVE_DB=q}catch(e){}
+    return window.OQ_LIVE_DB||'';
+  }
+  if(!liveDb())window.OQ_LIVE_DB='https://oqab-students-default-rtdb.europe-west1.firebasedatabase.app';
   var oqAuth=(function(){
     var base=window.OQ_LIVE_AUTH_BASE||'https://identitytoolkit.googleapis.com';
     var key=window.OQ_LIVE_KEY||((window.OQ_FIREBASE_CONFIG&&window.OQ_FIREBASE_CONFIG.apiKey)||'');
@@ -131,7 +139,7 @@ td.num,th.num{text-align:right}
       remove:function(){localStorage.removeItem(key);if(bc)bc.postMessage({t:'put'});emit()}};
   }
   function rtdbRelay(c,onRoom){
-    var base=String(window.OQ_LIVE_DB).replace(/\/+$/,'')+'/liveQuiz/'+c;
+    var base=String(liveDb()).replace(/\/+$/,'')+'/liveQuiz/'+c;
     function auth(){var t=oqAuth.token();return t?('?auth='+encodeURIComponent(t)):''}
     var s={};
     /* A "patch" event carries only the fields a PATCH touched, so those fields
@@ -174,7 +182,7 @@ td.num,th.num{text-align:right}
         return fetch(base+'/'+path+'.json'+auth(),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(value)})},
       remove:function(){return fetch(base+'.json'+auth(),{method:'DELETE'})}};
   }
-  function makeRelay(c,onRoom){return window.OQ_LIVE_DB?rtdbRelay(c,onRoom):localRelay(c,onRoom)}
+  function makeRelay(c,onRoom){return liveDb()?rtdbRelay(c,onRoom):localRelay(c,onRoom)}
 
   /* ---- quizzes on this laptop ---- */
   /* Quizzes to host. The laptop's own list first (that is where a quiz made on
@@ -223,7 +231,7 @@ td.num,th.num{text-align:right}
         return '<div class="card"><b>'+esc(q.title)+'</b><span class="small">'+q.n+' questions</span><div><button data-pick="'+i+'">Open a room</button></div></div>';
       }).join('')+'</div>';
     }
-    h+='<p class="small" style="margin-top:1rem">Relay: '+(window.OQ_LIVE_DB?'live database':'this device only (test mode)')+'</p>';
+    h+='<p class="small" style="margin-top:1rem">Relay: '+(liveDb()?'live database':'this device only (test mode)')+'</p>';
     h+='<p class="small">Settings: '+state.limit+' seconds, '+state.points+' points'+(state.settingsNote?' — '+esc(state.settingsNote):' — the page defaults, because no frozen settings were supplied')+'</p>';
     var held=null;try{held=localStorage.getItem('oqlive.host')}catch(e){}
     if(held)h+='<div class="card" style="margin-top:1rem"><b>Room '+esc(held)+'</b><span class="small">A room from this laptop may still be open.</span><div><button id="resume">Resume room '+esc(held)+'</button></div></div>';
@@ -721,7 +729,7 @@ td.num,th.num{text-align:right}
     if(!c)return;
     oqAuth.ready.then(function(){
       var t=oqAuth.token();
-      var b=String(window.OQ_LIVE_DB).replace(/\/+$/,'')+'/liveQuiz/'+c+'.json'+(t?'?auth='+encodeURIComponent(t):'');
+      var b=String(liveDb()).replace(/\/+$/,'')+'/liveQuiz/'+c+'.json'+(t?'?auth='+encodeURIComponent(t):'');
       return fetch(b).then(function(r){
         if(r.ok)return;
         /* a delete is refused on this node, so only the local pointer is cleared */
