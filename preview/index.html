@@ -259,10 +259,7 @@ body{background:var(--oq-cream);color:var(--oq-ink)}
 @media(max-width:600px){.csbanner{padding:.9rem}.card .body{padding:.5rem 1rem 1rem}}
 
 .hvisits[hidden]{display:none!important}
-.hvisits{margin:.45rem 0 0!important;display:flex;align-items:center;justify-content:center;gap:.35rem;font-size:.82rem!important;line-height:1;letter-spacing:.02em;color:rgba(250,247,239,.78)!important;background:none!important;border:0!important;padding:0!important;box-shadow:none!important}
-.hvisits svg{opacity:.8;flex:none}
-.hvisits b{color:#D9A441!important;font-weight:600;font-variant-numeric:tabular-nums}
-.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.hvisits{margin:.45rem 0 0!important;font-size:.82rem!important;color:#b9cbe4!important;letter-spacing:.02em}
 </style>
 </head>
 <body>
@@ -270,7 +267,7 @@ body{background:var(--oq-cream);color:var(--oq-ink)}
   <img class='photo' src='photo-192.webp' srcset='photo-96.webp 96w, photo-192.webp 192w' sizes='96px' width='96' height='96' alt='Mr. Ahmed Oqab' decoding='async' alt='Mr. Ahmed Oqab'>
   <h1>Mr. Ahmed Oqab</h1>
   <p>English Language Arts</p>
-  <p class='hvisits' hidden><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-6.4 10-6.4S22 12 22 12s-3.6 6.4-10 6.4S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg><b id='vcount'></b><span class='sr-only'>visits</span></p></header>
+  <p class='hvisits' hidden><span id='vcount'></span> visits</p></header>
 <main class='wrap'>
   <a class='card games' href='/preview/oqab-games/'>
     <div class='top'><span class="cico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>Quiz Sets</div>
@@ -358,10 +355,10 @@ body{background:var(--oq-cream);color:var(--oq-ink)}
     </div>
 
     <ul class='proof' aria-label='أرقام من الموقع'>
-      <li class='reveal' style='--d:.0s'><b class='pnum' data-count='300'>300</b><span>كلمة في المفردات</span></li>
-      <li class='reveal' style='--d:.06s'><b class='pnum' data-count='240'>240</b><span>سؤال MAP</span></li>
-      <li class='reveal' style='--d:.12s'><b class='pnum' data-count='720'>720</b><span>سؤال سكيل براكتس</span></li>
-      <li class='reveal' style='--d:.18s'><b class='pnum' data-count='1140'>1,140</b><span>سؤال جرامر<em>980 درس + 160 مراجعة</em></span></li>
+      <li class='reveal' style='--d:.0s'><b class='pnum' data-metric='vocab' data-count='300'>300</b><span>كلمة في المفردات</span></li>
+      <li class='reveal' style='--d:.06s'><b class='pnum' data-metric='map' data-count='480'>480</b><span>سؤال MAP</span></li>
+      <li class='reveal' style='--d:.12s'><b class='pnum' data-metric='skill' data-count='720'>720</b><span>سؤال سكيل براكتس</span></li>
+      <li class='reveal' style='--d:.18s'><b class='pnum' data-metric='grammar' data-count='1710'>1,710</b><span>سؤال جرامر<em data-split='{lesson} درس + {review} مراجعة'>1,470 درس + 240 مراجعة</em></span></li>
       <li class='reveal' style='--d:.24s'><b class='pnum' data-count='10'>10</b><span>سنين خبرة</span></li>
     </ul>
 
@@ -436,10 +433,10 @@ body{background:var(--oq-cream);color:var(--oq-ink)}
     </div>
 
     <ul class='proof' aria-label='Numbers from the site'>
-      <li class='reveal' style='--d:.0s'><b class='pnum' data-count='300'>300</b><span>vocabulary words</span></li>
-      <li class='reveal' style='--d:.06s'><b class='pnum' data-count='240'>240</b><span>MAP questions</span></li>
-      <li class='reveal' style='--d:.12s'><b class='pnum' data-count='720'>720</b><span>skill-practice questions</span></li>
-      <li class='reveal' style='--d:.18s'><b class='pnum' data-count='1140'>1,140</b><span>grammar questions<em>980 lesson + 160 review</em></span></li>
+      <li class='reveal' style='--d:.0s'><b class='pnum' data-metric='vocab' data-count='300'>300</b><span>vocabulary words</span></li>
+      <li class='reveal' style='--d:.06s'><b class='pnum' data-metric='map' data-count='480'>480</b><span>MAP questions</span></li>
+      <li class='reveal' style='--d:.12s'><b class='pnum' data-metric='skill' data-count='720'>720</b><span>skill-practice questions</span></li>
+      <li class='reveal' style='--d:.18s'><b class='pnum' data-metric='grammar' data-count='1710'>1,710</b><span>grammar questions<em data-split='{lesson} lesson + {review} review'>1,470 lesson + 240 review</em></span></li>
       <li class='reveal' style='--d:.24s'><b class='pnum' data-count='10'>10</b><span>years of experience</span></li>
     </ul>
 
@@ -496,7 +493,7 @@ body{background:var(--oq-cream);color:var(--oq-ink)}
     <div class='body'>
       <h2>About</h2>
       <p>Mr. Ahmed Oqab teaches English Language Arts in Riyadh and builds his own classroom materials, including these practice sets, the vocabulary course and the MAP practice, so students practise exactly what they meet in class.</p>
-      <p class='sitedate'>Site version v1.14 &middot; 20 December 2026</p>
+      <p class='sitedate'>Site version v1.13 &middot; 20 December 2026</p>
       <div class='links'>
         <a class='li' href='https://www.linkedin.com/in/oqab' target='_blank' rel='noopener'>LinkedIn &rarr;</a>
       </div>
@@ -510,9 +507,9 @@ body{background:var(--oq-cream);color:var(--oq-ink)}
 (function(){
   var HUB='https://abacus.jasoncameron.dev';
   function get(path){return fetch(HUB+path,{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){return (d&&typeof d.value==='number')?d.value:0}).catch(function(){return 0})}
-  function show(n){if(!n)return;var c=document.getElementById('vcount');if(!c)return;c.textContent=n.toLocaleString('en-US');var v=document.getElementById('visits');if(v)v.hidden=false;var line=document.querySelector('.hvisits');if(line)line.hidden=false;/* the Home visits line stays hidden by his own decision; the count still runs */}
+  function show(n){if(!n)return;var c=document.getElementById('vcount');if(!c)return;c.textContent=n.toLocaleString('en-US');var v=document.getElementById('visits');if(v)v.hidden=false;/* the Home visits line stays hidden by his own decision; the count still runs */}
   var mine=fetch(HUB+'/hit/oqab-hub/visits',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){return (d&&typeof d.value==='number')?d.value:0}).catch(function(){return 0});
-  Promise.all([mine,get('/preview/get/oqab-games/dashboard'),get('/preview/get/ahmedokap2-vocab/visits'),get('/preview/get/oqab-map/visits'),get('/preview/get/oqab-skill-practice/visits')]).then(function(v){show(v[0]+v[1]+v[2]+v[3]+v[4])});
+  Promise.all([mine,get('/get/oqab-games/dashboard'),get('/get/ahmedokap2-vocab/visits'),get('/get/oqab-map/visits'),get('/get/oqab-skill-practice/visits')]).then(function(v){show(v[0]+v[1]+v[2]+v[3]+v[4])});
 })();
 </script>
 <script src="/preview/shared/firebase-config.js"></script>
@@ -599,5 +596,39 @@ body{background:var(--oq-cream);color:var(--oq-ink)}
 <script src="/preview/shared/account.js"></script>
 <script src="/preview/shared/teacher.js"></script>
 <script src="/preview/shared/nav.js"></script>
+<script>
+/* The figures come from the content, not from this page. assets/counts.json is
+   written by tools/counts.mjs and lists what students can actually open. If the
+   file is missing or the fetch fails, the numbers already on the page stay. */
+(function () {
+  function fmt(n) { try { return n.toLocaleString('en-US'); } catch (e) { return String(n); } }
+  fetch('/preview/assets/counts.json', { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (c) {
+      var v = {
+        vocab: c.vocab && c.vocab.words,
+        map: c.map && c.map.total,
+        skill: c.skill && c.skill.total,
+        grammar: c.grammar && c.grammar.total
+      };
+      Array.prototype.forEach.call(document.querySelectorAll('.pnum[data-metric]'), function (el) {
+        var n = v[el.getAttribute('data-metric')];
+        if (typeof n === 'number' && n > 0) {
+          el.setAttribute('data-count', n);
+          el.textContent = fmt(n);
+          el.setAttribute('data-counted', '1');
+        }
+      });
+      if (c.grammar) {
+        Array.prototype.forEach.call(document.querySelectorAll('em[data-split]'), function (em) {
+          em.textContent = em.getAttribute('data-split')
+            .replace('{lesson}', fmt(c.grammar.lesson))
+            .replace('{review}', fmt(c.grammar.review));
+        });
+      }
+    })
+    .catch(function () { /* keep what is on the page */ });
+})();
+</script>
 </body>
 </html>
