@@ -1,0 +1,1804 @@
+{
+ "items": [
+  {
+   "id": "map-r-vocab-context-a-001",
+   "subject": "reading",
+   "skill": "vocab-context",
+   "subskill": "meaning-in-context",
+   "band": "A",
+   "difficulty": 105,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "The ancient castle was built more than five hundred years ago. The word \"ancient\" most nearly means:",
+   "options": [
+    "tall and strong",
+    "old and historic",
+    "clean and bright",
+    "quiet and empty"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "old and historic",
+    "evidence_or_rule": "Built more than five hundred years ago shows the castle is very old.",
+    "distractor_note": "The distractors describe size, appearance, or sound, none of which the time clue supports.",
+    "strategy": "Use the clue words around the target word, then test each choice in the sentence."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-vocab-context-a-002",
+   "subject": "reading",
+   "skill": "vocab-context",
+   "subskill": "meaning-in-context",
+   "band": "A",
+   "difficulty": 110,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "After the game, the boys gathered their bags and balls from the field. The word \"gathered\" most nearly means:",
+   "options": [
+    "collected them up",
+    "threw far away",
+    "hid under a bench",
+    "left on the field"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "collected them up",
+    "evidence_or_rule": "They took their bags and balls from the field, so they collected them.",
+    "distractor_note": "Throwing, hiding, and leaving are opposite or unsupported actions.",
+    "strategy": "Use the clue words around the target word, then test each choice in the sentence."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-vocab-context-a-003",
+   "subject": "reading",
+   "skill": "vocab-context",
+   "subskill": "meaning-in-context",
+   "band": "A",
+   "difficulty": 115,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "The library was silent, so Ali could hear only the clock. The word \"silent\" most nearly means:",
+   "options": [
+    "full of people",
+    "bright with light",
+    "open all night",
+    "very quiet inside"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "very quiet inside",
+    "evidence_or_rule": "Hearing only the clock shows there was almost no sound.",
+    "distractor_note": "People, light, and opening hours do not explain hearing only the clock.",
+    "strategy": "Use the clue words around the target word, then test each choice in the sentence."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-vocab-context-a-004",
+   "subject": "reading",
+   "skill": "vocab-context",
+   "subskill": "meaning-in-context",
+   "band": "A",
+   "difficulty": 120,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "A helmet protects your head when you ride a bike. The word \"protects\" most nearly means:",
+   "options": [
+    "makes something fast",
+    "paints something red",
+    "keeps something safe",
+    "hides something well"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "keeps something safe",
+    "evidence_or_rule": "A helmet keeps the head safe during a fall.",
+    "distractor_note": "Speed, color, and hiding are not the helmet's purpose here.",
+    "strategy": "Use the clue words around the target word, then test each choice in the sentence."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-vocab-context-a-005",
+   "subject": "reading",
+   "skill": "vocab-context",
+   "subskill": "meaning-in-context",
+   "band": "A",
+   "difficulty": 130,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Their journey to the mountains took six hours by bus. The word \"journey\" most nearly means:",
+   "options": [
+    "trip to a place",
+    "walk near home",
+    "game with friends",
+    "meal in the morning"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "trip to a place",
+    "evidence_or_rule": "Six hours by bus to the mountains is a trip.",
+    "distractor_note": "A walk, game, and meal do not fit the travel clue.",
+    "strategy": "Use the clue words around the target word, then test each choice in the sentence."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-vocab-context-a-006",
+   "subject": "reading",
+   "skill": "vocab-context",
+   "subskill": "meaning-in-context",
+   "band": "A",
+   "difficulty": 135,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Omar was curious about the box, so he opened it to see what was inside. The word \"curious\" most nearly means:",
+   "options": [
+    "afraid to look inside",
+    "wanting to know more",
+    "too tired to move",
+    "ready to go home"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "wanting to know more",
+    "evidence_or_rule": "Opening the box to see inside shows he wanted to know.",
+    "distractor_note": "Fear, tiredness, and leaving contradict opening the box.",
+    "strategy": "Use the clue words around the target word, then test each choice in the sentence."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-vocab-context-a-007",
+   "subject": "reading",
+   "skill": "vocab-context",
+   "subskill": "meaning-in-context",
+   "band": "A",
+   "difficulty": 140,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "It is polite to say please and thank you to others. The word \"polite\" most nearly means:",
+   "options": [
+    "loud and very funny",
+    "quick and very strong",
+    "early and very ready",
+    "showing good manners"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "showing good manners",
+    "evidence_or_rule": "Saying please and thank you is good manners.",
+    "distractor_note": "Loudness, strength, and readiness are unrelated traits.",
+    "strategy": "Use the clue words around the target word, then test each choice in the sentence."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-vocab-context-a-008",
+   "subject": "reading",
+   "skill": "vocab-context",
+   "subskill": "meaning-in-context",
+   "band": "A",
+   "difficulty": 145,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Scientists discovered a new kind of fish deep in the sea. The word \"discovered\" most nearly means:",
+   "options": [
+    "found for the first time",
+    "lost for a long time",
+    "painted in bright colors",
+    "caught for their dinner"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "found for the first time",
+    "evidence_or_rule": "A new kind of fish was found for the first time.",
+    "distractor_note": "Losing, painting, and catching for dinner are unsupported.",
+    "strategy": "Use the clue words around the target word, then test each choice in the sentence."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-vocab-context-a-009",
+   "subject": "reading",
+   "skill": "vocab-context",
+   "subskill": "meaning-in-context",
+   "band": "A",
+   "difficulty": 150,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "The narrow road was too small for two cars to pass. The word \"narrow\" most nearly means:",
+   "options": [
+    "very long, flat, and smooth",
+    "new and very smooth",
+    "small from side to side",
+    "dark and very quiet"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "small from side to side",
+    "evidence_or_rule": "Too small for two cars shows the road is not wide.",
+    "distractor_note": "Length, newness, and darkness do not explain the cars.",
+    "strategy": "Use the clue words around the target word, then test each choice in the sentence."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-vocab-context-a-010",
+   "subject": "reading",
+   "skill": "vocab-context",
+   "subskill": "meaning-in-context",
+   "band": "A",
+   "difficulty": 155,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Be careful with the glass; it can break easily. The word \"careful\" most nearly means:",
+   "options": [
+    "moving very fast now",
+    "taking care to be safe",
+    "speaking in a loud voice",
+    "working without any help"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "taking care to be safe",
+    "evidence_or_rule": "Glass that breaks easily must be handled safely.",
+    "distractor_note": "Speed, loudness, and working alone ignore the warning.",
+    "strategy": "Use the clue words around the target word, then test each choice in the sentence."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-word-parts-a-001",
+   "subject": "reading",
+   "skill": "word-parts",
+   "subskill": "prefix-un",
+   "band": "A",
+   "difficulty": 105,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Karim was unhappy when the game was canceled. The part \"un-\" in \"unhappy\" means:",
+   "options": [
+    "now",
+    "again",
+    "not",
+    "before"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "not",
+    "evidence_or_rule": "Un- means not, so unhappy means not happy.",
+    "distractor_note": "Now, again, and before are meanings of other word parts.",
+    "strategy": "Break the word into its parts and recall what the prefix or suffix means."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-word-parts-a-002",
+   "subject": "reading",
+   "skill": "word-parts",
+   "subskill": "prefix-re",
+   "band": "A",
+   "difficulty": 110,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Workers will rebuild the old bridge this year. The part \"re-\" in \"rebuild\" means:",
+   "options": [
+    "before",
+    "again",
+    "under",
+    "against"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "again",
+    "evidence_or_rule": "Re- means again, so rebuild means build again.",
+    "distractor_note": "Before, under, and against belong to other prefixes.",
+    "strategy": "Break the word into its parts and recall what the prefix or suffix means."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-word-parts-a-003",
+   "subject": "reading",
+   "skill": "word-parts",
+   "subskill": "prefix-pre",
+   "band": "A",
+   "difficulty": 115,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "We watched a preview of the film before it started. The part \"pre-\" in \"preview\" means:",
+   "options": [
+    "before",
+    "after",
+    "again",
+    "inside"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "before",
+    "evidence_or_rule": "Pre- means before; a preview comes before the film.",
+    "distractor_note": "After is the opposite; again and inside fit other parts.",
+    "strategy": "Break the word into its parts and recall what the prefix or suffix means."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-word-parts-a-004",
+   "subject": "reading",
+   "skill": "word-parts",
+   "subskill": "suffix-less",
+   "band": "A",
+   "difficulty": 120,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "After many tries, the team felt hopeless. The part \"-less\" in \"hopeless\" means:",
+   "options": [
+    "full of",
+    "more than",
+    "made of",
+    "without"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "without",
+    "evidence_or_rule": "-less means without, so hopeless means without hope.",
+    "distractor_note": "Full of is the opposite; the others are not suffix meanings here.",
+    "strategy": "Break the word into its parts and recall what the prefix or suffix means."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-word-parts-a-005",
+   "subject": "reading",
+   "skill": "word-parts",
+   "subskill": "suffix-ful",
+   "band": "A",
+   "difficulty": 130,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Bilal was helpful when his friend dropped his books. The part \"-ful\" in \"helpful\" means:",
+   "options": [
+    "without",
+    "full of",
+    "against",
+    "before"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "full of",
+    "evidence_or_rule": "-ful means full of, so helpful means full of help.",
+    "distractor_note": "Without is the opposite; against and before are prefix meanings.",
+    "strategy": "Break the word into its parts and recall what the prefix or suffix means."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-word-parts-a-006",
+   "subject": "reading",
+   "skill": "word-parts",
+   "subskill": "suffix-er",
+   "band": "A",
+   "difficulty": 135,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Our teacher explains new words clearly. The part \"-er\" in \"teacher\" means:",
+   "options": [
+    "a place for learning",
+    "a book for reading",
+    "a person who teaches",
+    "a test for students"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "a person who teaches",
+    "evidence_or_rule": "-er names the person who does the action, teach.",
+    "distractor_note": "A place, book, and test are things, not the person.",
+    "strategy": "Break the word into its parts and recall what the prefix or suffix means."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-word-parts-a-007",
+   "subject": "reading",
+   "skill": "word-parts",
+   "subskill": "prefix-dis",
+   "band": "A",
+   "difficulty": 140,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "I disagree with that idea; I think it is wrong. The part \"dis-\" in \"disagree\" means:",
+   "options": [
+    "agree again",
+    "agree before",
+    "agree now",
+    "not agree"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "not agree",
+    "evidence_or_rule": "Dis- reverses agree, so disagree means not agree.",
+    "distractor_note": "Again, before, and now do not reverse the meaning.",
+    "strategy": "Break the word into its parts and recall what the prefix or suffix means."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-word-parts-a-008",
+   "subject": "reading",
+   "skill": "word-parts",
+   "subskill": "prefix-mis",
+   "band": "A",
+   "difficulty": 145,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Do not misunderstand the question; read it slowly. The part \"mis-\" in \"misunderstand\" means:",
+   "options": [
+    "quickly",
+    "wrongly",
+    "before",
+    "again"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "wrongly",
+    "evidence_or_rule": "Mis- means wrongly, so misunderstand means understand wrongly.",
+    "distractor_note": "Quickly, before, and again describe time or speed, not error.",
+    "strategy": "Break the word into its parts and recall what the prefix or suffix means."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-word-parts-a-009",
+   "subject": "reading",
+   "skill": "word-parts",
+   "subskill": "suffix-ly",
+   "band": "A",
+   "difficulty": 150,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "The runner moved quickly to the finish line. The part \"-ly\" in \"quickly\" means:",
+   "options": [
+    "in a quick manner",
+    "without any care at all",
+    "before the time",
+    "again and again"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "in a quick manner",
+    "evidence_or_rule": "-ly turns quick into how the runner moved.",
+    "distractor_note": "Carelessness, time before, and repetition are not -ly meanings.",
+    "strategy": "Break the word into its parts and recall what the prefix or suffix means."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-word-parts-a-010",
+   "subject": "reading",
+   "skill": "word-parts",
+   "subskill": "prefix-over",
+   "band": "A",
+   "difficulty": 155,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Do not overcook the rice, or it will become too soft. The part \"over-\" in \"overcook\" means:",
+   "options": [
+    "less than enough",
+    "once more again",
+    "more than enough",
+    "not at all now"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "more than enough",
+    "evidence_or_rule": "Over- means too much, more than enough.",
+    "distractor_note": "Less is the opposite; once more and not at all fit other parts.",
+    "strategy": "Break the word into its parts and recall what the prefix or suffix means."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-literary-theme-a-001",
+   "subject": "reading",
+   "skill": "literary-theme",
+   "subskill": "theme",
+   "band": "A",
+   "difficulty": 105,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": "map-r-passage-a-lit-01",
+   "stem": "Which statement best expresses a theme of the passage?",
+   "options": [
+    "Kites should never fly in parks",
+    "Wind always breaks every kite",
+    "Parks are only for running games today",
+    "Friends can solve problems together"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Friends can solve problems together",
+    "evidence_or_rule": "Bilal helps Yusuf fix the kite, and they succeed together.",
+    "distractor_note": "The park and wind choices overstate details; running games are unsupported.",
+    "strategy": "Ask what the character's actions and the ending teach, not just what happens."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-literary-theme-a-002",
+   "subject": "reading",
+   "skill": "literary-theme",
+   "subskill": "lesson",
+   "band": "A",
+   "difficulty": 110,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": "map-r-passage-a-lit-01",
+   "stem": "What lesson does Yusuf learn in the passage?",
+   "options": [
+    "Giving up is the best choice",
+    "Tape can fix every problem",
+    "Accepting help can be wise",
+    "Friends should hide their kites"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Accepting help can be wise",
+    "evidence_or_rule": "Yusuf accepts Bilal's help and the kite flies again.",
+    "distractor_note": "Giving up contradicts the ending; tape and hiding overstate details.",
+    "strategy": "Ask what the character's actions and the ending teach, not just what happens."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-literary-theme-a-003",
+   "subject": "reading",
+   "skill": "literary-theme",
+   "subskill": "theme",
+   "band": "A",
+   "difficulty": 115,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": "map-r-passage-a-lit-02",
+   "stem": "Which statement best expresses a theme of the passage?",
+   "options": [
+    "Kindness means sharing with others",
+    "Deserts are easy places to cross",
+    "Water should be kept only for yourself",
+    "Travelers never need any help"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Kindness means sharing with others",
+    "evidence_or_rule": "Hassan gives the tired traveler the first drink.",
+    "distractor_note": "The desert is shown as hard, and keeping water contradicts Hassan's action.",
+    "strategy": "Ask what the character's actions and the ending teach, not just what happens."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-literary-theme-a-004",
+   "subject": "reading",
+   "skill": "literary-theme",
+   "subskill": "character-trait",
+   "band": "A",
+   "difficulty": 120,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": "map-r-passage-a-lit-02",
+   "stem": "Hassan's actions in the passage show that:",
+   "options": [
+    "He wants to sell water",
+    "He is afraid of the sun",
+    "He cares about a stranger",
+    "He plans to stay at the well"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "He cares about a stranger",
+    "evidence_or_rule": "He waits and gives his water to a man he does not know.",
+    "distractor_note": "Selling, fear, and staying are never suggested by his actions.",
+    "strategy": "Ask what the character's actions and the ending teach, not just what happens."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-literary-theme-a-005",
+   "subject": "reading",
+   "skill": "literary-theme",
+   "subskill": "theme",
+   "band": "A",
+   "difficulty": 130,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": "map-r-passage-a-lit-03",
+   "stem": "Which statement best expresses a theme of the passage?",
+   "options": [
+    "Winning is the only thing",
+    "Practice helps people improve",
+    "Coaches should play the games",
+    "Missing a goal ends a season"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Practice helps people improve",
+    "evidence_or_rule": "Daily practice turns Sami's misses into two goals.",
+    "distractor_note": "Winning alone, coaches playing, and quitting are unsupported.",
+    "strategy": "Ask what the character's actions and the ending teach, not just what happens."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-literary-theme-a-006",
+   "subject": "reading",
+   "skill": "literary-theme",
+   "subskill": "character-change",
+   "band": "A",
+   "difficulty": 135,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": "map-r-passage-a-lit-03",
+   "stem": "How does Sami change in the passage?",
+   "options": [
+    "He stops playing with his team",
+    "He becomes angry at his coach",
+    "He only plays games at home",
+    "He keeps trying after failing"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "He keeps trying after failing",
+    "evidence_or_rule": "He practices after school and does not quit.",
+    "distractor_note": "Stopping, anger, and playing only at home contradict the passage.",
+    "strategy": "Ask what the character's actions and the ending teach, not just what happens."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-literary-theme-a-007",
+   "subject": "reading",
+   "skill": "literary-theme",
+   "subskill": "theme",
+   "band": "A",
+   "difficulty": 140,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": "map-r-passage-a-lit-04",
+   "stem": "Which statement best expresses a theme of the passage?",
+   "options": [
+    "Money makes people happy",
+    "Parks are dangerous at night",
+    "Honesty is the right choice",
+    "Lost things belong to finders"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Honesty is the right choice",
+    "evidence_or_rule": "Tariq returns the bag with everything still inside.",
+    "distractor_note": "Money, danger, and keeping lost things contradict his choice.",
+    "strategy": "Ask what the character's actions and the ending teach, not just what happens."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-literary-theme-a-008",
+   "subject": "reading",
+   "skill": "literary-theme",
+   "subskill": "character-trait",
+   "band": "A",
+   "difficulty": 145,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": "map-r-passage-a-lit-04",
+   "stem": "Tariq's decision in the passage shows that:",
+   "options": [
+    "He acts honestly on his own",
+    "He wants a reward for helping",
+    "He knows the old man well",
+    "He is afraid of park offices"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "He acts honestly on his own",
+    "evidence_or_rule": "No one forces him; he closes the bag and returns it.",
+    "distractor_note": "A reward, knowing the man, and fear are unsupported.",
+    "strategy": "Ask what the character's actions and the ending teach, not just what happens."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-literary-theme-a-009",
+   "subject": "reading",
+   "skill": "literary-theme",
+   "subskill": "theme",
+   "band": "A",
+   "difficulty": 150,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Every Friday, Khalid visited his grandfather and listened to his stories. One day his grandfather said, 'You always come, even when you are busy.' Khalid smiled. 'Your stories teach me how to live.' Which statement best expresses a theme?",
+   "options": [
+    "Stories are only for children",
+    "Busy people cannot visit family",
+    "Grandfathers forget their stories",
+    "Family time is truly valuable"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Family time is truly valuable",
+    "evidence_or_rule": "Khalid keeps visiting and learns from his grandfather.",
+    "distractor_note": "Only, cannot, and forgetting are contradicted or unsupported.",
+    "strategy": "Ask what the character's actions and the ending teach, not just what happens."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-literary-theme-a-010",
+   "subject": "reading",
+   "skill": "literary-theme",
+   "subskill": "theme",
+   "band": "A",
+   "difficulty": 155,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Nasser saw a small bird with a hurt wing near his school. He put it in a box with soft cloth and gave it water. After a week, the bird flew away. Nasser watched it go and smiled. Which statement best expresses a theme?",
+   "options": [
+    "Birds should live in boxes",
+    "Caring for animals is kind",
+    "Schools are homes for birds",
+    "Hurt animals never get better"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Caring for animals is kind",
+    "evidence_or_rule": "Nasser cares for the bird until it can fly again.",
+    "distractor_note": "Living in boxes and never getting better contradict the ending.",
+    "strategy": "Ask what the character's actions and the ending teach, not just what happens."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-literary-craft-a-001",
+   "subject": "reading",
+   "skill": "literary-craft",
+   "subskill": "figurative-language",
+   "band": "A",
+   "difficulty": 105,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": "map-r-passage-a-lit-01",
+   "stem": "The kite \"danced in the sky.\" This shows that the kite:",
+   "options": [
+    "moved lightly in the wind",
+    "had feet like a dancer",
+    "made loud music in the park today",
+    "fell down to the grass"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "moved lightly in the wind",
+    "evidence_or_rule": "Danced is figurative for light, moving flight.",
+    "distractor_note": "Feet and music take the figure literally; falling contradicts rising.",
+    "strategy": "Look at the exact words the author chose and the picture or feeling they create."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-literary-craft-a-002",
+   "subject": "reading",
+   "skill": "literary-craft",
+   "subskill": "dialogue",
+   "band": "A",
+   "difficulty": 110,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": "map-r-passage-a-lit-01",
+   "stem": "Bilal's words, 'We can fix it together,' show that Bilal:",
+   "options": [
+    "wants to take the kite",
+    "is angry about the strong wind",
+    "plans to leave the park",
+    "wants to help his friend"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "wants to help his friend",
+    "evidence_or_rule": "He offers to repair the kite with Yusuf.",
+    "distractor_note": "Taking, anger, and leaving contradict his offer.",
+    "strategy": "Look at the exact words the author chose and the picture or feeling they create."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-literary-craft-a-003",
+   "subject": "reading",
+   "skill": "literary-craft",
+   "subskill": "setting",
+   "band": "A",
+   "difficulty": 115,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": "map-r-passage-a-lit-02",
+   "stem": "The story mostly takes place:",
+   "options": [
+    "in a cold city late at night",
+    "in a hot desert in daytime",
+    "on a boat in the sea",
+    "in a school in winter"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "in a hot desert in daytime",
+    "evidence_or_rule": "Hot sand, sun, and a well set the scene in a desert.",
+    "distractor_note": "City, boat, and school settings are unsupported.",
+    "strategy": "Look at the exact words the author chose and the picture or feeling they create."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-literary-craft-a-004",
+   "subject": "reading",
+   "skill": "literary-craft",
+   "subskill": "figurative-language",
+   "band": "A",
+   "difficulty": 120,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": "map-r-passage-a-lit-02",
+   "stem": "The phrase \"the sun burned above him\" means:",
+   "options": [
+    "the sun was on fire",
+    "the sky turned dark red",
+    "the day was almost over",
+    "the sun felt very hot"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "the sun felt very hot",
+    "evidence_or_rule": "Burned describes how hot the sun felt on Hassan.",
+    "distractor_note": "Literal fire, red sky, and day's end are unsupported.",
+    "strategy": "Look at the exact words the author chose and the picture or feeling they create."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-literary-craft-a-005",
+   "subject": "reading",
+   "skill": "literary-craft",
+   "subskill": "repetition",
+   "band": "A",
+   "difficulty": 130,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": "map-r-passage-a-lit-03",
+   "stem": "The words \"again and again\" show that Sami:",
+   "options": [
+    "played only one game",
+    "kicked the ball once",
+    "practiced many times",
+    "watched his coach play"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "practiced many times",
+    "evidence_or_rule": "Repetition stresses his many practice kicks.",
+    "distractor_note": "One game, one kick, and watching contradict the repetition.",
+    "strategy": "Look at the exact words the author chose and the picture or feeling they create."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-literary-craft-a-006",
+   "subject": "reading",
+   "skill": "literary-craft",
+   "subskill": "dialogue-purpose",
+   "band": "A",
+   "difficulty": 135,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": "map-r-passage-a-lit-03",
+   "stem": "The coach's words in the passage mainly serve to:",
+   "options": [
+    "encourage Sami to practice",
+    "tell Sami to stop playing",
+    "ask Sami for a new ball",
+    "explain the rules of football"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "encourage Sami to practice",
+    "evidence_or_rule": "The coach tells Sami good players practice daily.",
+    "distractor_note": "Stopping, a new ball, and rules are not in his words.",
+    "strategy": "Look at the exact words the author chose and the picture or feeling they create."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-literary-craft-a-007",
+   "subject": "reading",
+   "skill": "literary-craft",
+   "subskill": "point-of-view",
+   "band": "A",
+   "difficulty": 140,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": "map-r-passage-a-lit-04",
+   "stem": "Who tells the story in the passage?",
+   "options": [
+    "Tariq telling his own story",
+    "the old man telling the story",
+    "a worker at the park office",
+    "a narrator outside the story"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "a narrator outside the story",
+    "evidence_or_rule": "The story uses he and his, told from outside.",
+    "distractor_note": "No character speaks as I to tell the story.",
+    "strategy": "Look at the exact words the author chose and the picture or feeling they create."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-literary-craft-a-008",
+   "subject": "reading",
+   "skill": "literary-craft",
+   "subskill": "word-choice",
+   "band": "A",
+   "difficulty": 145,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": "map-r-passage-a-lit-04",
+   "stem": "The old man came in \"breathing fast.\" This shows he:",
+   "options": [
+    "was calm, relaxed, and happy",
+    "was worried and in a hurry",
+    "had just eaten a big meal",
+    "wanted to run in the park"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "was worried and in a hurry",
+    "evidence_or_rule": "Fast breathing fits worry about his lost bag.",
+    "distractor_note": "Calm, eating, and running for fun are unsupported.",
+    "strategy": "Look at the exact words the author chose and the picture or feeling they create."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-literary-craft-a-009",
+   "subject": "reading",
+   "skill": "literary-craft",
+   "subskill": "simile",
+   "band": "A",
+   "difficulty": 150,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "'The classroom was as quiet as a library at night.' This sentence compares:",
+   "options": [
+    "the night to a busy classroom",
+    "a library to a loud market",
+    "the classroom to a quiet library",
+    "students to books on high shelves today"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "the classroom to a quiet library",
+    "evidence_or_rule": "As quiet as compares the classroom with a library.",
+    "distractor_note": "The other pairs reverse or invent the comparison.",
+    "strategy": "Look at the exact words the author chose and the picture or feeling they create."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-literary-craft-a-010",
+   "subject": "reading",
+   "skill": "literary-craft",
+   "subskill": "word-choice",
+   "band": "A",
+   "difficulty": 155,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "'The wind whispered through the trees.' The word \"whispered\" suggests the wind was:",
+   "options": [
+    "soft and quiet",
+    "loud and strong",
+    "cold and wet",
+    "fast and wild"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "soft and quiet",
+    "evidence_or_rule": "Whispering is soft, quiet speaking.",
+    "distractor_note": "Loud, wet, and wild contradict the gentle word choice.",
+    "strategy": "Look at the exact words the author chose and the picture or feeling they create."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-info-central-idea-a-001",
+   "subject": "reading",
+   "skill": "info-central-idea",
+   "subskill": "central-idea",
+   "band": "A",
+   "difficulty": 105,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": "map-r-passage-a-info-01",
+   "stem": "Which statement best expresses the central idea of the passage?",
+   "options": [
+    "Clouds are made of heavy stones",
+    "Rivers only flow in the winter",
+    "Rain moves in a repeating cycle",
+    "The sun warms only the sea"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Rain moves in a repeating cycle",
+    "evidence_or_rule": "Water rises, forms clouds, falls as rain, and starts again.",
+    "distractor_note": "Stones are false; only overstates winter and sea details.",
+    "strategy": "Cover the details and ask what the whole passage is mostly about."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-info-central-idea-a-002",
+   "subject": "reading",
+   "skill": "info-central-idea",
+   "subskill": "title",
+   "band": "A",
+   "difficulty": 110,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": "map-r-passage-a-info-01",
+   "stem": "Which title best fits the passage?",
+   "options": [
+    "How Rain Forms and Falls",
+    "Why Seas Are Very Deep",
+    "Animals That Live in Lakes",
+    "The Coldest Places on Earth"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "How Rain Forms and Falls",
+    "evidence_or_rule": "The passage explains vapor, clouds, and falling rain.",
+    "distractor_note": "Depth, animals, and cold places are not the topic.",
+    "strategy": "Cover the details and ask what the whole passage is mostly about."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-info-central-idea-a-003",
+   "subject": "reading",
+   "skill": "info-central-idea",
+   "subskill": "central-idea",
+   "band": "A",
+   "difficulty": 115,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": "map-r-passage-a-info-02",
+   "stem": "Which statement best expresses the central idea of the passage?",
+   "options": [
+    "Camels drink water every hour",
+    "Camels are built for desert life",
+    "Deserts have no animals at all",
+    "Sand is always soft and easy to cross"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Camels are built for desert life",
+    "evidence_or_rule": "Feet, eyelashes, fur, and drinking habits suit the desert.",
+    "distractor_note": "Every hour and no animals contradict the text; sand ease overstates.",
+    "strategy": "Cover the details and ask what the whole passage is mostly about."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-info-central-idea-a-004",
+   "subject": "reading",
+   "skill": "info-central-idea",
+   "subskill": "supporting-detail",
+   "band": "A",
+   "difficulty": 120,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": "map-r-passage-a-info-02",
+   "stem": "Which detail best supports the central idea of the passage?",
+   "options": [
+    "Wide feet help camels walk on sand",
+    "Camels are taller than horses",
+    "Desert nights can feel quite cold",
+    "People ride camels in some desert places"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Wide feet help camels walk on sand",
+    "evidence_or_rule": "Wide feet are a desert adaptation named in the text.",
+    "distractor_note": "Height and riding are not in the text; cold nights alone do not support it.",
+    "strategy": "Cover the details and ask what the whole passage is mostly about."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-info-central-idea-a-005",
+   "subject": "reading",
+   "skill": "info-central-idea",
+   "subskill": "central-idea",
+   "band": "A",
+   "difficulty": 130,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": "map-r-passage-a-info-03",
+   "stem": "Which statement best expresses the central idea of the passage?",
+   "options": [
+    "Adults need more sleep than children",
+    "Students should study all night",
+    "Dreams help us remember words",
+    "Sleep keeps body and brain healthy"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Sleep keeps body and brain healthy",
+    "evidence_or_rule": "Sleep rests the body, fights sickness, and aids memory.",
+    "distractor_note": "Adults needing more reverses the text; all-night study contradicts it.",
+    "strategy": "Cover the details and ask what the whole passage is mostly about."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-info-central-idea-a-006",
+   "subject": "reading",
+   "skill": "info-central-idea",
+   "subskill": "title",
+   "band": "A",
+   "difficulty": 135,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": "map-r-passage-a-info-03",
+   "stem": "Which title best fits the passage?",
+   "options": [
+    "How to Stay Awake in Class",
+    "Why Sleep Matters for Students",
+    "The History of Beds and Rooms",
+    "Foods That Help People Grow Strong"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Why Sleep Matters for Students",
+    "evidence_or_rule": "The passage gives reasons sleep helps students learn.",
+    "distractor_note": "Staying awake, beds, and food are not the topic.",
+    "strategy": "Cover the details and ask what the whole passage is mostly about."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-info-central-idea-a-007",
+   "subject": "reading",
+   "skill": "info-central-idea",
+   "subskill": "central-idea",
+   "band": "A",
+   "difficulty": 140,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": "map-r-passage-a-info-04",
+   "stem": "Which statement best expresses the central idea of the passage?",
+   "options": [
+    "Wooden bridges are always best",
+    "Cars are heavier than people",
+    "Bridges must be strong and safe",
+    "Rivers are very hard to cross alone"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Bridges must be strong and safe",
+    "evidence_or_rule": "Engineers plan for weight, wind, water, and safety.",
+    "distractor_note": "Always best overstates wood; the others are side details.",
+    "strategy": "Cover the details and ask what the whole passage is mostly about."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-info-central-idea-a-008",
+   "subject": "reading",
+   "skill": "info-central-idea",
+   "subskill": "supporting-detail",
+   "band": "A",
+   "difficulty": 145,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": "map-r-passage-a-info-04",
+   "stem": "Which detail best supports the idea that engineers plan bridges carefully?",
+   "options": [
+    "They plan for wind and weight",
+    "They build only short bridges",
+    "They use wood for every bridge",
+    "They never think about safety"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "They plan for wind and weight",
+    "evidence_or_rule": "The text names weight, winds, and moving water.",
+    "distractor_note": "Only short and every bridge overstate; never contradicts the text.",
+    "strategy": "Cover the details and ask what the whole passage is mostly about."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-info-central-idea-a-009",
+   "subject": "reading",
+   "skill": "info-central-idea",
+   "subskill": "central-idea",
+   "band": "A",
+   "difficulty": 150,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Date palms grow well in hot, dry places. Their roots go deep to find water, and their leaves give shade. Farmers in many warm countries grow date palms for their sweet fruit, which people eat fresh or dry. Which statement best expresses the central idea?",
+   "options": [
+    "Date fruit is only eaten fresh",
+    "Palm roots stay near the surface",
+    "Farmers in cold places dislike date palms",
+    "Date palms are useful in hot places"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Date palms are useful in hot places",
+    "evidence_or_rule": "Deep roots, shade, and fruit make palms useful in heat.",
+    "distractor_note": "Only fresh and near-surface contradict the text; cold places are unsupported.",
+    "strategy": "Cover the details and ask what the whole passage is mostly about."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-info-central-idea-a-010",
+   "subject": "reading",
+   "skill": "info-central-idea",
+   "subskill": "central-idea",
+   "band": "A",
+   "difficulty": 155,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "A school crossing guard helps children cross the street safely. The guard wears a bright vest so drivers can see him. He holds a stop sign and watches the cars before children walk. Which statement best expresses the central idea?",
+   "options": [
+    "Bright vests are made for drivers",
+    "Crossing guards keep children safe",
+    "Children should run across streets",
+    "Stop signs are only for guards"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Crossing guards keep children safe",
+    "evidence_or_rule": "Vest, sign, and watching cars all serve child safety.",
+    "distractor_note": "Vests and signs are details; running contradicts safety.",
+    "strategy": "Cover the details and ask what the whole passage is mostly about."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-info-inference-a-001",
+   "subject": "reading",
+   "skill": "info-inference",
+   "subskill": "inference",
+   "band": "A",
+   "difficulty": 105,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": "map-r-passage-a-info-01",
+   "stem": "What can the reader infer about clouds from the passage?",
+   "options": [
+    "Clouds are heavier than rain",
+    "Clouds form when vapor cools",
+    "Clouds only form over warm seas",
+    "Clouds stop the water cycle"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Clouds form when vapor cools",
+    "evidence_or_rule": "Cold air high above cools vapor into tiny drops.",
+    "distractor_note": "Heavier, only over seas, and stopping the cycle are unsupported.",
+    "strategy": "Combine the clues in the text; the answer must follow from them, not add new facts."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-info-inference-a-002",
+   "subject": "reading",
+   "skill": "info-inference",
+   "subskill": "prediction",
+   "band": "A",
+   "difficulty": 110,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": "map-r-passage-a-info-01",
+   "stem": "After rain fills rivers and lakes again, what will probably happen next in the cycle?",
+   "options": [
+    "Water will stop moving forever",
+    "Rain will fall upward to clouds",
+    "Lakes will become dry at once",
+    "Sun will warm the water again"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Sun will warm the water again",
+    "evidence_or_rule": "The cycle starts once more with the sun warming water.",
+    "distractor_note": "Stopping, falling upward, and instant drying contradict the cycle.",
+    "strategy": "Combine the clues in the text; the answer must follow from them, not add new facts."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-info-inference-a-003",
+   "subject": "reading",
+   "skill": "info-inference",
+   "subskill": "inference",
+   "band": "A",
+   "difficulty": 115,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": "map-r-passage-a-info-02",
+   "stem": "Why do camels need long eyelashes, according to the passage?",
+   "options": [
+    "Camels sleep with open eyes",
+    "Camels dislike walking on soft sand today",
+    "Sandstorms can hurt camels' eyes",
+    "Desert sand is always wet"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Sandstorms can hurt camels' eyes",
+    "evidence_or_rule": "Eyelashes keep sand out of the eyes.",
+    "distractor_note": "Sleeping, disliking sand, and wet sand are unsupported.",
+    "strategy": "Combine the clues in the text; the answer must follow from them, not add new facts."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-info-inference-a-004",
+   "subject": "reading",
+   "skill": "info-inference",
+   "subskill": "prediction",
+   "band": "A",
+   "difficulty": 120,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": "map-r-passage-a-info-02",
+   "stem": "A camel that just drank a lot of water will probably:",
+   "options": [
+    "travel many days without drinking",
+    "need water again in one hour",
+    "sleep all day in the shade",
+    "walk very slowly because of its wide feet"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "travel many days without drinking",
+    "evidence_or_rule": "Camels go many days without drinking after drinking a lot.",
+    "distractor_note": "One hour contradicts the text; sleeping and slow walking are unsupported.",
+    "strategy": "Combine the clues in the text; the answer must follow from them, not add new facts."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-info-inference-a-005",
+   "subject": "reading",
+   "skill": "info-inference",
+   "subskill": "inference",
+   "band": "A",
+   "difficulty": 130,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": "map-r-passage-a-info-03",
+   "stem": "A student who sleeps very little will probably:",
+   "options": [
+    "He will listen better in class",
+    "He will grow faster than others",
+    "He may forget new words easily",
+    "He needs no rest for his brain"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "He may forget new words easily",
+    "evidence_or_rule": "Sleep helps memory, so little sleep hurts remembering.",
+    "distractor_note": "Better listening, faster growth, and no rest contradict the text.",
+    "strategy": "Combine the clues in the text; the answer must follow from them, not add new facts."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-info-inference-a-006",
+   "subject": "reading",
+   "skill": "info-inference",
+   "subskill": "author-agreement",
+   "band": "A",
+   "difficulty": 135,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": "map-r-passage-a-info-03",
+   "stem": "The author would most likely agree that:",
+   "options": [
+    "Adults need the most sleep of all people",
+    "Studying all night helps memory",
+    "Sleep only helps the body rest",
+    "Teenagers should sleep enough nightly"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Teenagers should sleep enough nightly",
+    "evidence_or_rule": "Teenagers need more sleep because they are growing.",
+    "distractor_note": "Adults most reverses the text; only body ignores the brain.",
+    "strategy": "Combine the clues in the text; the answer must follow from them, not add new facts."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-info-inference-a-007",
+   "subject": "reading",
+   "skill": "info-inference",
+   "subskill": "inference",
+   "band": "A",
+   "difficulty": 140,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": "map-r-passage-a-info-04",
+   "stem": "Why are triangles often used in bridge building?",
+   "options": [
+    "Triangles are the prettiest shapes of all",
+    "Triangle shapes make bridges stronger",
+    "Engineers avoid strong shapes",
+    "Bridges need no careful planning"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Triangle shapes make bridges stronger",
+    "evidence_or_rule": "The passage says this shape is very strong.",
+    "distractor_note": "Beauty is unsupported; avoiding strength contradicts the text.",
+    "strategy": "Combine the clues in the text; the answer must follow from them, not add new facts."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-info-inference-a-008",
+   "subject": "reading",
+   "skill": "info-inference",
+   "subskill": "inference",
+   "band": "A",
+   "difficulty": 145,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": "map-r-passage-a-info-04",
+   "stem": "A long steel bridge crosses a wide river. What can the reader infer about its builders?",
+   "options": [
+    "Wood was much too strong for the wide river",
+    "No cars will ever cross it",
+    "Engineers planned for water and wind",
+    "The bridge was built in one day"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Engineers planned for water and wind",
+    "evidence_or_rule": "Engineers must think about moving water and strong winds.",
+    "distractor_note": "Wood strength, no cars, and one day are unsupported.",
+    "strategy": "Combine the clues in the text; the answer must follow from them, not add new facts."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-info-inference-a-009",
+   "subject": "reading",
+   "skill": "info-inference",
+   "subskill": "inference",
+   "band": "A",
+   "difficulty": 150,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "The classroom floor was wet, and muddy footprints led from the door to Ahmed's desk. Ahmed's shoes were covered in mud. What can the reader infer?",
+   "options": [
+    "Ahmed walked through mud outside",
+    "Ahmed cleaned the classroom floor",
+    "Ahmed stayed home all morning",
+    "Ahmed wore new shoes to school"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "Ahmed walked through mud outside",
+    "evidence_or_rule": "Muddy shoes and footprints point to walking through mud.",
+    "distractor_note": "Cleaning, staying home, and new shoes contradict the clues.",
+    "strategy": "Combine the clues in the text; the answer must follow from them, not add new facts."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  },
+  {
+   "id": "map-r-info-inference-a-010",
+   "subject": "reading",
+   "skill": "info-inference",
+   "subskill": "inference",
+   "band": "A",
+   "difficulty": 155,
+   "type": "mcq",
+   "format": "mcq",
+   "passage_id": null,
+   "stem": "Faris put on a heavy coat, gloves, and a warm hat before he left home. His breath made small clouds in the air. What is the weather probably like?",
+   "options": [
+    "It is hot and sunny",
+    "It is raining very hard",
+    "It is warm and windy",
+    "It is very cold outside"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "It is very cold outside",
+    "evidence_or_rule": "Heavy coat, gloves, hat, and visible breath signal cold.",
+    "distractor_note": "Hot, raining, and warm contradict the clothing clues.",
+    "strategy": "Combine the clues in the text; the answer must follow from them, not add new facts."
+   },
+   "micro_skill_link": null,
+   "error_patterns": null,
+   "cultural_checked": true,
+   "version": 1,
+   "status": "provisional"
+  }
+ ]
+}
