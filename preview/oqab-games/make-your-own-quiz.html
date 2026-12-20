@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Make your own quiz · Oqab Practice</title>
-<meta name="description" content="Paste your own questions and play them with Mr. Ahmed Oqab's Practice engine: four options, +15 for a right answer, -5 for a wrong one, and an explanation under every answer. Save it to Student Quizzes and send it to a friend.">
+<meta name="description" content="Paste your own questions and play them with Mr. Ahmed Oqab's Practice engine: four options, +15 for a right answer, -5 for a wrong one, and an explanation under every answer. Save it to Community Quizzes and send it to a friend.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&display=swap" rel="stylesheet">
@@ -452,7 +452,7 @@ function statusHTML(res){
     h+='<ul class="problems">'+res.errors.map(function(e){return '<li><span class="ln">Line '+e.line+'</span><span>'+esc(e.msg)+'</span></li>'}).join('')+'</ul>';
     h+='<p class="hint" style="margin:.7rem 0 0">The quiz cannot start until these lines are fixed.</p>';
   }else{
-    h+='<p class="hint" style="margin:.5rem 0 0">Every question has four options, one ANSWER: and one WHY:. You can play it now, save it to Student Quizzes, or send the link to a friend.</p>'+(String(S.author||'').trim()?'':'<p class="hint" style="margin:.2rem 0 0;color:#a63512">Add your name at the top: it shows on your own screen and in your library on this device, not on the quiz you share.</p>');
+    h+='<p class="hint" style="margin:.5rem 0 0">Every question has four options, one ANSWER: and one WHY:. You can play it now, save it to Community Quizzes, or send the link to a friend.</p>'+(String(S.author||'').trim()?'':'<p class="hint" style="margin:.2rem 0 0;color:#a63512">Add your name at the top: it shows on your own screen and in your library on this device, not on the quiz you share.</p>');
   }
   if(res.warnings.length){
     h+='<p class="hint" style="margin:.8rem 0 .2rem"><b>Check these (they still play):</b></p><ul class="problems warn">'+res.warnings.map(function(e){return '<li><span class="ln">Line '+e.line+'</span><span>'+esc(e.msg)+'</span></li>'}).join('')+'</ul>';
@@ -597,7 +597,7 @@ function next(){
 var SUBJECTS=['English','Math','Science','Social Studies','Arabic','Islamic Studies','Computer','Art','Other'];
 var GRADES=['7','8','9','10','11','12'];
 
-/* Save into the Student Quizzes section. The section and grade are chosen here, at save
+/* Save into the Community Quizzes section. The section and grade are chosen here, at save
    time. No student name is stored with the quiz: a quiz may be public, a student may not. */
 function saveToStudentQuizzes(){
   if(!S.quiz||!S.quiz.length)return;
@@ -612,7 +612,7 @@ function saveToStudentQuizzes(){
   var say=function(t){ if(el)el.textContent=t; S.quizSaveMsg=t; };
   S.pendingRec=rec;
   if(window.OQZ&&OQZ.user&&OQZ.user()){ sendToTeacher(rec,say); return; }
-  say('Saved to Student Quizzes on this device: '+subj+' · Grade '+grade+'. Sign in below to send it to Mr. Ahmed.');
+  say('Saved to Community Quizzes on this device: '+subj+' · Grade '+grade+'. Sign in below to send it to Mr. Ahmed.');
   var box=$('#signbox'); if(box)box.hidden=false;
 }
 
@@ -623,7 +623,7 @@ function sendToTeacher(rec,say){
     var guard=new Promise(function(_,rej){setTimeout(function(){rej(new Error('no answer from the server after 15 seconds'))},15000)});
     Promise.race([OQZ.submit(payload),guard])
       .then(function(){ S.savedOnce=true; var btn=document.querySelector('[data-act="saveq"]'); if(btn){btn.disabled=true;btn.textContent='Saved';}
-        say('Sent to Mr. Ahmed: '+rec.subject+' · Grade '+rec.grade+'. He checks it before it appears in Student Quizzes.'); var b=$('#signbox'); if(b)b.hidden=true; })
+        say('Sent to Mr. Ahmed: '+rec.subject+' · Grade '+rec.grade+'. He checks it before it appears in Community Quizzes.'); var b=$('#signbox'); if(b)b.hidden=true; })
       .catch(function(e){ say('It did not reach Mr. Ahmed: '+(e&&e.message?e.message:'unknown error')+'.'); });
   }catch(e){
     say('The send step failed: '+(e&&e.message?e.message:'unknown error')+'.');
@@ -637,7 +637,7 @@ function signInAndSend(){
   var pin=(($('#stpin')||{}).value||'').trim();
   if(!rec){ say('Save the quiz first, then sign in.'); return; }
   if(!code||!pin){ say('Type your student code and PIN.'); return; }
-  if(!window.OQAccount||!OQAccount.signIn){ say('The sign-in service is not on this page. Open Student Quizzes and sign in there.'); return; }
+  if(!window.OQAccount||!OQAccount.signIn){ say('The sign-in service is not on this page. Open Community Quizzes and sign in there.'); return; }
   say('Signing in…');
   OQAccount.signIn(code,pin).then(function(){
     return (window.OQZ&&OQZ.refreshUser)?OQZ.refreshUser():null;

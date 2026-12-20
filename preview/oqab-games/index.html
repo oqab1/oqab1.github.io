@@ -499,7 +499,14 @@ try{const sv=store.get('oqg.seedv',null);if(sv!==SEEDV){const byId={};SEED.forEa
 let session=store.get('oqg.session.v1',null);
 /* a session only belongs to a quiz this page actually has */
 if(session&&!(Array.isArray(games)&&games.some(function(g){return g&&g.id===session.gid})))session=null;
-if(session&&session.special){const okSp={steal:1,swap:1,freeze:1,double:1,fifty:1};for(const k in session.special){if(!okSp[session.special[k]])delete session.special[k]}}
+if(session&&session.special){
+  /* Every power-up the game knows must survive a reload. This list used to be
+     written by hand and had lost shield, so a saved shield tile was deleted the
+     moment the page reloaded. It is now built from SPECIALS itself, so a new
+     power-up can never be left out again. */
+  const okSp={};for(const k in SPECIALS)okSp[k]=1;
+  for(const k in session.special){if(!okSp[session.special[k]])delete session.special[k]}
+}
 let S={screen:'home'};   // UI state (not persisted)
 let unlocked=false;      // editing and deleting are locked on every visit; the lock button only unlocks when this device is signed in as the teacher on the main site
 const MANAGE_ACTIONS=['new','import','edit','dup','del','askdel','reset','export','doimport'];
@@ -1713,6 +1720,39 @@ document.addEventListener('DOMContentLoaded',function(){
   /* Run after the chooser has drawn itself, so the shared quiz replaces it. */
   if (document.readyState === 'complete') setTimeout(run, 80);
   else window.addEventListener('load', function () { setTimeout(run, 80); });
+})();
+</script>
+<script>
+/* The Live panel asks whether this browser has a signed-in account. The site's
+   account module is the one this page already loads, so the page asks it and
+   hands the answer to the panel through OQ_HOST_PERMISSION, then redraws. Using
+   teacher.js here started a second Firebase SDK on the same page, which threw
+   "reading 'INTERNAL'" on some loads. */
+(function () {
+  function redraw() {
+    try {
+      if (typeof S !== 'undefined' && S && S.screen === 'choose' && S.gid && typeof renderLauncher === 'function') {
+        renderLauncher(gameById(S.gid));
+      }
+    } catch (e) {}
+  }
+  function boot() {
+    if (window.OQAccount && typeof OQAccount.currentUser === 'function') {
+      OQAccount.currentUser().then(function (u) {
+        window.OQ_HOST_PERMISSION = !!u;      /* any signed-in account may host */
+        redraw();
+      }).catch(function () { window.OQ_HOST_PERMISSION = false; redraw(); });
+      return;
+    }
+    if (window.OQTeacher && typeof OQTeacher.ready === 'function') {
+      OQTeacher.ready().then(function (st) {
+        window.OQ_HOST_PERMISSION = !!(st && (st.signedIn || st.isTeacher));
+        redraw();
+      }).catch(function () {});
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
 </script>
 </body>
