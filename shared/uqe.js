@@ -84,10 +84,12 @@
 
   function validate(c) {
     var p = [];
-    if (c.options.length !== 4) p.push('not four-choice');
+    var tf = c.options.length === 2 && String(c.options[0]).trim().toLowerCase() !== String(c.options[1]).trim().toLowerCase()
+      && [String(c.options[0]).trim().toLowerCase(), String(c.options[1]).trim().toLowerCase()].sort().join('|') === 'false|true';
+    if (c.options.length !== 4 && !tf) p.push('not four-choice');
     var seen = {};
     c.options.forEach(function (o, i) {
-      var k = String(o).trim().toLowerCase();
+      var k = String(o).trim();
       if (!k) p.push('empty option ' + i);
       if (seen[k]) p.push('duplicate option ' + i);
       seen[k] = 1;
@@ -304,12 +306,38 @@
     };
   }
 
+  /* Decode a share link's #q= part: base64url of the quiz JSON. */
+  function fromShare(token) {
+    try {
+      var b = String(token).replace(/-/g, '+').replace(/_/g, '/');
+      while (b.length % 4) b += '=';
+      var bin = atob(b), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    } catch (e) { return null; }
+  }
+
   function importSnapshot(text) {
-    var problems = [], raw;
-    try { raw = typeof text === 'string' ? JSON.parse(text) : text; } catch (e) {
-      return { ok: false, problems: ['That file is not a quiz file.'] };
+    var problems = [], raw = null;
+    var src = String(text == null ? '' : text).trim();
+    if (typeof text === 'object' && text) raw = text;
+    /* Every shape this site itself produces, in the order a teacher meets them:
+       the JSON an export or a share carries, the share link whole, the token on
+       its own, and the pasted A./B. text. */
+    if (!raw && (src.charAt(0) === '{' || src.charAt(0) === '[')) {
+      try { raw = JSON.parse(src); } catch (e) { raw = null; }
     }
-    if (!raw || typeof raw !== 'object') return { ok: false, problems: ['That file is not a quiz file.'] };
+    if (!raw) {
+      var m = /#q=([A-Za-z0-9_-]+)/.exec(src) || (/^[A-Za-z0-9_-]{40,}$/.test(src) ? [null, src] : null);
+      if (m) raw = fromShare(m[1]);
+    }
+    if (!raw && window.OQV) {
+      var pasted = OQV.parse(src);
+      if (pasted.questions && pasted.questions.length) raw = { title: 'Imported quiz', qs: pasted.questions };
+    }
+    if (!raw || typeof raw !== 'object') {
+      return { ok: false, problems: ['That is not a quiz yet. Paste the quiz file, the share link, or the questions in the numbered A./B. format.'] };
+    }
     var rows = raw.questions || raw.qs || raw.items;
     if (!Array.isArray(rows) || !rows.length) return { ok: false, problems: ['No questions in that file.'] };
     var out = [];
@@ -326,11 +354,12 @@
       else if (typeof corr === 'string' && /^[A-Da-d]$/.test(corr)) idx = 'ABCD'.indexOf(corr.toUpperCase());
       else if (corr !== '' && corr !== null && corr !== undefined && !isNaN(Number(corr))) idx = Number(corr);
       if (!prompt) problems.push('Question ' + n + ': no question text.');
-      if (opts.length !== 4) problems.push('Question ' + n + ': needs four choices, found ' + opts.length + '.');
+      var tf = opts.length === 2 && window.OQV && OQV.isTrueFalse(opts);
+      if (opts.length !== 4 && !tf) problems.push('Question ' + n + ': needs four choices, or True and False, found ' + opts.length + '.');
       if (!(idx >= 0 && idx < opts.length)) problems.push('Question ' + n + ': no single right answer marked.');
       /* no explanation is fine: it is optional in the maker and in Live */
       var seen = {}, dup = false;
-      opts.forEach(function (o) { var k = o.trim().toLowerCase(); if (seen[k]) dup = true; seen[k] = 1; });
+      opts.forEach(function (o) { var k = o.trim(); if (seen[k]) dup = true; seen[k] = 1; });
       if (dup) problems.push('Question ' + n + ': two choices are the same.');
       out.push({ id: 'q' + n, prompt: prompt, options: opts, correctIndex: idx, why: why, source: 'imported' });
     });
