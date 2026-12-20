@@ -1,6 +1,6 @@
-/* Student Quizzes - shared data layer and the seven-line quiz parser.
+/* Community Quizzes - shared data layer and the seven-line quiz parser.
 
-   Storage is Firestore (project oqab-students):
+   Storage is Firestore (project oqab-english---staging):
      quizzes/{id}          approved quizzes, readable by everyone
      quizSubmissions/{id}  student submissions; a student creates one with
                            status 'pending', only a teacher can approve or

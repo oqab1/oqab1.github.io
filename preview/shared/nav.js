@@ -8,7 +8,7 @@
     { label: 'MAP', href: '/preview/map-training/' },
     { label: 'Skill Lessons', href: '/preview/skill-practice/' },
     { label: 'Grammar', href: '/preview/grammar-grade-7/' },
-    { label: 'Student Quizzes', href: '/preview/quizzes/' },
+    { label: 'Community Quizzes', href: '/preview/quizzes/' },
     { label: 'Diagnostic', href: '/preview/diagnostic/' }
   ];
   var DRAWER_EXTRA = [

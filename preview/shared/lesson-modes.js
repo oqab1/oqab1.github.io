@@ -16,7 +16,9 @@
     return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
   function pack(title, qs) {
-    var obj = { v: 1, a: '', t: String(title || 'This lesson').slice(0, 60), q: qs };
+    var obj = { v: 1, a: '', t: String(title || 'This lesson').slice(0, 60),
+      s: String(cfg.subject || '').slice(0, 30), g: String(cfg.grade || ''), l: String(cfg.level || ''),
+      q: qs };
     return 'u' + b64e(new TextEncoder().encode(JSON.stringify(obj)));
   }
   function toQuestions(items) {
