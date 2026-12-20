@@ -96,11 +96,18 @@ document.write('<script src="'+(new URLSearchParams(location.search).get('fixtur
     if (!qs.length) {
       list.innerHTML = '<div class="empty">No quizzes here yet' + (s || g ? ' for that filter' : '') + '.<br>Ask a student to submit one.</div>';
     } else {
+      /* The stored count is optional now, so the card takes it from the
+         questions when it is missing and never prints "undefined". */
+      var countOf = function (q) {
+        if (typeof q.count === 'number' && isFinite(q.count)) return q.count;
+        var arr = q.questions || q.qs || [];
+        return arr.length || null;
+      };
       list.innerHTML = qs.map(function (q) {
         return '<article class="card">' +
           '<h2>' + esc(q.title) + '</h2>' +
-          '<div class="tags"><span class="tag">' + esc(q.subject) + '</span><span class="tag grade">Grade ' + esc(q.grade) + '</span><span class="tag">' + q.count + ' questions</span></div>' +
-          '<div class="by">' + esc(q.subject) + ' · Grade ' + esc(q.grade) + '</div>' +
+          '<div class="tags">' + (q.subject ? '<span class="tag">' + esc(q.subject) + '</span>' : '') + (q.grade ? '<span class="tag grade">Grade ' + esc(q.grade) + '</span>' : '') + (countOf(q) ? '<span class="tag">' + countOf(q) + ' questions</span>' : '') + '</div>' +
+          '<div class="by">' + [q.subject, q.grade ? 'Grade ' + q.grade : ''].filter(Boolean).map(esc).join(' · ') + '</div>' +
           '<div class="acts">' +
             (window.OQE && OQE.flagOn()
               ? '<a class="btn small" data-testid="play" href="/preview/quizzes/play/?id=' + encodeURIComponent(q.id) + (new URLSearchParams(location.search).get('fixture') ? '&fixture=' + encodeURIComponent(new URLSearchParams(location.search).get('fixture')) : '') + '">Play</a>'
