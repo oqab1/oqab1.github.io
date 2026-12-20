@@ -81,6 +81,18 @@
     return out;
   }
 
+  /* The ONE place a revision is decided. Given what the room currently holds and
+     the object the page wants to write, this returns the object with the schema
+     stamped and revision set to exactly one more than the room's own. The page
+     never decides a revision; it reads back what this returned. */
+  function stamp(prev, obj) {
+    var base = Number(prev && prev.revision) || 0;
+    var out = obj || {};
+    out.schema = SCHEMA;
+    out.revision = base + 1;
+    return out;
+  }
+
   function reveal(correct, explain) { return { correct: correct, explain: String(explain || ''), at: Date.now() }; }
   function board(rows) { return { rows: rows || [] }; }
   function key(questionId, correct, explain) { return { questionId: questionId, correct: correct, explain: String(explain || '') }; }
@@ -99,6 +111,7 @@
     playerRecord: playerRecord,
     answer: answer,
     meta: meta,
+    stamp: stamp,
     reveal: reveal,
     board: board,
     key: key,

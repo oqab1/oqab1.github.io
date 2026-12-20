@@ -148,10 +148,17 @@
   var PRIVATE_FIELDS = ['uid', 'ownerUid', 'displayName', 'firstName', 'className', 'email', 'name', 'teacherUid'];
   function contentOnly(src, extra) {
     var out = {};
-    Object.keys(src || {}).forEach(function (k) {
-      if (PRIVATE_FIELDS.indexOf(k) < 0) out[k] = src[k];
-    });
-    if (extra) Object.keys(extra).forEach(function (k) { out[k] = extra[k]; });
+    var put = function (k, v) {
+      if (PRIVATE_FIELDS.indexOf(k) >= 0) return;
+      /* Firestore refuses a whole batch over one undefined field, so a field the
+         source does not have is simply not written. This is why a duplicate of a
+         quiz with no level failed: the copy carried level: undefined. */
+      if (v === undefined || v === null) return;
+      if (typeof v === 'function') return;
+      out[k] = v;
+    };
+    Object.keys(src || {}).forEach(function (k) { put(k, src[k]); });
+    if (extra) Object.keys(extra).forEach(function (k) { put(k, extra[k]); });
     return out;
   }
 
@@ -464,7 +471,9 @@
         var src = cache.mine.filter(function (q) { return q.id === id; })[0];
         if (!src) throw fail('missing', 'That quiz is not in your account.');
         var qs = (src.questions || src.qs || []).map(function (q) {
-          return { q: q.q || q.text || '', opts: q.opts || q.options || [], ans: (typeof q.ans === 'number' ? q.ans : (q.answer || 0)), why: q.why || q.explain || '' };
+          var out = { q: q.q || q.text || '', opts: q.opts || q.options || [], ans: (typeof q.ans === 'number' ? q.ans : (q.answer || 0)), why: q.why || q.explain || '' };
+          Object.keys(out).forEach(function (k) { if (out[k] === undefined || out[k] === null) delete out[k]; });
+          return out;
         });
         if (!qs.length) throw fail('empty', 'That quiz has no questions to copy.');
         return OQZ.publish({
