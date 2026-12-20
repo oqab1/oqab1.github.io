@@ -312,9 +312,26 @@ D. Run</pre>
     var id = new URLSearchParams(location.search).get('edit');
     if (!id) return;
     var all = [];
-    try { all = JSON.parse(localStorage.getItem('oqg.games.v1') || '[]'); } catch (e) { return; }
+    try { all = JSON.parse(localStorage.getItem('oqg.games.v1') || '[]'); } catch (e) { all = []; }
     var g = (all || []).filter(function (x) { return x && x.id === id; })[0];
+    /* A quiz that lives in the account is not in this browser's store: ask the
+       account for it and fill the box the same way. One question shape either
+       way, so the rest of this function does not care where it came from. */
+    if (!g && window.OQZ && OQZ.ready) {
+      OQZ.ready.then(function () {
+        var c = OQZ.get(id);
+        if (!c) { $('state').textContent = 'That quiz is not in your account any more.'; return; }
+        var qs = (c.questions || c.qs || []).map(function (x) {
+          return { q: x.q || x.text || '', c: x.opts || x.options || [], a: (typeof x.ans === 'number' ? x.ans : (x.answer || 0)), w: x.why || x.explain || '' };
+        });
+        fill({ title: c.title, subject: c.subject, grade: c.grade, level: c.level, visibility: c.visibility, qs: qs });
+      }, function () {});
+      return;
+    }
     if (!g) return;
+    fill(g);
+  })();
+  function fill(g) {
     $('title').value = g.title || '';
     $('subject').value = g.subject || '';
     if (g.grade) $('grade').value = String(g.grade);
@@ -328,7 +345,7 @@ D. Run</pre>
       return lines.join('\n');
     }).join('\n\n');
     $('state').textContent = 'Editing "' + (g.title || '') + '". Press Create Quiz to save the changes.';
-  })();
+  }
 
   $('create').addEventListener('click', create);
   $('clear').addEventListener('click', function () { $('box').value = ''; showProblems([]); $('success').innerHTML = ''; });
