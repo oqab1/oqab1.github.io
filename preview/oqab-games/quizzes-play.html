@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-<head>
-<meta name="robots" content="noindex,nofollow">
+<head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Play a student quiz | Oqab English</title>
@@ -61,7 +60,7 @@ footer{max-width:760px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);f
 <div data-oqfooter></div>
 <script src="/preview/shared/firebase-config.js"></script>
 <script>/* isolated build: ?fixture= swaps the Firestore layer for a synthetic record */
-document.write('<script src="'+(new URLSearchParams(location.search).get('fixture')?'/shared/uqe-fixture.js':'/shared/quizzes.js')+'"><\/script>');</script>
+document.write('<script src="'+(new URLSearchParams(location.search).get('fixture')?'/preview/shared/uqe-fixture.js':'/preview/shared/quizzes.js')+'"><\/script>');</script>
 <script src="/preview/shared/nav.js"></script>
 <script src="/preview/shared/footer.js"></script>
 <script>
@@ -73,7 +72,7 @@ document.write('<script src="'+(new URLSearchParams(location.search).get('fixtur
 
   OQZ.ready.then(function () {
   var quiz = OQZ.get(params.get('id')) || OQZ.approved()[0];
-  if (!quiz) { app.innerHTML = '<div class="card">This quiz is not on the site yet. <a href="/quizzes/">See all quizzes</a>.</div>'; return; }
+  if (!quiz) { app.innerHTML = '<div class="card">This quiz is not on the site yet. <a href="/preview/quizzes/">See all quizzes</a>.</div>'; return; }
   document.getElementById('title').textContent = quiz.title;
   /* Public view: never show an account name, a student number or class metadata.
      Only an explicitly approved public alias may appear; otherwise a neutral label. */
@@ -253,11 +252,11 @@ document.write('<script src="'+(new URLSearchParams(location.search).get('fixtur
       var best = teams.slice().sort(function (a, b) { return b.score - a.score; });
       app.innerHTML = chips() + '<div class="card"><div class="qtext">Final score</div>' + scoreboard() +
         '<div class="why">' + (best.length > 1 && best[0].score === best[1].score ? 'It is a tie.' : esc(best[0].name) + ' wins.') + '</div>' +
-        '<div class="acts"><a class="btn" href="/quizzes/">Back to quizzes</a><a class="btn ghost" href="?id=' + encodeURIComponent(quiz.id) + '&mode=team">Play again</a></div></div>';
+        '<div class="acts"><a class="btn" href="/preview/quizzes/">Back to quizzes</a><a class="btn ghost" href="?id=' + encodeURIComponent(quiz.id) + '&mode=team">Play again</a></div></div>';
     } else {
       app.innerHTML = chips() + '<div class="card"><div class="qtext">You scored ' + score + ' out of ' + (qs.length * 15) + '</div>' +
         '<div class="why">' + (score >= qs.length * 15 * 0.7 ? 'Strong work.' : 'Read the reasons and try again.') + '</div>' +
-        '<div class="acts"><a class="btn" href="/quizzes/">Back to quizzes</a><a class="btn ghost" href="?id=' + encodeURIComponent(quiz.id) + '&mode=solo">Play again</a></div></div>';
+        '<div class="acts"><a class="btn" href="/preview/quizzes/">Back to quizzes</a><a class="btn ghost" href="?id=' + encodeURIComponent(quiz.id) + '&mode=solo">Play again</a></div></div>';
     }
   }
 

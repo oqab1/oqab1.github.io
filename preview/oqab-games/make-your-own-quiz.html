@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta name="robots" content="noindex,nofollow">
+<head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Make your own quiz · Oqab Practice</title>
@@ -244,12 +243,12 @@ pre.prompt{background:#f3eee2;border-radius:.5rem;padding:.7rem;white-space:pre-
 </style>
 <link rel="stylesheet" href="/preview/shared/nav.css">
 <!-- oq:icons - one shared brand icon set for every section -->
-<link rel="icon" href="/assets/logo/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/logo/favicon-16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/favicon-32.png">
-<link rel="icon" type="image/png" sizes="48x48" href="/assets/logo/favicon-48.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/logo/apple-touch-icon-180.png">
-<link rel="manifest" href="/assets/logo/site.webmanifest">
+<link rel="icon" href="/preview/assets/logo/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/preview/assets/logo/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/preview/assets/logo/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/preview/assets/logo/favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/preview/assets/logo/apple-touch-icon-180.png">
+<link rel="manifest" href="/preview/assets/logo/site.webmanifest">
 <!-- /oq:icons -->
 </head>
 <body>
@@ -258,7 +257,7 @@ pre.prompt{background:#f3eee2;border-radius:.5rem;padding:.7rem;white-space:pre-
   <a class="navlink" href="index.html">Sets</a>
   <a class="navlink" href="how-to-make-a-quiz.html"><span class="lg">How to make a quiz</span><span class="sm">How to</span></a>
   <span class="sp"></span>
-  <a class="navlink" href="https://oqab1.github.io/" title="Mr. Ahmed Oqab home" class="navlink homelink">Home</a>
+  <a class="navlink" href="/preview/" title="Mr. Ahmed Oqab home" class="navlink homelink">Home</a>
 </div>
 <div id="app"></div>
 
@@ -844,7 +843,7 @@ function teacherHTML(){
   if(!unlocked()){
     return '<div class="wrap"><div class="qcard"><div class="qtop"><span>Teacher</span><span class="pill">Saved quizzes</span></div>'+
     '<p class="hint">Sign in as the teacher on the main site, then come back to this page to see every quiz saved from this site.</p>'+
-    '<div class="actions">'+(deviceTeacher()?'<button class="b-green big" data-act="unlock">Open my saved quizzes on this device</button>':'')+'<a class="b-blue big" href="https://oqab1.github.io/" target="_blank" rel="noopener">Sign in on the main site</a><button class="b-dark" data-act="edit">\u2190 Back</button></div>'+
+    '<div class="actions">'+(deviceTeacher()?'<button class="b-green big" data-act="unlock">Open my saved quizzes on this device</button>':'')+'<a class="b-blue big" href="/preview/" target="_blank" rel="noopener">Sign in on the main site</a><button class="b-dark" data-act="edit">\u2190 Back</button></div>'+
     (deviceTeacher()?'<p class="hint">This device was signed in as the teacher before, so you can open the saved list here without signing in again.</p>':'')+
     '<p class="hint" id="terr" style="color:#a63512"></p></div></div>';
   }

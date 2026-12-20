@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to make a quiz · Oqab Practice</title>
+<meta name="description" content="How to make your own quiz for Oqab Practice: the exact text format, a ready-to-copy prompt for an AI, the rules for good questions, and the steps from pasting to playing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&display=swap" rel="stylesheet">
+<style>
+:root{--scale:1;--yellow:#ffc800;--gold:#fbb040;--teal:#1a9fb7;--red:#f5513e;--blue:#1a6fbf;--pink:#ee3a72;--purple:#7c3fc4;--green:#2fb36a;--dark:#3d3d3d;--ink:#2b2b2b}
+*{box-sizing:border-box}
+html{font-size:calc(16px * var(--scale))}
+body{margin:0;font-family:"Bree Serif",Georgia,"Times New Roman",serif;color:var(--ink);background:#f6f2ea radial-gradient(circle at 20px 20px,#e7dfd0 2px,transparent 3px) 0 0/40px 40px;min-height:100vh}
+body.play,body.mode-bg{background:repeating-linear-gradient(135deg,#0b2545 0 90px,#123566 90px 180px)}body.play .topbar h2,body.play .topbar .pill{color:#fff}body.play .credit{color:#dbe7ff}body.play .credit a{color:#9fc9ff}
+button{font-family:inherit;font-size:1rem;cursor:pointer;border:0;color:#fff;border-radius:.4rem;padding:.6rem 1rem;min-height:2.75rem;line-height:1.1}
+button:disabled{opacity:.45;cursor:not-allowed}
+.ch:disabled{opacity:1}
+.ch[data-s=dim]:disabled{opacity:.82}
+input,textarea,select{font-family:inherit;font-size:1rem;color:var(--ink)}
+.nav{background:var(--dark);color:#ddd;display:flex;align-items:center;gap:.25rem;padding:0 .75rem;min-height:2.8rem;flex-wrap:wrap}
+.nav .brand{font-size:1.25rem;color:#fff;margin-right:1rem;background:none;padding:.4rem 0;min-height:0}
+.nav button{background:none;color:#ddd;padding:.5rem .6rem;min-height:2.5rem}
+.nav .sp{flex:1}
+.nav .navhome{color:#ddd;text-decoration:none;margin-left:.3rem;padding:.5rem .6rem;min-height:2.5rem;display:inline-flex;align-items:center;border-radius:.4rem;font-size:1rem}.navhome:hover,.navhome:focus-visible{color:#fff;text-decoration:underline}.navhome:focus-visible{outline:2px solid #fff;outline-offset:2px}.tool{border:1px solid #666;margin-left:.3rem;padding:.3rem .55rem;min-height:2.2rem}
+.hero{background:#0b2545;text-align:center;padding:1rem .75rem;box-shadow:0 2px 6px rgba(0,0,0,.3);background-image:radial-gradient(circle at 10px 10px,rgba(255,255,255,.18) 3px,transparent 4px);background-size:34px 34px}
+.hero h1{margin:0;font-size:1.9rem;color:#fff}
+.hero p{margin:.2rem 0 0;color:#cfe0f7}
+.hero .hero html.dark .hero .lockwrap{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:40;padding:1rem}
+.lockbox{background:#fffdf7;border-radius:1rem;padding:1.2rem;max-width:22rem;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.lockbox h2{margin:.1rem 0 .3rem;font-size:1.4rem}
+.lockbox input{width:100%;font-size:1.7rem;letter-spacing:.45rem;text-align:center;padding:.55rem;border:2px solid #ccc;border-radius:.5rem;margin-top:.5rem;color:var(--ink)}
+html.dark .lockbox{background:#262a3d;color:#eee}
+html.dark .lockbox input{background:#1b1d2a;color:#eee;border-color:#555}
+.wrap{max-width:1180px;margin:0 auto;padding:1rem .75rem 5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:1rem}
+.card{background:#fffdf7;border-radius:.5rem;box-shadow:0 2px 5px rgba(0,0,0,.25);overflow:hidden;display:flex;flex-direction:column}
+.card .hd{background:var(--teal);color:#fff;text-align:center;padding:.7rem .6rem;font-size:1.15rem;line-height:1.25}
+.card .bd{padding:.8rem;display:flex;flex-direction:column;gap:.5rem;flex:1;text-align:center}
+.meta{color:#e0961a;font-size:.9rem}
+.desc{color:#777;font-size:.9rem;flex:1}
+.btns{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}
+.btns button{flex:1 1 auto}
+.b-red{background:var(--red)}.b-blue{background:var(--blue)}.b-pink{background:var(--pink)}.b-purple{background:var(--purple)}.b-teal{background:var(--teal)}.b-green{background:var(--green)}.b-dark{background:#555}.b-gold{background:#e0961a}
+.big{font-size:1.2rem;padding:.8rem 1.4rem}
+.panel{background:#fffdf7;border-radius:.5rem;box-shadow:0 2px 5px rgba(0,0,0,.25);padding:1rem;margin-bottom:1rem}
+.panel h2{margin:.2rem 0 .6rem;font-size:1.3rem}
+.resume{background:#fff3c4;border:3px solid var(--red);display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;justify-content:space-between}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.7rem}
+.mode{background:#fffdf7;border:4px solid #e2d9c8;color:var(--ink);padding:.8rem;text-align:center;border-radius:.6rem;min-height:7rem}
+.mode b{display:block;font-size:1.2rem;margin-bottom:.3rem}
+.mode span{font-size:.85rem;color:#5d5548}
+.mode.on{border-color:var(--red);background:#fff3f0}
+.row{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
+.stepper{display:flex;align-items:center;gap:.8rem}
+.stepper button{width:3rem;height:3rem;font-size:1.5rem;background:var(--teal);padding:0}
+.stepper b{font-size:2rem;min-width:2.5rem;text-align:center}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:.5rem;margin-top:.7rem}
+.nm{display:flex;align-items:center;gap:.4rem;border:3px solid;border-radius:.5rem;padding:.2rem .5rem;background:#fffdf7}
+.nm input{border:0;outline:0;flex:1;min-width:0;padding:.4rem 0;font-size:1.05rem}
+.dot{width:.9rem;height:.9rem;border-radius:50%;flex:none}
+.sw{display:flex;align-items:center;gap:.4rem}
+select{padding:.5rem;border-radius:.4rem;border:2px solid #c9bfa9;background:#fffdf7}
+.topbar{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem;position:sticky;top:0;z-index:70;background:repeating-linear-gradient(135deg,#0b2545 0 90px,#123566 90px 180px);padding:.4rem .2rem;border-radius:.4rem}
+.credit{text-align:center;padding:1rem .75rem 7rem;font-size:.95rem;color:#4a4438}.credit a{color:#0b5cad;font-weight:700;margin:0 .3rem;white-space:nowrap}html.dark .credit{color:#ccc}html.dark .credit a{color:#8fc7ff}
+.wa-row{display:inline-flex;gap:.45rem;align-items:center;margin-left:.5rem;vertical-align:middle}.credit a.wa{display:inline-flex;align-items:center;gap:.25rem;background:#25d366;color:#fff;border-radius:1.2rem;padding:.28rem .55rem;line-height:1;text-decoration:none;margin:0}.credit a.wa .cc{font-size:.7rem;letter-spacing:.04em;font-weight:bold;line-height:1;opacity:.95}.credit a.wa svg{display:block}@media(min-width:720px){.credit{font-size:1.1rem}}
+.topbar .endbtn{margin-left:auto}
+.topbar h2{margin:0;font-size:1.25rem;flex:1;min-width:8rem;white-space:normal;overflow:visible}
+.pill{background:var(--dark);color:#fff;border-radius:2rem;padding:.25rem .8rem}
+.turn{font-size:1.2rem;margin:.2rem 0 .7rem;background:rgba(255,255,255,.85);display:inline-block;padding:.35rem .8rem;border-radius:.4rem}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.2rem,1fr));gap:.7rem}
+.tile{aspect-ratio:1.1;font-size:2.2rem;border-radius:.6rem;border:0;box-shadow:0 5px 0 rgba(0,0,0,.28);position:relative;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.tile:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
+.tile[data-s=ok]{background:#2fb36a!important;opacity:.85;box-shadow:none}
+.tile[data-s=no]{background:#aaa!important;opacity:.75;box-shadow:none}
+.tile small{position:absolute;right:.3rem;bottom:.1rem;font-size:1rem}
+.qcard{background:#fffdf7;border-radius:.7rem;box-shadow:0 3px 8px rgba(0,0,0,.3);padding:1rem}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:.5rem;color:#777;flex-wrap:wrap}
+.badge{background:var(--pink);color:#fff;border-radius:2rem;padding:.2rem .7rem;font-size:.95rem}
+.qtext{font-size:1.6rem;line-height:1.3;margin:.7rem 0 1rem;text-align:center}
+.choices{display:grid;grid-template-columns:1fr;gap:.6rem}
+body.mode-bg .panel .topbar h2,body.mode-bg .panel .topbar .pill,.panel .topbar h2,.panel .topbar .pill{color:#12283f!important;background:#e9e1d0}
+.ch{display:flex;align-items:center;gap:.7rem;text-align:left;background:#fffdf7;color:var(--ink);border:4px solid #d3c9b6;border-radius:.6rem;padding:.7rem;font-size:1.2rem;min-height:3.6rem;line-height:1.25}
+.ch i{flex:none;font-style:normal;width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:1.1rem}
+.ch[data-s=picked]{border-color:var(--blue);background:#e5f1fb}
+.ch[data-s=right]{background:#c9efd9;color:#08331f;border-color:#1c7d49;font-weight:600}
+.ch[data-s=right] i{background:#fffdf7!important;color:#1c7d49}
+.ch[data-s=wrong]{background:#fbd6cd;color:#4a0f05;border-color:#a63512;font-weight:600}
+.ch[data-s=dim]{opacity:1;background:#f3eee2;color:#5f594e;border-color:#cfc6b4}
+.timer{height:.7rem;background:#ece5d7;border-radius:1rem;overflow:hidden;margin-top:.6rem}
+.timer div{height:100%;background:var(--green);width:100%}
+.award{margin-top:.8rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.award .chip{padding:.35rem .7rem;min-height:2.2rem;border:3px solid;background:#fffdf7;color:var(--ink)}
+.award .chip.on{color:#fff}
+.actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.9rem;align-items:center}
+.teams{position:sticky;bottom:0;display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;padding:.6rem .5rem;margin:1rem -.75rem -5rem;background:rgba(61,61,61,.92)}
+.team{flex:1 1 9rem;max-width:14rem;background:#fffdf7;border-radius:.5rem;border:4px solid;padding:.3rem .5rem;display:flex;flex-direction:column;align-items:center}
+.team.turn-on{box-shadow:0 0 0 4px #fff,0 0 14px 6px rgba(255,255,255,.8);transform:translateY(-4px)}
+.team .tn{background:none;color:var(--ink);padding:0;min-height:1.6rem;font-size:1rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.team .sc{font-size:2rem;line-height:1.1}
+.team .adj{display:flex;gap:.4rem}
+.team .adj button{background:#e8e0d0;color:#333;padding:0;min-height:1.7rem;width:2.2rem;font-size:.95rem}
+.sp-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:30}
+.sp-card{background:#fffdf7;color:#222;border-radius:1.4rem;padding:2.2rem 2.6rem;text-align:center;max-width:38rem;width:92vw;box-shadow:0 10px 40px rgba(0,0,0,.5);animation:sppop .25s ease-out}
+.sp-ico{font-size:5.6rem;line-height:1}
+.sp-card h2{margin:.5rem 0 .9rem;font-size:2.3rem}.sp-card p{font-size:1.3rem;line-height:1.35;margin:.4rem 0}
+.sp-teams{display:flex;flex-direction:column;gap:.5rem;margin-top:1rem}
+.sp-t{display:flex;justify-content:space-between;align-items:center;font-size:1.4rem;min-height:3.4rem;padding:.6rem 1rem}
+@keyframes sppop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.toast{position:fixed;left:50%;top:4rem;transform:translateX(-50%);background:#222;color:#fff;padding:.7rem 1.2rem;border-radius:2rem;font-size:1.2rem;z-index:20;box-shadow:0 4px 12px rgba(0,0,0,.4);max-width:90vw;text-align:center}
+.podium{display:grid;gap:.6rem;max-width:34rem;margin:1rem auto}
+.pod{display:flex;align-items:center;gap:.7rem;background:#fffdf7;border-radius:.6rem;padding:.7rem 1rem;font-size:1.4rem;border-left:12px solid}
+.pod b{margin-left:auto}
+.pod.first{background:#fff6cf;font-size:1.7rem}
+.slide .qtext{font-size:2rem}.chal{text-align:center;padding:.6rem 0}.chal-ico{font-size:5rem;line-height:1}.chal h2{font-size:2.2rem;margin:.5rem 0}.chal p{font-size:1.2rem;color:#5d5548;margin:.2rem 0 .8rem}
+.slide .choices{grid-template-columns:1fr}
+.ed-q{border:2px solid #e2d9c8;border-radius:.5rem;padding:.6rem;margin-bottom:.8rem;background:#fbf7ef}
+.ed-q textarea,.ed-q input[type=text],.panel input[type=text],.panel textarea{width:100%;padding:.5rem;border:2px solid #ccc;border-radius:.4rem;margin:.15rem 0}
+.ed-c{display:flex;gap:.5rem;align-items:center}
+.ed-c input[type=radio]{width:1.4rem;height:1.4rem;flex:none}
+.ed-c .l{font-size:1.1rem;width:1.4rem}
+.small{font-size:.85rem;color:#777}
+.err{color:#b00020}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
+.confetti span{position:absolute;top:-2rem;font-size:1.6rem;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media(min-width:720px){.choices{grid-template-columns:1fr 1fr}.qtext{font-size:2rem}.hero h1{font-size:2.4rem}.ch{font-size:1.3rem}}
+
+.tool.on{background:#2fb36a;border-color:#2fb36a;color:#fff;font-weight:bold}.tool.off{background:#c0392b;border-color:#c0392b;color:#fff;font-weight:bold}
+html.dark body{background:#1b1d2a radial-gradient(circle at 20px 20px,#242738 2px,transparent 3px) 0 0/40px 40px;color:#eee}
+html.dark body.play,html.dark body.mode-bg{background:repeating-linear-gradient(135deg,#2a2d44 0 90px,#303454 90px 180px)}
+html.dark .card,html.dark .panel,html.dark .qcard,html.dark .mode,html.dark .nm,html.dark .team,html.dark .pod,html.dark .ch,html.dark select,html.dark input,html.dark textarea,html.dark .award .chip{background:#262a3d;color:#eee}
+html.dark .mode.on{background:#3a2a2e}.html.dark .pod.first,html.dark .pod.first{background:#4a4220}
+html.dark .resume{background:#3a3520}html.dark .desc,html.dark .meta{color:#bbb}
+html.dark .team .tn,html.dark .team{color:#eee}html.dark .team .adj button{background:#444;color:#eee}
+html.dark .ch{border-color:#555}html.dark .hero{background-color:#071a33}html.dark .hero h1,html.dark .hero p{color:#fff}
+html.dark select,html.dark input,html.dark textarea{border-color:#555}
+html.dark .turn{background:#262a3d;color:#eee}html.dark pre{background:#1b1d2a!important;color:#eee}
+html.dark .sp-card{background:#1e1e28;color:#eee}
+html.dark .toast{background:#eee;color:#222}
+@media(max-width:719px){.teams{position:static;margin:1rem 0 1rem;padding:.4rem;gap:.35rem;border-radius:.5rem}
+.team{flex:1 1 4.6rem;max-width:none;border-width:3px;padding:.15rem .25rem}.team .sc{font-size:1.4rem}.team .tn{font-size:.8rem;min-height:1.2rem}.team .adj button{min-height:1.6rem;width:1.9rem}.team.turn-on{transform:none}}
+@media(min-width:720px){
+html{font-size:calc(var(--scale) * clamp(16px, min(1.35vw, 2.4vh), 44px))}
+.wrap{max-width:none;padding:.8rem 2rem 6rem}
+.board{grid-template-columns:repeat(5,1fr);gap:.9rem}
+.tile{aspect-ratio:auto;height:calc((100vh - 24.5rem)/var(--rows,4) - .9rem);min-height:4.5rem;font-size:3.4rem}
+.tile small{font-size:1.4rem}
+.turn{font-size:1.7rem}
+.qcard{padding:.8rem 1.6rem}
+.qtext{font-size:2.5rem;margin:.4rem 0 .8rem}
+.choices{gap:.7rem}
+.ch{font-size:1.9rem;min-height:4.4rem;padding:.5rem 1.1rem;border-radius:.8rem}
+.ch i{width:3rem;height:3rem;font-size:1.7rem}
+.award{margin-top:.5rem}.actions{margin-top:.5rem}
+.qtop{font-size:1.3rem}.wrap{padding-top:.5rem}
+.actions button,.award .chip{font-size:1.5rem;min-height:3.4rem}
+.award span{font-size:1.5rem}
+.topbar h2{font-size:1.8rem}.topbar button{font-size:1.3rem}
+.teams{padding:.5rem .8rem}
+.team{max-width:none;border-width:5px;padding:.4rem .8rem}
+.team .tn{font-size:1.4rem;min-height:1.7rem}.team .sc{font-size:2.8rem}
+.team .adj button{min-height:1.9rem;width:2.8rem;font-size:1.1rem}
+.nav .brand{font-size:1.5rem}.nav button{font-size:1.2rem}.nav .tool{font-size:1.2rem;min-height:2.6rem}
+.hero h1{font-size:3.2rem}.hero p{font-size:1.3rem}
+.grid{grid-template-columns:repeat(auto-fill,minmax(22rem,1fr));gap:1.4rem}
+.card .hd{font-size:1.5rem}.desc{font-size:1.1rem}.btns button{font-size:1.2rem}
+.pod{font-size:2rem}.pod.first{font-size:2.6rem}.podium{max-width:60rem}
+.slide .qtext{font-size:3rem}
+.timer{height:1rem}
+}
+
+/* compact nav (added v1.1): keeps the top bar on one row on a phone */
+#nav-more-panel{position:fixed;right:.5rem;z-index:60;background:#fffdf7;border:1px solid #ded3bf;border-radius:.6rem;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:.45rem;display:flex;flex-direction:column;gap:.4rem;min-width:11.5rem}
+#nav-more-panel[hidden]{display:none}
+#nav-more-panel .tool{display:block;width:100%;text-align:left;background:#f4efe4;color:#2b2b2b;border:1px solid #ded3bf;border-radius:.4rem;min-height:2.7rem;font-size:1rem;padding:.5rem .7rem;margin:0}
+html.dark #nav-more-panel{background:#262a3d;border-color:#3a4157}
+html.dark #nav-more-panel .tool{background:#1b1d2a;color:#eee;border-color:#3a4157}
+.nav.compact{gap:.15rem}
+@media(max-width:430px){.nav .brand{font-size:1.05rem;margin-right:.2rem}.nav button{padding:.5rem .45rem}.nav .navhome{margin-left:0;padding:.5rem .45rem}}
+
+ /* v1.4: readable headings on the dark patterned background (Review/Board) */
+ body.mode-bg .topbar h2,body.mode-bg .topbar .pill{color:#fff}
+ body.mode-bg .credit{color:#dbe7ff}
+ body.mode-bg .credit a{color:#9fc9ff}
+.visits{display:inline-block;margin-top:.55rem;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#cfe0f7;border-radius:2rem;padding:.25rem .85rem;font-size:.95rem}
+.visits b{color:#fff;font-weight:normal}
+.visits{color:#cfe0f7}
+ .qwhy.wrong{background:#fff3ee;border-left-color:#c2410c}
+.qwhy{margin-top:.7rem;background:#eef6ff;border-left:6px solid var(--blue);border-radius:.5rem;padding:.6rem .8rem;font-size:1.05rem;line-height:1.35;color:#10233d;text-align:left}
+ .slide .qwhy{font-size:1.6rem}
+ /* v1.4: keep the toast away from the heading */
+ .toast{top:auto;bottom:1.1rem}
+@media(max-width:560px){.topbar{flex-wrap:nowrap;gap:.3rem;padding:.35rem .2rem;margin-bottom:.4rem}.topbar h2{font-size:.9rem;line-height:1.15;white-space:normal;overflow-wrap:anywhere;text-align:left;min-width:0;flex:1 1 auto}.topbar .pill{font-size:.85rem;flex:0 0 auto}.topbar button{font-size:.9rem;padding:.35rem .5rem;flex:0 0 auto}.topbar .endbtn{margin-left:0}}
+.sp-hint{color:#a63512;font-weight:700;margin:0 0 .5rem}
+.sp-earn{font-size:1.7rem;font-weight:800;text-align:center;color:#0b2545;background:#ffe9a8;border-radius:.7rem;padding:.8rem 1rem;margin:0 0 .9rem;line-height:1.2}
+html.dark .sp-earn{background:#4a3c12;color:#ffe9a8}
+
+</style>
+<style id="oq-photo-css">
+
+.oq-avatar{border-radius:50%;object-fit:cover;display:inline-block;vertical-align:middle;border:2px solid rgba(255,255,255,.55);background:#fff}
+.brand .nav-av{width:26px;height:26px;margin-right:.45rem;vertical-align:-7px}
+.hero .hero-av{width:64px;height:64px;display:block;margin:0 auto .5rem;border-color:rgba(255,255,255,.65);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.credit .foot-av{width:26px;height:26px;margin-right:.45rem;vertical-align:-7px;border-color:#d3c9b6}
+@media(max-width:520px){.hero .hero-av{width:52px;height:52px}}
+</style>
+<style id="ht-css">
+.nav .sm{display:none}
+.nav a.navlink{color:#ddd;text-decoration:none;padding:.5rem .6rem;border-radius:.4rem;min-height:2.5rem;display:inline-flex;align-items:center;font-size:1rem}
+.nav a.navlink:hover,.nav a.navlink:focus-visible{color:#fff;text-decoration:underline}
+.nav a.brand{display:inline-flex;align-items:center;text-decoration:none;font-size:1.25rem;color:#fff;padding:.4rem 0;margin-right:1rem}
+.step{background:#fffdf7;border-radius:.7rem;box-shadow:0 3px 8px rgba(0,0,0,.18);padding:1rem 1.1rem;margin-bottom:1rem}
+.step h2{margin:.1rem 0 .5rem;font-size:1.35rem}
+.step p{margin:.45rem 0;line-height:1.55}
+.step .num{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:#1a6fbf;color:#fff;font-size:1.1rem;margin-right:.5rem;vertical-align:-.25rem}
+pre{background:#f3eee2;border-radius:.5rem;padding:.75rem;overflow:auto;font-size:.95rem;line-height:1.5;margin:.55rem 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;white-space:pre-wrap}
+.rules{margin:.3rem 0 .3rem 1.2rem;padding:0;line-height:1.6}
+.rules li{margin:.3rem 0}
+.hint{color:#5d5548}
+.badline{color:#a63512}
+.goodline{color:#1c7d49}
+.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.6rem;align-items:center}
+.btn{display:inline-block;background:#1a6fbf;color:#fff;text-decoration:none;border-radius:.5rem;padding:.6rem 1.1rem;border:0;font-family:inherit;font-size:1rem;cursor:pointer}
+.btn.alt{background:#555}
+.btn.go{background:#2fb36a;font-size:1.1rem;padding:.7rem 1.3rem}
+.more{margin:.2rem 0 0;color:#5d5548}
+@media(max-width:560px){.nav .sm{display:inline}.nav .lg{display:none}.nav{padding:0 .45rem;gap:.1rem}.nav a.brand{font-size:1.05rem;margin-right:.3rem}.nav a.navlink{font-size:.92rem;padding:.45rem .4rem}.topbar h2{order:9;flex:1 1 100%;font-size:1.05rem;margin:.1rem 0}}
+@media(max-width:430px){.nav a.homelink{display:none}}
+</style>
+<link rel="stylesheet" href="/preview/shared/nav.css">
+<!-- oq:icons - one shared brand icon set for every section -->
+<link rel="icon" href="/preview/assets/logo/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/preview/assets/logo/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/preview/assets/logo/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/preview/assets/logo/favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/preview/assets/logo/apple-touch-icon-180.png">
+<link rel="manifest" href="/preview/assets/logo/site.webmanifest">
+<!-- /oq:icons -->
+</head>
+<body>
+<div class="nav">
+  <a class="brand" href="index.html">Oqab Practice</a>
+  <a class="navlink" href="index.html">Sets</a>
+  <a class="navlink" href="make-your-own-quiz.html"><span class="lg">Make your own quiz</span><span class="sm">Make a quiz</span></a>
+  <span class="sp"></span>
+  <a class="navlink" href="/preview/" title="Mr. Ahmed Oqab home" class="navlink homelink">Home</a>
+</div>
+<div class="hero"><img class="oq-avatar hero-av" src="photo-192.webp" srcset="photo-96.webp 96w, photo-192.webp 192w" sizes="64px" width="64" height="64" alt="Mr. Ahmed Oqab" decoding="async"><h1>How to make a quiz</h1><p>Everything you need: the format, a prompt for an AI, the rules, and the steps.</p></div>
+<div class="wrap">
+<div class="step">
+  <h2><span class="num">1</span>What you are making</h2>
+  <p>A quiz is a list of questions. Each question has four answers (A, B, C, D), one of them is right, and each question has one short reason. You write the quiz as plain text, paste it into the quiz maker, and play it on the site. You can then add it to Practice Sets on your device, save it to Student Quizzes, or send the link to a friend.</p>
+</div>
+
+<div class="step">
+  <h2><span class="num">2</span>The format: seven lines for every question</h2>
+  <p>Write the question after <b>Q:</b>, the four answers after <b>A) B) C) D)</b>, the right letter after <b>ANSWER:</b>, and the reason after <b>WHY:</b>. Put one empty line between questions.</p>
+<pre>Q: What is the past simple of "go"?
+A) goed
+B) went
+C) gone
+D) going
+ANSWER: B
+WHY: "Went" is the past simple form of "go".</pre>
+  <p class="hint">That is one question. Ten questions look like ten copies of this, with an empty line between them. Do not add numbers like 1. or 2., and do not write "Question 1:". Start every question with <b>Q:</b>.</p>
+</div>
+
+<div class="step">
+  <h2><span class="num">3</span>The rules that matter</h2>
+  <ul class="rules">
+    <li><b>Four options only.</b> A, B, C and D. Never three, never five.</li>
+    <li><b>One right answer.</b> The other three must be clearly wrong. If two answers could be right, the question is broken.</li>
+    <li><b>The right answer is never the longest option.</b> This is the biggest rule. If the right answer is the longest, students pick it without reading. Keep all four about the same length.</li>
+    <li><b>Plain sentences.</b> Short and easy to read, like the ones in your book.</li>
+    <li><b>An explanation for every question.</b> One sentence that says why the right answer is right.</li>
+    <li><b>Mix the letters.</b> Do not put the right answer on B every time.</li>
+  </ul>
+</div>
+
+<div class="step">
+  <h2><span class="num">4</span>Ask an AI for the questions</h2>
+  <p>You can write the questions yourself, or ask an AI (ChatGPT, Gemini, Claude, anything) to do the first draft. Copy the text below, paste it into the AI, and put your lesson notes at the end where it says <b>[paste your notes here]</b>.</p>
+<pre id="prompt">You are helping me make a school quiz.
+
+Use my notes below. Write 10 quiz questions.
+
+Rules:
+1. Every question has exactly four options: A), B), C) and D).
+2. Exactly one option is correct, and the other three are clearly wrong.
+3. The correct answer must never be the longest option. Keep all four options about the same length.
+4. Do not put the correct answer on the same letter every time. Use A, B, C and D.
+5. Use short, plain sentences that a 12-year-old can read.
+6. Add one short explanation for every question: one sentence, 15 words or fewer.
+
+Write the quiz in exactly this format, with one empty line between questions. Do not add numbers, titles, or anything else:
+
+Q: question text
+A) option
+B) option
+C) option
+D) option
+ANSWER: B
+WHY: one short explanation
+
+My notes:
+[paste your notes here]</pre>
+  <div class="actions"><button class="btn" id="copybtn" type="button">Copy the prompt</button><span class="hint" id="copied"></span></div>
+</div>
+
+<div class="step">
+  <h2><span class="num">5</span>Check what the AI wrote</h2>
+  <p>AI makes mistakes. Read the questions before you paste them. Look for these three things:</p>
+  <ul class="rules">
+    <li>Does every question start with <b>Q:</b> and every answer with <b>A)</b>, <b>B)</b>, <b>C)</b>, <b>D)</b>?</li>
+    <li>Is the right answer shorter than, or the same length as, the other three?</li>
+    <li>Does every question have an <b>ANSWER:</b> line and a <b>WHY:</b> line?</li>
+  </ul>
+  <p>If the format is wrong, tell the AI: <i>"Use exactly the format I gave you: Q:, A), B), C), D), ANSWER:, WHY:. No numbers."</i> Then copy it again.</p>
+</div>
+
+<div class="step">
+  <h2><span class="num">6</span>Paste it and play</h2>
+  <ol class="rules">
+    <li>Open <b>Make your own quiz</b>.</li>
+    <li>Type a title. Your name shows on your own screen while you play, not on the quiz you send.</li>
+    <li>Paste the whole quiz into the big box.</li>
+    <li>Read the list under the box. Every problem is written with its line number, like <span class="badline">Line 12: this question has no WHY: line</span>. Fix the line in the box and the message goes away.</li>
+    <li>When it says <span class="goodline">10 questions ready</span>, press <b>Play my quiz</b>.</li>
+    <li>When you finish, the quiz is saved in Practice Sets on your device, and you can copy a link for a friend.</li>
+  </ol>
+  <div class="actions"><a class="btn go" href="make-your-own-quiz.html">Open Make your own quiz &rarr;</a></div>
+</div>
+
+<div class="step">
+  <h2><span class="num">7</span>What the checker will tell you</h2>
+  <p>The checker reads every line and tells you the line number and the problem. These are the usual ones:</p>
+  <ul class="rules">
+    <li><b>This question needs four options. Missing: C).</b> You forgot an answer.</li>
+    <li><b>ANSWER: E is not A, B, C or D.</b> The answer letter must be one of the four options.</li>
+    <li><b>This question has no WHY: line.</b> Add the reason.</li>
+    <li><b>This question is the same as the one on line 4.</b> You pasted the same question twice.</li>
+    <li><b>I do not know this line.</b> The line does not start with Q:, A) B) C) D), ANSWER: or WHY:.</li>
+  </ul>
+  <p class="hint">It also warns you when the right answer is the longest option. The quiz still plays, but fix it if you can.</p>
+</div>
+
+<div class="step">
+  <h2><span class="num">8</span>Send it to a friend</h2>
+  <p>On the last screen press <b>Copy a link for a friend</b>. Send that link on WhatsApp. When your friend opens it, they get your quiz; your name is not in the link, and the page says &quot;Made by a student&quot;. The link is long because the whole quiz is inside it, so send it as one message and do not cut it.</p>
+</div>
+
+<p class="hint">Sending a quiz to Student Quizzes needs the student code and PIN that Mr. Ahmed gives you. Without them the quiz stays on your device.</p>
+<p class="more">Made a good quiz? Save it in Student Quizzes. Mr. Ahmed checks every quiz before it appears.</p>
+</div>
+
+<script>
+(function(){
+  var b=document.getElementById('copybtn'),p=document.getElementById('prompt'),c=document.getElementById('copied');
+  if(!b||!p)return;
+  b.addEventListener('click',function(){
+    var t=p.textContent;
+    function done(){c.textContent='Copied. Now paste it into the AI.'}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){sel()})}
+    else sel();
+    function sel(){
+      var r=document.createRange();r.selectNodeContents(p);var s=window.getSelection();s.removeAllRanges();s.addRange(r);
+      try{document.execCommand('copy');done()}catch(e){c.textContent='Select the text and copy it.'}
+    }
+  });
+})();
+</script>
+
+<div data-oqfooter></div>
+<script src="/preview/shared/footer.js"></script>
+<script src="/preview/shared/nav.js"></script>
+</body>
+</html>
