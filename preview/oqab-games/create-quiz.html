@@ -302,14 +302,34 @@ D. Run</pre>
       saveBtn.disabled = true;
       st.setAttribute('data-testid','publish-state');
       st.textContent = 'Saving...';
+      /* "Saving..." must always resolve: one dropped promise is otherwise a
+         status that never changes and looks like a hang. */
+      var settled = false;
+      var guard = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        saveBtn.disabled = false;
+        st.setAttribute('data-testid','publish-refusal');
+        st.innerHTML = '<b>Still saving.</b> The account has not answered yet. Your quiz is safe on this device; try again in a moment.';
+      }, 20000);
       var vis = game.visibility === 'public' ? 'public' : 'private';
       OQZ.publish({ title: game.title, subject: game.subject, grade: game.grade, level: game.level,
         count: game.qs.length,
         questions: game.qs.map(function (q) { return { q: q.q, opts: q.c, ans: q.a, why: q.w || '' }; }) }, vis)
         .then(function (id) {
+          settled = true; clearTimeout(guard);
           st.innerHTML = 'Saved to your account. <a href="/preview/quizzes/play/?id=' + encodeURIComponent(id) + '">Open it from your account</a>';
           $('where').textContent = 'This quiz is in your account now, and the link above still works.';
         }, function (e) {
+          settled = true; clearTimeout(guard);
+          /* No connection: say what actually happened, in the page's own voice,
+             and what happens next. Silence here reads as a lost quiz. */
+          if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+            st.setAttribute('data-testid','publish-offline');
+            st.innerHTML = '<b>Saved on this device, not yet in your account.</b> The connection is down. Your quiz is a draft here; press Save to my account again when you are back online and it will go up.';
+            saveBtn.disabled = false;
+            return;
+          }
           /* A refusal must say why and must stay on screen: a publish that fails
              silently reads as a publish that worked, and a student would walk
              away believing their quiz was saved. */

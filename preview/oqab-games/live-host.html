@@ -58,6 +58,7 @@ td.num,th.num{text-align:right}
 <script src="/preview/shared/footer.js?v=v1.16"></script>
 <script src="/preview/shared/nav.js?v=v1.16"></script>
 <script src="/preview/shared/firebase-config.js?v=v1.16"></script>
+<script src="/preview/shared/live-room.js?v=v1.16"></script>
 <script src="/preview/shared/teacher.js?v=v1.16"></script>
 
 <script>
@@ -292,6 +293,9 @@ td.num,th.num{text-align:right}
     });
   }
   function startRoom(quiz){
+      state.pendingQuiz=quiz||state.pendingQuiz;
+      quiz=state.pendingQuiz;
+      if(!quiz)return;
       var code=code6();
       state.code=code;
       try{localStorage.setItem('oqlive.host',code)}catch(e){}
@@ -299,12 +303,32 @@ td.num,th.num{text-align:right}
       state.rev=0;
       var meta={createdAt:Date.now(),hostUid:oqAuth.uid(),title:quiz.title,quizId:quiz.id||null,total:quiz.qs.length,phase:'lobby',qIndex:-1,questionId:'lobby-'+Math.random().toString(36).slice(2,8),openedAt:Date.now(),schema:(window.OQLiveRoom?OQLiveRoom.SCHEMA:1),points:state.points,limit:state.limit,runId:state.runId,revision:0,rulesVersion:state.rulesVersion||null};
       state.relay=makeRelay(code,onRoom);
-      save(LR.path.meta,meta,function(){app.innerHTML='<div class="panel"><h1>Host a live quiz</h1><p class="err">The room could not be created on the server, so it would not have been real. Nothing was started.</p></div>';return false});
+      save(LR.path.meta,meta,function(){
+        /* A failed create must say so and offer the way forward: a plain message
+           with a retry, never a screen that just sits there. */
+        app.innerHTML='<div class="panel"><h1>Host a live quiz</h1>'+
+          '<p class="err">The room could not be created on the server, so it would not have been real. Nothing was started.</p>'+
+          '<div style="margin-top:.8rem"><button class="go" id="createretry">Try again</button> '+
+          '<button class="warn" id="createback">Back to the quizzes</button></div></div>';
+        var r=document.getElementById('createretry');
+        if(r)r.onclick=function(){state.relay=null;state.room={};state.rev=0;startRoom(state.pendingQuiz);};
+        var b=document.getElementById('createback');
+        if(b)b.onclick=function(){location.href='live-host.html';};
+        return false;
+      });
       screenLobby();
   }
   /* Every room write goes through here: the page only moves on when the
      server has actually taken the write. */
   function save(path,value,onFail){
+    /* meta goes through the layer's stamp: it owns the revision, the page reads
+       it back. One writer of that number, so a stale write cannot slip through
+       with a revision the room never issued. */
+    if(LR&&LR.path&&path===LR.path.meta&&value){
+      var prev=state.room&&getPath(state.room,'public/meta');
+      value=LR.stamp(prev,value);
+      state.rev=value.revision;
+    }
     var pr=state.relay.put(path,value);
     if(!pr||!pr.then)return true;
     pr.then(function(res){
