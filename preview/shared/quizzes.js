@@ -337,6 +337,14 @@
       if (!me) return { adopted: 0, skipped: 0, reason: 'signed out' };
       var lib = deviceLibrary();
       if (!lib.length) return { adopted: 0, skipped: 0, reason: 'no quizzes on this device' };
+      /* Adoption is the sign-in promise - the quizzes you made before signing in
+         are in your account now - so it runs ONCE per account on this browser.
+         After that, a draft goes to the account only when its own Save to my
+         account is pressed. Without this, opening My Quizzes swept every draft
+         into the account and one Save looked like it saved everything. */
+      var MARK = 'oqab.adopted.' + me.uid;
+      try { if (localStorage.getItem(MARK) === '1') return { adopted: 0, skipped: 0, reason: 'already adopted once on this browser' }; } catch (e) {}
+      try { localStorage.setItem(MARK, '1'); } catch (e) {}
       try { if (!localStorage.getItem(DEVICE_BACKUP)) localStorage.setItem(DEVICE_BACKUP, JSON.stringify(lib)); } catch (e) {}
       return load().then(function () { return refresh(); }).then(function () {
         /* The owned list is what says whether this draft is already in the

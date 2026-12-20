@@ -3,6 +3,7 @@
    clear() removes only this preview's keys. */
 (function (w) {
   var P = 'oqprev.';
+  var LEGACY = ["oqg."];
   /* One-time forward copy from the keys the main site wrote before this build
      existed. The main site saves to 'oqg.games.v1'; this build reads
      'oqprev.oqg.games.v1', so without the copy an existing library would look
@@ -16,7 +17,9 @@
       var legacy = [], i, k;
       for (i = 0; i < real.length; i++) {
         k = real.key(i);
-        if (k && k.indexOf('oqg.') === 0) legacy.push(k);
+        for (var L = 0; L < LEGACY.length; L++) {
+          if (k && k.indexOf(LEGACY[L]) === 0 && k.indexOf(P) !== 0) { legacy.push(k); break; }
+        }
       }
       for (i = 0; i < legacy.length; i++) {
         var old = real.getItem(legacy[i]);
