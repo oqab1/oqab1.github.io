@@ -355,6 +355,11 @@
           if (g.madeHere !== true) { out.skipped++; return step(i + 1); }
           if (g.adoptedBy && g.adoptedBy !== me.uid) { out.skipped++; return step(i + 1); }
           if (g.adoptedBy === me.uid) { out.skipped++; return step(i + 1); }
+          /* A second tab, or a reload while the first adoption is still in the
+             air, must not publish the same draft twice. The claim is written
+             before the publish and released if the publish fails. */
+          if (g.adopting === me.uid && (Date.now() - (g.adoptingAt || 0)) < 300000) { out.skipped++; return step(i + 1); }
+          g.adopting = me.uid; g.adoptingAt = Date.now(); saveDeviceLibrary(lib);
           if ((g.id && known['id:' + g.id]) || known[contentKey(g)]) {
             g.adoptedBy = me.uid; saveDeviceLibrary(lib); out.skipped++; return step(i + 1);
           }
@@ -366,13 +371,14 @@
                        ans: (q.a != null ? q.a : (q.ans != null ? q.ans : 0)), why: q.w || q.why || '' };
             })
           }, 'private').then(function (acctId) {
-            g.adoptedBy = me.uid; g.adoptedId = acctId; saveDeviceLibrary(lib);
+            g.adoptedBy = me.uid; g.adoptedId = acctId; delete g.adopting; delete g.adoptingAt; saveDeviceLibrary(lib);
             if (acctId) known['id:' + acctId] = 1;
             known[contentKey(g)] = 1;
             out.adopted++; return step(i + 1);
           }, function (e) {
             /* all or nothing per quiz: nothing was stamped, and the rest are left
                alone so the next attempt starts from the same place */
+            delete g.adopting; delete g.adoptingAt; saveDeviceLibrary(lib);
             out.failed++; out.stopped = (e && (e.code || e.message)) || 'the account refused it';
             return out;
           });
