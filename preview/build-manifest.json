@@ -237,7 +237,7 @@
   "oqab-games/live-host.html": "f581dc25a10d221cce3f1bd3bb777294bb60f76f31e1ed3e8cf21f1cb9122cdf",
   "oqab-games/live-play.html": "4635eddf5b44b2d4808d599082188f1534a3b0f391f564dfb0673ec0ad6859e0",
   "oqab-games/make-your-own-quiz.html": "64fe0f773a904f2c18fac11c4299b7a84a62572a2fcac166c8507623c3ff4dfd",
-  "oqab-games/my-quizzes.html": "b558ab81a05602cf18e30e285c7957058c950441eb320eabc3593a6a41cb7a67",
+  "oqab-games/my-quizzes.html": "d509c4e14acb3be5d7ed301772d9e4add72331a7525a00982446b948c8c77fa2",
   "oqab-games/photo-192.webp": "6f04de2603666666d0b5423b9468294116360a22fc8753f3eea66f54936a4bbd",
   "oqab-games/photo-96.webp": "24357d5f51e57a077fad050d862445c116835cbbe8ac6bf1ea485e3a19ce8ba1",
   "oqab-games/practice-engine-v2.html": "d93c2ece0e8c2f877adf71af030ed1c49f4b00cf192cfac8d74cac38b5fc1962",
@@ -269,7 +269,7 @@
   "shared/nav.css": "4763c3c962782cf7a640f20467fc1503c305c631a484af7a8a9ddf42ac57a2c7",
   "shared/nav.js": "715ccf666df2e483d55736024c5d8de76afb974d7c5eac4eed68a67dde5dab2c",
   "shared/palette.css": "b4fa6f8ab57f1b803e2bc80eda837daf06612974ec91544ef78ff68f0b96b6b1",
-  "shared/quizzes.js": "a2dac22339c326198a326462952867fdc9fcab62b7863527c850f7f402311d46",
+  "shared/quizzes.js": "623aaddbd5e3b310a258ea4c5095478da7e96c69793aa58c64071017c93c0651",
   "shared/teacher.js": "58727a5fdb724b578f753f791b03c63f2a8f74c291a8997268a47c579cd23132",
   "shared/uqe-fixture.js": "673ba4fdf03967bbf47f8c8f3c326a5e47fb7ce97a3d147afc1bc63565801bae",
   "shared/uqe.js": "71fcf2dfcda1fd6f966885d23f2fe12354ea866258d6628888d156d274e4ca4d",
@@ -413,7 +413,7 @@
   "suggestions/index.html": "67f305550880547265da6ab5b8b22bd2f8e7a0374df21e3ee4fbbc85665da6b5",
   "teacher/index.html": "f25373d3927a06569504465b35076d9503a517aa3ade962b37a2def177cea912"
  },
- "generatedAt": "2026-12-20T12:47:28+03:00",
+ "generatedAt": "2026-12-20T13:01:57+03:00",
  "self": "build-manifest.json",
  "unserved": {
   ".github/workflows/seo.yml": "73cc1e9180130ae9b9c5e74aa9be6f6220f1d752c28c54352f6d3a0b64bd485a",
