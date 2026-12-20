@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-<head><script src="/preview/shared/env-scope.js?v=v1.19"></script>
+<head><script src="/preview/shared/env-scope.js?v=v1.20"></script>
 <meta charset="utf-8">
 <link rel="icon" href="../assets/logo/1-icon-512.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.19">
+<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.20">
 <style>
 :root{--navy:#0b2545;--navy2:#123566;--green:#1f6b4f;--red:#a63512;--ink:#12233b;--cream:#fbf7ee}
 *{box-sizing:border-box}
@@ -44,11 +44,11 @@ button:disabled{opacity:.5}
 <body>
 <div class="nav" id="nav"></div>
 <div id="app"></div>
-<script src="/preview/shared/footer.js?v=v1.19"></script>
-<script src="/preview/shared/nav.js?v=v1.19"></script>
-<script src="/preview/shared/firebase-config.js?v=v1.19"></script>
-<script src="/preview/shared/live-contract.js?v=v1.19"></script>
-<script src="/preview/shared/live-room.js?v=v1.19"></script>
+<script src="/preview/shared/footer.js?v=v1.20"></script>
+<script src="/preview/shared/nav.js?v=v1.20"></script>
+<script src="/preview/shared/firebase-config.js?v=v1.20"></script>
+<script src="/preview/shared/live-contract.js?v=v1.20"></script>
+<script src="/preview/shared/live-room.js?v=v1.20"></script>
 
 <script>
 /* Live quiz - player page.
@@ -213,6 +213,8 @@ button:disabled{opacity:.5}
       if(rec.ctl)opts.signal=rec.ctl.signal;
       fetch(url,opts).then(function(res){
         if(!res.ok){
+          /* 401/403 is an authorisation answer, not a hiccup: retrying it is how
+             a page hangs in front of a class. Say it once and stop. */
           if(res.status===401||res.status===403){
             /* Only the root subscription speaks for the whole room. A single
                path can be refused because the question moved on, which is not a
@@ -223,7 +225,8 @@ button:disabled{opacity:.5}
               ended();
               return;
             }
-            if(!rec.stop)setTimeout(function(){stream(sub)},2000);return;
+            if(!rec.stop){screenRefused();}
+            return;
           }
           if(!rec.stop)setTimeout(function(){stream(sub)},2000);return;
         }
@@ -296,12 +299,31 @@ button:disabled{opacity:.5}
          root, which the rules refuse for a player, and assign the refusal to the
          room - wiping the screen back to "You are in". A refused read now leaves
          what is already on screen exactly as it is. */
+      /* One explicit read of exactly the paths this page may read - the same
+         four the streams carry. It used to read the room root and then public,
+         and both are refused for a player, so the fallback could never succeed:
+         it cost a round trip on every join and left the first paint waiting for
+         a stream on a slow phone. Never ask for something the rules will refuse. */
       snapshot:function(){
-        return fetch(base+'/public.json'+auth()).then(function(r){
-          if(!r.ok)return Promise.reject(new Error('HTTP '+r.status));
-          return r.json();
-        }).then(function(d){
-          if(d&&typeof d==='object'&&!d.error){state.public=d;onRoom(state);}
+        var want=['public/meta','public/board','public/players/'+pid];
+        if(curQid){want.push('public/reveal/'+curQid);want.push('answers/'+curQid+'/'+pid);}
+        var one=function(pth){
+          return fetch(base+'/'+pth+'.json'+auth()).then(function(r){
+            if(!r.ok){
+              var e=new Error('HTTP '+r.status);e.status=r.status;e.code=(r.status===401||r.status===403)?'refused':'http';e.path=pth;
+              return {path:pth,error:e};
+            }
+            return r.json().then(function(v){return {path:pth,value:v}});
+          },function(e){return {path:pth,error:e}});
+        };
+        return Promise.all(want.map(one)).then(function(rs){
+          var refused=null;
+          rs.forEach(function(r){
+            if(r.error){ if(r.error.code==='refused'&&!refused)refused=r.error; return; }
+            setPath(state,r.path,r.value);
+          });
+          if(refused)return Promise.reject(refused);
+          onRoom(state);
           return state;
         });
       },
@@ -489,7 +511,10 @@ button:disabled{opacity:.5}
     var pr=relay.patch?relay.patch(LR.path.player(pid),rec):relay.put(LR.path.player(pid),rec);
     if(pr&&pr.then){
       pr.then(function(res){
-        if(res&&res.ok===false){screenJoinFailed('The room did not accept the join. Try again.');return}
+        if(res&&res.ok===false){
+          if(isRefusal(res)){screenRefused();return}
+          screenJoinFailed('The room did not accept the join. Try again.');return;
+        }
         /* A reload lands here with the room snapshot already in hand, or a
            moment before it. Draw from an explicit read of the room the moment
            the rejoin is acknowledged, and keep drawing on every later snapshot:
@@ -505,7 +530,12 @@ button:disabled{opacity:.5}
         if(relay&&relay.snapshot){
           relay.snapshot().then(function(){render()},function(){render()});
         }else{render()}
-      }).catch(function(){screenJoinFailed('The room could not be reached. Check the connection and try again.')});
+      }).catch(function(e){
+        /* A refused join is not a network failure, and must not be described as
+           one: the student cannot fix a refusal by checking their wifi. */
+        if(isRefusal(e)){screenRefused();return}
+        screenJoinFailed('The room could not be reached. Check the connection and try again.');
+      });
     }else{joined=true;render()}
   }
   function showAnswerFailed(){
@@ -518,6 +548,28 @@ button:disabled{opacity:.5}
   function screenJoining(){
     app.innerHTML='<div class="panel wait"><div class="big">Joining ...</div>'+
       '<p class="small">Room <b>'+esc(code)+'</b></p></div>';
+  }
+  /* A refusal and a dead connection are different events and must not share a
+     sentence. A refusal will not fix itself by waiting, so this screen does not
+     ask anyone to check their connection and does not retry behind their back. */
+  function isRefusal(x){
+    if(!x)return false;
+    if(x.status===401||x.status===403)return true;
+    return x.code==='refused';
+  }
+  function screenRefused(){
+    if(refusedShown)return;
+    refusedShown=true;
+    try{clearInterval(tick)}catch(e){}
+    app.innerHTML='<div class="panel wait"><div class="big">This room is closed to this device</div>'+
+      '<p>The room is there, but this page is not allowed to read it any more. That happens when a room is closed, or when the page was opened before the site was updated.</p>'+
+      '<p><b>Reload the page.</b> If it still says this, ask your teacher for a new room code.</p>'+
+      '<button class="go" id="reload">Reload the page</button> '+
+      '<button class="ghost" id="another">Join another quiz</button></div>';
+    var r=document.getElementById('reload');
+    if(r)r.onclick=function(){location.reload()};
+    var a=document.getElementById('another');
+    if(a)a.onclick=function(){try{localStorage.removeItem(LS_CODE)}catch(e){}location.href='live-play.html'};
   }
   function screenJoinFailed(msg){
     app.innerHTML='<div class="panel wait"><div class="big">Not in yet</div>'+
@@ -588,7 +640,7 @@ var have=getPath(room||{},'answers/'+m.questionId+'/'+pid);if(have){render();ret
     waitTimer=setTimeout(function(){
       waitTimer=null; waitTries++;
       if(relay&&relay.snapshot){
-        relay.snapshot().then(function(){render()},function(){waitForRoom()});
+        relay.snapshot().then(function(){render()},function(e){if(isRefusal(e)){screenRefused();return}waitForRoom()});
       }else{waitForRoom()}
     },1200);
   }
@@ -629,7 +681,7 @@ var have=getPath(room||{},'answers/'+m.questionId+'/'+pid);if(have){render();ret
   }
 
   /* ---- boot ---- */
-  var dead=false;
+  var dead=false, refusedShown=false;
   function ended(){
     dead=true;joined=false;
     app.innerHTML='<div class="panel"><h1>Live quiz</h1><p>There is no game with that code any more. Ask your teacher for the new code.</p>'+
