@@ -534,7 +534,11 @@
     update: function (id, quiz, visibility) {
       return whoami().then(function (me) {
         if (!me) throw fail('auth', 'Sign in first.');
-        var cur = cache.mine.filter(function (q) { return q.id === id; })[0];
+        var find = function () { return cache.mine.filter(function (q) { return q.id === id; })[0]; };
+        /* The list of owned quizzes arrives after the module loads, so a save
+           that came in early must wait for it rather than refuse. */
+        return (find() ? Promise.resolve() : readMine()).then(function () {
+        var cur = find();
         if (!cur) throw fail('missing', 'That quiz is not in your account.');
         var vis = visibility || cur.visibility || 'private';
         var body = contentOnly(quiz || cur, { approvedAt: (cur.approvedAt || new Date().toISOString()), contentVersion: 1 });
@@ -551,6 +555,7 @@
           if (vis === 'public') { batch.set(quizRef, body); batch.delete(privRef); }
           else { batch.set(privRef, body); batch.delete(quizRef); }
           return batch.commit();
+        });
         });
       }).then(refresh);
     },

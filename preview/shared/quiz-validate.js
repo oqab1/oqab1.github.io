@@ -8,9 +8,16 @@
  *   C. going
  *   D. go
  *
- * Rules: every question numbered; four options A-D; A. and A) both accepted;
+ * Rules: every question numbered; four options A-D, or exactly two for a
+ * True/False question (True and False, one correct); A. and A) both accepted;
  * exactly one (correct); explanation optional; extra spaces and trivial
- * formatting differences ignored. Anything else is an error, and an error stops
+ * formatting differences ignored.
+ *
+ * Two questions are the same question only when the stem AND the options are
+ * the same: "Which sentence is correct?" appears many times in one quiz with
+ * different sentences, and that is not a duplicate. Options are compared
+ * exactly as written, so a capitalisation pair ("The desert is very hot in
+ * summer." / "the desert is very hot in summer.") is two different answers. Anything else is an error, and an error stops
  * the quiz being created, saved, published, played in Solo, Teams or Live, and
  * stops it opening from a shared link or an import.
  *
@@ -29,6 +36,14 @@
   var WHY_RE = /^\s*(?:explanation|why|reason)\s*[:.]\s*(.*)$/i;
   var MARK_RE = /\(\s*correct\s*\)/i;
   var MARK_BROKEN_RE = /\(\s*corr?e?c?t?[^)]*\)?/i;
+
+  /* A two-option question is True/False only when the two options are exactly
+     True and False, in either order, whatever their capitalisation. */
+  function isTrueFalse(opts) {
+    if (!opts || opts.length !== 2) return false;
+    var a = norm(opts[0]).toLowerCase(), b = norm(opts[1]).toLowerCase();
+    return (a === 'true' && b === 'false') || (a === 'false' && b === 'true');
+  }
 
   function norm(s) {
     return String(s == null ? '' : s).replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
@@ -112,10 +127,16 @@
 
       if (q && q.badMarker) { errors.push({ n: n, msg: 'Question ' + n + ': Invalid (correct) marker. Write (correct) after the right answer.' }); }
 
-      if (opts.length < 4) {
-        var missing = [];
-        for (var k = opts.length; k < 4; k++) missing.push(LETTERS[k]);
-        errors.push({ n: n, msg: 'Question ' + n + ': Option ' + missing.join(', ') + ' is missing.' });
+      /* Two options are a True/False question, and only True/False: anything
+         else with two options, or any question with three, is refused. */
+      if (opts.length === 2) {
+        if (!isTrueFalse(opts)) {
+          errors.push({ n: n, msg: 'Question ' + n + ': Two options are only allowed for a True/False question. Write A. True and B. False, or add two more options.' });
+        }
+      } else if (opts.length < 2) {
+        errors.push({ n: n, msg: 'Question ' + n + ': Option A, B is missing. A question needs four options, or True and False.' });
+      } else if (opts.length === 3) {
+        errors.push({ n: n, msg: 'Question ' + n + ': It has three options. Use four (A to D), or two for True/False.' });
       } else if (opts.length > 4) {
         errors.push({ n: n, msg: 'Question ' + n + ': It has ' + opts.length + ' options. Keep four, A to D.' });
       }
@@ -124,9 +145,11 @@
         if (!norm(opts[j])) { errors.push({ n: n, msg: 'Question ' + n + ': Option ' + LETTERS[j] + ' is empty.' }); }
       }
 
+      /* Options compared exactly, case included: a grammar quiz may offer the
+         same sentence with and without its capital, and those are two answers. */
       var dupOpt = null, seenOpt = {};
       for (var m = 0; m < opts.length; m++) {
-        var key = norm(opts[m]).toLowerCase();
+        var key = norm(opts[m]);
         if (!key) continue;
         if (seenOpt[key] != null) { dupOpt = LETTERS[m]; break; }
         seenOpt[key] = LETTERS[m];
@@ -138,7 +161,13 @@
       else if (marks > 1) errors.push({ n: n, msg: 'Question ' + n + ': Two correct answers detected. Mark only one.' });
       else if (correct < 0 || correct >= opts.length) errors.push({ n: n, msg: 'Question ' + n + ': No correct answer selected.' });
 
-      var qkey = text.toLowerCase();
+      /* The whole question, not just its stem. Many of the site's quizzes ask
+         "Which sentence is correct?" four times, each with different sentences;
+         only an identical stem with identical options is the same question. */
+      /* Question text plus its options, with the options in a settled order so
+         the same four answers written in a different order still match, and
+         with letter case kept so a capitalisation pair stays two questions. */
+      var qkey = text + '\u0001' + opts.map(function (o) { return norm(o); }).sort().join('\u0001');
       if (wantDup && seen[qkey] != null) errors.push({ n: n, msg: 'Question ' + n + ': This question is the same as question ' + seen[qkey] + '.' });
       else if (seen[qkey] == null) seen[qkey] = n;
     });
@@ -157,5 +186,20 @@
     return { questions: questions, errors: r.errors, ok: r.ok, summary: summary };
   }
 
-  w.OQV = { parse: parse, check: check, validate: validate, norm: norm, LETTERS: LETTERS };
+  /* THE ONE SWITCH for strict-at-play.
+     Every path already refuses a quiz with a formatting error. The single rule
+     that is relaxed at play time is duplicate-question detection, because old
+     quizzes on the site legitimately repeat a question; the audit of those sets
+     is what decides when it can go on. To turn it on for every play screen,
+     change this line to true. Nothing else has to change anywhere: the engine
+     calls OQV.checkForPlay(), which reads this flag. */
+  var STRICT_PLAY_DUPLICATES = true;
+
+  function checkForPlay(questions) {
+    return check(questions, { duplicates: STRICT_PLAY_DUPLICATES });
+  }
+
+  w.OQV = { parse: parse, check: check, checkForPlay: checkForPlay, validate: validate,
+            norm: norm, LETTERS: LETTERS, isTrueFalse: isTrueFalse,
+            strictPlayDuplicates: function () { return STRICT_PLAY_DUPLICATES; } };
 })(window);
