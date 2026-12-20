@@ -234,6 +234,16 @@ body.play #teamrow .oqendbtn:hover{background:#98301f;border-color:#98301f}
 
 
 body.play .oqfoot,body.play [data-oqfooter]{display:none}
+/* The quiz name bar: the real quiz name on top of the play screen, with the
+   counter, the score and the seconds under it. One line each with an ellipsis,
+   so a 70-character name cannot push the question down a phone. It carries its
+   own light background because it sits on the cream card on the question screen
+   and straight on the dark play background on the board. */
+.qbar{margin:0 0 .55rem;padding:.4rem .6rem;border-radius:.5rem;background:#fffdf7;color:#12233b;border:1px solid rgba(0,0,0,.14);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.qname{font-weight:800;font-size:1rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.qmeta{font-size:.82rem;opacity:.85;margin-top:.12rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html.dark .qbar{background:#232c3f;color:#f4f0e6;border-color:rgba(255,255,255,.22)}
+@media (max-width:420px){.qname{font-size:.95rem}.qmeta{font-size:.78rem}.qbar{padding:.35rem .5rem}}
 </style>
 <style id="oq-photo-css">
 .oq-avatar{border-radius:50%;object-fit:cover;display:inline-block;vertical-align:middle;border:2px solid rgba(255,255,255,.55);background:#fff}
@@ -265,7 +275,7 @@ body.play .oqfoot,body.play [data-oqfooter]{display:none}
 </style>
 </head>
 <body>
-<noscript><div style="max-width:46rem;margin:1.5rem auto;padding:0 1rem;font-family:'Bree Serif',Georgia,serif;line-height:1.6"><h2 style="margin:0 0 .5rem">Oqab Practice &mdash; English quiz games by Mr. Ahmed Oqab</h2><p>Practice sets and team quiz games for English, made by Mr. Ahmed Oqab, an English teacher in Riyadh, Saudi Arabia. Every set is multiple choice with an explanation under each answer: comparatives and superlatives, linking verbs, reading texts such as Reality TV and Society, descriptive writing, and vocabulary from Sadlier Vocabulary Workshop Level B.</p><ul><li><a href="/preview/oqab-games/make-your-own-quiz.html">Make your own quiz</a> &mdash; paste your questions and play them</li><li><a href="/preview/oqab-games/how-to-make-a-quiz.html">How to make a quiz</a> &mdash; the text format and the rules for good questions</li><li><a href="/preview/english-vocabulary/">Oqab Vocabulary</a> &mdash; 300 words in 15 units, with flashcards, games and quizzes</li><li><a href="/preview/">Mr. Ahmed Oqab</a> &mdash; home</li></ul><p>This page plays the games in the browser, so turn JavaScript on to use it.</p></div></noscript>
+<noscript><div style="max-width:46rem;margin:1.5rem auto;padding:0 1rem;font-family:'Bree Serif',Georgia,serif;line-height:1.6"><h2 style="margin:0 0 .5rem">Oqab Practice &mdash; English quiz games by Mr. Ahmed Oqab</h2><p>Practice sets and team quiz games for English, made by Mr. Ahmed Oqab, an English teacher in Riyadh, Saudi Arabia. Every set is multiple choice with an explanation under each answer: comparatives and superlatives, linking verbs, reading texts such as Reality TV and Society, descriptive writing, and vocabulary from Sadlier Vocabulary Workshop Level B.</p><ul><li><a href="/preview/oqab-games/create-quiz.html">Make your own quiz</a> &mdash; paste your questions and play them</li><li><a href="/preview/oqab-games/how-to-make-a-quiz.html">How to make a quiz</a> &mdash; the text format and the rules for good questions</li><li><a href="/preview/english-vocabulary/">Oqab Vocabulary</a> &mdash; 300 words in 15 units, with flashcards, games and quizzes</li><li><a href="/preview/">Mr. Ahmed Oqab</a> &mdash; home</li></ul><p>This page plays the games in the browser, so turn JavaScript on to use it.</p></div></noscript>
 <div class="nav" id="nav"></div>
 <div id="app"></div>
 
@@ -402,6 +412,8 @@ let timerId=null;
 const saveSettings=()=>store.set('oq8.settings.v1',settings);
 const saveGames=()=>store.set(GAMES_KEY,games);
 const saveSession=()=>{if(session){SESS_GID=session.gid;store.set(sessKey(session.gid),session)}else{store.del(sessKey(SESS_GID))}};
+/* a solo run survives a refresh: the same object the screen draws from is stored */
+const saveSolo=()=>solo?store.set('oqg.solo.v1',solo):store.del('oqg.solo.v1');
 const gameById=id=>games.find(g=>g.id===id);
 const uid=()=>'g'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -436,7 +448,7 @@ function confetti(){const e=['🎉','⭐','🎊','✨','🏆'];let h='';for(let 
 
 /* nav */
 function renderNav(){
-  $('#nav').innerHTML='<button class="brand" data-act="home">Oqab Practice</button><button data-act="home">Sets</button><a class="navhome" href="make-your-own-quiz.html" title="Paste your own questions and play them">Make your own quiz</a><a class="navhome" href="/preview/" title="Mr. Ahmed Oqab home">Home</a>'+(unlocked?'<button data-act="new">New set</button><button data-act="import">Import</button>':'')+'<span class="sp"></span>'+
+  $('#nav').innerHTML='<button class="brand" data-act="home">Oqab Practice</button><button data-act="home">Sets</button><a class="navhome" href="create-quiz.html" title="Paste your own questions and play them">Make your own quiz</a><a class="navhome" href="/preview/" title="Mr. Ahmed Oqab home">Home</a>'+(unlocked?'<button data-act="new">New set</button><button data-act="import">Import</button>':'')+'<span class="sp"></span>'+
   '<button class="tool" data-act="scale" data-d="-0.1" title="Smaller text">A−</button><button class="tool" data-act="scale" data-d="0.1" title="Bigger text">A+</button>'+
   '<button class="tool '+(settings.sound?'on':'off')+'" data-act="sound" title="Sound on/off">'+(settings.sound?'🔊 Sound ON':'🔇 Sound OFF')+'</button><button class="tool" data-act="dark" title="Dark mode">'+(settings.dark?'☀️ Light':'🌙 Dark')+'</button><button class="tool" data-act="full" title="Full screen">⛶</button>'+('<button class="tool'+(unlocked?' on':'')+'" data-act="lock" title="Teacher panel" aria-label="Teacher panel">⚙️</button>');
   navCompact();
@@ -462,12 +474,13 @@ function navCompact(){
 /* home */
 function renderHome(){
   document.body.className='';
-  let h='<div class="hero"><img class="oq-avatar hero-av" src="photo-192.webp" srcset="photo-96.webp 96w, photo-192.webp 192w" sizes="64px" width="64" height="64" alt="Mr. Ahmed Oqab" decoding="async"><h1>Practice Sets</h1><p>Choose a set, set up teams, and begin. Progress is saved on this device.</p><div class="visits" id="visits" hidden></div><p style="margin:.7rem 0 0"><button class="b-dark" data-act="help">How to play</button> <a class="b-green" style="display:inline-block;text-decoration:none;border-radius:.4rem;padding:.6rem 1rem;color:#fff;min-height:2.75rem" href="make-your-own-quiz.html">Make your own quiz</a></p><p class="small" style="margin:.45rem 0 0"><a style="color:#9fc9ff" href="how-to-make-a-quiz.html">How to make a quiz</a></p></div><div class="wrap">';
-  if(session){const g=gameById(session.gid);if(g){const done=Object.keys(session.used||{}).length;const prog=session.mode==='quick'?('question '+Math.min((session.pos||0)+1,g.qs.length)+' of '+g.qs.length):(done+' of '+g.qs.length+' done');const scores=session.teams.map(t=>esc(t.name)+' '+t.score).join(' · ');h+='<div class="panel resume"><div><b>Game in progress:</b> '+esc(g.title)+' ('+modeName(session.mode)+' · '+session.teams.length+' teams · '+prog+')<div class="small" style="margin-top:.35rem">'+scores+'</div></div><div class="row"><button class="b-red" data-act="resume">Continue</button><button class="b-dark" data-act="discard">Discard</button></div></div>'}}
+  let h='<div class="hero"><img class="oq-avatar hero-av" src="photo-192.webp" srcset="photo-96.webp 96w, photo-192.webp 192w" sizes="64px" width="64" height="64" alt="Mr. Ahmed Oqab" decoding="async"><h1>Practice Sets</h1><p>Choose a set, set up teams, and begin. Progress is saved on this device.</p><div class="visits" id="visits" hidden></div><p style="margin:.7rem 0 0"><button class="b-dark" data-act="help">How to play</button> <a class="b-green" style="display:inline-block;text-decoration:none;border-radius:.4rem;padding:.6rem 1rem;color:#fff;min-height:2.75rem" href="create-quiz.html">Make your own quiz</a></p><p class="small" style="margin:.45rem 0 0"><a style="color:#9fc9ff" href="how-to-make-a-quiz.html">How to make a quiz</a></p></div><div class="wrap">';
+  if(solo){const gs=gameById(solo.gid);if(gs){h+='<div class="panel resume" data-testid="solo-resume"><div><b>Solo run in progress:</b> '+esc(titleOf(gs))+' ('+(solo.pos+1)+' of '+gs.qs.length+')</div><div class="row"><button class="b-red" data-act="resume-solo">Resume</button><button class="b-dark" data-act="discard-solo">Discard</button></div></div>'}}
+if(session){const g=gameById(session.gid);if(g){const done=Object.keys(session.used||{}).length;const prog=session.mode==='quick'?('question '+Math.min((session.pos||0)+1,g.qs.length)+' of '+g.qs.length):(done+' of '+g.qs.length+' done');const scores=session.teams.map(t=>esc(t.name)+' '+t.score).join(' · ');h+='<div class="panel resume"><div><b>Game in progress:</b> '+esc(g.title)+' ('+modeName(session.mode)+' · '+session.teams.length+' teams · '+prog+')<div class="small" style="margin-top:.35rem">'+scores+'</div></div><div class="row"><button class="b-red" data-act="resume">Continue</button><button class="b-dark" data-act="discard">Discard</button></div></div>'}}
   h+='<div class="grid">'+'<div class="card"><div class="hd">Unit 8 · words 1&ndash;10 · Team game</div><div class="bd"><div class="meta">30 questions · team game · 2 to 10 teams</div><div class="desc">Three advanced context-clue questions on each of the first ten Unit 8 words, with the team board, power-ups and the gift round.</div><div class="btns"><button class="b-red big" onclick="location.href=&quot;team-vocab-unit8.html&quot;">Play</button></div></div></div>';
   for(const g of games){
     h+='<div class="card"><div class="hd">'+esc(g.title)+'</div><div class="bd"><div class="meta">'+g.qs.length+' questions · multiple choice</div><div class="desc">'+esc(g.desc||'')+'</div>'+
-    '<div class="btns"><button class="b-red big" data-act="choose" data-id="'+g.id+'">Play</button><button class="b-blue" data-act="slides" data-id="'+g.id+'">Review</button></div>'+'<p class="small" style="margin:.5rem 0 0"><a style="color:#1a6fbf" href="make-your-own-quiz.html">Make a quiz like this &rarr;</a></p>'+(g.url?'<p class="small" style="margin:.7rem 0 0"><a style="color:#1a6fbf" href="'+esc(g.url)+'" target="_blank" rel="noopener">Open the Grade 3 lesson page (solo quiz on a phone) &rarr;</a></p>':'')+
+    '<div class="btns"><button class="b-red big" data-act="choose" data-id="'+g.id+'">Play</button><button class="b-blue" data-act="slides" data-id="'+g.id+'">Review</button></div>'+'<p class="small" style="margin:.5rem 0 0"><a style="color:#1a6fbf" href="create-quiz.html">Make a quiz like this &rarr;</a></p>'+(g.url?'<p class="small" style="margin:.7rem 0 0"><a style="color:#1a6fbf" href="'+esc(g.url)+'" target="_blank" rel="noopener">Open the Grade 3 lesson page (solo quiz on a phone) &rarr;</a></p>':'')+
     (unlocked?'<div class="btns"><button class="b-purple" data-act="edit" data-id="'+g.id+'">Edit</button><button class="b-pink" data-act="dup" data-id="'+g.id+'">Duplicate</button><button class="b-teal" data-act="export" data-id="'+g.id+'">Export</button>'+
     (S.confirmDel===g.id?'<button class="b-dark" data-act="del" data-id="'+g.id+'">Sure? Delete</button>':'<button class="b-dark" data-act="askdel" data-id="'+g.id+'">🗑</button>')+'</div>':'')+'</div></div>';
   }
@@ -555,10 +568,39 @@ function startGame(){
 function teamRow(){
   return '<div class="teams'+(session.teams.length>6?' compact':'')+'" id="teamrow">'+session.teams.map((t,i)=>'<div class="team'+(i===session.turn?' turn-on':'')+((session.frozen&&session.frozen[i])?' frozen':'')+'" style="border-color:'+COLORS[i]+'">'+'<button class="tn" data-act="turn" data-i="'+i+'" title="Give this team the turn">'+esc(t.name)+'</button>'+'<div class="sc" data-score="'+i+'">'+t.score+((session.shield&&session.shield[i])?' <span class="shbadge" title="Shield: blocks the next Steal, Freeze or Swap">\ud83d\udee1</span>':'')+'</div>'+((session.frozen&&session.frozen[i]&&i===session.turn&&cur&&cur.frozen&&cur.halfMs)?'<div class="fz" data-testid="fzcount">'+Math.max(0,Math.ceil((cur.halfMs-(Date.now()-(cur.t0||Date.now())))/1000))+'s</div>':'')+'<div class="adj"><button data-act="adj" data-i="'+i+'" data-d="-5">\u22125</button><button data-act="adj" data-i="'+i+'" data-d="5">+5</button></div></div>').join('')+'<div class="oqend" data-testid="oqend">'+'<span class="oqprog" data-testid="oqprog">'+Object.keys(session.used||{}).length+'/'+gameById(session.gid).qs.length+'</span>'+'<button class="oqendbtn" data-act="finish" data-testid="oqendbtn" title="End this session">'+(Object.keys(session.used||{}).length>=gameById(session.gid).qs.length?'Results':'End')+'</button>'+'</div>'+'</div>';
 }
+const titleOf=g=>String((g&&g.title)||'');
+/* The quiz name and where the class is, on the play screen. Same line format as
+   the live room: the name on top, then the counter, the score and the seconds.
+   One source for every mode, so Solo, Team and Live cannot drift apart. */
+function nameBar(g,meta){
+  const t=String(titleOf(g)||'');
+  if(!t&&!meta)return '';
+  return '<div class="qbar" data-testid="quiz-name-bar">'
+    +(t?'<div class="qname" data-testid="quiz-name" title="'+esc(t)+'">'+esc(t)+'</div>':'')
+    +(meta?'<div class="qmeta" data-testid="quiz-meta">'+meta+'</div>':'')+'</div>';
+}
+/* The team line: the question in play, the team that has the turn and its
+   score, and the seconds left when the timer is on. */
+function teamMeta(){
+  if(!session)return '';
+  const g=gameById(session.gid);if(!g)return '';
+  if(cur){
+    const t=session.teams[session.turn]||{name:'',score:0};
+    let s='Question '+(cur.i+1)+' of '+g.qs.length+' \u00b7 '+esc(t.name)+': '+t.score;
+    if(session.timer){
+      const left=Math.max(0,Math.ceil(((cur.halfMs||session.timer*1000)-(Date.now()-(cur.t0||Date.now())))/1000));
+      s+=' \u00b7 <span id="oqsec">'+left+'</span>s';
+    }
+    return s;
+  }
+  const done=Object.keys(session.used||{}).length;
+  return done+' of '+g.qs.length+' answered';
+}
 function renderPlay(){
   document.body.className='play';
   const g=gameById(session.gid);const done=Object.keys(session.used).length;
-  let h='<div class="wrap"><div class="topbar"><button class="b-dark" data-act="home">← Sets</button><h2>'+esc(g.title)+' · '+modeName(session.mode)+'</h2><span class="pill" data-testid="progress">'+done+'/'+g.qs.length+'</span><button class="b-red endbtn" data-act="finish" data-testid="finish">'+(done>=g.qs.length?'Results':'End session')+'</button></div>';
+  let h='<div class="wrap"><div class="topbar"><button class="b-dark" data-act="home">← Sets</button><h2>'+modeName(session.mode)+'</h2><span class="pill" data-testid="progress">'+done+'/'+g.qs.length+'</span><button class="b-red endbtn" data-act="finish" data-testid="finish">'+(done>=g.qs.length?'Results':'End session')+'</button></div>';
+  h+=nameBar(g,teamMeta());
   if(cur){h+=qCard(g);if(cur.sp)h+=spModal()}
   else if(session.mode==='board'){
     h+='<div class="turn" data-testid="turn">Turn: <b style="color:'+COLORS[session.turn]+'">'+esc(session.teams[session.turn].name)+'</b>. Pick a number.</div><div class="board" data-testid="board" style="--rows:'+Math.ceil(g.qs.length/5)+'">';
@@ -636,7 +678,7 @@ function openQ(i){
 function tickTimer(){
   if(!cur||cur.revealed){clearInterval(timerId);return}
   const _lim=cur.halfMs||session.timer*1000;
-  const left=_lim-(Date.now()-cur.t0);const bar=$('#tbar');
+  const left=_lim-(Date.now()-cur.t0);const bar=$('#tbar');const _sec=document.getElementById('oqsec');if(_sec)_sec.textContent=Math.max(0,Math.ceil(left/1000));
   if(cur.halfMs&&!cur.afterHalf&&(Date.now()-cur.t0)>=cur.halfMs){cur.afterHalf=1;render()}
   const fz=$('[data-testid=fzcount]');if(fz&&cur.halfMs){fz.textContent=Math.max(0,Math.ceil((cur.halfMs-(Date.now()-cur.t0))/1000))+'s'}
   if(bar){bar.style.width=Math.max(0,left/(session.timer*10))+'%';bar.style.background=left<5000?'#f5513e':'#2fb36a'}
@@ -847,7 +889,9 @@ function doImport(){
 }
 
 /* start choice: solo or team */
-let solo=null;
+let solo=store.get('oqg.solo.v1',null);
+/* a stored solo run only belongs to a set this page has */
+if(solo&&!(Array.isArray(games)&&games.some(function(g){return g&&g.id===solo.gid})))solo=null;
 function renderChoice(){
   const g=gameById(S.gid);document.body.className='mode-bg';
   $('#app').innerHTML='<div class="wrap"><div class="panel" data-testid="choice"><div class="topbar"><button class="b-dark" data-act="home">\u2190 Sets</button><h2>'+esc(g.title)+'</h2><span class="pill">'+g.qs.length+' questions</span></div>'+
@@ -865,8 +909,8 @@ function startSolo(){
 function renderSolo(){
   const g=gameById(solo.gid);const q=g.qs[solo.order[solo.pos]];
   document.body.className='mode-bg';
-  let h='<div class="wrap"><div class="topbar"><button class="b-dark" data-act="home">\u2190 Sets</button><h2>'+esc(g.title)+' \u00b7 Solo</h2><span class="pill" data-testid="solo-progress">'+(solo.pos+1)+'/'+g.qs.length+'</span><button class="b-dark endbtn" data-act="solo-quit" data-testid="solo-quit">End</button></div>'+
-  '<div class="panel"><div class="qcard" data-testid="solo-card"><div class="qtop"><span>Question '+(solo.pos+1)+' of '+g.qs.length+'</span><span class="pill" data-testid="solo-score">Correct '+solo.right+'</span></div>';
+  let h='<div class="wrap"><div class="topbar"><button class="b-dark" data-act="home">\u2190 Sets</button><h2>Solo</h2><span class="pill" data-testid="solo-progress">'+(solo.pos+1)+'/'+g.qs.length+'</span><button class="b-dark endbtn" data-act="solo-quit" data-testid="solo-quit">End</button></div>'+
+  '<div class="panel">'+nameBar(g,'Question '+(solo.pos+1)+' of '+g.qs.length+' \u00b7 Score: '+solo.right)+'<div class="qcard" data-testid="solo-card"><div class="qtop"><span>Question '+(solo.pos+1)+' of '+g.qs.length+'</span><span class="pill" data-testid="solo-score">Correct '+solo.right+'</span></div>';
   if(g.read)h+=readPanel(g.read,'setup');
   h+='<div class="qtext" data-testid="solo-question">'+esc(q.q)+'</div><div class="choices">';
   q.c.forEach((c,i)=>{const st=solo.revealed?(i===q.a?'right':i===solo.picked?'wrong':'dim'):(i===solo.picked?'picked':'idle');
@@ -877,12 +921,12 @@ function renderSolo(){
     h+='<div class="actions"><span style="font-size:1.5rem;margin-right:.6rem" data-testid="solo-verdict">'+(solo.picked===q.a?'<b style="color:#1c7d49">Correct +1</b>':'<b style="color:#a63512">Not this one</b>')+'</span><button class="b-blue big" data-act="solo-next" data-testid="solo-next">'+(solo.pos>=g.qs.length-1?'See results':'Next \u2192')+'</button></div>';
   }
   h+='</div></div></div>';
-  $('#app').innerHTML=h;
+  $('#app').innerHTML=h;saveSolo();
 }
 function renderSoloEnd(){
   const g=gameById(solo.gid);const n=g.qs.length;const pct=n?Math.round(solo.right/n*100):0;
   document.body.className='mode-bg';
-  $('#app').innerHTML='<div class="wrap"><div class="panel" data-testid="solo-end"><div class="topbar"><button class="b-dark" data-act="home">\u2190 Sets</button><h2>'+esc(g.title)+' \u00b7 Solo</h2></div>'+
+  $('#app').innerHTML='<div class="wrap"><div class="panel" data-testid="solo-end"><div class="topbar"><button class="b-dark" data-act="home">\u2190 Sets</button><h2>Solo</h2></div>'+nameBar(g,'Final \u00b7 '+solo.right+' of '+n+' correct')+
   '<p style="font-size:1.6rem;margin:.6rem 0"><b data-testid="solo-final">'+solo.right+' / '+n+'</b> correct ('+pct+'%)</p>'+
   '<p class="small">This solo run does not touch any team score or saved team progress.</p>'+
   '<div class="btns" style="gap:.6rem;flex-wrap:wrap"><button class="b-red big" data-act="solo-again">Play again</button><button class="b-blue big" data-act="setup" data-id="'+esc(g.id)+'">Team game</button><button class="b-dark" data-act="home">Back to sets</button></div></div></div>';
@@ -947,14 +991,16 @@ document.addEventListener('click',e=>{
     case 'lockcancel':S.lockDlg=false;render();break;
     case 'lockok':{const isT=!!(window.OQTeacher&&OQTeacher.state&&OQTeacher.state.isTeacher);if(isT){unlocked=true;S.lockDlg=true;render();toast('Unlocked \u2014 editing is on')}else{toast('Sign in as the teacher first, in the header')}break}
     case 'resume':S={screen:'play'};cur=null;render();window.scrollTo(0,0);if(session.mode==='quick'&&session.pos<session.order.length)openQ(session.order[session.pos]);else if(session.mode==='board'&&session.marked&&session.used&&session.used[session.marked.i])openQ(session.marked.i);break;
-    case 'discard':session=null;saveSession();render();break;
+    case 'resume-solo':S={screen:'solo'};render();break;
+  case 'discard-solo':solo=null;saveSolo();render();break;
+  case 'discard':session=null;saveSession();render();break;
     case 'setup':go('setup',{gid:id||S.gid});break;
     case 'choose':go('choose',{gid:id});break;
     case 'solo':S={screen:'rules',gid:S.gid,rulesMode:'solo'};render();break;
     case 'solo-pick':{if(!solo||solo.revealed)return;const g=gameById(solo.gid);const q=g.qs[solo.order[solo.pos]];solo.picked=i;solo.revealed=true;if(i===q.a){solo.right++;sOk();}else sNo();render();break}
     case 'solo-next':{const g=gameById(solo.gid);if(solo.pos>=g.qs.length-1){S={screen:'solo-end',gid:g.id};render();}else{solo.pos++;solo.picked=null;solo.revealed=false;render();window.scrollTo(0,0);}break}
     case 'solo-again':startSolo();break;
-    case 'solo-quit':{S={screen:'solo-end',gid:solo.gid};render();break}
+    case 'solo-quit':{S={screen:'solo-end',gid:solo.gid};try{store.del('oqg.solo.v1')}catch(e){}render();break}
     case 'mode':settings.mode=b.dataset.m;saveSettings();render();break;
     case 'teams':settings.n=Math.max(2,Math.min(10,settings.n+(+b.dataset.d)));saveSettings();render();break;
     case 'start':S={screen:'rules',gid:S.gid,rulesMode:settings.mode};render();break;

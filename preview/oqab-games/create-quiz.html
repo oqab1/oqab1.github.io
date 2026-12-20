@@ -354,7 +354,10 @@ D. Run</pre>
   function ready(game, payload, acct) {
     acct = acct || {};
     var base = location.pathname.replace(/[^/]*$/, '');
-    var link = location.origin + base + '#q=' + payload;
+    /* The three mode buttons open the quiz in the engine's own chooser, which is
+       where Solo, Team and Live are picked. Before this they pointed at this page
+       with #q=, which nothing on this page reads, so all three did nothing. */
+    var link = location.origin + base + 'index.html#q=' + payload;
     $('success').innerHTML =
       '<div class="ok" data-testid="success"><b>Your quiz is ready!</b><br>' +
       esc(game.title) + ' &middot; ' + esc(game.subject || 'No subject') + ' &middot; Grade ' + esc(game.grade || '-') +
