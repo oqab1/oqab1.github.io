@@ -416,7 +416,7 @@ function parse(text){
 }
 
 function heroHTML(){
-  return '<div class="hero"><img class="oq-avatar hero-av" src="photo-192.webp" srcset="photo-96.webp 96w, photo-192.webp 192w" sizes="64px" width="64" height="64" alt="Mr. Ahmed Oqab" decoding="async"><h1>Make your own quiz</h1><p>Paste your questions, check every line, then play. Right answer +15, wrong answer -15, and every answer has a reason.</p></div>';
+  return '<div class="hero"><img class="oq-avatar hero-av" src="photo-192.webp" srcset="photo-96.webp 96w, photo-192.webp 192w" sizes="64px" width="64" height="64" alt="Mr. Ahmed Oqab" decoding="async"><h1>Make your own quiz</h1><p>Paste your questions, check every line, then play. Right answer +15, nothing lost for a wrong one, and every answer has a reason.</p></div>';
 }
 
 var PROMPT = "You are writing a multiple-choice quiz for a Grade 7 English class.\n\nTopic: [write your topic here]\n\nWrite exactly 30 questions on that topic.\n\nRules:\n1. Exactly 30 questions, in order. Do not number them.\n2. Every question has four options and only one correct answer.\n3. Nothing may be answered by typing a word: every question must be answerable by choosing one of the four options.\n4. Use American spelling, and keep the English simple and clear.\n5. Do not make the correct answer the longest option every time, and vary which letter is correct.\n6. Nothing about romance, and nothing against religion or culture.\n\nReturn only the questions, in exactly this format, with one blank line between questions, nothing before the first Q: and nothing after the last WHY:.\n\nQ: the question text\nA) first option\nB) second option\nC) third option\nD) fourth option\nANSWER: B\nWHY: one short sentence saying why that answer is right";

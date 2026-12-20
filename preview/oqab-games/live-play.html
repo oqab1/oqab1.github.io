@@ -252,6 +252,14 @@ button:disabled{opacity:.5}
       name=v;localStorage.setItem(LS_NAME,name);join();
     };
   }
+  /* The question is still the live one but its time is gone: say so, instead
+     of dropping the student back to the lobby text, which reads as if the game
+     had not started. */
+  function screenClosed(m){
+    app.innerHTML='<div class="panel wait"><div class="big">Time is up</div>'+
+      '<p class="small">Question '+((m&&m.qIndex!=null?m.qIndex:0)+1)+' has closed. Stay on this page for the next one.</p>'+
+      '<p class="small" style="margin-top:1rem">Room <b>'+esc(code)+'</b> <span class="dots">...</span></p></div>';
+  }
   function screenWait(){
     app.innerHTML='<div class="panel wait"><div class="big">You are in</div>'+
       '<p>'+esc(name)+'</p><p class="small">Waiting for the teacher to start. Keep this page open.</p>'+
@@ -366,7 +374,12 @@ button:disabled{opacity:.5}
     if(pr&&pr.then){
       pr.then(function(res){
         if(res&&res.ok===false){screenJoinFailed('The room did not accept the join. Try again.');return}
+        /* A reload lands here with the room snapshot already in hand, or a
+           moment before it. Redraw now and twice more, so a student who
+           refreshed mid-question gets the live question back instead of
+           sitting on the lobby screen. */
         joined=true;render();
+        setTimeout(render,600);setTimeout(render,2000);
       }).catch(function(){screenJoinFailed('The room could not be reached. Check the connection and try again.')});
     }else{joined=true;render()}
   }
@@ -408,6 +421,9 @@ button:disabled{opacity:.5}
     if(!joined){return}
     render();
   }
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='visible'&&joined)render();
+  });
   /* A quiet heartbeat, so the host can tell a student who is still here from
      one who has dropped. It writes only the presence field. */
   setInterval(function(){
@@ -425,7 +441,7 @@ button:disabled{opacity:.5}
       var mine=getPath(room,'players/'+pid+'/answers/'+m.qIndex);
       if(mine){screenAnswered(q,answerIndex(m,mine));return}
       var left=(m.limit||20)*1000-(Date.now()-m.qStart);
-      if(left<=0&&!(typeof m.pausedAt==='number'&&m.pausedAt>0)){screenWait();return}
+      if(left<=0&&!(typeof m.pausedAt==='number'&&m.pausedAt>0)){screenClosed(m);return}
       screenQuestion(m,q);return;
     }
     if(m.phase==='reveal'&&q){

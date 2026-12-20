@@ -57,6 +57,7 @@ td.num,th.num{text-align:right}
 <script src="/preview/shared/footer.js"></script>
 <script src="/preview/shared/nav.js"></script>
 <script src="/preview/shared/firebase-config.js"></script>
+<script src="/preview/shared/teacher.js"></script>
 
 <script>
 /* Live quiz - host page.
@@ -225,23 +226,22 @@ td.num,th.num{text-align:right}
       app.innerHTML='<div class="panel"><h1>Host a live quiz</h1><p class="err">This laptop could not sign in to the quiz service, so a room cannot be opened. '+esc(String((e&&e.message)||e))+'</p></div>';
     });
   }
-  /* A host is an account whose uid has a flag at /hosts/<uid>, written only from
-     the console. Until those rules are deployed the path is not readable and the
-     check stays out of the way, so nothing changes on the site today. */
+  /* Brief v3: any registered account hosts, on the site's own session. There is
+     no admin flag and no anonymous session for hosting. Guests still join a
+     room by code or link without an account. */
   function hostAllowed(){
-    return oqAuth.ready.then(function(){
-      var uid=oqAuth.uid(), t=oqAuth.token();
-      if(!uid) return false;
-      var url=String(window.OQ_LIVE_DB).replace(/\/+$/,'')+'/hosts/'+encodeURIComponent(uid)+'.json'+(t?'?auth='+encodeURIComponent(t):'');
-      return fetch(url).then(function(r){
-        if(r.status===401||r.status===403) return true;   /* rules not live yet */
-        if(!r.ok) return true;
-        return r.json().then(function(v){return !!v});
-      }).catch(function(){return true});
-    });
+    /* The site's own registered session decides, not an admin flag and not the
+       page's silent anonymous sign-in. Guests still join without an account. */
+    var t=window.OQTeacher;
+    if(t&&t.ready){
+      return t.ready().then(function(st){return !!(st&&st.signedIn)}).catch(function(){return false});
+    }
+    return Promise.resolve(false);
   }
   function refuseHost(){
-    app.innerHTML='<div class="panel"><h1>Host a live quiz</h1><p class="err">Only an approved host can open a room. Ask Mr. Ahmed Oqab to add this account as a host.</p></div>';
+    app.innerHTML='<div class="panel"><h1>Host a live quiz</h1>'+
+      '<p class="err">Sign in to open a room. Anyone with an account can host; players join with a code or link and need no account.</p>'+
+      '<p><a class="go" href="../account/" style="display:inline-block;text-decoration:none">Sign in</a></p></div>';
   }
   function startRoom(quiz){
       var code=code6();

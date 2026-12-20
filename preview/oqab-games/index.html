@@ -420,6 +420,13 @@ const ruleTeam=()=>{if(window.OQE&&OQE.flagOn()){const r=(OQE.current&&OQE.curre
 const ruleText=()=>{const r=ruleTeam();return '+'+r.correct+' for a right answer, '+r.wrong+' for a wrong one.'};
 const qBase=q=>{if(session&&session.oqe){const s=session.oqe.settings.team;const b=s.correct;if(session.finalFive)return b*2;if(cur&&cur.dbl==='risk')return b*2;return b}const b=(q&&q.p)||15;if(session&&session.finalFive)return 30;if(cur&&cur.dbl==='risk')return 30;return b};
 const qWrong=()=>{if(session&&session.oqe){const w=-session.oqe.settings.team.wrong;return (session.finalFive||(cur&&cur.dbl==='risk'))?w*2:w}return((session&&session.finalFive)?10:((cur&&cur.dbl==='risk')?10:WRONG))};
+
+/* One wording for a wrong answer, so a team on zero never reads a minus that
+   did not happen. Solo already says "Wrong 0"; teams now say the same thing. */
+function wrongMsg(team,ded){
+  if(!(ded>0))return team.name+' \u00b7 wrong answer \u00b7 score stays at zero';
+  return team.name+' -'+ded+(team.score<=0?' \u00b7 score reached zero':'')+' (wrong answer)';
+}
 let spT=null,spTick=null;let reboundT=null;
 const disarmSp=()=>{if(spT){clearTimeout(spT);spT=null}if(spTick){clearInterval(spTick);spTick=null}};
 let dblT=null,dblTick=null;
@@ -884,7 +891,7 @@ function resolveQ(ok){
     sNo();
     const tt=t[session.turn];const _b4=tt.score;if(!cur.paid){addScore(tt,-qWrong());cur.paid=1;}
     const _ded=Math.max(0,_b4-tt.score);
-    let msg=tt.name+' -'+_ded+(_ded<qWrong()?' (score already at zero)':'')+' (wrong answer)';
+    let msg=wrongMsg(tt,_ded);
     if(sp&&!cur.spReturned){cur.spReturned=1;returnPowerUp(cur.i,sp);}
     if(!cur.reboundDone&&session.teams.length>1){startRebound(msg);return}
     finishTurn(false,msg);return;
@@ -1218,7 +1225,7 @@ document.addEventListener('click',e=>{
     case 'read':readOpen=!readOpen;render();break;
     case 'closeq':if(session.mode==='quick'){go('home')}else{const _answered=!!(cur&&session.used&&session.used[cur.i]);if(reboundT){clearTimeout(reboundT);reboundT=null}session.rebound=null;cur=null;clearInterval(timerId);if(_answered){finishTurn(false,'question closed \u00b7 turn passed')}else{render()}}break;
     case 'pick':if(cur&&cur.rebound&&!cur.revealed){const _q2=gameById(session.gid).qs[cur.i];cur.picked=i;if(i===_q2.a){addScore(session.teams[cur.to],5);sOk()}else sNo();endRebound(i===_q2.a,'');break}
-    case 'pick':if(cur&&!cur.revealed){sPick();cur.picked=i;cur.revealed=true;clearInterval(timerId);cur.ans=i===gameById(session.gid).qs[cur.i].a;if(!cur.paid){cur.paid=1;var _q=gameById(session.gid).qs[cur.i];if(cur.ans){addScore(session.teams[cur.to],qBase(_q));if(session.lastGift){session.lastGift=0;}else{maybeGift(cur.i);}}else {var _b5=session.teams[session.turn].score;addScore(session.teams[session.turn],-qWrong());cur._ded=Math.max(0,_b5-session.teams[session.turn].score);}session.used[cur.i]=cur.ans?'ok':'no';session.marked={i:cur.i,picked:i,pickText:(gameById(session.gid).qs[cur.i].c||[])[i],ans:!!cur.ans,paid:1,to:cur.to,turn:session.turn};saveSession();if(!cur.ans&&!cur.rebound&&!cur.reboundDone&&session.teams.length>1){var _sp=session.special[cur.i];if(_sp&&!cur.spReturned){cur.spReturned=1;returnPowerUp(cur.i,_sp);}var _tt=session.teams[session.turn];startRebound(_tt.name+' -'+(cur._ded!==undefined?cur._ded:qWrong())+((cur._ded!==undefined&&cur._ded<qWrong())?' (score already at zero)':'')+' (wrong answer)');break;}}render();setTimeout(function(){var b=document.querySelector('[data-act="qcont"]');if(b)try{b.scrollIntoView({block:'nearest'})}catch(e){}},60)}break;
+    case 'pick':if(cur&&!cur.revealed){sPick();cur.picked=i;cur.revealed=true;clearInterval(timerId);cur.ans=i===gameById(session.gid).qs[cur.i].a;if(!cur.paid){cur.paid=1;var _q=gameById(session.gid).qs[cur.i];if(cur.ans){addScore(session.teams[cur.to],qBase(_q));if(session.lastGift){session.lastGift=0;}else{maybeGift(cur.i);}}else {var _b5=session.teams[session.turn].score;addScore(session.teams[session.turn],-qWrong());cur._ded=Math.max(0,_b5-session.teams[session.turn].score);}session.used[cur.i]=cur.ans?'ok':'no';session.marked={i:cur.i,picked:i,pickText:(gameById(session.gid).qs[cur.i].c||[])[i],ans:!!cur.ans,paid:1,to:cur.to,turn:session.turn};saveSession();if(!cur.ans&&!cur.rebound&&!cur.reboundDone&&session.teams.length>1){var _sp=session.special[cur.i];if(_sp&&!cur.spReturned){cur.spReturned=1;returnPowerUp(cur.i,_sp);}var _tt=session.teams[session.turn];startRebound(wrongMsg(_tt,(cur._ded!==undefined?cur._ded:qWrong())));break;}}render();setTimeout(function(){var b=document.querySelector('[data-act="qcont"]');if(b)try{b.scrollIntoView({block:'nearest'})}catch(e){}},60)}break;
     case 'qcont':if(cur&&cur.resolved){cur.resolved=0;finishTurn(false,'');break}if(cur&&cur.afterRebound){cur.afterRebound=0;finishTurn(false,'');break}if(cur&&cur.revealed)resolveQ(cur.ans);break;
     case 'check':revealQ();break;
     case 'to':cur.to=i;render();break;
