@@ -135,11 +135,18 @@
         '<p class="muted small">No wrong answers are shown during the diagnostic. You get the full report at the end.</p>' +
         '<a class="btn big" href="' + MAP.ROOT + 'diagnostic/">Start the diagnostic</a></section>';
     }
-    h += '<section class="card"><h2>Practice by section</h2><div class="row">' +
+    var BLURB = {
+      Beginner: 'Foundation level, about A2: short texts and clear questions.',
+      Intermediate: 'Developing and grade level: the level most students meet in class.',
+      Advanced: 'Native and near-native texts: close reading and precise questions.'
+    };
+    h += '<section class="card"><h2>Practice by level</h2><div class="levels">' +
       MAP.SECTIONS.map(function (s) {
-        return '<a class="btn ghost" href="' + MAP.ROOT + 'train/?section=' + s.id + '">' + s.name + '</a>';
-      }).join('') + '</div><p class="muted small">Beginner is Foundation (about A2). Intermediate is Developing and Grade level. Advanced is native and near-native texts.</p></section>';
-    h += '<p class="muted small"><a href="' + MAP.ROOT + 'what-is-map/">What is the MAP test? For parents</a></p>';
+        return '<a class="level" href="' + MAP.ROOT + 'train/?section=' + s.id + '"><b>' + s.name + '</b>' +
+          '<span>' + (BLURB[s.name] || '') + '</span>' +
+          '<em>Practice ' + s.name.toLowerCase() + ' &rarr;</em></a>';
+      }).join('') + '</div></section>';
+    /* the parents entry point lives in the site menu and footer, not twice on this page */
     el.innerHTML = h;
   }
 
