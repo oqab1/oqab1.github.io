@@ -220,7 +220,9 @@ td.num,th.num{text-align:right}
     oqAuth.ready.then(function(){
       return hostAllowed().then(function(ok){
         if(!ok){refuseHost();return null}
-        return startRoom(quiz);
+        return useSiteSession().then(function(){
+          return startRoom(quiz);
+        });
       });
     }).catch(function(e){
       app.innerHTML='<div class="panel"><h1>Host a live quiz</h1><p class="err">This laptop could not sign in to the quiz service, so a room cannot be opened. '+esc(String((e&&e.message)||e))+'</p></div>';
@@ -242,6 +244,22 @@ td.num,th.num{text-align:right}
     app.innerHTML='<div class="panel"><h1>Host a live quiz</h1>'+
       '<p class="err">Sign in to open a room. Anyone with an account can host; players join with a code or link and need no account.</p>'+
       '<p><a class="go" href="../account/" style="display:inline-block;text-decoration:none">Sign in</a></p></div>';
+  }
+  /* Brief v3: the room is created on the site's registered session, not on the
+     page's silent token. The new rules require a non-anonymous session for room
+     creation, so the page has to write with the account that is signed in. The
+     swap happens once, before the room is opened or resumed. */
+  function useSiteSession(){
+    return oqAuth.ready.then(function(){
+      var fb=window.firebase;
+      var u=(fb&&fb.auth&&fb.auth().currentUser)?fb.auth().currentUser:null;
+      if(!u)return false;
+      return u.getIdToken().then(function(t){
+        oqAuth.uid=function(){return u.uid};
+        oqAuth.token=function(){return t};
+        return true;
+      }).catch(function(){return false});
+    });
   }
   function startRoom(quiz){
       var code=code6();
@@ -276,7 +294,7 @@ td.num,th.num{text-align:right}
     var list=loadQuizzes();
     state.code=code;state.resuming=true;state.phase='pick';
     app.innerHTML='<div class="panel"><h1>Room '+esc(code)+'</h1><p class="small">Reading the room ...</p></div>';
-    oqAuth.ready.then(function(){
+    useSiteSession().then(function(){
       state.relay=makeRelay(code,onRoom);
       var tries=0;
       var wait=setInterval(function(){

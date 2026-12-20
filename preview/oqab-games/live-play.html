@@ -134,6 +134,7 @@ button:disabled{opacity:.5}
     if(bc)bc.onmessage=emit;
     window.addEventListener('storage',function(e){if(e.key===key)emit()});
     return {mode:'local',get:read,
+      snapshot:function(){emit();return Promise.resolve(read())},
       put:function(path,value){var r=read();setPath(r,path,value);localStorage.setItem(key,JSON.stringify(r));if(bc)bc.postMessage({t:'put'});emit()},
       patch:function(path,value){var r=read();var t=getPath(r,path)||{};Object.keys(value).forEach(function(k){t[k]=value[k]});setPath(r,path,t);localStorage.setItem(key,JSON.stringify(r));if(bc)bc.postMessage({t:'put'});emit()},
       remove:function(){localStorage.removeItem(key);if(bc)bc.postMessage({t:'put'});emit()}};
@@ -192,6 +193,14 @@ button:disabled{opacity:.5}
     }
     stream();
     return {mode:'rtdb',get:function(){return state},
+      /* One explicit read, for the moment right after a rejoin: the stream's
+         first snapshot can land before the join is acknowledged, and a room
+         with a question in progress writes nothing else to wake us up. */
+      snapshot:function(){
+        return fetch(base+'.json'+auth()).then(function(r){return r.json()}).then(function(d){
+          state=(d&&typeof d==='object')?d:{};onRoom(state);return state;
+        });
+      },
       put:function(path,value){return fetch(base+'/'+path+'.json'+auth(),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(value)})},
       /* PATCH changes only the named fields. A rejoin must never rewrite the
          whole player node: the student's answers live under it. */
@@ -375,11 +384,13 @@ button:disabled{opacity:.5}
       pr.then(function(res){
         if(res&&res.ok===false){screenJoinFailed('The room did not accept the join. Try again.');return}
         /* A reload lands here with the room snapshot already in hand, or a
-           moment before it. Redraw now and twice more, so a student who
-           refreshed mid-question gets the live question back instead of
-           sitting on the lobby screen. */
-        joined=true;render();
-        setTimeout(render,600);setTimeout(render,2000);
+           moment before it. Draw from an explicit read of the room the moment
+           the rejoin is acknowledged, and keep drawing on every later snapshot:
+           no timer is load-bearing, so a slow phone cannot miss the question. */
+        joined=true;
+        if(relay&&relay.snapshot){
+          relay.snapshot().then(function(){render()},function(){render()});
+        }else{render()}
       }).catch(function(){screenJoinFailed('The room could not be reached. Check the connection and try again.')});
     }else{joined=true;render()}
   }
