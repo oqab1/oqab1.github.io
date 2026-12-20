@@ -1,0 +1,152 @@
+{
+ "id": "grammar-lesson-16",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 3",
+ "lesson_number": 16,
+ "title": "Verb Tenses: Present, Past, and Future",
+ "book_page": 83,
+ "estimated_minutes": 5,
+ "goal_en": "I can identify present, past, and future tense verbs and write each tense correctly.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can identify present, past, and future tense verbs and write each tense correctly."
+  },
+  {
+   "type": "rule",
+   "title": "The rule",
+   "text": "The tense of a verb tells when an action takes place: present, past, or future.",
+   "steps": [
+    "Present tense: happening now, happens regularly, or a general truth. Use the base form, but add -s or -es with a singular noun or he or it: He hears, they hear.",
+    "Past tense: already happened. Many verbs add -ed: graded, visited, landed.",
+    "Future tense: will take place. Use will before the verb; shall is sometimes used with I or we: They will see, we shall be late."
+   ],
+   "hint": "Look for time clues: now, every day, yesterday, tomorrow."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 1",
+   "question": "Winter officially starts in December. What tense is 'starts'?",
+   "options": [
+    "present",
+    "past",
+    "future",
+    "none of these"
+   ],
+   "correct_index": 0,
+   "steps": [
+    "Starting in December is a general truth.",
+    "General truths use the present tense.",
+    "'Starts' also has -s for a singular subject."
+   ],
+   "explanation": {
+    "answer": "present",
+    "evidence_or_rule": "The present tense can express a general truth, as 'starts' does here.",
+    "distractor_note": "Nothing shows it already happened or will happen later.",
+    "strategy": "General truth means present tense."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 2",
+   "question": "Carlos will play in tomorrow's game. What tense is 'will play'?",
+   "options": [
+    "present",
+    "past",
+    "future",
+    "none of these"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "'Tomorrow' points to later time.",
+    "'Will' comes before the verb 'play'.",
+    "That is the future tense."
+   ],
+   "explanation": {
+    "answer": "future",
+    "evidence_or_rule": "The future tense uses will before the verb for an action that will take place.",
+    "distractor_note": "It is not present or past because the game has not happened yet.",
+    "strategy": "Will plus verb means future."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "The teacher graded papers yesterday. What tense is 'graded'?",
+   "options": [
+    "present",
+    "past",
+    "future",
+    "general truth"
+   ],
+   "correct_index": 1,
+   "hint": "'Yesterday' and the -ed ending point to completed time.",
+   "explanation": {
+    "answer": "past",
+    "evidence_or_rule": "The past tense names an action that already happened; 'graded' adds -ed.",
+    "distractor_note": "It is not happening now or later, and it is not a general truth.",
+    "strategy": "Check the time clue and the verb ending."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Squirrels gather nuts every autumn. What tense is 'gather'?",
+   "options": [
+    "past",
+    "future",
+    "present",
+    "none of these"
+   ],
+   "correct_index": 2,
+   "hint": "'Every autumn' shows a regular action.",
+   "explanation": {
+    "answer": "present",
+    "evidence_or_rule": "The present tense names an action that happens regularly; 'gather' is the base form with a plural subject.",
+    "distractor_note": "No -ed or will shows past or future time.",
+    "strategy": "Regular action means present tense."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Choose the correct present tense: The bus ___ every hour.",
+   "options": [
+    "stop",
+    "stops",
+    "stopped",
+    "will stop"
+   ],
+   "correct_index": 1,
+   "hint": "A singular subject takes -s or -es in the present tense.",
+   "explanation": {
+    "answer": "stops",
+    "evidence_or_rule": "With a singular noun subject, -s is added: the bus stops.",
+    "distractor_note": "'Stop' fits plural subjects, 'stopped' is past, and 'will stop' is future.",
+    "strategy": "Singular subject, add -s."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common trap: present tense -s depends on the subject",
+   "text": "Use the base form with most subjects, but add -s or -es when the subject is a singular noun or he or it. They speak, but he speaks. Students list, but the newspaper lists.",
+   "question": "Choose the correct sentence.",
+   "options": [
+    "They speaks every week.",
+    "He speaks every week.",
+    "He speak every week.",
+    "Students speaks every week."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "He speaks every week.",
+    "evidence_or_rule": "With 'he', -s is added to the present tense verb: he speaks.",
+    "distractor_note": "'They' and 'students' take the base form 'speak', and 'he speak' is missing the -s.",
+    "strategy": "Check the subject before adding -s."
+   }
+  }
+ ]
+}

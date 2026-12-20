@@ -1,0 +1,153 @@
+{
+ "id": "grammar-lesson-08",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 2",
+ "lesson_number": 8,
+ "title": "Nouns: Concrete, Abstract, and Collective",
+ "book_page": 63,
+ "estimated_minutes": 5,
+ "goal_en": "I can identify concrete, abstract, and collective nouns, and choose a verb that matches a collective noun.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can identify concrete, abstract, and collective nouns, and choose a verb that matches a collective noun."
+  },
+  {
+   "type": "rule",
+   "title": "The rule",
+   "text": "Concrete nouns name things you can recognize with your senses. Abstract nouns name ideas, qualities, or feelings. A collective noun gives a single name to a group of individuals.",
+   "steps": [
+    "Concrete: you can see, hear, touch, smell, or taste it — bridge, thunder, bread.",
+    "Abstract: you cannot recognize it with your senses — courage, honesty, freedom.",
+    "Collective: one word names a whole group — team, class, crowd, committee.",
+    "A collective noun is singular when the group acts as a unit, and plural when it refers to the individual members."
+   ],
+   "hint": "Ask three questions: Can I sense it? Is it an idea or feeling? Does it name a group?"
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 1",
+   "question": "The boys showed great courage during the rescue. Which word is an abstract noun?",
+   "options": [
+    "boys",
+    "showed",
+    "courage",
+    "during the rescue"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "Look for an idea, quality, or feeling.",
+    "You cannot see or touch courage itself.",
+    "'Courage' names a quality."
+   ],
+   "explanation": {
+    "answer": "courage",
+    "evidence_or_rule": "Abstract nouns name ideas, qualities, or feelings. 'Courage' names a quality.",
+    "distractor_note": "'Boys' names people you can see, 'during the rescue' tells when, and 'showed' is the action.",
+    "strategy": "Ask whether you can recognize it with your senses."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 2",
+   "question": "The team is practicing for the final match. Why is 'team' treated as singular here?",
+   "options": [
+    "The group acts as one unit",
+    "The players disagree with each other",
+    "The match is tomorrow",
+    "Practicing is an action"
+   ],
+   "correct_index": 0,
+   "steps": [
+    "'Team' is a collective noun naming a group.",
+    "The whole team practices together as one unit.",
+    "So the singular verb 'is' matches it."
+   ],
+   "explanation": {
+    "answer": "The group acts as one unit",
+    "evidence_or_rule": "When a collective noun refers to the group as a unit, it is singular. The team practices as one unit.",
+    "distractor_note": "Nothing shows the members acting separately or disagreeing, and the other choices do not explain the verb.",
+    "strategy": "Ask whether the group acts as one unit or as separate members."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Thunder rolled over the hills at night. Which concrete noun names something you can hear?",
+   "options": [
+    "rolled",
+    "Thunder",
+    "over the hills",
+    "night"
+   ],
+   "correct_index": 1,
+   "hint": "Concrete nouns can be recognized with your senses, including hearing.",
+   "explanation": {
+    "answer": "Thunder",
+    "evidence_or_rule": "'Thunder' names a sound you can hear, so it is a concrete noun.",
+    "distractor_note": "'Over the hills' tells where; 'rolled' is the action and 'night' tells when.",
+    "strategy": "Listen for the noun you can hear."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Honesty helps every team succeed. Which word is an abstract noun?",
+   "options": [
+    "helps",
+    "team",
+    "succeed",
+    "Honesty"
+   ],
+   "correct_index": 3,
+   "hint": "Abstract nouns name ideas, qualities, or feelings.",
+   "explanation": {
+    "answer": "Honesty",
+    "evidence_or_rule": "'Honesty' names a quality you cannot recognize with your senses, so it is abstract.",
+    "distractor_note": "'Team' is a collective noun, and 'helps' and 'succeed' are actions.",
+    "strategy": "Ask whether the word names a quality."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "The committee ___ about the plan with each other. Choose the verb that fits the members acting separately.",
+   "options": [
+    "has agreed with everyone",
+    "have disagreed",
+    "is agreeing",
+    "was formed"
+   ],
+   "correct_index": 1,
+   "hint": "When a collective noun refers to the individual members, it is plural.",
+   "explanation": {
+    "answer": "have disagreed",
+    "evidence_or_rule": "'With each other' shows the members acting separately, so the plural verb 'have disagreed' fits.",
+    "distractor_note": "The singular forms treat the committee as one unit, which does not fit 'with each other'.",
+    "strategy": "Look for words showing members acting separately."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common trap: a group word is not always plural",
+   "text": "A collective noun names a group, but it is not automatically plural. If the group acts as a unit, use a singular verb. If the members act separately, use a plural verb.",
+   "question": "The class ___ visiting the museum together today. Choose the correct verb.",
+   "options": [
+    "are",
+    "were",
+    "is",
+    "have been"
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "is",
+    "evidence_or_rule": "The class visits together as one unit, so the collective noun is singular and takes 'is'.",
+    "distractor_note": "'Together' shows one unit, not separate members, so the plural verbs do not fit.",
+    "strategy": "Decide first: one unit, or separate members?"
+   }
+  }
+ ]
+}

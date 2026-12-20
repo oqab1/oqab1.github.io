@@ -1,0 +1,152 @@
+{
+ "id": "grammar-lesson-39",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 6",
+ "lesson_number": 39,
+ "title": "Pronouns as Objects of Prepositions",
+ "book_page": 143,
+ "estimated_minutes": 5,
+ "goal_en": "I can use object pronouns, including whom, after prepositions.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your Goal",
+   "text": "I can use object pronouns, including whom, after prepositions.",
+   "goal_en": "I can use object pronouns, including whom, after prepositions."
+  },
+  {
+   "type": "rule",
+   "title": "The Rule",
+   "text": "When a pronoun is the object of a preposition, use an object pronoun: me, him, them, or us. This is true even in a compound object, as in 'with Omar and me.' After a preposition, use the object pronoun whom, not who.",
+   "steps": [
+    "Find the preposition.",
+    "Check the pronoun after it.",
+    "Use an object pronoun.",
+    "In a compound object, cover the other name and test again."
+   ],
+   "hint": "After a preposition: me, him, them, us, whom."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 1",
+   "question": "Please pass the ball to ___.",
+   "options": [
+    "I",
+    "me",
+    "we",
+    "he"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "To is a preposition.",
+    "After to, use the object pronoun me."
+   ],
+   "explanation": {
+    "answer": "me",
+    "evidence_or_rule": "Me is the object pronoun after to.",
+    "distractor_note": "I, we, and he are subject pronouns.",
+    "strategy": "After a preposition: me, him, them, us, whom."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 2",
+   "question": "The coach spoke to Omar and ___.",
+   "options": [
+    "I",
+    "we",
+    "me",
+    "he"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "Cover Omar: the coach spoke to ___.",
+    "To me sounds right, so use me."
+   ],
+   "explanation": {
+    "answer": "me",
+    "evidence_or_rule": "In a compound object, the pronoun is still an object pronoun: me.",
+    "distractor_note": "I is tempting, but a subject pronoun cannot follow to.",
+    "strategy": "After a preposition: me, him, them, us, whom."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 1",
+   "question": "To ___ did you send the message?",
+   "options": [
+    "who",
+    "whom",
+    "whoever",
+    "they"
+   ],
+   "correct_index": 1,
+   "hint": "After a preposition: me, him, them, us, whom.",
+   "explanation": {
+    "answer": "whom",
+    "evidence_or_rule": "After the preposition to, use whom.",
+    "distractor_note": "Who and whoever are subject forms.",
+    "strategy": "After a preposition: me, him, them, us, whom."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 2",
+   "question": "Do not leave without ___.",
+   "options": [
+    "we",
+    "they",
+    "us",
+    "he"
+   ],
+   "correct_index": 2,
+   "hint": "After a preposition: me, him, them, us, whom.",
+   "explanation": {
+    "answer": "us",
+    "evidence_or_rule": "Without is a preposition, so use the object pronoun us.",
+    "distractor_note": "We, they, and he are subject pronouns.",
+    "strategy": "After a preposition: me, him, them, us, whom."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 3",
+   "question": "This seat is saved for ___.",
+   "options": [
+    "he",
+    "they",
+    "we",
+    "him"
+   ],
+   "correct_index": 3,
+   "hint": "After a preposition: me, him, them, us, whom.",
+   "explanation": {
+    "answer": "him",
+    "evidence_or_rule": "For is a preposition, so use him.",
+    "distractor_note": "He is a subject pronoun, not an object pronoun.",
+    "strategy": "After a preposition: me, him, them, us, whom."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common Trap",
+   "text": "'Between you and I' is a common error. Between is a preposition, so say 'between you and me.'",
+   "question": "Between you and ___, the plan is ready.",
+   "options": [
+    "I",
+    "me",
+    "we",
+    "he"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "me",
+    "evidence_or_rule": "Between takes the object pronoun me.",
+    "distractor_note": "I sounds formal, but it is still a subject pronoun.",
+    "strategy": "After a preposition: me, him, them, us, whom."
+   }
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "id": "grammar-lesson-01",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 1",
+ "lesson_number": 1,
+ "title": "Kinds of Sentences: Declarative and Interrogative",
+ "book_page": 47,
+ "estimated_minutes": 5,
+ "goal_en": "I can tell declarative sentences from interrogative sentences and punctuate each one correctly.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can tell declarative sentences from interrogative sentences and punctuate each one correctly."
+  },
+  {
+   "type": "rule",
+   "title": "The rule",
+   "text": "A sentence is a group of words that expresses a complete thought. A declarative sentence makes a statement, begins with a capital letter, and ends with a period. An interrogative sentence asks a question, begins with a capital letter, and ends with a question mark.",
+   "steps": [
+    "Ask what the sentence does: does it tell something, or does it ask something?",
+    "A statement is declarative: The library opens at eight.",
+    "A question is interrogative: When does the library open?",
+    "Check the end mark last: a period for a statement, a question mark for a question."
+   ],
+   "hint": "Purpose first, punctuation second. The end mark should match what the sentence does."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 1",
+   "question": "The school bus arrives at seven in the morning. What kind of sentence is this?",
+   "options": [
+    "interrogative (asks a question)",
+    "declarative (makes a statement)",
+    "exclamatory (shows strong feeling)",
+    "imperative (gives a command or request)"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Read the sentence: it tells when the bus arrives.",
+    "It is not asking for information.",
+    "A statement ending with a period is declarative."
+   ],
+   "explanation": {
+    "answer": "declarative (makes a statement)",
+    "evidence_or_rule": "A declarative sentence makes a statement and ends with a period. This sentence states when the bus arrives.",
+    "distractor_note": "It does not ask a question, show strong feeling, or give a command.",
+    "strategy": "Ask: does it tell, or does it ask?"
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 2",
+   "question": "Did the boys bring their notebooks to class? What kind of sentence is this?",
+   "options": [
+    "declarative (makes a statement)",
+    "exclamatory (shows strong feeling)",
+    "interrogative (asks a question)",
+    "imperative (gives a command or request)"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "The sentence asks for information.",
+    "It ends with a question mark.",
+    "A sentence that asks a question is interrogative."
+   ],
+   "explanation": {
+    "answer": "interrogative (asks a question)",
+    "evidence_or_rule": "An interrogative sentence asks a question and ends with a question mark.",
+    "distractor_note": "It makes no statement, gives no command, and shows no strong feeling.",
+    "strategy": "A question mark plus a question word order signals interrogative."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Which sentence is interrogative?",
+   "options": [
+    "Where did the team leave the soccer ball?",
+    "The team left the soccer ball near the school gate.",
+    "Our class visited the science museum last Tuesday morning.",
+    "The soccer ball rolled slowly across the wet grass today."
+   ],
+   "correct_index": 0,
+   "hint": "Only one choice ends with a question mark.",
+   "explanation": {
+    "answer": "Where did the team leave the soccer ball?",
+    "evidence_or_rule": "An interrogative sentence asks a question. This one asks where the ball was left.",
+    "distractor_note": "The other choices make statements and end with periods.",
+    "strategy": "Look for the sentence that asks for information."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "What punctuation mark ends a declarative sentence?",
+   "options": [
+    "a question mark (?)",
+    "an exclamation point (!)",
+    "a comma and a conjunction",
+    "a period (.)"
+   ],
+   "correct_index": 3,
+   "hint": "Think of the mark after a plain statement.",
+   "explanation": {
+    "answer": "a period (.)",
+    "evidence_or_rule": "A declarative sentence makes a statement and ends with a period.",
+    "distractor_note": "A question mark ends a question, and a comma never ends a sentence by itself.",
+    "strategy": "Match the end mark to the purpose of the sentence."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Which sentence is declarative?",
+   "options": [
+    "Do mountains cover the northern part of the country?",
+    "Where are the tallest mountains in the northern country?",
+    "Mountains cover the northern part of the country.",
+    "How high are the mountains in the northern part today?"
+   ],
+   "correct_index": 2,
+   "hint": "Check the end marks.",
+   "explanation": {
+    "answer": "Mountains cover the northern part of the country.",
+    "evidence_or_rule": "A declarative sentence makes a statement. This sentence states a fact about the country.",
+    "distractor_note": "The other choices ask questions and end with question marks.",
+    "strategy": "Find the choice that tells instead of asks."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common trap: a question word does not always make a question",
+   "text": "A sentence can mention a question word inside a statement. Judge the whole sentence by its purpose and its end mark, not by one word.",
+   "question": "The teacher explained why the sky looks blue. What kind of sentence is this?",
+   "options": [
+    "interrogative (asks a question)",
+    "declarative (makes a statement)",
+    "exclamatory (shows strong feeling)",
+    "imperative (gives a command or request)"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "declarative (makes a statement)",
+    "evidence_or_rule": "The sentence makes a statement about what the teacher explained, so it is declarative, even though it contains the word 'why'.",
+    "distractor_note": "It does not ask the reader anything, so it is not interrogative.",
+    "strategy": "Judge the whole sentence, not a single word inside it."
+   }
+  }
+ ]
+}

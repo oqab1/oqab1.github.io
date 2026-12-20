@@ -1,0 +1,153 @@
+{
+ "id": "grammar-lesson-11",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 2",
+ "lesson_number": 11,
+ "title": "Appositives",
+ "book_page": 69,
+ "estimated_minutes": 5,
+ "goal_en": "I can identify appositives and appositive phrases, and use commas to set many of them off.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can identify appositives and appositive phrases, and use commas to set many of them off."
+  },
+  {
+   "type": "rule",
+   "title": "The rule",
+   "text": "An appositive is a noun placed next to another noun to identify it or add information about it. An appositive phrase includes an appositive and other words that describe it.",
+   "steps": [
+    "Find two nouns side by side that name the same person or thing.",
+    "The second noun renames or identifies the first: Omar, the captain, led the team.",
+    "An appositive phrase adds describing words: Omar, the team captain, led the team.",
+    "Many appositives and appositive phrases are set off by commas."
+   ],
+   "hint": "Ask: Which noun does this noun rename or identify?"
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 1",
+   "question": "Omar, the captain, led the team onto the field. Which word is the appositive?",
+   "options": [
+    "Omar",
+    "captain",
+    "led",
+    "onto the field"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Find the noun 'Omar'.",
+    "The noun next to it is 'captain'.",
+    "'Captain' identifies Omar, so it is the appositive."
+   ],
+   "explanation": {
+    "answer": "captain",
+    "evidence_or_rule": "An appositive is a noun placed next to another noun to identify it. 'Captain' identifies Omar.",
+    "distractor_note": "'Omar' is the noun being identified, 'led' is the action, and 'onto the field' tells where.",
+    "strategy": "Look for the second noun that renames the first."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 2",
+   "question": "The Nile, the longest river in Africa, flows north. Which words form the appositive phrase?",
+   "options": [
+    "The Nile",
+    "the longest river in Africa, flows north",
+    "the longest river in Africa",
+    "in Africa"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "The first noun is 'the Nile'.",
+    "The words next to it rename it.",
+    "The whole group, including describing words, is the appositive phrase."
+   ],
+   "explanation": {
+    "answer": "the longest river in Africa",
+    "evidence_or_rule": "An appositive phrase includes an appositive and words describing it. 'The longest river in Africa' renames the Nile.",
+    "distractor_note": "'The Nile' is the noun being identified, and 'flows north' is the action; 'in Africa' is only part of the phrase.",
+    "strategy": "Take the whole renaming group, not just part of it."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "My brother Sami plays football every Friday. Which word is the appositive?",
+   "options": [
+    "brother",
+    "plays",
+    "Sami",
+    "football"
+   ],
+   "correct_index": 2,
+   "hint": "An appositive sits next to the noun it identifies.",
+   "explanation": {
+    "answer": "Sami",
+    "evidence_or_rule": "'Sami' sits next to 'brother' and identifies which brother, so it is the appositive.",
+    "distractor_note": "'Brother' is the noun being identified, 'plays' is the action, and 'football' names the game.",
+    "strategy": "Ask which noun identifies the brother."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Mr. Khalid, our science teacher, opened the lab. Which noun does the appositive phrase identify?",
+   "options": [
+    "lab",
+    "our science teacher",
+    "Mr. Khalid",
+    "science"
+   ],
+   "correct_index": 2,
+   "hint": "The appositive phrase renames the noun before it.",
+   "explanation": {
+    "answer": "Mr. Khalid",
+    "evidence_or_rule": "'Our science teacher' renames and identifies Mr. Khalid.",
+    "distractor_note": "'Our science teacher' is the appositive phrase itself, and 'lab' comes later in the sentence.",
+    "strategy": "Look at the noun just before the commas."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Choose the appositive phrase: The library, ___, opens early.",
+   "options": [
+    "a quiet place for reading",
+    "very quiet today",
+    "opens early",
+    "near the school gate outside"
+   ],
+   "correct_index": 0,
+   "hint": "An appositive phrase is built around a noun that renames another noun.",
+   "explanation": {
+    "answer": "a quiet place for reading",
+    "evidence_or_rule": "'A quiet place for reading' is built around the noun 'place' and renames the library.",
+    "distractor_note": "The other choices describe or locate the library but contain no noun renaming it.",
+    "strategy": "Look for a noun that renames 'library'."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common trap: not every describing word is an appositive",
+   "text": "An appositive is a noun, not just a describing word. 'Tall' describes the captain, but it does not rename him, so it is not an appositive.",
+   "question": "The tall captain, a strong leader, spoke to the team. Which words form the appositive phrase?",
+   "options": [
+    "The tall captain",
+    "a strong leader",
+    "spoke to the team",
+    "the team"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "a strong leader",
+    "evidence_or_rule": "'A strong leader' is built around the noun 'leader' and renames the captain, so it is the appositive phrase.",
+    "distractor_note": "'Tall' only describes the captain; it is not a noun and does not rename him.",
+    "strategy": "An appositive must rename, not only describe."
+   }
+  }
+ ]
+}

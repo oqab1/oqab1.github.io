@@ -1,0 +1,151 @@
+{
+ "id": "grammar-lesson-46",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 7",
+ "lesson_number": 46,
+ "title": "Noun Clauses",
+ "book_page": 161,
+ "estimated_minutes": 5,
+ "goal_en": "I can find noun clauses and tell whether each is a subject, object, predicate noun, or object of a preposition.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your Goal",
+   "text": "I can find noun clauses and tell whether each is a subject, object, predicate noun, or object of a preposition.",
+   "goal_en": "I can find noun clauses and tell whether each is a subject, object, predicate noun, or object of a preposition."
+  },
+  {
+   "type": "rule",
+   "title": "The Rule",
+   "text": "A noun clause is a subordinate clause used as a noun. It may serve as a subject, direct object, predicate noun, or object of a preposition. Words that introduce noun clauses include how, however, that, what, whatever, when, where, which, whichever, who, whom, whomever, whoever, whose, and why.",
+   "steps": [
+    "Find the subordinate clause.",
+    "Try replacing it with 'it.'",
+    "Name its job: subject, direct object, predicate noun, or object of a preposition."
+   ],
+   "hint": "If the clause can be replaced by 'it,' it is acting as a noun."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 1",
+   "question": "In 'I know that the match is today,' which is the noun clause?",
+   "options": [
+    "I know the match schedule",
+    "that the match is today",
+    "the match is today at noon",
+    "know that the match is on"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Ask: know what?",
+    "The clause answers that question."
+   ],
+   "explanation": {
+    "answer": "that the match is today",
+    "evidence_or_rule": "It is the object of 'know,' acting as a noun.",
+    "distractor_note": "The main clause is 'I know.'",
+    "strategy": "Try replacing the clause with 'it': if it works, it acts as a noun."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 2",
+   "question": "In 'What Omar said surprised us,' the noun clause acts as ___.",
+   "options": [
+    "direct object of the verb",
+    "predicate noun after a verb",
+    "subject",
+    "object of a preposition"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "The clause comes before 'surprised.'",
+    "It is what the sentence is about."
+   ],
+   "explanation": {
+    "answer": "subject",
+    "evidence_or_rule": "A noun clause before the main verb can be the subject.",
+    "distractor_note": "It is not receiving an action.",
+    "strategy": "Try replacing the clause with 'it': if it works, it acts as a noun."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 1",
+   "question": "Choose the best word: Tell me ___ you found the key.",
+   "options": [
+    "where",
+    "who",
+    "whose",
+    "whom"
+   ],
+   "correct_index": 0,
+   "hint": "The clause is about a place.",
+   "explanation": {
+    "answer": "where",
+    "evidence_or_rule": "'Where' introduces a noun clause of place.",
+    "distractor_note": "The clause is the object of 'tell.'",
+    "strategy": "Try replacing the clause with 'it': if it works, it acts as a noun."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 2",
+   "question": "In 'This is how we solved it,' the noun clause acts as ___.",
+   "options": [
+    "subject of the whole sentence",
+    "direct object of the verb",
+    "object of a preposition",
+    "predicate noun"
+   ],
+   "correct_index": 3,
+   "hint": "It follows the linking verb 'is.'",
+   "explanation": {
+    "answer": "predicate noun",
+    "evidence_or_rule": "It renames 'this,' so it is a predicate noun.",
+    "distractor_note": "A linking verb does not take a direct object.",
+    "strategy": "Try replacing the clause with 'it': if it works, it acts as a noun."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 3",
+   "question": "Choose the best word: ___ finishes first may ring the bell.",
+   "options": [
+    "Whomever",
+    "Whose",
+    "Whoever",
+    "Which"
+   ],
+   "correct_index": 2,
+   "hint": "The word is the subject of 'finishes.'",
+   "explanation": {
+    "answer": "Whoever",
+    "evidence_or_rule": "'Whoever' is the subject form.",
+    "distractor_note": "'Whomever' is the object form.",
+    "strategy": "Try replacing the clause with 'it': if it works, it acts as a noun."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common Trap",
+   "text": "Do not confuse 'whoever' (subject) with 'whomever' (object). Check the word's job inside its own clause.",
+   "question": "Choose the best word: You may ask ___ you like for help.",
+   "options": [
+    "whoever",
+    "whomever",
+    "whose",
+    "whichever"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "whomever",
+    "evidence_or_rule": "'Whomever' is the object form.",
+    "distractor_note": "'Whoever' would be a subject form.",
+    "strategy": "Try replacing the clause with 'it': if it works, it acts as a noun."
+   }
+  }
+ ]
+}

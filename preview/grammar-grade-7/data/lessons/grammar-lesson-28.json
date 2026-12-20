@@ -1,0 +1,153 @@
+{
+ "id": "grammar-lesson-28",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 5",
+ "lesson_number": 28,
+ "title": "Adjectives",
+ "book_page": 117,
+ "estimated_minutes": 5,
+ "goal_en": "I can identify adjectives, predicate adjectives, and participle adjectives, and explain what each one describes.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can identify adjectives, predicate adjectives, and participle adjectives, and explain what each one describes."
+  },
+  {
+   "type": "rule",
+   "title": "The rule",
+   "text": "An adjective describes a noun or pronoun. It can tell size, shape, color, texture, feeling, sound, smell, number, or condition.",
+   "steps": [
+    "Ask: What kind? How many? What condition? The word that answers is often an adjective.",
+    "Most adjectives come before the noun they describe: the narrow bridge.",
+    "A predicate adjective follows a linking verb (such as is, was, seem, or become) and describes the subject: The bridge is narrow.",
+    "Verb forms can work as adjectives: present participles end in -ing (dripping water) and past participles usually end in -ed (a repaired gate)."
+   ],
+   "hint": "First find the noun or subject. Then ask which word describes it, and where that word sits in the sentence."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 1",
+   "question": "The rough trail climbed toward the top of the hill. Which word is an adjective describing 'trail'?",
+   "options": [
+    "rough",
+    "trail",
+    "climbed",
+    "quickly"
+   ],
+   "correct_index": 0,
+   "steps": [
+    "Find the noun: trail.",
+    "Ask what kind of trail it is.",
+    "'Rough' answers that question and comes before the noun."
+   ],
+   "explanation": {
+    "answer": "rough",
+    "evidence_or_rule": "An adjective describes a noun, and most adjectives come before the noun they modify. 'Rough' tells the condition of the trail.",
+    "distractor_note": "'Trail' is the noun itself, 'climbed' is the action, and 'quickly' would describe an action, not the trail.",
+    "strategy": "Find the noun first, then ask what kind it is."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 2",
+   "question": "After the long practice, the players were tired. Which word is the predicate adjective?",
+   "options": [
+    "practice",
+    "players",
+    "tired",
+    "long"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "Find the subject: the players.",
+    "Find the linking verb: were.",
+    "The word after 'were' that describes the players is 'tired'."
+   ],
+   "explanation": {
+    "answer": "tired",
+    "evidence_or_rule": "A predicate adjective follows a linking verb and modifies the subject. 'Tired' follows 'were' and describes the players.",
+    "distractor_note": "'Long' is an adjective too, but it sits before 'practice', so it is not a predicate adjective. 'Practice' and 'players' are nouns.",
+    "strategy": "Look after the linking verb for a word describing the subject."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Seven students built a model bridge in science class. Which word is an adjective telling how many?",
+   "options": [
+    "students",
+    "seven",
+    "built",
+    "carefully"
+   ],
+   "correct_index": 1,
+   "hint": "Adjectives can tell number, not only color or size.",
+   "explanation": {
+    "answer": "seven",
+    "evidence_or_rule": "An adjective can give the number of a noun. 'Seven' tells how many students there are.",
+    "distractor_note": "'Students' is the noun, 'built' is the action, and 'carefully' describes how they built.",
+    "strategy": "Ask 'how many?' about the noun."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "The dripping faucet kept the boys awake yesterday. Which word is a present participle used as an adjective?",
+   "options": [
+    "faucet",
+    "yesterday",
+    "awake",
+    "dripping"
+   ],
+   "correct_index": 3,
+   "hint": "Present participles are formed by adding -ing to a verb.",
+   "explanation": {
+    "answer": "dripping",
+    "evidence_or_rule": "A present participle ends in -ing and can be used as an adjective. 'Dripping' describes the faucet.",
+    "distractor_note": "'Faucet' is the noun described, 'yesterday' tells when, and 'awake' is an adjective but not an -ing participle.",
+    "strategy": "Look for the -ing verb form that describes a noun."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "The coach seemed proud after the victory. Which word is the predicate adjective?",
+   "options": [
+    "coach",
+    "seemed",
+    "proud",
+    "victory"
+   ],
+   "correct_index": 2,
+   "hint": "A predicate adjective follows a linking verb and describes the subject.",
+   "explanation": {
+    "answer": "proud",
+    "evidence_or_rule": "'Proud' follows the linking verb 'seemed' and describes the subject, the coach.",
+    "distractor_note": "'Coach' and 'victory' are nouns, and 'seemed' is the linking verb itself.",
+    "strategy": "Find the linking verb, then check the describing word after it."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common trap: -ed does not always mean adjective",
+   "text": "A word ending in -ed is not automatically an adjective. Check its job: if it shows the action, it is a verb. If it describes a noun, it is a past participle used as an adjective.",
+   "question": "The boys repaired the broken gate. Which word is an adjective describing 'gate'?",
+   "options": [
+    "repaired",
+    "broken",
+    "boys",
+    "gate"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "broken",
+    "evidence_or_rule": "'Broken' is a past participle used as an adjective; it describes the condition of the gate.",
+    "distractor_note": "'Repaired' also ends in -ed, but it is the action the boys did, so it is the verb, not an adjective.",
+    "strategy": "Ask what job the -ed word does: action or description?"
+   }
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "id": "grammar-lesson-07",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 2",
+ "lesson_number": 7,
+ "title": "Nouns: Proper and Common",
+ "book_page": 61,
+ "estimated_minutes": 5,
+ "goal_en": "I can identify singular and plural nouns, and tell common nouns from proper nouns.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can identify singular and plural nouns, and tell common nouns from proper nouns."
+  },
+  {
+   "type": "rule",
+   "title": "The rule",
+   "text": "A noun names a person, place, thing, or idea. A common noun names any person, place, thing, or idea. A proper noun names a specific person, place, thing, or idea.",
+   "steps": [
+    "A singular noun names one: student, bench, hotel, truth.",
+    "A plural noun names more than one. Plurals are usually formed by adding -s or -es: students, benches.",
+    "Ask: Is it any one, or a specific one? 'City' is common; 'Riyadh' is proper.",
+    "Proper nouns begin with capital letters, even in the middle of a sentence."
+   ],
+   "hint": "General word or specific name? That question separates common from proper."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 1",
+   "question": "Omar visited a museum in Riyadh yesterday. Which word is a proper noun?",
+   "options": [
+    "museum",
+    "visited",
+    "Riyadh",
+    "yesterday"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "Look for a specific name.",
+    "'Museum' could be any museum, so it is common.",
+    "'Riyadh' names one specific city."
+   ],
+   "explanation": {
+    "answer": "Riyadh",
+    "evidence_or_rule": "A proper noun names a specific person, place, thing, or idea. 'Riyadh' names a specific city.",
+    "distractor_note": "'Museum' is a common noun, 'visited' is the action, and 'yesterday' tells when.",
+    "strategy": "Ask whether the word names any one or a specific one."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 2",
+   "question": "Yesterday, the students carried boxes into the school. Which plural noun names people?",
+   "options": [
+    "students",
+    "yesterday",
+    "carried",
+    "boxes"
+   ],
+   "correct_index": 0,
+   "steps": [
+    "A plural noun names more than one.",
+    "Both 'students' and 'boxes' are plural.",
+    "Only 'students' names people."
+   ],
+   "explanation": {
+    "answer": "students",
+    "evidence_or_rule": "A plural noun names more than one person, place, thing, or idea. 'Students' names more than one person.",
+    "distractor_note": "'Boxes' is plural too, but it names things, not people. 'Yesterday' tells when and 'carried' is the action.",
+    "strategy": "Check both parts of the question: plural, and naming people."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "The teacher carefully opened the atlas. Which common noun names a person?",
+   "options": [
+    "atlas",
+    "teacher",
+    "carefully",
+    "opened"
+   ],
+   "correct_index": 1,
+   "hint": "A common noun names any person, place, thing, or idea.",
+   "explanation": {
+    "answer": "teacher",
+    "evidence_or_rule": "'Teacher' names any person who teaches, not one specific named person, so it is a common noun.",
+    "distractor_note": "'Atlas' is a common noun too, but it names a thing. 'Carefully' tells how and 'opened' is the action.",
+    "strategy": "Check both parts: common noun, and naming a person."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Yesterday, the benches stood near the fountain. Which word is a singular noun?",
+   "options": [
+    "benches",
+    "stood",
+    "yesterday",
+    "fountain"
+   ],
+   "correct_index": 3,
+   "hint": "A singular noun names one person, place, thing, or idea.",
+   "explanation": {
+    "answer": "fountain",
+    "evidence_or_rule": "'Fountain' names one thing, so it is singular.",
+    "distractor_note": "'Benches' names more than one, 'stood' is the action, and 'yesterday' tells when.",
+    "strategy": "Ask whether the noun names one or more than one."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Yesterday, our class read about the Stone Age. Which words form a proper noun?",
+   "options": [
+    "class",
+    "yesterday",
+    "Stone Age",
+    "read"
+   ],
+   "correct_index": 2,
+   "hint": "A proper noun can name a specific idea or period, not only a person or place.",
+   "explanation": {
+    "answer": "Stone Age",
+    "evidence_or_rule": "'Stone Age' names one specific period, so it is a proper noun.",
+    "distractor_note": "'Class' is a common noun, 'read' is the action, and 'yesterday' tells when.",
+    "strategy": "Look for the specific name, even when it names a period."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common trap: a capital letter at the start",
+   "text": "The first word of a sentence always begins with a capital letter. That does not make it a proper noun. A proper noun names a specific person, place, thing, or idea.",
+   "question": "Students visited a museum in Jeddah. Which word is a proper noun?",
+   "options": [
+    "Students",
+    "visited",
+    "museum",
+    "Jeddah"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Jeddah",
+    "evidence_or_rule": "'Jeddah' names a specific city, so it is a proper noun.",
+    "distractor_note": "'Students' is capitalized only because it starts the sentence; it names any students, so it is common. 'Museum' is also common.",
+    "strategy": "Ignore the first word's capital and ask: any one, or a specific one?"
+   }
+  }
+ ]
+}

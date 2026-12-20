@@ -1,0 +1,31 @@
+{
+ "id": "grammar-unit1-review",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 1",
+ "lesson_number": null,
+ "title": "Unit 1 Review: Subjects, Predicates, and Sentences",
+ "book_page": null,
+ "estimated_minutes": 10,
+ "goal_en": "I can use what I learned in Lessons 1 to 6 about kinds of sentences, subjects, predicates, fragments, and simple and compound sentences.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can use what I learned in Lessons 1 to 6 about kinds of sentences, subjects, predicates, fragments, and simple and compound sentences."
+  },
+  {
+   "type": "rule",
+   "title": "Review the rules",
+   "text": "A declarative sentence makes a statement, an interrogative sentence asks a question, an exclamatory sentence expresses strong feeling, and an imperative sentence gives a command or request with 'you' understood. Every sentence has a subject and a predicate. Two subjects sharing a predicate form a compound subject, and two verbs sharing a subject form a compound predicate. A group of words without both a subject and a predicate is a fragment. A simple sentence has one subject and one predicate, though either may be compound. A compound sentence joins two or more simple sentences with a comma and a coordinating conjunction or with a semicolon.",
+   "steps": [
+    "First ask what the sentence does: tell, ask, command, or show strong feeling.",
+    "Find the subject and the verb or verbs.",
+    "Check that the thought is complete, so it is not a fragment.",
+    "Count subject-predicate pairs to tell simple sentences from compound sentences."
+   ],
+   "hint": "Purpose, subject, verb, complete thought: check them in that order."
+  }
+ ]
+}

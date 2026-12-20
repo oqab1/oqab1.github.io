@@ -1,0 +1,152 @@
+{
+ "id": "grammar-lesson-19",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 3",
+ "lesson_number": 19,
+ "title": "Perfect Tenses: Present and Past",
+ "book_page": 93,
+ "estimated_minutes": 5,
+ "goal_en": "I can form the present perfect and past perfect and explain how the past perfect shows an action before another past action.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can form the present perfect and past perfect and explain how the past perfect shows an action before another past action."
+  },
+  {
+   "type": "rule",
+   "title": "The rule",
+   "text": "Perfect tenses use a form of have plus the past participle of the main verb. The form of have tells you which perfect tense it is.",
+   "steps": [
+    "Present perfect: have or has + past participle. It names an action that happened some time in the past, or one that happened in the past and is still happening now: They have traveled; he has traveled.",
+    "Past perfect: had + past participle. It names an action that happened before another event or action in the past: They had traveled before the storm arrived.",
+    "Use has with he or it, have with I, you, we, and they, and had with every subject."
+   ],
+   "hint": "Find the form of have first: have/has means present perfect; had means past perfect. Then check the past participle."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 1",
+   "question": "The boys have finished the project. Which tense is 'have finished'?",
+   "options": [
+    "present perfect",
+    "past perfect",
+    "past progressive",
+    "present progressive"
+   ],
+   "correct_index": 0,
+   "steps": [
+    "Find the verb phrase: have finished.",
+    "'Have' is a present form of the helping verb.",
+    "Have + past participle = present perfect."
+   ],
+   "explanation": {
+    "answer": "present perfect",
+    "evidence_or_rule": "The present perfect is have or has plus a past participle: 'have finished'.",
+    "distractor_note": "Past perfect needs 'had', and progressive forms use a form of be with an -ing word.",
+    "strategy": "Look at the form of have."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 2",
+   "question": "By the time the match started, the team had practiced for an hour. Which tense is 'had practiced'?",
+   "options": [
+    "present perfect",
+    "present progressive",
+    "past perfect",
+    "past progressive"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "Find the verb phrase: had practiced.",
+    "'Had' is the past form of have.",
+    "The practicing happened before the match started."
+   ],
+   "explanation": {
+    "answer": "past perfect",
+    "evidence_or_rule": "The past perfect is had plus a past participle, and it names an action before another past action: practicing before the match started.",
+    "distractor_note": "Present perfect needs have or has, and progressive forms need a form of be with an -ing word.",
+    "strategy": "Had plus a past participle signals past perfect."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "My brother ___ visited the museum twice. Choose the present perfect helping verb.",
+   "options": [
+    "have",
+    "has",
+    "had",
+    "is"
+   ],
+   "correct_index": 1,
+   "hint": "The tense is present perfect, so the helping verb is have or has.",
+   "explanation": {
+    "answer": "has",
+    "evidence_or_rule": "Present perfect uses have or has plus a past participle. 'Has' fits 'brother' before 'visited'.",
+    "distractor_note": "'Have' does not fit the singular subject, 'had' makes the past perfect, and 'is' needs an -ing word.",
+    "strategy": "Match has to a singular subject like brother."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "The students ___ cleaned the classroom before the guests arrived. Choose the past perfect helping verb.",
+   "options": [
+    "have",
+    "has",
+    "were",
+    "had"
+   ],
+   "correct_index": 3,
+   "hint": "Two past actions: cleaning first, guests arriving second.",
+   "explanation": {
+    "answer": "had",
+    "evidence_or_rule": "The cleaning happened before another past action, so use the past perfect: 'had cleaned'.",
+    "distractor_note": "'Have' and 'has' make the present perfect, and 'were' needs an -ing word.",
+    "strategy": "Before another past action points to had."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Which sentence uses the present perfect?",
+   "options": [
+    "We had collected the books for the library.",
+    "We are collecting the books for the library.",
+    "We have collected the books for the library.",
+    "We were collecting the books for the library."
+   ],
+   "correct_index": 2,
+   "hint": "Check the helping verb before the past participle.",
+   "explanation": {
+    "answer": "We have collected the books for the library.",
+    "evidence_or_rule": "'Have collected' is have plus a past participle, so it is present perfect.",
+    "distractor_note": "'Had collected' is past perfect, and 'are collecting' and 'were collecting' are progressive forms.",
+    "strategy": "Present perfect needs have or has, not had or be."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common trap: had does not mean 'more past' by itself",
+   "text": "Use the past perfect when you need to show order: one past action finished before another past action happened.",
+   "question": "The rain had stopped before we left the school. Why is 'had stopped' used here?",
+   "options": [
+    "It happened before another past action.",
+    "It is still happening right now at school.",
+    "It happens every day before we leave.",
+    "It will happen before we leave tomorrow."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "It happened before another past action.",
+    "evidence_or_rule": "The past perfect names an action that happened before another event in the past: the rain stopped before we left.",
+    "distractor_note": "An action still happening now or repeated daily is not past perfect, and 'had stopped' cannot name a future action.",
+    "strategy": "Find the second past action; the had-action came first."
+   }
+  }
+ ]
+}

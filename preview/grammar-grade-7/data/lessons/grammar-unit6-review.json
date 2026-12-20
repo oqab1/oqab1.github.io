@@ -1,0 +1,72 @@
+{
+ "id": "grammar-unit6-review",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 6",
+ "lesson_number": null,
+ "title": "Unit 6 Review: Prepositions, Conjunctions, and Interjections",
+ "book_page": 141,
+ "estimated_minutes": 10,
+ "goal_en": "I can mix and apply the rules from Lessons 38-41: prepositions, object pronouns, adjective and adverb phrases, conjunctions, and interjections.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can mix and apply the rules from Lessons 38-41: prepositions, object pronouns, adjective and adverb phrases, conjunctions, and interjections."
+  },
+  {
+   "type": "rule",
+   "title": "Review map",
+   "text": "First find the preposition and its object. Then ask what job the phrase does, check pronoun forms after prepositions, match conjunction pairs, and punctuate interjections by feeling.",
+   "steps": [
+    "Preposition + object = prepositional phrase; use object pronouns such as me, them, and whom after it.",
+    "Phrase describes a noun? Adjective phrase. Describes a verb, adjective, or adverb? Adverb phrase.",
+    "Match correlative pairs: both/and, either/or, neither/nor, not only/but also.",
+    "Interjection: comma for mild feeling, exclamation point for strong feeling."
+   ],
+   "hint": "Name the job first: object, describing word, joining word, or feeling word."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example",
+   "question": "The coach spoke to Omar and ___.",
+   "options": [
+    "I",
+    "me",
+    "we",
+    "he"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "To is a preposition.",
+    "Cover Omar: the coach spoke to me, so use the object pronoun me."
+   ],
+   "explanation": {
+    "answer": "me",
+    "evidence_or_rule": "After the preposition to, use the object pronoun me, even in a compound object.",
+    "distractor_note": "I is tempting because it sounds formal, but it is a subject pronoun.",
+    "strategy": "Cover the other name and test the pronoun alone after the preposition."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common trap: mixed pairs and subject pronouns",
+   "text": "Two Unit 6 errors look formal but are wrong: 'between you and I' and 'either ... nor.' Keep object pronouns after prepositions and match correlative pairs.",
+   "question": "Which sentence is correct?",
+   "options": [
+    "Between you and I, either Sami nor Karim leads.",
+    "Between you and me, either Sami or Karim leads.",
+    "Between you and me, neither Sami or Karim leads.",
+    "Between you and I, neither Sami nor Karim leads."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Between you and me, either Sami or Karim leads.",
+    "evidence_or_rule": "Between takes the object pronoun me, and either pairs with or.",
+    "distractor_note": "The other sentences mix a subject pronoun after between or a mismatched correlative pair.",
+    "strategy": "Check both traps: pronoun after the preposition, then the conjunction pair."
+   }
+  }
+ ]
+}

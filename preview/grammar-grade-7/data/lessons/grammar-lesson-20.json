@@ -1,0 +1,152 @@
+{
+ "id": "grammar-lesson-20",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 3",
+ "lesson_number": 20,
+ "title": "Irregular Verbs I",
+ "book_page": 95,
+ "estimated_minutes": 5,
+ "goal_en": "I can use the correct past form and past participle of irregular verbs such as begin, swim, bring, catch, and think.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can use the correct past form and past participle of irregular verbs such as begin, swim, bring, catch, and think."
+  },
+  {
+   "type": "rule",
+   "title": "The rule",
+   "text": "Irregular verbs do not form their past form and past participle by adding -ed. In this lesson they follow two patterns.",
+   "steps": [
+    "Pattern 1: one vowel changes. Begin, began, begun; sing, sang, sung; swim, swam, swum; spring, sprang or sprung, sprung.",
+    "Pattern 2: the past form and past participle are the same: bring, brought, brought; catch, caught, caught; feel, felt, felt; keep, kept, kept.",
+    "More of pattern 2: lead/led, leave/left, lose/lost, make/made, pay/paid, say/said, seek/sought, sit/sat, think/thought, win/won, and get/got."
+   ],
+   "hint": "Ask which job the verb is doing: past form stands alone for a past action; past participle follows have, has, or had."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 1",
+   "question": "The race ___ at nine o'clock yesterday. Choose the past form of 'begin'.",
+   "options": [
+    "began",
+    "begun",
+    "beginned",
+    "begins"
+   ],
+   "correct_index": 0,
+   "steps": [
+    "Find the time clue: yesterday.",
+    "There is no have, has, or had before the blank.",
+    "Use the past form: began."
+   ],
+   "explanation": {
+    "answer": "began",
+    "evidence_or_rule": "'Begin' changes its vowel: begin, began, begun. The past form standing alone is 'began'.",
+    "distractor_note": "'Begun' is the past participle and needs have, has, or had; 'beginned' adds -ed, which irregular verbs do not do.",
+    "strategy": "No helping verb means past form, not participle."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 2",
+   "question": "The boys have ___ across the lake twice. Choose the past participle of 'swim'.",
+   "options": [
+    "swam",
+    "swimmed",
+    "swum",
+    "swims"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "Find the helping verb: have.",
+    "Have needs a past participle.",
+    "The past participle of swim is swum."
+   ],
+   "explanation": {
+    "answer": "swum",
+    "evidence_or_rule": "'Swim' changes its vowel: swim, swam, swum. After 'have', use the past participle 'swum'.",
+    "distractor_note": "'Swam' is the past form and stands alone; 'swimmed' wrongly adds -ed to an irregular verb.",
+    "strategy": "After have, choose the past participle."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "The player ___ the ball near the goal. Choose the past form of 'catch'.",
+   "options": [
+    "catched",
+    "caught",
+    "catches",
+    "catching"
+   ],
+   "correct_index": 1,
+   "hint": "The past form and past participle of catch are the same.",
+   "explanation": {
+    "answer": "caught",
+    "evidence_or_rule": "'Catch' is irregular: catch, caught, caught. The past form is 'caught'.",
+    "distractor_note": "'Catched' adds -ed, 'catches' is present, and 'catching' is a present participle.",
+    "strategy": "Irregular verbs do not simply add -ed."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "We have ___ about the problem carefully. Choose the past participle of 'think'.",
+   "options": [
+    "thinked",
+    "thinks",
+    "thinking",
+    "thought"
+   ],
+   "correct_index": 3,
+   "hint": "Think and thought go together.",
+   "explanation": {
+    "answer": "thought",
+    "evidence_or_rule": "'Think' is irregular: think, thought, thought. After 'have', use 'thought'.",
+    "distractor_note": "'Thinked' adds -ed, 'thinks' is present, and 'thinking' is a present participle.",
+    "strategy": "After have, use the past participle form."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Which sentence uses the past form of 'sing' correctly?",
+   "options": [
+    "The students sung the school song together.",
+    "The students have sing the school song together.",
+    "The students sang the school song together.",
+    "The students have sang the school song together."
+   ],
+   "correct_index": 2,
+   "hint": "Check whether a helping verb stands before the verb.",
+   "explanation": {
+    "answer": "The students sang the school song together.",
+    "evidence_or_rule": "'Sing' changes its vowel: sing, sang, sung. Standing alone in the past, use 'sang'.",
+    "distractor_note": "'Sung' needs have, has, or had, and 'have sang' pairs have with the wrong form.",
+    "strategy": "Past form alone; participle after have."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common trap: began or begun?",
+   "text": "Began and begun are easy to mix up. Began stands alone (The match began). Begun follows have, has, or had (The match had begun).",
+   "question": "The match had ___ before we arrived. Which form of 'begin' is correct?",
+   "options": [
+    "begun",
+    "began",
+    "beginned",
+    "beginning"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "begun",
+    "evidence_or_rule": "After 'had', use the past participle: begin, began, begun, so 'had begun'.",
+    "distractor_note": "'Began' is the past form and stands alone without had; 'beginned' wrongly adds -ed.",
+    "strategy": "Had always takes the past participle."
+   }
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "id": "grammar-lesson-40",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 6",
+ "lesson_number": 40,
+ "title": "Prepositional Phrases as Adjectives and Adverbs",
+ "book_page": 145,
+ "estimated_minutes": 5,
+ "goal_en": "I can tell whether a prepositional phrase works as an adjective phrase or an adverb phrase.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your Goal",
+   "text": "I can tell whether a prepositional phrase works as an adjective phrase or an adverb phrase.",
+   "goal_en": "I can tell whether a prepositional phrase works as an adjective phrase or an adverb phrase."
+  },
+  {
+   "type": "rule",
+   "title": "The Rule",
+   "text": "An adjective phrase is a prepositional phrase that describes a noun or pronoun. An adverb phrase describes a verb, an adjective, or another adverb, and often tells when, where, or how. First find the word the phrase describes; that tells you its job.",
+   "steps": [
+    "Find the prepositional phrase.",
+    "Ask which word it describes.",
+    "Noun or pronoun? Adjective phrase.",
+    "Verb, adjective, or adverb? Adverb phrase."
+   ],
+   "hint": "Name the word described first."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 1",
+   "question": "The book on the desk is mine. The phrase 'on the desk' is ___.",
+   "options": [
+    "an adverb phrase",
+    "an adjective phrase",
+    "a complete sentence",
+    "a verb phrase here"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "On the desk describes the noun book.",
+    "A phrase describing a noun is an adjective phrase."
+   ],
+   "explanation": {
+    "answer": "an adjective phrase",
+    "evidence_or_rule": "On the desk describes book, so it is an adjective phrase.",
+    "distractor_note": "It does not describe a verb, so it is not an adverb phrase.",
+    "strategy": "Name the word described first."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 2",
+   "question": "We practiced after school. The phrase 'after school' is ___.",
+   "options": [
+    "an adjective phrase",
+    "the subject here",
+    "an adverb phrase",
+    "a direct object"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "After school tells when we practiced.",
+    "It describes the verb practiced."
+   ],
+   "explanation": {
+    "answer": "an adverb phrase",
+    "evidence_or_rule": "After school describes practiced, so it is an adverb phrase.",
+    "distractor_note": "It does not describe a noun.",
+    "strategy": "Name the word described first."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 1",
+   "question": "He ran with great speed. The phrase tells ___.",
+   "options": [
+    "when he ran",
+    "how he ran",
+    "which runner",
+    "where it ended"
+   ],
+   "correct_index": 1,
+   "hint": "Name the word described first.",
+   "explanation": {
+    "answer": "how he ran",
+    "evidence_or_rule": "With great speed tells how he ran, so it is an adverb phrase.",
+    "distractor_note": "It does not tell when or where.",
+    "strategy": "Name the word described first."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 2",
+   "question": "The trail through the forest is narrow. The phrase describes ___.",
+   "options": [
+    "forest",
+    "narrow path",
+    "trail",
+    "is narrow today"
+   ],
+   "correct_index": 2,
+   "hint": "Name the word described first.",
+   "explanation": {
+    "answer": "trail",
+    "evidence_or_rule": "Through the forest describes the noun trail.",
+    "distractor_note": "Forest is the object of through, not the word described.",
+    "strategy": "Name the word described first."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 3",
+   "question": "The player is proud of the team. The phrase 'of the team' describes ___.",
+   "options": [
+    "player",
+    "team members",
+    "is playing",
+    "proud"
+   ],
+   "correct_index": 3,
+   "hint": "Name the word described first.",
+   "explanation": {
+    "answer": "proud",
+    "evidence_or_rule": "Of the team describes the adjective proud, so it is an adverb phrase.",
+    "distractor_note": "A phrase describing an adjective is an adverb phrase.",
+    "strategy": "Name the word described first."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common Trap",
+   "text": "Position alone does not decide the job. A phrase after a noun usually describes that noun, but always check which word it describes.",
+   "question": "Which sentence has an adjective phrase?",
+   "options": [
+    "Birds flew over the lake at dawn.",
+    "The bridge over the river is old.",
+    "We cheered after the final goal.",
+    "Practice ended before the sunset."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The bridge over the river is old.",
+    "evidence_or_rule": "Over the river describes the noun bridge.",
+    "distractor_note": "The other phrases describe verbs and tell where or when.",
+    "strategy": "Name the word described first."
+   }
+  }
+ ]
+}

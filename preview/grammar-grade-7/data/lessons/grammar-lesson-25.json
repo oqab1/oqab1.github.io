@@ -1,0 +1,153 @@
+{
+ "id": "grammar-lesson-25",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 4",
+ "lesson_number": 25,
+ "title": "Pronouns: Possessive and Indefinite",
+ "book_page": 109,
+ "estimated_minutes": 5,
+ "goal_en": "I can use possessive pronouns before nouns and alone, and choose verbs that agree with indefinite pronouns.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can use possessive pronouns before nouns and alone, and choose verbs that agree with indefinite pronouns."
+  },
+  {
+   "type": "rule",
+   "title": "The rule",
+   "text": "A possessive pronoun shows who or what has something and replaces a possessive noun. It may come before a noun (my, your, his, its, our, their) or be used alone (mine, yours, his, its, ours, theirs). An indefinite pronoun does not refer to a particular person, place, or thing; some are singular, some are plural, and all, any, most, none, and some can be either.",
+   "steps": [
+    "Before a noun: my book, his bag, their hats. Alone: The book is mine. The hats are theirs.",
+    "Singular indefinite pronouns include anybody, anyone, anything, each, either, everybody, everyone, everything, neither, nobody, no one, nothing, one, somebody, someone, and something.",
+    "Plural indefinite pronouns include both, few, many, and several.",
+    "All, any, most, none, and some are singular or plural depending on the sentence: All of the music is here. All are attending."
+   ],
+   "hint": "For possessives, ask: Is a noun right after it? For indefinites, check whether the pronoun is singular or plural before choosing the verb."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 1",
+   "question": "The dog wagged ___ tail at dinnertime. Which possessive pronoun completes the sentence?",
+   "options": [
+    "it's",
+    "its",
+    "it",
+    "its'"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "The blank comes before the noun 'tail'.",
+    "It must show possession: the dog's tail.",
+    "The possessive form is 'its', with no apostrophe."
+   ],
+   "explanation": {
+    "answer": "its",
+    "evidence_or_rule": "'Its' is the possessive pronoun used before a noun; it shows the tail belongs to the dog.",
+    "distractor_note": "'It's' means 'it is', 'it' does not show possession, and 'its'' is not a correct form.",
+    "strategy": "Before a noun, use the possessive form without an apostrophe."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 2",
+   "question": "Everyone ___ when the coach blows the whistle. Which verb completes the sentence?",
+   "options": [
+    "run",
+    "runs",
+    "are running",
+    "were running"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "'Everyone' is an indefinite pronoun.",
+    "It is in the singular group.",
+    "Choose the singular verb 'runs'."
+   ],
+   "explanation": {
+    "answer": "runs",
+    "evidence_or_rule": "'Everyone' is a singular indefinite pronoun, so it takes the singular verb 'runs'.",
+    "distractor_note": "'Run', 'are running', and 'were running' are plural verb forms.",
+    "strategy": "Singular indefinite pronoun, singular verb."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Are these our baseballs or ___? Which possessive pronoun completes the sentence?",
+   "options": [
+    "their",
+    "theirs",
+    "themselves",
+    "they"
+   ],
+   "correct_index": 1,
+   "hint": "Check whether a noun follows the blank.",
+   "explanation": {
+    "answer": "theirs",
+    "evidence_or_rule": "'Theirs' is the possessive pronoun used alone, with no noun after it.",
+    "distractor_note": "'Their' must come before a noun, and 'themselves' and 'they' do not show possession.",
+    "strategy": "No noun after the blank means use the alone form."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Both of the boys ___ that the team will win. Which verb completes the sentence?",
+   "options": [
+    "hopes",
+    "hope",
+    "is hoping",
+    "was hoping"
+   ],
+   "correct_index": 1,
+   "hint": "'Both' is in the plural group.",
+   "explanation": {
+    "answer": "hope",
+    "evidence_or_rule": "'Both' is a plural indefinite pronoun, so it takes the plural verb 'hope'.",
+    "distractor_note": "'Hopes', 'is hoping', and 'was hoping' are singular verb forms.",
+    "strategy": "Plural indefinite pronoun, plural verb."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Your sweater looks just like ___. Which possessive pronoun completes the sentence?",
+   "options": [
+    "myself",
+    "mine",
+    "me",
+    "I"
+   ],
+   "correct_index": 1,
+   "hint": "The blank stands alone at the end.",
+   "explanation": {
+    "answer": "mine",
+    "evidence_or_rule": "'Mine' is the possessive pronoun used alone; no noun follows it.",
+    "distractor_note": "'Myself' is a reflexive form, and 'me' and 'I' do not show possession.",
+    "strategy": "At the end with no noun after it, use 'mine'."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common trap: its and it's",
+   "text": "Possessive pronouns never use an apostrophe. 'It's' is a contraction meaning 'it is', while 'its' shows possession.",
+   "question": "Which sentence follows the rule?",
+   "options": [
+    "The cat licked it's paws after dinner.",
+    "The cat licked its paws after dinner.",
+    "Its raining hard outside the school today.",
+    "The school closed it's doors for the holiday."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The cat licked its paws after dinner.",
+    "evidence_or_rule": "'Its' shows possession: the paws belong to the cat. Possessive pronouns never take an apostrophe.",
+    "distractor_note": "'It's' means 'it is', so it cannot show possession in the other sentences.",
+    "strategy": "If you can say 'it is', use 'it's'; otherwise use 'its'."
+   }
+  }
+ ]
+}

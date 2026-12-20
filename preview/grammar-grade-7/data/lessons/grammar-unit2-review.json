@@ -1,0 +1,46 @@
+{
+ "id": "grammar-unit2-review",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 2",
+ "lesson_number": null,
+ "is_review": true,
+ "lessons_covered": [
+  7,
+  8,
+  9,
+  10,
+  11
+ ],
+ "title": "Unit 2 Review: Nouns and Appositives",
+ "book_pages": [
+  61,
+  63,
+  65,
+  67,
+  69
+ ],
+ "estimated_minutes": 10,
+ "goal_en": "I can review proper and common nouns; concrete, abstract, and collective nouns; compound and possessive nouns; plurals, possessives, and contractions; and appositives.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can review proper and common nouns; concrete, abstract, and collective nouns; compound and possessive nouns; plurals, possessives, and contractions; and appositives."
+  },
+  {
+   "type": "rule",
+   "title": "Review rules",
+   "text": "A proper noun names a specific person, place, thing, or idea; a common noun names any one. Concrete nouns can be recognized with the senses; abstract nouns name ideas, qualities, or feelings; a collective noun names a group. Make the most important part of a hyphenated compound noun plural. A possessive noun shows ownership; a contraction combines two words and leaves out letters. An appositive is a noun next to another noun that identifies it, and many appositives are set off by commas.",
+   "steps": [
+    "Specific name or general word?",
+    "Can I recognize it with my senses, or is it an idea or quality?",
+    "Does the apostrophe show ownership, or does it replace missing letters?",
+    "Which noun renames or identifies another noun?"
+   ],
+   "hint": "Name the noun job first, then choose the form."
+  }
+ ],
+ "book_page": null
+}

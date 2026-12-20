@@ -1,0 +1,153 @@
+{
+ "id": "grammar-lesson-23",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 4",
+ "lesson_number": 23,
+ "title": "Pronouns and Antecedents",
+ "book_page": 105,
+ "estimated_minutes": 5,
+ "goal_en": "I can find a pronoun's antecedent, make the pronoun agree with it, and fix unclear antecedents.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can find a pronoun's antecedent, make the pronoun agree with it, and fix unclear antecedents."
+  },
+  {
+   "type": "rule",
+   "title": "The rule",
+   "text": "The noun or group of words to which a pronoun refers is called its antecedent. A pronoun must agree in number with its antecedent: a singular antecedent takes a singular pronoun, and a plural antecedent takes a plural pronoun. The antecedent must be clear.",
+   "steps": [
+    "Find the pronoun, then ask: Who or what does it stand for? That word is the antecedent.",
+    "One boy: he, him, his. One thing: it, its. Two or more people or things: they, them, their.",
+    "If a pronoun could point to two different nouns, the antecedent is unclear. Repeat the noun to make the sentence clear.",
+    "A pronoun with no stated antecedent is also unclear. Name the person or thing instead."
+   ],
+   "hint": "Always point back: every pronoun should lead you to one clear antecedent that matches it in number."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 1",
+   "question": "Ahmed mowed lawns last summer. He earned enough money to buy a bike. What is the antecedent of 'He'?",
+   "options": [
+    "lawns",
+    "money",
+    "Ahmed",
+    "bike"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "Find the pronoun: He.",
+    "Ask who 'he' stands for.",
+    "The sentence before names Ahmed, so Ahmed is the antecedent."
+   ],
+   "explanation": {
+    "answer": "Ahmed",
+    "evidence_or_rule": "The antecedent is the noun the pronoun refers to. 'He' refers to Ahmed.",
+    "distractor_note": "'Lawns', 'money', and 'bike' are things; 'he' refers to a person, Ahmed.",
+    "strategy": "Ask: Who earned the money? Ahmed."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 2",
+   "question": "The wrestlers are on a winning streak. Fans love to watch ___. Which pronoun agrees with its antecedent?",
+   "options": [
+    "him",
+    "them",
+    "it",
+    "ourselves"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "The pronoun stands for 'the wrestlers'.",
+    "'Wrestlers' is plural.",
+    "The blank is an object, so use 'them'."
+   ],
+   "explanation": {
+    "answer": "them",
+    "evidence_or_rule": "'The wrestlers' is plural, so the pronoun must be plural. 'Them' is the plural object pronoun.",
+    "distractor_note": "'Him' and 'it' are singular, and 'ourselves' refers to the speaker's group, not the wrestlers.",
+    "strategy": "Match the number: plural antecedent, plural pronoun."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "The mud was thick everywhere. ___ made football practice difficult. Which pronoun completes the sentence?",
+   "options": [
+    "They",
+    "He",
+    "It",
+    "We"
+   ],
+   "correct_index": 2,
+   "hint": "The antecedent is 'the mud'.",
+   "explanation": {
+    "answer": "It",
+    "evidence_or_rule": "'The mud' is singular and is a thing, so the pronoun is 'it'.",
+    "distractor_note": "'They' and 'we' are plural, and 'he' refers to a person, not mud.",
+    "strategy": "One thing takes 'it'."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Omar and Khalid rode their bikes to school. ___ were early. Which pronoun completes the sentence?",
+   "options": [
+    "He",
+    "They",
+    "It",
+    "Himself"
+   ],
+   "correct_index": 1,
+   "hint": "Count the antecedent: two boys.",
+   "explanation": {
+    "answer": "They",
+    "evidence_or_rule": "The antecedent 'Omar and Khalid' is plural, so the subject pronoun is 'they'.",
+    "distractor_note": "'He' and 'it' are singular, and 'himself' is a reflexive form.",
+    "strategy": "Two people as the subject take 'they'."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Yusuf told his father about the match. He was proud. Why is 'He' unclear in the second sentence?",
+   "options": [
+    "It could refer to Yusuf or to his father.",
+    "It is a plural pronoun in a short sentence.",
+    "It comes at the start of the sentence.",
+    "It does not match the verb 'was'."
+   ],
+   "correct_index": 0,
+   "hint": "Ask: Who was proud? Can you be sure?",
+   "explanation": {
+    "answer": "It could refer to Yusuf or to his father.",
+    "evidence_or_rule": "An antecedent must be clear. 'He' could point to Yusuf or to his father, so the reader cannot tell who was proud.",
+    "distractor_note": "The problem is not position or the verb; it is that two singular nouns could be the antecedent.",
+    "strategy": "If two nouns could fit, repeat the noun you mean."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common trap: a pronoun with no antecedent",
+   "text": "A pronoun must have a clear antecedent in the sentence or in a nearby sentence. If none is stated, the reader is left guessing.",
+   "question": "Which revision makes the sentence clear? 'They sell many used bikes at the shop.'",
+   "options": [
+    "They sell many used bikes at the shop today.",
+    "The shop sells many used bikes every week.",
+    "It sells many used bikes at the shop today.",
+    "He sells many used bikes at the shop today."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The shop sells many used bikes every week.",
+    "evidence_or_rule": "In the original, 'they' has no stated antecedent. Naming 'the shop' as the subject makes the sentence clear.",
+    "distractor_note": "The other revisions keep an unclear pronoun ('they', 'it', or 'he') with no clear antecedent.",
+    "strategy": "If you cannot point to the antecedent, name the noun."
+   }
+  }
+ ]
+}

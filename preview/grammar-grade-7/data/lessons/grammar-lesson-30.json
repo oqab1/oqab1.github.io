@@ -1,0 +1,151 @@
+{
+ "id": "grammar-lesson-30",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 5",
+ "lesson_number": 30,
+ "title": "Comparative and Superlative Adjectives",
+ "book_page": 121,
+ "estimated_minutes": 5,
+ "goal_en": "I can compare two things with -er and more than two things with the -est, and use irregular forms like better and worst.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Today's goal",
+   "text": "I can compare two things with -er and more than two things with the -est, and I can use irregular forms like better and worst."
+  },
+  {
+   "type": "rule",
+   "title": "Compare: two or more than two?",
+   "text": "The comparative compares two things or people. The superlative compares more than two. For most one-syllable and some two-syllable adjectives, add -er for the comparative and -est for the superlative.",
+   "steps": [
+    "Step 1: Count what is being compared: two, or more than two?",
+    "Step 2: Two things: adjective + -er, usually with than. Example pattern: taller than.",
+    "Step 3: More than two: the + adjective + -est. Example pattern: the tallest.",
+    "Step 4: Watch the irregular forms: good-better-best, bad-worse-worst, many/much-more-most, little (amount)-less-least."
+   ],
+   "hint": "Ask first: am I comparing two, or a whole group?"
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example",
+   "question": "The north tower is ___ than the south tower. (high)",
+   "options": [
+    "highest",
+    "higher",
+    "high",
+    "highly"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Two towers are compared, and 'than' is in the sentence.",
+    "Two things need the comparative: high + -er = higher."
+   ],
+   "explanation": {
+    "answer": "higher",
+    "evidence_or_rule": "Two towers are compared, so use high + -er: higher.",
+    "distractor_note": "'Highest' is for more than two; 'high' does not compare.",
+    "strategy": "Find 'than' — it signals the comparative."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example",
+   "question": "This is the ___ result our class has ever had. (good)",
+   "options": [
+    "better",
+    "gooder",
+    "best",
+    "good"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "The result is compared with every result the class has had: more than two.",
+    "Good is irregular: good, better, best. The superlative is best."
+   ],
+   "explanation": {
+    "answer": "best",
+    "evidence_or_rule": "Good is irregular, and the whole group needs the superlative: best.",
+    "distractor_note": "'Better' compares two results; 'gooder' is not a word.",
+    "strategy": "Memorize good, better, best."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Of all the hills near the farm, this one is the ___. (steep)",
+   "options": [
+    "steeper",
+    "steep",
+    "steepest",
+    "steepist"
+   ],
+   "correct_index": 2,
+   "hint": "'Of all' means a whole group.",
+   "explanation": {
+    "answer": "steepest",
+    "evidence_or_rule": "More than two hills are compared, so use the + steep + -est: steepest.",
+    "distractor_note": "'Steeper' compares two hills; 'steepist' is misspelled.",
+    "strategy": "'Of all' plus 'the' means superlative."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "The second match was ___ than the first one. (bad)",
+   "options": [
+    "worst",
+    "worse",
+    "baddest",
+    "bad"
+   ],
+   "correct_index": 1,
+   "hint": "Bad does not take -er. Recall its irregular forms.",
+   "explanation": {
+    "answer": "worse",
+    "evidence_or_rule": "Bad is irregular: bad, worse, worst. Two matches need the comparative, worse.",
+    "distractor_note": "'Worst' is the superlative; 'baddest' is not the standard form.",
+    "strategy": "Memorize bad, worse, worst."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "The library has ___ science books than the classroom shelf. (many)",
+   "options": [
+    "most",
+    "many",
+    "manier",
+    "more"
+   ],
+   "correct_index": 3,
+   "hint": "Many has an irregular comparative.",
+   "explanation": {
+    "answer": "more",
+    "evidence_or_rule": "Many is irregular: many, more, most. Two collections need the comparative, more.",
+    "distractor_note": "'Most' is the superlative; 'manier' is not a word.",
+    "strategy": "Memorize many, more, most."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common trap: -est with only two things",
+   "text": "When only two things are compared, use the comparative with -er, not the superlative with -est. Save the -est form for a whole group.",
+   "question": "Of the two ropes, the blue rope is the ___. (long)",
+   "options": [
+    "longest",
+    "longer",
+    "long",
+    "longest of all"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "longer",
+    "evidence_or_rule": "Only two ropes are compared, so use the comparative: longer.",
+    "distractor_note": "'Longest' needs more than two ropes; 'long' does not compare.",
+    "strategy": "Count first: two means -er."
+   }
+  }
+ ]
+}

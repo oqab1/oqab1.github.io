@@ -1,0 +1,72 @@
+{
+ "id": "grammar-unit5-review",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 5",
+ "lesson_number": null,
+ "title": "Unit 5 Review: Adjectives and Adverbs",
+ "book_page": 117,
+ "estimated_minutes": 10,
+ "goal_en": "I can mix and apply the rules from Lessons 28-37: adjectives, articles, comparisons, demonstratives, adverbs, intensifiers, and avoiding double negatives.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can mix and apply the rules from Lessons 28-37: adjectives, articles, comparisons, demonstratives, adverbs, intensifiers, and avoiding double negatives."
+  },
+  {
+   "type": "rule",
+   "title": "Review map",
+   "text": "First decide what job the word does, then choose its form. Adjectives describe nouns; adverbs describe verbs, adjectives, or other adverbs.",
+   "steps": [
+    "Describing a noun or following a linking verb? Use an adjective form.",
+    "Comparing two? Use the comparative. Comparing a group? Use the superlative. Use only one comparison marker.",
+    "Pointing out a noun? Match this/these (close) or that/those (far) to singular or plural.",
+    "Strengthening a describing word? That is an intensifier. Finishing a negative sentence? Keep only one negative word."
+   ],
+   "hint": "Name the job first, then pick the form. Most Unit 5 traps come from choosing the form before checking the job."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example",
+   "question": "The library was ___ than the classroom. (quiet)",
+   "options": [
+    "most quiet",
+    "quieter",
+    "more quietest",
+    "quietly"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Two places are compared, and 'than' is used, so a comparative is needed.",
+    "'Quiet' is a short adjective, so add -er: quieter."
+   ],
+   "explanation": {
+    "answer": "quieter",
+    "evidence_or_rule": "Two things are compared with 'than,' so the comparative 'quieter' is correct.",
+    "distractor_note": "'Most quiet' is tempting, but 'most' makes a superlative for a whole group.",
+    "strategy": "See 'than,' think comparative; then check whether the adjective is short or long."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common trap: one marker, one negative",
+   "text": "Two Unit 5 errors look alike: double comparisons (more better) and double negatives (can't find nothing). In both cases, one marker is enough.",
+   "question": "Which sentence is correct?",
+   "options": [
+    "This bag is more heavier than that bag.",
+    "I do not need nothing from the shop.",
+    "This bag is heavier than that bag.",
+    "Nobody does not need a bag."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "This bag is heavier than that bag.",
+    "evidence_or_rule": "'Heavier' already shows the comparison, so no 'more' is needed before it.",
+    "distractor_note": "The other sentences are tempting because they sound stronger, but each one doubles a marker or a negative.",
+    "strategy": "Count the markers: one comparison marker and one negative word are each enough."
+   }
+  }
+ ]
+}

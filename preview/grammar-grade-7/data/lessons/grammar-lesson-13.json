@@ -1,0 +1,153 @@
+{
+ "id": "grammar-lesson-13",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 3",
+ "lesson_number": 13,
+ "title": "Verbs: Transitive and Intransitive",
+ "book_page": 75,
+ "estimated_minutes": 5,
+ "goal_en": "I can tell whether an action verb is transitive or intransitive by checking for a direct object.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can tell whether an action verb is transitive or intransitive by checking for a direct object."
+  },
+  {
+   "type": "rule",
+   "title": "The rule",
+   "text": "A transitive verb is followed by a direct object that answers what? or whom? An intransitive verb is an action verb with no direct object. The same verb can be transitive in one sentence and intransitive in another.",
+   "steps": [
+    "Find the action verb.",
+    "Ask: Verb what? or Verb whom?",
+    "If a word or words answer that question, they are the direct object and the verb is transitive.",
+    "If nothing answers what or whom, the verb is intransitive: Omar painted beautifully."
+   ],
+   "hint": "Do not stop at words after the verb. Ask 'what?' or 'whom?' about the verb itself."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 1",
+   "question": "Salem painted a picture of the harbor. Is 'painted' transitive or intransitive?",
+   "options": [
+    "transitive",
+    "intransitive",
+    "linking",
+    "neither one"
+   ],
+   "correct_index": 0,
+   "steps": [
+    "Find the verb: painted.",
+    "Ask: Painted what?",
+    "'A picture' answers, so it is the direct object."
+   ],
+   "explanation": {
+    "answer": "transitive",
+    "evidence_or_rule": "A transitive verb has a direct object answering what or whom. 'Picture' answers 'painted what?'",
+    "distractor_note": "It is not intransitive because a direct object is present, and 'painted' is an action verb, not a linking verb.",
+    "strategy": "Ask 'verb what?' after the verb."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 2",
+   "question": "The eagle soared over the mountains. Is 'soared' transitive or intransitive?",
+   "options": [
+    "transitive",
+    "intransitive",
+    "linking verb",
+    "direct object"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Find the verb: soared.",
+    "Ask: Soared what? Nothing answers.",
+    "'Over the mountains' tells where, not what."
+   ],
+   "explanation": {
+    "answer": "intransitive",
+    "evidence_or_rule": "An intransitive verb has no direct object. Nothing answers 'soared what?'",
+    "distractor_note": "'Mountains' follows a preposition and tells where; it is not a direct object.",
+    "strategy": "Words after a preposition do not answer 'verb what?'"
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "The students read two stories in class. What is the direct object?",
+   "options": [
+    "students",
+    "read",
+    "stories",
+    "class"
+   ],
+   "correct_index": 2,
+   "hint": "Ask: Read what?",
+   "explanation": {
+    "answer": "stories",
+    "evidence_or_rule": "'Stories' answers 'read what?', so it is the direct object.",
+    "distractor_note": "'Students' is the subject, 'read' is the verb, and 'class' follows a preposition.",
+    "strategy": "Ask 'verb what?'"
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "The baby slept peacefully. Is 'slept' transitive or intransitive?",
+   "options": [
+    "transitive",
+    "intransitive",
+    "linking verb",
+    "compound verb"
+   ],
+   "correct_index": 1,
+   "hint": "Ask: Slept what?",
+   "explanation": {
+    "answer": "intransitive",
+    "evidence_or_rule": "Nothing answers 'slept what?', so 'slept' is intransitive.",
+    "distractor_note": "'Peacefully' tells how, not what, so the verb has no direct object.",
+    "strategy": "An adverb after the verb is not a direct object."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "The coach thanked the players after the game. Whom did the coach thank?",
+   "options": [
+    "the coach",
+    "game",
+    "players",
+    "after"
+   ],
+   "correct_index": 2,
+   "hint": "Ask: Thanked whom?",
+   "explanation": {
+    "answer": "players",
+    "evidence_or_rule": "'Players' answers 'thanked whom?', so it is the direct object.",
+    "distractor_note": "'Coach' is the subject and 'game' follows a preposition.",
+    "strategy": "For people, ask 'verb whom?'"
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common trap: words after the verb are not always objects",
+   "text": "Adverbs and prepositional phrases can follow an intransitive verb. 'The dog barked loudly in the yard' has no direct object: loudly tells how, and in the yard tells where.",
+   "question": "The train arrived at the station early. Is 'arrived' transitive or intransitive?",
+   "options": [
+    "transitive",
+    "intransitive",
+    "linking verb",
+    "neither one"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "intransitive",
+    "evidence_or_rule": "Nothing answers 'arrived what?'; 'at the station' tells where and 'early' tells when.",
+    "distractor_note": "'Station' follows the preposition 'at', so it cannot be the direct object.",
+    "strategy": "Ask 'verb what?' before calling any word an object."
+   }
+  }
+ ]
+}

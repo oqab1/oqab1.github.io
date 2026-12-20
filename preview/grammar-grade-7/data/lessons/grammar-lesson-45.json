@@ -1,0 +1,152 @@
+{
+ "id": "grammar-lesson-45",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 7",
+ "lesson_number": 45,
+ "title": "Adverb Clauses",
+ "book_page": 159,
+ "estimated_minutes": 5,
+ "goal_en": "I can find adverb clauses and choose the right subordinating conjunction.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your Goal",
+   "text": "I can find adverb clauses and choose the right subordinating conjunction.",
+   "goal_en": "I can find adverb clauses and choose the right subordinating conjunction."
+  },
+  {
+   "type": "rule",
+   "title": "The Rule",
+   "text": "An adverb clause is a subordinate clause that often modifies a verb in the main clause; it can also modify an adjective or an adverb. It tells how, when, where, why, or under what conditions the action occurs. When it introduces a sentence, it is usually separated from the main clause by a comma; at the end of a sentence, it usually does not take a comma. Its first word is a subordinating conjunction, such as after, although, because, before, if, since, so that, than, though, unless, until, when, whenever, where, whereas, wherever, or while.",
+   "steps": [
+    "Find the subordinating conjunction.",
+    "Read the clause it introduces.",
+    "Ask how, when, where, why, or under what condition.",
+    "Check the comma: opening clause takes one; ending clause usually does not."
+   ],
+   "hint": "Match the conjunction to the meaning: because = why, when = time, if/unless = condition, although = contrast."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 1",
+   "question": "In 'We cheered when the goal was scored,' which is the adverb clause?",
+   "options": [
+    "We cheered for the team",
+    "when the goal was scored",
+    "the goal was scored late",
+    "cheered when the goal came"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "It begins with 'when.'",
+    "It tells when we cheered."
+   ],
+   "explanation": {
+    "answer": "when the goal was scored",
+    "evidence_or_rule": "It modifies the verb 'cheered.'",
+    "distractor_note": "The main clause is 'We cheered.'",
+    "strategy": "Ask how, when, where, why, or under what condition."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 2",
+   "question": "Choose the best word: ___ the test was hard, Ali stayed calm.",
+   "options": [
+    "Because",
+    "Unless",
+    "Although",
+    "Wherever"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "A hard test, yet he stayed calm.",
+    "That is a contrast."
+   ],
+   "explanation": {
+    "answer": "Although",
+    "evidence_or_rule": "'Although' shows an unexpected contrast.",
+    "distractor_note": "'Because' would give the wrong logic.",
+    "strategy": "Ask how, when, where, why, or under what condition."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 1",
+   "question": "Choose the best word: Wash your hands ___ you eat.",
+   "options": [
+    "before",
+    "although",
+    "whereas",
+    "unless"
+   ],
+   "correct_index": 0,
+   "hint": "Think about time order.",
+   "explanation": {
+    "answer": "before",
+    "evidence_or_rule": "'Before' shows which action comes first.",
+    "distractor_note": "The clause tells when.",
+    "strategy": "Ask how, when, where, why, or under what condition."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 2",
+   "question": "Which sentence is punctuated correctly?",
+   "options": [
+    "When the bell rang we, stood up quietly.",
+    "We stood up, when the bell rang loudly.",
+    "When, the bell rang, we stood up quietly.",
+    "When the bell rang, we stood up."
+   ],
+   "correct_index": 3,
+   "hint": "The clause opens the sentence.",
+   "explanation": {
+    "answer": "When the bell rang, we stood up.",
+    "evidence_or_rule": "An opening adverb clause takes a comma after it.",
+    "distractor_note": "An ending clause usually takes no comma.",
+    "strategy": "Ask how, when, where, why, or under what condition."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 3",
+   "question": "In 'He trained so that he could win,' the clause shows ___.",
+   "options": [
+    "contrast with the main clause",
+    "the place of the training",
+    "purpose",
+    "a comparison of two boys"
+   ],
+   "correct_index": 2,
+   "hint": "Ask why he trained.",
+   "explanation": {
+    "answer": "purpose",
+    "evidence_or_rule": "'So that' introduces a purpose clause.",
+    "distractor_note": "It tells the goal of the action.",
+    "strategy": "Ask how, when, where, why, or under what condition."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common Trap",
+   "text": "Choose the conjunction by meaning, not by habit: 'because' gives a reason, 'although' gives a contrast, and 'until' gives a time limit.",
+   "question": "Choose the best word: The gate stays closed ___ the guard opens it.",
+   "options": [
+    "because",
+    "until",
+    "whenever",
+    "so that"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "until",
+    "evidence_or_rule": "'Until' shows the time limit: closed up to that moment.",
+    "distractor_note": "'Because' would give a reason that reverses the logic.",
+    "strategy": "Ask how, when, where, why, or under what condition."
+   }
+  }
+ ]
+}

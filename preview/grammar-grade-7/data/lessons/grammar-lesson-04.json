@@ -1,0 +1,153 @@
+{
+ "id": "grammar-lesson-04",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 1",
+ "lesson_number": 4,
+ "title": "Compound Subjects and Predicates",
+ "book_page": 53,
+ "estimated_minutes": 5,
+ "goal_en": "I can identify and write compound subjects and compound predicates.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can identify and write compound subjects and compound predicates."
+  },
+  {
+   "type": "rule",
+   "title": "The rule",
+   "text": "A sentence may have more than one simple subject or simple predicate. Two or more simple subjects that have the same predicate form a compound subject, joined by 'and', 'or', or 'but'. A compound predicate has two or more simple predicates, or verbs, that have the same subject, connected by 'and', 'or', or 'but'.",
+   "steps": [
+    "Find the verb. If two subjects share it, the subject is compound: Ali and Omar play.",
+    "Find the subject. If it has two verbs, the predicate is compound: Ali runs and jumps.",
+    "The parts are joined by 'and', 'or', or 'but'.",
+    "A compound subject or predicate still makes one simple sentence."
+   ],
+   "hint": "Count the subjects and the verbs. Two of either, sharing the other part, means compound."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 1",
+   "question": "Ali and Omar play soccer after school. What is the compound subject?",
+   "options": [
+    "play soccer",
+    "Ali",
+    "Ali and Omar",
+    "after school"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "The verb is 'play'.",
+    "Who plays? Ali and Omar.",
+    "Two subjects sharing one predicate form a compound subject."
+   ],
+   "explanation": {
+    "answer": "Ali and Omar",
+    "evidence_or_rule": "Two simple subjects, 'Ali' and 'Omar', share the same predicate, so they form a compound subject.",
+    "distractor_note": "'Ali' alone is only one part, and 'play soccer' is the predicate.",
+    "strategy": "Find the verb, then ask who does it; two answers mean a compound subject."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 2",
+   "question": "The cat ran and jumped over the fence. What is the compound predicate?",
+   "options": [
+    "The cat",
+    "over the fence",
+    "ran",
+    "ran and jumped"
+   ],
+   "correct_index": 3,
+   "steps": [
+    "The subject is 'the cat'.",
+    "The cat did two things: ran and jumped.",
+    "Two verbs sharing one subject form a compound predicate."
+   ],
+   "explanation": {
+    "answer": "ran and jumped",
+    "evidence_or_rule": "Two verbs, 'ran' and 'jumped', share the same subject, so they form a compound predicate.",
+    "distractor_note": "'Ran' alone is only one part, and 'the cat' is the subject.",
+    "strategy": "Find the subject, then count its verbs."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Bread and cheese were on the table. Which words form the compound subject?",
+   "options": [
+    "Bread and cheese",
+    "were on the table",
+    "Bread",
+    "on the table"
+   ],
+   "correct_index": 0,
+   "hint": "Two foods share one verb.",
+   "explanation": {
+    "answer": "Bread and cheese",
+    "evidence_or_rule": "'Bread' and 'cheese' are two simple subjects sharing the predicate 'were on the table'.",
+    "distractor_note": "'Bread' alone is only one part of the subject.",
+    "strategy": "Ask what was on the table; there are two answers."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "The boys laughed and cheered at the match. Which words form the compound predicate?",
+   "options": [
+    "The boys",
+    "laughed and cheered",
+    "at the match on Friday",
+    "laughed"
+   ],
+   "correct_index": 1,
+   "hint": "The boys did two things.",
+   "explanation": {
+    "answer": "laughed and cheered",
+    "evidence_or_rule": "'Laughed' and 'cheered' are two verbs sharing the subject 'the boys'.",
+    "distractor_note": "'Laughed' alone is only one part of the predicate.",
+    "strategy": "Count the verbs that share the subject."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Which sentence has a compound subject?",
+   "options": [
+    "The pens are in the box on the desk.",
+    "Ali put the pens and pencils away.",
+    "Pens and pencils are in the box.",
+    "The box on the desk is full of pens."
+   ],
+   "correct_index": 2,
+   "hint": "Ask what is in the box.",
+   "explanation": {
+    "answer": "Pens and pencils are in the box.",
+    "evidence_or_rule": "'Pens' and 'pencils' are two subjects sharing the predicate 'are in the box'.",
+    "distractor_note": "In the other sentences the joined words are in the predicate, not the subject.",
+    "strategy": "Check whether the joined words share the verb as subjects."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common trap: 'and' does not always join subjects or verbs",
+   "text": "'And' can join objects or describing words too. A compound subject or predicate needs two subjects sharing a verb, or two verbs sharing a subject.",
+   "question": "Ali bought pens and pencils. Does this sentence have a compound subject or a compound predicate?",
+   "options": [
+    "A compound subject",
+    "A compound predicate",
+    "Both of them",
+    "Neither one"
+   ],
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Neither one",
+    "evidence_or_rule": "'Pens and pencils' are objects in the predicate; there is one subject, 'Ali', and one verb, 'bought'.",
+    "distractor_note": "Joined objects do not make a compound subject or predicate.",
+    "strategy": "Count subjects and verbs, not just the word 'and'."
+   }
+  }
+ ]
+}

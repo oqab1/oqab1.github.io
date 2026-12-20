@@ -1,0 +1,154 @@
+{
+ "id": "grammar-lesson-34",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 5",
+ "lesson_number": 34,
+ "title": "Intensifiers",
+ "book_page": 129,
+ "estimated_minutes": 5,
+ "goal_en": "I can find intensifiers and tell whether each one modifies an adjective or another adverb.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your Goal",
+   "text": "I can find intensifiers and tell whether each one modifies an adjective or another adverb.",
+   "goal_en": "I can find intensifiers and tell whether each one modifies an adjective or another adverb."
+  },
+  {
+   "type": "rule",
+   "title": "The Rule",
+   "text": "An intensifier is an adverb that emphasizes or intensifies an adjective or another adverb. Common intensifiers include almost, extremely, just, nearly, practically, quite, rather, really, so, somewhat, such, too, and very. It does not modify a noun or a verb directly.",
+   "steps": [
+    "Find a word that strengthens or weakens a describing word.",
+    "Ask which adjective or adverb it emphasizes.",
+    "Check that the word it modifies is not a noun or verb.",
+    "Use structures such as too + adjective + to, so + adjective + that, and such + a + adjective + noun."
+   ],
+   "hint": "How strong is the adjective or adverb?"
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 1",
+   "question": "In 'The hallway was very quiet before class,' very modifies ___.",
+   "options": [
+    "hallway",
+    "quiet",
+    "was",
+    "before"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Quiet is an adjective describing the hallway.",
+    "Very tells how quiet it was.",
+    "So very modifies quiet."
+   ],
+   "explanation": {
+    "answer": "quiet",
+    "evidence_or_rule": "Very intensifies the adjective quiet.",
+    "distractor_note": "Hallway is a noun; was is a linking verb; before begins a phrase.",
+    "strategy": "Ask: how quiet was it?"
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 2",
+   "question": "In 'He ran rather quickly to practice,' rather modifies ___.",
+   "options": [
+    "practice",
+    "quickly",
+    "ran",
+    "to"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Quickly is an adverb describing ran.",
+    "Rather tells how quickly.",
+    "So rather modifies quickly."
+   ],
+   "explanation": {
+    "answer": "quickly",
+    "evidence_or_rule": "Rather intensifies the adverb quickly.",
+    "distractor_note": "Practice is a noun and ran is the verb.",
+    "strategy": "Ask: how quickly did he run?"
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 1",
+   "question": "Which word is the intensifier in 'The science quiz was extremely difficult'?",
+   "options": [
+    "extremely",
+    "science",
+    "difficult",
+    "quiz"
+   ],
+   "correct_index": 0,
+   "hint": "It tells how difficult the quiz was.",
+   "explanation": {
+    "answer": "extremely",
+    "evidence_or_rule": "Extremely intensifies the adjective difficult.",
+    "distractor_note": "Science and quiz are nouns; difficult is the adjective being intensified.",
+    "strategy": "Look for the word that strengthens difficult."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 2",
+   "question": "The box is ___ heavy to lift alone, so ask for help.",
+   "options": [
+    "very",
+    "quite",
+    "too",
+    "rather"
+   ],
+   "correct_index": 2,
+   "hint": "This structure means more than you can manage.",
+   "explanation": {
+    "answer": "too",
+    "evidence_or_rule": "Too + adjective + to shows more than is possible or wanted.",
+    "distractor_note": "Very, quite, and rather do not complete the too ... to structure.",
+    "strategy": "Notice the words 'to lift alone' after the blank."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 3",
+   "question": "In 'The team played really well today,' really modifies an ___.",
+   "options": [
+    "adjective",
+    "noun",
+    "preposition",
+    "adverb"
+   ],
+   "correct_index": 3,
+   "hint": "Well describes how the team played.",
+   "explanation": {
+    "answer": "adverb",
+    "evidence_or_rule": "Really intensifies well, which is an adverb describing played.",
+    "distractor_note": "Adjective, noun, and preposition do not name the job of well here.",
+    "strategy": "First decide what kind of word well is."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common Trap",
+   "text": "Trap: an intensifier does not modify a noun or a verb. Do not write 'a very boy' or 'very ran.'",
+   "question": "Which sentence uses an intensifier correctly?",
+   "options": [
+    "The boy was very happy after the match.",
+    "The very boy was happy after the match today.",
+    "The boy very ran to the soccer field.",
+    "The boy was happy very after the match."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The boy was very happy after the match.",
+    "evidence_or_rule": "Very intensifies the adjective happy.",
+    "distractor_note": "Very cannot modify the noun boy or the verb ran, and it must come before happy here.",
+    "strategy": "Place the intensifier before the adjective or adverb it modifies."
+   }
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "id": "grammar-lesson-37",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 5",
+ "lesson_number": 37,
+ "title": "Avoiding Double Negatives",
+ "book_page": 135,
+ "estimated_minutes": 5,
+ "goal_en": "I can avoid double negatives by using only one negative word in a sentence.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your Goal",
+   "text": "I can avoid double negatives by using only one negative word in a sentence.",
+   "goal_en": "I can avoid double negatives by using only one negative word in a sentence."
+  },
+  {
+   "type": "rule",
+   "title": "The Rule",
+   "text": "Negative words express 'no': not (in isn't, can't, won't), never, nobody, none, no one, nothing, nowhere, scarcely, and hardly. Two negatives together are a double negative. Fix it by removing one negative or replacing one with an affirmative word such as ever, anybody, anything, or anywhere.",
+   "steps": [
+    "Find the negative words.",
+    "Count them: only one is needed.",
+    "Remove one negative, or",
+    "Replace one with an affirmative word."
+   ],
+   "hint": "One negative is enough."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 1",
+   "question": "I didn't see ___ at the park.",
+   "options": [
+    "anyone",
+    "nobody",
+    "no one",
+    "nothing"
+   ],
+   "correct_index": 0,
+   "steps": [
+    "Didn't already contains not.",
+    "So choose the affirmative anyone."
+   ],
+   "explanation": {
+    "answer": "anyone",
+    "evidence_or_rule": "Didn't is negative, so anyone avoids a double negative.",
+    "distractor_note": "Nobody, no one, and nothing add a second negative.",
+    "strategy": "Count the negatives."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 2",
+   "question": "Which sentence correctly fixes 'We don't need no help'?",
+   "options": [
+    "We don't need no help at all today.",
+    "We don't need any help.",
+    "We don't never need any help.",
+    "We need no any help from anyone."
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Don't is one negative.",
+    "Replace no with any."
+   ],
+   "explanation": {
+    "answer": "We don't need any help.",
+    "evidence_or_rule": "Don't plus any gives one negative meaning.",
+    "distractor_note": "No and never create double negatives.",
+    "strategy": "Replace one negative with an affirmative."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 1",
+   "question": "He can't find his keys ___.",
+   "options": [
+    "nowhere else",
+    "nothing",
+    "anywhere",
+    "nobody"
+   ],
+   "correct_index": 2,
+   "hint": "Can't is already negative.",
+   "explanation": {
+    "answer": "anywhere",
+    "evidence_or_rule": "Can't pairs with the affirmative anywhere.",
+    "distractor_note": "Nowhere would be a second negative.",
+    "strategy": "One negative only."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 2",
+   "question": "No one ___ wants to miss the school trip.",
+   "options": [
+    "never",
+    "nothing",
+    "nowhere",
+    "ever"
+   ],
+   "correct_index": 3,
+   "hint": "No one is the negative.",
+   "explanation": {
+    "answer": "ever",
+    "evidence_or_rule": "No one is negative, so ever is the affirmative choice.",
+    "distractor_note": "Never creates a double negative.",
+    "strategy": "Pair no one with ever."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 3",
+   "question": "What is the contraction for 'will not'?",
+   "options": [
+    "won't",
+    "willn't",
+    "wont'",
+    "will'nt"
+   ],
+   "correct_index": 0,
+   "hint": "This one has a special spelling.",
+   "explanation": {
+    "answer": "won't",
+    "evidence_or_rule": "Will + not becomes won't.",
+    "distractor_note": "Willn't is not the standard form.",
+    "strategy": "Remember the special contraction."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common Trap",
+   "text": "Hardly and scarcely are already negative. Say 'He hardly ever misses practice,' not 'hardly never.'",
+   "question": "Which sentence is correct?",
+   "options": [
+    "He hardly never misses any practice.",
+    "He hardly ever misses practice.",
+    "He doesn't hardly ever miss practice.",
+    "He never hardly misses any practice."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "He hardly ever misses practice.",
+    "evidence_or_rule": "Hardly is negative, so it pairs with ever.",
+    "distractor_note": "Never and doesn't add a second negative.",
+    "strategy": "Treat hardly as a negative word."
+   }
+  }
+ ]
+}

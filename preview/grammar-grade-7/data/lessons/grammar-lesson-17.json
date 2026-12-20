@@ -1,0 +1,153 @@
+{
+ "id": "grammar-lesson-17",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 3",
+ "lesson_number": 17,
+ "title": "Main Verbs and Helping Verbs",
+ "book_page": 87,
+ "estimated_minutes": 5,
+ "goal_en": "I can identify the main verb and helping verb in a verb phrase and choose the participle that fits the helping verb.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can identify the main verb and helping verb in a verb phrase and choose the participle that fits the helping verb."
+  },
+  {
+   "type": "rule",
+   "title": "The rule",
+   "text": "A helping verb helps the main verb tell about an action or make a statement. A verb phrase is one or more helping verbs followed by a main verb.",
+   "steps": [
+    "Verbs have four principal parts: base form, present participle, past form, and past participle (call, calling, called, called).",
+    "The most common helping verbs are be, have, and do.",
+    "Forms of be (am, is, are, was, were) combine with the present participle (-ing form) of the main verb.",
+    "Forms of have (have, has, had) combine with the past participle of the main verb."
+   ],
+   "hint": "Look at the last word of the verb phrase first: -ing points to a form of be; a past participle points to a form of have."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 1",
+   "question": "The boys are building a model bridge. Which word is the helping verb?",
+   "options": [
+    "are",
+    "building",
+    "boys",
+    "bridge"
+   ],
+   "correct_index": 0,
+   "steps": [
+    "Find the action word: building.",
+    "Ask which word helps it: are.",
+    "'Are' is a form of the helping verb be."
+   ],
+   "explanation": {
+    "answer": "are",
+    "evidence_or_rule": "A verb phrase is a helping verb followed by a main verb. 'Are' is a form of be and helps the main verb 'building'.",
+    "distractor_note": "'Building' is the main verb, and 'boys' and 'bridge' are nouns.",
+    "strategy": "Find the -ing main verb, then look at the word before it."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 2",
+   "question": "The teacher has checked every player's shoes. Which word is the main verb?",
+   "options": [
+    "teacher",
+    "has",
+    "checked",
+    "shoes"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "Find the helping verb: has.",
+    "Forms of have combine with a past participle.",
+    "The past participle 'checked' is the main verb."
+   ],
+   "explanation": {
+    "answer": "checked",
+    "evidence_or_rule": "Forms of have combine with the past participle. 'Checked' is the past participle and the main verb; 'has' is the helping verb.",
+    "distractor_note": "'Has' only helps the main verb, and 'teacher' and 'shoes' are nouns.",
+    "strategy": "After have, has, or had, look for the past participle."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "I ___ reading the map right now. Choose the helping verb that completes the verb phrase.",
+   "options": [
+    "has",
+    "am",
+    "had",
+    "have"
+   ],
+   "correct_index": 1,
+   "hint": "The main verb 'reading' is a present participle.",
+   "explanation": {
+    "answer": "am",
+    "evidence_or_rule": "Forms of be combine with the present participle. With 'I' and 'reading', the form of be is 'am'.",
+    "distractor_note": "'Has', 'had', and 'have' combine with a past participle, not with 'reading'.",
+    "strategy": "An -ing main verb needs a form of be."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "The students had finished the quiz before lunch. Which word is the past participle?",
+   "options": [
+    "students",
+    "had",
+    "before",
+    "finished"
+   ],
+   "correct_index": 3,
+   "hint": "The past participle comes after the helping verb.",
+   "explanation": {
+    "answer": "finished",
+    "evidence_or_rule": "Forms of have combine with the past participle. 'Finished' follows 'had' and is the main verb.",
+    "distractor_note": "'Had' is the helping verb, 'students' is the subject, and 'before' tells when.",
+    "strategy": "Look after 'had' for the main verb."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Which sentence contains a verb phrase with a form of be and a present participle?",
+   "options": [
+    "The workers painted the school gate yesterday.",
+    "The workers have painted the school gate already.",
+    "The workers were painting the school gate.",
+    "The workers paint the school gate every year."
+   ],
+   "correct_index": 2,
+   "hint": "Check each verb phrase for a form of be plus an -ing word.",
+   "explanation": {
+    "answer": "The workers were painting the school gate.",
+    "evidence_or_rule": "'Were' is a past form of be and 'painting' is a present participle, so together they form the verb phrase.",
+    "distractor_note": "'Painted' and 'paint' stand alone as main verbs, and 'have painted' uses have with a past participle.",
+    "strategy": "Look for am, is, are, was, or were before an -ing word."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common trap: has and was take different participles",
+   "text": "Do not choose the helping verb by sound alone. A form of be needs a present participle (-ing); a form of have needs a past participle.",
+   "question": "The teams ___ finished the game. Which helping verb completes the verb phrase correctly?",
+   "options": [
+    "have",
+    "was",
+    "were",
+    "is"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "have",
+    "evidence_or_rule": "Forms of have combine with the past participle. 'Finished' is a past participle here, so it needs 'have'.",
+    "distractor_note": "'Was', 'were', and 'is' are forms of be; they combine with a present participle such as 'finishing', not with 'finished'.",
+    "strategy": "Check the participle first, then pick the helping verb family."
+   }
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "id": "grammar-unit7-review",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 7",
+ "lesson_number": null,
+ "title": "Unit 7 Review: Clauses and Complex Sentences",
+ "book_page": 153,
+ "estimated_minutes": 10,
+ "goal_en": "I can mix and apply the rules from Lessons 42-46: simple, compound, and complex sentences, and adjective, adverb, and noun clauses.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can mix and apply the rules from Lessons 42-46: simple, compound, and complex sentences, and adjective, adverb, and noun clauses."
+  },
+  {
+   "type": "rule",
+   "title": "Review map",
+   "text": "First count the clauses and test whether each can stand alone. Then name the subordinate clause's job: describing a noun, modifying a verb, or acting as a noun.",
+   "steps": [
+    "One main clause: simple. Two or more main clauses joined: compound.",
+    "A main clause plus a subordinate clause: complex.",
+    "Describes a noun after it: adjective clause. Tells how, when, where, why, or condition: adverb clause.",
+    "Acts as subject, object, predicate noun, or object of a preposition: noun clause."
+   ],
+   "hint": "Name the clause's job first, then choose the form or label."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example",
+   "question": "In 'The boy who won the race smiled,' the subordinate clause acts as ___.",
+   "options": [
+    "an adverb of time or place",
+    "an adjective",
+    "a noun as the subject",
+    "a second main clause here"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Find the subordinate clause: 'who won the race.'",
+    "It follows and describes 'boy,' so it acts as an adjective."
+   ],
+   "explanation": {
+    "answer": "an adjective",
+    "evidence_or_rule": "It modifies the noun 'boy.'",
+    "distractor_note": "It describes a noun, so it is not adverbial.",
+    "strategy": "Name the clause's job first: describing a noun, modifying a verb, or acting as a noun."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common trap: 'and' does not always mean compound",
+   "text": "'And' can join subjects or verbs inside one main clause. A compound sentence needs two main clauses.",
+   "question": "Which sentence is compound?",
+   "options": [
+    "Omar ran and jumped over the wall.",
+    "Omar and Sami ran over the wall.",
+    "Omar ran, and Sami jumped.",
+    "Running and jumping over the wall."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Omar ran, and Sami jumped.",
+    "evidence_or_rule": "Two main clauses are joined by comma + 'and.'",
+    "distractor_note": "One subject with two verbs, or two subjects with one verb, is still simple.",
+    "strategy": "Name the clause's job first: describing a noun, modifying a verb, or acting as a noun."
+   }
+  }
+ ]
+}

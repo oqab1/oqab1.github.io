@@ -1,0 +1,151 @@
+{
+ "id": "grammar-lesson-44",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 7",
+ "lesson_number": 44,
+ "title": "Adjective Clauses",
+ "book_page": 157,
+ "estimated_minutes": 5,
+ "goal_en": "I can find adjective clauses and choose who, whom, whose, which, or that correctly.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your Goal",
+   "text": "I can find adjective clauses and choose who, whom, whose, which, or that correctly.",
+   "goal_en": "I can find adjective clauses and choose who, whom, whose, which, or that correctly."
+  },
+  {
+   "type": "rule",
+   "title": "The Rule",
+   "text": "An adjective clause is a subordinate clause that modifies a noun or pronoun in the main clause, and it follows the word it modifies. It has a subject and a verb but cannot stand by itself. It generally begins with a relative pronoun such as that, which, who, whom, whose, whoever, or whomever, and it can also begin with where or when. A relative pronoun that begins an adjective clause can be the subject of the clause.",
+   "steps": [
+    "Find the noun being described.",
+    "Look at the clause right after it.",
+    "Check the relative pronoun's job: subject, object, or possession."
+   ],
+   "hint": "Who = subject, whom = object, whose = possession."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 1",
+   "question": "In 'The boy who carries the flag leads the line,' which is the adjective clause?",
+   "options": [
+    "The boy leads the line",
+    "who carries the flag",
+    "carries the flag at school",
+    "leads the line every morning"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "The clause follows 'boy.'",
+    "It tells which boy."
+   ],
+   "explanation": {
+    "answer": "who carries the flag",
+    "evidence_or_rule": "It modifies the noun 'boy.'",
+    "distractor_note": "The main clause is 'The boy leads the line.'",
+    "strategy": "Find the noun, then check the clause right after it."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked Example 2",
+   "question": "Choose the correct word: The player ___ boots are muddy left the field.",
+   "options": [
+    "who",
+    "whom",
+    "whose",
+    "which"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "The boots belong to the player.",
+    "Possession needs 'whose.'"
+   ],
+   "explanation": {
+    "answer": "whose",
+    "evidence_or_rule": "'Whose' shows possession before the noun 'boots.'",
+    "distractor_note": "'Who' cannot show possession.",
+    "strategy": "Find the noun, then check the clause right after it."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 1",
+   "question": "Choose the correct word: The book ___ I borrowed is about the sea.",
+   "options": [
+    "that",
+    "who",
+    "whose",
+    "whom"
+   ],
+   "correct_index": 0,
+   "hint": "The clause modifies a thing.",
+   "explanation": {
+    "answer": "that",
+    "evidence_or_rule": "'That' introduces a clause modifying 'book.'",
+    "distractor_note": "'Who' and 'whom' refer to people.",
+    "strategy": "Find the noun, then check the clause right after it."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 2",
+   "question": "In 'The village where we camped is quiet,' the adjective clause modifies ___.",
+   "options": [
+    "camped near the quiet river",
+    "quiet in the early morning",
+    "we camped near the river",
+    "village"
+   ],
+   "correct_index": 3,
+   "hint": "Look at the noun before 'where.'",
+   "explanation": {
+    "answer": "village",
+    "evidence_or_rule": "The clause describes the village.",
+    "distractor_note": "It follows the noun it modifies.",
+    "strategy": "Find the noun, then check the clause right after it."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try It 3",
+   "question": "Choose the correct word: The man ___ we met is a teacher.",
+   "options": [
+    "who",
+    "whose",
+    "whom",
+    "which"
+   ],
+   "correct_index": 2,
+   "hint": "He receives the action of 'met.'",
+   "explanation": {
+    "answer": "whom",
+    "evidence_or_rule": "'Whom' is the object form for a person.",
+    "distractor_note": "'Who' would be the subject of its clause.",
+    "strategy": "Find the noun, then check the clause right after it."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common Trap",
+   "text": "An adjective clause must stay next to the noun it modifies. Moving it can change the meaning or break the sentence.",
+   "question": "Which sentence is correct?",
+   "options": [
+    "The dog ran away that barked loudly.",
+    "The dog that barked loudly ran away.",
+    "That barked loudly, the dog ran away.",
+    "The dog, that barked, loudly ran away today."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The dog that barked loudly ran away.",
+    "evidence_or_rule": "The clause follows 'dog,' the noun it modifies.",
+    "distractor_note": "A clause far from its noun is confusing.",
+    "strategy": "Find the noun, then check the clause right after it."
+   }
+  }
+ ]
+}

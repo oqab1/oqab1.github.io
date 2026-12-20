@@ -1,0 +1,152 @@
+{
+ "id": "grammar-lesson-18",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 3",
+ "lesson_number": 18,
+ "title": "Progressive Forms: Present and Past",
+ "book_page": 91,
+ "estimated_minutes": 5,
+ "goal_en": "I can form the present progressive and past progressive and tell whether the action is continuing now or was continuing in the past.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can form the present progressive and past progressive and tell whether the action is continuing now or was continuing in the past."
+  },
+  {
+   "type": "rule",
+   "title": "The rule",
+   "text": "Progressive forms name an action or condition that is continuing. Both use a form of be plus the present participle (-ing form) of the main verb.",
+   "steps": [
+    "Present progressive: present form of be (am, is, are) + present participle. It names an action continuing in the present: They are watching.",
+    "Past progressive: past form of be (was, were) + present participle. It names an action that was continuing for some time in the past: They were watching.",
+    "Match be to the subject: I am / I was; you, we, they are / were; he or it is / was."
+   ],
+   "hint": "The -ing word stays the same. Only the form of be tells you present or past."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 1",
+   "question": "The boys are playing soccer now. Which form is 'are playing'?",
+   "options": [
+    "present progressive",
+    "past progressive",
+    "simple present tense",
+    "simple past tense"
+   ],
+   "correct_index": 0,
+   "steps": [
+    "Find the verb phrase: are playing.",
+    "'Are' is a present form of be.",
+    "Present be + present participle = present progressive."
+   ],
+   "explanation": {
+    "answer": "present progressive",
+    "evidence_or_rule": "The present progressive is a present form of be plus a present participle. 'Are' is present and 'playing' is the participle.",
+    "distractor_note": "Past progressive needs was or were, and the simple present and simple past use a single verb form.",
+    "strategy": "Check whether the form of be is present or past."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 2",
+   "question": "At noon yesterday, we were painting the fence. Which form is 'were painting'?",
+   "options": [
+    "present progressive",
+    "simple past tense",
+    "past progressive",
+    "simple present tense"
+   ],
+   "correct_index": 2,
+   "steps": [
+    "Find the verb phrase: were painting.",
+    "'Were' is a past form of be.",
+    "Past be + present participle = past progressive."
+   ],
+   "explanation": {
+    "answer": "past progressive",
+    "evidence_or_rule": "The past progressive is a past form of be plus a present participle. 'Were' is past and 'painting' is the participle.",
+    "distractor_note": "Present progressive needs am, is, or are, and the simple tenses use a single verb form.",
+    "strategy": "The form of be carries the time."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "I ___ reading the instructions right now. Choose the present progressive helping verb.",
+   "options": [
+    "was",
+    "am",
+    "were",
+    "are"
+   ],
+   "correct_index": 1,
+   "hint": "The action is continuing now, and the subject is 'I'.",
+   "explanation": {
+    "answer": "am",
+    "evidence_or_rule": "The present progressive uses a present form of be. With 'I', that form is 'am', followed by 'reading'.",
+    "distractor_note": "'Was' and 'were' make the past progressive, and 'are' does not fit 'I'.",
+    "strategy": "Match the present form of be to the subject."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "The students ___ listening when the bell rang. Choose the past progressive helping verb.",
+   "options": [
+    "are",
+    "is",
+    "have",
+    "were"
+   ],
+   "correct_index": 3,
+   "hint": "The bell rang in the past while the listening was continuing.",
+   "explanation": {
+    "answer": "were",
+    "evidence_or_rule": "The past progressive uses a past form of be plus a present participle. 'Were' fits 'students' and 'listening'.",
+    "distractor_note": "'Are' and 'is' are present forms of be, and 'have' needs a past participle.",
+    "strategy": "A past continuing action needs was or were."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Which sentence uses the present progressive?",
+   "options": [
+    "The coach was explaining the drill to the team.",
+    "The coach explained the drill to the team.",
+    "The coach is explaining the drill to the team.",
+    "The coach has explained the drill to the team."
+   ],
+   "correct_index": 2,
+   "hint": "Only the helping verb changes between present and past progressive.",
+   "explanation": {
+    "answer": "The coach is explaining the drill to the team.",
+    "evidence_or_rule": "'Is explaining' is a present form of be plus a present participle, so it is present progressive.",
+    "distractor_note": "'Was explaining' is past progressive, 'explained' is a simple past form, and 'has explained' uses have with a past participle.",
+    "strategy": "Look for am, is, or are before an -ing word."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common trap: the -ing word does not carry the time",
+   "text": "Students often see -ing and think 'present'. In fact, the form of be decides: am/is/are for now, was/were for a continuing past action.",
+   "question": "Yesterday at this time, the workers ___ repairing the road. Which helping verb is correct?",
+   "options": [
+    "were",
+    "are",
+    "is",
+    "have"
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "were",
+    "evidence_or_rule": "The action was continuing in the past, so use the past progressive: 'were repairing'.",
+    "distractor_note": "'Are' and 'is' are present forms and 'have' needs a past participle; the -ing word alone does not make the action present.",
+    "strategy": "Read the time clue, then choose was or were for the past."
+   }
+  }
+ ]
+}

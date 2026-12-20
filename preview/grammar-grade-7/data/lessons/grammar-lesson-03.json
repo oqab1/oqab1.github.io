@@ -1,0 +1,153 @@
+{
+ "id": "grammar-lesson-03",
+ "section": "oqab-grammar-grade-7",
+ "unit": "Unit 1",
+ "lesson_number": 3,
+ "title": "Subjects and Predicates",
+ "book_page": 51,
+ "estimated_minutes": 5,
+ "goal_en": "I can find the complete and simple subject and the complete and simple predicate of a sentence.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "text": "I can find the complete and simple subject and the complete and simple predicate of a sentence."
+  },
+  {
+   "type": "rule",
+   "title": "The rule",
+   "text": "Every sentence has a subject and a predicate, which together express a complete thought. The subject tells whom or what the sentence is about. The predicate tells what the subject does or has, or what the subject is or is like. The simple subject, usually a noun or a pronoun, is the main word in the complete subject, and the simple predicate, always a verb, is the main word in the complete predicate.",
+   "steps": [
+    "Ask whom or what the sentence is about: that is the complete subject.",
+    "The rest of the sentence is the complete predicate.",
+    "The main noun or pronoun in the subject is the simple subject.",
+    "The verb in the predicate is the simple predicate."
+   ],
+   "hint": "Find the verb first. Then ask who or what does it: that word is usually the simple subject."
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 1",
+   "question": "The tall boy kicked the ball. What is the simple subject?",
+   "options": [
+    "tall",
+    "boy",
+    "kicked",
+    "the ball"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Ask whom the sentence is about: the tall boy.",
+    "The main noun is 'boy'.",
+    "So the simple subject is 'boy'."
+   ],
+   "explanation": {
+    "answer": "boy",
+    "evidence_or_rule": "The simple subject is the main noun in the complete subject. The sentence is about the boy.",
+    "distractor_note": "'Tall' describes the boy, 'kicked' is the verb, and 'the ball' is in the predicate.",
+    "strategy": "Ask who the sentence is about."
+   }
+  },
+  {
+   "type": "worked-example",
+   "title": "Worked example 2",
+   "question": "The tall boy kicked the ball. What is the simple predicate?",
+   "options": [
+    "kicked",
+    "boy",
+    "tall boy",
+    "the ball"
+   ],
+   "correct_index": 0,
+   "steps": [
+    "The predicate tells what the subject does.",
+    "The boy kicked.",
+    "The verb 'kicked' is the simple predicate."
+   ],
+   "explanation": {
+    "answer": "kicked",
+    "evidence_or_rule": "The simple predicate is always a verb. 'Kicked' tells what the boy did.",
+    "distractor_note": "'Boy' is the subject, and 'the ball' is part of the complete predicate but is not the verb.",
+    "strategy": "Look for the verb that tells what the subject does."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "The old bridge crosses the river. What is the complete subject?",
+   "options": [
+    "crosses the river",
+    "bridge",
+    "The old bridge",
+    "old bridge crosses"
+   ],
+   "correct_index": 2,
+   "hint": "Include 'the' and the describing word.",
+   "explanation": {
+    "answer": "The old bridge",
+    "evidence_or_rule": "The complete subject is the simple subject with all its modifiers: 'The old bridge'.",
+    "distractor_note": "'Bridge' alone is only the simple subject, and 'crosses the river' is the complete predicate.",
+    "strategy": "Take the simple subject plus every word that describes it."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "The students in my class study science. What is the simple predicate?",
+   "options": [
+    "study",
+    "students",
+    "in my class",
+    "science"
+   ],
+   "correct_index": 0,
+   "hint": "What do the students do?",
+   "explanation": {
+    "answer": "study",
+    "evidence_or_rule": "The simple predicate is the verb. 'Study' tells what the students do.",
+    "distractor_note": "'Students' is the simple subject, and the other choices are modifiers or objects.",
+    "strategy": "Find the verb."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it",
+   "question": "Sunlight warmed the cold room. What is the complete predicate?",
+   "options": [
+    "Sunlight",
+    "warmed",
+    "the cold room near the door",
+    "warmed the cold room"
+   ],
+   "correct_index": 3,
+   "hint": "Start at the verb and read to the end.",
+   "explanation": {
+    "answer": "warmed the cold room",
+    "evidence_or_rule": "The complete predicate is the simple predicate with all its modifiers: 'warmed the cold room'.",
+    "distractor_note": "'Warmed' alone is only the simple predicate, and 'sunlight' is the subject.",
+    "strategy": "Take the verb plus everything that goes with it."
+   }
+  },
+  {
+   "type": "common-trap",
+   "title": "Common trap: the subject is not always the first word",
+   "text": "Words at the start of a sentence may only set the scene. Find the verb, then ask who or what does it.",
+   "question": "In the morning, the birds sing loudly. What is the simple subject?",
+   "options": [
+    "morning",
+    "birds",
+    "sing",
+    "loudly"
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "birds",
+    "evidence_or_rule": "The sentence is about the birds; 'in the morning' only tells when. The simple subject is 'birds'.",
+    "distractor_note": "'Sing' is the verb, and 'morning' and 'loudly' are modifiers.",
+    "strategy": "Find the verb, then ask who or what does it."
+   }
+  }
+ ]
+}
