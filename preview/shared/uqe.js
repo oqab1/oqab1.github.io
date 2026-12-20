@@ -564,7 +564,7 @@
         '<div class="oqe-live" id="oqe-live" data-testid="live-panel" hidden>' +
           (hostOk
             ? '<div class="oqe-row"><button data-testid="live-host">Host a room</button></div>'
-            : '<p class="oqe-note" data-testid="host-note">Only your teacher can open a room. You can join one with its code.</p>') +
+            : '<p class="oqe-note" data-testid="host-note">Anyone with an account can open a room. Players join with its code, link or QR, and need no account.</p>') +
           '<label class="oqe-field">Room code<input id="oqe-code" data-testid="live-code" maxlength="6" inputmode="latin" autocapitalize="characters" autocomplete="off" placeholder="ABCDEF"></label>' +
           '<div class="oqe-row"><button data-testid="live-join">Join the room</button></div>' +
           '<p class="oqe-sr" id="oqe-live-say" role="status" aria-live="polite" data-testid="live-say"></p>' +
