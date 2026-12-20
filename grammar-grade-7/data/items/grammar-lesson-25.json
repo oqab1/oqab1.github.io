@@ -204,7 +204,7 @@
    "option_notes": [
     "Coming is a verb form.",
     "Game is a noun.",
-    "Is is the verb.",
+    "'Is' is the verb.",
     "Yes: anyone refers to no particular person."
    ],
    "explanation": {
@@ -639,12 +639,12 @@
     "Yes: hers shows the jacket belongs to her.",
     "Blue is an adjective.",
     "Jacket is a noun.",
-    "Is is the verb."
+    "'Is' is the verb."
    ],
    "explanation": {
     "answer": "hers",
     "evidence_or_rule": "Hers stands alone for the thing owned and shows who owns it, so it is a possessive pronoun used alone.",
-    "distractor_note": "\"blue\": Blue is an adjective. \"jacket\": Jacket is a noun. \"is\": Is is the verb.",
+    "distractor_note": "\"blue\": Blue is an adjective. \"jacket\": Jacket is a noun. \"is\": 'Is' is the verb.",
     "strategy": "Look for a pronoun that stands on its own and shows ownership."
    },
    "cultural_checked": true,
@@ -829,7 +829,7 @@
    ],
    "explanation": {
     "answer": "Each of the boys is ready.",
-    "evidence_or_rule": "Each is singular, so the verb is is, and the plural boys stays plural after of.",
+    "evidence_or_rule": "Each is singular, so use 'is'; the plural 'boys' after 'of' stays plural and does not change the subject.",
     "distractor_note": "\"Each of the boys are ready.\": Are does not agree with each. \"Each of the boys be ready.\": Be cannot be the main verb here. \"Each of the boy are ready.\": Boy should stay plural after of the boys.",
     "strategy": "Ignore the phrase after of and match the verb to the indefinite pronoun."
    },

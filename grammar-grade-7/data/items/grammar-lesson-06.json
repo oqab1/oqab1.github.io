@@ -296,7 +296,7 @@
    "correct_index": 0,
    "option_notes": [
     "Yes: one subject part with a compound subject, so it is simple.",
-    "Two simple sentences joined by comma and and.",
+    "Two simple sentences joined by a comma and 'and'.",
     "Two simple sentences joined by comma and but.",
     "Two simple sentences joined by a semicolon."
    ],
@@ -698,7 +698,7 @@
    ],
    "correct_index": 2,
    "option_notes": [
-    "This joins them with a comma and and, not a semicolon.",
+    "This joins them with a comma and 'and', not a semicolon.",
     "This has one subject, the wind, with two verbs, so it is one simple sentence.",
     "Yes: a semicolon with a simple sentence on each side.",
     "This is also one simple sentence, with a compound predicate."
@@ -706,7 +706,7 @@
    "explanation": {
     "answer": "The wind blew; the trees bent.",
     "evidence_or_rule": "A semicolon joins two simple sentences with no conjunction: The wind blew; the trees bent.",
-    "distractor_note": "\"The wind blew, and the trees bent.\": This joins them with a comma and and, not a semicolon. \"The wind blew and bent the trees.\": This has one subject, the wind, with two verbs, so it is one simple sentence. \"The wind blew the trees and bent them.\": This is also one simple sentence, with a compound predicate.",
+    "distractor_note": "\"The wind blew, and the trees bent.\": This joins them with a comma and 'and', not a semicolon. \"The wind blew and bent the trees.\": This has one subject, the wind, with two verbs, so it is one simple sentence. \"The wind blew the trees and bent them.\": This is also one simple sentence, with a compound predicate.",
     "strategy": "Look for a semicolon and count the sentences on each side."
    },
    "cultural_checked": true,
@@ -730,14 +730,14 @@
    "correct_index": 0,
    "option_notes": [
     "Yes: one verb, ran, with two subjects.",
-    "Two simple sentences joined by a comma and and.",
+    "Two simple sentences joined by a comma and 'and'.",
     "Two simple sentences joined by a comma and but.",
     "Two simple sentences joined by a semicolon."
    ],
    "explanation": {
     "answer": "The dog and the cat ran outside.",
     "evidence_or_rule": "The dog and the cat ran outside has one predicate, ran, with a compound subject, so it is a simple sentence.",
-    "distractor_note": "\"The dog barked, and the cat ran.\": Two simple sentences joined by a comma and and. \"The dog barked, but the cat slept.\": Two simple sentences joined by a comma and but. \"The dog ran; the cat slept.\": Two simple sentences joined by a semicolon.",
+    "distractor_note": "\"The dog barked, and the cat ran.\": Two simple sentences joined by a comma and 'and'. \"The dog barked, but the cat slept.\": Two simple sentences joined by a comma and but. \"The dog ran; the cat slept.\": Two simple sentences joined by a semicolon.",
     "strategy": "Look for two complete sentences joined together. One subject group means simple."
    },
    "cultural_checked": true,
@@ -792,7 +792,7 @@
    "correct_index": 1,
    "option_notes": [
     "Without the comma this is still a run-on.",
-    "Yes: comma and and join the two simple sentences.",
+    "Yes: a comma and 'and' join the two simple sentences.",
     "This is the run-on with no punctuation.",
     "This squeezes both into one simple sentence with compound parts."
    ],
