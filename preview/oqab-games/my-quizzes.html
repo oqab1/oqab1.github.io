@@ -56,7 +56,7 @@
   function status(t) { var el = $('status'); if (el) el.textContent = t || ''; }
 
   /* Saving, Saved, Offline, Sync failed - said plainly, with a retry. */
-  var retry = null;
+  var retry = null, adoptedNote = 0;
   function say(state, what) {
     if (state === 'saving') status('Saving...');
     else if (state === 'saved') { status('Saved to your account.'); retry = null; }
@@ -132,6 +132,9 @@
       (retry ? retryButton() : '');
     /* A failure message survives a redraw; a success message does not. */
     if (keep && keep.indexOf('did not save') >= 0 && $('status')) $('status').textContent = keep;
+    if (adoptedNote && $('status') && !$('status').textContent) {
+      $('status').textContent = (adoptedNote === 1 ? '1 quiz from this device was added to your account.' : adoptedNote + ' quizzes from this device were added to your account.');
+    }
     if (!mine().length && user && !(OQZ.mine() || []).length) {
       $('list').innerHTML = '<div class="empty"><b>No quizzes in your account yet.</b><p class="small">Create one and it appears here on every device you sign in on.</p></div>';
     }
@@ -185,6 +188,18 @@
     OQZ.ready.then(function () {
       return (OQZ.refreshUser ? OQZ.refreshUser() : Promise.resolve(null));
     }).then(function () { return (OQZ.refresh ? OQZ.refresh() : null); })
+      /* Quizzes made on this device before signing in belong in the account.
+         One at a time, once each, and never one that another account already
+         took (shared laptops). Says what it did, then redraws. */
+      .then(function () { return (OQZ.adoptDevice ? OQZ.adoptDevice() : null); })
+      .then(function (r) {
+        if (r && r.adopted) {
+          status(r.adopted === 1 ? '1 quiz from this device was added to your account.' : r.adopted + ' quizzes from this device were added to your account.');
+          adoptedNote = r.adopted;
+        } else if (r && r.failed) {
+          status('Your quizzes on this device could not be added to your account yet: ' + (r.stopped || 'the account refused it') + '. They are still on this device.');
+        }
+      })
       /* An owner record with no body can only come from a write that was cut
          short between the two steps. It is harmless but it shows as an empty
          quiz, so it is cleared here rather than left for the student to wonder

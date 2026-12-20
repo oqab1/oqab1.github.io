@@ -521,6 +521,31 @@ button:disabled{opacity:.5}
     return null;
   }
 
+  /* Read the room's meta right now, through the relay, without waiting for a
+     snapshot to arrive. Used where a refusal has to be explained before the page
+     has ever seen the room. */
+  function metaNow(){
+    try{
+      if(relay&&relay.snapshot){
+        return Promise.resolve(relay.snapshot()).then(function(r){
+          if(r&&r.public&&r.public.meta)return r.public.meta;
+          if(r&&r.meta)return r.meta;
+          if(r&&r.phase)return r;
+          return null;
+        },function(){return null});
+      }
+      if(relay&&relay.get){
+        return Promise.resolve(relay.get('public/meta')).then(function(x){
+          if(!x)return null;
+          if(x.public&&x.public.meta)return x.public.meta;
+          if(x.meta)return x.meta;
+          if(x.phase)return x;
+          return null;
+        },function(){return null});
+      }
+    }catch(e){}
+    return Promise.resolve(null);
+  }
   /* ---- actions ---- */
   function join(){
     if(!code){screenCode();return}
@@ -543,7 +568,15 @@ button:disabled{opacity:.5}
       pr.then(function(res){
         if(res&&res.ok===false){
           if(isRefusal(res)){screenRefused();return}
-          screenJoinFailed('The room did not accept the join. Try again.');return;
+          /* A join is refused by a room that has finished, or by a room that is
+             not there any more. Someone opening the code later must be told the
+             room is closed, not asked to retry. The page has usually never seen
+             this room yet, so read its meta through the relay. */
+          metaNow().then(function(mm){
+            if(!mm||mm.phase==='finished'||mm.phase==='closed'){screenFinished();return}
+            screenJoinFailed('The room did not accept the join. Try again.');
+          });
+          return;
         }
         /* A reload lands here with the room snapshot already in hand, or a
            moment before it. Draw from an explicit read of the room the moment
@@ -586,6 +619,20 @@ button:disabled{opacity:.5}
     if(!x)return false;
     if(x.status===401||x.status===403)return true;
     return x.code==='refused';
+  }
+  /* The teacher closed the room. Without this the page kept saying "Waiting for
+     the teacher to start" forever, including after a reload, so a student who
+     joined early sat on a dead screen. */
+  function screenFinished(){
+    if(finishedShown)return;
+    finishedShown=true;
+    try{clearInterval(tick)}catch(e){}
+    app.innerHTML='<div class="panel wait"><div class="big">This room is closed</div>'+
+      '<p>The teacher has finished this room, so there is nothing more to answer here. Your answers up to that point were already sent.</p>'+
+      '<p class="small">Room <b>'+esc(code)+'</b></p>'+
+      '<button class="ghost" id="another">Join another quiz</button></div>';
+    var a=document.getElementById('another');
+    if(a)a.onclick=function(){location.href=location.pathname};
   }
   function screenRefused(){
     if(refusedShown)return;
@@ -678,6 +725,9 @@ var have=getPath(room||{},'answers/'+m.questionId+'/'+pid);if(have){render();ret
     clearInterval(tick);
     var m=room&&room.public&&room.public.meta;
     showInviteMismatch(room);
+    /* The room record itself is gone (the teacher closed it and the node was
+       removed). Two reads in a row with no meta is a closed room, not a blip. */
+    if(!m){ noRoomTries++; if(noRoomTries>=2){ screenFinished(); return; } } else { noRoomTries=0; }
     if(!m||!getPath(room,'public/players/'+pid)){
       if(!repaired){
         repaired=1;
@@ -685,6 +735,8 @@ var have=getPath(room||{},'answers/'+m.questionId+'/'+pid);if(have){render();ret
       }else{waitForRoom()}
       screenWait();return;
     }
+    /* the teacher closed the room */
+    if(m.phase==='finished'||m.phase==='closed'){screenFinished();return}
     if(m.phase==='lobby'){screenWait();return}
     waitTries=0;
     var q=m.q;
@@ -711,7 +763,7 @@ var have=getPath(room||{},'answers/'+m.questionId+'/'+pid);if(have){render();ret
   }
 
   /* ---- boot ---- */
-  var dead=false, refusedShown=false;
+  var dead=false, refusedShown=false, finishedShown=false, noRoomTries=0;
   function ended(){
     dead=true;joined=false;
     app.innerHTML='<div class="panel"><h1>Live quiz</h1><p>There is no game with that code any more. Ask your teacher for the new code.</p>'+

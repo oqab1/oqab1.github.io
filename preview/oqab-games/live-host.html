@@ -425,7 +425,8 @@ td.num,th.num{text-align:right}
       var ids=q.options.map(function(o){return o&&o.id}).filter(function(x){return typeof x==='string'&&x});
       if(ids.length!==q.options.length)return handoffRefuse('question '+(i+1)+' has an option without an id');
       if(typeof q.correctOptionId!=='string'||ids.indexOf(q.correctOptionId)<0)return handoffRefuse('question '+(i+1)+' has no correct option matching its own options');
-      if(typeof q.explanation!=='string'||!q.explanation)return handoffRefuse('question '+(i+1)+' has no explanation');
+      /* The explanation is optional everywhere else - the maker says so - so it
+         cannot be what stops a room opening. A missing one is simply blank. */
     }
     var st=entry.settings||{},live=st.live||null;
     if(!live||typeof live!=='object')return handoffRefuse('it carries no live settings');
@@ -434,7 +435,7 @@ td.num,th.num{text-align:right}
     if(entry.rulesVersion==null)return handoffRefuse('it carries no rules version');
     var quiz={id:entry.quizId||id,title:entry.title||'Imported quiz',n:qs.length,qs:qs.map(function(q){
       var ids2=q.options.map(function(o){return o.id});
-      return {q:q.prompt,c:q.options.map(function(o){return String(o.text)}),a:ids2.indexOf(q.correctOptionId),w:q.explanation,optionIds:ids2};
+      return {q:q.prompt,c:q.options.map(function(o){return String(o.text)}),a:ids2.indexOf(q.correctOptionId),w:(typeof q.explanation==='string'?q.explanation:''),optionIds:ids2};
     })};
     state.limit=live.seconds;state.points=live.correct;state.bonus=!!live.speedBonus;state.rulesVersion=entry.rulesVersion;
     state.settingsNote='frozen handoff: '+state.limit+' seconds, '+state.points+' points, speed bonus '+(state.bonus?'on':'off')+', rules version '+state.rulesVersion;
