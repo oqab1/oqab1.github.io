@@ -153,7 +153,7 @@
         }).join('')+'</ul>'+
         '<p class="small"><a href="/preview/grammar-grade-7/lesson/?lesson='+id+'">Open the lesson again</a></p></section>'
       : '<section class="card"><h2>Review</h2><p>No missed questions in this session. Good work.</p></section>';
-    var unitHref=meta&&meta.unit?'/grammar-grade-7/unit/?unit='+meta.unit:'/grammar-grade-7/#units';
+    var unitHref=meta&&meta.unit?'/preview/grammar-grade-7/unit/?unit='+meta.unit:'/preview/grammar-grade-7/#units';
     screen.innerHTML='<section class="card"><h2>Session done</h2>'+
       '<p class="skillname">'+MAP.esc(name)+'</p>'+
       '<div class="stat"><span>Correct first try</span><b>'+correct+' of '+S.answers.length+'</b></div>'+
