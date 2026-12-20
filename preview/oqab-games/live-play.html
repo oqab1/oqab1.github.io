@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/preview/shared/nav.css">
+<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.14">
 <style>
 :root{--navy:#0b2545;--navy2:#123566;--green:#1f6b4f;--red:#a63512;--ink:#12233b;--cream:#fbf7ee}
 *{box-sizing:border-box}
@@ -43,9 +43,9 @@ button:disabled{opacity:.5}
 <body>
 <div class="nav" id="nav"></div>
 <div id="app"></div>
-<script src="/preview/shared/footer.js"></script>
-<script src="/preview/shared/nav.js"></script>
-<script src="/preview/shared/firebase-config.js"></script>
+<script src="/preview/shared/footer.js?v=v1.14"></script>
+<script src="/preview/shared/nav.js?v=v1.14"></script>
+<script src="/preview/shared/firebase-config.js?v=v1.14"></script>
 
 <script>
 /* Live quiz - player page.
@@ -98,7 +98,16 @@ button:disabled{opacity:.5}
   var code=(params.get('code')||localStorage.getItem(LS_CODE)||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,6);
   var name=localStorage.getItem(LS_NAME)||'';
   var pid=null;   /* set from the silent sign-in: a student owns the entry carrying their id */
-  var room=null, relay=null, joined=false, tick=null, sentQ=-1, shownQid=null;
+  var room=null, relay=null, joined=false, tick=null, sentQ=-1, shownQid=null, repaired=0;
+  var DEBUG=/[?&]debug=1/.test(location.search);
+  function noteRepair(){
+    if(!DEBUG)return;
+    var el=document.getElementById('oqdbg');
+    if(!el){el=document.createElement('div');el.id='oqdbg';
+      el.style.cssText='position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;font:12px/1.4 monospace;padding:4px 8px;z-index:9999';
+      document.body.appendChild(el);}
+    el.textContent='rejoin read: '+window.__oqliveRepair+' | meta='+(room&&room.meta?'yes':'no')+' | me='+(getPath(room||{},'players/'+pid)?'yes':'no');
+  }
 
   var app=document.getElementById('app');
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -192,7 +201,15 @@ button:disabled{opacity:.5}
       }).catch(function(){setTimeout(stream,2000)});
     }
     stream();
-    return {mode:'rtdb',get:function(){return state},
+    return {mode:'rtdb',get:function(){return state},base:base,
+      /* Read one node on its own. A small node is what a rejoin needs when the
+         whole-room read comes back empty. */
+      node:function(path){
+        return fetch(base+'/'+path+'.json'+auth()).then(function(r){
+          if(!r.ok)return {ok:false,status:r.status};
+          return r.json().then(function(d){return {ok:true,status:r.status,value:d}});
+        }).catch(function(e){return {ok:false,status:0,error:String(e&&e.message||e)}});
+      },
       /* One explicit read, for the moment right after a rejoin: the stream's
          first snapshot can land before the join is acknowledged, and a room
          with a question in progress writes nothing else to wake us up. */
@@ -440,12 +457,51 @@ button:disabled{opacity:.5}
   setInterval(function(){
     if(joined&&relay&&pid){try{relay.put('players/'+pid+'/seen',Date.now())}catch(e){}}
   },15000);
+  /* After a reload the room state can arrive a moment after the rejoin is
+     accepted. Rather than park the student on the waiting screen for good, keep
+     asking the room for its state until it answers, then draw. Bounded to twelve
+     reads and it stops the moment the room is there. */
+  /* If the whole-room read comes back without what the page needs, read the two
+     nodes it actually needs - meta and this player - and merge them in. This is
+     the smallest read a rejoin can make, and it is the one that tells us what
+     the room really returns. */
+  function repairRoom(done){
+    if(!relay||!relay.node){done();return}
+    var needMeta=!(room&&room.meta);
+    var needMe=!getPath(room||{},'players/'+pid);
+    var jobs=[];
+    if(needMeta)jobs.push(relay.node('meta').then(function(r){if(r.ok&&r.value)setPath(room||(room={}),'meta',r.value);return r}));
+    if(needMe)jobs.push(relay.node('players/'+pid).then(function(r){if(r.ok&&r.value)setPath(room||(room={}),'players/'+pid,r.value);return r}));
+    if(!jobs.length){done();return}
+    Promise.all(jobs).then(function(rs){
+      var report=rs.map(function(r){return (r.ok?'ok':'fail')+':'+r.status}).join(' ');
+      try{window.__oqliveRepair=report}catch(e){}
+      done(report);
+    },function(){done('fail')});
+  }
+  var waitTries=0, waitTimer=null;
+  function waitForRoom(){
+    if(waitTimer||waitTries>=12)return;
+    waitTimer=setTimeout(function(){
+      waitTimer=null; waitTries++;
+      if(relay&&relay.snapshot){
+        relay.snapshot().then(function(){render()},function(){waitForRoom()});
+      }else{waitForRoom()}
+    },1200);
+  }
   function render(){
     clearInterval(tick);
     var m=room&&room.meta;
     showInviteMismatch(room);
-    if(!m||!getPath(room,'players/'+pid)){screenWait();return}
+    if(!m||!getPath(room,'players/'+pid)){
+      if(!repaired){
+        repaired=1;
+        repairRoom(function(report){ render(); repaired=0; if(window.__oqliveRepair)noteRepair(); });
+      }else{waitForRoom()}
+      screenWait();return;
+    }
     if(m.phase==='lobby'){screenWait();return}
+    waitTries=0;
     var q=m.q;
     if(m.phase==='question'&&q){
       shownQid=m.questionId||null;
