@@ -12,19 +12,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--green:#1f6b4f;--green-d:#17543e;--navy:#0b2545;--ink:#2b2b2b;--muted:#5f5648;--cream:#f6f2ea;--card:#fffdf7;--line:#d9d1c0}
+:root{--green:#1f6b4f;--green-d:#17543e;--navy:#0b2545;--ink:#2b2b2b;--muted:#5A6472;--cream:#f6f2ea;--card:#fffdf7;--line:#d9d1c0}
 *{box-sizing:border-box}
 body{margin:0;font-family:'Cairo','Bree Serif',Georgia,serif;color:var(--ink);background:var(--cream);line-height:1.65}
 [dir=ltr] body,.oq-ltr{font-family:'Bree Serif',Georgia,serif}
 .top{background:var(--navy);color:#fff;padding:.7rem .9rem;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
-.top .home{color:#cfe0f7;text-decoration:none;font-size:.95rem;border:1px solid rgba(255,255,255,.3);border-radius:2rem;padding:.25rem .7rem}
+.top .home{color:#FAF7EF;text-decoration:none;font-size:.95rem;border:1px solid rgba(255,255,255,.3);border-radius:2rem;padding:.25rem .7rem}
 .top .home:hover{background:rgba(255,255,255,.14);color:#fff}
 .top .brand{font-size:1.12rem}
 .top .spacer{flex:1}
 .langswitch{display:flex;gap:.35rem;direction:rtl}
-.langswitch button{min-height:44px;font:inherit;font-size:.85rem;background:rgba(255,255,255,.1);color:#dfe7f4;border:1px solid rgba(255,255,255,.32);
+.langswitch button{min-height:44px;font:inherit;font-size:.85rem;background:rgba(255,255,255,.1);color:#FAF7EF;border:1px solid rgba(255,255,255,.32);
   border-radius:2rem;padding:.22rem .75rem;cursor:pointer}
-.langswitch button[aria-pressed=true]{background:#ffd84d;border-color:#ffd84d;color:#0b2545}
+.langswitch button[aria-pressed=true]{background:#D9A441;border-color:#D9A441;color:#0b2545}
 .wrap{max-width:720px;margin:0 auto;padding:1rem .9rem 2.4rem}
 .card{background:var(--card);border-radius:.9rem;box-shadow:0 3px 12px rgba(0,0,0,.12);padding:1.1rem 1rem;margin:0 0 1rem}
 h1{font-size:1.4rem;margin:.1rem 0 .5rem;color:var(--navy)}
@@ -130,16 +130,18 @@ footer a{color:var(--green)}
   function msg(card,text,kind){ var m=el('p','msg '+(kind||'info')); m.textContent=text; card.appendChild(m); return m; }
 
   /* a late sync event must not wipe a form the visitor is filling in */
-  var shownUid='';
+  var shownUid='',shownPhoto='';
   function renderIfIdentityChanged(){
-    var uid=(M.state.user&&M.state.user.uid)||'';
-    if(uid===shownUid) return;
+    var u=M.state.user||{};
+    var uid=u.uid||'', ph=u.photo||'';
+    /* a photo that arrives after the first paint is still a change */
+    if(uid===shownUid && ph===shownPhoto) return;
     render();
   }
   document.addEventListener('oq:identity',renderIfIdentityChanged);
   document.addEventListener('oq-account-ready',renderIfIdentityChanged);
   function render(){
-    shownUid=(M.state.user&&M.state.user.uid)||'';
+    shownUid=(M.state.user&&M.state.user.uid)||'';shownPhoto=(M.state.user&&M.state.user.photo)||'';
     app.innerHTML='';
     var st=M.state;
     if(st.mode==='off'){ renderUnconfigured(); return; }
