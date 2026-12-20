@@ -601,7 +601,7 @@ function loadGrammarUnits(){
 }
 function renderHome(){
   document.body.className='';
-  let h='<div class="homegrid"><div class="hero"><h1>Quiz Sets</h1><p>Choose a set, set up teams, and begin. Progress is saved on this device.</p><div class="visits" id="visits" hidden></div><p style="margin:.7rem 0 0"><button class="b-dark" data-act="help">How to play</button> <a class="b-green" style="display:inline-block;text-decoration:none;border-radius:.4rem;padding:.6rem 1rem;color:#fff;min-height:2.75rem" href="make-your-own-quiz.html">Make your own quiz</a></p><p class="small" style="margin:.45rem 0 0"><a style="color:#D9A441" href="how-to-make-a-quiz.html">How to make a quiz</a></p></div><div class="wrap">';
+  let h='<div class="homegrid"><div class="hero"><h1>Quiz Sets</h1><p>Choose a set, set up teams, and begin. Progress is saved on this device.</p><div class="visits" id="visits" hidden></div><p style="margin:.7rem 0 0"><button class="b-dark" data-act="help">How to play</button> <a class="b-green" style="display:inline-block;text-decoration:none;border-radius:.4rem;padding:.6rem 1rem;color:#fff;min-height:2.75rem" href="create-quiz.html" data-testid="create-quiz-link">Create your quiz</a> <a class="b-dark" style="display:inline-block;text-decoration:none;border-radius:.4rem;padding:.6rem 1rem;color:#fff;min-height:2.75rem" href="my-quizzes.html" data-testid="my-quizzes-link">My quizzes</a></p><p class="small" style="margin:.45rem 0 0"><a style="color:#D9A441" href="how-to-make-a-quiz.html">How to make a quiz</a></p></div><div class="wrap">';
   if(session){const g=gameById(session.gid);if(g){const done=Object.keys(session.used||{}).length;h+='<div class="panel resume"><div><b>Game in progress:</b> '+esc(g.title)+' ('+modeName(session.mode)+', '+session.teams.length+' teams'+(session.mode==='board'?', '+done+'/'+g.qs.length+' done':'')+')</div><div class="row"><button class="b-navy" data-act="resume">Resume</button><button class="b-dark" data-act="discard">Discard</button></div></div>'}}
   h+='<div class="oqsearch"><label class="oqsearch-l" for="oq-search">Search the sets</label><input id="oq-search" type="search" placeholder="Type a topic, e.g. verbs or Unit 7" autocomplete="off" aria-label="Search the sets"><p class="oqsearch-none" id="oq-search-none" hidden>No set matches that word. Try another one.</p></div>';
   const _ts=store.get('oq8.session.u8team1.v1',null);const _tsOk=!!(_ts&&_ts.gid==='u8team1'&&Array.isArray(_ts.teams)&&_ts.teams.length);
@@ -984,10 +984,38 @@ function endGame(){
   clearInterval(timerId);cur=null;
   const gg=gameById(session.gid);
   const keys=Object.keys(session.used||{});const played=keys.length,answered=keys.filter(k=>session.used[k]!=='skip').length,total=gg?gg.qs.length:0;
-  S={screen:'end',snapshot:{gid:session.gid,mode:session.mode,teams:session.teams.map(t=>({...t})),used:answered,played,total}};
+  /* The gift log is an audit record, so it must outlive the round: it goes into
+     the results snapshot and into its own store before the session is dropped. */
+  const _gifts=(session.giftLog||[]).slice();
+  if(_gifts.length){
+    try{store.set('oqg.giftlog.v1',{gid:session.gid,title:(gg&&gg.title)||'',at:Date.now(),teams:session.teams.map(t=>t.name),log:_gifts})}catch(e){}
+  }
+  S={screen:'end',snapshot:{gid:session.gid,mode:session.mode,teams:session.teams.map(t=>({...t})),used:answered,played,total,giftLog:_gifts,giftTeams:session.teams.map(t=>t.name)}};
   session=null;saveSession();render();
   const finished=total>0&&played>=total;
   if(finished&&S.snapshot.teams.some(t=>t.score>0)){sWin();confetti()}
+}
+/* The gift card log, readable after the round: question, both teams, the points
+   that moved, and the balances on each side. */
+function giftLogHTML(sn){
+  const log=(sn&&sn.giftLog)||[];if(!log.length)return '';
+  const names=(sn.giftTeams||[]);
+  const nm=i=>esc(names[i]!==undefined?names[i]:('Team '+(i+1)));
+  return '<div class="panel" data-testid="gift-log" style="margin:1rem auto 0;max-width:44rem;text-align:left">'+
+    '<b>Gift card log</b><p class="small" style="margin:.2rem 0 .5rem">Every gift card taken this round.</p>'+
+    '<table style="width:100%;border-collapse:collapse;font-size:.92rem"><thead><tr>'+
+    '<th style="text-align:left;padding:.25rem">Question</th><th style="text-align:left;padding:.25rem">Taken from</th>'+
+    '<th style="text-align:left;padding:.25rem">Given to</th><th style="text-align:right;padding:.25rem">Points</th>'+
+    '<th style="text-align:right;padding:.25rem">Before</th><th style="text-align:right;padding:.25rem">After</th></tr></thead><tbody>'+
+    log.map(function(g){
+      const before=(g.before&&g.before.from!==undefined)?(g.before.from+' / '+g.before.to):'-';
+      const after=(g.after&&g.after.from!==undefined)?(g.after.from+' / '+g.after.to):'-';
+      return '<tr data-testid="gift-row"><td style="padding:.25rem">'+(g.q==null?'-':('Q'+g.q))+'</td>'+
+        '<td style="padding:.25rem">'+nm(g.from)+'</td><td style="padding:.25rem">'+nm(g.to)+'</td>'+
+        '<td style="padding:.25rem;text-align:right">'+g.amount+'</td>'+
+        '<td style="padding:.25rem;text-align:right">'+before+'</td><td style="padding:.25rem;text-align:right">'+after+'</td></tr>';
+    }).join('')+'</tbody></table>'+
+    '<p class="small" style="margin:.4rem 0 0">Before and after are the two balances: the team it came from, then the team that took it.</p></div>';
 }
 function renderEnd(){
   document.body.className='play';const sn=S.snapshot;const g=gameById(sn.gid);
@@ -998,12 +1026,12 @@ function renderEnd(){
       '<p class="small" style="margin:.4rem 0 1rem;color:#fff" data-testid="earlynote">'+done+' of '+tot+' questions answered'+(skipped?' ('+skipped+' challenge'+(skipped===1?'':'s')+' skipped)':'')+'. No winner is declared until every question has been played.</p>'+
       '<div class="podium" data-testid="final">'+sn.teams.map((t,i)=>'<div class="pod" style="border-color:'+COLORS[i]+'"><span>&bull;</span><span>'+esc(t.name)+'</span><b>'+t.score+'</b></div>').join('')+'</div>'+
       '<p class="small" style="margin-top:.9rem;color:#fff">Score so far, in team order. Play the full set to see a result.</p>'+
-      '<div class="actions" style="justify-content:center"><button class="b-navy big" data-act="again">Play again</button><button class="b-dark big" data-act="home">Sets</button></div></div>';
+      '<div class="actions" style="justify-content:center"><button class="b-navy big" data-act="again">Play again</button><button class="b-dark big" data-act="home">Sets</button></div>'+giftLogHTML(sn)+'</div>';
     return;
   }
   const r=sn.teams.map((t,i)=>({...t,i})).sort((a,b)=>b.score-a.score);const top=r[0].score;const w=r.filter(x=>x.score===top);
   const head=top<0?'No team finished above zero':top===0?'No points scored this round':sn.teams.length===1?'Game over!':w.length>1?"It's a tie!":esc(w[0].name)+' wins! \ud83c\udfc6';
-  $('#app').innerHTML='<div class="wrap" style="text-align:center"><div class="hero" style="margin:0 -.75rem"><h1 data-testid="winner">'+head+'</h1><p>'+esc(g?g.title:'')+'</p></div><div class="podium" data-testid="final">'+r.map((t,k)=>'<div class="pod'+(t.score===top?' first':'')+'" style="border-color:'+COLORS[t.i]+'"><span>'+(k+1)+'.</span><span>'+esc(t.name)+'</span><b>'+t.score+'</b></div>').join('')+'</div><div class="actions" style="justify-content:center"><button class="b-navy big" data-act="again">Play again</button><button class="b-dark big" data-act="home">Sets</button></div></div></div>';
+  $('#app').innerHTML='<div class="wrap" style="text-align:center"><div class="hero" style="margin:0 -.75rem"><h1 data-testid="winner">'+head+'</h1><p>'+esc(g?g.title:'')+'</p></div><div class="podium" data-testid="final">'+r.map((t,k)=>'<div class="pod'+(t.score===top?' first':'')+'" style="border-color:'+COLORS[t.i]+'"><span>'+(k+1)+'.</span><span>'+esc(t.name)+'</span><b>'+t.score+'</b></div>').join('')+'</div><div class="actions" style="justify-content:center"><button class="b-navy big" data-act="again">Play again</button><button class="b-dark big" data-act="home">Sets</button></div>'+giftLogHTML(sn)+'</div></div>';
 }
 
 /* slideshow / study */

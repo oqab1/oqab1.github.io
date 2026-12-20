@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Create your quiz | Oqab Practice</title>
+<meta name="description" content="Create your own quiz in one screen: paste your questions, mark the right answer with (correct), and play it Solo, Team or Live.">
+<link rel="icon" href="../assets/logo/1-icon-512.png">
+<style>
+  :root{--ink:#1d1b16;--bg:#fbf7ee;--card:#fffdf7;--line:#d9d1c0;--navy:#123566;--green:#1c7d49;--blue:#1a8fd6;--red:#a63512}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+  .wrap{max-width:46rem;margin:0 auto;padding:1rem}
+  h1{font-size:1.5rem;margin:.4rem 0 .3rem}
+  .sub{color:#5b5347;margin:0 0 1rem}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:.7rem;padding:1rem;margin:0 0 1rem}
+  label{display:block;font-weight:700;margin:.7rem 0 .2rem}
+  input[type=text],select,textarea{width:100%;font:inherit;padding:.55rem .6rem;border:2px solid var(--line);border-radius:.5rem;background:#fff;color:var(--ink)}
+  textarea{min-height:16rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.95rem;line-height:1.5}
+  .row{display:flex;gap:.7rem;flex-wrap:wrap}
+  .row>div{flex:1 1 10rem}
+  .hint{font-size:.9rem;color:#5b5347;margin:.25rem 0 0}
+  .btn{font:inherit;font-weight:700;border:0;border-radius:.5rem;padding:.75rem 1.1rem;min-height:2.9rem;cursor:pointer}
+  .btn-green{background:var(--green);color:#fff}
+  .btn-blue{background:var(--blue);color:#fff}
+  .btn-dark{background:var(--navy);color:#fff}
+  .btn[disabled]{opacity:.55;cursor:progress}
+  .err{background:#fdeceb;border:1px solid #f3c3bd;color:var(--red);border-radius:.5rem;padding:.6rem .8rem;margin:.6rem 0 0}
+  .err b{display:block;margin-bottom:.2rem}
+  .err ul{margin:.2rem 0 0;padding-left:1.1rem}
+  .ok{background:#eaf6ef;border:1px solid #b9e0c8;color:#14512f;border-radius:.5rem;padding:.8rem;margin:.6rem 0 0}
+  .modes{display:flex;gap:.5rem;flex-wrap:wrap;margin:.7rem 0 0}
+  .modes a{text-decoration:none;color:#fff;border-radius:.5rem;padding:.7rem 1rem;font-weight:700}
+  .privacy{display:flex;gap:1rem;flex-wrap:wrap;margin:.4rem 0 0}
+  .privacy label{font-weight:400;display:flex;gap:.4rem;align-items:center;margin:0}
+  .ex{background:#fff;border:1px dashed var(--line);border-radius:.5rem;padding:.7rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;white-space:pre-wrap;margin:.4rem 0 0}
+  .bar{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.8rem 0 0}
+  #qr{display:none;margin:.8rem 0 0;text-align:center}
+  #qr img{width:180px;height:180px;image-rendering:pixelated}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p style="margin:.2rem 0 .6rem"><a href="index.html" style="color:var(--navy);font-weight:700;text-decoration:none">&larr; Quiz Sets</a></p>
+  <h1>Create your quiz</h1>
+  <p class="sub">One screen. Paste your questions, mark the right answer, press Create Quiz.</p>
+
+  <div class="card" id="form">
+    <label for="title">Quiz title</label>
+    <input id="title" type="text" maxlength="70" placeholder="e.g. Unit 8 vocabulary" autocomplete="off">
+    <div class="row">
+      <div>
+        <label for="subject">Subject</label>
+        <input id="subject" type="text" maxlength="30" placeholder="e.g. Vocabulary" autocomplete="off">
+      </div>
+      <div>
+        <label for="grade">Grade</label>
+        <select id="grade">
+          <option value="">Choose</option>
+          <option>3</option><option>4</option><option>5</option><option>6</option>
+          <option>7</option><option>8</option><option>9</option><option>10</option>
+          <option>11</option><option>12</option>
+        </select>
+      </div>
+      <div>
+        <label for="level">Difficulty</label>
+        <select id="level">
+          <option value="advanced" selected>Advanced</option>
+          <option value="medium">Medium</option>
+          <option value="easy">Easy</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="box">Your questions</label>
+    <p class="hint">Write <b>(correct)</b> after the right answer. One question, then its answers, then a blank line. An explanation is optional.</p>
+    <textarea id="box" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="fmt"></textarea>
+    <div class="bar">
+      <button class="btn btn-dark" type="button" id="example">Copy the example</button>
+      <button class="btn btn-dark" type="button" id="clear">Clear</button>
+    </div>
+    <pre class="ex" id="fmt">1. What is the past tense of go?
+A. Goed
+B. Went (correct)
+C. Gone
+D. Going
+Explanation: Went is the past tense of go.
+
+2. Which word is an adjective?
+A. Quickly
+B. Happiness
+C. Beautiful (correct)
+D. Run</pre>
+
+    <label>Who can see it</label>
+    <div class="privacy">
+      <label><input type="radio" name="vis" value="public" checked> Public &mdash; anyone can find and play it</label>
+      <label><input type="radio" name="vis" value="private"> Private &mdash; only me</label>
+    </div>
+    <p class="hint" id="visnote">Public is the default. Leave names, emails and personal details out of your questions.</p>
+
+    <div class="bar">
+      <button class="btn btn-green" type="button" id="create">Create Quiz</button>
+      <span class="hint" id="state"></span>
+    </div>
+    <div id="problems" aria-live="polite"></div>
+    <div id="success" aria-live="polite"></div>
+  </div>
+
+  <p class="hint">Need help? <a href="how-to-make-a-quiz.html" style="color:var(--navy)">How to make a quiz</a> explains the format, with an example you can copy.</p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var MAXQ = 60, MINQ = 1, MAXOPT = 6, LIM = { title: 70, subject: 30, question: 200, option: 100 };
+
+  /* ---------- reading what was pasted ---------- */
+  /* Accepts what Word, Google Docs, ChatGPT and plain text all produce:
+     numbered or bare questions, A. A) a) or - options, and (correct) in any
+     capitalisation. The marker is removed from the answer text, so it can never
+     appear during play. */
+  function parse(raw) {
+    var lines = String(raw || '').replace(/\r/g, '').split('\n');
+    var qs = [], cur = null;
+    function isQuestionLine(s) {
+      return /^\s*(\d+[.)]\s+|Q\s*\d*\s*[:.)]\s*)/i.test(s);
+    }
+    function isOptionLine(s) {
+      return /^\s*(?:[A-Fa-f][.)]|[A-Fa-f]\s*[-–]|[-•*])\s+/.test(s);
+    }
+    function stripMarker(s) {
+      var marked = /\(\s*correct\s*\)/i.test(s);
+      return { text: s.replace(/\s*\(\s*correct\s*\)\s*/i, '').trim(), marked: marked };
+    }
+    function push() { if (cur) qs.push(cur); cur = null; }
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i].replace(/\u00a0/g, ' ');
+      if (!line.trim()) { continue; }
+      var expMatch = /^\s*(?:explanation|why|reason)\s*[:.]\s*(.*)$/i.exec(line);
+      if (expMatch && cur) { cur.why = (cur.why ? cur.why + ' ' : '') + expMatch[1].trim(); continue; }
+      if (isQuestionLine(line)) {
+        push();
+        cur = { q: line.replace(/^\s*(\d+[.)]\s+|Q\s*\d*\s*[:.)]\s*)/i, '').trim(), c: [], a: -1, why: '' };
+        continue;
+      }
+      if (isOptionLine(line)) {
+        if (!cur) continue;
+        var s = line.replace(/^\s*(?:[A-Fa-f][.)]|[A-Fa-f]\s*[-–]|[-•*])\s+/, '');
+        var m = stripMarker(s);
+        if (m.marked) cur.a = cur.c.length;
+        cur.c.push(m.text);
+        continue;
+      }
+      if (cur && cur.c.length) {
+        /* a wrapped option or explanation line: keep it with the last answer */
+        var mm = stripMarker(line);
+        if (mm.marked) cur.a = cur.c.length - 1;
+        cur.c[cur.c.length - 1] = (cur.c[cur.c.length - 1] + ' ' + mm.text).trim();
+      } else if (cur) {
+        cur.q = (cur.q + ' ' + line.trim()).trim();
+      }
+    }
+    push();
+    return qs;
+  }
+
+  /* ---------- what would stop it being published ---------- */
+  function validate(title, subject, qs) {
+    var problems = [];
+    if (!title.trim()) problems.push('Add a quiz title. It is what students see on the card.');
+    else if (title.trim().length > LIM.title) problems.push('The title is ' + title.trim().length + ' characters. Shorten it to ' + LIM.title + ' or fewer.');
+    if (subject.trim().length > LIM.subject) problems.push('The subject is ' + subject.trim().length + ' characters. Shorten it to ' + LIM.subject + ' or fewer.');
+    if (!qs.length) problems.push('No questions found. Paste at least one question with its answers.');
+    if (qs.length > MAXQ) problems.push('You have ' + qs.length + ' questions. The most a quiz can hold is ' + MAXQ + '.');
+    qs.forEach(function (q, i) {
+      var n = i + 1;
+      if (!q.q) problems.push('Question ' + n + ': the question text is missing. Write the question line above its answers.');
+      else if (q.q.length > LIM.question) problems.push('Question ' + n + ': the question is ' + q.q.length + ' characters. Shorten it to ' + LIM.question + ' or fewer.');
+      if (q.c.length < 2) problems.push('Question ' + n + ': it has ' + q.c.length + ' answer. Add at least two answers, and mark one (correct).');
+      if (q.c.length > MAXOPT) problems.push('Question ' + n + ': it has ' + q.c.length + ' answers. The most is ' + MAXOPT + '.');
+      q.c.forEach(function (c, k) {
+        if (!c) problems.push('Question ' + n + ': answer ' + 'ABCDEF'[k] + ' is empty. Write it or delete the letter.');
+        else if (c.length > LIM.option) problems.push('Question ' + n + ': answer ' + 'ABCDEF'[k] + ' is ' + c.length + ' characters. Shorten it to ' + LIM.option + ' or fewer.');
+        if (/\(\s*correct\s*\)/i.test(c)) problems.push('Question ' + n + ': the word (correct) is still inside answer ' + 'ABCDEF'[k] + '. Put it after the answer text, not inside it.');
+      });
+      var seen = {};
+      q.c.forEach(function (c, k) {
+        var key = c.toLowerCase().replace(/\s+/g, ' ');
+        if (seen[key]) problems.push('Question ' + n + ': answers ' + seen[key] + ' and ' + 'ABCDEF'[k] + ' are the same. Change one of them.');
+        else seen[key] = 'ABCDEF'[k];
+      });
+      if (q.a < 0) problems.push('Question ' + n + ': no correct answer. Write (correct) after the right one.');
+      if (q.c.filter(function (c) { return /\(\s*correct\s*\)/i.test(c); }).length > 1) problems.push('Question ' + n + ': more than one answer is marked (correct). Keep exactly one.');
+    });
+    return problems;
+  }
+
+  /* ---------- packing, exactly as the maker does ---------- */
+  function b64e(bytes) {
+    var s = '';
+    for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function pack(title, qs) {
+    var obj = { v: 1, a: '', t: String(title).slice(0, 60), q: qs.map(function (q) { return [q.q, q.c, q.a, q.why || '']; }) };
+    return 'u' + b64e(new TextEncoder().encode(JSON.stringify(obj)));
+  }
+  function stableId(payload) {
+    /* The same questions always get the same id, so a double click or a retry
+       after a dropped connection updates one quiz instead of making a second. */
+    var h = 5381;
+    for (var i = 0; i < payload.length; i++) h = ((h * 33) ^ payload.charCodeAt(i)) >>> 0;
+    return 'my-' + h.toString(36);
+  }
+
+  /* ---------- the screen ---------- */
+  function showProblems(list) {
+    var box = $('problems');
+    if (!list.length) { box.innerHTML = ''; return; }
+    box.innerHTML = '<div class="err" data-testid="problems"><b>' + list.length + (list.length === 1 ? ' thing to fix' : ' things to fix') + ':</b><ul>' +
+      list.map(function (p) { return '<li>' + p.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</li>'; }).join('') + '</ul></div>';
+  }
+
+  var busy = false;
+  function create() {
+    if (busy) return;                    /* a double click cannot create twice */
+    var title = $('title').value, subject = $('subject').value, grade = $('grade').value, level = $('level').value;
+    var vis = (document.querySelector('input[name=vis]:checked') || {}).value || 'public';
+    var qs = parse($('box').value);
+    var problems = validate(title, subject, qs);
+    showProblems(problems);
+    if (problems.length) { $('success').innerHTML = ''; $('state').textContent = ''; return; }
+    busy = true;
+    $('create').disabled = true;
+    $('state').textContent = 'Saving ...';
+    var payload = pack(title, qs);
+    var id = stableId(payload);
+    var game = { id: id, title: title.trim(), subject: subject.trim(), grade: grade, level: level,
+                 qs: qs.map(function (q) { return { q: q.q, c: q.c, a: q.a, w: q.why || '', p: 15, d: level, e: [], n: '' }; }),
+                 visibility: vis, madeHere: true, createdAt: Date.now() };
+    /* Keep it where the engine looks, so Solo, Team and Live all find it at once. */
+    var all = [];
+    try { all = JSON.parse(localStorage.getItem('oqg.games.v1') || '[]'); } catch (e) { all = []; }
+    if (!Array.isArray(all)) all = [];
+    var at = -1;
+    for (var i = 0; i < all.length; i++) if (all[i] && all[i].id === id) { at = i; break; }
+    if (at >= 0) all[at] = game; else all.push(game);
+    try { localStorage.setItem('oqg.games.v1', JSON.stringify(all)); } catch (e) {}
+    setTimeout(function () {
+      busy = false;
+      $('create').disabled = false;
+      $('state').textContent = '';
+      ready(game, payload);
+    }, 250);
+  }
+
+  function ready(game, payload) {
+    var base = location.pathname.replace(/[^/]*$/, '');
+    var link = location.origin + base + '#q=' + payload;
+    $('success').innerHTML =
+      '<div class="ok" data-testid="success"><b>Your quiz is ready!</b><br>' +
+      esc(game.title) + ' &middot; ' + esc(game.subject || 'No subject') + ' &middot; Grade ' + esc(game.grade || '-') +
+      ' &middot; ' + game.qs.length + ' questions &middot; ' + (game.visibility === 'private' ? 'Private' : 'Public') + '</div>' +
+      '<div class="modes">' +
+      '<a data-testid="play-solo" style="background:var(--navy)" href="' + link + '">Solo</a>' +
+      '<a data-testid="play-team" style="background:var(--blue)" href="' + link + '">Team</a>' +
+      '<a data-testid="play-live" style="background:var(--green)" href="' + link + '">Live</a>' +
+      '</div>' +
+      '<div class="bar">' +
+      '<button class="btn btn-dark" type="button" id="copy">Copy Link</button>' +
+      '<button class="btn btn-dark" type="button" id="share">Share</button>' +
+      '<button class="btn btn-dark" type="button" id="qrbtn">QR Code</button>' +
+      '<button class="btn btn-dark" type="button" id="edit">Edit Quiz</button>' +
+      '<a class="btn btn-blue" href="my-quizzes.html" style="text-decoration:none" data-testid="my-quizzes">My Quizzes</a>' +
+      '<span class="hint" id="copied"></span></div>' +
+      '<div id="qr"><div id="qrimg"></div><p class="hint">Scan to open the quiz.</p></div>';
+    $('copy').onclick = function () {
+      var done = function () { $('copied').textContent = 'Link copied.'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(done, done);
+      else { try { var t = document.createElement('textarea'); t.value = link; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done(); } catch (e) {} }
+    };
+    $('share').onclick = function () {
+      if (navigator.share) navigator.share({ title: game.title, url: link }).catch(function () {});
+      else $('copy').click();
+    };
+    $('qrbtn').onclick = function () {
+      var box = $('qr');
+      box.style.display = 'block';
+      var img = document.createElement('img');
+      img.alt = 'QR code for this quiz';
+      img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=360x360&data=' + encodeURIComponent(link);
+      $('qrimg').innerHTML = '';
+      $('qrimg').appendChild(img);
+    };
+    $('edit').onclick = function () {
+      $('success').innerHTML = '';
+      $('box').focus();
+    };
+    $('success').scrollIntoView({ block: 'nearest' });
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  /* ?edit=<id> loads a quiz already on this device back into the box, in the
+     same format, so editing is the same screen rather than a second one. */
+  (function loadForEdit() {
+    var id = new URLSearchParams(location.search).get('edit');
+    if (!id) return;
+    var all = [];
+    try { all = JSON.parse(localStorage.getItem('oqg.games.v1') || '[]'); } catch (e) { return; }
+    var g = (all || []).filter(function (x) { return x && x.id === id; })[0];
+    if (!g) return;
+    $('title').value = g.title || '';
+    $('subject').value = g.subject || '';
+    if (g.grade) $('grade').value = String(g.grade);
+    if (g.level) $('level').value = g.level;
+    var vis = document.querySelector('input[name=vis][value="' + (g.visibility === 'private' ? 'private' : 'public') + '"]');
+    if (vis) vis.checked = true;
+    $('box').value = (g.qs || []).map(function (q, i) {
+      var lines = [(i + 1) + '. ' + q.q];
+      (q.c || []).forEach(function (c, k) { lines.push('ABCDEF'[k] + '. ' + c + (k === q.a ? ' (correct)' : '')); });
+      if (q.w) lines.push('Explanation: ' + q.w);
+      return lines.join('\n');
+    }).join('\n\n');
+    $('state').textContent = 'Editing "' + (g.title || '') + '". Press Create Quiz to save the changes.';
+  })();
+
+  $('create').addEventListener('click', create);
+  $('clear').addEventListener('click', function () { $('box').value = ''; showProblems([]); $('success').innerHTML = ''; });
+  $('example').addEventListener('click', function () {
+    $('box').value = $('fmt').textContent;
+    $('box').focus();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=vis]'), function (r) {
+    r.addEventListener('change', function () {
+      $('visnote').textContent = r.value === 'private'
+        ? 'Private: it stays out of the public library. Only you can see it.'
+        : 'Public is the default. Anyone can find and play it. Leave personal details out.';
+    });
+  });
+})();
+</script>
+</body>
+</html>

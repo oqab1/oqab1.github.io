@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My quizzes | Oqab Practice</title>
+<meta name="description" content="The quizzes you made on this device: edit, delete, copy, share, or change who can see them.">
+<link rel="icon" href="../assets/logo/1-icon-512.png">
+<style>
+  :root{--ink:#1d1b16;--bg:#fbf7ee;--card:#fffdf7;--line:#d9d1c0;--navy:#123566;--green:#1c7d49;--blue:#1a8fd6;--red:#a63512}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+  .wrap{max-width:52rem;margin:0 auto;padding:1rem}
+  h1{font-size:1.5rem;margin:.4rem 0 .3rem}
+  .sub{color:#5b5347;margin:0 0 1rem}
+  .row{background:var(--card);border:2px solid var(--line);border-radius:.7rem;padding:.9rem;margin:0 0 .8rem;display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
+  .row .meta{flex:1 1 16rem}
+  .row b{display:block}
+  .small{font-size:.9rem;color:#5b5347}
+  .btn{font:inherit;font-weight:700;border:0;border-radius:.5rem;padding:.55rem .9rem;min-height:2.6rem;cursor:pointer;text-decoration:none;color:#fff;display:inline-block}
+  .b-dark{background:var(--navy)}.b-blue{background:var(--blue)}.b-green{background:var(--green)}.b-red{background:var(--red)}
+  .pill{display:inline-block;font-size:.78rem;font-weight:700;padding:.15rem .5rem;border-radius:1rem;background:#e8e2d2;color:#4a4437;margin-left:.4rem}
+  .empty{background:var(--card);border:2px dashed var(--line);border-radius:.7rem;padding:1.2rem;text-align:center}
+  .note{margin-top:1rem;font-size:.9rem;color:#5b5347}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p style="margin:.2rem 0 .6rem"><a href="index.html" style="color:var(--navy);font-weight:700;text-decoration:none">&larr; Quiz Sets</a></p>
+  <h1>My quizzes</h1>
+  <p class="sub">The quizzes you made on this device. Edit them, copy them, share them, or change who can see them.</p>
+  <div id="list"></div>
+  <p class="note" id="note"></p>
+  <p><a class="btn b-green" href="create-quiz.html">Create another quiz</a></p>
+</div>
+<script>
+(function () {
+  'use strict';
+  var KEY = 'oqg.games.v1';
+  function read() { try { var a = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function write(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function b64e(bytes) { var s = ''; for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function pack(g) {
+    var obj = { v: 1, a: '', t: String(g.title || 'My quiz').slice(0, 60), q: (g.qs || []).map(function (q) { return [q.q, q.c, q.a, q.w || '']; }) };
+    return 'u' + b64e(new TextEncoder().encode(JSON.stringify(obj)));
+  }
+  function link(g) { return location.origin + location.pathname.replace(/[^/]*$/, '') + '#q=' + pack(g); }
+  function mine() { return read().filter(function (g) { return g && g.madeHere && Array.isArray(g.qs) && g.qs.length; }); }
+
+  function draw() {
+    var list = $('list'), all = mine();
+    if (!all.length) {
+      list.innerHTML = '<div class="empty"><b>No quizzes on this device yet.</b><p class="small">Create one and it appears here, ready to edit or share.</p></div>';
+      $('note').textContent = '';
+      return;
+    }
+    list.innerHTML = all.map(function (g, i) {
+      var vis = g.visibility === 'private' ? 'Private' : 'Public';
+      return '<div class="row" data-testid="quiz-row-' + i + '">' +
+        '<div class="meta"><b>' + esc(g.title) + '<span class="pill" data-testid="vis-' + i + '">' + vis + '</span></b>' +
+        '<span class="small">' + esc(g.subject || 'No subject') + ' · Grade ' + esc(g.grade || '-') + ' · ' + g.qs.length + ' questions</span></div>' +
+        '<a class="btn b-dark" data-testid="open-' + i + '" href="' + link(g) + '">Play</a>' +
+        '<a class="btn b-blue" data-testid="edit-' + i + '" href="create-quiz.html?edit=' + encodeURIComponent(g.id) + '">Edit</a>' +
+        '<button class="btn b-blue" data-testid="copy-' + i + '" data-act="copy" data-i="' + i + '">Copy</button>' +
+        '<button class="btn b-green" data-testid="share-' + i + '" data-act="share" data-i="' + i + '">Share</button>' +
+        '<button class="btn b-dark" data-testid="privacy-' + i + '" data-act="privacy" data-i="' + i + '">Make ' + (vis === 'Private' ? 'public' : 'private') + '</button>' +
+        '<button class="btn b-red" data-testid="delete-' + i + '" data-act="delete" data-i="' + i + '">Delete</button>' +
+        '</div>';
+    }).join('');
+    $('note').textContent = 'These live on this device. When the quiz library is switched on, the same list is what it publishes.';
+  }
+
+  function $(id) { return document.getElementById(id); }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!b) return;
+    var act = b.getAttribute('data-act'), i = parseInt(b.getAttribute('data-i'), 10);
+    var all = read(), list = mine(), g = list[i];
+    if (!g) return;
+    var at = all.findIndex(function (x) { return x && x.id === g.id; });
+    if (act === 'delete') {
+      if (!confirm('Delete "' + g.title + '"? This cannot be undone.')) return;
+      if (at >= 0) all.splice(at, 1);
+      write(all); draw();
+    } else if (act === 'copy') {
+      var copy = JSON.parse(JSON.stringify(g));
+      copy.id = g.id + '-copy-' + Date.now().toString(36);
+      copy.title = (g.title + ' (copy)').slice(0, 70);
+      all.push(copy); write(all); draw();
+    } else if (act === 'share') {
+      var url = link(g);
+      if (navigator.share) { navigator.share({ title: g.title, url: url }).catch(function () {}); }
+      else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { $('note').textContent = 'Link copied.'; });
+      }
+    } else if (act === 'privacy') {
+      if (at >= 0) {
+        all[at].visibility = (g.visibility === 'private') ? 'public' : 'private';
+        write(all); draw();
+      }
+    }
+  });
+
+  draw();
+})();
+</script>
+</body>
+</html>
