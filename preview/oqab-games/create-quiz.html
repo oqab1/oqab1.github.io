@@ -110,6 +110,8 @@ D. Run</pre>
   <p class="hint">Need help? <a href="how-to-make-a-quiz.html" style="color:var(--navy)">How to make a quiz</a> explains the format, with an example you can copy.</p>
 </div>
 
+<script src="/preview/shared/firebase-config.js?v=v1.15"></script>
+<script src="/preview/shared/quizzes.js?v=v1.15"></script>
 <script>
 (function () {
   'use strict';
@@ -266,7 +268,13 @@ D. Run</pre>
     $('success').innerHTML =
       '<div class="ok" data-testid="success"><b>Your quiz is ready!</b><br>' +
       esc(game.title) + ' &middot; ' + esc(game.subject || 'No subject') + ' &middot; Grade ' + esc(game.grade || '-') +
-      ' &middot; ' + game.qs.length + ' questions &middot; ' + (game.visibility === 'private' ? 'Private' : 'Public') + '</div>' +
+      ' &middot; ' + game.qs.length + ' questions</div>' +
+      /* Nothing is published yet: this quiz is a link and a draft on this device.
+         Saying "Public" here would claim something the page has not done. */
+      '<p class="hint" data-testid="where" style="margin:.5rem 0 0">It opens from this link and stays on this device. Save it to your account to open it on another device.</p>' +
+      '<div class="bar" style="margin-top:.5rem">' +
+      '<button class="btn btn-green" type="button" id="tosave" data-testid="save-to-account">Save to my account</button>' +
+      '<span class="hint" id="savestate" data-testid="save-state" aria-live="polite"></span></div>' +
       '<div class="modes">' +
       '<a data-testid="play-solo" style="background:var(--navy)" href="' + link + '">Solo</a>' +
       '<a data-testid="play-team" style="background:var(--blue)" href="' + link + '">Team</a>' +
@@ -280,6 +288,29 @@ D. Run</pre>
       '<a class="btn btn-blue" href="my-quizzes.html" style="text-decoration:none" data-testid="my-quizzes">My Quizzes</a>' +
       '<span class="hint" id="copied"></span></div>' +
       '<div id="qr"><div id="qrimg"></div><p class="hint">Scan to open the quiz.</p></div>';
+    var saveBtn = $('tosave');
+    if (saveBtn) saveBtn.onclick = function () {
+      var st = $('savestate');
+      if (!window.OQZ) { st.textContent = 'The account service is not available on this page.'; return; }
+      if (!OQZ.user()) {
+        /* Signed out: say so and offer the way in. No success state, ever. */
+        st.innerHTML = 'Sign in to save this quiz to your account. <a href="/preview/account/">Sign in</a>';
+        return;
+      }
+      saveBtn.disabled = true;
+      st.textContent = 'Saving...';
+      var vis = game.visibility === 'public' ? 'public' : 'private';
+      OQZ.publish({ title: game.title, subject: game.subject, grade: game.grade, level: game.level,
+        count: game.qs.length,
+        questions: game.qs.map(function (q) { return { q: q.q, opts: q.c, ans: q.a, why: q.w || '' }; }) }, vis)
+        .then(function (id) {
+          st.innerHTML = 'Saved to your account. <a href="/preview/quizzes/play/?id=' + encodeURIComponent(id) + '">Open it from your account</a>';
+          $('where').textContent = 'This quiz is in your account now, and the link above still works.';
+        }, function (e) {
+          st.textContent = 'That did not save: ' + ((e && e.message) || 'the account did not answer') + '. Try again.';
+          saveBtn.disabled = false;
+        });
+    };
     $('copy').onclick = function () {
       var done = function () { $('copied').textContent = 'Link copied.'; };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(done, done);
