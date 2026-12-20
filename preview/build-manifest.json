@@ -231,7 +231,7 @@
   "oqab-games/g7-spelling-compound-advanced.html": "73b318271456b8423af3316218917ddb3def2e2eda77e3950c8db1e6422ff0fc",
   "oqab-games/grade4-english-team.html": "71a5f1abf85e0136c2e777977e717e87d7994665ac1f9b382a3b0a0f1246cba0",
   "oqab-games/grade4-science-team.html": "aeeba1d1e67ff25905662348b21adc7ea29a30e8a6cbb06e076f6397ca02bcda",
-  "oqab-games/how-to-make-a-quiz.html": "fbe2d142405ff636c697b93e7bbe357e787ce2c8f4f781cf4c14e7f15402a07b",
+  "oqab-games/how-to-make-a-quiz.html": "864dc9d796d146c1943bad03b65ade4de5783cd06948496706292fbdd4dea700",
   "oqab-games/import-quiz.html": "de1dd30a18322b076fa1e08b40745aabec2d5ae5833825876c657c1bc903e782",
   "oqab-games/index.html": "e95082f276ef943d3893b6cdb398cb4da1a3a6f024d852a7d0c2e1723669fb36",
   "oqab-games/live-host.html": "a13a77574b3384bc091eb67e3f022b64253f111f126e4ba7ac2f0574aada0b92",
@@ -260,7 +260,7 @@
   "robots.txt": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1",
   "shared/2-nav.css": "12dd9a77190868c9a80a60cff8973b688f43cb357fb8ad6c13150b7fa945b856",
   "shared/account.js": "ab75c15f503469b289e94fba5563a47f0bdd5af042e82a885a48dacdd236521e",
-  "shared/env-scope.js": "52d18ed17d7a07d7f8dd964af7e0223551762cd560aa8b7dce5675c3dfc3c723",
+  "shared/env-scope.js": "bd90e99a9bfd55b3d792779edaeb8f9208ddd99d9546c41f26bd35baebaac5c4",
   "shared/firebase-config.js": "064e8ceb36df42585322230af0198fe6acb452eca7f98f6e89ace06825f3ea0f",
   "shared/footer.js": "63c3ede357128eed65241d6ce2158b6f42c45921037e744fd32c7c20094db612",
   "shared/legacy-modes.js": "c851e4fcf4a500d1a4de0f734bf99b6604b6f01f730750735a21b50a336c910d",
@@ -414,7 +414,7 @@
   "suggestions/index.html": "0f50bfbd208ef039dd90bbe2e657ce6152b79d1cf23b044df063bf1bf45a362d",
   "teacher/index.html": "2d9f64cd8e974949d89ece8b85d57130af15dca825482693dd9b2255ed48a831"
  },
- "generatedAt": "2026-12-20T17:04:20+03:00",
+ "generatedAt": "2026-12-20T17:19:32+03:00",
  "self": "build-manifest.json",
  "unserved": {
   ".github/workflows/seo.yml": "73cc1e9180130ae9b9c5e74aa9be6f6220f1d752c28c54352f6d3a0b64bd485a",
