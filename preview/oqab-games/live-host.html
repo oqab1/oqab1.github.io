@@ -588,8 +588,8 @@ td.num,th.num{text-align:right}
     app.innerHTML='<div class="panel"><h1>Final board</h1>'+boardTable(board,true)+
       '<div style="margin-top:1rem"><button class="go" id="again">Play again (new room)</button>'+
       '<button class="ghost" id="export">Export results (CSV)</button>'+
-      '<button class="warn" id="close">Close room and delete it</button></div>'+
-      '<p class="small" style="margin-top:.8rem">The room is deleted when you close it. Nothing is kept on the site.</p></div>';
+      '<button class="warn" id="close">Close the room</button></div>'+
+      '<p class="small" style="margin-top:.8rem">Closing ends the room for everyone. The room record stays in the database and is cleared separately; nothing is kept on the site.</p></div>';
     document.getElementById('again').onclick=function(){state.relay.remove();state.room={};screenPick();};
     var ex=document.getElementById('export');if(ex)ex.onclick=exportResults;
     document.getElementById('close').onclick=function(){closeRoom();};
@@ -619,7 +619,14 @@ td.num,th.num{text-align:right}
       return;
     }
     if(state.phase==='lobby'){screenLobby();return}
-    if(state.phase==='question'){screenQuestion();return}
+    if(state.phase==='question'){
+      /* Rebuild the question screen only when the question itself changes.
+         Rebuilding it for every answer update re-armed the reveal button, and
+         arm() ignores clicks for 300ms, so a teacher clicking right after the
+         last student answered got nothing. The live counter is the tick's job. */
+      if(state.questionId===m.questionId&&document.getElementById('reveal'))return;
+      screenQuestion();return;
+    }
   }
   function renderRevealFromRoom(m){
     var players=state.room.players||{};
@@ -636,7 +643,7 @@ td.num,th.num{text-align:right}
     app.innerHTML='<div class="panel"><h1>Final board</h1>'+boardTable(board,true)+
       '<div style="margin-top:1rem"><button class="go" id="again">Play again (new room)</button>'+
       '<button class="ghost" id="export">Export results (CSV)</button>'+
-      '<button class="warn" id="close">Close room and delete it</button></div></div>';
+      '<button class="warn" id="close">Close the room</button></div></div>';
     document.getElementById('again').onclick=function(){state.relay.remove();state.room={};screenPick();};
     var ex2=document.getElementById('export');if(ex2)ex2.onclick=exportResults;
     document.getElementById('close').onclick=function(){closeRoom();};
