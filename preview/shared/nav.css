@@ -1,0 +1,382 @@
+@import url("https://fonts.googleapis.com/css2?family=Bree+Serif&display=swap");
+/* Site navigation drawer: one component, every page. Green #1f6b4f identity. */
+.oqnav-btn{position:fixed;top:.55rem;inset-inline-start:.55rem;z-index:70;width:2.9rem;height:2.9rem;min-width:44px;min-height:44px;border-radius:.7rem;
+  border:1px solid rgba(255,255,255,.45);background:var(--green,#1f6b4f);color:#fff;display:inline-flex;align-items:center;
+  justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.28)}
+.oqnav-btn:hover,.oqnav-btn:focus-visible{background:var(--green-d,#17543e)}
+.oqnav-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.oqnav-btn.in{position:static;box-shadow:none;flex:none;margin-inline-end:.1rem}
+header.hero .oqnav-btn.in{margin:.2rem auto .4rem}
+.oqnav-btn svg{width:1.6rem;height:1.6rem;flex:0 0 auto;min-width:1.6rem;min-height:1.6rem}
+.oqnav-overlay{position:fixed;inset:0;background:rgba(11,37,69,.55);z-index:80;opacity:0;pointer-events:none;transition:opacity .22s ease}
+.oqnav-overlay.open{opacity:1;pointer-events:auto}
+.oqnav{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(19rem,86vw);z-index:90;background:#f6f2ea;color:#2b2b2b;
+  box-shadow:0 0 24px rgba(0,0,0,.3);transform:translateX(-102%);transition:transform .24s ease;display:flex;flex-direction:column;
+  overflow-y:auto;font-family:'Bree Serif',Georgia,serif}
+html[dir='rtl'] .oqnav{transform:translateX(102%)}
+html[dir='rtl'] .oqnav.open{transform:translateX(0)}
+.oqnav.open{transform:translateX(0)}
+.oqnav-head{background:#0b2545;color:#fff;padding:.9rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem;width:100%;box-sizing:border-box}
+.oqnav-head .t{font-size:1.05rem;line-height:1.3}
+.oqnav-head .s{font-size:.8rem;color:#9fc3b2;display:block}
+.oqnav-close{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:.6rem;
+  width:2.75rem;height:2.75rem;min-width:44px;min-height:44px;font-size:1.2rem;line-height:1;cursor:pointer}
+.oqnav-close:hover,.oqnav-close:focus-visible{background:rgba(255,255,255,.24)}
+.oqnav ul{list-style:none;margin:0;padding:.5rem 0}
+.oqnav li{margin:0;display:flex;align-items:center}
+.oqnav li a{flex:1}
+.oqnav a,.oqnav .soon{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.85rem 1rem;
+  text-decoration:none;color:#2b2b2b;font-size:1.02rem;border-bottom:1px solid #e4ddcf;min-height:2.9rem}
+.oqnav a:hover,.oqnav a:focus-visible{background:#eef5f1;color:#17543e}
+.oqnav a[aria-current='page']{background:#e7f3ec;color:#17543e;font-weight:700;box-shadow:inset 3px 0 0 #1f6b4f}
+html[dir='rtl'] .oqnav a[aria-current='page']{box-shadow:inset -3px 0 0 #1f6b4f}
+.oqnav .soon{color:#7a7365;cursor:default}
+.oqnav .soon .tag{font-size:.72rem;background:#e9e2d3;color:#6d6455;border-radius:1rem;padding:.12rem .5rem}
+.oqnav .wa{margin:.9rem 1rem 1.1rem;background:#25d366;color:#06301a;border-radius:.7rem;justify-content:center;font-weight:700;border:0}
+.oqnav .wa:hover,.oqnav .wa:focus-visible{background:#2ee06f;color:#06301a}
+.oqnav-foot{margin-top:auto;padding:.8rem 1rem 1.2rem;font-size:.78rem;color:#6d6455;border-top:1px solid #e4ddcf}
+@media(prefers-reduced-motion:reduce){.oqnav,.oqnav-overlay{transition:none}}
+
+/* header sign-in state chip */
+.oqnav-chip{display:inline-flex;align-items:center;gap:.3rem;font-size:.82rem;line-height:1.2;text-decoration:none;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:2rem;padding:.3rem .7rem;
+  margin-inline-start:.4rem;white-space:nowrap}
+.oqnav-chip:hover,.oqnav-chip:focus-visible{background:rgba(255,255,255,.24);color:#fff}
+.oqnav .code{font-size:.75rem;background:#e7f3ec;color:#17543e;border-radius:1rem;padding:.1rem .5rem;margin-inline-end:.9rem;flex:none}
+/* shared footer */
+.oqfoot{max-width:760px;margin:0 auto;padding:1.2rem .9rem 2.2rem;color:#6d6455;font-size:.88rem;text-align:center;line-height:1.7}
+.oqfoot p{margin:.3rem 0}
+.oqfoot a{color:#1f6b4f}
+.oqfoot-wa{display:inline-block;background:#25d366;color:#06301a!important;border-radius:1.2rem;padding:.3rem .8rem;
+  text-decoration:none;font-size:.85rem;font-weight:700;margin:.35rem 0}
+.oqfoot-ver{display:block;font-size:.72rem;letter-spacing:.04em;margin-top:.3rem;opacity:.8}
+/* keep the section header readable once the menu button and chip are inside it */
+@media(max-width:600px){
+  .mt-top{flex-wrap:wrap;row-gap:.35rem}
+  .mt-top .mt-name{flex:1 1 100%;order:3;white-space:normal;overflow:visible}
+  .mt-top .oqnav-btn.in,.mt-top .oqnav-chip{flex:none}
+}
+/* the account strip is hidden whenever the header chip already shows the state */
+#oq-account-strip[hidden]{display:none!important}
+
+/* ---- teacher chip and sign-in modal ---- */
+.oqteacher-chip{order:-1}
+.oqteacher-chip.on{background:#0b2545;color:#fff;border-color:#0b2545}
+.oqteacher-out{order:-1}
+.oqteacher-out[hidden]{display:none!important}
+.oqteacher-modal{position:fixed;inset:0;z-index:200;background:rgba(11,37,69,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+.oqteacher-modal[hidden]{display:none}
+.oqteacher-box{background:#fff;color:#12263f;border-radius:14px;padding:20px;max-width:380px;width:100%;box-shadow:0 18px 50px rgba(11,37,69,.35);font-family:inherit}
+.oqteacher-box h2{margin:0 0 6px;font-size:1.25rem}
+.oqteacher-lead{margin:0 0 12px;font-size:.92rem;line-height:1.45;color:#41556f}
+.oqteacher-box label{display:block;font-weight:600;font-size:.9rem;margin:10px 0 4px}
+.oqteacher-box input{width:100%;min-height:44px;padding:.6rem .7rem;border:1.5px solid #c3cfdd;border-radius:9px;font-size:1rem;box-sizing:border-box}
+.oqteacher-err{min-height:1.2em;margin:8px 0 0;color:#a63512;font-size:.88rem}
+.oqteacher-row{display:flex;gap:10px;margin-top:12px}
+.oqteacher-row button{flex:1;min-height:44px;border-radius:9px;font-size:1rem;font-weight:600;cursor:pointer}
+.oqteacher-go{background:#0b2545;color:#fff;border:0}
+.oqteacher-go[disabled]{opacity:.6}
+.oqteacher-cancel{background:#eef2f7;color:#12263f;border:1.5px solid #c3cfdd}
+html.oq-teacher-mode body{--oq-teacher-on:1}
+@media(max-width:520px){.oqteacher-chip,.oqteacher-out{font-size:.82rem;padding:.35rem .5rem}}
+
+.oqnav-chip[hidden]{display:none!important}
+
+/* ---- shared brand: emblem + wordmark, injected by nav.js ---- */
+.oqbrand{display:inline-flex;align-items:center;gap:.45rem;flex:0 0 auto;order:-3;align-self:center;justify-self:start;
+  text-decoration:none;background:none;border-radius:0;padding:0;
+  box-shadow:none;font-family:'Bree Serif',Georgia,serif;line-height:1.1;max-width:100%}
+.oqbrand:hover,.oqbrand:focus-visible{background:none;opacity:.88}
+.oqbrand:focus-visible{outline:2px solid #d39e3e;outline-offset:3px}
+.oqbrand-mark{display:block;width:30px;height:30px;flex:none}
+.oqbrand-word{font-size:1rem;white-space:nowrap;color:#0b2545}
+.oqbrand-e{color:#a8801f}
+/* the disc sits straight on the surface, so the wordmark follows that surface */
+.oq-brand-on-dark .oqbrand-word,.oqbrand-bar .oqbrand-word{color:#f6f2ea}
+.oq-brand-on-dark .oqbrand-e,.oqbrand-bar .oqbrand-e{color:#e6c46a}
+.oq-brand-on-dark .oqbrand:focus-visible{outline-color:#e6c46a}
+.oqbrand-bar{background:#0b2545;padding:.4rem .7rem;display:flex;align-items:center;gap:.5rem}
+.oqbrand-bar .oqnav-btn.in{margin:0}
+/* grid headers (header.top) get one extra first row for the brand */
+header.top.oq-has-brand{grid-template-areas:"oqbrand oqbrand" "home lang" "brand brand"}
+header.top > .oqbrand{grid-area:oqbrand;justify-self:start}
+@media(max-width:400px){.oqbrand-word{font-size:.94rem}}
+/* footer brand, once per page */
+.oqfoot-brand{display:flex;align-items:center;justify-content:center;gap:.45rem;margin:0 0 .55rem}
+.oqfoot-mark{display:block;width:28px;height:28px;flex:none}
+.oqfoot-word{font-family:'Bree Serif',Georgia,serif;font-size:1.02rem;color:#0b2545}
+
+/* Home hero: the brand sits top-left, the menu button top-right, so the two
+   never share a line and the wordmark keeps its cream pill on navy. */
+header.hero{position:relative}
+header.hero .oqbrand{position:absolute;top:.55rem;inset-inline-start:.55rem;z-index:60}
+header.hero .oqnav-btn.in{position:absolute;top:.55rem;inset-inline-start:.55rem;inset-inline-end:auto;left:.55rem;right:auto;margin:0;z-index:60}
+header.hero{padding-top:3.4rem}
+@media(max-width:520px){header.hero{padding-top:3.2rem}header.hero .oqbrand{max-width:calc(100% - 4.4rem)}header.hero .oqbrand-word{font-size:.9rem}}
+
+/* ---- header band: menu on the left, brand centred, section content below ----
+   The drawer pushes this band by its own width, so the header and the logo travel
+   with it instead of being covered. */
+header.oq-has-brand,.oqbrand-bar{transition:transform .24s cubic-bezier(.4,0,.2,1)}
+html.oq-drawer-open header.oq-has-brand,html.oq-drawer-open .oqbrand-bar{transform:translateX(var(--oqnav-shift,0px))}
+html[dir='rtl'].oq-drawer-open header.oq-has-brand,html[dir='rtl'].oq-drawer-open .oqbrand-bar{transform:translateX(calc(-1 * var(--oqnav-shift,0px)))}
+/* Header band at every width: menu button on the left, brand centred, chip on the right.
+   Was inside a max-width:760px query, which left the button floating to the right on tablets. */
+  header.oq-has-brand{position:relative;overflow:visible;flex-wrap:wrap}
+  .oqnav-band{flex:0 0 100%;width:100%;height:3.3rem;grid-column:1/-1;pointer-events:none}
+  /* the band owns its three slots, whatever the page does to its own header */
+  header.oq-has-brand .oqbrand{position:absolute!important;top:.55rem!important;
+    inset-inline-start:auto!important;inset-inline-end:auto!important;left:50%!important;right:auto!important;
+    margin:0!important;z-index:60!important;max-width:calc(100vw - 9rem);
+    transform:translateX(calc(-50% - var(--oq-brand-shift,0px)))!important;
+    transition:transform .24s cubic-bezier(.4,0,.2,1)}
+  header.oq-has-brand .oqbrand-word{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header.oq-has-brand .oqnav-btn.in{position:absolute!important;top:.5rem!important;
+    inset-inline-start:auto!important;inset-inline-end:auto!important;left:.5rem!important;right:auto!important;margin:0!important;z-index:61!important}
+  header.oq-has-brand .oqteacher-chip,header.oq-has-brand .oqteacher-out{position:absolute!important;top:.6rem!important;
+    inset-inline-start:auto!important;inset-inline-end:auto!important;left:auto!important;right:.5rem!important;margin:0!important;z-index:61!important;min-height:44px}
+  header.oq-has-brand .oqteacher-out{top:3.7rem!important}
+  html.oq-drawer-open header.oq-has-brand .oqteacher-chip,html.oq-drawer-open header.oq-has-brand .oqteacher-out{opacity:0;pointer-events:none}
+  /* the slim bar used by pages with no header of their own */
+  .oqbrand-bar{position:relative;justify-content:center;min-height:3.3rem}
+  .oqbrand-bar .oqbrand{position:absolute;left:50%;top:50%;margin:0;max-width:calc(100vw - 9rem);
+    transform:translate(calc(-50% - var(--oq-brand-shift,0px)),-50%);
+    transition:transform .24s cubic-bezier(.4,0,.2,1)}
+  .oqbrand-bar .oqnav-btn.in{position:absolute;left:.5rem;top:50%;transform:translateY(-50%);margin:0;z-index:61}
+
+html.oq-drawer-open{--oq-brand-shift:calc(var(--oqnav-shift,0px)/2)}
+@media(max-width:520px){.oqnav{width:min(17rem,78vw)!important}}
+html.oq-drawer-open .oqnav-btn{opacity:0;pointer-events:none}
+.oqnav-btn{transition:opacity .18s ease}
+
+
+/* The drawer always opens from the physical LEFT, in Arabic (dir=rtl) pages too,
+   so it agrees with the menu button, which is pinned to the left at every width. */
+.oqnav{inset-inline-start:auto!important;left:0!important;right:auto!important}
+html[dir='rtl'] .oqnav{transform:translateX(-102%)!important}
+html[dir='rtl'] .oqnav.open{transform:translateX(0)!important}
+.oqnav-btn{left:.55rem!important;right:auto!important;inset-inline-start:.55rem!important;inset-inline-end:auto!important}
+
+/* page tools inside the drawer */
+.oqnav-tools{display:block!important;border-top:1px solid rgba(11,37,69,.12);margin:.4rem 0 0;padding:.6rem 1rem}
+.oqnav-tools h3{display:block!important;margin:0 0 .5rem!important;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#6b6252!important}
+.oqnav-tools .oqnav-tool{display:block!important;width:100%!important;box-sizing:border-box;text-align:left!important;
+  background:#fffdf7!important;color:#1b2a41!important;border:1px solid #ded3bf!important;border-radius:.5rem;
+  min-height:44px;font:600 .95rem/1.2 inherit;padding:.55rem .7rem!important;margin:0 0 .45rem!important;cursor:pointer;float:none!important}
+.oqnav-tools .oqnav-tool:hover,.oqnav-tools .oqnav-tool:focus-visible{background:#f2ecdf!important}
+
+/* Keep the Arabic language label clear even while the page is in English. */
+body button[data-plang='ar'],
+body button[data-lang='ar'] {
+  font-family: 'Cairo', Tahoma, sans-serif;
+  font-weight: 700;
+}
+
+/* ---- footer on a dark surface: the wordmark and the small print follow the surface ---- */
+html.dark .oqfoot,html[data-theme=dark] .oqfoot,.oq-brand-on-dark .oqfoot{color:#d9d3c6}
+html.dark .oqfoot-credit,html[data-theme=dark] .oqfoot-credit,.oq-brand-on-dark .oqfoot-credit{color:#f6f2ea}
+html.dark .oqfoot-word,html[data-theme=dark] .oqfoot-word,.oq-brand-on-dark .oqfoot-word{color:#f6f2ea}
+html.dark .oqfoot-word .oqbrand-e,html[data-theme=dark] .oqfoot-word .oqbrand-e,.oq-brand-on-dark .oqfoot-word .oqbrand-e{color:#e6c46a}
+html.dark .oqfoot a,html[data-theme=dark] .oqfoot a{color:#9fd8bd}
+html.dark .oqfoot-ver,html[data-theme=dark] .oqfoot-ver{opacity:1;color:#f6f2ea}
+/* light-surface footer: the gold and the small print hold their contrast on cream */
+.oqfoot-word .oqbrand-e{color:#86610f}
+.oqfoot-credit,.oqfoot-ver{color:#4f4738}
+.oqfoot-ver{opacity:1}
+
+/* ---- the footer follows the navy surface on the Practice app's game screens ---- */
+body.play .oqfoot,body.mode-bg .oqfoot{color:#d9d3c6}
+body.play .oqfoot-word,body.mode-bg .oqfoot-word{color:#f6f2ea}
+body.play .oqfoot-word .oqbrand-e,body.mode-bg .oqfoot-word .oqbrand-e{color:#e6c46a}
+body.play .oqfoot-credit,body.play .oqfoot-ver,body.mode-bg .oqfoot-credit,body.mode-bg .oqfoot-ver{color:#f6f2ea;opacity:1}
+body.play .oqfoot a,body.mode-bg .oqfoot a{color:#9fd8bd}
+
+/* every header control is a real tap target on a phone */
+.oqbrand{min-height:44px;display:inline-flex;align-items:center}
+.oqbrand-bar a,.oqbrand-bar button{min-height:44px;display:inline-flex;align-items:center;padding-block:.35rem}
+@media(max-width:420px){
+  .oqbrand{min-height:44px}
+}
+
+/* tap targets: every header chip, footer link and language switch is at least 44px
+   or, for inline footer links, at least the 24px AA minimum */
+.oqnav-chip{min-height:44px}
+.oqfoot-links a{display:inline-block;padding-block:.3rem;min-height:24px}
+.oqfoot-wa{min-height:44px;display:inline-flex;align-items:center}
+header nav a,.oqbrand-bar nav a,.mt-sub a{min-height:44px;display:inline-flex;align-items:center}
+header nav a,.oqbrand-bar nav a{min-height:44px!important}
+
+/* the push drawer translates the page content to the right, so while it is open the
+   document must not grow with it: without this the page is 234px wider than a 390
+   phone screen and the whole page can be swiped sideways into empty space. */
+html.oq-drawer-open{overflow-x:clip}
+@supports not (overflow:clip){html.oq-drawer-open{overflow-x:hidden}}
+
+/* the text-size buttons are gone from every header: the phone's own zoom covers it,
+   and the space goes to the sign-in and teacher chips */
+.mt-scale,.mt-top .mt-scale,.tool[data-act="scale"]{display:none!important}
+
+/* Teacher and Sign in sit side by side in the header band on wide screens.
+   Below 760px the band has no room between the centred brand and the menu
+   button, so the sign-in chip stays on the row under it. */
+@media(min-width:760px){
+  header.oq-has-brand:not(.hero) > .oqnav-chip:not(.oqteacher-chip):not(.oqteacher-out){
+    position:absolute!important;top:.6rem!important;left:auto!important;right:6rem!important;
+    margin:0!important;z-index:61!important;min-height:44px;
+  }
+}
+
+/* Dark mode footer: the page body stays cream in dark mode, so the footer carries
+   its own dark band. The ringed footer mark, the light wordmark and the green links
+   are the dark-footer design; light mode keeps the cream footer and the ring-free mark. */
+html.dark .oqfoot{
+  background:#12233d;color:#d9d3c6;
+  box-shadow:0 0 0 100vmax #12233d;clip-path:inset(0 -100vmax);
+}
+html.dark .oqfoot-word{color:#f6f2ea}
+html.dark .oqfoot-word .oqbrand-e{color:#e6c46a}
+html.dark .oqfoot a{color:#9fd8bd}
+html.dark .oqfoot-credit,html.dark .oqfoot-ver{color:#f6f2ea;opacity:1}
+
+/* The drawer keeps its own column layout on every page. The Vocabulary app sets
+   flex-wrap on nav elements, which pushed the drawer's list sideways out of the
+   panel and left an empty drawer with a stray scrollbar. */
+nav.oqnav{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important}
+nav.oqnav > ul{width:100%!important;flex:1 1 auto!important;overflow-y:auto!important;margin:0!important}
+nav.oqnav > ul > li{width:100%!important;flex:0 0 auto!important}
+
+/* Bigger marks, his sheet: header 56, footer 96. The header mark is centred on the
+   existing band so the band does not grow; the footer mark sits at its 96px size. */
+header.oq-has-brand .oqbrand{top:-2px!important}
+header.oq-has-brand .oqbrand-mark,.oqbrand-bar .oqbrand-mark{width:56px!important;height:56px!important}
+.oqfoot-mark{width:96px!important;height:96px!important}
+.oqfoot-brand{gap:.7rem}
+.oqfoot-word{font-size:1.35rem}
+/* drawer header: larger emblem and name, close button and panel width unchanged */
+.oqnav-head{display:flex!important;align-items:center!important;gap:.5rem!important;padding-left:.85rem!important;padding-right:.5rem!important}
+.oqnav-head .oqnav-mark{width:44px!important;height:44px!important;flex:none!important;display:block!important}
+/* the name stays on one line at 390: the text takes the free width, the close
+   button shrinks to 36px, and the sizes step down just enough to fit */
+.oqnav-head .t{font-size:1.1rem!important;line-height:1.15!important;flex:1 1 auto!important;min-width:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.oqnav-head .t .s{font-size:.85rem!important;display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.oqnav-head .oqnav-close{width:36px!important;height:36px!important;min-width:36px!important;flex:none!important}
+
+/* ---- header band height: the 56px emblem sits inside the navy bar, with the
+   same space above it as below, instead of crossing the band top edge ---- */
+.oqbrand-bar{min-height:calc(56px + 8px)}
+
+/* ================= one header for the whole site =================
+   Two rows on every page: a 64px bar (menu left, emblem + wordmark centred,
+   account slot right) and one row of section links with the current page
+   marked. Page-own headers keep their content and lose their reserved top
+   space, so nothing sits under a second brand. */
+html.oq-unified{padding-top:0}
+.oqhead{position:sticky;top:0;z-index:80;background:#0b2545;color:#f6f2ea;
+  font-family:"Bree Serif",Georgia,serif;box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.oqhead-bar{position:relative;display:flex;align-items:center;min-height:64px;padding:0 .6rem;gap:.5rem}
+.oqhead-menu{width:46px;height:46px;flex:none;border:0;border-radius:.7rem;background:#1f9d55;color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.oqhead-menu svg{width:24px;height:24px;display:block}
+.oqhead-menu:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.oqhead .oqbrand{position:absolute;left:50%;top:4px;transform:translateX(-50%);
+  display:inline-flex;align-items:center;gap:.45rem;text-decoration:none;background:none;border:0;padding:0;min-height:0}
+.oqhead .oqbrand-mark{width:56px;height:56px;display:block;flex:none}
+.oqhead .oqbrand-word{color:#f6f2ea;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw}
+.oqhead .oqbrand-e{color:#e6c46a}
+.oqhead-right{margin-inline-start:auto;display:flex;align-items:center;gap:.4rem;min-height:46px}
+.oqhead-acct{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:44px;padding:.2rem .75rem;
+  border-radius:2rem;border:1px solid rgba(255,255,255,.35);color:#f6f2ea;text-decoration:none;font-size:.9rem;white-space:nowrap}
+.oqhead-acct.on{padding:.15rem;border-color:transparent;background:none}
+.oqhead-av{width:36px;height:36px;border-radius:50%;background:#e6c46a;color:#0b2545;
+  display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:1.05rem;
+  overflow:hidden;flex:0 0 auto}
+/* one treatment for the account mark everywhere: a circle the photo fills,
+   cropped from the centre, never stretched and never a different shape */
+.oqhead-av img,.oqnav-acct-av img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center;display:block}
+.oqnav-acct-av{width:44px;height:44px;border-radius:50%;background:#e6c46a;color:#0b2545;
+  display:inline-flex;align-items:center;justify-content:center;overflow:hidden;flex:0 0 auto}
+.oqhead-nav{display:flex;align-items:center;gap:.15rem;overflow-x:auto;overflow-y:hidden;
+  padding:.2rem .5rem;background:#0f3057;scrollbar-width:none;-ms-overflow-style:none}
+.oqhead-nav::-webkit-scrollbar{display:none}
+.oqhead-nav a{color:#cfe0f7;text-decoration:none;padding:.5rem .7rem;border-radius:.4rem;
+  white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;font-size:.95rem}
+.oqhead-nav a:hover,.oqhead-nav a:focus-visible{background:rgba(255,255,255,.12);color:#fff}
+.oqhead-nav a[aria-current=page]{background:rgba(255,255,255,.18);color:#fff;font-weight:700}
+.oqhead-nav .oqteacher-chip,.oqhead-nav .oqteacher-out{margin:0 0 0 .3rem;min-height:44px}
+/* the page keeps its own content, not its own top band */
+html.oq-unified header.hero{padding-top:1.2rem!important}
+html.oq-unified header.top{padding-top:.9rem!important}
+html.oq-unified header.mt-top{padding-top:.9rem!important}
+html.oq-unified .oqnav-band{display:none!important}
+html.oq-unified header:not(.oqhead) .oqbrand,html.oq-unified header:not(.oqhead) .oqnav-btn.in,html.oq-unified .nav .oqnav-chip{display:none!important}
+@media(max-width:520px){
+  .oqhead .oqbrand-word{font-size:.88rem}
+  .oqhead-nav a{padding:.45rem .55rem;font-size:.9rem}
+}
+
+/* the games app's own dark sub-bar is gone: the shared header is the only bar */
+html.oq-unified #nav.nav{display:none!important}
+/* every item stays on screen: the row wraps instead of running off the edge */
+@media(max-width:700px){
+  .oqhead-nav{flex-wrap:wrap;justify-content:center;row-gap:.1rem;overflow-x:visible}
+  .oqhead-nav a{padding:.4rem .5rem;font-size:.86rem}
+}
+
+/* the header's own type and contrast win on every page, including pages whose
+   own CSS styles its links differently (the Vocabulary app did) */
+/* px, not rem: the Vocabulary app sets a larger root font size, and rem sizes
+   would render bigger there than on the rest of the site */
+.oqhead-nav a{font-family:"Bree Serif",Georgia,serif!important;font-size:15px!important;font-weight:400!important;color:#cfe0f7!important}
+.oqhead-nav a:hover,.oqhead-nav a:focus-visible{color:#fff!important}
+.oqhead-nav a[aria-current=page]{font-weight:700!important;color:#fff!important}
+.oqhead-menu,.oqhead-menu svg{color:#fff!important;stroke:#fff!important;opacity:1!important}
+.oqhead .oqbrand-word{font-family:"Bree Serif",Georgia,serif!important;font-size:15px!important}
+@media(max-width:700px){.oqhead-nav a{font-size:14px!important}.oqhead .oqbrand-word{font-size:14px!important}}
+
+/* ===== header metrics in px, not rem =====
+   Some sections (the Vocabulary app) set a larger root font size, so every rem
+   in the header rendered larger there: same rules, different geometry. These
+   pins give the header one fixed set of measurements on every page, and the
+   @import at the top of this file makes sure the header's own typeface is
+   available even on pages that do not load it themselves. */
+.oqhead{font-size:16px!important}
+.oqhead .oqbrand{gap:7px!important}
+.oqhead-bar{padding:0 10px!important;gap:8px!important}
+.oqhead-right{gap:6px!important}
+.oqhead-nav{gap:2px!important;padding:3px 8px!important}
+.oqhead-nav a{padding:8px 11px!important;font-size:14px!important}
+.oqhead-nav .oqteacher-chip,.oqhead-nav .oqteacher-out{margin:0 0 0 5px!important}
+.oqhead-acct{font-size:14px!important;padding:3px 12px!important}
+.oqhead-menu{border-radius:11px!important}
+.oqhead-nav a{line-height:1.2!important}
+.oqhead .oqbrand-word{line-height:1.2!important}
+.oqhead-menu svg{width:24px!important;height:24px!important;flex:none!important;min-width:24px!important}
+.oqhead-menu svg path{stroke-width:2.2!important}
+
+/* ===== the header keeps its own colours whatever theme the page is in =====
+   The Vocabulary app has a dark theme that restyles every button on the page,
+   including the menu button in the shared header. These pins keep the header
+   identical to the rest of the site in both themes. */
+.oqhead-menu,.oqhead-menu:hover,.oqhead-menu:focus-visible{background:#1f9d55!important;color:#fff!important;opacity:1!important}
+.oqhead-menu svg,.oqhead-menu svg *{stroke:#fff!important;color:#fff!important;opacity:1!important}
+.oqhead,.oqhead-bar{background:#0b2545!important}
+.oqhead-nav{background:#0f3057!important}
+.oqhead-nav a{color:#cfe0f7!important}
+.oqhead-nav a[aria-current=page]{color:#fff!important}
+.oqhead-acct{color:#f6f2ea!important;border-color:rgba(255,255,255,.35)!important}
+.oqhead .oqbrand-word{color:#f6f2ea!important}
+
+/* two balanced rows of four on a phone: eight items, four per row, nothing cut */
+@media(max-width:700px){
+  .oqhead-nav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));justify-items:center;align-items:center;column-gap:.1rem;row-gap:.15rem;overflow-x:visible}
+  .oqhead-nav a{padding:.4rem .2rem!important;font-size:13px!important;line-height:1.2;text-align:center;white-space:nowrap;max-width:100%}
+}
+@media(max-width:700px){
+  .oqhead-nav{padding:0 .45rem}
+}
+@media(max-width:430px){
+  .oqhead-nav a{font-size:12px!important;padding:.4rem .1rem!important}
+}
+@media(max-width:380px){
+  .oqhead-nav a{font-size:11px!important}
+}
