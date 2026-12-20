@@ -237,7 +237,7 @@
   "oqab-games/live-host.html": "47d7d5a6fdd80cc9a8a7d6a33c13f7cd3e821c60a54b0ce2ac22e49c07e4aad6",
   "oqab-games/live-play.html": "5e0c2dce4789ff0333b679458a7a0d1e919abff92c1221d7eb41e56cf4668a2b",
   "oqab-games/make-your-own-quiz.html": "91519c51fab773db3ad42077fcea3e6db8acfca3eeb846c9369a6f910ac6853a",
-  "oqab-games/my-quizzes.html": "911508bbed739451fc38a6b5596dd9415416a101d6f07150565a3f36a4fa1457",
+  "oqab-games/my-quizzes.html": "04e47e17f64665e5d4381bd204d9ab1a08e963f311aad7fd2efad27588cdd184",
   "oqab-games/photo-192.webp": "6f04de2603666666d0b5423b9468294116360a22fc8753f3eea66f54936a4bbd",
   "oqab-games/photo-96.webp": "24357d5f51e57a077fad050d862445c116835cbbe8ac6bf1ea485e3a19ce8ba1",
   "oqab-games/practice-engine-v2.html": "d1e54dda55b7d1599342e3a1459c91916775286b8a7f697dc553d4d0f6de22c0",
@@ -269,8 +269,8 @@
   "shared/nav.css": "4763c3c962782cf7a640f20467fc1503c305c631a484af7a8a9ddf42ac57a2c7",
   "shared/nav.js": "715ccf666df2e483d55736024c5d8de76afb974d7c5eac4eed68a67dde5dab2c",
   "shared/palette.css": "b4fa6f8ab57f1b803e2bc80eda837daf06612974ec91544ef78ff68f0b96b6b1",
-  "shared/quizzes.js": "623aaddbd5e3b310a258ea4c5095478da7e96c69793aa58c64071017c93c0651",
-  "shared/teacher.js": "58727a5fdb724b578f753f791b03c63f2a8f74c291a8997268a47c579cd23132",
+  "shared/quizzes.js": "9434cb076663ac9ebe1db6f916b4712568916cc28cd9f4dd2bbc9bc6af4a8a52",
+  "shared/teacher.js": "0e870701f1e35f8dc69ee1aa2970cbd1a09a50265b1dc8407d57645e2c6ac036",
   "shared/uqe-fixture.js": "673ba4fdf03967bbf47f8c8f3c326a5e47fb7ce97a3d147afc1bc63565801bae",
   "shared/uqe.js": "71fcf2dfcda1fd6f966885d23f2fe12354ea866258d6628888d156d274e4ca4d",
   "shared/visits.js": "8cd8c54bdc71222d7c47227f6f8ea9f127e17d4555010abff4a68a772355f751",
@@ -413,7 +413,7 @@
   "suggestions/index.html": "6f9e662e51f52f65d35ed35d6cca8659e355aa3d3d9aba901312a1d46d49ad25",
   "teacher/index.html": "c0d7fbf7fe6c92367cdf267b1eabed192bf23f14babc47ec4a3d5f9774aea482"
  },
- "generatedAt": "2026-12-20T13:19:52+03:00",
+ "generatedAt": "2026-12-20T13:23:25+03:00",
  "self": "build-manifest.json",
  "unserved": {
   ".github/workflows/seo.yml": "73cc1e9180130ae9b9c5e74aa9be6f6220f1d752c28c54352f6d3a0b64bd485a",
