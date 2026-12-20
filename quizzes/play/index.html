@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/shared/nav.css?v=v1.21">
+<link rel="stylesheet" href="/shared/nav.css?v=v1.22">
 <style>
 :root{--green:#1f6b4f;--green-d:#17543e;--navy:#0b2545;--navy2:#123566;--ink:#2b2b2b;--muted:#5f5648;--cream:#f6f2ea;--card:#fffdf7;--line:#d9d1c0;--gold:#e6c46a;--red:#a3311a}
 *{box-sizing:border-box}
@@ -59,13 +59,13 @@ footer{max-width:760px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);f
 </main>
 
 <div data-oqfooter></div>
-<script src="/shared/firebase-config.js?v=v1.21"></script>
+<script src="/shared/firebase-config.js?v=v1.22"></script>
 <script>/* isolated build: ?fixture= swaps the Firestore layer for a synthetic record */
 document.write('<script src="'+(new URLSearchParams(location.search).get('fixture')?'/shared/uqe-fixture.js':'/shared/quizzes.js')+'"><\/script>');</script>
-<script src="/shared/live-contract.js?v=v1.21"></script>
-<script src="/shared/uqe.js?v=v1.21"></script>
-<script src="/shared/nav.js?v=v1.21"></script>
-<script src="/shared/footer.js?v=v1.21"></script>
+<script src="/shared/live-contract.js?v=v1.22"></script>
+<script src="/shared/uqe.js?v=v1.22"></script>
+<script src="/shared/nav.js?v=v1.22"></script>
+<script src="/shared/footer.js?v=v1.22"></script>
 <script>
 (function () {
   var params = new URLSearchParams(location.search);
@@ -97,6 +97,26 @@ document.write('<script src="'+(new URLSearchParams(location.search).get('fixtur
 
   var qs = quiz.questions.slice();
   var i = 0, score = 0, answered = false;
+  /* This page keeps its own Solo run, and it is the page a student's share link
+     opens - so the run has to survive a refresh here too, not only in the
+     engine. Keyed by quiz, cleared when the quiz is finished or replayed. */
+  var RUNKEY = 'oqe.playrun.v1';
+  function readRuns() { try { return JSON.parse(localStorage.getItem(RUNKEY) || '{}') || {}; } catch (e) { return {}; } }
+  function saveRun() {
+    try {
+      var all = readRuns();
+      /* Saved after an answer as well as after Next: a player who answered and
+         then reloaded resumes at the next question with the score they earned,
+         rather than at the chooser with nothing. */
+      var at2 = answered ? i + 1 : i;
+      if (mode === 'solo' && at2 > 0 && at2 < qs.length) all[quiz.id] = { i: at2, score: score, at: Date.now() };
+      else delete all[quiz.id];
+      localStorage.setItem(RUNKEY, JSON.stringify(all));
+    } catch (e) {}
+  }
+  function clearRun() {
+    try { var all = readRuns(); delete all[quiz.id]; localStorage.setItem(RUNKEY, JSON.stringify(all)); } catch (e) {}
+  }
   var teams = [], turn = 0;
 
   function chooser() {
@@ -146,7 +166,16 @@ document.write('<script src="'+(new URLSearchParams(location.search).get('fixtur
     });
   }
 
-  function start() { i = 0; score = 0; turn = 0; question(); }
+  function start() {
+    turn = 0;
+      var fresh = params.get('fresh') === '1';
+    var saved = (mode === 'solo' && !fresh) ? readRuns()[quiz.id] : null;
+    /* A run left mid-question comes back where it was. */
+    if (saved && typeof saved.i === 'number' && saved.i > 0 && saved.i < qs.length) {
+      i = saved.i; score = typeof saved.score === 'number' ? saved.score : 0;
+    } else { i = 0; score = 0; }
+    question();
+  }
 
   function scoreboard() {
     if (mode !== 'team') return '';
@@ -199,13 +228,15 @@ document.write('<script src="'+(new URLSearchParams(location.search).get('fixtur
       (right ? '' : '<div class="why">You picked: ' + esc(q.opts[k]) + '<br>Correct answer: ' + esc(q.opts[q.ans]) + '</div>') +
       '<div class="why">Why: ' + esc(q.why) + '</div>' +
       '<div class="acts"><button class="btn" id="next">' + (i + 1 >= qs.length ? 'See the result' : 'Next question') + '</button></div>';
+    saveRun();
     document.getElementById('next').addEventListener('click', function () {
       if (mode === 'team') turn = (turn + 1) % teams.length;
-      i++; question();
+      i++; saveRun(); question();
     });
   }
 
   function finish() {
+    clearRun();
     if (mode === 'team') {
       var best = teams.slice().sort(function (a, b) { return b.score - a.score; });
       app.innerHTML = chips() + '<div class="card"><div class="qtext">Final score</div>' + scoreboard() +
@@ -214,10 +245,19 @@ document.write('<script src="'+(new URLSearchParams(location.search).get('fixtur
     } else {
       app.innerHTML = chips() + '<div class="card"><div class="qtext">You scored ' + score + ' out of ' + (qs.length * 15) + '</div>' +
         '<div class="why">' + (score >= qs.length * 15 * 0.7 ? 'Strong work.' : 'Read the reasons and try again.') + '</div>' +
-        '<div class="acts"><a class="btn" href="/quizzes/">Back to quizzes</a><a class="btn ghost" href="?id=' + encodeURIComponent(quiz.id) + '&mode=solo">Play again</a></div></div>';
+        '<div class="acts"><a class="btn" href="/quizzes/">Back to quizzes</a><a class="btn ghost" href="?id=' + encodeURIComponent(quiz.id) + '&mode=solo&fresh=1">Play again</a></div></div>';
     }
   }
 
+  /* A run left mid-question comes back on reload, even though the address has
+     no mode: the saved run is the record that a game was in progress. */
+  var resumable = (function () {
+    try {
+      var r = readRuns()[quiz.id];
+      return !!(r && typeof r.i === 'number' && r.i > 0 && r.i < qs.length && params.get('fresh') !== '1');
+    } catch (e) { return false; }
+  })();
+  if (UQE && !modeParam && resumable) { mode = 'solo'; run = OQE.freeze('solo', quiz.id); start(); return; }
   if (UQE && !modeParam) { chooser(); return; }
   if (UQE) { run = OQE.freeze(mode, quiz.id); }
   setup();
