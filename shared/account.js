@@ -1139,9 +1139,11 @@
         M.notice = '';
         return M.replaceTeacherIdentity().then(function (wasTeacher) {
           if (wasTeacher) M.notice = 'You are signed in as a student now, so the teacher session on this device was signed out.';
+          /* the sign-in is done at this point: tell every surface now, so the page
+             switches even if the merge below is slow or never answers */
+          M.renderStrip();
+          M.identityEvent(wasTeacher ? 'teacher' : (stranger ? 'student' : ''));
           return M.mergeAndSync().then(function (changed) {
-            M.renderStrip();
-            M.identityEvent(wasTeacher ? 'teacher' : (stranger ? 'student' : ''));
             return { user: u, merged: changed, replaced: wasTeacher ? 'teacher' : '' };
           });
         });
