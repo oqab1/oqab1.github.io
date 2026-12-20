@@ -126,3 +126,10 @@ a.big.teamlink:focus-visible{outline:3px solid var(--gold,#D9A441);outline-offse
 .tool:not(.tool-text){min-width:44px}
 .tool{min-height:44px!important;min-width:44px}
 .tool.icon{min-width:44px}
+
+/* narrow phones: the unit cards must shrink with the grid, not push it wider */
+.gunits{grid-template-columns:minmax(0,1fr)}
+.gunit{min-width:0}
+.gunit .gt{min-width:0}
+.gunit .gname,.gunit .gmeta{overflow-wrap:anywhere}
+@media(max-width:360px){.gunit{padding:.7rem .75rem}.gunit .gn{width:2.2rem;height:2.2rem}}
