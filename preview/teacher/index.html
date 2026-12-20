@@ -149,6 +149,7 @@ td.code{font-weight:700}
 <script src="/preview/shared/teacher.js?v=v1.15"></script>
 <script src="/preview/shared/footer.js?v=v1.15"></script>
 <script src="/preview/shared/nav.js?v=v1.15"></script>
+<script src="/preview/shared/quizzes.js?v=v1.15"></script>
 <script>
 (function () {
   var $ = function (s) { return document.querySelector(s); };
@@ -167,6 +168,26 @@ td.code{font-weight:700}
     $('#panel').hidden = !on;
     $('#who').textContent = on ? (OQTeacher.state.email || 'teacher') : '';
   }
+
+  /* The console accepts the sign-in the rest of the site uses. When the account
+     session is a teacher - the teacher claim, then an active teachers/{uid}, the
+     same two checks shared/quizzes.js uses - the console opens without asking
+     for a second password. */
+  (function accountSession() {
+    if (!window.OQZ || !OQZ.ready) return;
+    OQZ.ready.then(function () {
+      /* The cached user is empty when this module loaded before the sign-in
+         finished, which is why a signed-in admin was still shown the gate. */
+      return (OQZ.refreshUser ? OQZ.refreshUser() : Promise.resolve(null));
+    }).then(function () {
+      var u = OQZ.user();
+      if (!u || !OQZ.isTeacher()) return;
+      OQZ.api().then(function (mod) {
+        OQTeacher.attachAccount(mod, { uid: u.uid, email: u.displayName || u.code || '' });
+        document.querySelectorAll('#gate form, #gate input, #gate button').forEach(function (el) { el.style.display = 'none'; });
+      }, function () {});
+    }, function () {});
+  })();
 
   OQTeacher.onChange(function (st) {
     gate(st.isTeacher);
@@ -304,7 +325,7 @@ td.code{font-weight:700}
     var blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'oqab-quizzes-' + new Date().toISOString().slice(0, 10) + '.csv';
+    a.download = 'oqab-class-' + new Date().toISOString().slice(0, 10) + '.csv';
     document.body.appendChild(a); a.click(); a.remove();
     OQTeacher.audit('export', 'users', students.length + ' students exported');
   });
