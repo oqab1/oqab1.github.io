@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-<head><script src="/preview/shared/env-scope.js?v=v1.20"></script>
+<head><script src="/preview/shared/env-scope.js?v=v1.21"></script>
 <meta charset="utf-8">
 <link rel="icon" href="../assets/logo/1-icon-512.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,12 +9,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.20">
+<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.21">
 <style>
 :root{--navy:#0b2545;--navy2:#123566;--green:#1f6b4f;--red:#a63512;--ink:#12233b;--cream:#fbf7ee}
 *{box-sizing:border-box}
 body{margin:0;background:repeating-linear-gradient(135deg,#0b2545 0 90px,#123566 90px 180px);font-family:'Cairo',system-ui,sans-serif;color:var(--ink);min-height:100vh}
 #app{max-width:34rem;margin:0 auto;padding:1rem .9rem 3rem}
+.qbar{margin:-.2rem 0 .7rem;padding-bottom:.45rem;border-bottom:1px solid #e3d8c2}
+.qname{font-family:'Bree Serif',Georgia,serif;font-size:1rem;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+.qmeta{font-size:.82rem;color:#5f5646;margin-top:.15rem}
 .panel{background:var(--cream);border-radius:.9rem;padding:1.1rem;box-shadow:0 8px 24px rgba(0,0,0,.25);margin-bottom:1rem}
 h1{font-family:'Bree Serif',Georgia,serif;font-size:1.6rem;margin:.2rem 0 .4rem;line-height:1.2}
 p{margin:.3rem 0;line-height:1.45}
@@ -44,11 +47,11 @@ button:disabled{opacity:.5}
 <body>
 <div class="nav" id="nav"></div>
 <div id="app"></div>
-<script src="/preview/shared/footer.js?v=v1.20"></script>
-<script src="/preview/shared/nav.js?v=v1.20"></script>
-<script src="/preview/shared/firebase-config.js?v=v1.20"></script>
-<script src="/preview/shared/live-contract.js?v=v1.20"></script>
-<script src="/preview/shared/live-room.js?v=v1.20"></script>
+<script src="/preview/shared/footer.js?v=v1.21"></script>
+<script src="/preview/shared/nav.js?v=v1.21"></script>
+<script src="/preview/shared/firebase-config.js?v=v1.21"></script>
+<script src="/preview/shared/live-contract.js?v=v1.21"></script>
+<script src="/preview/shared/live-room.js?v=v1.21"></script>
 
 <script>
 /* Live quiz - player page.
@@ -390,18 +393,42 @@ button:disabled{opacity:.5}
   /* The question is still the live one but its time is gone: say so, instead
      of dropping the student back to the lobby text, which reads as if the game
      had not started. */
+  /* The quiz name and where the student is, on every screen: the name on top,
+     then the counter, the score so far and the seconds left. Long names are cut
+     with an ellipsis by the CSS, so a 70-character title cannot push the question
+     off a phone. */
+  function titleOf(){
+    var m=room&&room.public&&room.public.meta;
+    return (m&&m.title)||'';
+  }
+  function bar(extra){
+    var t=titleOf();
+    if(!t&&!extra)return '';
+    return '<div class="qbar">'+(t?'<div class="qname" title="'+esc(t)+'">'+esc(t)+'</div>':'')+
+      (extra?'<div class="qmeta">'+extra+'</div>':'')+'</div>';
+  }
+  function counter(m){
+    if(!m)return '';
+    var n=(typeof m.qIndex==='number')?m.qIndex+1:null;
+    var of=(typeof m.total==='number')?m.total:null;
+    if(n==null||of==null)return '';
+    /* The score is shown from the first question, so the line does not change
+       shape once the student answers. No row yet means zero. */
+    var my=myRow();
+    return 'Question '+n+' of '+of+' · Score: '+(my?my.score:0)+' · <span id="qsec"></span>';
+  }
   function screenClosed(m){
-    app.innerHTML='<div class="panel wait"><div class="big">Time is up</div>'+
+    app.innerHTML='<div class="panel wait">'+bar(counter(m))+'<div class="big">Time is up</div>'+
       '<p class="small">Question '+((m&&m.qIndex!=null?m.qIndex:0)+1)+' has closed. Stay on this page for the next one.</p>'+
       '<p class="small" style="margin-top:1rem">Room <b>'+esc(code)+'</b> <span class="dots">...</span></p></div>';
   }
   function screenWait(){
-    app.innerHTML='<div class="panel wait"><div class="big">You are in</div>'+
+    app.innerHTML='<div class="panel wait">'+bar('')+'<div class="big">You are in</div>'+
       '<p>'+esc(name)+'</p><p class="small">Waiting for the teacher to start. Keep this page open.</p>'+
       '<p class="small" style="margin-top:1rem">Room <b>'+esc(code)+'</b> <span class="dots">...</span></p></div>';
   }
   function screenQuestion(m,q){
-    var h='<div class="panel"><p class="small">Question '+(m.qIndex+1)+' of '+m.total+'</p>'+
+    var h='<div class="panel">'+bar(counter(m))+
       '<h1 style="font-size:1.3rem">'+esc(q.text)+'</h1>'+
       '<div class="bar"><div id="pb"></div></div>';
     q.options.forEach(function(o,i){
@@ -428,13 +455,16 @@ button:disabled{opacity:.5}
       var l=leftNow();
       var pb=document.getElementById('pb');
       if(pb)pb.style.width=Math.max(0,Math.min(100,l/total*100))+'%';
+      var sec=document.getElementById('qsec');
+      if(sec)sec.textContent=Math.ceil(l/1000)+'s';
       if(l<=0)clearInterval(tick);
     }
     draw();
     tick=setInterval(draw,100);
   }
   function screenAnswered(q,choice){
-    var h='<div class="panel"><p class="small">Question</p><h1 style="font-size:1.25rem">'+esc(q.text)+'</h1>';
+    /* This used to say "Question" with no number at all. */
+    var h='<div class="panel">'+bar(counter(getPath(room,'public/meta')))+'<h1 style="font-size:1.25rem">'+esc(q.text)+'</h1>';
     q.options.forEach(function(o,i){
       h+='<div class="opt'+(i===choice?' picked':'')+'"><i style="background:'+['#f5513e','#1a8fd6','#2fb36a','#f2a900'][i]+'">'+'ABCD'[i]+'</i><span>'+esc(o)+'</span></div>';
     });
@@ -444,7 +474,7 @@ button:disabled{opacity:.5}
   function screenResult(m,q,mine){
     var ci=answerIndex(m,mine);
     var right=mine&&ci===m.correct;
-    var h='<div class="panel"><p class="small">Question '+(m.qIndex+1)+' of '+m.total+'</p>'+
+    var h='<div class="panel">'+bar(counter(m))+
       '<div class="big '+(right?'ok':'no')+'">'+(mine?(right?'Correct':'Not this time'):'No answer')+'</div>';
     if(right){h+='<p class="big" style="font-size:1.3rem;color:var(--green)">+'+pts(m,mine)+' points</p>';}
     h+='<h1 style="font-size:1.2rem">'+esc(q.text)+'</h1>';
@@ -466,7 +496,7 @@ button:disabled{opacity:.5}
   function screenEnd(){
     var my=myRow();
     var shown=(my&&my.name)?my.name:name;
-    app.innerHTML='<div class="panel wait"><div class="big">Finished</div>'+
+    app.innerHTML='<div class="panel wait">'+bar('Finished · '+(typeof (room&&room.public&&room.public.meta&&room.public.meta.total)==='number'?room.public.meta.total:'')+' questions')+'<div class="big">Finished</div>'+
       (my?'<p class="big" style="font-size:1.6rem">'+my.rank+(my.rank===1?'st':my.rank===2?'nd':my.rank===3?'rd':'th')+' place</p>'+
       '<p><b>'+my.correct+'</b> correct · <b>'+my.score+'</b> points</p>':'')+
       '<p class="small">Well done, '+esc(shown)+'. Nothing is saved about this game.</p>'+
