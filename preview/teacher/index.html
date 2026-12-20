@@ -527,7 +527,24 @@ td.code{font-weight:700}
     if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { $('#pincopy').textContent = 'Copied'; setTimeout(function () { $('#pincopy').textContent = 'Copy'; }, 1500); });
   });
 
-  OQTeacher.ready();
+  /* Nothing on this page may wait for ever. If the console's own sign-in state
+     never settles, say so instead of leaving a blank panel that looks like a
+     hang - that is what a tester sees as a stall with no error. */
+  var settled=false;
+  try { OQTeacher.ready(); } catch (e) {}
+  setTimeout(function(){
+    if(settled||accountOpened)return;
+    var panel=document.getElementById('panel');
+    if(panel&&!panel.hidden)return;
+    var g=document.getElementById('gate');
+    if(g&&!g.hidden){
+      var n=document.createElement('p');
+      n.className='muted';
+      n.setAttribute('data-testid','console-wait');
+      n.textContent='Still checking your account. If this stays, reload the page.';
+      g.appendChild(n);
+    }
+  },8000);
 })();
 </script>
 </body>
