@@ -40,6 +40,9 @@
     playerSeen: function (uid) { return 'public/players/' + uid + '/seen'; },
     answer: function (qid, uid) { return 'answers/' + qid + '/' + uid; },
     key: 'key',
+    /* One key node per question, so a board can be rebuilt after a resume and a
+       late answer can still be scored against the question it belongs to. */
+    keyFor: function (qid) { return 'key/' + String(qid || ''); },
     root: ''
   };
 
