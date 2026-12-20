@@ -15,6 +15,22 @@
 (function (w) {
   'use strict';
 
+  /* The folder this build is served from, so the links work at the root and in a
+     subfolder such as /. Derived from this script's own address. */
+  var ROOT = (function () {
+    try {
+      var s = document.currentScript;
+      if (!s || !s.src) {
+        var all = document.getElementsByTagName('script');
+        for (var i = all.length - 1; i >= 0; i--) {
+          if (/\/shared\/live-contract\.js(\?|$)/.test(all[i].src)) { s = all[i]; break; }
+        }
+      }
+      if (s && s.src) return s.src.replace(/\/shared\/[^/]+$/, '');
+    } catch (e) {}
+    return location.origin;
+  })();
+
   function cleanCode(code) {
     return String(code == null ? '' : code).toUpperCase().replace(/[^A-Z]/g, '').slice(0, 6);
   }
@@ -22,14 +38,14 @@
   function inviteURL(code, quizId, base) {
     var c = cleanCode(code);
     if (!c) return '';
-    base = base || (location.origin + '/oqab-games/live-play.html');
+    base = base || (ROOT + '/oqab-games/live-play.html');
     var url = base + '?code=' + encodeURIComponent(c);
     if (quizId) url += '&quiz=' + encodeURIComponent(String(quizId));
     return url;
   }
 
   function contentURL(quizId, base) {
-    base = base || (location.origin + '/oqab-games/');
+    base = base || (ROOT + '/oqab-games/');
     return base + '?quiz=' + encodeURIComponent(String(quizId == null ? '' : quizId));
   }
 

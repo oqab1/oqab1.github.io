@@ -10,7 +10,9 @@
 
   function flagOn() {
     try {
-      if (new URLSearchParams(location.search).get('uqe') === '1') return true;
+      /* Preview build: the unified engine is on unless the URL says ?uqe=0. */
+      if (new URLSearchParams(location.search).get('uqe') === '0') return false;
+      return true;
       return localStorage.getItem(FLAG_KEY) === '1';
     } catch (e) { return false; }
   }
@@ -251,10 +253,16 @@
   /* Hosting is for approved roles unless the owner enables student hosting.
      Unknown means no: the Live panel then offers joining only. */
   function canHost() {
-    /* an explicit page flag wins, then the page's own teacher signal, then the
-       teacher unlock this browser set when a teacher signed in. */
+    /* Brief v3: any registered account can open a room - student, teacher or
+       parent. The teacher signal no longer decides; a signed-in session does.
+       An explicit page flag still wins, and a teacher is always allowed. */
     try { if (typeof w.OQ_HOST_PERMISSION === 'boolean') return w.OQ_HOST_PERMISSION; } catch (e) {}
-    try { if (w.OQTeacher && w.OQTeacher.state && typeof w.OQTeacher.state.isTeacher === 'boolean') return w.OQTeacher.state.isTeacher; } catch (e) {}
+    try {
+      if (w.OQTeacher && w.OQTeacher.state) {
+        if (w.OQTeacher.state.signedIn === true) return true;
+        if (w.OQTeacher.state.isTeacher === true) return true;
+      }
+    } catch (e) {}
     try { if (w.OQZ && typeof w.OQZ.isTeacher === 'function') return !!w.OQZ.isTeacher(); } catch (e) {}
     try { if (w.OQT && typeof w.OQT.isTeacher === 'function') return !!w.OQT.isTeacher(); } catch (e) {}
     try { if (sessionStorage.getItem('oqg.teacher.unlocked') === '1') return true; } catch (e) {}
@@ -320,7 +328,7 @@
       if (!prompt) problems.push('Question ' + n + ': no question text.');
       if (opts.length !== 4) problems.push('Question ' + n + ': needs four choices, found ' + opts.length + '.');
       if (!(idx >= 0 && idx < opts.length)) problems.push('Question ' + n + ': no single right answer marked.');
-      if (!why) problems.push('Question ' + n + ': no explanation yet.');
+      /* no explanation is fine: it is optional in the maker and in Live */
       var seen = {}, dup = false;
       opts.forEach(function (o) { var k = o.trim().toLowerCase(); if (seen[k]) dup = true; seen[k] = 1; });
       if (dup) problems.push('Question ' + n + ': two choices are the same.');
@@ -546,7 +554,7 @@
         '<div class="oqe-live" id="oqe-live" data-testid="live-panel" hidden>' +
           (hostOk
             ? '<div class="oqe-row"><button data-testid="live-host">Host a room</button></div>'
-            : '<p class="oqe-note" data-testid="host-note">Only your teacher can open a room. You can join one with its code.</p>') +
+            : '<p class="oqe-note" data-testid="host-note">Anyone with an account can open a room. Players join with its code, link or QR, and need no account.</p>') +
           '<label class="oqe-field">Room code<input id="oqe-code" data-testid="live-code" maxlength="6" inputmode="latin" autocapitalize="characters" autocomplete="off" placeholder="ABCDEF"></label>' +
           '<div class="oqe-row"><button data-testid="live-join">Join the room</button></div>' +
           '<p class="oqe-sr" id="oqe-live-say" role="status" aria-live="polite" data-testid="live-say"></p>' +

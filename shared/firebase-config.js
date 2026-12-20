@@ -5,6 +5,7 @@
 window.OQ_FIREBASE_CONFIG = {
   apiKey: "AIzaSyCxVMnN_HgZrqgeoSg42JwuRVy2qk8zXaQ",
   authDomain: "oqab-students.firebaseapp.com",
+  databaseURL: "https://oqab-students-default-rtdb.europe-west1.firebasedatabase.app",
   projectId: "oqab-students",
   storageBucket: "oqab-students.firebasestorage.app",
   messagingSenderId: "625875928821",

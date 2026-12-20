@@ -8,7 +8,7 @@
     { label: 'MAP', href: '/map-training/' },
     { label: 'Skill Lessons', href: '/skill-practice/' },
     { label: 'Grammar', href: '/grammar-grade-7/' },
-    { label: 'Student Quizzes', href: '/quizzes/' },
+    { label: 'Community Quizzes', href: '/quizzes/' },
     { label: 'Diagnostic', href: '/diagnostic/' }
   ];
   var DRAWER_EXTRA = [
@@ -388,13 +388,24 @@
   /* ---- Practice page wording: the sets page says "on this device" in its own
      code, so the shared header keeps the sentence true when a student is signed in
      without touching that page. Only runs on the Practice app. ---- */
-  if (location.pathname.indexOf('/oqab-games') === 0) {
-    if (!document.querySelector('script[src*="/shared/account.js"]')) {
-      var acc = document.createElement('script');
-      acc.src = '/shared/account.js';
-      acc.defer = true;
-      document.head.appendChild(acc);
-    }
+  /* ---- the account layer, on every page that loads this file ----
+     This used to be gated on the path containing /oqab-games, which silently
+     left the preview's pages - and the root-level quizzes pages - with no
+     session at all: a signed-in student saw "sign in" and a saved quiz was only
+     a device draft. A page that must not have the account layer sets
+     window.OQ_NO_ACCOUNT before this file, and nothing else decides for it. */
+  (function injectAccount() {
+    if (window.OQ_NO_ACCOUNT) return;
+    if (document.querySelector('script[src*="shared/account.js"]')) return;
+    var me = document.querySelector('script[src*="shared/nav.js"]');
+    var base = me && me.src ? me.src.replace(/nav\.js.*$/, '') : '/shared/';
+    var acc = document.createElement('script');
+    acc.src = base + 'account.js';
+    acc.defer = true;
+    document.head.appendChild(acc);
+  })();
+
+  if (location.pathname.indexOf('/oqab-games') >= 0) {
     function signedIn() { return !!accountState().signedIn; }
     function fixWording() {
       var on = signedIn();
