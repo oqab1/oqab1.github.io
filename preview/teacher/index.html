@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher console | Oqab English</title>
+<meta name="description" content="Teacher tools for Mr. Ahmed Oqab: registered students, accounts, and the audit log.">
+<meta name="author" content="Mr. Ahmed Oqab">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="/preview/teacher/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="/preview/shared/nav.css">
+<style>
+:root{--ink:#12263f;--navy:#0b2545;--line:#d5dbe6;--muted:#5a6b82;--ok:#1c7d49;--bad:#a63512}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Bree Serif",Georgia,serif;color:var(--ink);background:#f7f4ec}
+header.top{background:var(--navy);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header.top h1{font-size:1.15rem;margin:0;font-weight:400}
+header.top a.home{color:#cfe0f7;text-decoration:none;font-size:.95rem;display:inline-flex;align-items:center;min-height:44px}
+main{max-width:960px;margin:0 auto;padding:18px 16px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:1.1rem}
+.gate{max-width:520px}
+.gate p{line-height:1.55;color:#3f5169}
+.btn{min-height:44px;padding:.55rem .9rem;border-radius:9px;border:1.5px solid var(--line);background:#eef2f7;color:var(--ink);font-size:.95rem;font-weight:600;cursor:pointer;font-family:inherit}
+.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn.danger{background:#fdecec;border-color:#e6b3b3;color:#8d1f1f}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=search],input[type=text]{min-height:44px;padding:.55rem .7rem;border:1.5px solid var(--line);border-radius:9px;font-size:1rem;font-family:inherit;flex:1;min-width:180px}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:.5rem .4rem;border-bottom:1px solid #eef1f6;vertical-align:top}
+th{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+td.code{font-weight:700}
+.tag{display:inline-block;padding:.1rem .45rem;border-radius:999px;font-size:.75rem;background:#eef2f7;color:#3f5169}
+.tag.off{background:#fdecec;color:#8d1f1f}
+.muted{color:var(--muted);font-size:.9rem}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.tabs button{border-radius:999px}
+.tabs button[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.count{font-weight:700}
+@media(max-width:620px){
+  table,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tr{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px;background:#fff}
+  td{border:0;padding:3px 0;display:flex;gap:10px;align-items:center;justify-content:space-between}
+  td:before{content:attr(data-l);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);flex:0 0 42%}
+  td[data-l="Actions"]{margin-top:8px;justify-content:flex-start}
+  td[data-l="Actions"]:before{display:none}
+  td[data-l="Actions"] .row{width:100%}
+  td[data-l="Actions"] .btn{flex:1}
+  .tabs button{flex:1}
+}
+.banner{background:#fff6d8;border:1px solid #e8d48a;border-radius:10px;padding:10px 12px;font-size:.92rem;color:#5a4a12;margin:0 0 12px}
+</style>
+<!-- oq:icons - one shared brand icon set for every section -->
+<link rel="icon" href="/preview/assets/logo/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/preview/assets/logo/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/preview/assets/logo/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/preview/assets/logo/favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/preview/assets/logo/apple-touch-icon-180.png">
+<link rel="manifest" href="/preview/assets/logo/site.webmanifest">
+<!-- /oq:icons -->
+</head>
+<body>
+<header class="top">
+  <a class="home" href="/preview/">&larr; Home</a>
+  <h1>Teacher console</h1>
+  <span class="tag" id="who"></span>
+</header>
+<main>
+  <section class="card gate" id="gate">
+    <h2>Teacher sign-in needed</h2>
+    <p>This page opens for a signed-in teacher only. Use the Teacher button in the header, or the button below, and sign in with the teacher email and password.</p>
+    <p class="muted">The role is checked by the database rules, not by this page, so nothing here is readable by a student or a guest even if they open the address directly.</p>
+    <div class="row"><button class="btn primary" id="opensignin">Open the sign-in form</button></div>
+  </section>
+
+  <div id="panel" hidden>
+    <div class="tabs" role="tablist">
+      <button class="btn" role="tab" data-tab="students" aria-selected="true">Students</button>
+      <button class="btn" role="tab" data-tab="audit" aria-selected="false">Audit log</button>
+      <button class="btn" role="tab" data-tab="classes" aria-selected="false">Classes</button>
+      <button class="btn" role="tab" data-tab="results" aria-selected="false">Results</button>
+      <button class="btn" role="tab" data-tab="site" aria-selected="false">Site</button>
+    </div>
+
+    <section class="card" id="tab-students">
+      <h2>Registered students <span class="count" id="scount"></span></h2>
+      <div class="row" style="margin:0 0 12px">
+        <input type="search" id="q" placeholder="Search a name, an S number or a class" aria-label="Search students">
+        <button class="btn" id="csv">Export CSV</button>
+        <button class="btn" id="reload">Refresh</button>
+      </div>
+      <p class="muted" id="smsg"></p>
+      <div style="overflow-x:auto"><table id="stable"><thead><tr><th>S number</th><th>Name</th><th>Class</th><th>Last seen</th><th>Status</th><th>Actions</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section class="card" id="tab-audit" hidden>
+      <h2>Audit log</h2>
+      <p class="muted">Every teacher action that changes something writes a line here. Nobody can edit or delete a line, including a teacher.</p>
+      <div style="overflow-x:auto"><table id="atable"><thead><tr><th>When</th><th>Teacher</th><th>Action</th><th>Target</th><th>Detail</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section class="card" id="tab-classes" hidden>
+      <h2>Classes</h2>
+      <p class="muted">A class has a name and a join code. Students sign in, choose "First time?", and type the code with their S number and PIN.</p>
+      <div class="row" style="margin:0 0 12px;align-items:flex-end">
+        <label style="flex:1;min-width:160px;font-weight:600;font-size:.9rem">Class name
+          <input type="text" id="cname" placeholder="e.g. 7D" maxlength="40" style="width:100%;margin-top:4px">
+        </label>
+        <label style="flex:1;min-width:160px;font-weight:600;font-size:.9rem">Join code
+          <input type="text" id="ccode" placeholder="e.g. 7d-oqab" maxlength="16" style="width:100%;margin-top:4px">
+        </label>
+        <button class="btn primary" id="ccreate">Create class</button>
+      </div>
+      <p class="muted" id="cmsg"></p>
+      <div style="overflow-x:auto"><table id="ctable"><thead><tr><th>Class</th><th>Join code</th><th>Students</th><th>Actions</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section class="card" id="tab-results" hidden>
+      <h2>Progress by student</h2>
+      <p class="muted">Read from each student's saved progress, the same data their own device shows. Only students in your classes appear here.</p>
+      <p class="muted">MAP and Skill Practice share one progress record, so they are shown as one column.</p>
+      <div class="row" style="margin:0 0 12px"><button class="btn" id="rreload">Refresh results</button></div>
+      <p class="muted" id="rmsg"></p>
+      <div style="overflow-x:auto"><table id="rtable"><thead><tr><th>Student</th><th>MAP / Skill Practice</th><th>Grammar</th><th>Vocabulary</th><th>Diagnostic</th><th>Last activity</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section class="card" id="tab-site" hidden>
+      <h2>Site</h2>
+      <div id="stats"></div>
+      <p class="muted" style="margin-top:10px">Suggestions arrive by email from the form on the <a href="/preview/suggestions/">Suggestions page</a>. Open that inbox to read them.</p>
+    </section>
+  </div>
+</main>
+<div data-oqfooter></div>
+
+<div class="oqteacher-modal" id="pinmodal" hidden role="dialog" aria-modal="true" aria-label="New PIN">
+  <div class="oqteacher-box">
+    <h2>New PIN</h2>
+    <p class="oqteacher-lead" id="pinwho"></p>
+    <p style="font-size:2.1rem;letter-spacing:.35rem;font-weight:700;text-align:center;margin:10px 0" id="pinval"></p>
+    <p class="muted">Write it down now. It is shown once. The account shows "Reset pending" until the admin script applies it, and the old PIN keeps working until then.</p>
+    <div class="oqteacher-row"><button type="button" class="oqteacher-go" id="pincopy">Copy</button><button type="button" class="oqteacher-cancel" id="pindone">Done</button></div>
+  </div>
+</div>
+<script src="/preview/shared/firebase-config.js"></script>
+<script src="/preview/shared/teacher.js"></script>
+<script src="/preview/shared/footer.js"></script>
+<script src="/preview/shared/nav.js"></script>
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var students = [];
+  var classes = {};
+  var resets = {};
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function gate(on) {
+    $('#gate').hidden = on;
+    $('#panel').hidden = !on;
+    $('#who').textContent = on ? (OQTeacher.state.email || 'teacher') : '';
+  }
+
+  OQTeacher.onChange(function (st) {
+    gate(st.isTeacher);
+    if (st.isTeacher) { loadStudents(); loadAudit(); loadStats(); }
+  });
+  $('#opensignin').addEventListener('click', function () {
+    var chip = document.getElementById('oqteacher-chip');
+    if (chip) chip.click();
+  });
+
+  document.querySelectorAll('[data-tab]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('[data-tab]').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+      ['students', 'audit', 'classes', 'results', 'site'].forEach(function (t) {
+        document.getElementById('tab-' + t).hidden = (t !== b.getAttribute('data-tab'));
+        if (t === 'results' && b.getAttribute('data-tab') === 'results') loadResults();
+        if (t === 'classes' && b.getAttribute('data-tab') === 'classes') loadClasses();
+      });
+    });
+  });
+
+  function loadStudents() {
+    var db = OQTeacher.db();
+    if (!db) return;
+    $('#smsg').textContent = 'Loading…';
+    db.collection('classes').get().then(function (cs) {
+      cs.forEach(function (d) { classes[d.id] = d.data(); });
+      return db.collection('pinResets').get();
+    }).then(function (rs) {
+      resets = {};
+      rs.forEach(function (d) { resets[d.id] = d.data() || {}; });
+      return db.collection('users').get();
+    }).then(function (snap) {
+      students = [];
+      snap.forEach(function (d) {
+        var v = d.data() || {};
+        if (v.role && v.role !== 'student') return;
+        students.push({
+          uid: d.id, code: v.code || '', name: v.displayName || '', classId: v.classId || '',
+          lastSeenAt: v.lastSeenAt || v.createdAt || '', disabled: !!v.disabled
+        });
+      });
+      students.sort(function (a, b) { return String(a.code).localeCompare(String(b.code)); });
+      $('#smsg').textContent = '';
+      drawStudents();
+    }).catch(function (e) {
+      $('#smsg').textContent = 'Could not load students: ' + (e.message || e);
+    });
+  }
+
+  function drawStudents() {
+    var q = ($('#q').value || '').trim().toLowerCase();
+    var rows = students.filter(function (s) {
+      if (!q) return true;
+      return (s.code + ' ' + s.name + ' ' + s.classId).toLowerCase().indexOf(q) > -1;
+    });
+    $('#scount').textContent = rows.length + ' of ' + students.length;
+    var tb = $('#stable').querySelector('tbody');
+    tb.innerHTML = rows.map(function (s) {
+      var cls = classes[s.classId] ? (classes[s.classId].label || s.classId) : (s.classId || '—');
+      var seen = s.lastSeenAt ? String(s.lastSeenAt).slice(0, 10) : '—';
+      return '<tr>' +
+        '<td class="code" data-l="S number">' + esc(s.code || '—') + '</td>' +
+        '<td data-l="Name">' + esc(s.name || '—') + '</td>' +
+        '<td data-l="Class">' + esc(cls) + '</td>' +
+        '<td data-l="Last seen">' + esc(seen) + '</td>' +
+        '<td data-l="Status">' + (s.disabled ? '<span class="tag off">Disabled</span>' : '<span class="tag">Active</span>') +
+          (resets[s.uid] && resets[s.uid].status === 'pending' ? ' <span class="tag off">Reset pending</span>' : '') + '</td>' +
+        '<td data-l="Actions"><div class="row">' +
+        '<button class="btn" data-act="' + (s.disabled ? 'enable' : 'disable') + '" data-uid="' + esc(s.uid) + '">' + (s.disabled ? 'Enable' : 'Disable') + '</button>' +
+        '<button class="btn" data-act="reset" data-uid="' + esc(s.uid) + '">Reset</button>' +
+        '<button class="btn danger" data-act="delete" data-uid="' + esc(s.uid) + '">Delete</button>' +
+        '</div></td></tr>';
+    }).join('') || '<tr><td colspan="6" class="muted">No students match.</td></tr>';
+  }
+
+  $('#q').addEventListener('input', drawStudents);
+  $('#reload').addEventListener('click', loadStudents);
+
+  $('#stable').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-act]');
+    if (!b) return;
+    var uid = b.getAttribute('data-uid');
+    var s = students.filter(function (x) { return x.uid === uid; })[0];
+    if (!s) return;
+    var act = b.getAttribute('data-act');
+    var db = OQTeacher.db();
+    if (act === 'disable' || act === 'enable') {
+      var on = act === 'disable';
+      var msg = on
+        ? 'Disable ' + (s.code || s.name) + '? They keep their data, but the account is marked disabled.'
+        : 'Enable ' + (s.code || s.name) + ' again?';
+      if (!confirm(msg)) return;
+      var patch = on
+        ? { disabled: true, disabledAt: new Date().toISOString(), disabledBy: OQTeacher.state.uid }
+        : { disabled: false, disabledAt: new Date().toISOString(), disabledBy: OQTeacher.state.uid };
+      db.collection('users').doc(uid).update(patch).then(function () {
+        return OQTeacher.audit(on ? 'disable' : 'enable', 'users/' + uid, (s.code || s.name) + (on ? ' disabled' : ' enabled'));
+      }).then(function () { loadStudents(); loadAudit(); }).catch(function (err) {
+        alert('Could not change the account: ' + (err.message || err));
+      });
+      return;
+    }
+    if (act === 'reset') {
+      if (!confirm('Create a new PIN for ' + (s.code || s.name) + '? You will see it once, and it takes effect after the admin script runs.')) return;
+      var pin = String(Math.floor(100000 + Math.random() * 900000));
+      db.collection('pinResets').doc(uid).set({
+        status: 'pending', pin: pin, requestedAt: new Date().toISOString(),
+        requestedBy: OQTeacher.state.uid, appliedAt: ''
+      }).then(function () {
+        return OQTeacher.audit('pin-reset', 'users/' + uid, 'new PIN requested for ' + (s.code || s.name));
+      }).then(function () { showPin(s, pin); loadStudents(); loadAudit(); }).catch(function (err) {
+        alert('Could not create the PIN: ' + (err.message || err));
+      });
+      return;
+    }
+    if (act === 'delete') {
+      if (!confirm('Delete the saved data for ' + (s.code || s.name) + '? This removes their record from this site. It cannot be undone.')) return;
+      if (!confirm('Last check: delete ' + (s.code || s.name) + ' now?')) return;
+      db.collection('users').doc(uid).delete().then(function () {
+        return OQTeacher.audit('delete', 'users/' + uid, (s.code || s.name) + ' deleted');
+      }).then(function () { loadStudents(); loadAudit(); loadStats(); }).catch(function (err) {
+        alert('Could not delete: ' + (err.message || err));
+      });
+    }
+  });
+
+  $('#csv').addEventListener('click', function () {
+    var head = ['S number', 'Name', 'Class', 'Last seen', 'Status'];
+    var lines = [head.join(',')].concat(students.map(function (s) {
+      var cls = classes[s.classId] ? (classes[s.classId].label || s.classId) : s.classId;
+      return [s.code, s.name, cls, String(s.lastSeenAt || '').slice(0, 10), s.disabled ? 'Disabled' : 'Active']
+        .map(function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(',');
+    }));
+    var blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'oqab-students-' + new Date().toISOString().slice(0, 10) + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    OQTeacher.audit('export', 'users', students.length + ' students exported');
+  });
+
+  function loadAudit() {
+    var db = OQTeacher.db();
+    if (!db) return;
+    db.collection('audit').orderBy('at', 'desc').limit(100).get().then(function (snap) {
+      var rows = [];
+      snap.forEach(function (d) { rows.push(d.data()); });
+      $('#atable').querySelector('tbody').innerHTML = rows.map(function (r) {
+        return '<tr><td>' + esc(String(r.at || '').replace('T', ' ').slice(0, 19)) + '</td>' +
+          '<td>' + esc(r.email || r.uid || '') + '</td>' +
+          '<td>' + esc(r.action || '') + '</td>' +
+          '<td>' + esc(r.target || '') + '</td>' +
+          '<td>' + esc(r.detail || '') + '</td></tr>';
+      }).join('') || '<tr><td colspan="5" class="muted">No entries yet.</td></tr>';
+    }).catch(function () {
+      $('#atable').querySelector('tbody').innerHTML = '<tr><td colspan="5" class="muted">Could not load the log.</td></tr>';
+    });
+  }
+
+  function sha256hex(str) {
+    var buf = new TextEncoder().encode(str);
+    return crypto.subtle.digest('SHA-256', buf).then(function (d) {
+      return Array.prototype.map.call(new Uint8Array(d), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    });
+  }
+  var myClasses = [];
+  function loadClasses() {
+    var db = OQTeacher.db();
+    if (!db) return;
+    var msg = document.getElementById('cmsg');
+    msg.textContent = 'Loading…';
+    db.collection('classes').where('teacherUid', '==', OQTeacher.state.uid).get().then(function (cs) {
+      var rows = cs.docs.map(function (d) { return { id: d.id, data: d.data() || {} }; });
+      if (!rows.length) { msg.textContent = 'No classes yet. Create the first one above.'; drawClasses([]); return; }
+      msg.textContent = '';
+      var chain = Promise.resolve();
+      rows.forEach(function (r) {
+        chain = chain.then(function () {
+          return db.collection('classInfo').doc(r.id).get().then(function (d) {
+            r.code = d.exists ? (d.data().joinCode || '') : '';
+          }).catch(function () { r.code = ''; });
+        });
+      });
+      return chain.then(function () { drawClasses(rows); return true; });
+    }).catch(function (e) { msg.textContent = 'Could not load classes: ' + (e.message || e); });
+  }
+  function drawClasses(rows) {
+    var tb = document.querySelector('#ctable tbody');
+    var counts = {};
+    students.forEach(function (s) { counts[s.classId] = (counts[s.classId] || 0) + 1; });
+    tb.innerHTML = rows.map(function (r) {
+      return '<tr>' +
+        '<td data-l="Class"><b>' + esc(r.data.label || r.id) + '</b></td>' +
+        '<td data-l="Join code"><code>' + esc(r.code || '—') + '</code></td>' +
+        '<td data-l="Students">' + (counts[r.id] || 0) + '</td>' +
+        '<td data-l="Actions"><div class="row"><button class="btn danger" data-cdel="' + esc(r.id) + '">Delete</button></div></td>' +
+        '</tr>';
+    }).join('') || '<tr><td colspan="4" class="muted">No classes yet.</td></tr>';
+  }
+  document.getElementById('ccreate').addEventListener('click', function () {
+    var name = (document.getElementById('cname').value || '').trim();
+    var code = (document.getElementById('ccode').value || '').trim().toLowerCase();
+    var msg = document.getElementById('cmsg');
+    if (!name) { msg.textContent = 'Type a class name.'; return; }
+    if (!/^[a-z0-9-]{3,16}$/.test(code)) { msg.textContent = 'The join code needs 3 to 16 letters, digits or dashes, for example 7d-oqab.'; return; }
+    var db = OQTeacher.db();
+    var classId = 'c' + Date.now().toString(36);
+    msg.textContent = 'Creating…';
+    db.collection('classes').doc(classId).set({ label: name, teacherUid: OQTeacher.state.uid, active: true }).then(function () {
+      return sha256hex('oqab-join:' + code);
+    }).then(function (h) {
+      return db.collection('classCodes').doc(h).set({ classId: classId, active: true });
+    }).then(function () {
+      return db.collection('classInfo').doc(classId).set({ joinCode: code });
+    }).then(function () {
+      return OQTeacher.audit('class-create', 'classes/' + classId, name + ' created');
+    }).then(function () {
+      document.getElementById('cname').value = '';
+      document.getElementById('ccode').value = '';
+      return loadClasses().then(function () {
+        document.getElementById('cmsg').textContent = 'Class ' + name + ' created. Join code: ' + code + '. Give both to the students.';
+      });
+    }).catch(function (e) { msg.textContent = 'Could not create the class: ' + (e.message || e); });
+  });
+  document.getElementById('ctable').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-cdel]');
+    if (!b) return;
+    var id = b.getAttribute('data-cdel');
+    if (!confirm('Delete this class? Students in it keep their own data, but they are no longer in a class you own.')) return;
+    var db = OQTeacher.db();
+    db.collection('classInfo').doc(id).get().then(function (d) {
+      var code = d.exists ? d.data().joinCode : '';
+      return db.collection('classInfo').doc(id).delete().then(function () {
+        if (!code) return null;
+        return sha256hex('oqab-join:' + code).then(function (h) { return db.collection('classCodes').doc(h).delete().catch(function () {}); });
+      });
+    }).then(function () { return db.collection('classes').doc(id).delete(); })
+      .then(function () { return OQTeacher.audit('class-delete', 'classes/' + id, 'class deleted'); })
+      .then(function () { loadClasses(); loadStudents(); })
+      .catch(function (e) { alert('Could not delete the class: ' + (e.message || e)); });
+  });
+  function loadResults() {
+    var db = OQTeacher.db();
+    if (!db) return;
+    var msg = document.getElementById('rmsg');
+    msg.textContent = 'Loading…';
+    var me = OQTeacher.state.uid;
+    db.collection('classes').where('teacherUid', '==', me).get().then(function (cs) {
+      myClasses = cs.docs.map(function (d) { return d.id; });
+      if (!myClasses.length) { msg.textContent = 'No class is assigned to this teacher account yet, so there is nothing to show.'; return; }
+      var mine = students.filter(function (s) { return myClasses.indexOf(s.classId) > -1; });
+      if (!mine.length) { msg.textContent = 'No students are in your classes yet.'; return; }
+      msg.textContent = '';
+      var rows = [];
+      var chain = Promise.resolve();
+      mine.forEach(function (st) {
+        chain = chain.then(function () {
+          return db.collection('progress').doc(st.uid).collection('sections').get().then(function (snap) {
+            var by = {};
+            snap.forEach(function (d) { by[d.id] = d.data() || {}; });
+            rows.push({ st: st, by: by });
+          }).catch(function () { rows.push({ st: st, by: {} }); });
+        });
+      });
+      return chain.then(function () { drawResults(rows); });
+    }).catch(function (e) {
+      msg.textContent = 'Could not load results: ' + (e.message || e);
+    });
+  }
+
+  function pct(sum) {
+    if (!sum || typeof sum.masteryPct !== 'number') return '—';
+    return sum.masteryPct + '%';
+  }
+  function items(sum) {
+    if (!sum || typeof sum.itemsDone !== 'number') return '';
+    return ' (' + sum.itemsDone + ')';
+  }
+  function drawResults(rows) {
+    var tb = document.querySelector('#rtable tbody');
+    tb.innerHTML = rows.map(function (r) {
+      var b = r.by;
+      var last = null;
+      ['map', 'grammar', 'vocabulary', 'diagnostic'].forEach(function (k) {
+        var s = (b[k] || {}).summary || {};
+        if (s.lastActivityAt && (!last || s.lastActivityAt > last)) last = s.lastActivityAt;
+      });
+      function cell(k) {
+        var s = (b[k] || {}).summary;
+        if (!s) return '<td class="muted">—</td>';
+        return '<td>' + pct(s) + '<span class="muted">' + items(s) + '</span></td>';
+      }
+      return '<tr>' +
+        '<td data-l="Student"><b>' + esc(r.st.code || '—') + '</b> <span class="muted">' + esc(r.st.name || '') + '</span></td>' +
+        cell('map').replace('<td>', '<td data-l="MAP / Skill Practice">') +
+        cell('grammar').replace('<td>', '<td data-l="Grammar">') +
+        cell('vocabulary').replace('<td>', '<td data-l="Vocabulary">') +
+        cell('diagnostic').replace('<td>', '<td data-l="Diagnostic">') +
+        '<td data-l="Last activity">' + esc(last ? String(last).slice(0, 10) : '—') + '</td>' +
+        '</tr>';
+    }).join('') || '<tr><td colspan="7" class="muted">Nothing to show yet.</td></tr>';
+  }
+  document.getElementById('rreload').addEventListener('click', loadResults);
+
+  function loadStats() {
+    var db = OQTeacher.db();
+    if (!db) return;
+    db.collection('users').get().then(function (snap) {
+      var total = 0, disabled = 0;
+      snap.forEach(function (d) { var v = d.data() || {}; if (!v.role || v.role === 'student') { total++; if (v.disabled) disabled++; } });
+      $('#stats').innerHTML =
+        '<div class="row"><div><b>' + total + '</b><br><span class="muted">registered students</span></div>' +
+        '<div style="margin-left:24px"><b>' + disabled + '</b><br><span class="muted">disabled</span></div>' +
+        '<div style="margin-left:24px"><b>' + Object.keys(classes).length + '</b><br><span class="muted">classes</span></div></div>';
+    }).catch(function () {});
+  }
+
+  function showPin(s, pin) {
+    $('#pinwho').textContent = 'For ' + (s.code || s.name) + (s.name ? ' (' + s.name + ')' : '') + '.';
+    $('#pinval').textContent = pin;
+    $('#pinmodal').hidden = false;
+  }
+  $('#pindone').addEventListener('click', function () { $('#pinmodal').hidden = true; $('#pinval').textContent = ''; });
+  $('#pincopy').addEventListener('click', function () {
+    var t = $('#pinval').textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { $('#pincopy').textContent = 'Copied'; setTimeout(function () { $('#pincopy').textContent = 'Copy'; }, 1500); });
+  });
+
+  OQTeacher.ready();
+})();
+</script>
+</body>
+</html>
