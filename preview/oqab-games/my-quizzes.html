@@ -56,7 +56,7 @@
   function status(t) { var el = $('status'); if (el) el.textContent = t || ''; }
 
   /* Saving, Saved, Offline, Sync failed - said plainly, with a retry. */
-  var retry = null, adoptedNote = 0;
+  var retry = null, adoptedNote = 0, signedIn = false, drawTries = 0;
   function say(state, what) {
     if (state === 'saving') status('Saving...');
     else if (state === 'saved') { status('Saved to your account.'); retry = null; }
@@ -135,8 +135,23 @@
 
   function draw() {
     var keep = $('status') ? $('status').textContent : '';
+    /* The cached user is filled when the module loads, which can be before the
+       account layer has signed in - that is how a signed-in teacher was told to
+       sign in. Ask the live session, and redraw when the answer changes. */
     var user = (window.OQZ && OQZ.user) ? OQZ.user() : null;
-    $('list').innerHTML = user ? cloudRows() : '<div class="empty"><b>Sign in to see the quizzes saved to your account.</b><p class="small">Your drafts on this device are below.</p></div>';
+    if (!user && window.OQZ && OQZ.whoami) {
+      OQZ.whoami().then(function (me) {
+        if (me) { signedIn = true; draw(); }
+      }, function () {});
+    }
+    var known = user || signedIn;
+    $('list').innerHTML = known ? cloudRows() : '<div class="empty"><b>Sign in to see the quizzes saved to your account.</b><p class="small">Your drafts on this device are below.</p></div>';
+    /* The account's quizzes arrive after the first draw. If the session is known
+       but the list is still empty, look again rather than showing a signed-in
+       teacher an empty page. */
+    if (known && window.OQZ && OQZ.mine && !OQZ.mine().length && drawTries < 12) {
+      drawTries++; setTimeout(draw, 600);
+    } else if (known && window.OQZ && OQZ.mine && OQZ.mine().length) { drawTries = 0; }
     $('localwrap').innerHTML = localRows();
     $('note').innerHTML = (window.OQZ && OQZ.error && OQZ.error() ? '<b>' + esc(OQZ.error()) + '</b><br>' : '') +
       (retry ? retryButton() : '');
@@ -171,9 +186,26 @@
           questions: g.qs.map(function (q) { return { q: q.q, opts: q.c, ans: q.a, why: q.w || '' }; }) }, 'private');
       } }).then(function () { $('note').textContent = 'Saved to your account as a private quiz. The draft stays here.'; draw(); }, draw);
     } else if (act === 'cloud-share' && cloud) {
+      /* Pressing Share must show the link, not just try to copy it: a teacher who
+         cannot see the result cannot tell whether anything happened. The link is
+         the account link, which is the one that survives an edit. */
       var url = location.origin + '/preview/quizzes/play/?id=' + encodeURIComponent(cloud.id);
+      var vis = cloud.visibility || 'private';
+      var why = vis === 'public'
+        ? 'Anyone with this link can open the quiz.'
+        : (vis === 'draft' ? 'This quiz is a Draft, so the link only opens for you. Set it to Public above to let students in.'
+                            : 'This quiz is Private right now, so the link only opens for you. Set it to Public above to let students in.');
+      var box = document.getElementById('sharebox');
+      if (!box) { box = document.createElement('div'); box.id = 'sharebox'; var host = document.getElementById('list'); (host ? host.parentNode : document.body).insertBefore(box, host ? host.nextSibling : null); }
+      box.innerHTML = '<div class="card" data-testid="share-panel" style="border:2px solid #1f6b4f;border-radius:.7rem;padding:.9rem;margin:.8rem 0;background:#fff">' +
+        '<b data-testid="share-title">Link for "' + esc(cloud.title || 'this quiz') + '"</b>' +
+        '<p class="small" data-testid="share-explain" style="margin:.3rem 0">This is the link to give students. It stays the same when you edit the quiz, and you can switch it Private or Public later.</p>' +
+        '<p class="small" data-testid="share-visibility" style="margin:.3rem 0">' + esc(why) + '</p>' +
+        '<input readonly data-testid="share-url" value="' + esc(url) + '" style="width:100%;font:inherit;padding:.5rem;border:1px solid #c9bfa9;border-radius:.5rem;background:#fbf7ee" onclick="this.select()">' +
+        '<div style="margin-top:.5rem"><button class="btn b-green" data-testid="share-copy" data-url="' + esc(url) + '">Copy the link</button>' +
+        '<span class="small" data-testid="share-copied" style="margin-left:.6rem"></span></div></div>';
+      box.scrollIntoView({ block: 'nearest' });
       if (navigator.share) navigator.share({ title: cloud.title, url: url }).catch(function () {});
-      else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { $('note').textContent = 'Link copied.'; });
     } else if (act === 'cloud-copy' && cloud) {
       /* A copy is a new private draft; the original is never touched. */
       run({ go: function () { return OQZ.duplicate(cloud.id); } })
@@ -182,6 +214,16 @@
       if (!confirm('Delete "' + (cloud.title || 'this quiz') + '" from your account? This cannot be undone.')) return;
       run({ go: function () { return OQZ.remove(cloud.id); } }).then(draw, draw);
     }
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-testid="share-copy"]') : null;
+    if (!b) return;
+    var url = b.getAttribute('data-url');
+    var say = document.querySelector('[data-testid="share-copied"]');
+    var input = document.querySelector('[data-testid="share-url"]');
+    if (input) { input.select(); try { document.execCommand('copy'); } catch (err) {} }
+    if (navigator.clipboard) navigator.clipboard.writeText(url).catch(function () {});
+    if (say) say.textContent = 'Copied. Paste it to your students.';
   });
   document.addEventListener('change', function (e) {
     var b = e.target.closest ? e.target.closest('select[data-act="cloud-vis"]') : null;

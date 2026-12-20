@@ -28,6 +28,10 @@ button:disabled{opacity:.5;cursor:default}
 .err{color:var(--red);font-weight:700}
 ul.probs{margin:.4rem 0 0;padding-inline-start:1.2rem;color:var(--red)}
 ul.probs li{margin:.15rem 0}
+ul.ok{margin:.4rem 0 0;padding-inline-start:1.2rem}
+ul.ok li{margin:.2rem 0}
+pre.shape{background:#fff;border:1px solid #e0d7c4;border-radius:.5rem;padding:.6rem;font-size:.78rem;overflow:auto;margin:.4rem 0}
+code{background:#f1ead9;border-radius:.25rem;padding:0 .2rem}
 </style>
 </head>
 <body>
@@ -58,8 +62,19 @@ ul.probs li{margin:.15rem 0}
       '<p>Got a quiz file from a teacher or a friend? Choose it here, or paste it. ' +
       'It is checked first, then you can play it or host a room with it.</p>' +
       '<p class="hint">The file carries the questions only: no names, no class.</p>' +
+      '<div class="card" data-testid="import-what">' +
+      '<b>What this page takes</b>' +
+      '<ul class="ok">' +
+      '<li>A quiz file from this site, exactly as it was exported or shared.</li>' +
+      '<li>A share link, pasted whole. The quiz travels inside the part after <code>#q=</code>.</li>' +
+      '<li>The questions themselves, typed or pasted in the usual numbered format: a question line, then <code>A.</code> to <code>D.</code> with <code>(correct)</code> after the right one, or <code>A. True</code> and <code>B. False</code>.</li>' +
+      '</ul>' +
+      '<p class="hint">A quiz file is JSON in this shape, and every quiz this site gives you already is:</p>' +
+      '<pre class="shape" data-testid="import-shape">{\n  "title": "My quiz",\n  "questions": [\n    { "prompt": "The past tense of go is went.",\n      "options": ["True", "False"],\n      "correctOptionId": "o1",\n      "explanation": "Went is the past tense of go." },\n    { "prompt": "Which sentence is correct?",\n      "options": ["He go yesterday.", "He went yesterday.",\n                  "He goes yesterday.", "He going yesterday."],\n      "correctOptionId": "o2",\n      "explanation": "Yesterday needs the past tense: went." }\n  ]\n}</pre>' +
+      '<div><button id="example" data-testid="import-example" style="background:#efe8d8;color:#12233b">Copy the example</button></div>' +
+      '</div>' +
       '<p><input type="file" id="file" accept=".json,application/json" data-testid="import-file"></p>' +
-      '<textarea id="text" data-testid="import-text" placeholder="Or paste the quiz file here"></textarea>' +
+      '<textarea id="text" data-testid="import-text" placeholder="Or paste the quiz file, the share link, or the questions here"></textarea>' +
       '<div><button class="go" id="check" data-testid="import-check">Check the quiz</button>' +
       '<button id="clear" data-testid="import-clear" style="background:#efe8d8;color:#12233b">Clear</button></div>' +
       '<div id="out" data-testid="import-out"></div></div>';
@@ -127,6 +142,12 @@ ul.probs li{margin:.15rem 0}
   app.innerHTML = OQE.flagOn() ? page() : '<div class="panel"><h1>Import a quiz</h1><p>This page is part of the new build and is off on the public site.</p></div>';
   if (!OQE.flagOn()) return;
   document.getElementById('check').addEventListener('click', check);
+  document.getElementById('example').addEventListener('click', function () {
+    var el = document.getElementById('text');
+    el.value = document.querySelector('[data-testid="import-shape"]').textContent;
+    try { navigator.clipboard.writeText(el.value); } catch (e) {}
+    show('<p class="hint" data-testid="import-example-note">The example is in the box and copied. Check the quiz to see it come through, then paste your own over it.</p>');
+  });
   document.getElementById('clear').addEventListener('click', function () {
     document.getElementById('text').value = ''; show(''); last = null;
   });

@@ -537,9 +537,10 @@ function renderSetup(){
 function quizRefusal(g){
   try{
     if(!window.OQV||!g||!Array.isArray(g.qs))return '';
-    /* structure only: an old quiz that happens to repeat a question is still a
-       playable quiz, and must not stop working */
-    var r=OQV.check(g.qs,{duplicates:false});
+    /* The play rules, read from the one flag in shared/quiz-validate.js. With it
+       on, an old quiz that repeats a question is refused here - and the screen
+       below hands its owner the editor link to fix it. */
+    var r=OQV.checkForPlay(g.qs);
     if(r.ok)return '';
     return r.errors.slice(0,6).map(function(e){return e.msg}).join(' ');
   }catch(e){return ''}
@@ -772,6 +773,11 @@ function renderFinalFive(){
     +'<p class="small" data-testid="gap">'+(t.length>1?('Gap between first and second: '+gap+' points'):'One team on the board')+'</p>'
     +'<div class="actions" style="justify-content:center"><button class="b-red big" data-act="finalfive-go">Start the closing round</button></div></div></div>';
 }
+/* One power-up per question, decided here. 50:50 removes two wrong options, and a
+   True/False question has none to remove, so that tile gives Shield instead: an
+   existing power-up that needs no target, changes no score, and still rewards the
+   team for a right answer. */
+function spForQuestion(sp,q){if(sp==='fifty'&&q&&(q.c||[]).length===2)return'shield';return sp}
 function spModal(){
   const t=session.teams;const sp=cur.sp;
   const M={steal:['\ud83e\uddb9','Steal!'],swap:['\ud83d\udd00','Power Swap'],freeze:['\u2744\ufe0f','Freeze!'],double:['\u2696\ufe0f','Double or Nothing'],fifty:['\u00bd','50:50'],shield:['\ud83d\udee1','Shield']};
@@ -1024,7 +1030,7 @@ document.addEventListener('click',e=>{
     case 'start':S={screen:'rules',gid:S.gid,rulesMode:settings.mode};render();break;
     case 'rules-back':S={screen:'setup',gid:S.gid};render();break;
     case 'rules-go':if(S.rulesMode==='solo'){startSolo()}else{startGame()}break;
-    case 'tile':{sClick();const sp0=session&&session.special&&session.special[i];openQ(i);if(sp0==='double'){cur.dbl='pending';armDbl();render();break}if(sp0==='fifty'){cur.fifty=1;render();break}if(sp0)setTimeout(sPower,150);break}
+    case 'tile':{sClick();const sp0=session&&session.special&&session.special[i];openQ(i);if(sp0==='double'){cur.dbl='pending';armDbl();render();break}if(sp0==='fifty'){const _fq=gameById(session.gid).qs[cur.i];const _sp=spForQuestion('fifty',_fq);if(_sp!=='fifty'){cur.sp=_sp;sPower();break}cur.fifty=1;render();break}if(sp0)setTimeout(sPower,150);break}
     case 'nextq':openQ(session.order[session.pos]);break;
     case 'read':readOpen=!readOpen;render();break;
     case 'closeq':if(session.mode==='quick'){go('home')}else{const _answered=!!(cur&&session.used&&session.used[cur.i]);if(reboundT){clearTimeout(reboundT);reboundT=null}session.rebound=null;cur=null;clearInterval(timerId);if(_answered){finishTurn(false,'question closed \u00b7 turn passed')}else{render()}}break;

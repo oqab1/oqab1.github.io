@@ -84,33 +84,44 @@
     </div>
 
     <label for="box">Your questions</label>
-    <p class="hint">Write <b>(correct)</b> after the right answer. One question, then its answers, then a blank line. An explanation is optional.</p>
+    <p class="hint"><b>Two kinds of question, and you can mix them in one quiz.</b> Multiple choice: four options, A to D. True/False: two options, True and False. Write <b>(correct)</b> after the right answer, one question then its answers, then a blank line. An explanation is optional.</p>
     <textarea id="box" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="fmt"></textarea>
     <div class="bar">
       <button class="btn btn-dark" type="button" id="example">Copy the example</button>
       <button class="btn btn-dark" type="button" id="clear">Clear</button>
     </div>
-    <pre class="ex" id="fmt">1. Ahmed ____ to school yesterday.
+    <pre class="ex" id="fmt">1. The past tense of go is went.
+A. True (correct)
+B. False
+
+2. Ahmed ____ to school yesterday.
 A. goes
 B. went (correct)
 C. going
 D. go
 
-2. They ____ football last Friday.
+3. They ____ football last Friday.
 A. play
 B. plays
 C. played (correct)
 D. playing</pre>
 
     <label>Who can see it</label>
+    <p class="hint" id="viswhy" data-testid="vis-why" hidden><b>Sign in to choose this.</b> Publishing and saving to the site need an account; while you are signed out the quiz stays on this device, and you can still play it here.</p>
     <div class="privacy">
-      <label><input type="radio" name="vis" value="public" checked> Public &mdash; anyone can find and play it</label>
-      <label><input type="radio" name="vis" value="private"> Private &mdash; only me</label>
+      <label><input type="radio" name="vis" value="public" checked disabled> Public &mdash; anyone can find and play it</label>
+      <label><input type="radio" name="vis" value="private" disabled> Private &mdash; only me</label>
     </div>
     <p class="hint" id="visnote">Public is the default. Leave names, emails and personal details out of your questions.</p>
 
     <div class="bar">
-      <button class="btn btn-green" type="button" id="create">Create Quiz</button>
+      <div class="card" id="signin-notice-2" data-testid="signin-notice-2" style="border-color:#d9a441;background:#fff8e8;margin:.7rem 0 0;padding:.8rem">
+      <b>Save Your Quiz and Access It Anywhere</b>
+      <p class="hint" style="margin:.3rem 0 .5rem">You must sign in or create a free account to save your quiz on the website, access it from any device, share it, and host a Live Quiz. If you are not signed in, your quiz will only be saved on this device.</p>
+      <a class="btn btn-green" href="/preview/account/" target="_blank" rel="noopener" data-testid="notice2-signin" style="text-decoration:none">Sign In</a>
+      <a class="btn btn-dark" href="/preview/account/#signup" target="_blank" rel="noopener" data-testid="notice2-signup" style="text-decoration:none">Create Free Account</a>
+    </div>
+    <button class="btn btn-green" type="button" id="create">Create Quiz</button>
       <span class="hint" id="state"></span>
     </div>
     <p class="hint" id="savestate" data-testid="save-state" style="font-weight:700;margin:.4rem 0 0"></p>
@@ -469,19 +480,29 @@ D. playing</pre>
     var all = [];
     try { all = JSON.parse(localStorage.getItem('oqg.games.v1') || '[]'); } catch (e) { all = []; }
     var g = (all || []).filter(function (x) { return x && x.id === id; })[0];
-    /* A quiz that lives in the account is not in this browser's store: ask the
-       account for it and fill the box the same way. One question shape either
-       way, so the rest of this function does not care where it came from. */
-    if (!g && window.OQZ && OQZ.ready) {
-      OQZ.ready.then(function () {
-        var c = OQZ.get(id);
-        if (!c) { $('state').textContent = 'That quiz is not in your account any more.'; return; }
+    /* The account comes FIRST. A quiz that was saved to the account also leaves a
+       draft on this device under the same id, and editing that draft would look
+       like a save while the account copy - the one students open - never changed.
+       One question shape either way, so the rest of this function does not care
+       where it came from. */
+    if (window.OQZ && OQZ.get) {
+      /* Do not wait on OQZ.ready: it is the module's own load, not the account's
+         quiz list, and waiting on it left the box empty. Ask for the quiz a few
+         times instead, then fall back to the copy on this device. */
+      (function () {
+        var tries = 0;
+        try { if (OQZ.refresh) OQZ.refresh(); } catch (e) {}
+        (function look() {
+        var c = (OQZ.mine ? OQZ.mine().filter(function (x) { return x && x.id === id; })[0] : null) || OQZ.get(id);
+        if (!c && tries++ < 15) { setTimeout(look, 400); return; }
+        if (!c) { if (g) { window.__editSource = 'device'; fill(g); } else $('state').textContent = 'That quiz is not in your account any more.'; return; }
         var qs = (c.questions || c.qs || []).map(function (x) {
           return { q: x.q || x.text || '', c: x.opts || x.options || [], a: (typeof x.ans === 'number' ? x.ans : (x.answer || 0)), w: x.why || x.explain || '' };
         });
         window.__editSource = 'account';
         fill({ id: id, title: c.title, subject: c.subject, grade: c.grade, level: c.level, visibility: c.visibility, qs: qs });
-      }, function () {});
+        })();
+      })();
       return;
     }
     if (!g) return;
@@ -502,6 +523,9 @@ D. playing</pre>
       return lines.join('\n');
     }).join('\n\n');
     editing = { id: g.id, source: (window.__editSource || 'device') };
+    /* Say what is wrong straight away: an old quiz that the play rules now
+       refuse must show its problem the moment its owner opens it. */
+    try { paintCheck(); } catch (e) {}
     var btn = $('create');
     if (btn) btn.textContent = 'Save changes';
     $('state').textContent = 'Editing "' + (g.title || '') + '". Press Save changes to update this quiz.';
@@ -591,17 +615,35 @@ D. playing</pre>
   });
 
   /* What will happen to this quiz, said at all times. */
+  var saveTries = 0;
   function paintSaveState() {
     var el = $('savestate');
     if (!el) return;
     var session = (window.OQZ && OQZ.whoami) ? OQZ.whoami() : Promise.resolve(null);
     session.then(function (me) {
+      /* The account layer can still be signing in when this page loads, and it
+         answers null while it does. Ask again rather than telling a signed-in
+         teacher they are a guest; three asks over about three seconds is plenty. */
+      if (!me && saveTries < 2) { saveTries++; setTimeout(paintSaveState, 1200); return; }
       el.textContent = me
         ? 'You are signed in: this quiz will be saved to your account.'
         : 'Not signed in: this quiz will be saved on this device only.';
       el.setAttribute('data-signed-in', me ? '1' : '0');
-      var notice = $('signin-notice');
-      if (notice && me) notice.style.display = 'none';
+      ['signin-notice', 'signin-notice-2'].forEach(function (id) {
+        var n = $(id);
+        if (n) n.style.display = me ? 'none' : '';
+      });
+      /* Signed out, the who-can-see choice is disabled with the reason beside it:
+         publishing and cloud saving need an account. A guest can still make a
+         quiz and play it on this device, which is unchanged. */
+      var radios = document.querySelectorAll('input[name=vis]');
+      Array.prototype.forEach.call(radios, function (r) { r.disabled = !me; });
+      var why = $('viswhy');
+      if (why) why.hidden = !!me;
+      var note = $('visnote');
+      if (note) note.textContent = me
+        ? 'Public is the default. Anyone can find and play it. Leave personal details out.'
+        : 'This quiz stays on this device while you are signed out. Sign in to choose who can see it.';
     }, function () {});
   }
 
@@ -623,6 +665,8 @@ D. playing</pre>
   restoreDraft();
   paintCheck();
   paintSaveState();
+  /* Ask once more when the account layer says it is ready. */
+  if (window.OQZ && OQZ.ready && OQZ.ready.then) { OQZ.ready.then(function () { saveTries = 0; paintSaveState(); }, function () {}); }
   Array.prototype.forEach.call(document.querySelectorAll('input[name=vis]'), function (r) {
     r.addEventListener('change', function () {
       $('visnote').textContent = r.value === 'private'
