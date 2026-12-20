@@ -263,7 +263,7 @@
   function contentURL(quizId) {
     var c = contract();
     if (c) return c.contentURL(quizId);
-    return location.origin + '/oqab-games/?quiz=' + encodeURIComponent(String(quizId == null ? '' : quizId));
+    return location.origin + '/preview/oqab-games/?quiz=' + encodeURIComponent(String(quizId == null ? '' : quizId));
   }
 
   /* Hosting is for approved roles unless the owner enables student hosting.

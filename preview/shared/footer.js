@@ -7,9 +7,9 @@
   var WA = 'https://wa.me/966599840950';
   /* one set of contact links: the three site pages and WhatsApp, in one row */
   var LINKS = [
-    { label: 'About', href: '/about/' },
-    { label: 'Suggestions', href: '/suggestions/' },
-    { label: 'Privacy notice', href: '/privacy/' },
+    { label: 'About', href: '/preview/about/' },
+    { label: 'Suggestions', href: '/preview/suggestions/' },
+    { label: 'Privacy notice', href: '/preview/privacy/' },
     { label: 'WhatsApp +966 59 984 0950', href: WA, external: true }
   ];
   function build() {
@@ -22,7 +22,7 @@
     /* the cream footer takes the ring-free mark, the dark footer the ringed one */
     var mark = brand.querySelector('.oqfoot-mark');
     var syncMark = function () {
-      var want = document.documentElement.classList.contains('dark') ? '/assets/logo/footer-dark-96-2x.png' : '/assets/logo/footer-light-96-2x.png';
+      var want = document.documentElement.classList.contains('dark') ? '/preview/assets/logo/footer-dark-96-2x.png' : '/preview/assets/logo/footer-light-96-2x.png';
       if (mark.getAttribute('src') !== want) mark.setAttribute('src', want);
     };
     syncMark();

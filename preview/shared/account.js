@@ -702,7 +702,7 @@
     opts = opts || {};
     return M.ready().then(function () {
       watchStorage();
-      if (opts.strip !== false && location.pathname.indexOf('/preview/account') !== 0 && state.mode !== 'off') mountStrip();
+      if (opts.strip !== false && location.pathname.indexOf('/account') !== 0 && state.mode !== 'off') mountStrip();
       return state;
     });
   };
@@ -769,35 +769,35 @@
     return {
       name: 'mock',
       signIn: function (code, pin) {
-        return call('/preview/__mock/signin', { code: normCode(code), pin: pin }).then(function (u) {
+        return call('/__mock/signin', { code: normCode(code), pin: pin }).then(function (u) {
           try { localStorage.setItem('oqm-session', JSON.stringify(u)); } catch (e) {}
           window.__OQ_MOCK_USER = u; return u;
         });
       },
       usernameFree: function (key) {
-        return call('/preview/__mock/username/' + encodeURIComponent(key)).then(function (j) { return !!j.free; }).catch(function () { return null; });
+        return call('/__mock/username/' + encodeURIComponent(key)).then(function (j) { return !!j.free; }).catch(function () { return null; });
       },
       createAccount: function (o) {
-        return call('/preview/__mock/create', o).then(function (u) {
+        return call('/__mock/create', o).then(function (u) {
           try { localStorage.setItem('oqm-session', JSON.stringify(u)); } catch (e) {}
           window.__OQ_MOCK_USER = u; return u;
         });
       },
-      joinClass: function (joinCode) { return call('/preview/__mock/join', { joinCode: String(joinCode || '').trim() }); },
-      changePin: function (uid, cur, next) { return call('/preview/__mock/pin', { uid: uid, current: cur, next: next }); },
+      joinClass: function (joinCode) { return call('/__mock/join', { joinCode: String(joinCode || '').trim() }); },
+      changePin: function (uid, cur, next) { return call('/__mock/pin', { uid: uid, current: cur, next: next }); },
       signOut: function () { try { localStorage.removeItem('oqm-session'); } catch (e) {} window.__OQ_MOCK_USER = null; return Promise.resolve(); },
       currentUser: function () {
         if (window.__OQ_MOCK_USER) return Promise.resolve(window.__OQ_MOCK_USER);
         try { var s = localStorage.getItem('oqm-session'); if (s) return Promise.resolve(JSON.parse(s)); } catch (e) {}
         return Promise.resolve(null);
       },
-      getSections: function (uid) { return call('/preview/__mock/sections/' + uid); },
-      setSection: function (uid, section, doc) { return call('/preview/__mock/sections/' + uid + '/' + section, doc); },
-      isTeacher: function (uid) { return call('/preview/__mock/teacher/' + uid).then(function (j) { return !!j.teacher; }).catch(function () { return false; }); },
-      listStudents: function () { return call('/preview/__mock/students').then(function (j) { return j.students || []; }).catch(function () { return []; }); },
-      sendReset: function (email) { return call('/preview/__mock/reset', { email: email }); },
-      emailVerified: function (uid) { return call('/preview/__mock/verify/' + uid).then(function (j) { return !!j.verified; }).catch(function () { return false; }); },
-      sendVerification: function (uid) { return call('/preview/__mock/sendverify', { uid: uid }).then(function () { return true; }); }
+      getSections: function (uid) { return call('/__mock/sections/' + uid); },
+      setSection: function (uid, section, doc) { return call('/__mock/sections/' + uid + '/' + section, doc); },
+      isTeacher: function (uid) { return call('/__mock/teacher/' + uid).then(function (j) { return !!j.teacher; }).catch(function () { return false; }); },
+      listStudents: function () { return call('/__mock/students').then(function (j) { return j.students || []; }).catch(function () { return []; }); },
+      sendReset: function (email) { return call('/__mock/reset', { email: email }); },
+      emailVerified: function (uid) { return call('/__mock/verify/' + uid).then(function (j) { return !!j.verified; }).catch(function () { return false; }); },
+      sendVerification: function (uid) { return call('/__mock/sendverify', { uid: uid }).then(function () { return true; }); }
     };
   }
 

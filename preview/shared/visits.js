@@ -29,7 +29,7 @@
     el.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 5c-5 0-9 4.5-9 7s4 7 9 7 9-4.5 9-7-4-7-9-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>' +
       '<b id="vcount">0</b><span class="vl">visits</span>';
 
-    num('/preview/hit/' + key + '/visits').then(function (own) {
+    num('/hit/' + key + '/visits').then(function (own) {
       if (!own) return;
       document.getElementById('vcount').textContent = own.toLocaleString('en-US');
       el.hidden = false;

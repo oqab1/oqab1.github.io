@@ -2,20 +2,20 @@
    Items marked soon:true render as plain text, never as a dead link. */
 (function () {
   var NAV_ITEMS = [
-    { label: 'Home', href: '/' },
-    { label: 'Quiz Sets', href: '/oqab-games/' },
-    { label: 'Vocabulary', href: '/english-vocabulary/' },
-    { label: 'MAP', href: '/map-training/' },
-    { label: 'Skill Lessons', href: '/skill-practice/' },
-    { label: 'Grammar', href: '/grammar-grade-7/' },
-    { label: 'Student Quizzes', href: '/quizzes/' },
-    { label: 'Diagnostic', href: '/diagnostic/' }
+    { label: 'Home', href: '/preview/' },
+    { label: 'Quiz Sets', href: '/preview/oqab-games/' },
+    { label: 'Vocabulary', href: '/preview/english-vocabulary/' },
+    { label: 'MAP', href: '/preview/map-training/' },
+    { label: 'Skill Lessons', href: '/preview/skill-practice/' },
+    { label: 'Grammar', href: '/preview/grammar-grade-7/' },
+    { label: 'Student Quizzes', href: '/preview/quizzes/' },
+    { label: 'Diagnostic', href: '/preview/diagnostic/' }
   ];
   var DRAWER_EXTRA = [
-    { label: 'For parents', href: '/#parents' },
-    { label: 'About Mr. Ahmed Oqab', href: '/about/' },
-    { label: 'Suggestions', href: '/suggestions/' },
-    { label: 'Privacy notice', href: '/privacy/' }
+    { label: 'For parents', href: '/preview/#parents' },
+    { label: 'About Mr. Ahmed Oqab', href: '/preview/about/' },
+    { label: 'Suggestions', href: '/preview/suggestions/' },
+    { label: 'Privacy notice', href: '/preview/privacy/' }
   ];
   var WA = 'https://wa.me/966599840950';
   var path = location.pathname.replace(/\/index\.html$/, '/');
@@ -149,7 +149,7 @@
   var inline = document.createElement('nav');
   inline.className = 'oqhead-inline';
   inline.setAttribute('aria-label', 'Main sections');
-  ['Home|/', 'Quiz Sets|/oqab-games/', 'Vocabulary|/oqab-games/#vocab-teams', 'MAP|/map-training/', 'Grammar|/grammar-grade-7/'].forEach(function (pair) {
+  ['Home|/preview/', 'Quiz Sets|/preview/oqab-games/', 'Vocabulary|/preview/oqab-games/#vocab-teams', 'MAP|/preview/map-training/', 'Grammar|/preview/grammar-grade-7/'].forEach(function (pair) {
     var bits = pair.split('|');
     var a = document.createElement('a');
     a.href = bits[1];
@@ -388,7 +388,7 @@
   /* ---- Practice page wording: the sets page says "on this device" in its own
      code, so the shared header keeps the sentence true when a student is signed in
      without touching that page. Only runs on the Practice app. ---- */
-  if (location.pathname.indexOf('/preview/oqab-games') === 0) {
+  if (location.pathname.indexOf('/oqab-games') === 0) {
     if (!document.querySelector('script[src*="/preview/shared/account.js"]')) {
       var acc = document.createElement('script');
       acc.src = '/preview/shared/account.js';
