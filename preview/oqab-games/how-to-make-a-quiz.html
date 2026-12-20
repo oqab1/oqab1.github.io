@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to make a quiz · Oqab Practice</title>
-<meta name="description" content="How to make your own quiz for Oqab Practice: the exact text format, a ready-to-copy prompt for an AI, the rules for good questions, and the steps from pasting to playing.">
+<meta name="description" content="Create your own quiz in 3 easy steps: sign in, paste your questions with (correct) after the right answer, press Create Quiz. With an example you can copy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&display=swap" rel="stylesheet">
@@ -247,127 +247,65 @@ pre{background:#f3eee2;border-radius:.5rem;padding:.75rem;overflow:auto;font-siz
   <span class="sp"></span>
   <a class="navlink" href="/preview/" title="Mr. Ahmed Oqab home" class="navlink homelink">Home</a>
 </div>
-<div class="hero"><img class="oq-avatar hero-av" src="photo-192.webp" srcset="photo-96.webp 96w, photo-192.webp 192w" sizes="64px" width="64" height="64" alt="Mr. Ahmed Oqab" decoding="async"><h1>How to make a quiz</h1><p>Everything you need: the format, a prompt for an AI, the rules, and the steps.</p></div>
+
+<div class="hero"><img class="oq-avatar hero-av" src="photo-192.webp" srcset="photo-96.webp 96w, photo-192.webp 192w" sizes="64px" width="64" height="64" alt="Mr. Ahmed Oqab" decoding="async"><h1>Create Your Own Quiz in 3 Easy Steps</h1><p>Paste your questions, press one button, play it.</p></div>
 <div class="wrap">
+
 <div class="step">
-  <h2><span class="num">1</span>What you are making</h2>
-  <p>A quiz is a list of questions. Each question has four answers (A, B, C, D), one of them is right, and each question has one short reason. You write the quiz as plain text, paste it into the quiz maker, and play it on the site. You can then add it to Practice Sets on your device, save it to Community Quizzes, or send the link to a friend.</p>
+  <h2><span class="num">1</span>Sign in or create a free account.</h2>
+  <p>A quiz you make while signed in is saved to your account, so it opens on your phone and on the school laptop. If you are not signed in you can still make one: it stays on that device only.</p>
+  <div class="actions"><a class="btn go" href="/preview/account/">Sign in or create an account &rarr;</a></div>
 </div>
 
 <div class="step">
-  <h2><span class="num">2</span>The format: seven lines for every question</h2>
-  <p>Write the question after <b>Q:</b>, the four answers after <b>A) B) C) D)</b>, the right letter after <b>ANSWER:</b>, and the reason after <b>WHY:</b>. Put one empty line between questions.</p>
-<pre>Q: What is the past simple of "go"?
-A) goed
-B) went
-C) gone
-D) going
-ANSWER: B
-WHY: "Went" is the past simple form of "go".</pre>
-  <p class="hint">That is one question. Ten questions look like ten copies of this, with an empty line between them. Do not add numbers like 1. or 2., and do not write "Question 1:". Start every question with <b>Q:</b>.</p>
+  <h2><span class="num">2</span>Paste your questions and add (correct) next to each correct answer.</h2>
+  <p>One question, then its answers, then a blank line. Write the question with a number, the answers with A) B) C) D), and <b>(correct)</b> after the right one. A line that starts with <b>Explanation:</b> is optional and shows under the answer when the quiz is played.</p>
+<pre>1. What is the past tense of go?
+A) Goed
+B) Went (correct)
+C) Gone
+D) Going
+Explanation: Went is the past tense of go.
+
+2. Which word is an adjective?
+A) Quickly
+B) Happiness
+C) Beautiful (correct)
+D) Run</pre>
+  <p class="hint">A. and A) both work. Anything else is refused with the question number and what to change, and your questions stay in the box.</p>
+  <div class="actions"><button class="btn" id="copybtn" type="button">Copy the example</button> <span class="hint" id="copied"></span></div>
 </div>
 
 <div class="step">
-  <h2><span class="num">3</span>The rules that matter</h2>
-  <ul class="rules">
-    <li><b>Four options only.</b> A, B, C and D. Never three, never five.</li>
-    <li><b>One right answer.</b> The other three must be clearly wrong. If two answers could be right, the question is broken.</li>
-    <li><b>The right answer is never the longest option.</b> This is the biggest rule. If the right answer is the longest, students pick it without reading. Keep all four about the same length.</li>
-    <li><b>Plain sentences.</b> Short and easy to read, like the ones in your book.</li>
-    <li><b>An explanation for every question.</b> One sentence that says why the right answer is right.</li>
-    <li><b>Mix the letters.</b> Do not put the right answer on B every time.</li>
-  </ul>
+  <h2><span class="num">3</span>Click Create Quiz to save, share, or play!</h2>
+  <p>Press <b>Create Quiz</b> once. You then get the same quiz in all three modes: <b>Solo</b> for one student, <b>Team game</b> for the class board, and <b>Live</b> for a room with a code. Copy the link, share it, or show a QR code.</p>
+  <div class="actions"><a class="btn go" href="create-quiz.html">Create your quiz &rarr;</a></div>
 </div>
 
 <div class="step">
-  <h2><span class="num">4</span>Ask an AI for the questions</h2>
-  <p>You can write the questions yourself, or ask an AI (ChatGPT, Gemini, Claude, anything) to do the first draft. Copy the text below, paste it into the AI, and put your lesson notes at the end where it says <b>[paste your notes here]</b>.</p>
-<pre id="prompt">You are helping me make a school quiz.
-
-Use my notes below. Write 10 quiz questions.
-
-Rules:
-1. Every question has exactly four options: A), B), C) and D).
-2. Exactly one option is correct, and the other three are clearly wrong.
-3. The correct answer must never be the longest option. Keep all four options about the same length.
-4. Do not put the correct answer on the same letter every time. Use A, B, C and D.
-5. Use short, plain sentences that a 12-year-old can read.
-6. Add one short explanation for every question: one sentence, 15 words or fewer.
-
-Write the quiz in exactly this format, with one empty line between questions. Do not add numbers, titles, or anything else:
-
-Q: question text
-A) option
-B) option
-C) option
-D) option
-ANSWER: B
-WHY: one short explanation
-
-My notes:
-[paste your notes here]</pre>
-  <div class="actions"><button class="btn" id="copybtn" type="button">Copy the prompt</button><span class="hint" id="copied"></span></div>
+  <h2><span class="num">?</span>Something not working?</h2>
+  <p>Send a message on WhatsApp with the question you pasted and what the page said. A screenshot is even better.</p>
+  <div class="actions"><a class="btn" style="background:#25D366;text-decoration:none;display:inline-block" href="https://wa.me/966599840950?text=Hello%20Mr.%20Ahmed%2C%20I%20need%20help%20with%20Create%20your%20quiz" target="_blank" rel="noopener">Message Mr. Ahmed on WhatsApp</a></div>
+  <p class="hint">+966 59 984 0950</p>
 </div>
 
-<div class="step">
-  <h2><span class="num">5</span>Check what the AI wrote</h2>
-  <p>AI makes mistakes. Read the questions before you paste them. Look for these three things:</p>
-  <ul class="rules">
-    <li>Does every question start with <b>Q:</b> and every answer with <b>A)</b>, <b>B)</b>, <b>C)</b>, <b>D)</b>?</li>
-    <li>Is the right answer shorter than, or the same length as, the other three?</li>
-    <li>Does every question have an <b>ANSWER:</b> line and a <b>WHY:</b> line?</li>
-  </ul>
-  <p>If the format is wrong, tell the AI: <i>"Use exactly the format I gave you: Q:, A), B), C), D), ANSWER:, WHY:. No numbers."</i> Then copy it again.</p>
-</div>
-
-<div class="step">
-  <h2><span class="num">6</span>Paste it and play</h2>
-  <ol class="rules">
-    <li>Open <b>Make your own quiz</b>.</li>
-    <li>Type a title. Your name shows on your own screen while you play, not on the quiz you send.</li>
-    <li>Paste the whole quiz into the big box.</li>
-    <li>Read the list under the box. Every problem is written with its line number, like <span class="badline">Line 12: this question has no WHY: line</span>. Fix the line in the box and the message goes away.</li>
-    <li>When it says <span class="goodline">10 questions ready</span>, press <b>Play my quiz</b>.</li>
-    <li>When you finish, the quiz is saved in Practice Sets on your device, and you can copy a link for a friend.</li>
-  </ol>
-  <div class="actions"><a class="btn go" href="create-quiz.html">Open Make your own quiz &rarr;</a></div>
-</div>
-
-<div class="step">
-  <h2><span class="num">7</span>What the checker will tell you</h2>
-  <p>The checker reads every line and tells you the line number and the problem. These are the usual ones:</p>
-  <ul class="rules">
-    <li><b>This question needs four options. Missing: C).</b> You forgot an answer.</li>
-    <li><b>ANSWER: E is not A, B, C or D.</b> The answer letter must be one of the four options.</li>
-    <li><b>This question has no WHY: line.</b> Add the reason.</li>
-    <li><b>This question is the same as the one on line 4.</b> You pasted the same question twice.</li>
-    <li><b>I do not know this line.</b> The line does not start with Q:, A) B) C) D), ANSWER: or WHY:.</li>
-  </ul>
-  <p class="hint">It also warns you when the right answer is the longest option. The quiz still plays, but fix it if you can.</p>
-</div>
-
-<div class="step">
-  <h2><span class="num">8</span>Send it to a friend</h2>
-  <p>On the last screen press <b>Copy a link for a friend</b>. Send that link on WhatsApp. When your friend opens it, they get your quiz; your name is not in the link, and the page says &quot;Made by a student&quot;. The link is long because the whole quiz is inside it, so send it as one message and do not cut it.</p>
-</div>
-
-<p class="hint">Sending a quiz to Community Quizzes needs the student code and PIN that Mr. Ahmed gives you. Without them the quiz stays on your device.</p>
-<p class="more">Made a good quiz? Save it in Community Quizzes. Mr. Ahmed checks every quiz before it appears.</p>
+<p class="more">Every quiz is multiple choice with an explanation under the answer. Nothing is published to the site by making a quiz; it is yours, on your account, until you share it.</p>
 </div>
 
 <script>
 (function(){
-  var b=document.getElementById('copybtn'),p=document.getElementById('prompt'),c=document.getElementById('copied');
-  if(!b||!p)return;
+  var b=document.getElementById('copybtn'),c=document.getElementById('copied');
+  var ex=document.querySelector('.step pre');
+  if(!b||!ex)return;
   b.addEventListener('click',function(){
-    var t=p.textContent;
-    function done(){c.textContent='Copied. Now paste it into the AI.'}
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){sel()})}
-    else sel();
+    var t=ex.textContent;
+    function done(){if(c)c.textContent='Copied. Now paste it into the box on the quiz page.'}
     function sel(){
-      var r=document.createRange();r.selectNodeContents(p);var s=window.getSelection();s.removeAllRanges();s.addRange(r);
-      try{document.execCommand('copy');done()}catch(e){c.textContent='Select the text and copy it.'}
+      var r=document.createRange();r.selectNodeContents(ex);var s=window.getSelection();s.removeAllRanges();s.addRange(r);
+      try{document.execCommand('copy');done()}catch(e){if(c)c.textContent='Select the text and copy it.'}
     }
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,sel)}
+    else sel();
   });
 })();
 </script>
