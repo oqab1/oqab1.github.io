@@ -2,6 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="../assets/logo/1-icon-512.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Host a live quiz | Oqab English</title>
 <meta name="robots" content="noindex">
@@ -176,6 +177,10 @@ td.num,th.num{text-align:right}
   function makeRelay(c,onRoom){return window.OQ_LIVE_DB?rtdbRelay(c,onRoom):localRelay(c,onRoom)}
 
   /* ---- quizzes on this laptop ---- */
+  /* Quizzes to host. The laptop's own list first (that is where a quiz made on
+     this device lives), then the site's catalog, so a teacher on a fresh device
+     still has every set to host. */
+  var catalog=null, catalogAsked=false;
   function loadQuizzes(){
     var out=[];
     try{
@@ -186,13 +191,29 @@ td.num,th.num{text-align:right}
       var s=JSON.parse(localStorage.getItem('oqg.quizsaves.v1')||'[]');
       if(Array.isArray(s))s.forEach(function(r){ if(r&&r.quiz&&r.quiz.length&&r.title){ out.push({id:'save-'+r.id,title:r.title+' (student quiz)',n:r.quiz.length,qs:r.quiz.map(function(q){return {q:q.q,c:q.opts,a:q.a,p:15,w:q.why||'',n:''}})});} });
     }catch(e){}
+    if(!out.length&&catalog)out=catalog;
     return out;
+  }
+  function loadCatalog(){
+    if(catalogAsked)return Promise.resolve(catalog);
+    catalogAsked=true;
+    return fetch('/preview/assets/quizzes.json').then(function(r){return r.ok?r.json():null}).then(function(j){
+      if(j&&Array.isArray(j.quizzes)){
+        catalog=j.quizzes.map(function(q){return {id:q.id,title:q.title,n:q.count,qs:q.qs}});
+      }
+      return catalog;
+    }).catch(function(){return null});
   }
 
   /* ---- screens ---- */
   function screenPick(){
     state.phase='pick';
     var list=loadQuizzes();
+    if(!list.length&&!catalog&&!catalogAsked){
+      app.innerHTML='<div class="panel"><h1>Host a live quiz</h1><p class="small">Loading the quiz sets ...</p></div>';
+      loadCatalog().then(function(){screenPick();});
+      return;
+    }
     var h='<div class="panel"><h1>Host a live quiz</h1>'+
       '<p class="small">Pick a quiz. Students join with a code, or by scanning the code on this screen. No login for them, and nothing is kept after the game.</p>';
     if(!list.length){
