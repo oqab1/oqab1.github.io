@@ -339,6 +339,11 @@
       if (!lib.length) return { adopted: 0, skipped: 0, reason: 'no quizzes on this device' };
       try { if (!localStorage.getItem(DEVICE_BACKUP)) localStorage.setItem(DEVICE_BACKUP, JSON.stringify(lib)); } catch (e) {}
       return load().then(function () { return refresh(); }).then(function () {
+        /* The owned list is what says whether this draft is already in the
+           account. If it has not arrived yet, an empty list reads as "nothing is
+           known" and the same draft is published a second time - so wait for it. */
+        return (cache.mine && cache.mine.length) ? null : readMine();
+      }).then(function () {
         var known = {};
         (cache.mine || []).forEach(function (q) {
           if (!q) return;
