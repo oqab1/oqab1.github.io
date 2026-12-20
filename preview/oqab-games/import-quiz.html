@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Import a quiz | Oqab English</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/preview/shared/nav.css">
+<style>
+:root{--navy:#0b2545;--ink:#12233b;--cream:#fbf7ee;--red:#a63512;--green:#1f6b4f}
+*{box-sizing:border-box}
+body{margin:0;background:#f2ecdf;font-family:'Cairo',system-ui,sans-serif;color:var(--ink)}
+#app{max-width:44rem;margin:0 auto;padding:1rem .9rem 3rem}
+h1{font-family:'Bree Serif',Georgia,serif;font-size:1.6rem;margin:.2rem 0 .4rem}
+.panel{background:var(--cream);border-radius:.9rem;padding:1.1rem;box-shadow:0 4px 14px rgba(0,0,0,.08);margin-bottom:1rem}
+p{margin:.35rem 0;line-height:1.45}
+.hint{font-size:.9rem;color:#5f5646}
+textarea{width:100%;min-height:9rem;font:inherit;font-size:.9rem;padding:.6rem;border:1px solid #c9bfa9;border-radius:.5rem;background:#fff}
+button{font:inherit;font-weight:700;border:0;border-radius:.55rem;padding:.7rem 1rem;min-height:2.9rem;cursor:pointer;color:#fff;background:var(--navy);margin:.35rem .35rem 0 0}
+button.go{background:var(--green);font-size:1.05rem}
+button:disabled{opacity:.5;cursor:default}
+.card{border:2px solid #e0d7c4;border-radius:.7rem;background:#fff;padding:.8rem;margin-top:.8rem}
+.card b{display:block;font-size:1.1rem;line-height:1.25}
+.err{color:var(--red);font-weight:700}
+ul.probs{margin:.4rem 0 0;padding-inline-start:1.2rem;color:var(--red)}
+ul.probs li{margin:.15rem 0}
+</style>
+</head>
+<body>
+<div class="nav" id="nav"></div>
+<div id="app"></div>
+<script src="/preview/shared/live-contract.js"></script>
+<script src="/preview/shared/uqe.js"></script>
+<script src="/preview/shared/footer.js"></script>
+<script src="/preview/shared/nav.js"></script>
+<script>
+/* Import a quiz - isolated build.
+   A quiz file arrives from another device. It is checked with the same rules
+   the creator uses before it can be played or hosted, and it is kept apart from
+   the quizzes saved on this laptop. */
+(function () {
+  'use strict';
+  var app = document.getElementById('app');
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  var last = null;
+
+  function page() {
+    return '<div class="panel"><h1>Import a quiz</h1>' +
+      '<p>Got a quiz file from a teacher or a friend? Choose it here, or paste it. ' +
+      'It is checked first, then you can play it or host a room with it.</p>' +
+      '<p class="hint">The file carries the questions only: no names, no class.</p>' +
+      '<p><input type="file" id="file" accept=".json,application/json" data-testid="import-file"></p>' +
+      '<textarea id="text" data-testid="import-text" placeholder="Or paste the quiz file here"></textarea>' +
+      '<div><button class="go" id="check" data-testid="import-check">Check the quiz</button>' +
+      '<button id="clear" data-testid="import-clear" style="background:#efe8d8;color:#12233b">Clear</button></div>' +
+      '<div id="out" data-testid="import-out"></div></div>';
+  }
+
+  function show(html) { document.getElementById('out').innerHTML = html; }
+
+  function card(quiz) {
+    var n = quiz.questions.length;
+    var hostOk = OQE.canHost();
+    return '<div class="card" data-testid="import-card"><b data-testid="import-title">' + esc(quiz.title) + '</b>' +
+      '<p class="hint" data-testid="import-count">' + n + (n === 1 ? ' question' : ' questions') + ' \u00b7 checked and ready</p>' +
+      '<div><button class="go" data-testid="import-play">Play it here</button>' +
+      (hostOk ? '<button data-testid="import-host">Host a room</button>' : '') + '</div></div>';
+  }
+
+  function wire(quiz) {
+    var play = document.querySelector('[data-testid="import-play"]');
+    if (play) play.addEventListener('click', function () {
+      location.href = '/oqab-games/?uqe=1&quiz=' + encodeURIComponent(quiz.id);
+    });
+    var host = document.querySelector('[data-testid="import-host"]');
+    if (host) host.addEventListener('click', function () {
+      OQE.saveHostHandoff(quiz);
+      location.href = OQE.hostURL(quiz);
+    });
+  }
+
+  function check() {
+    var txt = document.getElementById('text').value;
+    if (!txt || !String(txt).trim()) { show('<p class="err" data-testid="import-error">Choose a file or paste it first.</p>'); return; }
+    var r = OQE.importSnapshot(txt);
+    if (!r.ok) {
+      last = null;
+      show('<p class="err" data-testid="import-error">This quiz needs fixing before it can be used.</p>' +
+        '<ul class="probs" data-testid="import-problems">' + r.problems.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>');
+      return;
+    }
+    last = r.quiz;
+    OQE.saveImport(r.quiz);
+    show(card(r.quiz));
+    wire(r.quiz);
+  }
+
+  function readFile(f) {
+    if (!f) return;
+    var fr = new FileReader();
+    fr.onload = function () {
+      document.getElementById('text').value = String(fr.result || '');
+      check();
+    };
+    fr.readAsText(f);
+  }
+
+  app.innerHTML = OQE.flagOn() ? page() : '<div class="panel"><h1>Import a quiz</h1><p>This page is part of the new build and is off on the public site.</p></div>';
+  if (!OQE.flagOn()) return;
+  document.getElementById('check').addEventListener('click', check);
+  document.getElementById('clear').addEventListener('click', function () {
+    document.getElementById('text').value = ''; show(''); last = null;
+  });
+  document.getElementById('file').addEventListener('change', function (e) { readFile(e.target.files && e.target.files[0]); });
+})();
+</script>
+<div data-oqfooter></div>
+<script src="/preview/shared/footer.js"></script>
+</body>
+</html>

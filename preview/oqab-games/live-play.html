@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join a live quiz | Oqab English</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/preview/shared/nav.css">
+<style>
+:root{--navy:#0b2545;--navy2:#123566;--green:#1f6b4f;--red:#a63512;--ink:#12233b;--cream:#fbf7ee}
+*{box-sizing:border-box}
+body{margin:0;background:repeating-linear-gradient(135deg,#0b2545 0 90px,#123566 90px 180px);font-family:'Cairo',system-ui,sans-serif;color:var(--ink);min-height:100vh}
+#app{max-width:34rem;margin:0 auto;padding:1rem .9rem 3rem}
+.panel{background:var(--cream);border-radius:.9rem;padding:1.1rem;box-shadow:0 8px 24px rgba(0,0,0,.25);margin-bottom:1rem}
+h1{font-family:'Bree Serif',Georgia,serif;font-size:1.6rem;margin:.2rem 0 .4rem;line-height:1.2}
+p{margin:.3rem 0;line-height:1.45}
+.small{font-size:.9rem;color:#5f5646}
+label{display:block;font-weight:700;margin:.8rem 0 .3rem}
+input{width:100%;font:inherit;font-size:1.35rem;padding:.7rem .8rem;border:2px solid #d8cdb8;border-radius:.6rem;background:#fff;letter-spacing:.14em;text-transform:uppercase;text-align:center}
+input.name{letter-spacing:0;text-transform:none;text-align:left;font-size:1.15rem}
+button{font:inherit;font-weight:700;border:0;border-radius:.6rem;padding:.9rem 1rem;min-height:3.2rem;cursor:pointer;width:100%;margin-top:.8rem;color:#fff;background:var(--navy)}
+button.go{background:var(--green);font-size:1.15rem}
+button:disabled{opacity:.5}
+.opt{display:flex;align-items:center;gap:.7rem;text-align:left;background:#fff;color:var(--ink);border:3px solid #d8cdb8;font-size:1.12rem;line-height:1.3;padding:.8rem .9rem;min-height:3.6rem;margin-top:.6rem}
+.opt i{flex:0 0 auto;width:2rem;height:2rem;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800}
+.opt.picked{border-color:var(--navy);background:#e8eefb}
+.opt.right{border-color:var(--green);background:#dff0e6}
+.opt.wrong{border-color:var(--red);background:#fbe6e0}
+.big{font-family:'Bree Serif',Georgia,serif;font-size:1.9rem;text-align:center;margin:.4rem 0}
+.ok{color:var(--green)}.no{color:var(--red)}
+.bar{height:.6rem;background:#e3dccd;border-radius:.4rem;overflow:hidden;margin:.7rem 0}
+.bar>div{height:100%;background:var(--navy);width:100%}
+.code{font-size:1.5rem;letter-spacing:.2em;font-weight:800;text-align:center}
+.err{color:var(--red);font-weight:700;margin-top:.6rem;min-height:1.2rem}
+.wait{text-align:center;padding:1.2rem 0}
+.dots{display:inline-block;animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+</style>
+</head>
+<body>
+<div class="nav" id="nav"></div>
+<div id="app"></div>
+<script src="/preview/shared/footer.js"></script>
+<script src="/preview/shared/nav.js"></script>
+<script src="/preview/shared/firebase-config.js"></script>
+<script src="/preview/shared/live-contract.js"></script>
+<script>(function(){var of=window.fetch;window.fetch=function(u,o){try{if(typeof u==='string'&&u.indexOf('http://127.0.0.1:9000')===0&&u.indexOf('ns=')<0){u+=(u.indexOf('?')>=0?'&':'?')+'ns=demo-oqab-default-rtdb';}}catch(e){}return of.call(this,u,o)}})();</script>
+<script>/* The lab addresses are kept behind ?lab=1. Without it this page talks to the real
+   quiz service, the same one the live pages used before the merge. */
+if(new URLSearchParams(location.search).get('lab')==='1'){
+  window.OQ_LIVE_DB='http://127.0.0.1:8097/emu';
+  window.OQ_LIVE_AUTH_BASE='http://127.0.0.1:8097/auth/identitytoolkit.googleapis.com';
+}
+if(!window.OQ_LIVE_DB)window.OQ_LIVE_DB='https://oqab-students-default-rtdb.europe-west1.firebasedatabase.app';
+if(!window.OQ_LIVE_AUTH_BASE)window.OQ_LIVE_AUTH_BASE='https://identitytoolkit.googleapis.com';</script>
+
+<script>
+/* Live quiz - player page.
+   The student types the room code and a name. No account, no login, nothing kept
+   on this device beyond the code and name so a refresh can rejoin the same room. */
+(function(){
+  'use strict';
+  /* ---- anonymous identity ----
+     Each page signs itself in silently so the database knows who owns what:
+     the host owns the room, each student owns their own entry. No prompt. */
+  if(!window.OQ_LIVE_DB)window.OQ_LIVE_DB='https://oqab-students-default-rtdb.europe-west1.firebasedatabase.app';
+  var oqAuth=(function(){
+    var base=window.OQ_LIVE_AUTH_BASE||'https://identitytoolkit.googleapis.com';
+    var key=window.OQ_LIVE_KEY||((window.OQ_FIREBASE_CONFIG&&window.OQ_FIREBASE_CONFIG.apiKey)||'');
+    var LS='oqlive.auth';
+    var st={token:null,uid:null,refresh:null,exp:0};
+    try{var saved=JSON.parse(localStorage.getItem(LS)||'null');if(saved&&saved.uid&&saved.refresh)st=saved}catch(e){}
+    function post(path,body){
+      return fetch(base+'/v1/'+path+'?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+        .then(function(r){return r.json().catch(function(){return {}}).then(function(j){
+          if(!r.ok||!j.idToken)throw new Error((j&&j.error&&j.error.message)||('sign-in '+r.status));
+          return j})});
+    }
+    function take(j){
+      st.token=j.idToken;st.uid=j.localId;st.refresh=j.refreshToken;
+      st.exp=Date.now()+(parseInt(j.expiresIn||'3600',10)-300)*1000;
+      try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}
+      return st;
+    }
+    /* One identity per device, kept so a student who drops out and comes back
+       is the same student, not a second entry on the board. */
+    function start(){
+      if(st.refresh&&Date.now()<st.exp)return Promise.resolve(st);
+      if(st.refresh)return post('token',{grant_type:'refresh_token',refreshToken:st.refresh}).then(take)
+        .catch(function(){return post('accounts:signUp',{returnSecureToken:true}).then(take)});
+      return post('accounts:signUp',{returnSecureToken:true}).then(take);
+    }
+    var ready=start();
+    ready.catch(function(){});
+    setInterval(function(){
+      if(!st.refresh||Date.now()<st.exp)return;
+      post('token',{grant_type:'refresh_token',refreshToken:st.refresh}).then(take).catch(function(){});
+    },60000);
+    return {ready:ready,uid:function(){return st.uid},token:function(){return st.token}};
+  })();
+
+  var params=new URLSearchParams(location.search);
+  var LS_CODE='oqlive.code', LS_NAME='oqlive.name', LS_PID='oqlive.pid';
+  var code=(params.get('code')||localStorage.getItem(LS_CODE)||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,6);
+  var name=localStorage.getItem(LS_NAME)||'';
+  var pid=null;   /* set from the silent sign-in: a student owns the entry carrying their id */
+  var room=null, relay=null, joined=false, tick=null, sentQ=-1, shownQid=null;
+
+  var app=document.getElementById('app');
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function setPath(o,p,v){var k=p.split('/').filter(Boolean),t=o;for(var i=0;i<k.length-1;i++){t[k[i]]=t[k[i]]||{};t=t[k[i]]}t[k[k.length-1]]=v}
+  function getPath(o,p){var k=p.split('/').filter(Boolean),t=o;for(var i=0;i<k.length;i++){if(!t)return null;t=t[k[i]]}return t}
+
+  /* ---- relay: real database when configured, otherwise tabs on this device ---- */
+  function localRelay(c,onRoom){
+    var key='oqlive-room-'+c;
+    var bc=('BroadcastChannel' in window)?new BroadcastChannel('oqlive-'+c):null;
+    function read(){try{return JSON.parse(localStorage.getItem(key)||'{}')}catch(e){return {}}}
+    function emit(){onRoom(read())}
+    if(bc)bc.onmessage=emit;
+    window.addEventListener('storage',function(e){if(e.key===key)emit()});
+    return {mode:'local',get:read,
+      put:function(path,value){var r=read();setPath(r,path,value);localStorage.setItem(key,JSON.stringify(r));if(bc)bc.postMessage({t:'put'});emit()},
+      remove:function(){localStorage.removeItem(key);if(bc)bc.postMessage({t:'put'});emit()}};
+  }
+  function rtdbRelay(c,onRoom){
+    var base=String(window.OQ_LIVE_DB).replace(/\/+$/,'')+'/liveQuiz/'+c;
+    function auth(){var t=oqAuth.token();return t?('?auth='+encodeURIComponent(t)):''}
+    var state={};
+    function apply(d){ if(d.path==='/'||d.path===''||d.path==null){state=d.data||{}} else {setPath(state,d.path,d.data)} onRoom(state); }
+    function stream(){
+      if(dead)return;
+      fetch(base+'.json'+auth(),{headers:{Accept:'text/event-stream'}}).then(function(res){
+        if(!res.ok){
+          if(res.status===401||res.status===403){
+            /* the room is gone or past its three hours: clear it if it is expired, then stop */
+            fetch(base+'.json'+auth(),{method:'DELETE'}).catch(function(){});
+            ended();
+            return;
+          }
+          setTimeout(stream,2000);return;
+        }
+        var rd=res.body.getReader(),dec=new TextDecoder(),buf='';
+        (function pump(){
+          rd.read().then(function(x){
+            if(x.done){setTimeout(stream,2000);return}
+            buf+=dec.decode(x.value,{stream:true});
+            var i;
+            while((i=buf.indexOf('\n\n'))>=0){
+              var frame=buf.slice(0,i);buf=buf.slice(i+2);
+              var ev='',data='';
+              frame.split('\n').forEach(function(l){
+                if(l.indexOf('event:')===0)ev=l.slice(6).trim();
+                else if(l.indexOf('data:')===0)data=l.slice(5).trim();
+              });
+              if(ev==='put'&&data){try{apply(JSON.parse(data))}catch(e){}}
+              else if(ev==='cancel'||ev==='auth_revoked'){setTimeout(stream,2000);return}
+            }
+            pump();
+          }).catch(function(){setTimeout(stream,2000)});
+        })();
+      }).catch(function(){setTimeout(stream,2000)});
+    }
+    stream();
+    return {mode:'rtdb',get:function(){return state},
+      put:function(path,value){return fetch(base+'/'+path+'.json'+auth(),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(value)})},
+      remove:function(){return fetch(base+'.json'+auth(),{method:'DELETE'})}};
+  }
+  function makeRelay(c,onRoom){ return window.OQ_LIVE_DB ? rtdbRelay(c,onRoom) : localRelay(c,onRoom); }
+
+  /* ---- screens ---- */
+  /* An invite that names a different quiz is shown, never acted on silently.
+     The room says which quiz it runs; if it does not say, nothing is claimed. */
+  function showInviteMismatch(r){
+    try{
+      if(!window.OQ_LIVE_CONTRACT)return;
+      var inv=OQ_LIVE_CONTRACT.parseInvite(location.search);
+      if(!inv.quizId)return;
+      var roomQuiz=(r&&r.meta&&r.meta.quizId)||'';
+      var res=OQ_LIVE_CONTRACT.checkInvite(inv,{quizId:roomQuiz});
+      var box=document.getElementById('invitemismatch');
+      if(res.ok){if(box)box.hidden=true;return}
+      if(!box){
+        box=document.createElement('p');
+        box.id='invitemismatch';
+        box.setAttribute('data-testid','invite-mismatch');
+        box.style.cssText='margin:.6rem 0;padding:.6rem .8rem;border-radius:.5rem;background:#fff2ee;border:1px solid #b23b2e;color:#8f2a1e;font-weight:700';
+        var host=document.getElementById('app')||document.body;
+        host.insertBefore(box,host.firstChild);
+      }
+      box.textContent='This invite is for a different quiz. The room is playing another set.';
+      box.hidden=false;
+    }catch(e){}
+  }
+  window.OQ_LIVE_INVITE_CHECK=showInviteMismatch;
+
+  function screenCode(msg){
+    app.innerHTML='<div class="panel"><h1>Join a live quiz</h1>'+
+      '<p class="small">Type the code from the board.</p>'+
+      '<label for="c">Room code</label><input id="c" maxlength="6" autocomplete="off" autocapitalize="characters" value="'+esc(code)+'">'+
+      '<div class="err" id="e">'+esc(msg||'')+'</div>'+
+      '<button class="go" id="go">Continue</button>'+
+      '<p class="small" style="margin-top:.8rem">No account needed. You type a name and play.</p></div>';
+    document.getElementById('go').onclick=function(){
+      var v=(document.getElementById('c').value||'').toUpperCase().replace(/[^A-Z]/g,'');
+      if(v.length!==6){document.getElementById('e').textContent='The code is six letters.';return}
+      code=v;localStorage.setItem(LS_CODE,code);join();
+    };
+  }
+  function screenName(msg){
+    app.innerHTML='<div class="panel"><h1>Your name</h1>'+
+      '<p class="small">Room <b>'+esc(code)+'</b>. This is the name the teacher sees.</p>'+
+      '<label for="n">Name</label><input class="name" id="n" maxlength="20" autocomplete="off" value="'+esc(name)+'">'+
+      '<div class="err" id="e">'+esc(msg||'')+'</div>'+
+      '<button class="go" id="go">Join the room</button></div>';
+    document.getElementById('go').onclick=function(){
+      var v=(document.getElementById('n').value||'').trim().slice(0,20);
+      if(v.length<2){document.getElementById('e').textContent='Type at least two letters.';return}
+      name=v;localStorage.setItem(LS_NAME,name);join();
+    };
+  }
+  function screenWait(){
+    app.innerHTML='<div class="panel wait"><div class="big">You are in</div>'+
+      '<p>'+esc(name)+'</p><p class="small">Waiting for the teacher to start. Keep this page open.</p>'+
+      '<p class="small" style="margin-top:1rem">Room <b>'+esc(code)+'</b> <span class="dots">...</span></p></div>';
+  }
+  function screenQuestion(m,q,left){
+    var h='<div class="panel"><p class="small">Question '+(m.qIndex+1)+' of '+m.total+'</p>'+
+      '<h1 style="font-size:1.3rem">'+esc(q.text)+'</h1>'+
+      '<div class="bar"><div id="pb"></div></div>';
+    q.options.forEach(function(o,i){
+      h+='<button class="opt" data-i="'+i+'"><i style="background:'+['#f5513e','#1a8fd6','#2fb36a','#f2a900'][i]+'">'+'ABCD'[i]+'</i><span>'+esc(o)+'</span></button>';
+    });
+    h+='</div>';
+    app.innerHTML=h;
+    Array.prototype.forEach.call(document.querySelectorAll('.opt'),function(b){
+      b.onclick=function(){answer(parseInt(b.getAttribute('data-i'),10));};
+    });
+    startTimer(m,left);
+  }
+  function startTimer(m,left){
+    clearInterval(tick);
+    var total=(m.limit||20)*1000;
+    tick=setInterval(function(){
+      var l=left-(Date.now()-m.qStart);
+      var pct=Math.max(0,Math.min(100,l/total*100));
+      var pb=document.getElementById('pb'); if(pb)pb.style.width=pct+'%';
+      if(l<=0)clearInterval(tick);
+    },100);
+    var pb=document.getElementById('pb'); if(pb)pb.style.width=Math.max(0,Math.min(100,left/total*100))+'%';
+  }
+  function screenAnswered(q,choice){
+    var h='<div class="panel"><p class="small">Question</p><h1 style="font-size:1.25rem">'+esc(q.text)+'</h1>';
+    q.options.forEach(function(o,i){
+      h+='<div class="opt'+(i===choice?' picked':'')+'"><i style="background:'+['#f5513e','#1a8fd6','#2fb36a','#f2a900'][i]+'">'+'ABCD'[i]+'</i><span>'+esc(o)+'</span></div>';
+    });
+    h+='<div class="big ok" style="font-size:1.2rem">Locked in</div><p class="small" style="text-align:center">Wait for the answer.</p></div>';
+    app.innerHTML=h;
+  }
+  function screenResult(m,q,mine){
+    var right=mine&&mine.c===m.correct;
+    var h='<div class="panel"><p class="small">Question '+(m.qIndex+1)+' of '+m.total+'</p>'+
+      '<div class="big '+(right?'ok':'no')+'">'+(mine?(right?'Correct':'Not this time'):'No answer')+'</div>';
+    if(right){h+='<p class="big" style="font-size:1.3rem;color:var(--green)">+'+pts(m,mine)+' points</p>';}
+    h+='<h1 style="font-size:1.2rem">'+esc(q.text)+'</h1>';
+    q.options.forEach(function(o,i){
+      var cls=i===m.correct?' right':(mine&&i===mine.c?' wrong':'');
+      h+='<div class="opt'+cls+'"><i style="background:'+['#f5513e','#1a8fd6','#2fb36a','#f2a900'][i]+'">'+'ABCD'[i]+'</i><span>'+esc(o)+'</span></div>';
+    });
+    if(m.why)h+='<p class="small" style="margin-top:.8rem"><b>Why it is right:</b> '+esc(m.why)+'</p>';
+    if(Array.isArray(m.counts)){
+      var tot=m.counts.reduce(function(a,b){return a+b},0);
+      var missing=(typeof m.playerCount==='number')?Math.max(0,m.playerCount-tot):null;
+      h+='<p class="small" style="margin-top:.4rem">The class chose: '+m.counts.map(function(n,i){return 'ABCD'[i]+' '+n}).join(' · ')+(missing!=null?' · no answer '+missing:'')+'</p>';
+    }
+    var my=myRow();
+    if(my)h+='<p class="small" style="margin-top:.8rem">You: <b>'+my.correct+'</b> correct · <b>'+my.score+'</b> points · position '+my.rank+'</p>';
+    h+='<p class="small dots">Waiting for the next question ...</p></div>';
+    app.innerHTML=h;
+  }
+  function screenEnd(){
+    var my=myRow();
+    var shown=(my&&my.name)?my.name:name;
+    app.innerHTML='<div class="panel wait"><div class="big">Finished</div>'+
+      (my?'<p class="big" style="font-size:1.6rem">'+my.rank+(my.rank===1?'st':my.rank===2?'nd':my.rank===3?'rd':'th')+' place</p>'+
+      '<p><b>'+my.correct+'</b> correct · <b>'+my.score+'</b> points</p>':'')+
+      '<p class="small">Well done, '+esc(shown)+'. Nothing is saved about this game.</p>'+
+      (shown!==name?'<p class="small">You appear as <b>'+esc(shown)+'</b> on the board because another student used that name.</p>':'')+'</div>';
+  }
+  function pts(m,mine){
+    if(!mine||mine.c!==m.correct)return 0;
+    var P=m.points||15,T=(m.limit||20)*1000;
+    var t=Math.min(Math.max(0,mine.ms||0),T);
+    return P+Math.round(0.5*P*(1-t/T));
+  }
+  function myRow(){
+    var b=getPath(room,'board');
+    if(!Array.isArray(b))return null;
+    for(var i=0;i<b.length;i++)if(b[i].pid===pid)return {correct:b[i].correct,score:b[i].score,rank:i+1,name:b[i].name};
+    return null;
+  }
+
+  /* ---- actions ---- */
+  function join(){
+    if(!code){screenCode();return}
+    if(!name){screenName();return}
+    if(!relay){relay=makeRelay(code,onRoom);}
+    var existing=getPath(room||{},'players/'+pid);
+    /* "You are in" is shown only after the room has actually taken the join. */
+    screenJoining();
+    var rec={name:name,joinedAt:existing&&existing.joinedAt||Date.now(),seen:Date.now()};
+    var pr=relay.put('players/'+pid,rec);
+    if(pr&&pr.then){
+      pr.then(function(res){
+        if(res&&res.ok===false){screenJoinFailed('The room did not accept the join. Try again.');return}
+        joined=true;render();
+      }).catch(function(){screenJoinFailed('The room could not be reached. Check the connection and try again.')});
+    }else{joined=true;render()}
+  }
+  function showAnswerFailed(){
+    var e=document.getElementById('anserr');
+    if(!e){e=document.createElement('div');e.id='anserr';e.className='err';
+      e.style.cssText='margin:.6rem 0;font-weight:700';
+      var p=document.querySelector('.panel');if(p)p.appendChild(e);}
+    e.textContent='Your answer was not saved. Tap again.';
+  }
+  function screenJoining(){
+    app.innerHTML='<div class="panel wait"><div class="big">Joining ...</div>'+
+      '<p class="small">Room <b>'+esc(code)+'</b></p></div>';
+  }
+  function screenJoinFailed(msg){
+    app.innerHTML='<div class="panel wait"><div class="big">Not in yet</div>'+
+      '<p>'+esc(msg)+'</p><button class="go" id="retry">Try again</button></div>';
+    var b=document.getElementById('retry');if(b)b.onclick=function(){join();};
+  }
+  function answer(choice){
+    if(!room||!room.meta||room.meta.phase!=='question')return;
+    var m=room.meta;
+    /* Only answer the question this page is actually showing: the question id
+       arrives in the same write as the index, so they can never disagree. */
+    if(!m.questionId||m.questionId!==shownQid)return;
+    if(getPath(room,'players/'+pid+'/answers/'+m.qIndex))return;
+    var ms=Date.now()-m.qStart;
+    if(ms>((m.limit||20)*1000))return;
+    var ids=(m.q&&m.q.optionIds)||null;
+    var oid=(ids&&ids[choice])?String(ids[choice]):'ABCD'[choice];
+    var pr=relay.put('players/'+pid+'/answers/'+m.qIndex,{optionId:oid,at:ms,answeredAt:{'.sv':'timestamp'}});
+    if(pr&&pr.then){
+      pr.then(function(res){ if(res&&res.ok===false)showAnswerFailed(); })
+        .catch(function(){ showAnswerFailed(); });
+    }
+  }
+  function onRoom(r){
+    room=r||{};
+    if(!joined){return}
+    render();
+  }
+  /* A quiet heartbeat, so the host can tell a student who is still here from
+     one who has dropped. It writes only the presence field. */
+  setInterval(function(){
+    if(joined&&relay&&pid){try{relay.put('players/'+pid+'/seen',Date.now())}catch(e){}}
+  },15000);
+  function render(){
+    clearInterval(tick);
+    var m=room&&room.meta;
+  showInviteMismatch(room);
+    if(!m||!getPath(room,'players/'+pid)){screenWait();return}
+    if(m.phase==='lobby'){screenWait();return}
+    var q=m.q;
+    if(m.phase==='question'&&q){
+      shownQid=m.questionId||null;
+      var mine=getPath(room,'players/'+pid+'/answers/'+m.qIndex);
+      if(mine){screenAnswered(q,mine.c);return}
+      var left=(m.limit||20)*1000-(Date.now()-m.qStart);
+      if(left<=0){screenWait();return}
+      screenQuestion(m,q,left);return;
+    }
+    if(m.phase==='reveal'&&q){
+      /* A reveal is only shown for the question it was written with. */
+      if(m.questionId&&shownQid&&m.questionId!==shownQid){return}
+      screenResult(m,q,getPath(room,'players/'+pid+'/answers/'+m.qIndex));return;
+    }
+    if(m.phase==='end'){screenEnd();return}
+    screenWait();
+  }
+
+  /* ---- boot ---- */
+  var dead=false;
+  function ended(){
+    dead=true;joined=false;
+    app.innerHTML='<div class="panel"><h1>Live quiz</h1><p>There is no game with that code any more. Ask your teacher for the new code.</p>'+
+      '<button class="go" id="again">Join another quiz</button></div>';
+    var b=document.getElementById('again');if(b)b.onclick=function(){try{localStorage.removeItem(LS_CODE)}catch(e){}code='';dead=false;screenCode();};
+  }
+  function boot(){
+    pid=oqAuth.uid();
+    if(code&&name){relay=makeRelay(code,onRoom);join();}
+    else if(code){screenName();}
+    else{screenCode();}
+  }
+  oqAuth.ready.then(boot).catch(function(e){
+    app.innerHTML='<div class="panel"><h1>Live quiz</h1><p class="err">This page could not sign in to the quiz service. '+esc(String((e&&e.message)||e))+'</p></div>';
+  });
+})();
+</script>
+</body>
+</html>
