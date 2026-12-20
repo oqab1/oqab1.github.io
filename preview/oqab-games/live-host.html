@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.16">
+<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.17">
 <style>
 :root{--navy:#0b2545;--navy2:#123566;--green:#1f6b4f;--red:#a63512;--ink:#12233b;--cream:#fbf7ee}
 *{box-sizing:border-box}
@@ -54,12 +54,13 @@ td.num,th.num{text-align:right}
 <body>
 <div class="nav" id="nav"></div>
 <div id="app"></div>
-<script src="qr.min.js?v=v1.16"></script>
-<script src="/preview/shared/footer.js?v=v1.16"></script>
-<script src="/preview/shared/nav.js?v=v1.16"></script>
-<script src="/preview/shared/firebase-config.js?v=v1.16"></script>
-<script src="/preview/shared/live-room.js?v=v1.16"></script>
-<script src="/preview/shared/teacher.js?v=v1.16"></script>
+<script src="qr.min.js?v=v1.17"></script>
+<script src="/preview/shared/footer.js?v=v1.17"></script>
+<script src="/preview/shared/nav.js?v=v1.17"></script>
+<script src="/preview/shared/firebase-config.js?v=v1.17"></script>
+<script src="/preview/shared/quizzes.js?v=v1.17"></script>
+<script src="/preview/shared/live-room.js?v=v1.17"></script>
+<script src="/preview/shared/teacher.js?v=v1.17"></script>
 
 <script>
 /* Live quiz - host page.
@@ -263,11 +264,16 @@ td.num,th.num{text-align:right}
      no admin flag and no anonymous session for hosting. Guests still join a
      room by code or link without an account. */
   function hostAllowed(){
-    /* The site's own registered session decides, not an admin flag and not the
-       page's silent anonymous sign-in. Guests still join without an account. */
-    var t=window.OQTeacher;
-    if(t&&t.ready){
-      return t.ready().then(function(st){return !!(st&&st.signedIn)}).catch(function(){return false});
+    /* The site's own registered session decides. It used to ask OQTeacher, which
+       is the console's separate compat app and has no session on this page - so a
+       signed-in account was told to sign in. Ask the account layer, then the quiz
+       layer's auth, and only then give up. Guests still join without an account. */
+    var A=window.OQAccount;
+    if(A&&A.state&&A.state.user&&A.state.user.uid)return Promise.resolve(true);
+    var Q=window.OQZ;
+    if(Q&&Q.user&&Q.user())return Promise.resolve(true);
+    if(Q&&Q.refreshUser){
+      return Q.refreshUser().then(function(u){return !!(u&&u.uid)}).catch(function(){return false});
     }
     return Promise.resolve(false);
   }
@@ -282,14 +288,19 @@ td.num,th.num{text-align:right}
      swap happens once, before the room is opened or resumed. */
   function useSiteSession(){
     return oqAuth.ready.then(function(){
-      var fb=window.firebase;
-      var u=(fb&&fb.auth&&fb.auth().currentUser)?fb.auth().currentUser:null;
-      if(!u)return false;
-      return u.getIdToken().then(function(t){
-        oqAuth.uid=function(){return u.uid};
-        oqAuth.token=function(){return t};
-        return true;
-      }).catch(function(){return false});
+      /* The account session lives on the MODULAR app; window.firebase is the
+         compat console and has no user here. Read the same layer the rest of the
+         site signs in through, so the room is written with the real account. */
+      var mod=(window.OQZ&&OQZ.api)?OQZ.api():Promise.resolve(null);
+      return mod.then(function(m){
+        var u=(m&&m.auth&&m.auth.currentUser)?m.auth.currentUser:null;
+        if(!u)return false;
+        return u.getIdToken().then(function(t){
+          oqAuth.uid=function(){return u.uid};
+          oqAuth.token=function(){return t};
+          return true;
+        }).catch(function(){return false});
+      });
     });
   }
   function startRoom(quiz){
