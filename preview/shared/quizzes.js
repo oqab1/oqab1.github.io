@@ -223,6 +223,21 @@
     }).catch(function () { return null; });
   }
 
+  /* A long random id for a new quiz: not derived from the title, not guessable,
+     so nobody can squat the id of a quiz that does not exist yet. */
+  function newId() {
+    var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    var out = '';
+    try {
+      var buf = new Uint8Array(32);
+      (window.crypto || window.msCrypto).getRandomValues(buf);
+      for (var i = 0; i < 32; i++) out += chars[buf[i] % chars.length];
+    } catch (e) {
+      for (var j = 0; j < 32; j++) out += chars[Math.floor(Math.random() * chars.length)];
+    }
+    return out;
+  }
+
   function quiet(p) { return p.catch(function () { return null; }); }
 
   function refresh() {
@@ -372,43 +387,72 @@
        the signed-in account, never from a field a page supplied. */
     publish: function (quiz, visibility) {
       return whoami().then(function (me) {
-      if (!me) throw fail('auth', 'Sign in first, then save the quiz to your account.');
-      var vis = visibility === 'private' ? 'private' : (visibility === 'draft' ? 'draft' : 'public');
-      var wanted = String((quiz && quiz.id) || '').replace(/[^A-Za-z0-9_-]/g, '');
-      var body = contentOnly(quiz, { approvedAt: new Date().toISOString() });
-      return load().then(function (a) {
-        var dbMod = a.dbMod, db = a.db;
-        var quizRef = wanted ? dbMod.doc(db, 'quizzes', wanted) : dbMod.doc(dbMod.collection(db, 'quizzes'));
-        var ownerRef = dbMod.doc(db, 'quizOwners', quizRef.id);
-        var privRef = dbMod.doc(db, 'quizPrivate', quizRef.id);
-        var batch = dbMod.writeBatch(db);
-        batch.set(ownerRef, { ownerUid: me.uid, visibility: vis, createdAt: new Date().toISOString() });
-        if (vis === 'public') batch.set(quizRef, body);
-        else batch.set(privRef, body);
-        return batch.commit().then(function () { return quizRef.id; });
-      });
+        if (!me) throw fail('auth', 'Sign in first, then save the quiz to your account.');
+        var vis = visibility === 'private' ? 'private' : (visibility === 'draft' ? 'draft' : 'public');
+        var wanted = String((quiz && quiz.id) || '').replace(/[^A-Za-z0-9_-]/g, '');
+        var body = contentOnly(quiz, { approvedAt: new Date().toISOString() });
+        return load().then(function (a) {
+          var dbMod = a.dbMod, db = a.db;
+          var quizRef = dbMod.doc(db, 'quizzes', wanted || newId());
+          var ownerRef = dbMod.doc(db, 'quizOwners', quizRef.id);
+          var privRef = dbMod.doc(db, 'quizPrivate', quizRef.id);
+          /* PRIVATE and DRAFT: one batch - the owner record and the body land
+             together or not at all, which is the atomicity he asked for, and the
+             rules accept it because the private body's create rule does not read
+             the owner record.
+             PUBLIC: ordered, two commits - the public body's create rule does
+             read the owner record, and a batch is judged against the state
+             before it, so the owner record has to be committed first. A public
+             body with no owner record is the half-state we refuse to create. */
+          var owner = { ownerUid: me.uid, visibility: vis, createdAt: new Date().toISOString() };
+          if (vis === 'public') {
+            return dbMod.setDoc(ownerRef, owner)
+              .then(function () { return dbMod.setDoc(quizRef, body); })
+              .then(function () { return quizRef.id; });
+          }
+          var batch = dbMod.writeBatch(db);
+          batch.set(ownerRef, owner);
+          batch.set(privRef, body);
+          return batch.commit().then(function () { return quizRef.id; });
+        });
       }).then(function (id) { return refresh().then(function () { return id; }); });
+    },
+
+    /* An owner record with no body is harmless but it shows as an empty quiz.
+       This removes those, and only those. */
+    sweepOrphans: function () {
+      if (!cache.user) return Promise.resolve(0);
+      var orphans = cache.mine.filter(function (q) { return q.unavailable || !(q.questions || q.qs || []).length; });
+      if (!orphans.length) return Promise.resolve(0);
+      return load().then(function (a) {
+        return Promise.all(orphans.map(function (q) {
+          return a.dbMod.deleteDoc(a.dbMod.doc(a.db, 'quizOwners', q.id)).catch(function () { return null; });
+        }));
+      }).then(function () { return refresh(); }).then(function () { return orphans.length; });
     },
 
     /* Editing keeps the id, so every link already shared keeps working. */
     update: function (id, quiz, visibility) {
       return whoami().then(function (me) {
-      if (!me) throw fail('auth', 'Sign in first.');
-      var cur = cache.mine.filter(function (q) { return q.id === id; })[0];
-      if (!cur) return Promise.reject(fail('missing', 'That quiz is not in your account.'));
-      var vis = visibility || cur.visibility || 'private';
-      var body = contentOnly(quiz || cur, { approvedAt: (cur.approvedAt || new Date().toISOString()) });
-      return load().then(function (a) {
-        var dbMod = a.dbMod, db = a.db;
-        var quizRef = dbMod.doc(db, 'quizzes', id);
-        var privRef = dbMod.doc(db, 'quizPrivate', id);
-        var ownerRef = dbMod.doc(db, 'quizOwners', id);
-        var batch = dbMod.writeBatch(db);
-        batch.set(ownerRef, { ownerUid: me.uid, visibility: vis, createdAt: cur.createdAt || new Date().toISOString(), updatedAt: new Date().toISOString() }, { merge: true });
-        if (vis === 'public') { batch.set(quizRef, body); batch.delete(privRef); }
-        else { batch.set(privRef, body); batch.delete(quizRef); }
-        return batch.commit();
-      });
+        if (!me) throw fail('auth', 'Sign in first.');
+        var cur = cache.mine.filter(function (q) { return q.id === id; })[0];
+        if (!cur) throw fail('missing', 'That quiz is not in your account.');
+        var vis = visibility || cur.visibility || 'private';
+        var body = contentOnly(quiz || cur, { approvedAt: (cur.approvedAt || new Date().toISOString()) });
+        return load().then(function (a) {
+          var dbMod = a.dbMod, db = a.db;
+          var quizRef = dbMod.doc(db, 'quizzes', id);
+          var privRef = dbMod.doc(db, 'quizPrivate', id);
+          var ownerRef = dbMod.doc(db, 'quizOwners', id);
+          /* One batch again: the owner record's visibility and the body's new
+             home move together, so a visibility change can never leave the body
+             in two places or in neither. */
+          var batch = dbMod.writeBatch(db);
+          batch.set(ownerRef, { ownerUid: me.uid, visibility: vis, createdAt: cur.createdAt || new Date().toISOString(), updatedAt: new Date().toISOString() }, { merge: true });
+          if (vis === 'public') { batch.set(quizRef, body); batch.delete(privRef); }
+          else { batch.set(privRef, body); batch.delete(quizRef); }
+          return batch.commit();
+        });
       }).then(refresh);
     },
 
@@ -429,9 +473,9 @@
       return load().then(function (a) {
         var dbMod = a.dbMod, db = a.db;
         var batch = dbMod.writeBatch(db);
-        batch.delete(dbMod.doc(db, 'quizOwners', id));
         batch.delete(dbMod.doc(db, 'quizzes', id));
         batch.delete(dbMod.doc(db, 'quizPrivate', id));
+        batch.delete(dbMod.doc(db, 'quizOwners', id));
         return batch.commit();
       });
       }).then(refresh);
