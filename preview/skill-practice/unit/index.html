@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit | Oqab Skill Practice</title>
+<meta name="description" content="One unit of micro-skills with mastery meters and the MAP skill it feeds.">
+<meta name="author" content="Mr. Ahmed Oqab">
+<link rel="canonical" href="/preview/skill-practice/unit/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/preview/map-training/assets/map.css">
+<link rel="stylesheet" href="/preview/skill-practice/assets/sp.css">
+<link rel="stylesheet" href="/preview/shared/nav.css">
+<!-- oq:icons - one shared brand icon set for every section -->
+<link rel="icon" href="/preview/assets/logo/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/preview/assets/logo/favicon-16.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/preview/assets/logo/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="48x48" href="/preview/assets/logo/favicon-48.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/preview/assets/logo/apple-touch-icon-180.png?v=2">
+<link rel="manifest" href="/preview/assets/logo/site.webmanifest">
+<!-- /oq:icons -->
+</head>
+<body class="map-page">
+<header class="mt-top">
+  <a class="mt-home" href="/preview/">&larr; Home</a>
+  <div class="mt-name">Skill Practice</div>
+  <div class="mt-scale"><button id="fminus" type="button" aria-label="Smaller text">A&minus;</button><button id="fplus" type="button" aria-label="Larger text">A+</button></div>
+</header>
+<nav class="mt-sub" aria-label="Skill Practice sections">
+  <a href="/preview/skill-practice/" >Start</a>
+  <a href="/preview/skill-practice/map/" aria-current="page">Skill Map</a>
+  <a href="/preview/skill-practice/progress/" >My Progress</a>
+  <a href="/preview/skill-practice/parents/" >For Parents</a>
+  <a class="what" href="/preview/map-training/">MAP Training</a>
+</nav>
+
+<main class="mt-wrap">
+  <section class="card"><div id="unitHead"></div><div id="unitSkills"></div></section>
+</main>
+
+<div class="oq-disc-wrap" style="max-width:760px;margin:0 auto;padding:0 16px 8px"><p class="disc">Original practice. Not affiliated with, sponsored, or endorsed by NWEA/HMH or IXL. All lessons and questions are original.</p></div>
+
+<script src="/preview/map-training/assets/map-engine.js"></script>
+<script src="/preview/map-training/assets/map-ui.js"></script>
+<script src="/preview/skill-practice/assets/sp-engine.js"></script>
+
+<script>
+(function(){
+  MAP.ui.init();
+  var p=SP.store();
+  var id=new URLSearchParams(location.search).get('unit')||'R1';
+  SP.load().then(function(){
+    var u=SP.unit(id)||SP.data.units[0];
+    document.getElementById('unitHead').innerHTML='<h2>'+u.id+' · '+u.name+'</h2><p class="muted small">Feeds MAP skill '+u.map_skill+'.</p>';
+    document.getElementById('unitSkills').innerHTML='<div class="skills">'+SP.data.skills.filter(function(s){return s.unit===u.id;}).map(function(s){
+      var st=p.micro&&p.micro[s.id]||{meter:0,attempts:0};
+      var lab=SP.meter.label(st.meter,st.attempts);
+      var inner='<div class="skn"><div class="skname">'+s.name+(s.starred?' <span class="star">★</span>':'')+'</div>'+
+        '<div class="skmeta">Bands '+s.bands+(s.ready?' · '+SP.nAnswers(st.attempts):'')+'</div></div>';
+      var meter='<div class="meterwrap"><div class="meterlab"><span>'+lab.en+'</span><span>'+st.meter+'/100</span></div><div class="meter"><i style="width:'+st.meter+'%"></i></div></div>';
+      return s.ready?'<a class="skrow" href="/preview/skill-practice/skill/?skill='+s.id+'">'+inner+meter+'</a>':'<div class="skrow locked">'+inner+'<span class="tag new">Coming soon</span></div>';
+    }).join('')+'</div>';
+  });
+})();
+</script>
+
+<div data-oqfooter></div>
+<script src="/preview/shared/footer.js"></script>
+<script src="/preview/shared/firebase-config.js"></script>
+<script src="/preview/shared/teacher.js"></script>
+<script src="/preview/shared/nav.js"></script>
+</body>
+</html>
