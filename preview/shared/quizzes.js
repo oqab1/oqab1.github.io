@@ -399,29 +399,21 @@
         if (!me) throw fail('auth', 'Sign in first, then save the quiz to your account.');
         var vis = visibility === 'private' ? 'private' : (visibility === 'draft' ? 'draft' : 'public');
         var wanted = String((quiz && quiz.id) || '').replace(/[^A-Za-z0-9_-]/g, '');
-        var body = contentOnly(quiz, { approvedAt: new Date().toISOString() });
+        var body = contentOnly(quiz, { approvedAt: new Date().toISOString(), contentVersion: 1 });
         return load().then(function (a) {
           var dbMod = a.dbMod, db = a.db;
           var quizRef = dbMod.doc(db, 'quizzes', wanted || newId());
           var ownerRef = dbMod.doc(db, 'quizOwners', quizRef.id);
           var privRef = dbMod.doc(db, 'quizPrivate', quizRef.id);
-          /* PRIVATE and DRAFT: one batch - the owner record and the body land
-             together or not at all, which is the atomicity he asked for, and the
-             rules accept it because the private body's create rule does not read
-             the owner record.
-             PUBLIC: ordered, two commits - the public body's create rule does
-             read the owner record, and a batch is judged against the state
-             before it, so the owner record has to be committed first. A public
-             body with no owner record is the half-state we refuse to create. */
           var owner = { ownerUid: me.uid, visibility: vis, createdAt: new Date().toISOString() };
-          if (vis === 'public') {
-            return dbMod.setDoc(ownerRef, owner)
-              .then(function () { return dbMod.setDoc(quizRef, body); })
-              .then(function () { return quizRef.id; });
-          }
+          /* ONE batch for every visibility. The rules now accept a public body
+             whose owner record is written in the same commit (getAfter), and
+             refuse an owner record whose body does not exist after that commit,
+             so an ordered two-commit path would fail at its first write. */
           var batch = dbMod.writeBatch(db);
           batch.set(ownerRef, owner);
-          batch.set(privRef, body);
+          if (vis === 'public') batch.set(quizRef, body);
+          else batch.set(privRef, body);
           return batch.commit().then(function () { return quizRef.id; });
         });
       }).then(function (id) { return refresh().then(function () { return id; }); });
@@ -445,28 +437,19 @@
         var cur = cache.mine.filter(function (q) { return q.id === id; })[0];
         if (!cur) throw fail('missing', 'That quiz is not in your account.');
         var vis = visibility || cur.visibility || 'private';
-        var body = contentOnly(quiz || cur, { approvedAt: (cur.approvedAt || new Date().toISOString()) });
+        var body = contentOnly(quiz || cur, { approvedAt: (cur.approvedAt || new Date().toISOString()), contentVersion: 1 });
         return load().then(function (a) {
           var dbMod = a.dbMod, db = a.db;
           var quizRef = dbMod.doc(db, 'quizzes', id);
           var privRef = dbMod.doc(db, 'quizPrivate', id);
           var ownerRef = dbMod.doc(db, 'quizOwners', id);
           var owner = { ownerUid: me.uid, visibility: vis, createdAt: cur.createdAt || new Date().toISOString(), updatedAt: new Date().toISOString() };
-          /* Going PUBLIC is ordered, exactly like publish(): the public body's
-             create rule reads the owner record, and a batch is judged against
-             the state before it, so the owner record has to be committed first
-             or the body is refused and the page looks like it did nothing. */
-          if (vis === 'public') {
-            return dbMod.setDoc(ownerRef, owner, { merge: true })
-              .then(function () { return dbMod.setDoc(quizRef, body); })
-              .then(function () { return dbMod.deleteDoc(privRef).catch(function () { return null; }); });
-          }
-          /* Going private or draft: one batch, so the body's new home and the
-             removal of the public copy cannot disagree. */
+          /* One batch: the owner record and the body's new home move together,
+             which is what the rules require of both, in either direction. */
           var batch = dbMod.writeBatch(db);
           batch.set(ownerRef, owner, { merge: true });
-          batch.set(privRef, body);
-          batch.delete(quizRef);
+          if (vis === 'public') { batch.set(quizRef, body); batch.delete(privRef); }
+          else { batch.set(privRef, body); batch.delete(quizRef); }
           return batch.commit();
         });
       }).then(refresh);
