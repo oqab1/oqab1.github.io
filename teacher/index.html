@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><script src="/shared/env-scope.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teacher console | Oqab English</title>
 <meta name="description" content="Teacher tools for Mr. Ahmed Oqab: registered students, accounts, and the audit log.">
 <meta name="author" content="Mr. Ahmed Oqab">
-<meta name="robots" content="noindex, nofollow">
-<link rel="canonical" href="https://oqab1.github.io/teacher/">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="/teacher/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="/shared/nav.css">
+<link rel="stylesheet" href="/shared/nav.css?v=v1.21">
 <style>
 :root{--ink:#12263f;--navy:#0b2545;--line:#d5dbe6;--muted:#5a6b82;--ok:#1c7d49;--bad:#a63512}
 *{box-sizing:border-box}
@@ -145,10 +145,11 @@ td.code{font-weight:700}
     <div class="oqteacher-row"><button type="button" class="oqteacher-go" id="pincopy">Copy</button><button type="button" class="oqteacher-cancel" id="pindone">Done</button></div>
   </div>
 </div>
-<script src="/shared/firebase-config.js"></script>
-<script src="/shared/teacher.js"></script>
-<script src="/shared/footer.js"></script>
-<script src="/shared/nav.js"></script>
+<script src="/shared/firebase-config.js?v=v1.21"></script>
+<script src="/shared/teacher.js?v=v1.21"></script>
+<script src="/shared/footer.js?v=v1.21"></script>
+<script src="/shared/nav.js?v=v1.21"></script>
+<script src="/shared/quizzes.js?v=v1.21"></script>
 <script>
 (function () {
   var $ = function (s) { return document.querySelector(s); };
@@ -168,7 +169,37 @@ td.code{font-weight:700}
     $('#who').textContent = on ? (OQTeacher.state.email || 'teacher') : '';
   }
 
+  /* The console accepts the sign-in the rest of the site uses. When the account
+     session is a teacher - the teacher claim, then an active teachers/{uid}, the
+     same two checks shared/quizzes.js uses - the console opens without asking
+     for a second password. */
+  (function accountSession() {
+    if (!window.OQZ || !OQZ.ready) return;
+    OQZ.ready.then(function () {
+      /* The cached user is empty when this module loaded before the sign-in
+         finished, which is why a signed-in admin was still shown the gate. */
+      return (OQZ.refreshUser ? OQZ.refreshUser() : Promise.resolve(null));
+    }).then(function () {
+      var u = OQZ.user();
+      if (!u || !OQZ.isTeacher()) return;
+      OQZ.api().then(function (mod) {
+        OQTeacher.attachAccount(mod, { uid: u.uid, email: u.displayName || u.code || '' });
+        accountOpened = true;
+        document.querySelectorAll('#gate form, #gate input, #gate button').forEach(function (el) { el.style.display = 'none'; });
+        /* Open it here rather than waiting for a listener that may have already
+           fired with the compat app's empty session. */
+        gate(true);
+        try { loadStudents(); loadAudit(); loadStats(); } catch (e) {}
+      }, function () {});
+    }, function () {});
+  })();
+
+  /* Once the account session has opened the console, the compat console's own
+     "nobody signed in" state must not close it again - that is what kept the
+     admin on the gate even after attachAccount ran. */
+  var accountOpened = false;
   OQTeacher.onChange(function (st) {
+    if (accountOpened || st.account) { gate(true); return; }
     gate(st.isTeacher);
     if (st.isTeacher) { loadStudents(); loadAudit(); loadStats(); }
   });
@@ -304,7 +335,7 @@ td.code{font-weight:700}
     var blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'oqab-students-' + new Date().toISOString().slice(0, 10) + '.csv';
+    a.download = 'oqab-class-' + new Date().toISOString().slice(0, 10) + '.csv';
     document.body.appendChild(a); a.click(); a.remove();
     OQTeacher.audit('export', 'users', students.length + ' students exported');
   });
@@ -496,7 +527,24 @@ td.code{font-weight:700}
     if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { $('#pincopy').textContent = 'Copied'; setTimeout(function () { $('#pincopy').textContent = 'Copy'; }, 1500); });
   });
 
-  OQTeacher.ready();
+  /* Nothing on this page may wait for ever. If the console's own sign-in state
+     never settles, say so instead of leaving a blank panel that looks like a
+     hang - that is what a tester sees as a stall with no error. */
+  var settled=false;
+  try { OQTeacher.ready(); } catch (e) {}
+  setTimeout(function(){
+    if(settled||accountOpened)return;
+    var panel=document.getElementById('panel');
+    if(panel&&!panel.hidden)return;
+    var g=document.getElementById('gate');
+    if(g&&!g.hidden){
+      var n=document.createElement('p');
+      n.className='muted';
+      n.setAttribute('data-testid','console-wait');
+      n.textContent='Still checking your account. If this stays, reload the page.';
+      g.appendChild(n);
+    }
+  },8000);
 })();
 </script>
 </body>
