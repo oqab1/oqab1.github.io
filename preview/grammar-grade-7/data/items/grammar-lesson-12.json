@@ -202,8 +202,8 @@
    ],
    "correct_index": 2,
    "option_notes": [
-    "Here has is a helping verb before caught.",
-    "Here has is a helping verb before thrown.",
+    "Here 'has' is a helping verb before caught.",
+    "Here 'has' is a helping verb before thrown.",
     "Yes: has stands alone naming what he holds.",
     "The word order is wrong here."
    ],
@@ -450,7 +450,7 @@
    ],
    "correct_index": 3,
    "option_notes": [
-    "Have is only the helping verb here.",
+    "'Have' is only the helping verb here.",
     "The museum is the object.",
     "Twice tells how often.",
     "Yes: visited names the main action."
@@ -575,9 +575,9 @@
    "correct_index": 0,
    "option_notes": [
     "Yes: had stands alone naming what he owned.",
-    "Here had is a helping verb before finished.",
-    "Here had is a helping verb before won.",
-    "Here had is a helping verb before called."
+    "Here 'had' is a helping verb before finished.",
+    "Here 'had' is a helping verb before won.",
+    "Here 'had' is a helping verb before called."
    ],
    "explanation": {
     "answer": "He had a red bicycle.",
@@ -886,13 +886,13 @@
    "option_notes": [
     "Yes: has names what the school owns.",
     "Needs is an action verb, but it does not name owning.",
-    "Is is a linking verb, not an action verb.",
+    "'Is' is a linking verb, not an action verb.",
     "Has built is a helping verb with an action verb, not owning."
    ],
    "explanation": {
     "answer": "Our school has a large library.",
     "evidence_or_rule": "Has names what the school owns, so it stands alone as an action verb.",
-    "distractor_note": "\"Our school needs a larger library.\": Needs is an action verb, but it does not name owning. \"Our school library is very large.\": Is is a linking verb, not an action verb. \"Our school has built a library.\": Has built is a helping verb with an action verb, not owning.",
+    "distractor_note": "\"Our school needs a larger library.\": Needs is an action verb, but it does not name owning. \"Our school library is very large.\": 'Is' is a linking verb, not an action verb. \"Our school has built a library.\": Has built is a helping verb with an action verb, not owning.",
     "strategy": "Check whether the verb tells what the subject has."
    },
    "cultural_checked": true,

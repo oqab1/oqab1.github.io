@@ -47,7 +47,7 @@
    ],
    "correct_index": 2,
    "option_notes": [
-    "Are is present, not past.",
+    "'Are' is present, not past.",
     "Is does not fit the plural boys.",
     "Yes: were fits the plural boys for past progressive.",
     "Have does not form a progressive."
@@ -109,7 +109,7 @@
    ],
    "correct_index": 3,
    "option_notes": [
-    "Are is present, but yesterday needs past.",
+    "'Are' is present, but yesterday needs past.",
     "Was does not fit we.",
     "Were climbed is not a progressive form.",
     "Yes: were climbing fits we for past progressive."
@@ -203,7 +203,7 @@
    "correct_index": 0,
    "option_notes": [
     "Yes: was raining is the past progressive.",
-    "It was is the subject with its helping verb.",
+    "'It was' is the subject with its helping verb.",
     "This mixes the participle with the preposition.",
     "This is a prepositional phrase."
    ],
@@ -575,7 +575,7 @@
    "correct_index": 1,
    "option_notes": [
     "Carrying is the participle and stays the same in both forms.",
-    "Yes: is is the present form of be.",
+    "Yes: 'is' is the present form of be.",
     "Books is the object.",
     "The is an article."
    ],
@@ -698,15 +698,15 @@
    ],
    "correct_index": 2,
    "option_notes": [
-    "Was is for a singular subject.",
-    "Are is present, not past.",
+    "'Was' is for a singular subject.",
+    "'Are' is present, not past.",
     "Yes: were with they, plus running.",
     "Had been running is a different, perfect form."
    ],
    "explanation": {
     "answer": "were running",
-    "evidence_or_rule": "They takes were, and the present participle of run is running, so the form is were running.",
-    "distractor_note": "\"was running\": Was is for a singular subject. \"are running\": Are is present, not past. \"had been running\": Had been running is a different, perfect form.",
+    "evidence_or_rule": "The subject 'they' takes 'were', and the present participle of run is running, so the form is 'were running'.",
+    "distractor_note": "\"was running\": 'Was' is for a singular subject. \"are running\": 'Are' is present, not past. \"had been running\": Had been running is a different, perfect form.",
     "strategy": "Match the form of be to the subject, then add the ing verb."
    },
    "cultural_checked": true,
@@ -730,14 +730,14 @@
    "correct_index": 0,
    "option_notes": [
     "Yes: are with a plural subject, plus practising.",
-    "Is is for a singular subject.",
-    "Was is past and singular.",
+    "'Is' is for a singular subject.",
+    "'Was' is past and singular.",
     "Practised is a past participle, so it cannot follow are."
    ],
    "explanation": {
     "answer": "The girls are practising their song.",
-    "evidence_or_rule": "The plural subject girls takes are, and are is followed by the present participle practising.",
-    "distractor_note": "\"The girls is practising their song for the concert.\": Is is for a singular subject. \"The girls was practising their song.\": Was is past and singular. \"The girls are practised their song.\": Practised is a past participle, so it cannot follow are.",
+    "evidence_or_rule": "The plural subject girls takes are, and 'are' is followed by the present participle practising.",
+    "distractor_note": "\"The girls is practising their song for the concert.\": 'Is' is for a singular subject. \"The girls was practising their song.\": 'Was' is past and singular. \"The girls are practised their song.\": Practised is a past participle, so it cannot follow are.",
     "strategy": "Check the form of be and the ing ending."
    },
    "cultural_checked": true,
@@ -763,11 +763,11 @@
     "Carrying is the present participle, which both tenses use.",
     "Box is the object.",
     "He is the subject.",
-    "Yes: is is the present form of be."
+    "Yes: 'is' is the present form of be."
    ],
    "explanation": {
     "answer": "is",
-    "evidence_or_rule": "Is is a present form of be, so the progressive form is present progressive.",
+    "evidence_or_rule": "'Is' is a present form of be, so the progressive form is present progressive.",
     "distractor_note": "\"carrying\": Carrying is the present participle, which both tenses use. \"box\": Box is the object. \"He\": He is the subject.",
     "strategy": "Look at the form of be to find the tense."
    },
@@ -885,14 +885,14 @@
    "correct_index": 0,
    "option_notes": [
     "Yes: are with you, plus helping.",
-    "Was is past and singular.",
-    "Is is for he, she or it.",
+    "'Was' is past and singular.",
+    "'Is' is for he, she or it.",
     "Have helped is a perfect form."
    ],
    "explanation": {
     "answer": "are helping",
     "evidence_or_rule": "You takes are, and the present participle of help is helping.",
-    "distractor_note": "\"was helping you\": Was is past and singular. \"is helping\": Is is for he, she or it. \"have helped\": Have helped is a perfect form.",
+    "distractor_note": "\"was helping you\": 'Was' is past and singular. \"is helping\": 'Is' is for he, she or it. \"have helped\": Have helped is a perfect form.",
     "strategy": "Match are to you, then add the ing verb."
    },
    "cultural_checked": true,
@@ -915,15 +915,15 @@
    ],
    "correct_index": 2,
    "option_notes": [
-    "Was is for a singular subject.",
+    "'Was' is for a singular subject.",
     "Climbed is a past participle, so it cannot follow were.",
     "Yes: were with we, plus climbing.",
-    "Are is present, but yesterday makes the sentence past."
+    "'Are' is present, but yesterday makes the sentence past."
    ],
    "explanation": {
     "answer": "We were climbing the hill at sunrise.",
-    "evidence_or_rule": "We takes were in the past, and were is followed by the present participle climbing.",
-    "distractor_note": "\"We was climbing the hill at sunrise.\": Was is for a singular subject. \"We were climbed the hill at sunrise.\": Climbed is a past participle, so it cannot follow were. \"We are climbing the hill at sunrise yesterday.\": Are is present, but yesterday makes the sentence past.",
+    "evidence_or_rule": "We takes were in the past, and 'were' is followed by the present participle climbing.",
+    "distractor_note": "\"We was climbing the hill at sunrise.\": 'Was' is for a singular subject. \"We were climbed the hill at sunrise.\": Climbed is a past participle, so it cannot follow were. \"We are climbing the hill at sunrise yesterday.\": 'Are' is present, but yesterday makes the sentence past.",
     "strategy": "Match the form of be to the subject and check the ing ending."
    },
    "cultural_checked": true,

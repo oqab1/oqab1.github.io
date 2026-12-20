@@ -420,9 +420,9 @@
    "correct_index": 1,
    "option_notes": [
     "Smells is the simple predicate in that sentence.",
-    "Yes: is is the whole simple predicate here.",
+    "Yes: 'is' is the whole simple predicate here.",
     "Tasted is the simple predicate there.",
-    "The simple predicate there is is served."
+    "The simple predicate there is 'is served'."
    ],
    "explanation": {
     "answer": "The soup is hot.",
@@ -825,11 +825,11 @@
     "Sang is the verb of that sentence.",
     "Opened is the verb of that sentence.",
     "Bought is the verb of that sentence.",
-    "Yes: very tells how tall, and is is the verb."
+    "Yes: very tells how tall, and 'is' is the verb."
    ],
    "explanation": {
     "answer": "very, in 'She is very tall.'",
-    "evidence_or_rule": "The simple predicate is always the verb. In 'She is very tall' the verb is is, so very cannot be the predicate.",
+    "evidence_or_rule": "The simple predicate is always the verb. In 'She is very tall' the verb is 'is', so very cannot be the predicate.",
     "distractor_note": "\"sang, in 'The choir sang loudly.'\": Sang is the verb of that sentence. \"opened, in 'She opened the box.'\": Opened is the verb of that sentence. \"bought, in 'We bought fresh bread.'\": Bought is the verb of that sentence.",
     "strategy": "Find the verb in each sentence, then check whether the quoted word is that verb."
    },
@@ -917,13 +917,13 @@
    "option_notes": [
     "Sang is a verb.",
     "Yes: there is no verb here, so it cannot be a predicate.",
-    "Is is a verb.",
+    "'Is' is a verb.",
     "Plays is a verb."
    ],
    "explanation": {
     "answer": "the tall boy",
     "evidence_or_rule": "A complete predicate must contain a verb. 'The tall boy' has no verb, so it is a subject, not a predicate.",
-    "distractor_note": "\"sang a song\": Sang is a verb. \"is very tall\": Is is a verb. \"plays football\": Plays is a verb.",
+    "distractor_note": "\"sang a song\": Sang is a verb. \"is very tall\": 'Is' is a verb. \"plays football\": Plays is a verb.",
     "strategy": "Look for the verb in each choice."
    },
    "cultural_checked": true,

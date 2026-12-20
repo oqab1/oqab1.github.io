@@ -730,14 +730,14 @@
    "correct_index": 0,
    "option_notes": [
     "Yes: we're is we are.",
-    "Were is a different word, with no apostrophe.",
+    "'Were' is a different word, with no apostrophe.",
     "Wear is a different word meaning to have on.",
     "This is the two words, not a contraction."
    ],
    "explanation": {
     "answer": "we're",
     "evidence_or_rule": "The apostrophe in we're stands for the missing a in we are.",
-    "distractor_note": "\"were\": Were is a different word, with no apostrophe. \"wear\": Wear is a different word meaning to have on. \"we are\": This is the two words, not a contraction.",
+    "distractor_note": "\"were\": 'Were' is a different word, with no apostrophe. \"wear\": Wear is a different word meaning to have on. \"we are\": This is the two words, not a contraction.",
     "strategy": "Check that the apostrophe replaces letters, not just decorates the word."
    },
    "cultural_checked": true,
@@ -887,12 +887,12 @@
     "Yes: books' shows ownership, so it is a possessive.",
     "She'll is she will.",
     "Won't is will not.",
-    "Isn't is is not."
+    "'Isn't' stands for 'is not'."
    ],
    "explanation": {
     "answer": "books'",
     "evidence_or_rule": "She'll, won't and isn't each join two words with an apostrophe. Books' shows ownership by several books.",
-    "distractor_note": "\"she'll go\": She'll is she will. \"won't\": Won't is will not. \"isn't\": Isn't is is not.",
+    "distractor_note": "\"she'll go\": She'll is she will. \"won't\": Won't is will not. \"isn't\": 'Isn't' stands for 'is not'.",
     "strategy": "Ask whether the apostrophe replaces letters or shows ownership."
    },
    "cultural_checked": true,

@@ -140,10 +140,10 @@
    ],
    "correct_index": 3,
    "option_notes": [
-    "Were is a form of be.",
-    "Are is a form of be.",
-    "Was is a form of be.",
-    "Yes: has is a form of have."
+    "'Were' is a form of be.",
+    "'Are' is a form of be.",
+    "'Was' is a form of be.",
+    "Yes: 'has' is a form of have."
    ],
    "explanation": {
     "answer": "has",
@@ -326,7 +326,7 @@
    ],
    "correct_index": 3,
    "option_notes": [
-    "Was is part of the verb phrase.",
+    "'Was' is part of the verb phrase.",
     "Calling is part of the verb phrase.",
     "Was calling is the whole verb phrase.",
     "Yes: players is the object, not part of the phrase."
@@ -388,7 +388,7 @@
    ],
    "correct_index": 1,
    "option_notes": [
-    "Were is the helping verb.",
+    "'Were' is the helping verb.",
     "Yes: climbing is the main verb.",
     "Mountain is part of the object.",
     "Noon tells when."
@@ -636,7 +636,7 @@
    ],
    "correct_index": 0,
    "option_notes": [
-    "Yes: were is the helping verb and singing is the main verb.",
+    "Yes: 'were' is the helping verb and singing is the main verb.",
     "This is the subject.",
     "This is the main verb with its object, without the helping verb.",
     "This is only the helping verb."
@@ -674,7 +674,7 @@
    ],
    "explanation": {
     "answer": "finished",
-    "evidence_or_rule": "Has is the helping verb and finished is the main verb that carries the action.",
+    "evidence_or_rule": "'Has' is the helping verb and finished is the main verb that carries the action.",
     "distractor_note": "\"She\": She is the subject. \"has\": Has only helps the main verb. \"her homework\": This is the object of the verb.",
     "strategy": "The main verb comes after the helping verb and names the action."
    },
@@ -730,14 +730,14 @@
    "correct_index": 0,
    "option_notes": [
     "Yes: was comes from be, not have.",
-    "Has is a form of have.",
-    "Had is a form of have.",
-    "Have is a form of have."
+    "'Has' is a form of have.",
+    "'Had' is a form of have.",
+    "'Have' is a form of have."
    ],
    "explanation": {
     "answer": "was",
-    "evidence_or_rule": "Has, had and have are all forms of have. Was is a form of be.",
-    "distractor_note": "\"has\": Has is a form of have. \"had\": Had is a form of have. \"have\": Have is a form of have.",
+    "evidence_or_rule": "Has, had and have are all forms of have. 'Was' is a form of be.",
+    "distractor_note": "\"has\": 'Has' is a form of have. \"had\": 'Had' is a form of have. \"have\": 'Have' is a form of have.",
     "strategy": "Check which verb each word comes from."
    },
    "cultural_checked": true,
@@ -798,7 +798,7 @@
    ],
    "explanation": {
     "answer": "had",
-    "evidence_or_rule": "Had comes before the main verb repaired and helps it, so had is the helping verb.",
+    "evidence_or_rule": "Had comes before the main verb repaired and helps it, so 'had' is the helping verb.",
     "distractor_note": "\"workers\": Workers is the subject. \"repaired\": Repaired is the main verb. \"road\": Road is the object.",
     "strategy": "The helping verb comes before the main verb."
    },
@@ -824,7 +824,7 @@
    "option_notes": [
     "This has one helping verb, will.",
     "This has one helping verb, has.",
-    "Yes: will and have are the two helping verbs.",
+    "Yes: will and 'have' are the two helping verbs.",
     "This has one helping verb, was."
    ],
    "explanation": {
