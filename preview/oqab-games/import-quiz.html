@@ -34,6 +34,7 @@ ul.probs li{margin:.15rem 0}
 <div class="nav" id="nav"></div>
 <div id="app"></div>
 <script src="/preview/shared/live-contract.js?v=v1.21"></script>
+<script src="/preview/shared/quiz-validate.js?v=v1.21"></script>
 <script src="/preview/shared/uqe.js?v=v1.21"></script>
 <script src="/preview/shared/footer.js?v=v1.21"></script>
 <script src="/preview/shared/nav.js?v=v1.21"></script>
@@ -95,6 +96,16 @@ ul.probs li{margin:.15rem 0}
       last = null;
       show('<p class="err" data-testid="import-error">This quiz needs fixing before it can be used.</p>' +
         '<ul class="probs" data-testid="import-problems">' + r.problems.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>');
+      return;
+    }
+    /* The same check the maker applies: an imported quiz is another door into
+       the site, and a formatting error must stop at it. */
+    var qs = (r.quiz && (r.quiz.qs || r.quiz.questions)) || [];
+    var v = (window.OQV ? OQV.check(qs) : { ok: true, errors: [] });
+    if (!v.ok) {
+      last = null;
+      show('<p class="err" data-testid="import-error">This quiz needs fixing before it can be used.</p>' +
+        '<ul class="probs" data-testid="import-problems">' + v.errors.map(function (e) { return '<li>' + esc(e.msg) + '</li>'; }).join('') + '</ul>');
       return;
     }
     last = r.quiz;
