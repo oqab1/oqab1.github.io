@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2026-12-20T05:45:06.552Z",
+  "source": "/",
+  "map": {
+    "total": 480,
+    "batches": 10,
+    "version": "5.0-all-480-tagged"
+  },
+  "grammar": {
+    "total": 1710,
+    "lesson": 1470,
+    "review": 240,
+    "lessons": 49,
+    "reviews": 8,
+    "missing": []
+  },
+  "skill": {
+    "total": 720,
+    "skills": 24,
+    "of": 48,
+    "missing": []
+  },
+  "vocab": {
+    "words": 300,
+    "rows": 300,
+    "units": 15
+  }
+}

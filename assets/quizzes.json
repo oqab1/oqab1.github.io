@@ -1,0 +1,5421 @@
+{
+ "version": 1,
+ "quizzes": [
+  {
+   "id": "oq-subject-verb-agreement-1",
+   "title": "Subject-Verb Agreement — Advanced",
+   "subject": "Grammar",
+   "grade": 7,
+   "level": "Advanced",
+   "count": 30,
+   "qs": [
+    {
+     "q": "The list of items ___ on the desk.",
+     "c": [
+      "are",
+      "is",
+      "were",
+      "being"
+     ],
+     "a": 1,
+     "w": "The subject is list, which is singular; the phrase of items does not change that."
+    },
+    {
+     "q": "Which sentence is correct?",
+     "c": [
+      "Each of the boys has a book.",
+      "Each of the boys have a book.",
+      "Each of the boys having a book.",
+      "Each of the boys are having a book."
+     ],
+     "a": 0,
+     "w": "Each is singular, so it takes has."
+    },
+    {
+     "q": "The word police takes a plural verb: \"The police are here.\"",
+     "c": [
+      "True",
+      "False"
+     ],
+     "a": 0,
+     "w": "Police is a plural noun in English, so it takes a plural verb."
+    },
+    {
+     "q": "Neither the teacher nor the students ___ ready.",
+     "c": [
+      "is",
+      "be",
+      "are",
+      "been"
+     ],
+     "a": 2,
+     "w": "With neither...nor, the verb agrees with the nearer subject, 'students', so use 'are'."
+    },
+    {
+     "q": "Which sentence is correct?",
+     "c": [
+      "Neither of the answers are right.",
+      "Neither of the answers be right.",
+      "Neither of the answers were right.",
+      "Neither of the answers is right."
+     ],
+     "a": 3,
+     "w": "Neither is singular, so it takes is."
+    },
+    {
+     "q": "The team ___ playing well today.",
+     "c": [
+      "is",
+      "are",
+      "be",
+      "being"
+     ],
+     "a": 0,
+     "w": "In American English a team acts as one unit, so the subject 'team' is singular and takes 'is'."
+    },
+    {
+     "q": "There ___ many reasons to read.",
+     "c": [
+      "is",
+      "be",
+      "are",
+      "been"
+     ],
+     "a": 2,
+     "w": "The real subject is 'reasons', which is plural, so use 'are'."
+    },
+    {
+     "q": "Which sentence is correct?",
+     "c": [
+      "The dogs barks loudly.",
+      "The dogs bark loudly.",
+      "The dog bark loudly.",
+      "The dogs is barking."
+     ],
+     "a": 1,
+     "w": "The subject 'dogs' is plural, so use 'bark'."
+    },
+    {
+     "q": "In \"The box of pencils are on the table\", the verb agrees with box.",
+     "c": [
+      "True",
+      "False"
+     ],
+     "a": 1,
+     "w": "The subject is box, which is singular, so the verb should be is, not are."
+    },
+    {
+     "q": "The news ___ surprising.",
+     "c": [
+      "are",
+      "were",
+      "be",
+      "is"
+     ],
+     "a": 3,
+     "w": "News ends in s but is singular, so it takes is."
+    },
+    {
+     "q": "Which sentence is correct?",
+     "c": [
+      "There are many cars here.",
+      "There is many cars here.",
+      "There be many cars here.",
+      "There were many cars here."
+     ],
+     "a": 0,
+     "w": "The subject 'cars' is plural, so use 'are'."
+    },
+    {
+     "q": "My brother and I ___ late.",
+     "c": [
+      "were",
+      "are",
+      "is",
+      "be"
+     ],
+     "a": 1,
+     "w": "Two subjects joined by 'and' make a plural subject, so use 'are'."
+    },
+    {
+     "q": "Everyone in the class ___ the answer.",
+     "c": [
+      "know",
+      "knowing",
+      "known",
+      "knows"
+     ],
+     "a": 3,
+     "w": "Everyone is singular, so the verb takes -s: knows."
+    },
+    {
+     "q": "\"Each\" always takes a plural verb.",
+     "c": [
+      "True",
+      "False"
+     ],
+     "a": 1,
+     "w": "Each is singular: each of the players is, not are."
+    },
+    {
+     "q": "Which sentence is correct?",
+     "c": [
+      "Everyone have finished.",
+      "Everyone having finished.",
+      "Everyone has finished.",
+      "Everyone were finished."
+     ],
+     "a": 2,
+     "w": "Everyone is singular, so it takes has."
+    },
+    {
+     "q": "The box of books ___ heavy.",
+     "c": [
+      "is",
+      "are",
+      "were",
+      "seem"
+     ],
+     "a": 0,
+     "w": "The subject 'box' is singular, so use 'is'."
+    },
+    {
+     "q": "Which sentence is correct?",
+     "c": [
+      "The news are good.",
+      "The news be good.",
+      "The news were good.",
+      "The news is good."
+     ],
+     "a": 3,
+     "w": "The subject 'news' is singular, so use 'is'."
+    },
+    {
+     "q": "One of the players ___ injured.",
+     "c": [
+      "were",
+      "was",
+      "are",
+      "be"
+     ],
+     "a": 1,
+     "w": "The subject 'one' is singular and the sentence is in the past, so use 'was'."
+    },
+    {
+     "q": "In \"There is three reasons\", the verb should be \"are\".",
+     "c": [
+      "True",
+      "False"
+     ],
+     "a": 0,
+     "w": "Reasons is plural, so the sentence needs are."
+    },
+    {
+     "q": "Which sentence is correct?",
+     "c": [
+      "My friends is here.",
+      "My friends was here.",
+      "My friends are here.",
+      "My friends being here."
+     ],
+     "a": 2,
+     "w": "The subject 'friends' is plural, so use 'are'."
+    },
+    {
+     "q": "Neither of the players ___ the answer.",
+     "c": [
+      "know",
+      "knowing",
+      "known",
+      "knows"
+     ],
+     "a": 3,
+     "w": "Neither is singular, so the verb takes -s: knows."
+    },
+    {
+     "q": "The number of cars ___ growing.",
+     "c": [
+      "is",
+      "are",
+      "be",
+      "been"
+     ],
+     "a": 0,
+     "w": "The subject 'the number' is singular, so use 'is'."
+    },
+    {
+     "q": "Which sentence is correct?",
+     "c": [
+      "The team play well.",
+      "The team plays well.",
+      "The team playing well.",
+      "The team have played well."
+     ],
+     "a": 1,
+     "w": "A team is treated as one unit, so the verb takes -s: plays."
+    },
+    {
+     "q": "In \"Either the cat or the dogs are loud\", the verb agrees with dogs.",
+     "c": [
+      "True",
+      "False"
+     ],
+     "a": 0,
+     "w": "With either...or, the verb agrees with the nearer subject, dogs."
+    },
+    {
+     "q": "A number of students ___ absent.",
+     "c": [
+      "were",
+      "is",
+      "are",
+      "be"
+     ],
+     "a": 2,
+     "w": "'A number of' means several, so the subject is plural and takes 'are'."
+    },
+    {
+     "q": "Which sentence is correct?",
+     "c": [
+      "Each student needs a book.",
+      "Each student need a book.",
+      "Each student needing a book.",
+      "Each student are needing a book."
+     ],
+     "a": 0,
+     "w": "Each student is singular, so the verb takes -s: needs."
+    },
+    {
+     "q": "The students, along with the teacher, ___ waiting.",
+     "c": [
+      "is",
+      "be",
+      "been",
+      "are"
+     ],
+     "a": 3,
+     "w": "The subject is students; the phrase along with the teacher does not change it."
+    },
+    {
+     "q": "\"Mathematics\" is singular: \"Mathematics is my favorite subject.\"",
+     "c": [
+      "True",
+      "False"
+     ],
+     "a": 0,
+     "w": "Mathematics is a singular subject, so it takes is."
+    },
+    {
+     "q": "Ten dollars ___ a lot for one meal.",
+     "c": [
+      "are",
+      "were",
+      "is",
+      "be"
+     ],
+     "a": 2,
+     "w": "An amount of money ('ten dollars') is treated as one unit, so use 'is'."
+    },
+    {
+     "q": "Which sentence is correct?",
+     "c": [
+      "The police is coming.",
+      "The police are coming.",
+      "The police be coming.",
+      "The police was coming soon."
+     ],
+     "a": 1,
+     "w": "The subject 'police' is plural, so use 'are'."
+    }
+   ]
+  },
+  {
+   "id": "oq-irregular-verbs-1",
+   "title": "Irregular Verbs — Advanced",
+   "subject": "Grammar",
+   "grade": 7,
+   "level": "Advanced",
+   "count": 30,
+   "qs": [
+    {
+     "q": "Yesterday the glass ___ when it hit the kitchen floor.",
+     "c": [
+      "breaks",
+      "broke",
+      "broken",
+      "breaked"
+     ],
+     "a": 1,
+     "w": "The simple past of break is broke; broken is the past participle."
+    },
+    {
+     "q": "Which is the simple past of begin?",
+     "c": [
+      "begins",
+      "began",
+      "begun",
+      "beginned"
+     ],
+     "a": 1,
+     "w": "Begin becomes began in the simple past; begun is the past participle."
+    },
+    {
+     "q": "Which is the past participle of speak?",
+     "c": [
+      "spoke",
+      "speaked",
+      "speaking",
+      "spoken"
+     ],
+     "a": 3,
+     "w": "The past participle of speak is spoken, used after have or had."
+    },
+    {
+     "q": "He has went to the office twice today.",
+     "c": [
+      "True",
+      "False"
+     ],
+     "a": 1,
+     "w": "After has, the past participle gone is needed: he has gone."
+    },
+    {
+     "q": "Which is the simple past of catch?",
+     "c": [
+      "caught",
+      "catched",
+      "catching",
+      "catches"
+     ],
+     "a": 0,
+     "w": "Catch becomes caught in the simple past, with no -ed."
+    },
+    {
+     "q": "The children ___ their homework before dinner.",
+     "c": [
+      "doed",
+      "does",
+      "did",
+      "done"
+     ],
+     "a": 2,
+     "w": "The simple past of do is did; done is the past participle."
+    },
+    {
+     "q": "He ___ the ball over the fence last week.",
+     "c": [
+      "throws",
+      "threw",
+      "thrown",
+      "throwed"
+     ],
+     "a": 1,
+     "w": "The simple past of throw is threw; thrown is the past participle."
+    },
+    {
+     "q": "Which is the past participle of take?",
+     "c": [
+      "taked",
+      "taking",
+      "taken",
+      "took"
+     ],
+     "a": 2,
+     "w": "The past participle of take is taken; took is the simple past."
+    },
+    {
+     "q": "By the time we arrived, the film had already begun.",
+     "c": [
+      "True",
+      "False"
+     ],
+     "a": 0,
+     "w": "Begun is the past participle, which is what had needs."
+    },
+    {
+     "q": "Which is the simple past of bring?",
+     "c": [
+      "brought",
+      "brang",
+      "bringing",
+      "brings"
+     ],
+     "a": 0,
+     "w": "Bring becomes brought in the simple past, with no -ed."
+    },
+    {
+     "q": "We ___ the quieter road after the map showed traffic ahead.",
+     "c": [
+      "choosed",
+      "chooses",
+      "chose",
+      "chosen"
+     ],
+     "a": 2,
+     "w": "The simple past of choose is chose; chosen is the past participle."
+    },
+    {
+     "q": "Which is the simple past of teach?",
+     "c": [
+      "teached",
+      "teaching",
+      "teaches",
+      "taught"
+     ],
+     "a": 3,
+     "w": "Teach becomes taught in the simple past, with no -ed."
+    },
+    {
+     "q": "Which is the past participle of see?",
+     "c": [
+      "saw",
+      "seed",
+      "seeing",
+      "seen"
+     ],
+     "a": 3,
+     "w": "The past participle of see is seen; saw is the simple past."
+    },
+    {
+     "q": "He had drunk the whole bottle before the match started.",
+     "c": [
+      "True",
+      "False"
+     ],
+     "a": 0,
+     "w": "Drunk is the past participle, which is what had needs."
+    },
+    {
+     "q": "Which is the simple past of drink?",
+     "c": [
+      "drunk",
+      "drinked",
+      "drinks",
+      "drank"
+     ],
+     "a": 3,
+     "w": "Drink becomes drank in the simple past; drunk is the past participle."
+    },
+    {
+     "q": "The bird ___ south before the cold weather arrived.",
+     "c": [
+      "flown",
+      "flied",
+      "flies",
+      "flew"
+     ],
+     "a": 3,
+     "w": "The simple past of fly is flew; flown is the past participle."
+    },
+    {
+     "q": "He ___ his keys somewhere in the kitchen.",
+     "c": [
+      "losing",
+      "loses",
+      "lost",
+      "losed"
+     ],
+     "a": 2,
+     "w": "The simple past of lose is lost, and the participle is lost too."
+    },
+    {
+     "q": "Which is the past participle of go?",
+     "c": [
+      "went",
+      "goed",
+      "going",
+      "gone"
+     ],
+     "a": 3,
+     "w": "The past participle of go is gone; went is the simple past."
+    },
+    {
+     "q": "The children had ate before the guests arrived.",
+     "c": [
+      "True",
+      "False"
+     ],
+     "a": 1,
+     "w": "After had, the past participle eaten is needed: had eaten."
+    },
+    {
+     "q": "Which is the past participle of eat?",
+     "c": [
+      "eaten",
+      "ate",
+      "eated",
+      "eating"
+     ],
+     "a": 0,
+     "w": "The past participle of eat is eaten; ate is the simple past."
+    },
+    {
+     "q": "They ___ their bikes to the park yesterday.",
+     "c": [
+      "rides",
+      "rode",
+      "ridden",
+      "rided"
+     ],
+     "a": 1,
+     "w": "The simple past of ride is rode; ridden is the past participle."
+    },
+    {
+     "q": "The teacher ___ us a story about the sea.",
+     "c": [
+      "told",
+      "telled",
+      "telling",
+      "tells"
+     ],
+     "a": 0,
+     "w": "The simple past of tell is told, and the participle is told too."
+    },
+    {
+     "q": "Which is the simple past of swim?",
+     "c": [
+      "swam",
+      "swum",
+      "swimmed",
+      "swims"
+     ],
+     "a": 0,
+     "w": "Swim becomes swam in the simple past; swum is the past participle."
+    },
+    {
+     "q": "I have wrote three letters this morning.",
+     "c": [
+      "True",
+      "False"
+     ],
+     "a": 1,
+     "w": "After have, the past participle written is needed: have written."
+    },
+    {
+     "q": "Which is the simple past of write?",
+     "c": [
+      "writed",
+      "writes",
+      "wrote",
+      "written"
+     ],
+     "a": 2,
+     "w": "Write becomes wrote in the simple past; written is the past participle."
+    },
+    {
+     "q": "I ___ the movie twice last month.",
+     "c": [
+      "sees",
+      "saw",
+      "seen",
+      "seed"
+     ],
+     "a": 1,
+     "w": "The simple past of see is saw; seen is the past participle."
+    },
+    {
+     "q": "Which is the past participle of give?",
+     "c": [
+      "given",
+      "gave",
+      "gived",
+      "giving"
+     ],
+     "a": 0,
+     "w": "The past participle of give is given; gave is the simple past."
+    },
+    {
+     "q": "They had spoke to the manager before the meeting ended.",
+     "c": [
+      "True",
+      "False"
+     ],
+     "a": 1,
+     "w": "After had, the past participle spoken is needed: had spoken."
+    },
+    {
+     "q": "Which is the past participle of know?",
+     "c": [
+      "knowing",
+      "known",
+      "knew",
+      "knowed"
+     ],
+     "a": 1,
+     "w": "The past participle of know is known; knew is the simple past."
+    },
+    {
+     "q": "The phone ___ three times while we were out.",
+     "c": [
+      "ringed",
+      "rings",
+      "rang",
+      "rung"
+     ],
+     "a": 2,
+     "w": "The simple past of ring is rang; rung is the past participle."
+    }
+   ]
+  },
+  {
+   "id": "5153893",
+   "title": "G7 Comparatives & Superlatives - ADVANCED 1",
+   "subject": "Grammar",
+   "grade": 7,
+   "level": "Advanced",
+   "count": 30,
+   "qs": [
+    {
+     "q": "Choose the correct comparative: This puzzle is ___ than the last one.",
+     "c": [
+      "trickyer",
+      "trickier",
+      "trickiest",
+      "most tricky"
+     ],
+     "a": 1,
+     "w": "Tricky ends in a consonant plus y, so the y changes to i and you add -er: trickier."
+    },
+    {
+     "q": "Choose the correct superlative: That was the ___ movie I have ever seen.",
+     "c": [
+      "funniest",
+      "most funny",
+      "funnier",
+      "funnyest"
+     ],
+     "a": 0,
+     "w": "Funny ends in a consonant plus y, so the y becomes i and you add -est: funniest."
+    },
+    {
+     "q": "Which sentence has NO error?",
+     "c": [
+      "He is most talented than his brother.",
+      "He is more talented as his brother.",
+      "He is the talentedest singer of the two of them.",
+      "He is the more talented of the two singers."
+     ],
+     "a": 3,
+     "w": "With two things, more talented is right, and the sentence puts the two singers together correctly."
+    },
+    {
+     "q": "Which sentence contains a double comparative error?",
+     "c": [
+      "My bag is the heaviest in the class.",
+      "My bag is heavier than yours.",
+      "My bag is more heavier than yours.",
+      "My bag is less heavy than yours."
+     ],
+     "a": 2,
+     "w": "More heavier is wrong because more and -er are both comparatives, and one is enough."
+    },
+    {
+     "q": "Of all the students in 7D, Omar runs ___.",
+     "c": [
+      "more fast",
+      "the fastest",
+      "the faster",
+      "the most fast"
+     ],
+     "a": 1,
+     "w": "Of all the students is a superlative situation, and fast takes -est: the fastest."
+    },
+    {
+     "q": "This winter is much ___ than last winter. (bad)",
+     "c": [
+      "worse",
+      "badder",
+      "more bad",
+      "worst"
+     ],
+     "a": 0,
+     "w": "Bad has an irregular comparative: worse."
+    },
+    {
+     "q": "The shop was ___ than I thought, so we took a taxi. (far)",
+     "c": [
+      "the farther",
+      "more far",
+      "farthest",
+      "farther"
+     ],
+     "a": 3,
+     "w": "Far has the comparative farther, and than calls for the comparative form."
+    },
+    {
+     "q": "Which is the correct comparative spelling of big?",
+     "c": [
+      "biger",
+      "more big",
+      "bigger",
+      "biggier"
+     ],
+     "a": 2,
+     "w": "Big ends with one vowel and one consonant, so the consonant doubles before -er: bigger."
+    },
+    {
+     "q": "Which adjective CANNOT take -er / -est?",
+     "c": [
+      "clever",
+      "famous",
+      "narrow",
+      "quiet"
+     ],
+     "a": 1,
+     "w": "Famous has two syllables and does not end in y, so it takes more and most, never -er or -est."
+    },
+    {
+     "q": "What is the superlative form of good?",
+     "c": [
+      "best",
+      "better",
+      "most good",
+      "goodest"
+     ],
+     "a": 0,
+     "w": "Good has an irregular superlative: best."
+    },
+    {
+     "q": "Which sentence uses less correctly?",
+     "c": [
+      "This test was lesser difficult of all three.",
+      "This test was difficulter less than the last.",
+      "This test was least difficult than the last.",
+      "This test was less difficult than the last."
+     ],
+     "a": 3,
+     "w": "Less difficult is the correct way to compare downwards with a long adjective."
+    },
+    {
+     "q": "Which compares THREE or more things correctly?",
+     "c": [
+      "Of the three, the cake was more sweeter.",
+      "The cake was sweetest than the rest.",
+      "Of the three, the cake was the sweetest.",
+      "Of the three desserts, the cake was more sweet."
+     ],
+     "a": 2,
+     "w": "Of the three needs the superlative, and sweet takes -est: the sweetest."
+    },
+    {
+     "q": "The more you practice, the ___ you become. (confident)",
+     "c": [
+      "confidenter",
+      "more confident",
+      "most confident",
+      "confidentest"
+     ],
+     "a": 1,
+     "w": "The more ... the more is the fixed pattern, and confident is long, so it takes more."
+    },
+    {
+     "q": "Mount Everest is ___ mountain in the world.",
+     "c": [
+      "the highest",
+      "higher",
+      "highest than any",
+      "more high"
+     ],
+     "a": 0,
+     "w": "A mountain compared with all mountains needs the superlative: the highest."
+    },
+    {
+     "q": "Which words are the superlative in: The chess club is the most popular club at school.?",
+     "c": [
+      "club at school",
+      "The chess club",
+      "the popular club",
+      "the most popular"
+     ],
+     "a": 3,
+     "w": "The most popular is the superlative phrase that ranks the club against all others."
+    },
+    {
+     "q": "What is the comparative form of lazy?",
+     "c": [
+      "lazyer",
+      "laziest",
+      "lazier",
+      "more lazy"
+     ],
+     "a": 2,
+     "w": "Lazy ends in a consonant plus y, so the y becomes i and you add -er: lazier."
+    },
+    {
+     "q": "Which sentence is correct?",
+     "c": [
+      "His essay was as better as mine.",
+      "His essay was as good as mine.",
+      "His essay was more good as mine.",
+      "His essay was as best as mine."
+     ],
+     "a": 1,
+     "w": "As good as is the correct pattern for equal comparison."
+    },
+    {
+     "q": "Which sentence is correct?",
+     "c": [
+      "This is the least expensive phone here.",
+      "This is the leastest expensive phone here.",
+      "This is the most less expensive phone here.",
+      "This is the lesser expensive phone here."
+     ],
+     "a": 0,
+     "w": "The least expensive is the correct superlative for the lowest price."
+    },
+    {
+     "q": "Which row correctly shows positive, comparative, superlative?",
+     "c": [
+      "far, more far, most far",
+      "many, manyer, manyest",
+      "good, gooder, goodest",
+      "little, less, least"
+     ],
+     "a": 3,
+     "w": "Little, less, least is the correct irregular set."
+    },
+    {
+     "q": "Which comparison is logical?",
+     "c": [
+      "Riyadh's weather is more hotter than London's.",
+      "Riyadh's weather is hotter than London.",
+      "Riyadh's weather is hotter than London's.",
+      "Riyadh's weather is the hotter than London."
+     ],
+     "a": 2,
+     "w": "Weather is compared with weather, so London's is needed, and hotter is already the comparative."
+    },
+    {
+     "q": "Which sentence is correct?",
+     "c": [
+      "This is the easiest test we have done so far.",
+      "This is the most easiest test that we have ever done.",
+      "This is the easyest test we have done.",
+      "This is the most easy test we have did."
+     ],
+     "a": 0,
+     "w": "Easy ends in y, so it becomes easiest, and the rest of the sentence is correct."
+    },
+    {
+     "q": "Complete the sentence: The ___ you revise, the ___ your marks will be.",
+     "c": [
+      "carefullier, more high",
+      "more carefully, higher",
+      "most carefully, highest",
+      "careful, high"
+     ],
+     "a": 1,
+     "w": "The more ... the more pattern needs comparatives: more carefully and higher."
+    },
+    {
+     "q": "Which sentence uses the comparative correctly?",
+     "c": [
+      "My phone is more cheaper than yours.",
+      "My phone is the cheaper than yours.",
+      "My phone is cheaper than yours.",
+      "My phone is cheapest than yours."
+     ],
+     "a": 2,
+     "w": "Cheap is short, so it takes -er: cheaper than."
+    },
+    {
+     "q": "Which sentence is NOT correct?",
+     "c": [
+      "He is the tallest boy in the class.",
+      "He is taller than any other boy in the class.",
+      "He is the tallest of the three boys.",
+      "He is more tall than every boy in the class."
+     ],
+     "a": 3,
+     "w": "More tall is wrong because tall is short and takes -er: taller."
+    },
+    {
+     "q": "Choose the correct form: This is the ___ film I have ever watched. (bad)",
+     "c": [
+      "worst",
+      "worse",
+      "baddest",
+      "most bad"
+     ],
+     "a": 0,
+     "w": "Bad has an irregular superlative: worst."
+    },
+    {
+     "q": "Which row shows the correct forms in order: positive, comparative, superlative?",
+     "c": [
+      "good — gooder — goodest",
+      "good — better — best",
+      "bad — worse — worstest",
+      "far — farer — farrest"
+     ],
+     "a": 1,
+     "w": "Good, better, best is the correct irregular set."
+    },
+    {
+     "q": "Which sentence compares exactly two things?",
+     "c": [
+      "He is the fastest runner of all.",
+      "He is the most fast runner here.",
+      "He is faster than his brother.",
+      "He runs fastest in the school."
+     ],
+     "a": 2,
+     "w": "Than compares exactly two things, so faster than his brother is right."
+    },
+    {
+     "q": "Choose the correct sentence.",
+     "c": [
+      "The weather today is more bad than yesterday.",
+      "The weather today is badder than yesterday.",
+      "The weather today is worst than yesterday.",
+      "The weather today is worse than yesterday."
+     ],
+     "a": 3,
+     "w": "Bad has the irregular comparative worse, which is what than needs."
+    },
+    {
+     "q": "Which sentence is correct?",
+     "c": [
+      "He speaks clearlier than his brother.",
+      "He speaks more clearly than his brother.",
+      "He speaks most clearly than his brother.",
+      "He speaks more clear than his brother."
+     ],
+     "a": 1,
+     "w": "Clearly is an adverb, so it takes more: more clearly than."
+    },
+    {
+     "q": "Which question is correct?",
+     "c": [
+      "Which is the most tall building in Riyadh?",
+      "Which is the taller building of all Riyadh?",
+      "Which is the tallest building in Riyadh?",
+      "Which is the most tallest building in Riyadh?"
+     ],
+     "a": 2,
+     "w": "One building against all Riyadh needs the superlative: the tallest."
+    }
+   ]
+  },
+  {
+   "id": "5153920",
+   "title": "G7 Comparatives & Superlatives - ADVANCED 2",
+   "subject": "Grammar",
+   "grade": 7,
+   "level": "Advanced",
+   "count": 30,
+   "qs": [
+    {
+     "q": "Which is the correct comparative of famous?",
+     "c": [
+      "famousest",
+      "more famous",
+      "famouser",
+      "most famous"
+     ],
+     "a": 1,
+     "w": "Famous has two syllables and does not end in y, so it takes more: more famous."
+    },
+    {
+     "q": "What is the superlative of thin?",
+     "c": [
+      "thinnest",
+      "most thin",
+      "thinest",
+      "thinner"
+     ],
+     "a": 0,
+     "w": "Thin ends with one vowel and one consonant, so the n doubles and -est is added: thinnest."
+    },
+    {
+     "q": "He is ___ student in the whole grade. (responsible)",
+     "c": [
+      "the responsiblest",
+      "most responsible than",
+      "the more responsible",
+      "the most responsible"
+     ],
+     "a": 3,
+     "w": "One student against the whole grade needs the superlative, and responsible is long: the most responsible."
+    },
+    {
+     "q": "Which sentence is correct?",
+     "c": [
+      "Sami is the younger of his four cousins.",
+      "Sami is the most youngest of his four cousins.",
+      "Sami is the youngest of his four cousins.",
+      "Sami is youngest than his four cousins."
+     ],
+     "a": 2,
+     "w": "Four cousins means the superlative, and young is short: the youngest."
+    },
+    {
+     "q": "What is the comparative of busy?",
+     "c": [
+      "busiest",
+      "busier",
+      "busyer",
+      "more busy"
+     ],
+     "a": 1,
+     "w": "Busy ends in a consonant plus y, so the y becomes i and -er is added: busier."
+    },
+    {
+     "q": "Which adjective has an IRREGULAR comparative form?",
+     "c": [
+      "bad",
+      "cold",
+      "clean",
+      "wide"
+     ],
+     "a": 0,
+     "w": "Bad has the irregular forms worse and worst, so it is the irregular one here."
+    },
+    {
+     "q": "Of the two brothers, Hamza is the ___. (tall)",
+     "c": [
+      "the tallest than his brother",
+      "most tall",
+      "more tall",
+      "taller"
+     ],
+     "a": 3,
+     "w": "Two brothers means the comparative, and tall is short: taller."
+    },
+    {
+     "q": "This is the ___ day of my life! (happy)",
+     "c": [
+      "happyest",
+      "more happy",
+      "happiest",
+      "happier"
+     ],
+     "a": 2,
+     "w": "One day against all days needs the superlative, and happy becomes happiest."
+    },
+    {
+     "q": "Which sentence has a MISTAKE?",
+     "c": [
+      "Of the two boys, Ali is the taller.",
+      "Ali is the more tall of the three boys.",
+      "Ali is taller than Sami.",
+      "Ali is taller than both of his brothers."
+     ],
+     "a": 1,
+     "w": "This sentence has the mistake: tall is short so it takes -er, and three boys need the superlative tallest."
+    },
+    {
+     "q": "The new library is ___ the old one.",
+     "c": [
+      "larger than",
+      "as larger than",
+      "the largest than",
+      "more large that"
+     ],
+     "a": 0,
+     "w": "A comparison with than needs the comparative: larger than."
+    },
+    {
+     "q": "Which sentence is correct?",
+     "c": [
+      "He is the lesser experienced player on the team.",
+      "He is the leastest experienced player.",
+      "He is the most less experienced player.",
+      "He is the least experienced player on the team."
+     ],
+     "a": 3,
+     "w": "Least experienced is the correct superlative for the lowest level of experience."
+    },
+    {
+     "q": "What is the superlative of many or much?",
+     "c": [
+      "more",
+      "muchest",
+      "most",
+      "mostest"
+     ],
+     "a": 2,
+     "w": "Many and much have the irregular forms more and most, so the superlative is most."
+    },
+    {
+     "q": "Which sentence is correct?",
+     "c": [
+      "The final exam was hardest than I expected.",
+      "The final exam was harder than I expected.",
+      "The final exam was more harder than I expected.",
+      "The final exam was more hard than I expected."
+     ],
+     "a": 1,
+     "w": "Hard is short, so it takes -er: harder than."
+    },
+    {
+     "q": "Which comparative is spelled correctly?",
+     "c": [
+      "nicer",
+      "more nicer",
+      "nicier",
+      "niceer"
+     ],
+     "a": 0,
+     "w": "Nice ends in e, so only -r is added: nicer."
+    },
+    {
+     "q": "Which sentence correctly uses as...as?",
+     "c": [
+      "This quiz is not as hard than the last one.",
+      "This quiz is not so hardest as the last one.",
+      "This quiz is not as harder as the last one.",
+      "This quiz is not as hard as the last one."
+     ],
+     "a": 3,
+     "w": "As hard as is the correct pattern for equal comparison."
+    },
+    {
+     "q": "Of all the planets, Jupiter is ___.",
+     "c": [
+      "larger",
+      "more large",
+      "the largest",
+      "the larger than"
+     ],
+     "a": 2,
+     "w": "Of all the planets needs the superlative, and large ends in e: the largest."
+    },
+    {
+     "q": "Which sentence uses a superlative correctly?",
+     "c": [
+      "He is more careful than his brother.",
+      "He is the most careful driver in the family.",
+      "He is carefuller than his brother.",
+      "He is the most carefullest driver in the whole family."
+     ],
+     "a": 1,
+     "w": "Careful is long, so it takes most: the most careful driver."
+    },
+    {
+     "q": "Which uses more/most correctly?",
+     "c": [
+      "This book is more interesting than that one.",
+      "This book is interesting more than that one.",
+      "This book is interestinger than that one.",
+      "This book is most interesting than that one."
+     ],
+     "a": 0,
+     "w": "Interesting is long, so it takes more: more interesting than."
+    },
+    {
+     "q": "Which is NOT a correct comparative form?",
+     "c": [
+      "better",
+      "worse",
+      "farther",
+      "gooder"
+     ],
+     "a": 3,
+     "w": "Good has the irregular forms better and best, so gooder does not exist."
+    },
+    {
+     "q": "Which sentence uses than correctly?",
+     "c": [
+      "Football is more popular then basketball here.",
+      "Football is popular more than then basketball.",
+      "Football is more popular than basketball here.",
+      "Football is the more popular then basketball."
+     ],
+     "a": 2,
+     "w": "Than is the comparison word, and more popular is the correct comparative."
+    },
+    {
+     "q": "Which sentence uses less correctly?",
+     "c": [
+      "This film is less interesting than the book.",
+      "This film is less interesting that the book.",
+      "This film is lesser interesting than the book.",
+      "This film is least interesting than the book."
+     ],
+     "a": 0,
+     "w": "Less interesting than is the correct way to compare downwards."
+    },
+    {
+     "q": "What is the comparative form of hot?",
+     "c": [
+      "hoter",
+      "hotter",
+      "more hot",
+      "hottest"
+     ],
+     "a": 1,
+     "w": "Hot ends with one vowel and one consonant, so the t doubles before -er: hotter."
+    },
+    {
+     "q": "Which sentence has an error?",
+     "c": [
+      "My brother is taller than me.",
+      "My brother is the tallest in the family.",
+      "My brother is more tall than me.",
+      "My brother is as tall as my father."
+     ],
+     "a": 2,
+     "w": "More tall is wrong because tall is short and takes -er: taller than me."
+    },
+    {
+     "q": "Choose the correct sentence.",
+     "c": [
+      "This is the most interesting book of the two.",
+      "This is the interestinger book of the two.",
+      "This is the most interestinger book of the two.",
+      "This is the more interesting book of the two."
+     ],
+     "a": 3,
+     "w": "Of the two needs the comparative, and interesting is long: the more interesting."
+    },
+    {
+     "q": "Which sentence is correct?",
+     "c": [
+      "He has the least money of the three brothers.",
+      "He has the less money of all three brothers.",
+      "He has the leastest money of the three brothers.",
+      "He has the lesser money of the three brothers."
+     ],
+     "a": 0,
+     "w": "Three brothers means the superlative, so least money is right."
+    },
+    {
+     "q": "Complete the sentence: This bag is ___ than that one. (heavy)",
+     "c": [
+      "more heavy",
+      "heavier",
+      "heavyer",
+      "heaviest"
+     ],
+     "a": 1,
+     "w": "Heavy ends in a consonant plus y, so the y becomes i and -er is added: heavier."
+    },
+    {
+     "q": "Which sentence uses the superlative correctly?",
+     "c": [
+      "Of all the players, he is the more skilled.",
+      "Of all the players, he is most skilled than the rest.",
+      "Of all the players, he is the most skilled.",
+      "Of all the players, he is skilledest."
+     ],
+     "a": 2,
+     "w": "Of all the players needs the superlative, and skilled is long: the most skilled."
+    },
+    {
+     "q": "Complete the sentence: My new phone is much ___ than the old one. (good)",
+     "c": [
+      "gooder",
+      "more good",
+      "best",
+      "better"
+     ],
+     "a": 3,
+     "w": "Good has the irregular comparative better, which is what than needs."
+    },
+    {
+     "q": "Which sentence is correct?",
+     "c": [
+      "The exam was not as difficult than I expected.",
+      "The exam was not as difficult as I expected.",
+      "The exam was not so difficult than I expected.",
+      "The exam was not as difficulter as I expected."
+     ],
+     "a": 1,
+     "w": "Not as difficult as is the correct negative equal comparison."
+    },
+    {
+     "q": "Which sentence is correct?",
+     "c": [
+      "He is the more intelligent of the three students.",
+      "He is the intelligenter of the three students.",
+      "He is the most intelligent of the three students.",
+      "He is the most intelligentest of the three students."
+     ],
+     "a": 2,
+     "w": "Three students means the superlative, and intelligent is long: the most intelligent."
+    }
+   ]
+  },
+  {
+   "id": "5153935",
+   "title": "G7 Reality TV and Society - ADVANCED 1",
+   "subject": "Reading",
+   "grade": 7,
+   "level": "Advanced",
+   "count": 30,
+   "qs": [
+    {
+     "q": "What type of text is Reality TV and Society?",
+     "c": [
+      "A fictional short story for teens",
+      "A biography of a famous TV star",
+      "Two opposing argumentative articles",
+      "A news report with no opinion in it"
+     ],
+     "a": 2,
+     "w": "The title sits over two articles that argue opposite sides, so the text is two opposing argumentative articles."
+    },
+    {
+     "q": "What is the first writer's main claim?",
+     "c": [
+      "Reality TV shows real life exactly as it is",
+      "Reality TV has a negative influence on teens",
+      "Reality TV is good because it is cheap to make",
+      "Reality TV should be banned by law everywhere"
+     ],
+     "a": 1,
+     "w": "The first writer keeps saying the shows are mind-numbing garbage and harm teens, so his claim is that they have a negative influence on teens."
+    },
+    {
+     "q": "According to Michael Slezak, why do networks love reality shows?",
+     "c": [
+      "They are less expensive to produce",
+      "They need big, expensive stars",
+      "They win many awards every year",
+      "They teach viewers useful new skills"
+     ],
+     "a": 0,
+     "w": "Slezak says the shows are cheap to make, so networks love them because they are less expensive to produce."
+    },
+    {
+     "q": "The writer says there is very little real in reality TV. What does this suggest?",
+     "c": [
+      "The shows are honest documentaries",
+      "Viewers really dislike these shows",
+      "The shows teach viewers new things",
+      "The shows are staged, not real"
+     ],
+     "a": 3,
+     "w": "If there is very little real in reality TV, the shows must be staged, not real."
+    },
+    {
+     "q": "In 2011 a reality TV star was paid more to speak at Rutgers University than which person?",
+     "c": [
+      "Malala Yousafzai",
+      "Gwendolyn Brooks",
+      "Toni Morrison",
+      "Simone Biles"
+     ],
+     "a": 2,
+     "w": "The text compares the reality TV star's fee with Toni Morrison, the writer."
+    },
+    {
+     "q": "What point does the Rutgers example make?",
+     "c": [
+      "Reality stars are usually well educated",
+      "Bad behavior is rewarded over talent",
+      "Authors and poets earn nothing at all",
+      "Universities prefer inviting comedians"
+     ],
+     "a": 1,
+     "w": "A star was paid more than a great writer, so the example shows bad behaviour is rewarded over talent."
+    },
+    {
+     "q": "Tom Green benefited from reality TV yet speaks against it. Why does this help the argument?",
+     "c": [
+      "Inside experience makes him credible",
+      "He earns money by criticizing reality TV",
+      "He hopes to star in more shows",
+      "He is a well-known famous author"
+     ],
+     "a": 0,
+     "w": "Tom Green worked inside the industry, so he knows how it works, and that inside experience makes him credible."
+    },
+    {
+     "q": "Which survey fact did the writer use?",
+     "c": [
+      "10 percent of reality shows are cancelled every year",
+      "Half of all teachers ban TV in class",
+      "Most teens watch ten hours of TV a day",
+      "One in ten British teens would quit school for fame"
+     ],
+     "a": 3,
+     "w": "The writer uses the survey that found one in ten British teens would quit school for fame."
+    },
+    {
+     "q": "Why did the writer include the survey about British teenagers?",
+     "c": [
+      "To prove that TV is very cheap to make",
+      "To entertain the reader with numbers",
+      "To show TV shapes young people's goals",
+      "To compare British and American TV"
+     ],
+     "a": 2,
+     "w": "The survey shows fame pulling teens away from school, so it is there to show TV shapes young people's goals."
+    },
+    {
+     "q": "What is the tone of the writer's last sentences about egotistical adults fighting for fifteen minutes of fame?",
+     "c": [
+      "Joyful and very warm",
+      "Sarcastic and critical",
+      "Neutral and quite calm",
+      "Fearful and very tense"
+     ],
+     "a": 1,
+     "w": "Calling them egotistical adults fighting for fifteen minutes of fame is mocking, so the tone is sarcastic and critical."
+    },
+    {
+     "q": "In The quality of TV degenerated, the word degenerated means",
+     "c": [
+      "became worse",
+      "became shorter",
+      "stayed the same",
+      "improved"
+     ],
+     "a": 0,
+     "w": "Degenerated means it got worse, so the quality of TV became worse."
+    },
+    {
+     "q": "Tom Green says he was not exploited. Exploited means",
+     "c": [
+      "rewarded fairly for his work",
+      "completely ignored by all others",
+      "praised publicly for his work",
+      "used unfairly for others' gain"
+     ],
+     "a": 3,
+     "w": "To exploit someone is to use them unfairly for your own gain, and Tom Green says this did not happen to him."
+    },
+    {
+     "q": "One of the most vocal voices against the genre. Vocal means",
+     "c": [
+      "uncertain",
+      "musical",
+      "outspoken",
+      "reserved"
+     ],
+     "a": 2,
+     "w": "A vocal voice is a loud, outspoken one, so vocal means outspoken here."
+    },
+    {
+     "q": "Reality shows are so prevalent. Prevalent means",
+     "c": [
+      "secretive",
+      "widespread",
+      "infrequent",
+      "expensive"
+     ],
+     "a": 1,
+     "w": "Prevalent means found everywhere, so widespread fits."
+    },
+    {
+     "q": "Why does the writer mention the campaigns against smoking and obesity?",
+     "c": [
+      "To suggest networks use influence for good",
+      "To say doctors should be running TV networks",
+      "To prove that watching TV makes children obese",
+      "To show that TV is cheap to produce"
+     ],
+     "a": 0,
+     "w": "The smoking and obesity campaigns show TV can push people towards good habits too, so they suggest networks could use their influence for good."
+    },
+    {
+     "q": "What does the opposing article say about the fashion design show and the singing talent show?",
+     "c": [
+      "They are only made for kids",
+      "They are cheaper than most other shows",
+      "They prove talent is not needed",
+      "They give artists a chance to be seen"
+     ],
+     "a": 3,
+     "w": "The opposing article says the two shows let unknown artists show their work, so they give artists a chance to be seen."
+    },
+    {
+     "q": "Which program does the opposing article say gives parents tips on handling children?",
+     "c": [
+      "A reality show about family life",
+      "A singing talent show",
+      "A parenting show",
+      "A fashion design show"
+     ],
+     "a": 2,
+     "w": "The opposing article says the parenting show gives parents advice on handling children."
+    },
+    {
+     "q": "Which best shows how the two writers disagree?",
+     "c": [
+      "One says TV is old, the other says it is new",
+      "One says harmful, the other says inspiring",
+      "They agree with each other on everything",
+      "One says TV is too short, the other too long"
+     ],
+     "a": 1,
+     "w": "The two writers split on whether the shows damage viewers or lift them up, so one says harmful, the other says inspiring."
+    },
+    {
+     "q": "What makes an argument stronger?",
+     "c": [
+      "Evidence such as statistics and quotes",
+      "Many exclamation marks and capital letters",
+      "Longer, detailed, complex sentences",
+      "Strong personal feelings alone"
+     ],
+     "a": 0,
+     "w": "Statistics and quotes give a reader something checkable, so evidence such as statistics and quotes makes an argument stronger."
+    },
+    {
+     "q": "The unit asks: What makes a dream worth pursuing? Which idea from article 1 fits best?",
+     "c": [
+      "Nobody should have any dream at all",
+      "Dreams always need money before anything else",
+      "Dreams are always bad for students",
+      "Easy fame is a poor reason to quit school"
+     ],
+     "a": 3,
+     "w": "Article 1 warns against chasing easy fame, so easy fame is a poor reason to quit school fits the unit question about a dream worth pursuing."
+    },
+    {
+     "q": "What kind of text is Reality TV and Society?",
+     "c": [
+      "Two articles with different opinions",
+      "A story and a poem",
+      "A letter and a diary entry",
+      "Two news reports that give exactly the same view"
+     ],
+     "a": 0,
+     "w": "The text is made of two articles that take different sides, so it is two articles with different opinions."
+    },
+    {
+     "q": "The first writer calls some programs mind-numbing garbage. What is he criticising?",
+     "c": [
+      "The cost of making shows",
+      "The quality of the programs",
+      "The number of television channels in the country",
+      "The length of the adverts"
+     ],
+     "a": 1,
+     "w": "Mind-numbing garbage is a comment on how bad the programs are, so he is criticising their quality."
+    },
+    {
+     "q": "Why does the first writer quote Tom Green?",
+     "c": [
+      "To prove that Tom Green is a bad comedian",
+      "To explain exactly how these shows are planned and made",
+      "To show that even insiders criticise the genre",
+      "To compare television with the cinema"
+     ],
+     "a": 2,
+     "w": "Tom Green worked in the industry and still attacks it, so quoting him shows that even insiders criticise the genre."
+    },
+    {
+     "q": "Which program does the opposing writer say gives singers a chance?",
+     "c": [
+      "A parenting show",
+      "A reality show about family life",
+      "A fashion design show",
+      "A singing talent show"
+     ],
+     "a": 3,
+     "w": "The opposing writer names the singing talent show for singers who get a chance."
+    },
+    {
+     "q": "In the first article, what does the price point refer to?",
+     "c": [
+      "The cost of making the shows",
+      "The price of a television set",
+      "The salary of the presenters",
+      "The cost of the adverts"
+     ],
+     "a": 0,
+     "w": "The price point is the cost of making the shows, which networks use to justify them."
+    },
+    {
+     "q": "Which word from the text means spread widely?",
+     "c": [
+      "vocal",
+      "prevalent",
+      "exploited",
+      "degenerated"
+     ],
+     "a": 1,
+     "w": "Prevalent means found in many places, so it is the word for spread widely."
+    },
+    {
+     "q": "What does the first writer say about the influence of television?",
+     "c": [
+      "It has no effect on people",
+      "It only affects older viewers",
+      "It can shape what people do and want",
+      "It is weaker than the internet and social media"
+     ],
+     "a": 2,
+     "w": "The first writer says TV can shape what people do and want, which is why he calls it a real influence."
+    },
+    {
+     "q": "Which sentence states the opposing writer's view?",
+     "c": [
+      "Reality TV should be banned completely.",
+      "Reality TV has no value for viewers.",
+      "Reality TV is only for young children at home.",
+      "Reality TV can be positive and inspiring."
+     ],
+     "a": 3,
+     "w": "The second writer sees good in the shows, so reality TV can be positive and inspiring states his view."
+    },
+    {
+     "q": "According to the text, what did the reality TV star do at Rutgers University?",
+     "c": [
+      "Taught a class for a term",
+      "Was paid to speak to students",
+      "Donated money to the university library",
+      "Filmed an episode there"
+     ],
+     "a": 1,
+     "w": "The text says the star was paid to speak at Rutgers, so the star was paid to speak to students."
+    },
+    {
+     "q": "What is the main idea of the second article?",
+     "c": [
+      "Reality TV is always harmful",
+      "Reality TV is too expensive for small channels to make",
+      "Reality TV can offer opportunities and lessons",
+      "Reality TV should be for adults only"
+     ],
+     "a": 2,
+     "w": "The second article points to talent shows and parenting shows that help people, so its main idea is that reality TV can offer opportunities and lessons."
+    }
+   ]
+  },
+  {
+   "id": "5153942",
+   "title": "G7 Reality TV and Society - ADVANCED 2",
+   "subject": "Reading",
+   "grade": 7,
+   "level": "Advanced",
+   "count": 30,
+   "qs": [
+    {
+     "q": "Who is Michael Slezak in the text?",
+     "c": [
+      "A comedian on late-night television",
+      "A British teenager from the survey",
+      "A TV producer and TVLine editor",
+      "A Nobel prize winning book author"
+     ],
+     "a": 2,
+     "w": "The text names Slezak as a TV producer and the editor of TVLine, so that is who he is."
+    },
+    {
+     "q": "The writer says: if the price point is any justification for producing mind-numbing garbage. The tone is",
+     "c": [
+      "admiring of the really low price",
+      "sarcastic: low cost is a poor excuse",
+      "fully agreeing with networks on price",
+      "neutral about the low price"
+     ],
+     "a": 1,
+     "w": "Calling low cost any justification for garbage is mocking, so the tone is sarcastic: low cost is a poor excuse."
+    },
+    {
+     "q": "What did Nielsen report in 2014?",
+     "c": [
+      "Almost 300 million Americans have televisions at home",
+      "90 percent of viewers regularly watch a family reality show",
+      "Reality TV ratings fell sharply that same year",
+      "300 million people watch reality TV every day at home"
+     ],
+     "a": 0,
+     "w": "The text reports that Nielsen found almost 300 million Americans have televisions at home."
+    },
+    {
+     "q": "Why does the writer mention that more than 90 percent of people have access to TV?",
+     "c": [
+      "To show that TV is a very old invention",
+      "To show TV is very cheap to produce",
+      "To show that people prefer news on TV",
+      "To show the huge audience TV influences"
+     ],
+     "a": 3,
+     "w": "With more than 90 percent able to watch, the audience is huge, so the point is the size of the audience TV influences."
+    },
+    {
+     "q": "Which program does the writer say many viewers chose over political talk shows and conventions?",
+     "c": [
+      "A parenting show",
+      "A fashion design show",
+      "A reality show about family life",
+      "A singing talent show"
+     ],
+     "a": 2,
+     "w": "The writer says viewers picked a reality show about family life over political talk shows and conventions."
+    },
+    {
+     "q": "Which source supports the claim that young people imitate reality stars?",
+     "c": [
+      "The Nielsen ratings company",
+      "Russ Rankin, an arts writer",
+      "Tom Green's comedy career",
+      "Michael Slezak the editor"
+     ],
+     "a": 1,
+     "w": "Russ Rankin, an arts writer, is the source quoted for the idea that young people copy what they see on these shows."
+    },
+    {
+     "q": "Which sentence from the first article is an OPINION?",
+     "c": [
+      "Programming has degenerated into mindless reality TV.",
+      "Tom Green is a comedian.",
+      "Nielsen is a ratings company.",
+      "A reality TV star was paid more than Toni Morrison."
+     ],
+     "a": 0,
+     "w": "Mindless reality TV is the writer's judgement, so that sentence is the opinion."
+    },
+    {
+     "q": "Which statement is a FACT that can be checked?",
+     "c": [
+      "Reality TV is mindless garbage with no value at all.",
+      "Reality TV is the worst invention in all of TV history.",
+      "Networks have no shame about what they air.",
+      "A survey: 10% of British teens picked fame over school."
+     ],
+     "a": 3,
+     "w": "A survey result with a number can be checked, so the 10 percent figure is the fact."
+    },
+    {
+     "q": "What is the text structure of Reality TV and Society?",
+     "c": [
+      "A story with characters and a setting",
+      "Events told in time order sequence",
+      "Two articles with opposing points of view",
+      "A list of instructions to follow in order"
+     ],
+     "a": 2,
+     "w": "The text is built from two articles that argue against each other, so its structure is two opposing points of view."
+    },
+    {
+     "q": "What is the first writer's main purpose?",
+     "c": [
+      "To teach a recipe",
+      "To persuade readers",
+      "To describe a setting",
+      "To entertain with a story"
+     ],
+     "a": 1,
+     "w": "The first writer argues a case and wants readers to agree, so his purpose is to persuade."
+    },
+    {
+     "q": "Tom Green says networks should self-regulate. This means",
+     "c": [
+      "control their own behavior by themselves",
+      "be controlled by the government instead",
+      "stop all broadcasting completely for good",
+      "raise their prices for the viewers"
+     ],
+     "a": 0,
+     "w": "Self-regulate means control their own behaviour by themselves, without outside rules."
+    },
+    {
+     "q": "Treat others with pettiness and contempt. Contempt means",
+     "c": [
+      "admiration",
+      "humor",
+      "fear",
+      "disrespect"
+     ],
+     "a": 3,
+     "w": "Contempt is a feeling that someone is worthless, so it means disrespect."
+    },
+    {
+     "q": "What does “pettiness” most nearly mean in the passage?",
+     "c": [
+      "Generosity and kindness",
+      "Excessive pride",
+      "Mean and small-minded behavior",
+      "Wisdom and maturity"
+     ],
+     "a": 2,
+     "w": "Pettiness means behaving in a mean or small-minded way, often over unimportant matters. In the passage, it describes the unpleasant way some reality TV stars treat others."
+    },
+    {
+     "q": "He is one of the most vocal voices against the genre. Genre means",
+     "c": [
+      "a television show producer",
+      "a type of TV entertainment",
+      "a popular TV channel",
+      "an award for good acting"
+     ],
+     "a": 1,
+     "w": "Genre means a type or category of entertainment, so a type of TV entertainment fits."
+    },
+    {
+     "q": "The first article says reality TV has a real influence on viewers. Which word is closest in meaning to influence?",
+     "c": [
+      "effect",
+      "length",
+      "rating",
+      "cost"
+     ],
+     "a": 0,
+     "w": "Influence means the power to change something, so effect is the closest word."
+    },
+    {
+     "q": "Which best summarizes the first article?",
+     "c": [
+      "Comedians should stop making shows entirely",
+      "Reality TV is cheap, so we should make more of it",
+      "TV began only seventy years ago",
+      "Reality TV rewards bad behavior, harming viewers"
+     ],
+     "a": 3,
+     "w": "The first article argues the shows reward bad behaviour and damage viewers, which is exactly that summary."
+    },
+    {
+     "q": "Which statement would the opposing writer most likely agree with?",
+     "c": [
+      "Networks should stop making all these shows",
+      "All reality TV is harmful to children",
+      "Some reality shows inspire real talent",
+      "TV has no effect on young people at all"
+     ],
+     "a": 2,
+     "w": "The opposing writer sees good in the shows, so the opposing writer would agree that some reality shows inspire real talent."
+    },
+    {
+     "q": "Which claim of the first writer would the opposing writer most likely challenge?",
+     "c": [
+      "That TV has existed for decades",
+      "That reality TV is mindless",
+      "That Nielsen is a ratings company",
+      "That Slezak is an editor"
+     ],
+     "a": 1,
+     "w": "The first writer's whole case is that the shows are mindless, so that is the claim the opposing writer would challenge."
+    },
+    {
+     "q": "In the phrase fifteen minutes of fame, what does it mean?",
+     "c": [
+      "A short period of celebrity",
+      "A prize for actors",
+      "A fifteen minute TV show",
+      "A punishment for bad behavior"
+     ],
+     "a": 0,
+     "w": "Fifteen minutes of fame comes from a famous saying about being known briefly, so it means a short period of celebrity."
+    },
+    {
+     "q": "Which title fits the first writer's point of view best?",
+     "c": [
+      "Why Reality TV Is Simply Perfect",
+      "A Day on the Set of a Show",
+      "A History of TV Quiz Shows",
+      "Stop Rewarding Bad Behavior"
+     ],
+     "a": 3,
+     "w": "The first writer attacks the shows for rewarding bad behaviour, so Stop Rewarding Bad Behavior fits his view best."
+    },
+    {
+     "q": "Which word best describes the first writer's attitude to reality TV?",
+     "c": [
+      "Critical",
+      "Supportive",
+      "Uninterested",
+      "Confused"
+     ],
+     "a": 0,
+     "w": "He calls the shows garbage and says they harm teens, so his attitude is critical."
+    },
+    {
+     "q": "Viewers chose reality shows over political talk shows. What does the writer suggest this shows?",
+     "c": [
+      "Politics is popular with teenagers",
+      "Viewers prefer entertainment to serious debate",
+      "Talk shows are far too expensive for most channels",
+      "Reality shows are shorter"
+     ],
+     "a": 1,
+     "w": "People chose entertainment over political talk, so the writer suggests viewers prefer entertainment to serious debate."
+    },
+    {
+     "q": "Which word from the text means outspoken?",
+     "c": [
+      "prevalent",
+      "genre",
+      "vocal",
+      "pettiness"
+     ],
+     "a": 2,
+     "w": "Vocal means outspoken, so it is the word for someone who speaks up loudly."
+    },
+    {
+     "q": "What does the first writer suggest networks should do?",
+     "c": [
+      "Make more reality shows",
+      "Stop all television broadcasting for good",
+      "Pay their stars less",
+      "Control their own behaviour"
+     ],
+     "a": 3,
+     "w": "He says networks should self-regulate, which means control their own behaviour."
+    },
+    {
+     "q": "Which detail best supports the idea that reality TV rewards the wrong things?",
+     "c": [
+      "A star was paid more than a famous writer",
+      "Networks make a lot of money from cheap shows",
+      "Many shows are filmed abroad",
+      "Some shows are very long"
+     ],
+     "a": 0,
+     "w": "The star paid more than a famous writer shows talent being ignored while bad behaviour pays, so that detail supports the idea best."
+    },
+    {
+     "q": "Which word from the text means the type or category of a show?",
+     "c": [
+      "vocal",
+      "genre",
+      "survey",
+      "editor"
+     ],
+     "a": 1,
+     "w": "Genre means the type or category of a show, so genre fits."
+    },
+    {
+     "q": "The writer says some teens would choose fame over school. Which number did he use?",
+     "c": [
+      "One in five",
+      "Ten in ten",
+      "One in ten",
+      "Five in ten"
+     ],
+     "a": 2,
+     "w": "The writer says one in ten British teens would quit school for fame."
+    },
+    {
+     "q": "What does the opposing article say about the parenting show?",
+     "c": [
+      "It teaches children to sing",
+      "It is filmed in a school in the United Kingdom",
+      "It is about fashion design",
+      "It gives parents advice on children"
+     ],
+     "a": 3,
+     "w": "The opposing article says the parenting show gives parents advice on handling children."
+    },
+    {
+     "q": "Which statement best shows the first writer's view of viewers?",
+     "c": [
+      "Viewers are always well informed",
+      "Viewers are influenced by what they watch",
+      "Viewers never copy anything they see on television",
+      "Viewers only watch the news"
+     ],
+     "a": 1,
+     "w": "He says TV has a real influence and that young people copy what they see, so viewers are influenced by what they watch."
+    },
+    {
+     "q": "Which sentence from the second article would the first writer most likely disagree with?",
+     "c": [
+      "Television has existed for many years.",
+      "Some shows are made quickly.",
+      "Reality TV can inspire real talent.",
+      "Many people own a television."
+     ],
+     "a": 2,
+     "w": "The second article says talent shows help unknown artists, so the first writer would disagree with reality TV can inspire real talent."
+    }
+   ]
+  },
+  {
+   "id": "5153971",
+   "title": "G7 Linking Verbs - ADVANCED 1",
+   "subject": "Grammar",
+   "grade": 7,
+   "level": "Advanced",
+   "count": 30,
+   "qs": [
+    {
+     "q": "Which sentence contains a linking verb?",
+     "c": [
+      "He smells the fresh soup.",
+      "The soup smells delicious.",
+      "He tasted the hot sauce.",
+      "They smelled the smoky air."
+     ],
+     "a": 1,
+     "w": "A linking verb joins the subject to a word that describes it. Smells links soup to delicious, and no one is doing the smelling."
+    },
+    {
+     "q": "In 'The sky grew dark', the verb grew is closest in meaning to",
+     "c": [
+      "stayed",
+      "became",
+      "shone",
+      "moved"
+     ],
+     "a": 1,
+     "w": "Grew here means became, because the sky became dark rather than growing like a plant."
+    },
+    {
+     "q": "Which of these verbs is NOT a linking verb?",
+     "c": [
+      "seem",
+      "become",
+      "remain",
+      "jump"
+     ],
+     "a": 3,
+     "w": "Jump shows an action you do, so it cannot join a subject to a word that describes it."
+    },
+    {
+     "q": "Which sentence uses an action verb?",
+     "c": [
+      "The cake tastes sweet to me.",
+      "The baker tastes the cake.",
+      "The cake looks perfect today.",
+      "The cake seems fresh to him."
+     ],
+     "a": 1,
+     "w": "Tastes here is an action: the baker is doing it to the cake."
+    },
+    {
+     "q": "In 'He feels tired after practice', the verb feels is",
+     "c": [
+      "an action verb",
+      "a helping verb",
+      "a phrasal verb",
+      "a linking verb"
+     ],
+     "a": 3,
+     "w": "Feels joins he to tired, describing his state, so it is a linking verb."
+    },
+    {
+     "q": "Which sentence contains a subject complement?",
+     "c": [
+      "He became a famous player.",
+      "He kicked the ball very hard.",
+      "He ran quickly to the bus stop.",
+      "He bought himself a new ball."
+     ],
+     "a": 0,
+     "w": "Became joins he to a famous player, and a famous player is the subject complement."
+    },
+    {
+     "q": "In 'The soup tasted salty', the subject complement is",
+     "c": [
+      "tasted",
+      "salty",
+      "soup",
+      "the soup"
+     ],
+     "a": 1,
+     "w": "Salty comes after the linking verb tasted and describes the soup, so it is the subject complement."
+    },
+    {
+     "q": "After ten years of study, he ___ a doctor.",
+     "c": [
+      "became",
+      "visited",
+      "bought",
+      "built"
+     ],
+     "a": 0,
+     "w": "Became links he to a doctor, which is the only verb here that shows what he turned into."
+    },
+    {
+     "q": "Which sentence uses a form of BE as a linking verb?",
+     "c": [
+      "The boys are running.",
+      "The cake is delicious.",
+      "The dogs are barking loudly.",
+      "The test was given today."
+     ],
+     "a": 1,
+     "w": "Is joins cake to delicious, so it describes the cake rather than showing an action."
+    },
+    {
+     "q": "In 'He seems happy today', the subject complement is",
+     "c": [
+      "happy",
+      "today",
+      "seems",
+      "He"
+     ],
+     "a": 0,
+     "w": "Happy comes after seems and describes he, so it is the subject complement."
+    },
+    {
+     "q": "Which sentence is correct?",
+     "c": [
+      "He seems happily today.",
+      "He seem happy today.",
+      "He seeming happy today.",
+      "He seems happy today."
+     ],
+     "a": 3,
+     "w": "Seems links he to happy, and an adjective is needed after a linking verb."
+    },
+    {
+     "q": "Which sentence uses smell as a LINKING verb?",
+     "c": [
+      "He smells the flowers in the garden.",
+      "He smelled the smoke in the kitchen.",
+      "The flowers smell wonderful.",
+      "They smell the fresh bread baking."
+     ],
+     "a": 2,
+     "w": "Smell links flowers to wonderful here, so it describes them instead of acting on them."
+    },
+    {
+     "q": "Choose the best linking verb: 'The music ___ too loud in the hall.'",
+     "c": [
+      "listens",
+      "hears",
+      "sounds",
+      "speaks"
+     ],
+     "a": 2,
+     "w": "Sounds links music to too loud, describing the music."
+    },
+    {
+     "q": "Choose the best linking verb: 'This fabric ___ soft and smooth.'",
+     "c": [
+      "touches",
+      "holds",
+      "feels",
+      "carries"
+     ],
+     "a": 2,
+     "w": "Feels links fabric to soft, describing how the fabric is."
+    },
+    {
+     "q": "Choose the best linking verb: 'The team ___ calm after the goal.'",
+     "c": [
+      "celebrated",
+      "interrupted",
+      "shouted",
+      "remained"
+     ],
+     "a": 3,
+     "w": "Remained links team to calm, describing the state the team stayed in."
+    },
+    {
+     "q": "Which verb can be BOTH a linking verb and an action verb?",
+     "c": [
+      "taste",
+      "seem",
+      "become",
+      "remain"
+     ],
+     "a": 0,
+     "w": "Taste can link a subject to a description (the soup tastes good) or show an action (he tastes the soup)."
+    },
+    {
+     "q": "In 'The teacher appeared tired', the verb appeared means",
+     "c": [
+      "arrived",
+      "left",
+      "shouted",
+      "seemed"
+     ],
+     "a": 3,
+     "w": "Appeared here means seemed, because it describes the teacher rather than an arrival."
+    },
+    {
+     "q": "Which sentence uses appear as an ACTION verb?",
+     "c": [
+      "The plan appeared simple to us.",
+      "He appeared calm before the match.",
+      "A boat appeared on the horizon.",
+      "He appeared tired after the trip."
+     ],
+     "a": 2,
+     "w": "Appeared here means came into view, which is an action."
+    },
+    {
+     "q": "Which sentence uses grow as a LINKING verb?",
+     "c": [
+      "The students grew tired of waiting.",
+      "The plants grow in the school garden.",
+      "Farmers grow rice in the south.",
+      "The city grew quickly last year."
+     ],
+     "a": 0,
+     "w": "Grew links students to tired, describing how they became."
+    },
+    {
+     "q": "Which sentence uses turn as a LINKING verb?",
+     "c": [
+      "He turned the page.",
+      "His face turned red.",
+      "He turned around.",
+      "They turned the corner."
+     ],
+     "a": 1,
+     "w": "Turned links face to red, describing the colour it became."
+    },
+    {
+     "q": "Which sentence has a NOUN as its subject complement?",
+     "c": [
+      "My brother became famous last year.",
+      "My brother felt sick all evening.",
+      "My brother became a pilot.",
+      "My brother grew tall very quickly."
+     ],
+     "a": 2,
+     "w": "A pilot is a noun that renames my brother after became."
+    },
+    {
+     "q": "Which sentence has an ADJECTIVE as its subject complement?",
+     "c": [
+      "The final test was a real disaster.",
+      "My younger brother is a teacher.",
+      "He became a champion last year.",
+      "The final test was difficult."
+     ],
+     "a": 3,
+     "w": "Difficult is an adjective describing the test."
+    },
+    {
+     "q": "Which sentence does NOT contain a linking verb?",
+     "c": [
+      "He looks tired after the long day.",
+      "He looks happy in this photo.",
+      "He looks ready for the final test.",
+      "He looks at the board carefully."
+     ],
+     "a": 3,
+     "w": "Looks at is an action here: he is directing his eyes at the board."
+    },
+    {
+     "q": "Choose the best linking verb: 'The new student ___ nervous on the first day.'",
+     "c": [
+      "climbed",
+      "seemed",
+      "painted",
+      "laughed"
+     ],
+     "a": 1,
+     "w": "Seemed links the student to nervous, describing how he appeared."
+    },
+    {
+     "q": "Which sentence uses the adjective correctly?",
+     "c": [
+      "The soup tastes well.",
+      "The soup taste good.",
+      "The soup tastes good.",
+      "The soup tasting good."
+     ],
+     "a": 2,
+     "w": "Good is an adjective, which is what a linking verb needs after it."
+    },
+    {
+     "q": "Which sentence uses the verb correctly?",
+     "c": [
+      "The room grew quietness.",
+      "The room grew quiet.",
+      "The room grew quietly.",
+      "The room growed quiet."
+     ],
+     "a": 1,
+     "w": "Grew links room to quiet, and quiet is the adjective that fits."
+    },
+    {
+     "q": "Choose the best linking verb: 'After the rain, the streets ___ slippery.'",
+     "c": [
+      "became",
+      "carried",
+      "visited",
+      "threw"
+     ],
+     "a": 0,
+     "w": "Became links streets to slippery, describing what they turned into after the rain."
+    },
+    {
+     "q": "Which sentence uses sound as a LINKING verb?",
+     "c": [
+      "Your idea sounds great.",
+      "The bell sounded loudly.",
+      "He sounded the alarm.",
+      "The alarm sounded at noon."
+     ],
+     "a": 0,
+     "w": "Sounds links idea to great, describing the idea rather than making a noise."
+    },
+    {
+     "q": "Which sentence contains a linking verb and a subject complement?",
+     "c": [
+      "The weather became colder.",
+      "The weather changed quickly.",
+      "The wind blew hard.",
+      "The rain fell all night."
+     ],
+     "a": 0,
+     "w": "Became is the linking verb and colder is the subject complement describing the weather."
+    },
+    {
+     "q": "Choose the best linking verb: 'The room ___ dark and quiet all afternoon.'",
+     "c": [
+      "cleaned",
+      "repainted",
+      "remained",
+      "entered"
+     ],
+     "a": 2,
+     "w": "Remained links room to dark and quiet, describing the state it stayed in."
+    }
+   ]
+  },
+  {
+   "id": "5153988",
+   "title": "G4 Science - Light, Sound and Energy - ADVANCED 1",
+   "subject": "Science",
+   "grade": 4,
+   "level": "Advanced",
+   "count": 30,
+   "qs": [
+    {
+     "q": "Two boys stand by a mirror. One sees his face in it, the other stands behind the mirror and sees nothing. What is the mirror doing to the light?",
+     "c": [
+      "Letting it pass through.",
+      "Bouncing it back.",
+      "Taking all of it in.",
+      "Turning it into heat."
+     ],
+     "a": 1,
+     "w": "A mirror is shiny and flat, so it bounces the light back and you see your face in it."
+    },
+    {
+     "q": "A black shirt and a white shirt lie side by side in the sun. After an hour the black one feels much warmer. Why is the black shirt warmer?",
+     "c": [
+      "It reflected more light.",
+      "It transmitted more light.",
+      "It absorbed more light.",
+      "It made its own light."
+     ],
+     "a": 2,
+     "w": "Dark colours take in more light, and that light turns into heat inside the shirt."
+    },
+    {
+     "q": "A room with a glass window and a wooden door in the same wall is bright inside. The door lets no light in at all. Why does the window let light in?",
+     "c": [
+      "The glass absorbs all the light.",
+      "The glass transmits light.",
+      "The glass reflects light.",
+      "The glass makes light."
+     ],
+     "a": 1,
+     "w": "Glass lets light pass through it, which is why the room is bright."
+    },
+    {
+     "q": "A ball is held between a lamp and the wall. A dark shape appears on the wall behind it. Why is that shape dark?",
+     "c": [
+      "The ball is warmer than the wall.",
+      "The wall is smoother than the ball.",
+      "The lamp is too far from the wall.",
+      "The ball blocks the light."
+     ],
+     "a": 3,
+     "w": "The ball stops the light, so no light reaches that part of the wall and a shadow forms."
+    },
+    {
+     "q": "A cold metal spoon is left in a bowl of hot soup. After a minute the handle feels warm. Which way did the heat move?",
+     "c": [
+      "From the spoon into the soup.",
+      "From the air into the spoon.",
+      "It stayed inside the soup.",
+      "From the soup into the spoon."
+     ],
+     "a": 3,
+     "w": "Heat moves from the hotter soup into the cooler spoon, which is why the handle warms up."
+    },
+    {
+     "q": "Two cups hold the same hot water. One has a metal spoon and the other a plastic spoon. Which handle gets hot first, and why?",
+     "c": [
+      "The metal one, because metal carries heat fast.",
+      "The plastic one, because plastic carries heat fast.",
+      "Both together, because both sit in the same water.",
+      "Neither one, because handles always stay cool."
+     ],
+     "a": 0,
+     "w": "Metal is a good conductor, so heat travels along the metal spoon quickly."
+    },
+    {
+     "q": "A metal spoon and a wooden spoon lie on the table all night. Both are the same temperature, yet the metal feels colder. Why?",
+     "c": [
+      "The metal is much colder than the wood.",
+      "Heat leaves your hand for the metal.",
+      "The metal makes cold air around itself.",
+      "The wood gives its heat to your hand."
+     ],
+     "a": 1,
+     "w": "Metal carries heat away from your hand quickly, so the spoon feels colder than the wood."
+    },
+    {
+     "q": "A drop of warm water and a drop of cold water sit on the table. In which drop are the tiny particles moving faster?",
+     "c": [
+      "The cold drop, because it is more still.",
+      "Both drops, because both are water.",
+      "Neither, because particles never move.",
+      "The warm drop, because heat speeds them."
+     ],
+     "a": 3,
+     "w": "Heat makes the particles move faster, so the warm drop has the faster particles."
+    },
+    {
+     "q": "A lamp is left on for an hour. The room is bright, and the glass of the bulb feels hot to touch. Which two kinds of energy does the lamp give out?",
+     "c": [
+      "Sound and motion.",
+      "Light and heat.",
+      "Light and sound.",
+      "Motion and heat."
+     ],
+     "a": 1,
+     "w": "A lamp gives out light you can see and heat you can feel on the bulb."
+    },
+    {
+     "q": "A lamp and a fan are both switched on. The lamp gives out light, and the fan's blades turn round. What makes the fan's blades turn?",
+     "c": [
+      "A switch.",
+      "A motor.",
+      "A wire.",
+      "A speaker."
+     ],
+     "a": 1,
+     "w": "An electric motor inside the fan turns the blades."
+    },
+    {
+     "q": "Music plays, and the round front of the speaker moves in and out so fast you can barely see it. Why does the speaker make sound?",
+     "c": [
+      "The plug at the back spins.",
+      "The wires inside melt away.",
+      "The cone vibrates.",
+      "The plastic case glows red."
+     ],
+     "a": 2,
+     "w": "The cone moves back and forth, and that vibration pushes the air to make sound."
+    },
+    {
+     "q": "An astronaut on the Moon bangs two rocks together, and the astronaut standing beside him hears nothing at all. Why is there no sound?",
+     "c": [
+      "The rocks are too small to make a sound.",
+      "Sound only travels in the daytime.",
+      "Sound needs matter, and space has none.",
+      "Sound only travels through water."
+     ],
+     "a": 2,
+     "w": "Sound travels by vibrating particles, and space is empty, so there is nothing to carry it."
+    },
+    {
+     "q": "A torch has a good battery and a good bulb, but the switch is open, so the bulb stays dark. What must happen for the bulb to light up?",
+     "c": [
+      "The battery must be much bigger.",
+      "The bulb must be warmed up first.",
+      "The wire must be a longer one.",
+      "The switch must close the path."
+     ],
+     "a": 3,
+     "w": "An open switch breaks the path, so closing it completes the circuit and the bulb lights."
+    },
+    {
+     "q": "A torch works. When the battery is taken out, the bulb goes dark even though the wires still touch the bulb. What was the battery giving the circuit?",
+     "c": [
+      "Energy that pushes the current.",
+      "Water that fills up the whole wire.",
+      "Light that fills up the bulb.",
+      "Sound that moves the wires."
+     ],
+     "a": 0,
+     "w": "The battery supplies the energy that pushes the current round the circuit."
+    },
+    {
+     "q": "Four things are tested in a circuit: a rubber band, a copper wire, an iron nail and a metal spoon. Three light the bulb and one does not. Which one does not light the bulb?",
+     "c": [
+      "The copper wire.",
+      "The iron nail.",
+      "The metal spoon.",
+      "The rubber band."
+     ],
+     "a": 3,
+     "w": "Rubber does not let electricity pass, so the bulb stays dark with a rubber band."
+    },
+    {
+     "q": "A lamp wire has copper inside and plastic outside. If the plastic is cut away and your hand touches the copper, it is dangerous. Why is the plastic there?",
+     "c": [
+      "Plastic is an insulator that stops current.",
+      "Plastic is a conductor that carries current.",
+      "Plastic makes the wire much heavier.",
+      "Plastic keeps the copper wire warm."
+     ],
+     "a": 0,
+     "w": "Plastic does not conduct, so it keeps the current inside the wire and away from your hand."
+    },
+    {
+     "q": "You must join two wires to finish a circuit, and you may use only one thing: a rubber band, a plastic ruler, a glass cup or an iron nail. Which one will let the current through?",
+     "c": [
+      "The rubber band.",
+      "The plastic ruler.",
+      "The iron nail.",
+      "The glass cup."
+     ],
+     "a": 2,
+     "w": "Iron is a metal and lets current through, so the circuit is complete."
+    },
+    {
+     "q": "At the beach in the afternoon the land gets hot, the air above it rises, and cooler air from the sea moves in. What does this moving air make?",
+     "c": [
+      "Wind.",
+      "Rain.",
+      "Steam.",
+      "Shadow."
+     ],
+     "a": 0,
+     "w": "Warm air rising and cooler air moving in is what we call wind."
+    },
+    {
+     "q": "A wind turbine stands still. Then the air starts to move and the blades begin to turn. What turned the blades?",
+     "c": [
+      "Moving water.",
+      "The power lines.",
+      "A large motor.",
+      "Moving air."
+     ],
+     "a": 3,
+     "w": "Moving air pushes the blades and makes them turn."
+    },
+    {
+     "q": "In a wind turbine the blades spin a machine at the top of the tower, and electricity travels down the tower. What did that machine do?",
+     "c": [
+      "Changed motion into electricity.",
+      "Stored electricity in the blades.",
+      "Changed electricity into wind.",
+      "Cleaned the air around it."
+     ],
+     "a": 0,
+     "w": "The machine is a generator: it changes the turning motion into electricity."
+    },
+    {
+     "q": "A wind farm stands 200 km from the city, and the city lights still work every night. How does the electricity get to the city?",
+     "c": [
+      "Along power lines called the grid.",
+      "Through water pipes under the road.",
+      "In trucks that carry batteries.",
+      "Through the turbine blades."
+     ],
+     "a": 0,
+     "w": "Electricity travels along power lines, which together make up the grid."
+    },
+    {
+     "q": "The class sorts four energy sources into two groups. Coal, oil, petrol and sunlight are on the table. Which one belongs with the renewable sources?",
+     "c": [
+      "Coal from the ground.",
+      "Sunlight from the Sun.",
+      "Oil from under the sea.",
+      "Petrol from a fuel pump."
+     ],
+     "a": 1,
+     "w": "Sunlight keeps coming, so it is renewable."
+    },
+    {
+     "q": "On a cloudy day a school's solar panel makes much less electricity than on a sunny day. Why does it make less?",
+     "c": [
+      "The cells are too cold in clouds.",
+      "The wind blows the current away.",
+      "The panel is full of rain water.",
+      "Less light reaches the cells."
+     ],
+     "a": 3,
+     "w": "Clouds block much of the light, and solar cells need light to make electricity."
+    },
+    {
+     "q": "A hydroelectric station uses the river all year, and the same water is used again and again without the river running dry. Why does the river not run dry?",
+     "c": [
+      "People carry the water back uphill.",
+      "Rivers never dry up in the summer.",
+      "The water cycle refills the river.",
+      "The turbine makes new water."
+     ],
+     "a": 2,
+     "w": "Water evaporates, forms clouds and falls as rain, so the river keeps being refilled."
+    },
+    {
+     "q": "The sea rises and falls twice a day, and the moving seawater can turn underwater blades. What pulls the sea and makes this happen?",
+     "c": [
+      "The Moon.",
+      "The wind.",
+      "The stars.",
+      "Big ships."
+     ],
+     "a": 0,
+     "w": "The Moon's pull causes the tides, which is why the sea rises and falls twice a day."
+    },
+    {
+     "q": "In an oil power station, oil burns under a big tank of water. Soon steam rushes out of the tank. What did the burning oil do to the water?",
+     "c": [
+      "Cooled it down until it turned to ice.",
+      "Turned it into moving wind.",
+      "Heated it until it turned to steam.",
+      "Cleaned it for people to drink."
+     ],
+     "a": 2,
+     "w": "The burning oil heats the water until it boils and turns into steam."
+    },
+    {
+     "q": "In Iceland there are hot rocks deep under the ground. Cold water is pumped down and hot steam comes back up. Where did the heat in that steam come from?",
+     "c": [
+      "From the surface of the Moon.",
+      "From burning coal in a furnace.",
+      "From inside the Earth.",
+      "From sunlight on the rocks."
+     ],
+     "a": 2,
+     "w": "The heat comes from deep inside the Earth, where the rocks are hot."
+    },
+    {
+     "q": "Coal took millions of years to form, and people burn it far faster than it forms again. What does that make coal?",
+     "c": [
+      "A renewable resource that never runs out.",
+      "A nonrenewable resource.",
+      "A source of sunlight for the school.",
+      "A kind of wind power for the grid."
+     ],
+     "a": 1,
+     "w": "Coal forms far more slowly than we use it, so it cannot be replaced and is nonrenewable."
+    },
+    {
+     "q": "Coal, oil and gas all come from the buried remains of living things. What do we call this group of fuels?",
+     "c": [
+      "Fossil fuels.",
+      "Renewable fuels.",
+      "Solar fuels.",
+      "Water fuels."
+     ],
+     "a": 0,
+     "w": "Coal, oil and gas are fossil fuels because they formed from the remains of living things."
+    },
+    {
+     "q": "In an oil power station the oil is burned, water becomes steam, and the steam pushes the turbine blades. What turns the generator?",
+     "c": [
+      "The spinning turbine blades.",
+      "Steam pushing the blades directly.",
+      "Wind pushing the blades.",
+      "Sunlight heating the tower."
+     ],
+     "a": 0,
+     "w": "The steam turns the blades, and the blades turn the generator."
+    }
+   ]
+  },
+  {
+   "id": "5154101",
+   "title": "G7 Unit 7 Vocabulary - Set 1 (ADVANCED)",
+   "subject": "Vocabulary",
+   "grade": 7,
+   "level": "Advanced",
+   "count": 30,
+   "qs": [
+    {
+     "q": "Since nobody answered the door and the lights were off, we could reasonably ___ that the family was away.",
+     "c": [
+      "detest",
+      "presume",
+      "nurture",
+      "fluster"
+     ],
+     "a": 1,
+     "w": "Presume means to believe something is true without proof, and the dark, silent house is the only clue they have."
+    },
+    {
+     "q": "The organizers were unaware of his ___ commitment, which prevented him from attending the ceremony.",
+     "c": [
+      "notable",
+      "domestic",
+      "flagrant",
+      "prior"
+     ],
+     "a": 3,
+     "w": "Prior means earlier in time, and the earlier commitment is what kept him from the ceremony."
+    },
+    {
+     "q": "Although Omar had studied French for only two years, he had become remarkably ___ at communicating with native speakers.",
+     "c": [
+      "proficient",
+      "vigilant",
+      "hesitant",
+      "inexperienced"
+     ],
+     "a": 0,
+     "w": "Proficient means good at something through practice, which matches two years of study and easy conversation."
+    },
+    {
+     "q": "The speaker faced a sudden ___ of criticism immediately after announcing his controversial decision.",
+     "c": [
+      "paradox",
+      "momentum",
+      "salvo",
+      "flaw"
+     ],
+     "a": 2,
+     "w": "Salvo means a sudden burst of many shots or words, and here it is a burst of criticism."
+    },
+    {
+     "q": "Despite working throughout the night, the security officer remained ___ and noticed every unusual movement.",
+     "c": [
+      "proficient",
+      "vigilant",
+      "domestic",
+      "notable"
+     ],
+     "a": 1,
+     "w": "Vigilant means watching carefully for danger, which is what noticing every unusual movement shows."
+    },
+    {
+     "q": "The employee feared the manager's ___ after accidentally deleting several important documents.",
+     "c": [
+      "momentum",
+      "perjury",
+      "flaw",
+      "wrath"
+     ],
+     "a": 3,
+     "w": "Wrath means very strong anger, and the manager is angry about the deleted documents."
+    },
+    {
+     "q": "When the usually reliable machine began making strange noises, the engineer realized that something was ___.",
+     "c": [
+      "amiss",
+      "prior",
+      "foremost",
+      "domestic"
+     ],
+     "a": 0,
+     "w": "Amiss means wrong or not as it should be, and the strange noises show something is wrong."
+    },
+    {
+     "q": "What began as a minor disagreement developed into a ___ involving several spectators.",
+     "c": [
+      "salvo",
+      "paradox",
+      "brawl",
+      "flaw"
+     ],
+     "a": 2,
+     "w": "Brawl means a noisy fight, and a disagreement that pulls in spectators is a fight."
+    },
+    {
+     "q": "Although he respects people with different opinions, he continues to ___ dishonesty and unfairness.",
+     "c": [
+      "presume",
+      "detest",
+      "nurture",
+      "fluster"
+     ],
+     "a": 1,
+     "w": "Detest means to hate something strongly, and dishonesty is what he hates."
+    },
+    {
+     "q": "The airline decided to expand its ___ services rather than introduce additional international flights.",
+     "c": [
+      "notable",
+      "prior",
+      "flagrant",
+      "domestic"
+     ],
+     "a": 3,
+     "w": "Domestic flights stay inside one country, which is the choice set against international flights."
+    },
+    {
+     "q": "Copying an entire assignment from the internet was a ___ violation of the school's academic rules.",
+     "c": [
+      "flagrant",
+      "vigilant",
+      "proficient",
+      "fledgling"
+     ],
+     "a": 0,
+     "w": "Flagrant means so obvious and wrong that it shocks people, which fits copying a whole assignment."
+    },
+    {
+     "q": "The bridge appeared perfectly designed until an engineer discovered a serious structural ___.",
+     "c": [
+      "paradox",
+      "salvo",
+      "flaw",
+      "brawl"
+     ],
+     "a": 2,
+     "w": "Flaw means a fault that makes something imperfect, and the engineer found one in the bridge."
+    },
+    {
+     "q": "The ___ company struggled to compete with businesses that had been operating for decades.",
+     "c": [
+      "foremost",
+      "fledgling",
+      "proficient",
+      "notable"
+     ],
+     "a": 1,
+     "w": "Fledgling means new and just starting out, which is why decades-old rivals were hard to beat."
+    },
+    {
+     "q": "The unexpected questions threatened to ___ the normally confident presenter.",
+     "c": [
+      "nurture",
+      "presume",
+      "detest",
+      "fluster"
+     ],
+     "a": 3,
+     "w": "Fluster means to make someone nervous and confused, which is what the unexpected questions did."
+    },
+    {
+     "q": "Despite his young age, the scientist made several ___ contributions to environmental research.",
+     "c": [
+      "notable",
+      "domestic",
+      "prior",
+      "flagrant"
+     ],
+     "a": 0,
+     "w": "Notable means worth noticing because it is important, which fits research that draws attention."
+    },
+    {
+     "q": "Which situation best illustrates the meaning of nurture?",
+     "c": [
+      "Criticizing someone for every mistake.",
+      "Ignoring a child's developing abilities.",
+      "Encouraging a child's talents through guidance and support.",
+      "Expecting immediate success without offering any practice or feedback."
+     ],
+     "a": 2,
+     "w": "Nurture means to care for something and help it grow, and guidance and support do exactly that."
+    },
+    {
+     "q": "Which statement is the best example of a paradox?",
+     "c": [
+      "Regular exercise improves physical fitness.",
+      "Sometimes, the more choices we have, the harder it is to choose.",
+      "Students need books to complete their research.",
+      "Heavy rainfall over several days caused the streets in the old part of the city to flood."
+     ],
+     "a": 1,
+     "w": "A paradox is a statement that seems impossible yet can be true, and more choice bringing less ease is that kind of surprise."
+    },
+    {
+     "q": "Which action would be considered perjury?",
+     "c": [
+      "Forgetting an important detail during a casual conversation with a colleague.",
+      "Refusing to express an opinion.",
+      "Making an accidental mathematical error.",
+      "Deliberately giving false testimony under oath."
+     ],
+     "a": 3,
+     "w": "Perjury means lying on purpose after promising to tell the truth in court."
+    },
+    {
+     "q": "If someone is described as the foremost expert in a field, that person is:",
+     "c": [
+      "Among the most important and respected specialists.",
+      "Someone who has recently entered the profession.",
+      "Someone whose abilities remain unrecognized.",
+      "Someone who has completely abandoned the profession after many years of work."
+     ],
+     "a": 0,
+     "w": "Foremost means first or most important, so the foremost expert stands at the top of the field."
+    },
+    {
+     "q": "A campaign that is gaining momentum is:",
+     "c": [
+      "Becoming increasingly disorganized and difficult to manage.",
+      "Gradually losing public attention.",
+      "Developing greater strength and progress.",
+      "Remaining unchanged over time."
+     ],
+     "a": 2,
+     "w": "Momentum is the force that keeps something moving forward, so a campaign with momentum is growing stronger."
+    },
+    {
+     "q": "Choose the word closest in meaning to vigilant: The guard remained vigilant throughout the emergency.",
+     "c": [
+      "Hesitant",
+      "Watchful",
+      "Irritated",
+      "Exhausted"
+     ],
+     "a": 1,
+     "w": "Vigilant means watching carefully for danger, which is exactly what watchful means."
+    },
+    {
+     "q": "Choose the word closest in meaning to flagrant: The company's flagrant disregard for safety regulations shocked the inspectors.",
+     "c": [
+      "Unintentional",
+      "Concealed",
+      "Minor and easily forgiven",
+      "Glaringly offensive"
+     ],
+     "a": 3,
+     "w": "Flagrant means so obvious and wrong that it shocks, which is what glaringly offensive means."
+    },
+    {
+     "q": "Choose the word closest in meaning to proficient: He became proficient in designing computer programs.",
+     "c": [
+      "Accomplished",
+      "Inexperienced",
+      "Interested",
+      "Determined"
+     ],
+     "a": 0,
+     "w": "Proficient means skilled through practice, and accomplished means the same thing."
+    },
+    {
+     "q": "Choose the word closest in meaning to salvo: The announcement was followed by a salvo of complaints.",
+     "c": [
+      "Withdrawal",
+      "Discussion",
+      "Barrage",
+      "Conclusion"
+     ],
+     "a": 2,
+     "w": "Salvo means a sudden burst of many words, and a barrage is that same kind of burst."
+    },
+    {
+     "q": "Choose the word closest in meaning to wrath: The unfair decision provoked the community's wrath.",
+     "c": [
+      "Disappointment",
+      "Fury",
+      "Suspicion",
+      "Confusion"
+     ],
+     "a": 1,
+     "w": "Wrath means very strong anger, and fury means the same thing."
+    },
+    {
+     "q": "Choose the word most nearly opposite to prior: The investigator examined the events that occurred prior to the incident.",
+     "c": [
+      "Earlier",
+      "Previous",
+      "Preliminary",
+      "Subsequent"
+     ],
+     "a": 3,
+     "w": "Prior means earlier in time, so its opposite is subsequent, which means coming later."
+    },
+    {
+     "q": "Choose the word most nearly opposite to nurture: The organization aims to nurture children's creative abilities.",
+     "c": [
+      "Neglect",
+      "Encourage",
+      "Cultivate",
+      "Strengthen"
+     ],
+     "a": 0,
+     "w": "Nurture means to care for something and help it grow, so its opposite is neglect, which means failing to care."
+    },
+    {
+     "q": "Choose the word most nearly opposite to fledgling: The fledgling business needed financial support.",
+     "c": [
+      "Growing rapidly but still unproven",
+      "Developing",
+      "Well-established",
+      "Inexperienced"
+     ],
+     "a": 2,
+     "w": "Fledgling means new and just starting, so its opposite is well-established, meaning long in place."
+    },
+    {
+     "q": "Choose the word most nearly opposite to detest: Many citizens detest unnecessary violence.",
+     "c": [
+      "Disapprove of",
+      "Adore",
+      "Criticize",
+      "Avoid"
+     ],
+     "a": 1,
+     "w": "Detest means to hate strongly, so its opposite is adore, which means to love."
+    },
+    {
+     "q": "Choose the word most nearly opposite to flustered: The assistant's unexpected arrival made the speaker feel flustered.",
+     "c": [
+      "Anxious",
+      "Embarrassed",
+      "Agitated",
+      "Composed"
+     ],
+     "a": 3,
+     "w": "Flustered means nervous and confused, so its opposite is composed, meaning calm and in control."
+    }
+   ]
+  },
+  {
+   "id": "5154102",
+   "title": "G7 Unit 7 Vocabulary - Set 2 (ADVANCED)",
+   "subject": "Vocabulary",
+   "grade": 7,
+   "level": "Advanced",
+   "count": 30,
+   "qs": [
+    {
+     "q": "The charity's campaign gradually gained ___ as more volunteers joined and donations increased.",
+     "c": [
+      "criticism",
+      "opposition",
+      "momentum",
+      "resistance"
+     ],
+     "a": 2,
+     "w": "Momentum means the force that keeps something moving forward, and more volunteers and donations are exactly that force."
+    },
+    {
+     "q": "The university invited one of the country's ___ researchers to deliver the opening speech.",
+     "c": [
+      "foremost",
+      "domestic",
+      "fledgling",
+      "prior"
+     ],
+     "a": 0,
+     "w": "Foremost means first or most important, which fits a researcher chosen to open the event."
+    },
+    {
+     "q": "The witness was charged with ___ after evidence revealed that he had deliberately lied under oath.",
+     "c": [
+      "treason",
+      "fraud",
+      "bribery",
+      "perjury"
+     ],
+     "a": 3,
+     "w": "Perjury means telling a lie after promising to tell the truth in court, which is what the evidence showed."
+    },
+    {
+     "q": "It is a strange ___ that technology designed to save time sometimes makes people feel busier.",
+     "c": [
+      "salvo",
+      "paradox",
+      "momentum",
+      "flaw"
+     ],
+     "a": 1,
+     "w": "Paradox means something that seems impossible but may be true, and a time-saving tool that leaves people busier is that surprise."
+    },
+    {
+     "q": "Effective teachers recognize that they must ___ curiosity rather than simply provide information.",
+     "c": [
+      "detest",
+      "presume",
+      "nurture",
+      "fluster"
+     ],
+     "a": 2,
+     "w": "Nurture means to care for something and help it grow, which is what teachers do with curiosity."
+    },
+    {
+     "q": "Despite the project's initial success, a hidden ___ in its design eventually caused it to fail.",
+     "c": [
+      "flaw",
+      "salvo",
+      "wrath",
+      "brawl"
+     ],
+     "a": 0,
+     "w": "Flaw means a fault that makes something imperfect, and the hidden fault is what made the project fail."
+    },
+    {
+     "q": "The journalist's article triggered a ___ of responses from readers who strongly disagreed with his argument.",
+     "c": [
+      "paradox",
+      "momentum",
+      "flaw",
+      "salvo"
+     ],
+     "a": 3,
+     "w": "Salvo means a sudden burst of many words, and a burst of reader responses is exactly that."
+    },
+    {
+     "q": "The referee's decision caused a heated argument that quickly escalated into a ___.",
+     "c": [
+      "paradox",
+      "brawl",
+      "perjury",
+      "flaw"
+     ],
+     "a": 1,
+     "w": "Brawl means a noisy fight, and an argument that escalates among people becomes a fight."
+    },
+    {
+     "q": "Rather than investigate the situation, the principal chose to ___ that the report was accurate.",
+     "c": [
+      "presume",
+      "fluster",
+      "detest",
+      "nurture"
+     ],
+     "a": 0,
+     "w": "Presume means to believe something is true without proof, which is what choosing not to investigate means."
+    },
+    {
+     "q": "The officer remained ___ even though there had been no reports of danger for several hours.",
+     "c": [
+      "fledgling",
+      "proficient",
+      "vigilant",
+      "domestic"
+     ],
+     "a": 2,
+     "w": "Vigilant means watching carefully for danger, and staying alert with no reports is exactly that."
+    },
+    {
+     "q": "The athlete's ___ disregard for the competition rules resulted in immediate disqualification.",
+     "c": [
+      "notable",
+      "prior",
+      "domestic",
+      "flagrant"
+     ],
+     "a": 3,
+     "w": "Flagrant means so obvious and wrong that it shocks people, which fits breaking the rules openly."
+    },
+    {
+     "q": "The company provided additional training until its employees became ___ in operating the new equipment.",
+     "c": [
+      "careless",
+      "proficient",
+      "vigilant",
+      "less confident"
+     ],
+     "a": 1,
+     "w": "Proficient means good at something because of practice, and extra training is that practice."
+    },
+    {
+     "q": "Visitors must obtain ___ permission before entering the restricted research facility.",
+     "c": [
+      "notable",
+      "domestic",
+      "prior",
+      "flagrant"
+     ],
+     "a": 2,
+     "w": "Prior means earlier in time, so prior permission is asked for before you enter."
+    },
+    {
+     "q": "The government introduced new measures to encourage ___ production and reduce dependence on imported goods.",
+     "c": [
+      "domestic",
+      "vigilant",
+      "fledgling",
+      "proficient"
+     ],
+     "a": 0,
+     "w": "Domestic production is production inside the country, which is what reduces the need for imports."
+    },
+    {
+     "q": "The technician suspected that something was ___ when the computer repeatedly shut down without warning.",
+     "c": [
+      "notable",
+      "prior",
+      "foremost",
+      "amiss"
+     ],
+     "a": 3,
+     "w": "Amiss means wrong or not as it should be, and a computer shutting down without warning is that."
+    },
+    {
+     "q": "Which sentence uses fledgling correctly?",
+     "c": [
+      "The fledgling professor had taught at the university for fifty years.",
+      "The fledgling organization was still developing its identity and reputation.",
+      "The fledgling mountain had stood unchanged for centuries, long before any of the nearby villages were built.",
+      "The fledgling tradition had been firmly established for generations."
+     ],
+     "a": 1,
+     "w": "Fledgling means new and just starting, and an organization still building its identity fits that."
+    },
+    {
+     "q": "Which situation best demonstrates wrath?",
+     "c": [
+      "A student quietly considers an unfamiliar question.",
+      "A coach calmly explains a mistake.",
+      "A customer reacts with intense anger after discovering deliberate dishonesty.",
+      "A teacher expresses mild disappointment about an incomplete assignment and asks the student to try again."
+     ],
+     "a": 2,
+     "w": "Wrath means very strong anger, and intense anger over dishonesty is the only situation that shows it."
+    },
+    {
+     "q": "Which sentence uses notable correctly?",
+     "c": [
+      "The discovery was a notable achievement that attracted international attention.",
+      "The notable password was impossible to remember because it was complicated.",
+      "He was notable because he remained completely unnoticed by everyone.",
+      "The notable temperature was exactly the same as usual and attracted no interest."
+     ],
+     "a": 0,
+     "w": "Notable means worth noticing because it is important, and an achievement that drew international attention is that."
+    },
+    {
+     "q": "Which situation best illustrates the meaning of fluster?",
+     "c": [
+      "A student prepares carefully for a presentation.",
+      "A speaker becomes more confident after receiving encouragement from a supportive audience.",
+      "A teacher explains a difficult concept clearly.",
+      "Unexpected interruptions cause a speaker to become nervous and confused."
+     ],
+     "a": 3,
+     "w": "Fluster means to make someone nervous and confused, and unexpected interruptions do exactly that to a speaker."
+    },
+    {
+     "q": "Which sentence expresses the strongest meaning of detest?",
+     "c": [
+      "I occasionally disagree with his decisions.",
+      "I find cruelty completely hateful and unacceptable.",
+      "I prefer reading to watching television.",
+      "I am slightly disappointed by the results of the recent competition."
+     ],
+     "a": 1,
+     "w": "Detest means to hate something strongly, and finding cruelty completely hateful is the strongest of these."
+    },
+    {
+     "q": "Choose the word closest in meaning to presume: Without sufficient evidence, we should not presume that the accusation is true.",
+     "c": [
+      "Demonstrate",
+      "Investigate",
+      "Assume",
+      "Deny"
+     ],
+     "a": 2,
+     "w": "Presume means to believe something without proof, and assume means the same."
+    },
+    {
+     "q": "Choose the word closest in meaning to flaw: The researchers discovered a significant flaw in the experiment.",
+     "c": [
+      "Defect",
+      "Improvement",
+      "Outcome",
+      "Observation"
+     ],
+     "a": 0,
+     "w": "Flaw means a fault that makes something imperfect, and a defect is the same thing."
+    },
+    {
+     "q": "Choose the word closest in meaning to domestic: The company decided to focus on the domestic market.",
+     "c": [
+      "International",
+      "Industrial",
+      "Available only in large cities",
+      "Within the country"
+     ],
+     "a": 3,
+     "w": "Domestic means inside your own country, which is what within the country means."
+    },
+    {
+     "q": "Choose the word closest in meaning to momentum: The movement continued to gain momentum throughout the year.",
+     "c": [
+      "Opposition",
+      "Driving force",
+      "A complete loss of direction",
+      "Resistance"
+     ],
+     "a": 1,
+     "w": "Momentum is the force that keeps something moving forward, which is what a driving force means."
+    },
+    {
+     "q": "Choose the word closest in meaning to notable: The scientist's notable achievements earned him widespread recognition.",
+     "c": [
+      "Ordinary",
+      "Controversial",
+      "Remarkable",
+      "Unexpected"
+     ],
+     "a": 2,
+     "w": "Notable means worth noticing because it is important, and remarkable means the same."
+    },
+    {
+     "q": "Choose the word most nearly opposite to proficient: The organization appointed a proficient technician to maintain its equipment.",
+     "c": [
+      "Unskilled",
+      "Experienced",
+      "Capable",
+      "Qualified"
+     ],
+     "a": 0,
+     "w": "Proficient means skilled, so its opposite is unskilled."
+    },
+    {
+     "q": "Choose the word most nearly opposite to vigilant: The inspectors remained vigilant throughout the investigation.",
+     "c": [
+      "Watchful and alert",
+      "Cautious",
+      "Attentive",
+      "Inattentive"
+     ],
+     "a": 3,
+     "w": "Vigilant means watching carefully for danger, so its opposite is inattentive, meaning not paying attention."
+    },
+    {
+     "q": "Choose the word most nearly opposite to amiss: The mechanic discovered that something was amiss with the engine.",
+     "c": [
+      "Not working correctly",
+      "In proper order",
+      "Abnormal",
+      "Unreliable"
+     ],
+     "a": 1,
+     "w": "Amiss means wrong or not as it should be, so its opposite is in proper order."
+    },
+    {
+     "q": "Choose the word most nearly opposite to domestic: The airline recently introduced additional domestic flights.",
+     "c": [
+      "Regional",
+      "Within the same country",
+      "International",
+      "National"
+     ],
+     "a": 2,
+     "w": "Domestic means inside one country, so its opposite is international, meaning between countries."
+    },
+    {
+     "q": "Choose the word most nearly opposite to wrath: The manager's unexpected announcement was met with considerable wrath.",
+     "c": [
+      "Delight",
+      "Resentment",
+      "Indignation",
+      "Outrage"
+     ],
+     "a": 0,
+     "w": "Wrath means very strong anger, so its opposite is delight, which means great pleasure."
+    }
+   ]
+  },
+  {
+   "id": "5154103",
+   "title": "G7 Descriptive Writing - Describing a Person (ADVANCED)",
+   "subject": "Writing",
+   "grade": 7,
+   "level": "Advanced",
+   "count": 30,
+   "qs": [
+    {
+     "q": "What is the primary purpose of descriptive writing?",
+     "c": [
+      "To explain to readers exactly how a machine works.",
+      "To persuade readers to accept the writer's opinion.",
+      "To create a vivid impression in the reader's mind.",
+      "To list the events of a story in exact time order."
+     ],
+     "a": 2,
+     "w": "Descriptive writing paints a picture in the reader's mind, so its purpose is to create a vivid impression."
+    },
+    {
+     "q": "Which combination of details is most effective when describing a person?",
+     "c": [
+      "Physical appearance, personality, behavior, and mannerisms.",
+      "Age, nationality, home address, telephone number, and school.",
+      "Historical events, important dates, and statistics from books.",
+      "Opinions, personal arguments, and counterarguments from others."
+     ],
+     "a": 0,
+     "w": "A person comes alive through looks, character, actions and habits, so that combination is the most effective."
+    },
+    {
+     "q": "Which technique allows readers to understand a person's personality through actions rather than direct statements?",
+     "c": [
+      "Repetition",
+      "Summarizing",
+      "Direct explanation",
+      "Show, don't tell"
+     ],
+     "a": 3,
+     "w": "Show, don't tell lets the reader see what a person does and work out the character, so it is the right technique."
+    },
+    {
+     "q": "What is a dominant impression in descriptive writing?",
+     "c": [
+      "The longest and most detailed description in the whole essay.",
+      "The main feeling or overall image created about the subject.",
+      "The first physical feature of the person mentioned by the writer.",
+      "The final sentence of the essay, which closes the description."
+     ],
+     "a": 1,
+     "w": "A dominant impression is the one feeling or picture the whole description leaves, so that is the answer."
+    },
+    {
+     "q": "Which information is least relevant when describing a person's character?",
+     "c": [
+      "How the person responds to difficult situations.",
+      "How the person treats other people in daily life.",
+      "The exact population of the person's hometown.",
+      "The person's habits, attitudes, and opinions."
+     ],
+     "a": 2,
+     "w": "The population of a hometown says nothing about character, so it is the least relevant detail."
+    },
+    {
+     "q": "Which sentence provides the most vivid description of a person's appearance?",
+     "c": [
+      "His silver hair framed a narrow face, and deep wrinkles surrounded his thoughtful eyes.",
+      "He was quite an old man with grey hair and a thin face that showed a few deep wrinkles.",
+      "He looked fairly normal for a man of his age, with a friendly face and a quiet manner.",
+      "His appearance was quite interesting and made people in the room want to look at him."
+     ],
+     "a": 0,
+     "w": "Silver hair, a narrow face and deep wrinkles around thoughtful eyes give the reader a clear picture, so that sentence is the most vivid."
+    },
+    {
+     "q": "Which word most precisely describes someone who remains calm and confident under pressure?",
+     "c": [
+      "Cheerful",
+      "Energetic",
+      "Sociable",
+      "Composed"
+     ],
+     "a": 3,
+     "w": "Composed means calm and in control, so it is the precise word for someone steady under pressure."
+    },
+    {
+     "q": "Which sentence best replaces the general statement \"He was very kind\"?",
+     "c": [
+      "He was a nice person with a good personality and a very friendly way with people.",
+      "He patiently listened to others and offered help without expecting anything in return.",
+      "He was extremely kind and very helpful to everyone in his class, and he was friendly too.",
+      "Everyone who knew him thought that he was a really good person with a very kind heart."
+     ],
+     "a": 1,
+     "w": "Listening patiently and helping without reward shows kindness through action, so it is the best replacement."
+    },
+    {
+     "q": "Which adjective has the most positive connotation when describing someone who refuses to give up?",
+     "c": [
+      "Stubborn",
+      "Inflexible",
+      "Determined",
+      "Unreasonable"
+     ],
+     "a": 2,
+     "w": "Determined is the positive word for refusing to give up, so it has the most positive connotation."
+    },
+    {
+     "q": "Which sentence uses the most effective descriptive verb?",
+     "c": [
+      "He strode confidently into the crowded room.",
+      "He went into the crowded room at a fast pace.",
+      "He got into the crowded room after a short time.",
+      "He was inside the crowded room for the lesson."
+     ],
+     "a": 0,
+     "w": "Strode means walked with long, confident steps, so it is the most effective descriptive verb."
+    },
+    {
+     "q": "Which sentence primarily appeals to the sense of hearing?",
+     "c": [
+      "His pale blue eyes reflected the bright morning sunlight.",
+      "His rough hands showed the hard work of many years.",
+      "A faint scent of strong coffee surrounded him all day.",
+      "His deep, gentle voice echoed through the hallway."
+     ],
+     "a": 3,
+     "w": "A deep, gentle voice echoing in a hallway is heard, so it appeals to hearing."
+    },
+    {
+     "q": "Which sentence primarily appeals to the sense of touch?",
+     "c": [
+      "His bright red scarf caught everyone's attention today.",
+      "His handshake was firm, and his palms felt rough.",
+      "His loud laughter filled the quiet classroom at once.",
+      "The strong scent of fresh mint followed him around."
+     ],
+     "a": 1,
+     "w": "A firm handshake and rough palms are felt by the hand, so this sentence appeals to touch."
+    },
+    {
+     "q": "Which sentence combines visual and auditory imagery?",
+     "c": [
+      "His cold, rough hands felt like sandpaper after the long walk outside.",
+      "He smelled of fresh roses and clean soap every single morning.",
+      "His bright eyes sparkled as his cheerful laughter filled the room.",
+      "His dark jacket was neatly folded on the chair beside the door."
+     ],
+     "a": 2,
+     "w": "Bright eyes are seen and cheerful laughter is heard, so this sentence combines sight and sound."
+    },
+    {
+     "q": "Which detail would best help readers imagine a person's nervousness?",
+     "c": [
+      "His fingers trembled as he repeatedly adjusted his collar.",
+      "He wore a blue jacket that he had bought last winter in town.",
+      "He lived near the school and usually walked there each morning.",
+      "He arrived at nine o'clock and sat near the window at the back."
+     ],
+     "a": 0,
+     "w": "Trembling fingers and a collar being adjusted again and again show nerves in action, so this detail works best."
+    },
+    {
+     "q": "Why are sensory details important in descriptive writing?",
+     "c": [
+      "They make every sentence in the whole essay much longer.",
+      "They remove the writer's need for any clear organization.",
+      "They take the place of the writer's main idea completely.",
+      "They help readers experience the subject more vividly."
+     ],
+     "a": 3,
+     "w": "Sensory details let the reader see, hear and feel the subject, so they help readers experience it more vividly."
+    },
+    {
+     "q": "Which sentence contains a simile?",
+     "c": [
+      "His eyes were two shining stars in the night.",
+      "His voice was as gentle as a summer breeze.",
+      "His bright smile lit up the whole room that day.",
+      "He carried a heavy bag all the way to class."
+     ],
+     "a": 1,
+     "w": "As gentle as a summer breeze compares his voice to a breeze with as, so it is a simile."
+    },
+    {
+     "q": "Which sentence contains a metaphor?",
+     "c": [
+      "He moved like a professional athlete today.",
+      "His hands were as cold as ice in the winter.",
+      "My grandfather is the rock of our family.",
+      "His voice sounded like thunder in the hall."
+     ],
+     "a": 2,
+     "w": "My grandfather is the rock of our family calls him a rock, so it is a metaphor."
+    },
+    {
+     "q": "What does the metaphor \"His words were daggers\" suggest?",
+     "c": [
+      "His words were cruel and emotionally painful.",
+      "He spoke very quietly so that nobody could hear him.",
+      "He was unable to express himself clearly at all.",
+      "His words were difficult for others to understand."
+     ],
+     "a": 0,
+     "w": "Daggers are sharp weapons, so saying words were daggers means they cut and hurt."
+    },
+    {
+     "q": "Which sentence uses hyperbole?",
+     "c": [
+      "His eyes were dark brown and his hair was cut quite short.",
+      "He walked slowly toward the classroom door and opened it.",
+      "His voice sounded gentle and calm when he spoke to the class.",
+      "His smile was wide enough to light up the entire universe."
+     ],
+     "a": 3,
+     "w": "A smile wide enough to light the entire universe is an exaggeration, so it is hyperbole."
+    },
+    {
+     "q": "Which figurative expression best describes a person who remains calm during difficulties?",
+     "c": [
+      "He was a volcano waiting to erupt.",
+      "He was an anchor in a raging storm.",
+      "He was a leaf carried by the wind.",
+      "He was a time bomb about to go off."
+     ],
+     "a": 1,
+     "w": "An anchor holds a ship steady in a storm, so it is the image for a person who stays calm."
+    },
+    {
+     "q": "Which sentence best shows that a person is generous?",
+     "c": [
+      "He was the most generous person that I have ever met in my whole life.",
+      "Everyone in the class described him as a very generous and helpful person.",
+      "He regularly shared his lunch with classmates who had forgotten theirs.",
+      "Generosity was one of the best qualities that he had as a young person."
+     ],
+     "a": 2,
+     "w": "Sharing lunch with classmates shows generosity through action, so it is the best sentence."
+    },
+    {
+     "q": "Which sentence best shows that a person is angry?",
+     "c": [
+      "His jaw tightened, and he slammed his notebook onto the desk.",
+      "He was extremely angry about the situation in the classroom.",
+      "He felt quite unhappy about the whole situation that day at school.",
+      "He was an angry young man who often lost his temper in class."
+     ],
+     "a": 0,
+     "w": "A tightening jaw and a slammed notebook let us see the anger, so it is the best sentence."
+    },
+    {
+     "q": "Read: \"Although the question was difficult, Adam raised his hand, stood confidently, and explained his reasoning without hesitation.\" Which personality trait is revealed?",
+     "c": [
+      "Self-importance",
+      "Impulsiveness",
+      "Carelessness",
+      "Self-confidence"
+     ],
+     "a": 3,
+     "w": "Raising a hand on a hard question and explaining without hesitation shows belief in himself, so the trait is self-confidence."
+    },
+    {
+     "q": "Read: \"Whenever someone spoke, Mr. Hassan listened carefully, maintained eye contact, and waited until the speaker had finished.\" Which personality trait is most evident?",
+     "c": [
+      "Determination",
+      "Attentiveness",
+      "Independence",
+      "Seriousness"
+     ],
+     "a": 1,
+     "w": "Listening closely, keeping eye contact and waiting for the speaker to finish all show attentiveness."
+    },
+    {
+     "q": "Which sentence best shows that someone is hardworking?",
+     "c": [
+      "He was a hardworking and responsible student in every one of his school subjects.",
+      "His friends and his teachers all said that he was a very hardworking student.",
+      "While others rested, he continued reviewing his notes and correcting his mistakes.",
+      "He strongly believed that hard work was the most important thing for success in life."
+     ],
+     "a": 2,
+     "w": "Working on notes while others rest shows effort in action, so it is the best sentence."
+    },
+    {
+     "q": "Which is the most effective opening sentence for a descriptive essay about an inspiring teacher?",
+     "c": [
+      "Among the many people who have influenced my life, Mr. Ahmed stands out for his remarkable patience and quiet determination.",
+      "I am going to write an essay about a teacher who taught me English last year at my school in Riyadh, in Saudi Arabia.",
+      "Teachers work in schools, teach students many different subjects, correct homework every night, and give tests at the end of each unit.",
+      "My teacher has a wooden desk, a chair, a whiteboard, a computer, and a large cupboard full of books in the classroom."
+     ],
+     "a": 0,
+     "w": "It names the teacher, gives a clear impression of him and pulls the reader in, so it is the strongest opening."
+    },
+    {
+     "q": "Which organizational structure is most appropriate for a descriptive essay about a person?",
+     "c": [
+      "Conclusion, Introduction, Physical appearance, Personality, and Ending",
+      "Arguments, Counterarguments, Evidence, Recommendation, and Final Conclusion",
+      "Problem, Causes, Solutions, Results, Final Recommendation, Conclusion",
+      "Introduction, Physical appearance, Personality and behavior, Conclusion"
+     ],
+     "a": 3,
+     "w": "A description of a person moves from opening to looks to character and closes, so Introduction, Physical appearance, Personality and behavior, Conclusion fits."
+    },
+    {
+     "q": "Which sentence would be the most effective topic sentence for a paragraph describing someone's personality?",
+     "c": [
+      "My uncle is forty-five years old, and he works in a big bank in the middle of the busy city center.",
+      "Beyond his serious appearance, my uncle possesses a remarkably generous and compassionate nature.",
+      "My uncle usually wears a black jacket, dark trousers, and black shoes whenever he goes to work.",
+      "My uncle lives in a large house with a big garden and a small garage in front of the house."
+     ],
+     "a": 1,
+     "w": "Beyond his serious appearance, my uncle possesses a remarkably generous nature sets up a paragraph about character, so it is the best topic sentence."
+    },
+    {
+     "q": "Which revision eliminates unnecessary repetition and improves descriptive quality? Original: \"He was a nice man who had a nice smile and a nice personality.\"",
+     "c": [
+      "He was a very nice man with a really nice personality and a nice smile.",
+      "He was nice, and his smile was nice too, and he had a nice personality.",
+      "His warm smile and compassionate nature made everyone feel welcome.",
+      "He was a good man who was nice to people and had a nice smile."
+     ],
+     "a": 2,
+     "w": "His warm smile and compassionate nature made everyone feel welcome replaces three uses of nice with exact words and a clear effect."
+    },
+    {
+     "q": "Which is the most effective concluding sentence for a descriptive essay about an admired grandfather?",
+     "c": [
+      "His wisdom, patience, and quiet strength have shaped the person I hope to become.",
+      "My grandfather is old and has gray hair, and he lives with us in our house in the city.",
+      "That is everything I know about my grandfather and about his life in our family.",
+      "In conclusion, my grandfather is a person in my family who is very old and kind."
+     ],
+     "a": 0,
+     "w": "His wisdom, patience, and quiet strength have shaped the person I hope to become ties the description back to the writer, so it closes the essay best."
+    }
+   ]
+  },
+  {
+   "id": "oq-g7-grammar-w17",
+   "title": "01 · 14-12-2026 · Demonstratives & Adverbs (ADVANCED)",
+   "subject": "Grammar",
+   "grade": 7,
+   "level": "Advanced",
+   "count": 30,
+   "qs": [
+    {
+     "q": "Demonstratives · In which sentence is \"that\" a demonstrative PRONOUN?",
+     "c": [
+      "The book that I bought is on the table.",
+      "She said that she would be late.",
+      "That is the book I bought yesterday.",
+      "That book on the shelf is mine."
+     ],
+     "a": 2,
+     "w": "Here that stands alone as the subject of is, pointing to the book, so it is a demonstrative pronoun."
+    },
+    {
+     "q": "Demonstratives · In which sentence is \"those\" a demonstrative ADJECTIVE?",
+     "c": [
+      "Those gloves belong to my sister.",
+      "I have never seen those before.",
+      "Those are my sister's gloves.",
+      "Give those to your brother, please."
+     ],
+     "a": 0,
+     "w": "Those comes straight before the noun gloves and points it out, so it is a demonstrative adjective."
+    },
+    {
+     "q": "Demonstratives · The climate here is milder than ___ in the north.",
+     "c": [
+      "this",
+      "those",
+      "these",
+      "that"
+     ],
+     "a": 3,
+     "w": "That stands for the singular noun climate already mentioned, so it repeats the noun without writing it twice."
+    },
+    {
+     "q": "Demonstratives · The prices in this shop are lower than ___ in the market.",
+     "c": [
+      "this",
+      "those",
+      "that",
+      "these"
+     ],
+     "a": 1,
+     "w": "Those stands for the plural noun prices already mentioned, so it is a demonstrative pronoun."
+    },
+    {
+     "q": "Demonstratives · Her marks this term are better than ___ she got last term.",
+     "c": [
+      "that",
+      "those",
+      "this",
+      "these"
+     ],
+     "a": 1,
+     "w": "Those stands for the plural noun marks, so it is the right demonstrative pronoun here."
+    },
+    {
+     "q": "Demonstratives · The referee made three bad calls, and that cost us the match. What does \"that\" refer to?",
+     "c": [
+      "the word calls in the sentence",
+      "the referee himself",
+      "the lost match at the end",
+      "the three bad calls"
+     ],
+     "a": 3,
+     "w": "That points back to the whole idea of the referee making three bad calls, not to one word."
+    },
+    {
+     "q": "Demonstratives · Which sentence is correct?",
+     "c": [
+      "Those of you who finished may leave early.",
+      "Them of you who finished may leave early.",
+      "Those of you who finished may leaves early.",
+      "That of you who finished may leave early."
+     ],
+     "a": 0,
+     "w": "Those is the plural demonstrative pronoun that those of you needs, and the verb may leave is correct."
+    },
+    {
+     "q": "Demonstratives · Which sentence is correct?",
+     "c": [
+      "These kind of mistakes are easy to avoid.",
+      "This kinds of mistakes is easy to avoid.",
+      "This kind of mistake is easy to avoid.",
+      "These kinds of mistake are easy to avoid."
+     ],
+     "a": 2,
+     "w": "Kind is singular, so it takes this and is, and mistake stays singular after kind of."
+    },
+    {
+     "q": "Demonstratives · Which sentence is correct?",
+     "c": [
+      "Those there shoes are mine.",
+      "Them shoes there are mine.",
+      "That shoes there are mine.",
+      "Those shoes there are mine."
+     ],
+     "a": 3,
+     "w": "Those agrees with the plural noun shoes, and there comes after the noun instead of inside those shoes."
+    },
+    {
+     "q": "Demonstratives · In \"The rules in this school are stricter than those in ours\", what does \"those\" replace?",
+     "c": [
+      "this school",
+      "the rules",
+      "ours",
+      "the word stricter"
+     ],
+     "a": 1,
+     "w": "Those stands for the rules already mentioned, so it is a demonstrative pronoun replacing a plural noun."
+    },
+    {
+     "q": "Demonstratives · Which word does \"these\" point out in \"These two exercises are the hardest in the unit\"?",
+     "c": [
+      "the word unit",
+      "the word two",
+      "exercises",
+      "the word hardest"
+     ],
+     "a": 2,
+     "w": "These comes before the noun exercises and points it out, so exercises is the noun it points to."
+    },
+    {
+     "q": "Demonstratives · Choose the sentence that uses a demonstrative to refer back to a whole idea.",
+     "c": [
+      "I forgot my keys again, and that ruined my day.",
+      "I forgot my keys again, and those ruined my day.",
+      "I forgot my keys again, and these ruined my day.",
+      "I forgot my keys again, and them ruined my day."
+     ],
+     "a": 0,
+     "w": "That points back to the whole idea of forgetting the keys again, and it is singular."
+    },
+    {
+     "q": "Demonstratives · Which sentence is correct?",
+     "c": [
+      "Those students in the back row are too noisy.",
+      "That students in the back row are far too noisy.",
+      "Those student in the back row are too noisy.",
+      "Them students in the back row are too noisy."
+     ],
+     "a": 0,
+     "w": "Those agrees with the plural noun students, and the verb are agrees with it too."
+    },
+    {
+     "q": "Demonstratives · In \"I have never seen it this busy\", what is the word \"this\" doing?",
+     "c": [
+      "It is a demonstrative pronoun.",
+      "It is a demonstrative adjective.",
+      "It is an adverb of degree.",
+      "It is a personal pronoun."
+     ],
+     "a": 2,
+     "w": "This tells how busy, so it works as an adverb of degree, not as a demonstrative."
+    },
+    {
+     "q": "Demonstratives · Which sentence is correct?",
+     "c": [
+      "Them who finished early may go home.",
+      "Those who finished early may go home.",
+      "That who finished early may go home.",
+      "Those who finished early may goes home."
+     ],
+     "a": 1,
+     "w": "Those is the plural demonstrative pronoun used as the subject, and may go is correct after it."
+    },
+    {
+     "q": "Adverbs · Which word completes the sentence? \"She is a hard worker, and she works ___.\"",
+     "c": [
+      "hardest",
+      "hardly",
+      "hardly ever",
+      "hard"
+     ],
+     "a": 3,
+     "w": "Hard is both an adjective and an adverb, so it describes how she works without adding -ly."
+    },
+    {
+     "q": "Adverbs · Which word completes the sentence? \"He ___ finished the race; he was almost last.\"",
+     "c": [
+      "hard",
+      "hardly",
+      "hardest",
+      "harden"
+     ],
+     "a": 1,
+     "w": "Hardly means almost not, which fits the idea that he almost did not finish."
+    },
+    {
+     "q": "Adverbs · Which sentence uses a word ending in -ly as an ADJECTIVE?",
+     "c": [
+      "She spoke in a lovely voice.",
+      "He answered the question correctly.",
+      "They arrived early and waited quietly.",
+      "The team played badly today."
+     ],
+     "a": 0,
+     "w": "Lovely describes the noun voice, so it is an adjective even though it ends in -ly."
+    },
+    {
+     "q": "Adverbs · Which sentence uses \"early\" as an ADVERB?",
+     "c": [
+      "We caught the early train to school.",
+      "The early bird catches the worm.",
+      "We arrived early for the match.",
+      "She has an early appointment today."
+     ],
+     "a": 2,
+     "w": "Early tells when we arrived, so it describes the verb arrived."
+    },
+    {
+     "q": "Adverbs · Which sentence uses the comparative adverb correctly?",
+     "c": [
+      "She speaks most carefully than her brother.",
+      "She speaks carefullier than her brother.",
+      "She speaks more carefully than her brother.",
+      "She speaks more careful than her brother."
+     ],
+     "a": 2,
+     "w": "More carefully is the comparative of the adverb carefully, and than completes the comparison."
+    },
+    {
+     "q": "Adverbs · What is the correct superlative form of the adverb \"neatly\"?",
+     "c": [
+      "most neatly",
+      "more neatly",
+      "neatliest",
+      "neatly most"
+     ],
+     "a": 0,
+     "w": "Neatly takes most to form the superlative, because long adverbs use most rather than -est."
+    },
+    {
+     "q": "Adverbs · Which word completes the sentence? \"He did ___ in the test than last time.\"",
+     "c": [
+      "more well",
+      "better",
+      "gooder",
+      "best"
+     ],
+     "a": 1,
+     "w": "Better is the irregular comparative of the adverb well, and than shows a comparison."
+    },
+    {
+     "q": "Adverbs · Which word completes the sentence? \"She sang ___ today than yesterday.\"",
+     "c": [
+      "baddest",
+      "worst",
+      "worser",
+      "worse"
+     ],
+     "a": 3,
+     "w": "Worse is the irregular comparative of badly, and than shows the comparison."
+    },
+    {
+     "q": "Adverbs · Which sentence is correct?",
+     "c": [
+      "She is always late for the first lesson.",
+      "She always is late for the first lesson.",
+      "Always she is late for the first lesson.",
+      "She is late always for the first lesson."
+     ],
+     "a": 0,
+     "w": "An adverb of frequency goes after the verb be, so is always late is the natural order."
+    },
+    {
+     "q": "Adverbs · Which sentence places the adverb of manner most naturally?",
+     "c": [
+      "Quickly he finished his homework before dinner.",
+      "He finished his quickly homework before dinner.",
+      "He finished quickly his homework before dinner at home.",
+      "He finished his homework quickly before dinner."
+     ],
+     "a": 3,
+     "w": "The adverb quickly follows the object homework, which is the usual place for an adverb of manner."
+    },
+    {
+     "q": "Adverbs · In \"The instructions were surprisingly clear\", which word does \"surprisingly\" modify?",
+     "c": [
+      "instructions",
+      "clear",
+      "were",
+      "surprisingly"
+     ],
+     "a": 1,
+     "w": "Surprisingly tells how clear the instructions were, so it modifies the adjective clear."
+    },
+    {
+     "q": "Adverbs · In \"She finished the race remarkably quickly\", which word does \"remarkably\" modify?",
+     "c": [
+      "finished",
+      "race",
+      "quickly",
+      "remarkably"
+     ],
+     "a": 2,
+     "w": "Remarkably tells how quickly she finished, so it modifies another adverb."
+    },
+    {
+     "q": "Adverbs · Which word completes the sentence? \"The soup tastes ___.\"",
+     "c": [
+      "well",
+      "good",
+      "goodly",
+      "goodness"
+     ],
+     "a": 1,
+     "w": "Taste is a linking verb here, so it takes the adjective good, not the adverb well."
+    },
+    {
+     "q": "Adverbs · Which word is an ADVERB in \"The hall was nearly empty when we arrived\"?",
+     "c": [
+      "hall",
+      "arrived",
+      "empty",
+      "nearly"
+     ],
+     "a": 3,
+     "w": "Nearly tells how empty the hall was, so it describes the adjective empty."
+    },
+    {
+     "q": "Adverbs · Which word completes the sentence? \"She looked ___ at the broken window.\"",
+     "c": [
+      "angrily",
+      "angry",
+      "angrier",
+      "angry like"
+     ],
+     "a": 0,
+     "w": "Here looked is an action, so it takes the adverb angrily to tell how she looked at the window."
+    }
+   ]
+  },
+  {
+   "id": "g4en1",
+   "title": "Grade 4 English · Vocabulary, Long a, Contractions, Sight Words · Team game",
+   "subject": "Vocabulary",
+   "grade": 4,
+   "level": "Core",
+   "count": 30,
+   "qs": [
+    {
+     "q": "Which word names the colour of grass and leaves?",
+     "c": [
+      "green",
+      "grow",
+      "pretty",
+      "water"
+     ],
+     "a": 0,
+     "w": "The answer is “green”. Green is the colour of grass and leaves."
+    },
+    {
+     "q": "Which word means to become bigger?",
+     "c": [
+      "green",
+      "pretty",
+      "grow",
+      "together"
+     ],
+     "a": 2,
+     "w": "The answer is “grow”. To grow is to become bigger, like a plant."
+    },
+    {
+     "q": "Which word means nice to look at?",
+     "c": [
+      "green",
+      "pretty",
+      "grow",
+      "sunshine"
+     ],
+     "a": 1,
+     "w": "The answer is “pretty”. Pretty means nice or beautiful to look at."
+    },
+    {
+     "q": "Which word tells you it is a good idea to do something?",
+     "c": [
+      "water",
+      "pretty",
+      "together",
+      "should"
+     ],
+     "a": 3,
+     "w": "The answer is “should”. We use should when we say the right thing to do."
+    },
+    {
+     "q": "Which word means with each other?",
+     "c": [
+      "pretty",
+      "grow",
+      "together",
+      "beautiful"
+     ],
+     "a": 2,
+     "w": "The answer is “together”. Together means in one group, with each other."
+    },
+    {
+     "q": "What do we call the clear liquid we drink and give to plants?",
+     "c": [
+      "water",
+      "green",
+      "grow",
+      "pretty"
+     ],
+     "a": 0,
+     "w": "The answer is “water”. Water is the liquid we drink and pour on plants."
+    },
+    {
+     "q": "The plant needs sun and ______ to grow.",
+     "c": [
+      "pretty",
+      "together",
+      "green",
+      "water"
+     ],
+     "a": 3,
+     "w": "The answer is “water”. Plants need water to grow."
+    },
+    {
+     "q": "We plant the seeds ______, so the job is faster.",
+     "c": [
+      "pretty",
+      "together",
+      "green",
+      "beautiful"
+     ],
+     "a": 1,
+     "w": "The answer is “together”. Together means the children do it as a group."
+    },
+    {
+     "q": "Which word has the long a sound, like in 'cake'?",
+     "c": [
+      "rabbit",
+      "rain",
+      "bag",
+      "hat"
+     ],
+     "a": 1,
+     "w": "The answer is “rain”. Rain has the long a sound, spelled ai."
+    },
+    {
+     "q": "Which word ends with the long a sound spelled ay?",
+     "c": [
+      "pencil",
+      "pen",
+      "pot",
+      "play"
+     ],
+     "a": 3,
+     "w": "The answer is “play”. Play ends with the long a sound spelled ay."
+    },
+    {
+     "q": "Which word has the long a sound?",
+     "c": [
+      "name",
+      "number",
+      "nap",
+      "nut"
+     ],
+     "a": 0,
+     "w": "The answer is “name”. Name has the long a sound, spelled a with a silent e."
+    },
+    {
+     "q": "Which word has the long a sound, spelled ai?",
+     "c": [
+      "turtle",
+      "trip",
+      "train",
+      "truck"
+     ],
+     "a": 2,
+     "w": "The answer is “train”. Train has the long a sound, spelled ai."
+    },
+    {
+     "q": "Which word ends with the long a sound, spelled ay?",
+     "c": [
+      "dog",
+      "duck",
+      "desk",
+      "day"
+     ],
+     "a": 3,
+     "w": "The answer is “day”. Day ends with the long a sound, spelled ay."
+    },
+    {
+     "q": "Which word does NOT have the long a sound?",
+     "c": [
+      "game",
+      "map",
+      "wait",
+      "came"
+     ],
+     "a": 1,
+     "w": "The answer is “map”. Map has the short a sound; the other three have the long a sound."
+    },
+    {
+     "q": "Which word has the same long a sound as 'gate'?",
+     "c": [
+      "window",
+      "wet",
+      "wait",
+      "wig"
+     ],
+     "a": 2,
+     "w": "The answer is “wait”. Wait has the long a sound, spelled ai."
+    },
+    {
+     "q": "Which spelling is right for the long a sound at the end of 'tod___'?",
+     "c": [
+      "today",
+      "toda",
+      "todai",
+      "todday"
+     ],
+     "a": 0,
+     "w": "The answer is “today”. Today ends with the long a sound spelled ay."
+    },
+    {
+     "q": "What is the contraction for 'is not'?",
+     "c": [
+      "isn't",
+      "isnt'",
+      "is'not",
+      "isnot"
+     ],
+     "a": 0,
+     "w": "The answer is “isn't”. Is not becomes isn't; the apostrophe goes where the o is."
+    },
+    {
+     "q": "What is the contraction for 'do not'?",
+     "c": [
+      "dont'",
+      "do'nt",
+      "donott",
+      "don't"
+     ],
+     "a": 3,
+     "w": "The answer is “don't”. Do not becomes don't, with the apostrophe after the n."
+    },
+    {
+     "q": "What is the contraction for 'cannot'?",
+     "c": [
+      "cant'",
+      "ca'nt",
+      "can't",
+      "cann't"
+     ],
+     "a": 2,
+     "w": "The answer is “can't”. Cannot becomes can't, with the apostrophe after the n."
+    },
+    {
+     "q": "What is the contraction for 'are not'?",
+     "c": [
+      "arent'",
+      "aren't",
+      "are'nt",
+      "arenott"
+     ],
+     "a": 1,
+     "w": "The answer is “aren't”. Are not becomes aren't."
+    },
+    {
+     "q": "What is the contraction for 'did not'?",
+     "c": [
+      "didnt'",
+      "did'nt",
+      "didn't",
+      "didnott"
+     ],
+     "a": 2,
+     "w": "The answer is “didn't”. Did not becomes didn't."
+    },
+    {
+     "q": "What is the contraction for 'was not'?",
+     "c": [
+      "wasnt'",
+      "wasn't",
+      "was'nt",
+      "wasnott"
+     ],
+     "a": 1,
+     "w": "The answer is “wasn't”. Was not becomes wasn't."
+    },
+    {
+     "q": "What is the contraction for 'does not'?",
+     "c": [
+      "doesn't",
+      "doesnt'",
+      "does'nt",
+      "doesnott"
+     ],
+     "a": 0,
+     "w": "The answer is “doesn't”. Does not becomes doesn't."
+    },
+    {
+     "q": "Which sentence uses the apostrophe correctly?",
+     "c": [
+      "He isnt at school today, is he?",
+      "He is'nt at school today.",
+      "He isnt' at school today.",
+      "He isn't at school today."
+     ],
+     "a": 3,
+     "w": "The answer is “He isn't at school today.”. The contraction isn't needs its apostrophe after the n."
+    },
+    {
+     "q": "Which word completes: The children ______ in the park after school?",
+     "c": [
+      "helps",
+      "play",
+      "plants",
+      "want"
+     ],
+     "a": 1,
+     "w": "The answer is “play”. Play means to do something for fun."
+    },
+    {
+     "q": "Which word completes: She ______ her mother carry the bags?",
+     "c": [
+      "helps",
+      "play",
+      "plants",
+      "want"
+     ],
+     "a": 0,
+     "w": "The answer is “helps”. Helps means gives a hand to someone."
+    },
+    {
+     "q": "Which word completes: Our class ______ seeds in the garden every spring?",
+     "c": [
+      "playtime",
+      "helps",
+      "want",
+      "plants"
+     ],
+     "a": 3,
+     "w": "The answer is “plants”. Plants means puts seeds in the ground to grow."
+    },
+    {
+     "q": "Which word completes: I ______ a new pencil for my birthday?",
+     "c": [
+      "play",
+      "helps",
+      "want",
+      "plants"
+     ],
+     "a": 2,
+     "w": "The answer is “want”. Want means to wish for something."
+    },
+    {
+     "q": "Which word is spelled correctly?",
+     "c": [
+      "wont",
+      "wante",
+      "wannt",
+      "want"
+     ],
+     "a": 3,
+     "w": "The answer is “want”. Want has a short a and ends with t."
+    },
+    {
+     "q": "Which sentence uses the right verb for its subject?",
+     "c": [
+      "The girl plant seeds in the garden.",
+      "The girl plants seeds in the garden.",
+      "The girls plants seeds in the garden.",
+      "The girl planting seeds in the garden."
+     ],
+     "a": 1,
+     "w": "The answer is “The girl plants seeds in the garden.”. Girl is one person, so the verb takes -s: plants."
+    }
+   ]
+  },
+  {
+   "id": "g4sci1",
+   "title": "Grade 4 Science · Observations, Conservation, Earth · Team game",
+   "subject": "Science",
+   "grade": 4,
+   "level": "Core",
+   "count": 30,
+   "qs": [
+    {
+     "q": "What do we call looking at something carefully to learn about it?",
+     "c": [
+      "observe",
+      "write it down",
+      "ask a friend",
+      "divide it into parts"
+     ],
+     "a": 0,
+     "w": "The answer is “observe”. To observe is to look closely and notice the details."
+    },
+    {
+     "q": "What tool makes small details look bigger?",
+     "c": [
+      "a wooden ruler with marks",
+      "a clock on the wall",
+      "magnifying glass",
+      "a basket for books"
+     ],
+     "a": 2,
+     "w": "The answer is “magnifying glass”. A magnifying glass makes small things look bigger."
+    },
+    {
+     "q": "Which body part do we use to smell?",
+     "c": [
+      "elbow",
+      "nose",
+      "knee",
+      "shoulder"
+     ],
+     "a": 1,
+     "w": "The answer is “nose”. The nose is the part of the body that smells."
+    },
+    {
+     "q": "What do we call the facts we write down when we observe?",
+     "c": [
+      "stories",
+      "songs",
+      "letters",
+      "data"
+     ],
+     "a": 3,
+     "w": "The answer is “data”. Data are the facts and numbers we record."
+    },
+    {
+     "q": "Which sense tells us if something is rough or smooth?",
+     "c": [
+      "hearing",
+      "tasting",
+      "touch",
+      "sight"
+     ],
+     "a": 2,
+     "w": "The answer is “touch”. We feel rough and smooth with our skin, by touch."
+    },
+    {
+     "q": "Which tool measures how long something is?",
+     "c": [
+      "ruler",
+      "a wooden spoon for soup",
+      "a paint brush",
+      "a paper cup"
+     ],
+     "a": 0,
+     "w": "The answer is “ruler”. A ruler measures length."
+    },
+    {
+     "q": "What do we do when we say how something looks, feels or sounds?",
+     "c": [
+      "erase the board",
+      "count them again",
+      "hide the answer",
+      "describe"
+     ],
+     "a": 3,
+     "w": "The answer is “describe”. To describe is to tell what something is like."
+    },
+    {
+     "q": "Which sense do we use to hear a bird singing?",
+     "c": [
+      "smelling with our nose",
+      "hearing with our ears",
+      "touching with our skin",
+      "tasting with our tongue"
+     ],
+     "a": 1,
+     "w": "The answer is “hearing with our ears”. We hear sounds with our ears."
+    },
+    {
+     "q": "What do we call a careful look at something to learn about it?",
+     "c": [
+      "an invention",
+      "observation",
+      "a question",
+      "a direction"
+     ],
+     "a": 1,
+     "w": "The answer is “observation”. An observation is what you notice when you look carefully."
+    },
+    {
+     "q": "What should you do before you write your results?",
+     "c": [
+      "guess the answer before you look",
+      "close your eyes and wait",
+      "change the numbers",
+      "record what you saw"
+     ],
+     "a": 3,
+     "w": "The answer is “record what you saw”. Good scientists record what they actually observed."
+    },
+    {
+     "q": "What word means to use something carefully so it does not run out?",
+     "c": [
+      "conserve",
+      "waste it quickly",
+      "burn it outside",
+      "lose it again"
+     ],
+     "a": 0,
+     "w": "The answer is “conserve”. To conserve is to use something carefully and not waste it."
+    },
+    {
+     "q": "What do we call a person who works to protect nature?",
+     "c": [
+      "a driver of a school bus",
+      "a builder of new houses",
+      "conservationist",
+      "a painter of pictures"
+     ],
+     "a": 2,
+     "w": "The answer is “conservationist”. A conservationist works to protect nature."
+    },
+    {
+     "q": "What word means to keep something safe for the future?",
+     "c": [
+      "spend",
+      "throw",
+      "break",
+      "save"
+     ],
+     "a": 3,
+     "w": "The answer is “save”. To save is to keep something so it is there later."
+    },
+    {
+     "q": "What do we call water, trees and air, which living things need?",
+     "c": [
+      "toys for the classroom",
+      "resources",
+      "games for break time",
+      "shoes for the team"
+     ],
+     "a": 1,
+     "w": "The answer is “resources”. Resources are the things from nature that we use."
+    },
+    {
+     "q": "What should you do with a plastic bottle instead of throwing it away?",
+     "c": [
+      "bury it in the garden",
+      "burn it outside",
+      "recycle it",
+      "hide it in a bag"
+     ],
+     "a": 2,
+     "w": "The answer is “recycle it”. Recycling turns old plastic into something new."
+    },
+    {
+     "q": "What word means to use less of something?",
+     "c": [
+      "reduce",
+      "increase",
+      "repeat",
+      "return"
+     ],
+     "a": 0,
+     "w": "The answer is “reduce”. To reduce is to make the amount smaller."
+    },
+    {
+     "q": "What word means to use something again?",
+     "c": [
+      "reuse",
+      "remove",
+      "refuse",
+      "repair"
+     ],
+     "a": 0,
+     "w": "The answer is “reuse”. To reuse is to use something more than once."
+    },
+    {
+     "q": "What happens to plants and animals when we protect their home?",
+     "c": [
+      "they all leave",
+      "they stop growing",
+      "nothing changes",
+      "they are safer"
+     ],
+     "a": 3,
+     "w": "The answer is “they are safer”. Protecting a habitat keeps living things safe."
+    },
+    {
+     "q": "Which one wastes water?",
+     "c": [
+      "fixing a leaking pipe",
+      "taking a short shower",
+      "leaving the tap running",
+      "watering plants at night"
+     ],
+     "a": 2,
+     "w": "The answer is “leaving the tap running”. A running tap wastes water that could be saved."
+    },
+    {
+     "q": "What does conservation mean?",
+     "c": [
+      "building new roads",
+      "protecting nature",
+      "buying more things",
+      "moving to a new house"
+     ],
+     "a": 1,
+     "w": "The answer is “protecting nature”. Conservation is looking after nature so it lasts."
+    },
+    {
+     "q": "What do we call the study of the land, water and air of our planet?",
+     "c": [
+      "an art lesson",
+      "a music lesson",
+      "Earth science",
+      "a sports lesson"
+     ],
+     "a": 2,
+     "w": "The answer is “Earth science”. Earth science studies our planet and how it works."
+    },
+    {
+     "q": "Which one is a natural pattern that repeats?",
+     "c": [
+      "a broken clock",
+      "day and night",
+      "a lost book",
+      "a new shoe"
+     ],
+     "a": 1,
+     "w": "The answer is “day and night”. Day and night repeat in a pattern every 24 hours."
+    },
+    {
+     "q": "What do we call the star that gives Earth light and heat?",
+     "c": [
+      "the Sun",
+      "the Moon",
+      "a cloud",
+      "a rock"
+     ],
+     "a": 0,
+     "w": "The answer is “the Sun”. The Sun is the star that gives us light and heat."
+    },
+    {
+     "q": "What are the four seasons?",
+     "c": [
+      "morning, noon, evening and night",
+      "north, south, east and west",
+      "rock, soil, sand and mud",
+      "spring, summer, autumn, winter"
+     ],
+     "a": 3,
+     "w": "The answer is “spring, summer, autumn, winter”. The year has four seasons that repeat in a cycle."
+    },
+    {
+     "q": "What do we call the land under our feet?",
+     "c": [
+      "the sky above us",
+      "the ground",
+      "the sea",
+      "the wind"
+     ],
+     "a": 1,
+     "w": "The answer is “the ground”. The ground is the layer of soil and rock we walk on."
+    },
+    {
+     "q": "What word means to get knowledge or a skill?",
+     "c": [
+      "learn",
+      "lose it",
+      "leave it",
+      "laugh at it"
+     ],
+     "a": 0,
+     "w": "The answer is “learn”. To learn is to gain knowledge or a new skill."
+    },
+    {
+     "q": "What word means to help someone learn?",
+     "c": [
+      "push them",
+      "catch them",
+      "carry them",
+      "teach"
+     ],
+     "a": 3,
+     "w": "The answer is “teach”. To teach is to help another person learn."
+    },
+    {
+     "q": "What do we call water that falls from clouds?",
+     "c": [
+      "sand",
+      "stone",
+      "rain",
+      "smoke"
+     ],
+     "a": 2,
+     "w": "The answer is “rain”. Rain is water that falls from clouds."
+    },
+    {
+     "q": "Why does the Moon seem to change shape during the month?",
+     "c": [
+      "it melts a little bit",
+      "it grows bigger each week",
+      "it turns off at night",
+      "it moves around Earth"
+     ],
+     "a": 3,
+     "w": "The answer is “it moves around Earth”. The Moon moves around Earth, so we see different parts of it lit."
+    },
+    {
+     "q": "What does a scientist do first when studying something new?",
+     "c": [
+      "write a whole book",
+      "tell a long story",
+      "ask a question",
+      "draw a picture"
+     ],
+     "a": 2,
+     "w": "The answer is “ask a question”. Science starts with a question about the world."
+    }
+   ]
+  },
+  {
+   "id": "g7spell1",
+   "title": "G7 Spelling · Compound Words · ADVANCED",
+   "subject": "Spelling",
+   "grade": 7,
+   "level": "Advanced",
+   "count": 30,
+   "qs": [
+    {
+     "q": "Which one is spelled correctly?",
+     "c": [
+      "upstairs",
+      "upstares",
+      "upstears",
+      "upstaires"
+     ],
+     "a": 0,
+     "w": "“Upstairs” joins up + stairs, so the stairs keep their a-i."
+    },
+    {
+     "q": "Which one is spelled correctly?",
+     "c": [
+      "neverthelesee",
+      "neverteless",
+      "nevertheless",
+      "neverthaless"
+     ],
+     "a": 2,
+     "w": "“Nevertheless” is never + the + less, with both s letters in less."
+    },
+    {
+     "q": "Which one is spelled correctly?",
+     "c": [
+      "playgroung",
+      "playground",
+      "playgrounde",
+      "plaground"
+     ],
+     "a": 1,
+     "w": "“Playground” is play + ground, and ground ends in o-u-n-d."
+    },
+    {
+     "q": "Which one is spelled correctly?",
+     "c": [
+      "sunlite",
+      "sunnlight",
+      "sunlyght",
+      "sunlight"
+     ],
+     "a": 3,
+     "w": "“Sunlight” is sun + light, and light is spelled l-i-g-h-t."
+    },
+    {
+     "q": "Which one is spelled correctly?",
+     "c": [
+      "undergrownd",
+      "underground",
+      "undergrounde",
+      "undreground"
+     ],
+     "a": 1,
+     "w": "“Underground” is under + ground, with the e in under and o-u-n-d in ground."
+    },
+    {
+     "q": "Which one is spelled correctly?",
+     "c": [
+      "straitforward",
+      "straightforeward",
+      "straightforwad",
+      "straightforward"
+     ],
+     "a": 3,
+     "w": "“Straightforward” begins with straight, which has g-h-t, not strait."
+    },
+    {
+     "q": "Which one is spelled correctly?",
+     "c": [
+      "headquarters",
+      "headquatersee",
+      "headquartres",
+      "hedquarters"
+     ],
+     "a": 0,
+     "w": "“Headquarters” is head + quarters, and quarter keeps its a after u."
+    },
+    {
+     "q": "Which one is spelled correctly?",
+     "c": [
+      "breakthrew",
+      "brekthrough",
+      "breakthrough",
+      "breakthroughh"
+     ],
+     "a": 2,
+     "w": "“Breakthrough” is break + through; through is t-h-r-o-u-g-h."
+    },
+    {
+     "q": "Which one is spelled correctly?",
+     "c": [
+      "backgrownd",
+      "backgrounde",
+      "background",
+      "bakground"
+     ],
+     "a": 2,
+     "w": "“Background” is back + ground, so the c in back stays."
+    },
+    {
+     "q": "Which one is spelled correctly?",
+     "c": [
+      "overwhelm",
+      "overwelm",
+      "overwhelme",
+      "ovaerwhelm"
+     ],
+     "a": 0,
+     "w": "“Overwhelm” is over + whelm, and whelm begins w-h."
+    },
+    {
+     "q": "Which one in this list is misspelled?",
+     "c": [
+      "background",
+      "basketball",
+      "breakthrough",
+      "sidewalke"
+     ],
+     "a": 3,
+     "w": "“sidewalke” is misspelled; the correct spelling is “sidewalk”."
+    },
+    {
+     "q": "Which one in this list is misspelled?",
+     "c": [
+      "wheelchair",
+      "bookkase",
+      "overwhelm",
+      "waterfall"
+     ],
+     "a": 1,
+     "w": "“bookkase” is misspelled; the correct spelling is “bookcase”."
+    },
+    {
+     "q": "Which one in this list is misspelled?",
+     "c": [
+      "underground",
+      "background",
+      "basketball",
+      "weelchair"
+     ],
+     "a": 3,
+     "w": "“weelchair” is misspelled; the correct spelling is “wheelchair”."
+    },
+    {
+     "q": "Which one in this list is misspelled?",
+     "c": [
+      "straightforward",
+      "handwritng",
+      "headquarters",
+      "underground"
+     ],
+     "a": 1,
+     "w": "“handwritng” is misspelled; the correct spelling is “handwriting”."
+    },
+    {
+     "q": "Which one in this list is misspelled?",
+     "c": [
+      "nevertheless",
+      "straightforward",
+      "thunderstom",
+      "breakthrough"
+     ],
+     "a": 2,
+     "w": "“thunderstom” is misspelled; the correct spelling is “thunderstorm”."
+    },
+    {
+     "q": "Which one in this list is misspelled?",
+     "c": [
+      "earthquak",
+      "whiteboard",
+      "handwriting",
+      "basketball"
+     ],
+     "a": 0,
+     "w": "“earthquak” is misspelled; the correct spelling is “earthquake”."
+    },
+    {
+     "q": "Which one in this list is misspelled?",
+     "c": [
+      "keybord",
+      "nevertheless",
+      "classroom",
+      "handwriting"
+     ],
+     "a": 0,
+     "w": "“keybord” is misspelled; the correct spelling is “keyboard”."
+    },
+    {
+     "q": "Which one in this list is misspelled?",
+     "c": [
+      "straightforward",
+      "bookcase",
+      "sidewalk",
+      "notbook"
+     ],
+     "a": 3,
+     "w": "“notbook” is misspelled; the correct spelling is “notebook”."
+    },
+    {
+     "q": "Which one in this list is misspelled?",
+     "c": [
+      "breakthrough",
+      "timetabel",
+      "underground",
+      "nevertheless"
+     ],
+     "a": 1,
+     "w": "“timetabel” is misspelled; the correct spelling is “timetable”."
+    },
+    {
+     "q": "Which one in this list is misspelled?",
+     "c": [
+      "sidewalk",
+      "toothbrush",
+      "weekand",
+      "nevertheless"
+     ],
+     "a": 2,
+     "w": "“weekand” is misspelled; the correct spelling is “weekend”."
+    },
+    {
+     "q": "They walked home by ______ because the street lamps were out.",
+     "c": [
+      "moonlite",
+      "moonnlight",
+      "moonlight",
+      "moonlyght"
+     ],
+     "a": 2,
+     "w": "“Moonlight” is moon + light, and light is l-i-g-h-t."
+    },
+    {
+     "q": "The lesson after lunch is in the ______, at two o'clock.",
+     "c": [
+      "afternon",
+      "afternoon",
+      "afternoone",
+      "afternuon"
+     ],
+     "a": 1,
+     "w": "“Afternoon” is after + noon, and noon has two o letters."
+    },
+    {
+     "q": "He plays ______ for the school team every Tuesday.",
+     "c": [
+      "basketbal",
+      "basketboll",
+      "baskettball",
+      "basketball"
+     ],
+     "a": 3,
+     "w": "“Basketball” is basket + ball, with two l letters at the end."
+    },
+    {
+     "q": "The teacher gave us ______ on the new unit.",
+     "c": [
+      "homework",
+      "homewrk",
+      "homeworke",
+      "homwork"
+     ],
+     "a": 0,
+     "w": "“Homework” is home + work, and work has o-r."
+    },
+    {
+     "q": "The ______ was quiet while everyone wrote the test.",
+     "c": [
+      "classrom",
+      "classroom",
+      "classroomme",
+      "clasroom"
+     ],
+     "a": 1,
+     "w": "“Classroom” is class + room, with two s letters in class."
+    },
+    {
+     "q": "The teacher wrote the date on the ______.",
+     "c": [
+      "whiteboard",
+      "whitebord",
+      "witeboard",
+      "whiteboared"
+     ],
+     "a": 0,
+     "w": "“Whiteboard” is white + board, and board has o-a."
+    },
+    {
+     "q": "The dentist told him to change his ______ every three months.",
+     "c": [
+      "toothbrushh",
+      "toothbrus",
+      "toothbrush",
+      "toothbrash"
+     ],
+     "a": 2,
+     "w": "“Toothbrush” is tooth + brush, and brush ends in s-h."
+    },
+    {
+     "q": "The ______ was loud after the heavy rain.",
+     "c": [
+      "waterfal",
+      "watterfall",
+      "waterfalle",
+      "waterfall"
+     ],
+     "a": 3,
+     "w": "“Waterfall” is water + fall, with two l letters in fall."
+    },
+    {
+     "q": "His ______ is in February, the same week as the school trip.",
+     "c": [
+      "birthdey",
+      "birhtday",
+      "birthdaay",
+      "birthday"
+     ],
+     "a": 3,
+     "w": "“Birthday” is birth + day, and birth is b-i-r-t-h."
+    },
+    {
+     "q": "The long lesson made him ______ about the summer holiday.",
+     "c": [
+      "daydremee",
+      "daydreem",
+      "daydream",
+      "daidream"
+     ],
+     "a": 2,
+     "w": "“Daydream” is day + dream, and dream is d-r-e-a-m."
+    }
+   ]
+  },
+  {
+   "id": "u8team1",
+   "title": "Unit 8 · words 1–10 · Team game",
+   "subject": "Vocabulary",
+   "grade": 7,
+   "level": "Advanced",
+   "count": 30,
+   "qs": [
+    {
+     "q": "The doctor said the result was ______, not normal at all, so he ordered more tests.",
+     "c": [
+      "abnormal",
+      "disputatious",
+      "insubordinate",
+      "legible"
+     ],
+     "a": 0,
+     "w": "“Abnormal” means not normal or expected, so a strange result, a strange opening time or a noise the machine never made is abnormal."
+    },
+    {
+     "q": "It is ______ for the shop to stay open at midnight, since it usually closes at six.",
+     "c": [
+      "abnormal",
+      "disputatious",
+      "insubordinate",
+      "legible"
+     ],
+     "a": 0,
+     "w": "“Abnormal” means not normal or expected, so a strange result, a strange opening time or a noise the machine never made is abnormal."
+    },
+    {
+     "q": "The machine made an ______ noise that it had never made before, so we called the repairman.",
+     "c": [
+      "abnormal",
+      "disputatious",
+      "insubordinate",
+      "legible"
+     ],
+     "a": 0,
+     "w": "“Abnormal” means not normal or expected, so a strange result, a strange opening time or a noise the machine never made is abnormal."
+    },
+    {
+     "q": "His temperature was ______ for a healthy child, so the nurse wrote it down and called the doctor.",
+     "c": [
+      "abnormal",
+      "disputatious",
+      "insubordinate",
+      "legible"
+     ],
+     "a": 0,
+     "w": "“Abnormal” means not normal or expected, so a strange result, a strange opening time or a noise the machine never made is abnormal."
+    },
+    {
+     "q": "The ______ boy argued with everyone at the table and would not let any answer pass.",
+     "c": [
+      "abnormal",
+      "disputatious",
+      "insubordinate",
+      "legible"
+     ],
+     "a": 1,
+     "w": "“Disputatious” describes someone who is fond of arguing, so the person who argues at the table or disagrees with every plan fits."
+    },
+    {
+     "q": "He is so ______ that he turns every game into an argument about the rules.",
+     "c": [
+      "abnormal",
+      "disputatious",
+      "insubordinate",
+      "legible"
+     ],
+     "a": 1,
+     "w": "“Disputatious” describes someone who is fond of arguing, so the person who argues at the table or disagrees with every plan fits."
+    },
+    {
+     "q": "Our neighbour is a ______ man who disagrees with every plan the street suggests.",
+     "c": [
+      "abnormal",
+      "disputatious",
+      "insubordinate",
+      "legible"
+     ],
+     "a": 1,
+     "w": "“Disputatious” describes someone who is fond of arguing, so the person who argues at the table or disagrees with every plan fits."
+    },
+    {
+     "q": "The meeting was long because the ______ member questioned every sentence in the plan.",
+     "c": [
+      "abnormal",
+      "disputatious",
+      "insubordinate",
+      "legible"
+     ],
+     "a": 1,
+     "w": "“Disputatious” describes someone who is fond of arguing, so the person who argues at the table or disagrees with every plan fits."
+    },
+    {
+     "q": "The soldier was punished for being ______ when he refused to obey his officer’s order.",
+     "c": [
+      "abnormal",
+      "disputatious",
+      "insubordinate",
+      "legible"
+     ],
+     "a": 2,
+     "w": "“Insubordinate” describes someone who refuses to obey rules or orders, so a soldier, a student or a worker who will not obey fits."
+    },
+    {
+     "q": "The ______ student refused to follow the school rule even after two warnings.",
+     "c": [
+      "abnormal",
+      "disputatious",
+      "insubordinate",
+      "legible"
+     ],
+     "a": 2,
+     "w": "“Insubordinate” describes someone who refuses to obey rules or orders, so a soldier, a student or a worker who will not obey fits."
+    },
+    {
+     "q": "He was called ______ because he would not obey the coach and walked off the field.",
+     "c": [
+      "abnormal",
+      "disputatious",
+      "insubordinate",
+      "legible"
+     ],
+     "a": 2,
+     "w": "“Insubordinate” describes someone who refuses to obey rules or orders, so a soldier, a student or a worker who will not obey fits."
+    },
+    {
+     "q": "The ______ worker ignored the manager’s instructions twice and was sent home.",
+     "c": [
+      "abnormal",
+      "disputatious",
+      "insubordinate",
+      "legible"
+     ],
+     "a": 2,
+     "w": "“Insubordinate” describes someone who refuses to obey rules or orders, so a soldier, a student or a worker who will not obey fits."
+    },
+    {
+     "q": "Write clearly so your handwriting is ______ and everyone can read it.",
+     "c": [
+      "abnormal",
+      "disputatious",
+      "insubordinate",
+      "legible"
+     ],
+     "a": 3,
+     "w": "“Legible” means clear enough to be read, so clear handwriting, a note with runny ink and printed letters all turn on it."
+    },
+    {
+     "q": "The note was not ______ because the ink ran, and nobody could read it.",
+     "c": [
+      "abnormal",
+      "disputatious",
+      "insubordinate",
+      "legible"
+     ],
+     "a": 3,
+     "w": "“Legible” means clear enough to be read, so clear handwriting, a note with runny ink and printed letters all turn on it."
+    },
+    {
+     "q": "Please print your name in ______ letters that are clear and easy to read.",
+     "c": [
+      "abnormal",
+      "disputatious",
+      "insubordinate",
+      "legible"
+     ],
+     "a": 3,
+     "w": "“Legible” means clear enough to be read, so clear handwriting, a note with runny ink and printed letters all turn on it."
+    },
+    {
+     "q": "The small boat began to ______, turning over in the water as the wind grew strong.",
+     "c": [
+      "capsize",
+      "decrease",
+      "evict",
+      "flourish"
+     ],
+     "a": 0,
+     "w": "“Capsize” means to turn over in the water, so a boat in wind, a canoe with everyone on one side, or a boat in a storm can capsize."
+    },
+    {
+     "q": "If everyone stands on one side, the canoe will ______ and we will all be in the water.",
+     "c": [
+      "capsize",
+      "decrease",
+      "evict",
+      "flourish"
+     ],
+     "a": 0,
+     "w": "“Capsize” means to turn over in the water, so a boat in wind, a canoe with everyone on one side, or a boat in a storm can capsize."
+    },
+    {
+     "q": "The storm was so strong that it could ______ the little fishing boat, and the waves washed over it.",
+     "c": [
+      "capsize",
+      "decrease",
+      "evict",
+      "flourish"
+     ],
+     "a": 0,
+     "w": "“Capsize” means to turn over in the water, so a boat in wind, a canoe with everyone on one side, or a boat in a storm can capsize."
+    },
+    {
+     "q": "The ferry did not ______ only because the captain turned it into the waves at the last second.",
+     "c": [
+      "capsize",
+      "decrease",
+      "evict",
+      "flourish"
+     ],
+     "a": 0,
+     "w": "“Capsize” means to turn over in the water, so a boat in wind, a canoe with everyone on one side, or a boat in a storm can capsize."
+    },
+    {
+     "q": "The number of students began to ______ after the holiday; it used to be forty and now it is twenty.",
+     "c": [
+      "capsize",
+      "decrease",
+      "evict",
+      "flourish"
+     ],
+     "a": 1,
+     "w": "“Decrease” means to become smaller or less, so a falling number, a lighter weight or lower prices show a decrease."
+    },
+    {
+     "q": "If you eat less sugar and walk every day, your weight may ______.",
+     "c": [
+      "capsize",
+      "decrease",
+      "evict",
+      "flourish"
+     ],
+     "a": 1,
+     "w": "“Decrease” means to become smaller or less, so a falling number, a lighter weight or lower prices show a decrease."
+    },
+    {
+     "q": "The shop hopes prices will ______ before the festival, so everything will be cheaper.",
+     "c": [
+      "capsize",
+      "decrease",
+      "evict",
+      "flourish"
+     ],
+     "a": 1,
+     "w": "“Decrease” means to become smaller or less, so a falling number, a lighter weight or lower prices show a decrease."
+    },
+    {
+     "q": "Water in the bottle will ______ if you leave it open in the sun all day.",
+     "c": [
+      "capsize",
+      "decrease",
+      "evict",
+      "flourish"
+     ],
+     "a": 1,
+     "w": "“Decrease” means to become smaller or less, so a falling number, a lighter weight or lower prices show a decrease."
+    },
+    {
+     "q": "The landlord will ______ the family, making them leave the flat, because they have not paid the rent.",
+     "c": [
+      "capsize",
+      "decrease",
+      "evict",
+      "flourish"
+     ],
+     "a": 2,
+     "w": "“Evict” means to make someone leave a home by order, so a landlord, a city or a court can evict."
+    },
+    {
+     "q": "The city had to ______ the tenants from the unsafe building and order them to move out.",
+     "c": [
+      "capsize",
+      "decrease",
+      "evict",
+      "flourish"
+     ],
+     "a": 2,
+     "w": "“Evict” means to make someone leave a home by order, so a landlord, a city or a court can evict."
+    },
+    {
+     "q": "They threatened to ______ him, so he had to be out of the flat by Friday.",
+     "c": [
+      "capsize",
+      "decrease",
+      "evict",
+      "flourish"
+     ],
+     "a": 2,
+     "w": "“Evict” means to make someone leave a home by order, so a landlord, a city or a court can evict."
+    },
+    {
+     "q": "The court may ______ the shop if it keeps selling without a licence.",
+     "c": [
+      "capsize",
+      "decrease",
+      "evict",
+      "flourish"
+     ],
+     "a": 2,
+     "w": "“Evict” means to make someone leave a home by order, so a landlord, a city or a court can evict."
+    },
+    {
+     "q": "The plants ______ after the rain and grew new leaves within a week.",
+     "c": [
+      "capsize",
+      "decrease",
+      "evict",
+      "flourish"
+     ],
+     "a": 3,
+     "w": "“Flourish” means to grow well and be successful, so plants after rain, busy shops and art that improves quickly all flourish."
+    },
+    {
+     "q": "Small shops can ______ when the street is busy, and this year they earned more than ever.",
+     "c": [
+      "capsize",
+      "decrease",
+      "evict",
+      "flourish"
+     ],
+     "a": 3,
+     "w": "“Flourish” means to grow well and be successful, so plants after rain, busy shops and art that improves quickly all flourish."
+    },
+    {
+     "q": "His art began to ______ after he joined the class, and it improved quickly.",
+     "c": [
+      "capsize",
+      "decrease",
+      "evict",
+      "flourish"
+     ],
+     "a": 3,
+     "w": "“Flourish” means to grow well and be successful, so plants after rain, busy shops and art that improves quickly all flourish."
+    }
+   ]
+  }
+ ]
+}
