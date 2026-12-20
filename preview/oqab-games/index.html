@@ -1688,7 +1688,10 @@ document.addEventListener('DOMContentLoaded',function(){
     var qs = obj.q.map(function (t) {
       return { q: t[0], c: t[1], a: t[2], w: t[3] || '', p: 15, d: 'advanced', e: [], n: '' };
     });
-    return { id: 'packed-' + qs.length, title: obj.t || 'A quiz from a friend', desc: '', qs: qs, subject: '', grade: '', level: '' };
+    /* Older links carry no subject, grade or level: those keep working and show
+       what they showed before, rather than a blank card. */
+    return { id: 'packed-' + qs.length, title: obj.t || 'A quiz from a friend', desc: '', qs: qs,
+      subject: obj.s || '', grade: obj.g || '', level: obj.l || '' };
   }
   function open(bytes) {
     try {

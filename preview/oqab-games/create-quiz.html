@@ -203,8 +203,12 @@ D. Run</pre>
     for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
     return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
-  function pack(title, qs) {
-    var obj = { v: 1, a: '', t: String(title).slice(0, 60), q: qs.map(function (q) { return [q.q, q.c, q.a, q.why || '']; }) };
+  function pack(title, qs, meta) {
+    var obj = { v: 1, a: '', t: String(title).slice(0, 60),
+      s: String((meta && meta.subject) || '').slice(0, 30),
+      g: String((meta && meta.grade) || ''),
+      l: String((meta && meta.level) || ''),
+      q: qs.map(function (q) { return [q.q, q.c, q.a, q.why || '']; }) };
     return 'u' + b64e(new TextEncoder().encode(JSON.stringify(obj)));
   }
   function stableId(payload) {
@@ -235,7 +239,7 @@ D. Run</pre>
     busy = true;
     $('create').disabled = true;
     $('state').textContent = 'Saving ...';
-    var payload = pack(title, qs);
+    var payload = pack(title, qs, { subject: subject, grade: grade, level: level });
     var id = stableId(payload);
     var game = { id: id, title: title.trim(), subject: subject.trim(), grade: grade, level: level,
                  qs: qs.map(function (q) { return { q: q.q, c: q.c, a: q.a, w: q.why || '', p: 15, d: level, e: [], n: '' }; }),

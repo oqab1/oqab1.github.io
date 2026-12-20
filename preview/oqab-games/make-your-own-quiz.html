@@ -682,7 +682,9 @@ function packQuiz(){
   /* The share link carries no name: a quiz link gets forwarded, and a student's name must not ride in a URL. The maker's own screen still shows it. */
   var pick=shareQuestions();
   if(!pick.qs)return Promise.reject(new Error(pick.reason||'empty'));
-  var obj={v:1,a:'',t:String(S.title||'My quiz').slice(0,60),q:pick.qs.map(function(q){return [q.q,q.opts,q.a,q.why]})};
+  var obj={v:1,a:'',t:String(S.title||'My quiz').slice(0,60),
+    s:String(S.subject||'').slice(0,30),g:String(S.grade||''),l:String(S.level||''),
+    q:pick.qs.map(function(q){return [q.q,q.opts,q.a,q.why]})};
   var raw=new TextEncoder().encode(JSON.stringify(obj));
   if(typeof CompressionStream==='function'){
     try{
