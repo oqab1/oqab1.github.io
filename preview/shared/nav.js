@@ -388,16 +388,24 @@
   /* ---- Practice page wording: the sets page says "on this device" in its own
      code, so the shared header keeps the sentence true when a student is signed in
      without touching that page. Only runs on the Practice app. ---- */
-  /* True at /oqab-games/... and at /preview/oqab-games/...: the preview serves
-     every page under /preview/, and an anchored test meant the account layer
-     was never injected there - which is why a signed-in button did nothing. */
+  /* ---- the account layer, on every page that loads this file ----
+     This used to be gated on the path containing /oqab-games, which silently
+     left the preview's pages - and the root-level quizzes pages - with no
+     session at all: a signed-in student saw "sign in" and a saved quiz was only
+     a device draft. A page that must not have the account layer sets
+     window.OQ_NO_ACCOUNT before this file, and nothing else decides for it. */
+  (function injectAccount() {
+    if (window.OQ_NO_ACCOUNT) return;
+    if (document.querySelector('script[src*="shared/account.js"]')) return;
+    var me = document.querySelector('script[src*="shared/nav.js"]');
+    var base = me && me.src ? me.src.replace(/nav\.js.*$/, '') : '/preview/shared/';
+    var acc = document.createElement('script');
+    acc.src = base + 'account.js';
+    acc.defer = true;
+    document.head.appendChild(acc);
+  })();
+
   if (location.pathname.indexOf('/oqab-games') >= 0) {
-    if (!document.querySelector('script[src*="/preview/shared/account.js"]')) {
-      var acc = document.createElement('script');
-      acc.src = '/preview/shared/account.js';
-      acc.defer = true;
-      document.head.appendChild(acc);
-    }
     function signedIn() { return !!accountState().signedIn; }
     function fixWording() {
       var on = signedIn();
