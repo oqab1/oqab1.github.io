@@ -266,7 +266,7 @@
   "shared/legacy-modes.js": "c851e4fcf4a500d1a4de0f734bf99b6604b6f01f730750735a21b50a336c910d",
   "shared/lesson-modes.js": "239548e21991c66729656c1d9d66b4510e8a329cfb9266d76c83925643fc63a0",
   "shared/live-contract.js": "dd9f857a01bd0b41db7473cd738b5fc3e4fe6507482b985a33b2940784c31caf",
-  "shared/live-room.js": "e05f15d9ab3ba128b71fed9c182f56f12b7519564810033bdd9bf0fb526ccdc3",
+  "shared/live-room.js": "0bf052e088435602f89d88670fc943ff90d68177d2d757b58ddf1bfad99daa74",
   "shared/nav.css": "4763c3c962782cf7a640f20467fc1503c305c631a484af7a8a9ddf42ac57a2c7",
   "shared/nav.js": "715ccf666df2e483d55736024c5d8de76afb974d7c5eac4eed68a67dde5dab2c",
   "shared/palette.css": "b4fa6f8ab57f1b803e2bc80eda837daf06612974ec91544ef78ff68f0b96b6b1",
@@ -414,7 +414,7 @@
   "suggestions/index.html": "6f9e662e51f52f65d35ed35d6cca8659e355aa3d3d9aba901312a1d46d49ad25",
   "teacher/index.html": "59fdc1ebad5b6f14be098e2173b2299d0fa104f660e23af66c2671069be88f4e"
  },
- "generatedAt": "2026-12-20T13:42:04+03:00",
+ "generatedAt": "2026-12-20T13:45:29+03:00",
  "self": "build-manifest.json",
  "unserved": {
   ".github/workflows/seo.yml": "73cc1e9180130ae9b9c5e74aa9be6f6220f1d752c28c54352f6d3a0b64bd485a",
