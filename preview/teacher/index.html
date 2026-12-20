@@ -304,7 +304,7 @@ td.code{font-weight:700}
     var blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'oqab-students-' + new Date().toISOString().slice(0, 10) + '.csv';
+    a.download = 'oqab-quizzes-' + new Date().toISOString().slice(0, 10) + '.csv';
     document.body.appendChild(a); a.click(); a.remove();
     OQTeacher.audit('export', 'users', students.length + ' students exported');
   });
