@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-<head><script src="/preview/shared/env-scope.js"></script>
+<head><script src="/preview/shared/env-scope.js?v=v1.19"></script>
 <meta charset="utf-8">
 <link rel="icon" href="../assets/logo/1-icon-512.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.17">
+<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.19">
 <style>
 :root{--navy:#0b2545;--navy2:#123566;--green:#1f6b4f;--red:#a63512;--ink:#12233b;--cream:#fbf7ee}
 *{box-sizing:border-box}
@@ -54,13 +54,14 @@ td.num,th.num{text-align:right}
 <body>
 <div class="nav" id="nav"></div>
 <div id="app"></div>
-<script src="qr.min.js?v=v1.17"></script>
-<script src="/preview/shared/footer.js?v=v1.17"></script>
-<script src="/preview/shared/nav.js?v=v1.17"></script>
-<script src="/preview/shared/firebase-config.js?v=v1.17"></script>
-<script src="/preview/shared/quizzes.js?v=v1.17"></script>
-<script src="/preview/shared/live-room.js?v=v1.17"></script>
-<script src="/preview/shared/teacher.js?v=v1.17"></script>
+<script src="qr.min.js?v=v1.19"></script>
+<script src="/preview/shared/footer.js?v=v1.19"></script>
+<script src="/preview/shared/nav.js?v=v1.19"></script>
+<script src="/preview/shared/firebase-config.js?v=v1.19"></script>
+<script src="/preview/shared/account.js?v=v1.19"></script>
+<script src="/preview/shared/quizzes.js?v=v1.19"></script>
+<script src="/preview/shared/live-room.js?v=v1.19"></script>
+<script src="/preview/shared/teacher.js?v=v1.19"></script>
 
 <script>
 /* Live quiz - host page.
@@ -335,6 +336,15 @@ td.num,th.num{text-align:right}
     /* meta goes through the layer's stamp: it owns the revision, the page reads
        it back. One writer of that number, so a stale write cannot slip through
        with a revision the room never issued. */
+    /* meta is the one node every player reads, so the room's count and its
+       roster of display names ride along with every meta write. Names only: no
+       uid ever reaches a player through meta or the board. */
+    if(LR&&LR.path&&path===LR.path.meta&&value){
+      var pls=getPath(state.room,'public/players')||{};
+      var dnames=uniqueNames(pls);
+      value.count=Object.keys(pls).length;
+      value.roster=Object.keys(pls).map(function(k){return dnames[k]||(pls[k]&&pls[k].name)||''});
+    }
     if(LR&&LR.path&&path===LR.path.meta&&value){
       var prev=state.room&&getPath(state.room,'public/meta');
       value=LR.stamp(prev,value);
@@ -511,7 +521,7 @@ td.num,th.num{text-align:right}
     /* The key - the correct option and the explanation - lives in its own
        host-only node. The room can read neither until the reveal writes them,
        and the reveal is keyed to this question's id. */
-    save(LR.path.key,LR.key(questionId,state.answersKey[state.qIndex],(state.quiz.qs[state.qIndex]||{}).w||''));
+    save(LR.path.keyFor(questionId),LR.key(questionId,state.answersKey[state.qIndex],(state.quiz.qs[state.qIndex]||{}).w||''));
     /* The deadline is the server's, not this laptop's: read the stored opening
        time back and measure from it, correcting for this machine's clock. */
     setTimeout(function(){
@@ -531,7 +541,7 @@ td.num,th.num{text-align:right}
     var m=fresh||getPath(state.room,'public/meta')||{};var q=m.q;
     if(!q){return}
     var players=getPath(state.room,'public/players')||{};
-    var answered=0;Object.keys(players).forEach(function(k){if(getPath(players[k],'answers/'+m.qIndex))answered++;});
+    var answered=answeredCount(m.questionId);
     app.innerHTML='<div class="panel"><p class="small">Question '+(m.qIndex+1)+' of '+m.total+' · '+answered+' of '+Object.keys(players).length+' answered</p>'+
       '<div class="q">'+esc(q.text)+'</div><div class="bar"><div id="pb"></div></div>'+
       '<div class="opts">'+q.options.map(function(o,i){return '<div class="opt"><i style="background:'+['#f5513e','#1a8fd6','#2fb36a','#f2a900'][i]+'">'+'ABCD'[i]+'</i><span>'+esc(o)+'</span></div>';}).join('')+'</div>'+
@@ -548,8 +558,8 @@ td.num,th.num{text-align:right}
       var now=(Date.now()-(state.clockOffset||0));
       var left=T-(now-m.qStart);
       var pb=document.getElementById('pb');if(pb)pb.style.width=Math.max(0,Math.min(100,left/T*100))+'%';
-      var players=getPath(state.room,'public/players')||{};var n=Object.keys(players).length,a=0;
-      Object.keys(players).forEach(function(k){if(getPath(players[k],'answers/'+m.qIndex))a++;});
+      var players=getPath(state.room,'public/players')||{};var n=Object.keys(players).length;
+      var a=answeredCount(m.questionId);
       var head=document.querySelector('.panel .small');if(head)head.textContent='Question '+(m.qIndex+1)+' of '+m.total+' · '+a+' of '+n+' answered';
       /* Never act on a question whose own data has not landed yet: a stale
          copy carries the previous question's start time and would fire at once. */
@@ -600,14 +610,15 @@ td.num,th.num{text-align:right}
     var correct=state.answersKey[qi];
     var counts=q.options.map(function(){return 0});
     var players=getPath(state.room,'public/players')||{};
-    Object.keys(players).forEach(function(k){var a=getPath(players[k],'answers/'+m.qIndex);var ci=answerIndex(m.qIndex,a);if(ci>=0&&counts[ci]!=null)counts[ci]++;});
+    var ans=answersFor(m.questionId);
+    Object.keys(ans).forEach(function(k){var ci=answerIndex(m.qIndex,ans[k]);if(ci>=0&&counts[ci]!=null)counts[ci]++;});
     var board=computeBoard(correct);
     /* Phase, answer and explanation go in one write, tagged with the question id. */
     state.rev=(state.rev||0)+1;
-    var answered=0;Object.keys(players).forEach(function(k){if(getPath(players[k],'answers/'+m.qIndex))answered++;});
+    var answered=answeredCount(m.questionId);
     var meta=Object.assign({},m,{phase:'reveal',correct:correct,why:(state.quiz.qs[qi]||{}).w||'',revision:state.rev,counts:counts,answeredCount:answered,playerCount:Object.keys(players).length});
     save(LR.path.meta,meta);
-    save(LR.path.board,board);
+    save(LR.path.board,publicBoard(board));
     /* The reveal record, keyed to the question it belongs to: a reveal for any
        other question is refused by the rules, so a late write cannot land on
        the next question's screen. */
@@ -634,6 +645,21 @@ td.num,th.num{text-align:right}
      that took its place. */
   /* An answer may name its option by position (old quizzes) or by option id
      (the unified handoff). Resolve both to a position. */
+  /* Answers live in their own node, one child per question and one per player:
+     answers/<questionId>/<playerId>. The board and every count read them here,
+     never from the player record. */
+  function answersFor(qid){
+    if(!qid)return {};
+    return getPath(state.room,'answers/'+qid)||{};
+  }
+  function answeredCount(qid){return Object.keys(answersFor(qid)).length}
+  /* The correct option for a question, from the host-only key node. Written per
+     question id, so it survives a resume and can never be read by a player. */
+  function correctFor(qid){
+    var k=getPath(state.room,'key')||{};
+    if(qid&&k[qid]&&typeof k[qid].correct==='number')return k[qid].correct;
+    return null;
+  }
   function answerIndex(qi,a){
     if(!a)return -1;
     if(typeof a.c==='number')return a.c;
@@ -644,6 +670,14 @@ td.num,th.num{text-align:right}
     return 'ABCD'.indexOf(a.optionId);
   }
   function arm(el,fn){if(!el)return;var t0=Date.now();el.onclick=function(ev){if(Date.now()-t0<300)return;fn(ev)}}
+  /* The board is read by every player, so it carries no player id: name,
+     correct, points and average time only. The host keeps its own rows with the
+     id in memory for ordering and for the roster. */
+  function publicBoard(rows){
+    return (rows||[]).map(function(r){
+      return {name:r.name,correct:r.correct,score:r.score,avg:(r.avg==null?null:r.avg)};
+    });
+  }
   function boardTable(rows,withRank){
     if(!rows.length)return '<p class="small">Nobody has answered yet.</p>';
     var time=withRank&&rows.some(function(r){return typeof r.avg==='number'});
@@ -656,17 +690,21 @@ td.num,th.num{text-align:right}
     var m=getPath(state.room,'public/meta')||{};var P=m.points||P_DEFAULT;var T=(m.limit||LIMIT_DEFAULT)*1000;
     /* The room's own setting wins, so a resumed room keeps the rule it started with. */
     var bonusOn=(typeof m.bonus==='number')?!!m.bonus:!!state.bonus;
-    var key=state.answersKey.slice();
-    if(typeof correctOverride==='number')key[m.qIndex]=correctOverride;
     var players=getPath(state.room,'public/players')||{};
     var dn=uniqueNames(players);
+    /* Answers are keyed by question id, so the board walks the answer node and
+       asks the host-only key node which option was right. Nothing here depends
+       on the question still being on screen. */
+    var allAnswers=getPath(state.room,'answers')||{};
     var rows=Object.keys(players).map(function(pid){
-      var p=players[pid]||{};var ans=p.answers||{};var correct=0,bonus=0,tsum=0;
-      Object.keys(ans).forEach(function(k){
-        var a=ans[k];var kk=key[parseInt(k,10)];
-        var ci=answerIndex(parseInt(k,10),a);
-        var el=(a&&typeof a.ms==='number')?a.ms:(a&&typeof a.at==='number'?a.at:0);
-        if(a&&typeof kk==='number'&&ci===kk){correct++;var ms=Math.min(Math.max(0,el||0),T);tsum+=ms;if(bonusOn)bonus+=Math.round(0.5*P*(1-ms/T));}
+      var p=players[pid]||{};var correct=0,bonus=0,tsum=0;
+      Object.keys(allAnswers).forEach(function(qid){
+        var a=(allAnswers[qid]||{})[pid];if(!a)return;
+        var kk=correctFor(qid);
+        if(typeof kk!=='number')return;
+        var ci=answerIndex(state.questionId===qid?state.qIndex:0,a);
+        var el=(a&&typeof a.at==='number')?a.at:((a&&typeof a.ms==='number')?a.ms:0);
+        if(ci===kk){correct++;var ms=Math.min(Math.max(0,el||0),T);tsum+=ms;if(bonusOn)bonus+=Math.round(0.5*P*(1-ms/T));}
       });
       var score=correct*P+bonus;
       return {pid:pid,name:dn[pid]||p.name||'?',correct:correct,score:score,avg:correct?tsum/correct:Number.MAX_SAFE_INTEGER};
@@ -697,7 +735,7 @@ td.num,th.num{text-align:right}
     clearInterval(state.tick);
     var board=computeBoard();
     state.rev=(state.rev||0)+1;
-    save(LR.path.board,board);
+    save(LR.path.board,publicBoard(board));
     save(LR.path.meta,Object.assign({},getPath(state.room,'public/meta')||{},{phase:'end',revision:state.rev}));
     state.phase='end';
     app.innerHTML='<div class="panel"><h1>Final board</h1>'+boardTable(board,true)+
@@ -746,8 +784,8 @@ td.num,th.num{text-align:right}
   function renderRevealFromRoom(m){
     var players=getPath(state.room,'public/players')||{};
     var counts=(m.q.options||[]).map(function(){return 0});
-    Object.keys(players).forEach(function(k){var a=getPath(players[k],'answers/'+m.qIndex);
-      var ci=answerIndex(m.qIndex,a);
+    var ans=answersFor(m.questionId);
+    Object.keys(ans).forEach(function(k){var ci=answerIndex(m.qIndex,ans[k]);
       if(ci>=0&&counts[ci]!=null)counts[ci]++;});
     var board=Array.isArray(getPath(state.room,'public/board'))?getPath(state.room,'public/board'):computeBoard();
     state.phase='reveal';

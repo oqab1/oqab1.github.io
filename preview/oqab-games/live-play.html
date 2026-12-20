@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-<head><script src="/preview/shared/env-scope.js"></script>
+<head><script src="/preview/shared/env-scope.js?v=v1.19"></script>
 <meta charset="utf-8">
 <link rel="icon" href="../assets/logo/1-icon-512.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.17">
+<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.19">
 <style>
 :root{--navy:#0b2545;--navy2:#123566;--green:#1f6b4f;--red:#a63512;--ink:#12233b;--cream:#fbf7ee}
 *{box-sizing:border-box}
@@ -44,11 +44,11 @@ button:disabled{opacity:.5}
 <body>
 <div class="nav" id="nav"></div>
 <div id="app"></div>
-<script src="/preview/shared/footer.js?v=v1.17"></script>
-<script src="/preview/shared/nav.js?v=v1.17"></script>
-<script src="/preview/shared/firebase-config.js?v=v1.17"></script>
-<script src="/preview/shared/live-contract.js?v=v1.17"></script>
-<script src="/preview/shared/live-room.js?v=v1.17"></script>
+<script src="/preview/shared/footer.js?v=v1.19"></script>
+<script src="/preview/shared/nav.js?v=v1.19"></script>
+<script src="/preview/shared/firebase-config.js?v=v1.19"></script>
+<script src="/preview/shared/live-contract.js?v=v1.19"></script>
+<script src="/preview/shared/live-room.js?v=v1.19"></script>
 
 <script>
 /* Live quiz - player page.
@@ -139,6 +139,16 @@ button:disabled{opacity:.5}
     var ids=(m&&m.q&&m.q.optionIds)||null;
     if(ids){var k=ids.indexOf(a.optionId);if(k>=0)return k}
     return 'ABCD'.indexOf(a.optionId);
+  }
+  /* The reveal for one question, read from that question's own reveal node. The
+     host writes it at reveal time and nothing earlier; meta carries the same two
+     values as a fallback. A reveal for another question is never read here. */
+  function revealOf(m){
+    var qid=(m&&m.questionId)||'';
+    var rv=qid?getPath(room,'public/reveal/'+qid):null;
+    var correct=(rv&&typeof rv.correct==='number')?rv.correct:((m&&typeof m.correct==='number')?m.correct:null);
+    var why=(rv&&typeof rv.explain==='string'&&rv.explain)?rv.explain:((m&&m.why)||'');
+    return {correct:correct,why:why};
   }
   function answerMs(a){
     if(!a)return 0;
@@ -268,7 +278,7 @@ button:disabled{opacity:.5}
     function setQuestion(qid){
       if(!qid)return;
       curQid=qid;
-      setPaths(['answers/'+qid+'/'+pid]);
+      setPaths(['answers/'+qid+'/'+pid,'public/reveal/'+qid]);
     }
     return {mode:'rtdb',get:function(){return state},base:base,setPaths:setPaths,setQuestion:setQuestion,
       /* Read one node on its own. A small node is what a rejoin needs when the
@@ -282,9 +292,17 @@ button:disabled{opacity:.5}
       /* One explicit read, for the moment right after a rejoin: the stream's
          first snapshot can land before the join is acknowledged, and a room
          with a question in progress writes nothing else to wake us up. */
+      /* One explicit read of what this page may see. It used to read the room
+         root, which the rules refuse for a player, and assign the refusal to the
+         room - wiping the screen back to "You are in". A refused read now leaves
+         what is already on screen exactly as it is. */
       snapshot:function(){
-        return fetch(base+'.json'+auth()).then(function(r){return r.json()}).then(function(d){
-          state=(d&&typeof d==='object')?d:{};onRoom(state);return state;
+        return fetch(base+'/public.json'+auth()).then(function(r){
+          if(!r.ok)return Promise.reject(new Error('HTTP '+r.status));
+          return r.json();
+        }).then(function(d){
+          if(d&&typeof d==='object'&&!d.error){state.public=d;onRoom(state);}
+          return state;
         });
       },
       put:function(path,value){return fetch(base+'/'+path+'.json'+auth(),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(value)})},
@@ -445,7 +463,9 @@ button:disabled{opacity:.5}
   function myRow(){
     var b=getPath(room,'public/board');
     if(!Array.isArray(b))return null;
-    for(var i=0;i<b.length;i++)if(b[i].pid===pid)return {correct:b[i].correct,score:b[i].score,rank:i+1,name:b[i].name};
+    /* Board rows carry the display name and nothing else - no player id ever
+       leaves the host - so a player finds its own row by name. */
+    for(var i=0;i<b.length;i++)if(String(b[i].name||'')===String(name||''))return {correct:b[i].correct,score:b[i].score,rank:i+1,name:b[i].name};
     return null;
   }
 
@@ -478,7 +498,10 @@ button:disabled{opacity:.5}
         /* Join first, subscribe second: participation is proved by this roster
            node, so a stream opened before it would be refused and the player
            would sit on a blank room. */
-        if(relay&&relay.setPaths)relay.setPaths(['public']);
+        /* Exactly what a player may read: the room's public meta, the board, and
+           its own record. Never the public subtree - that would hand one student
+           every other student's record. */
+        if(relay&&relay.setPaths)relay.setPaths(['public/meta','public/board','public/players/'+pid]);
         if(relay&&relay.snapshot){
           relay.snapshot().then(function(){render()},function(){render()});
         }else{render()}
