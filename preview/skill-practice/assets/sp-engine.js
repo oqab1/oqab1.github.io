@@ -92,6 +92,8 @@
 
   SP.lesson = {
     load: function (skillId) {
+      /* No skill chosen yet: nothing to fetch, so do not ask for null.json. */
+      if (!skillId || skillId === 'null' || skillId === 'undefined') return Promise.resolve(null);
       return fetch(SP.ROOT + 'data/lessons/' + skillId + '.json', { cache: 'no-store' })
         .then(function (r) { if (!r.ok) throw new Error('no lesson'); return r.json(); })
         .catch(function () { return null; });
