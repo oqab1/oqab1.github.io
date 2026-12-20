@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill | Oqab Skill Practice</title>
+<meta name="description" content="One micro-skill: its lesson, practice session, Mastery Meter and MAP mapping.">
+<meta name="author" content="Mr. Ahmed Oqab">
+<link rel="canonical" href="/preview/skill-practice/skill/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/preview/map-training/assets/map.css">
+<link rel="stylesheet" href="/preview/skill-practice/assets/sp.css">
+<link rel="stylesheet" href="/preview/shared/nav.css">
+<!-- oq:icons - one shared brand icon set for every section -->
+<link rel="icon" href="/preview/assets/logo/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/preview/assets/logo/favicon-16.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/preview/assets/logo/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="48x48" href="/preview/assets/logo/favicon-48.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/preview/assets/logo/apple-touch-icon-180.png?v=2">
+<link rel="manifest" href="/preview/assets/logo/site.webmanifest">
+<!-- /oq:icons -->
+</head>
+<body class="map-page">
+<header class="mt-top">
+  <a class="mt-home" href="/preview/">&larr; Home</a>
+  <div class="mt-name">Skill Practice</div>
+  <div class="mt-scale"><button id="fminus" type="button" aria-label="Smaller text">A&minus;</button><button id="fplus" type="button" aria-label="Larger text">A+</button></div>
+</header>
+<nav class="mt-sub" aria-label="Skill Practice sections">
+  <a href="/preview/skill-practice/" >Start</a>
+  <a href="/preview/skill-practice/map/" aria-current="page">Skill Map</a>
+  <a href="/preview/skill-practice/progress/" >My Progress</a>
+  <a href="/preview/skill-practice/parents/" >For Parents</a>
+  <a class="what" href="/preview/map-training/">MAP Training</a>
+</nav>
+
+
+<main class="mt-wrap">
+  <section class="card">
+    <div id="head"></div>
+    <div id="meter" class="meterbig" style="margin-top:.9rem"></div>
+    <div class="row" id="actions"></div>
+    <p class="muted small" id="note"></p>
+  </section>
+  <section class="card" id="about"></section>
+</main>
+
+
+<div class="oq-disc-wrap" style="max-width:760px;margin:0 auto;padding:0 16px 8px"><p class="disc">Original practice. Not affiliated with, sponsored, or endorsed by NWEA/HMH or IXL. All lessons and questions are original.</p></div>
+
+<script src="/preview/map-training/assets/map-engine.js"></script>
+<script src="/preview/map-training/assets/map-ui.js"></script>
+<script src="/preview/skill-practice/assets/sp-engine.js"></script>
+
+
+<script>
+(function(){
+  MAP.ui.init();
+  var p=SP.store();
+  var id=new URLSearchParams(location.search).get('skill');
+  SP.load().then(function(){
+    var s=SP.skill(id)||SP.data.skills[0];
+    var st=SP.state(p,s.id); var lab=SP.meter.label(st.meter,st.attempts); var u=SP.unit(s.unit);
+    document.getElementById('head').innerHTML='<div class="tag">'+u.id+' · '+u.name+'</div><h2 style="margin:.5rem 0 .2rem">'+s.name+'</h2>';
+    document.getElementById('meter').innerHTML='<div><div class="num">'+st.meter+'</div><div class="lbl">Mastery Meter</div></div>'+
+      '<div class="metercol"><div class="meter"><i style="width:'+st.meter+'%"></i></div>'+
+      '<div class="meterlab"><span>'+lab.en+'</span><span>60 Learning well · 80 Secure · 100 Mastered</span></div></div>';
+    var has=!!s.ready;
+    document.getElementById('actions').innerHTML=(has?'<a class="btn big" href="/preview/skill-practice/lesson/?skill='+s.id+'">Start the lesson</a>':'')+
+      (has?'<a class="btn ghost" href="/preview/skill-practice/practice/?skill='+s.id+'">Practice 10 questions</a>':'');
+    document.getElementById('note').textContent=has?'Lesson about 5 minutes, then 10 questions with an explanation after every answer.':'This skill is Coming soon. Its lesson and questions arrive from Muse.';
+    document.getElementById('about').innerHTML='<h2>About this skill</h2>'+
+      (s.name_full?'<div class="stat"><span>Full name</span><b>'+s.name_full+'</b></div>':'')+
+      '<div class="stat"><span>MAP skill</span><b>'+s.map_skill+'</b></div>'+
+      '<div class="stat"><span>Bands</span><b>'+s.bands+'</b></div>'+
+      '<div class="stat"><span>Answers so far</span><b>'+st.attempts+' ('+st.correct+' correct)</b></div>'+
+      '<div class="stat"><span>Next review</span><b>'+(st.due?MAP.fmtDate(st.due):'—')+'</b></div>'+
+      '<p class="muted small">The 60 and 80 marks never fall once reached. Mastery needs a correct check at least a day later.</p>';
+  });
+})();
+</script>
+<div data-oqfooter></div>
+<script src="/preview/shared/footer.js"></script>
+<script src="/preview/shared/firebase-config.js"></script>
+<script src="/preview/shared/teacher.js"></script>
+<script src="/preview/shared/account.js"></script>
+<script src="/preview/shared/nav.js"></script>
