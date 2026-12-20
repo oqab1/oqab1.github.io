@@ -444,13 +444,22 @@
           var quizRef = dbMod.doc(db, 'quizzes', id);
           var privRef = dbMod.doc(db, 'quizPrivate', id);
           var ownerRef = dbMod.doc(db, 'quizOwners', id);
-          /* One batch again: the owner record's visibility and the body's new
-             home move together, so a visibility change can never leave the body
-             in two places or in neither. */
+          var owner = { ownerUid: me.uid, visibility: vis, createdAt: cur.createdAt || new Date().toISOString(), updatedAt: new Date().toISOString() };
+          /* Going PUBLIC is ordered, exactly like publish(): the public body's
+             create rule reads the owner record, and a batch is judged against
+             the state before it, so the owner record has to be committed first
+             or the body is refused and the page looks like it did nothing. */
+          if (vis === 'public') {
+            return dbMod.setDoc(ownerRef, owner, { merge: true })
+              .then(function () { return dbMod.setDoc(quizRef, body); })
+              .then(function () { return dbMod.deleteDoc(privRef).catch(function () { return null; }); });
+          }
+          /* Going private or draft: one batch, so the body's new home and the
+             removal of the public copy cannot disagree. */
           var batch = dbMod.writeBatch(db);
-          batch.set(ownerRef, { ownerUid: me.uid, visibility: vis, createdAt: cur.createdAt || new Date().toISOString(), updatedAt: new Date().toISOString() }, { merge: true });
-          if (vis === 'public') { batch.set(quizRef, body); batch.delete(privRef); }
-          else { batch.set(privRef, body); batch.delete(quizRef); }
+          batch.set(ownerRef, owner, { merge: true });
+          batch.set(privRef, body);
+          batch.delete(quizRef);
           return batch.commit();
         });
       }).then(refresh);
