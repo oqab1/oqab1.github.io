@@ -727,7 +727,10 @@ function quizLink(){
   var p;
   try{p=packQuiz()}catch(e){return Promise.reject(e)}
   return p.then(function(payload){
-    return location.origin+location.pathname+'#q='+payload;
+    /* The link goes to the shared chooser, not back into this editor: a friend
+       opening it gets Solo, Team and Live with the same questions. */
+    var dir=location.pathname.replace(/[^/]*$/,'');
+    return location.origin+dir+'#q='+payload;
   });
 }
 

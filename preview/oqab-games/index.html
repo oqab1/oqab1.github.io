@@ -116,6 +116,14 @@ body.mode-bg .panel .topbar h2,body.mode-bg .panel .topbar .pill,.panel .topbar 
 .team .sc{font-size:2rem;line-height:1.1}
 .team .adj{display:flex;gap:.4rem}
 .team .adj button{background:#e8e0d0;color:#333;padding:0;min-height:1.7rem;width:2.2rem;font-size:.95rem}
+.gift-overlay{position:fixed;inset:0;background:rgba(10,8,40,.74);display:flex;align-items:center;justify-content:center;z-index:80;padding:1rem}
+.gift-card{background:#2b2a5e;color:#fff;border-radius:1.1rem;padding:1.7rem 1.5rem;max-width:34rem;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.45);border:3px solid #6f6bd6}
+.gift-card .gift-ico{font-size:3.6rem;line-height:1}
+.gift-card h2{font-size:2rem;margin:.5rem 0 .5rem;color:#fff}
+.gift-card p{color:#dcd9ff;font-size:1.05rem;margin:.2rem 0}
+.gift-teams{display:flex;flex-direction:column;gap:.6rem;margin-top:1.1rem}
+.gift-teams button{background:#4a47a3;color:#fff;border:2px solid #8d89ef;border-radius:.7rem;padding:.9rem;font-size:1.15rem;font-weight:800;min-height:3.2rem;cursor:pointer}
+.gift-teams button:hover{background:#5b57c4}
 .sp-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:30}
 .sp-card{background:#fffdf7;color:#222;border-radius:1.4rem;padding:2.2rem 2.6rem;text-align:center;max-width:38rem;width:92vw;box-shadow:0 10px 40px rgba(0,0,0,.5);animation:sppop .25s ease-out}
 .sp-ico{font-size:5.6rem;line-height:1}
@@ -803,6 +811,62 @@ function tickTimer(){
   if(left<=0){clearInterval(timerId);sNo();cur.ans=false;cur.revealed=true;resolveQ(false)}
 }
 function revealQ(){if(!cur||cur.revealed)return;cur.revealed=true;clearInterval(timerId);render()}
+/* Gift card: after a correct answer the team may take points from one other
+   team, chosen on a card in the middle of the screen. Never twice in a row and
+   never before a right answer, so no tile carries a marker for it. */
+/* Gift card (brief v3, 20 Dec 2026): 10% after a correct answer that carries
+   no power-up and no challenge, at most 3 per game, never two in a row. Only
+   other teams with points can be a target; if none, the card is skipped
+   silently - no window, no deduction, no turn change. Cap 15, and if a team
+   has less, the card shows the amount that would actually move. */
+var GIFT_RATE = 0.10, GIFT_POINTS = 15, GIFT_MAX = 3;
+function giftTargets(){
+  const me=session.turn, out=[];
+  for(let i=0;i<session.teams.length;i++){
+    if(i!==me && session.teams[i].score>0) out.push(i);
+  }
+  return out;
+}
+function maybeGift(qi){
+  if(!session||!session.teams||session.teams.length<2)return;
+  if(session.lastGift)return;
+  if((session.giftCount||0)>=GIFT_MAX)return;
+  if(session.special&&session.special[qi])return;
+  if(session.challenge&&session.challenge[qi])return;
+  if(!giftTargets().length)return;
+  if(Math.random()>=GIFT_RATE)return;
+  session.lastGift=1;session.giftCount=(session.giftCount||0)+1;session._giftQ=qi;saveSession();
+  setTimeout(function(){giftOffer(qi)},400);
+}
+function giftOffer(qi){
+  if(!session||!session.teams||session.teams.length<2)return;
+  const me=session.turn, others=giftTargets();
+  if(!others.length)return;
+  const box=document.createElement('div');
+  box.className='gift-overlay';box.id='giftbox';
+  box.setAttribute('data-testid','gift-card');
+  box.innerHTML='<div class="gift-card"><div class="gift-ico">\ud83c\udf81</div><h2>Gift card</h2>'+
+    '<p><b>'+esc(session.teams[me].name)+'</b>, take points from one team.</p>'+
+    '<div class="gift-teams">'+others.map(function(i){
+      const amount=Math.min(GIFT_POINTS, session.teams[i].score);
+      return '<button data-act="gift-take" data-i="'+i+'" data-testid="gift-take-'+i+'">Take '+amount+' from '+esc(session.teams[i].name)+' (they have '+session.teams[i].score+')</button>';
+    }).join('')+'</div></div>';
+  document.body.appendChild(box);
+}
+function giftTake(from){
+  const box=document.getElementById('giftbox');if(box)box.remove();
+  if(!session||!session.teams[from])return;
+  const me=session.turn, src=session.teams[from], dst=session.teams[me];
+  if(from===me)return;
+  const moved=Math.min(GIFT_POINTS, Math.max(0, src.score));
+  if(moved<=0)return;
+  const before={from:src.score,to:dst.score};
+  addScore(src,-moved); addScore(dst,moved);
+  session.giftLog=(session.giftLog||[]).concat([{q:(session._giftQ===undefined?null:session._giftQ+1),from:from,to:me,amount:moved,before:before,after:{from:src.score,to:dst.score},at:Date.now()}]);
+  saveSession();
+  toast(moved+' points moved from '+src.name+' to '+dst.name);
+  render();
+}
 function returnPowerUp(from,kind){
   const g=gameById(session.gid);const order=session.order||[];
   const fromPos=order.indexOf(from);const open=[];
@@ -1017,6 +1081,20 @@ function renderChoice(){
   '<button class="b-blue big" data-act="setup" data-id="'+esc(g.id)+'" data-testid="play-team">Team game</button></div></div></div>';
 }
 /* Unified Quiz Engine launcher (flag on only): the shared chooser component. */
+/* A shared link carries a packed quiz in the hash. The chooser opens it here so
+   the friend lands on Solo / Team / Live instead of the old editor screen. */
+window.OQ_OPEN_PACKED=function(game){
+  try{
+    if(!game||!game.qs||!game.qs.length)return false;
+    /* Register it as a game first: Solo, Team and Live all look the quiz up by id. */
+    var at=-1;
+    for(var i=0;i<games.length;i++){ if(games[i]&&games[i].id===game.id){at=i;break;} }
+    if(at>=0)games[at]=game; else games.push(game);
+    if(typeof saveGames==='function')saveGames();
+    renderLauncher(game);
+    return true;
+  }catch(e){ return false; }
+};
 function renderLauncher(g){
   const qs=OQE.fromGame(g);
   $('#app').innerHTML='<div class="wrap"><div class="panel">'
@@ -1097,7 +1175,7 @@ function showHelp(){
    '<p style="margin:.3rem 0"><b>2. Teams.</b> 1 to 10. Tap a name to rename it. The turn moves round the teams.</p>'+
    '<p style="margin:.3rem 0"><b>3. Scoring.</b> A correct answer is +'+ruleTeam().correct+' for the team. A wrong answer is '+ruleTeam().wrong+'. Every question shows why the right answer is right.</p>'+
    '<p style="margin:.3rem 0"><b>4. Power-ups.</b> Some tiles hide one, and nothing on the board gives it away. Answer correctly and it is revealed in the centre: Steal, Power Swap, Freeze, Double or Nothing, 50:50 or Shield, yours to use. Answer wrong and nothing happens: the power-up goes back for a later question.</p>'+
-   '<p style="margin:.3rem 0"><b>5. Challenges.</b> A few tiles are physical challenges: +30 if the team does it, -10 if it is skipped. A skipped challenge counts as missed, not as an answered question.</p>'+
+   '<p style="margin:.3rem 0"><b>5. Challenges.</b> A few tiles are physical challenges: +15 if the team does it, nothing lost if it is skipped. A skipped challenge counts as missed, not as an answered question.</p>'+
    '<p style="margin:.3rem 0"><b>6. Timer.</b> Optional. Turn it off if the class needs thinking time.</p>'+
    '<p style="margin:.3rem 0"><b>7. Results.</b> The board ranks the teams once every question has been played. Ending early shows the score so far and declares no winner.</p>'+
    '<div style="text-align:right;margin-top:.9rem"><button class="b-dark big" data-act="help-close">Close</button></div></div>';
@@ -1140,7 +1218,7 @@ document.addEventListener('click',e=>{
     case 'read':readOpen=!readOpen;render();break;
     case 'closeq':if(session.mode==='quick'){go('home')}else{const _answered=!!(cur&&session.used&&session.used[cur.i]);if(reboundT){clearTimeout(reboundT);reboundT=null}session.rebound=null;cur=null;clearInterval(timerId);if(_answered){finishTurn(false,'question closed \u00b7 turn passed')}else{render()}}break;
     case 'pick':if(cur&&cur.rebound&&!cur.revealed){const _q2=gameById(session.gid).qs[cur.i];cur.picked=i;if(i===_q2.a){addScore(session.teams[cur.to],5);sOk()}else sNo();endRebound(i===_q2.a,'');break}
-    case 'pick':if(cur&&!cur.revealed){sPick();cur.picked=i;cur.revealed=true;clearInterval(timerId);cur.ans=i===gameById(session.gid).qs[cur.i].a;if(!cur.paid){cur.paid=1;var _q=gameById(session.gid).qs[cur.i];if(cur.ans)addScore(session.teams[cur.to],qBase(_q));else {var _b5=session.teams[session.turn].score;addScore(session.teams[session.turn],-qWrong());cur._ded=Math.max(0,_b5-session.teams[session.turn].score);}session.used[cur.i]=cur.ans?'ok':'no';session.marked={i:cur.i,picked:i,pickText:(gameById(session.gid).qs[cur.i].c||[])[i],ans:!!cur.ans,paid:1,to:cur.to,turn:session.turn};saveSession();if(!cur.ans&&!cur.rebound&&!cur.reboundDone&&session.teams.length>1){var _sp=session.special[cur.i];if(_sp&&!cur.spReturned){cur.spReturned=1;returnPowerUp(cur.i,_sp);}var _tt=session.teams[session.turn];startRebound(_tt.name+' -'+(cur._ded!==undefined?cur._ded:qWrong())+((cur._ded!==undefined&&cur._ded<qWrong())?' (score already at zero)':'')+' (wrong answer)');break;}}render();setTimeout(function(){var b=document.querySelector('[data-act="qcont"]');if(b)try{b.scrollIntoView({block:'nearest'})}catch(e){}},60)}break;
+    case 'pick':if(cur&&!cur.revealed){sPick();cur.picked=i;cur.revealed=true;clearInterval(timerId);cur.ans=i===gameById(session.gid).qs[cur.i].a;if(!cur.paid){cur.paid=1;var _q=gameById(session.gid).qs[cur.i];if(cur.ans){addScore(session.teams[cur.to],qBase(_q));if(session.lastGift){session.lastGift=0;}else{maybeGift(cur.i);}}else {var _b5=session.teams[session.turn].score;addScore(session.teams[session.turn],-qWrong());cur._ded=Math.max(0,_b5-session.teams[session.turn].score);}session.used[cur.i]=cur.ans?'ok':'no';session.marked={i:cur.i,picked:i,pickText:(gameById(session.gid).qs[cur.i].c||[])[i],ans:!!cur.ans,paid:1,to:cur.to,turn:session.turn};saveSession();if(!cur.ans&&!cur.rebound&&!cur.reboundDone&&session.teams.length>1){var _sp=session.special[cur.i];if(_sp&&!cur.spReturned){cur.spReturned=1;returnPowerUp(cur.i,_sp);}var _tt=session.teams[session.turn];startRebound(_tt.name+' -'+(cur._ded!==undefined?cur._ded:qWrong())+((cur._ded!==undefined&&cur._ded<qWrong())?' (score already at zero)':'')+' (wrong answer)');break;}}render();setTimeout(function(){var b=document.querySelector('[data-act="qcont"]');if(b)try{b.scrollIntoView({block:'nearest'})}catch(e){}},60)}break;
     case 'qcont':if(cur&&cur.resolved){cur.resolved=0;finishTurn(false,'');break}if(cur&&cur.afterRebound){cur.afterRebound=0;finishTurn(false,'');break}if(cur&&cur.revealed)resolveQ(cur.ans);break;
     case 'check':revealQ();break;
     case 'to':cur.to=i;render();break;
@@ -1150,6 +1228,7 @@ document.addEventListener('click',e=>{
     case 'dbl-safe':{if(cur&&cur.dbl==='pending'){disarmDbl();cur.dbl='safe';render()}break}
     case 'dbl-risk':{if(cur&&cur.dbl==='pending'){disarmDbl();cur.dbl='risk';render()}break}
     case 'sp-swap-bonus':{addScore(session.teams[cur.to],15);finishTurn(false,cur.spMsg+' · Power Swap paid a +15 bonus');break}
+    case 'gift-take':{giftTake(i);break}
     case 'chal-done':{const t=session.teams[session.turn];addScore(t,15);session.chalDone=session.chalDone||{};session.chalDone[cur.i]=1;saveSession();toast(t.name+' +15 (challenge done) \u00b7 now the question');openQ(cur.i);break}
     case 'chal-skip':{const _ct=session.teams[session.turn];addScore(_ct,-CHWRONG);session.chalDone=session.chalDone||{};session.chalDone[cur.i]=1;saveSession();toast(_ct.name+' -'+CHWRONG+' (challenge missed) \u00b7 now the question');openQ(cur.i);break}
     case 'sp-target':{disarmSp();const tt=session.teams;if(shieldBlock(i)){session.lastHostile=i;saveSession();finishTurn(false,cur.spMsg+' \u00b7 '+tt[i].name+'\u2019s shield blocked the steal');break}const qq=gameById(session.gid).qs[cur.i];const s=Math.min(qq.p||15,Math.max(0,tt[i].score));tt[i].score-=s;addScore(tt[cur.to],s);session.lastHostile=i;session.hitCount=session.hitCount||{};session.hitCount[i]=(session.hitCount[i]||0)+1;finishTurn(false,cur.spMsg+' \u00b7 stole '+s+' from '+tt[i].name+' ('+tt[i].score+' now)');break}
@@ -1545,6 +1624,51 @@ document.addEventListener('DOMContentLoaded',function(){
   else schedule();
 })();
 
+</script>
+
+<script>
+/* Decode a packed quiz from #q= and hand it to the chooser. The payload is the
+   same one make-your-own-quiz.html writes: 'u' + base64 of the JSON, or 'z' +
+   base64 of deflate-raw JSON. */
+(function () {
+  function run() {
+  var m = /#q=([A-Za-z0-9_-]+)/.exec(location.hash || '');
+  if (!m) return;
+  function b64d(str) {
+    var s = String(str).replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    var bin = atob(s), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function toGame(obj) {
+    if (!obj || obj.v !== 1 || !Array.isArray(obj.q) || !obj.q.length) return null;
+    var qs = obj.q.map(function (t) {
+      return { q: t[0], c: t[1], a: t[2], w: t[3] || '', p: 15, d: 'advanced', e: [], n: '' };
+    });
+    return { id: 'packed-' + qs.length, title: obj.t || 'A quiz from a friend', desc: '', qs: qs, subject: '', grade: '', level: '' };
+  }
+  function open(bytes) {
+    try {
+      var obj = JSON.parse(new TextDecoder().decode(bytes));
+      var game = toGame(obj);
+      if (game && window.OQ_OPEN_PACKED) window.OQ_OPEN_PACKED(game);
+    } catch (e) {}
+  }
+  var payload = m[1], kind = payload.charAt(0), body = payload.slice(1);
+  if (kind === 'u') { open(b64d(body)); return; }
+  if (kind === 'z' && typeof DecompressionStream === 'function') {
+    try {
+      var ds = new DecompressionStream('deflate-raw');
+      new Response(new Blob([b64d(body)]).stream().pipeThrough(ds)).arrayBuffer()
+        .then(function (ab) { open(new Uint8Array(ab)); }).catch(function () {});
+    } catch (e) {}
+  }
+  }
+  /* Run after the chooser has drawn itself, so the shared quiz replaces it. */
+  if (document.readyState === 'complete') setTimeout(run, 80);
+  else window.addEventListener('load', function () { setTimeout(run, 80); });
+})();
 </script>
 </body>
                                                                                                                                                                                                                                                                                                                                                                                                                                                                              </html>
