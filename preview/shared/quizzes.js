@@ -1,10 +1,19 @@
-/* Community Quizzes - shared data layer and the seven-line quiz parser.
+/* Student Quizzes - shared data layer and the seven-line quiz parser.
 
    Storage is Firestore (project oqab-english---staging):
-     quizzes/{id}          approved quizzes, readable by everyone
-     quizSubmissions/{id}  student submissions; a student creates one with
-                           status 'pending', only a teacher can approve or
-                           send it back. Rules live in firestore.rules.
+     quizzes/{id}          public quiz bodies, readable by everyone. A body
+                           carries content only: no uid, no name, no class, no
+                           email, no ownerUid - the rules refuse those fields.
+     quizOwners/{id}       {ownerUid, visibility, createdAt}: who owns a quiz
+                           and whether it is public, private or a draft. A body
+                           with no owner record is refused.
+     quizPrivate/{id}      the body of a private quiz or a draft; its owner
+                           reads it, nobody else.
+     quizSubmissions/{id}  the older submission flow; kept for anything still
+                           using it, never used to create ownership.
+
+   Publishing is the account's own client: one batched write of the owner
+   record and the body, with no teacher in the path.
 
    A quiz pasted by a student is seven lines per question:
      Q: ...
@@ -23,7 +32,7 @@
   var GRADES = ['7', '8', '9', '10', '11', '12'];
   var MIN_Q = 5, MAX_Q = 30;
 
-  var cache = { quizzes: [], subs: [], user: null, error: '' };
+  var cache = { quizzes: [], mine: [], subs: [], user: null, error: '' };
   var api = null;
 
   /* ---------- the seven-line parser ---------- */
@@ -100,7 +109,12 @@
       import(SDK + 'firebase-firestore.js')
     ]).then(function (m) {
       var appMod = m[0], authMod = m[1], dbMod = m[2];
-      var app = appMod.getApps && appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(cfg);
+      /* Pick the DEFAULT app explicitly. getApp() throws (or hands back the
+         wrong app) when another module on the same page has already registered
+         a NAMED app, which is exactly what the teacher console does - that
+         mismatch is the intermittent "reading 'INTERNAL'" crash. */
+      var def = (appMod.getApps ? appMod.getApps() : []).filter(function (a) { return a.name === '[DEFAULT]'; })[0];
+      var app = def || appMod.initializeApp(cfg);
       api = { authMod: authMod, dbMod: dbMod, auth: authMod.getAuth(app), db: dbMod.getFirestore(app) };
       return api;
     });
@@ -130,6 +144,17 @@
     });
   }
 
+  /* A quiz body may carry content and nothing about a person. */
+  var PRIVATE_FIELDS = ['uid', 'ownerUid', 'displayName', 'firstName', 'className', 'email', 'name', 'teacherUid'];
+  function contentOnly(src, extra) {
+    var out = {};
+    Object.keys(src || {}).forEach(function (k) {
+      if (PRIVATE_FIELDS.indexOf(k) < 0) out[k] = src[k];
+    });
+    if (extra) Object.keys(extra).forEach(function (k) { out[k] = extra[k]; });
+    return out;
+  }
+
   function readQuizzes() {
     return load().then(function (a) {
       var q = a.dbMod.query(a.dbMod.collection(a.db, 'quizzes'), a.dbMod.orderBy('approvedAt', 'desc'), a.dbMod.limit(200));
@@ -137,6 +162,32 @@
         cache.quizzes = snap.docs.map(function (d) { var o = d.data(); o.id = d.id; return o; });
         return cache.quizzes;
       });
+    });
+  }
+
+  /* The quizzes this account owns. A public body is already in the public read;
+     a private body or a draft comes from quizPrivate, which only its owner may
+     read. Nothing here is ever shown to another account. */
+  function readMine() {
+    if (!cache.user) { cache.mine = []; return Promise.resolve([]); }
+    return load().then(function (a) {
+      var dbMod = a.dbMod, db = a.db;
+      var q = dbMod.query(dbMod.collection(db, 'quizOwners'), dbMod.where('ownerUid', '==', cache.user.uid), dbMod.limit(200));
+      return dbMod.getDocs(q).then(function (snap) {
+        var own = snap.docs.map(function (d) { var o = d.data() || {}; o.id = d.id; return o; });
+        var jobs = own.map(function (o) {
+          var vis = o.visibility === 'public' ? 'public' : (o.visibility === 'draft' ? 'draft' : 'private');
+          if (vis === 'public') {
+            var pub = cache.quizzes.filter(function (x) { return x.id === o.id; })[0];
+            return Promise.resolve(Object.assign({}, pub || {}, { id: o.id, visibility: 'public' }));
+          }
+          return dbMod.getDoc(dbMod.doc(db, 'quizPrivate', o.id)).then(function (s) {
+            var body = s.exists() ? s.data() : {};
+            return Object.assign({}, body, { id: o.id, visibility: vis });
+          }).catch(function () { return { id: o.id, visibility: vis, unavailable: true }; });
+        });
+        return Promise.all(jobs).then(function (list) { cache.mine = list; return cache.mine; });
+      }).catch(function () { cache.mine = []; return cache.mine; });
     });
   }
 
@@ -153,7 +204,7 @@
   function quiet(p) { return p.catch(function () { return null; }); }
 
   function refresh() {
-    var jobs = [quiet(readQuizzes())];
+    var jobs = [quiet(readQuizzes()), quiet(readMine())];
     if (cache.user && (cache.user.teacher === true || cache.user.role === 'teacher')) jobs.push(quiet(readSubs()));
     return Promise.all(jobs);
   }
@@ -210,8 +261,16 @@
     approved: function () { return cache.quizzes.slice(); },
     submissions: function () { return cache.subs.slice(); },
     pending: function () { return cache.subs.filter(function (s) { return s.status === 'pending'; }); },
-    get: function (id) { return cache.quizzes.filter(function (q) { return q.id === id; })[0] || null; },
+    /* A private quiz is reachable by id for its owner only, because cache.mine
+       only ever holds what this account owns. */
+    get: function (id) {
+      return cache.quizzes.filter(function (q) { return q.id === id; })[0] ||
+        cache.mine.filter(function (q) { return q.id === id; })[0] || null;
+    },
+    mine: function () { return cache.mine.slice(); },
     refresh: refresh,
+    /* the loaded modular handle, for a page that needs the same session */
+    api: function () { return load(); },
     /* after a sign-in on another page element, re-read who is signed in */
     refreshUser: function () {
       return load().then(currentUser).then(function (u) {
@@ -258,6 +317,9 @@
         var dbMod = a.dbMod, db = a.db;
         var subRef = dbMod.doc(db, 'quizSubmissions', id);
         var quizRef = dbMod.doc(dbMod.collection(db, 'quizzes'));
+        /* The legacy submission flow may still publish a body, but it never
+           creates ownership: an owner record is written only by the account
+           that owns the quiz. */
         var quiz = {
           sourceId: s.id,
           /* no uid, no name, no class: a quiz may be public, a student may not */
@@ -280,6 +342,85 @@
           });
         });
       }).then(refresh);
+    },
+
+    /* ---------- the account's own quizzes ----------
+       Every write here is one batch, so there is never an owner record without a
+       body or a body without an owner. The owner record carries ownerUid from
+       the signed-in account, never from a field a page supplied. */
+    publish: function (quiz, visibility) {
+      if (!cache.user) return Promise.reject(fail('auth', 'Sign in first, then save the quiz to your account.'));
+      var vis = visibility === 'private' ? 'private' : (visibility === 'draft' ? 'draft' : 'public');
+      var wanted = String((quiz && quiz.id) || '').replace(/[^A-Za-z0-9_-]/g, '');
+      var body = contentOnly(quiz, { approvedAt: new Date().toISOString() });
+      return load().then(function (a) {
+        var dbMod = a.dbMod, db = a.db;
+        var quizRef = wanted ? dbMod.doc(db, 'quizzes', wanted) : dbMod.doc(dbMod.collection(db, 'quizzes'));
+        var ownerRef = dbMod.doc(db, 'quizOwners', quizRef.id);
+        var privRef = dbMod.doc(db, 'quizPrivate', quizRef.id);
+        var batch = dbMod.writeBatch(db);
+        batch.set(ownerRef, { ownerUid: cache.user.uid, visibility: vis, createdAt: new Date().toISOString() });
+        if (vis === 'public') batch.set(quizRef, body);
+        else batch.set(privRef, body);
+        return batch.commit().then(function () { return quizRef.id; });
+      }).then(function (id) { return refresh().then(function () { return id; }); });
+    },
+
+    /* Editing keeps the id, so every link already shared keeps working. */
+    update: function (id, quiz, visibility) {
+      if (!cache.user) return Promise.reject(fail('auth', 'Sign in first.'));
+      var cur = cache.mine.filter(function (q) { return q.id === id; })[0];
+      if (!cur) return Promise.reject(fail('missing', 'That quiz is not in your account.'));
+      var vis = visibility || cur.visibility || 'private';
+      var body = contentOnly(quiz || cur, { approvedAt: (cur.approvedAt || new Date().toISOString()) });
+      return load().then(function (a) {
+        var dbMod = a.dbMod, db = a.db;
+        var quizRef = dbMod.doc(db, 'quizzes', id);
+        var privRef = dbMod.doc(db, 'quizPrivate', id);
+        var ownerRef = dbMod.doc(db, 'quizOwners', id);
+        var batch = dbMod.writeBatch(db);
+        batch.set(ownerRef, { ownerUid: cache.user.uid, visibility: vis, createdAt: cur.createdAt || new Date().toISOString(), updatedAt: new Date().toISOString() }, { merge: true });
+        if (vis === 'public') { batch.set(quizRef, body); batch.delete(privRef); }
+        else { batch.set(privRef, body); batch.delete(quizRef); }
+        return batch.commit();
+      }).then(refresh);
+    },
+
+    /* Public <-> private <-> draft: the body moves and the owner record says
+       where it now lives, in one batch. */
+    setVisibility: function (id, visibility) {
+      var vis = visibility === 'public' ? 'public' : (visibility === 'draft' ? 'draft' : 'private');
+      var cur = cache.mine.filter(function (q) { return q.id === id; })[0];
+      if (!cur) return Promise.reject(fail('missing', 'That quiz is not in your account.'));
+      return OQZ.update(id, cur, vis);
+    },
+
+    remove: function (id) {
+      if (!cache.user) return Promise.reject(fail('auth', 'Sign in first.'));
+      var cur = cache.mine.filter(function (q) { return q.id === id; })[0];
+      if (!cur) return Promise.reject(fail('missing', 'That quiz is not in your account.'));
+      return load().then(function (a) {
+        var dbMod = a.dbMod, db = a.db;
+        var batch = dbMod.writeBatch(db);
+        batch.delete(dbMod.doc(db, 'quizOwners', id));
+        batch.delete(dbMod.doc(db, 'quizzes', id));
+        batch.delete(dbMod.doc(db, 'quizPrivate', id));
+        return batch.commit();
+      }).then(refresh);
+    },
+
+    /* Why a quiz cannot be edited here: no owner record at all (setup), or one
+       that names somebody else (permission). The rules cannot tell those apart,
+       so the page has to. */
+    ownershipOf: function (id) {
+      return load().then(function (a) {
+        return a.dbMod.getDoc(a.dbMod.doc(a.db, 'quizOwners', id)).then(function (snap) {
+          if (!snap.exists()) return { state: 'none' };
+          var d = snap.data() || {};
+          if (!cache.user || d.ownerUid !== cache.user.uid) return { state: 'other' };
+          return { state: 'mine', visibility: d.visibility || 'private' };
+        }).catch(function () { return { state: 'unknown' }; });
+      });
     },
 
     reject: function (id, note) {

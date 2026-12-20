@@ -813,7 +813,10 @@
         import(SDK + 'firebase-firestore.js')
       ]).then(function (mods) {
         var appMod = mods[0], authMod = mods[1], dbMod = mods[2];
-        var app = appMod.getApps && appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(cfg);
+        /* Default app only: a named compat app from the teacher console must
+           never be mistaken for this page's app. */
+        var def = (appMod.getApps ? appMod.getApps() : []).filter(function (a) { return a.name === '[DEFAULT]'; })[0];
+        var app = def || appMod.initializeApp(cfg);
         api = { appMod: appMod, authMod: authMod, dbMod: dbMod, app: app,
                 auth: authMod.getAuth(app), db: dbMod.getFirestore(app) };
         return api;
@@ -1024,11 +1027,14 @@
           return a.authMod.sendEmailVerification(u).then(function () { return true; });
         });
       },
-      /* The confirmation lives in Auth; the users document carries a copy so the
-         teacher's list can gate a reset on a real, working address. */
+      /* The confirmation lives in Auth and ONLY in Auth. A client cannot be
+         trusted to mark its own address, and the rules now refuse any client
+         write that sets the stored copy true, so this reads Auth's flag and
+         writes nothing. A caller that still expects a promise keeps working. */
       markVerified: function (uid) {
         return load().then(function (a) {
-          return a.dbMod.setDoc(a.dbMod.doc(a.db, 'users', uid), { emailVerified: true }, { merge: true });
+          var u = a.auth.currentUser;
+          return !!(u && u.uid === uid && u.emailVerified);
         });
       }
     };
@@ -1139,11 +1145,9 @@
         M.notice = '';
         return M.replaceTeacherIdentity().then(function (wasTeacher) {
           if (wasTeacher) M.notice = 'You are signed in as a student now, so the teacher session on this device was signed out.';
-          /* the sign-in is done at this point: tell every surface now, so the page
-             switches even if the merge below is slow or never answers */
-          M.renderStrip();
-          M.identityEvent(wasTeacher ? 'teacher' : (stranger ? 'student' : ''));
           return M.mergeAndSync().then(function (changed) {
+            M.renderStrip();
+            M.identityEvent(wasTeacher ? 'teacher' : (stranger ? 'student' : ''));
             return { user: u, merged: changed, replaced: wasTeacher ? 'teacher' : '' };
           });
         });

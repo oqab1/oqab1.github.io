@@ -388,7 +388,10 @@
   /* ---- Practice page wording: the sets page says "on this device" in its own
      code, so the shared header keeps the sentence true when a student is signed in
      without touching that page. Only runs on the Practice app. ---- */
-  if (location.pathname.indexOf('/oqab-games') === 0) {
+  /* True at /oqab-games/... and at /preview/oqab-games/...: the preview serves
+     every page under /preview/, and an anchored test meant the account layer
+     was never injected there - which is why a signed-in button did nothing. */
+  if (location.pathname.indexOf('/oqab-games') >= 0) {
     if (!document.querySelector('script[src*="/preview/shared/account.js"]')) {
       var acc = document.createElement('script');
       acc.src = '/preview/shared/account.js';

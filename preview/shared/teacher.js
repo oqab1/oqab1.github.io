@@ -39,15 +39,25 @@
     });
   }
 
+  var loading = null;
   function ensureFirebase() {
     if (mods) return Promise.resolve(mods);
+    /* Two callers on one page share ONE load: loading app-compat twice
+       re-registers the compat internals while the other scripts are already
+       running, which is the intermittent "reading 'INTERNAL'" crash. */
+    if (loading) return loading;
     var cfg = window.OQ_FIREBASE_CONFIG;
     if (!cfg) return Promise.reject(new Error('Firebase config is missing on this page.'));
-    return Promise.all([
-      loadScript(SDK + 'firebase-app-compat.js'),
-      loadScript(SDK + 'firebase-auth-compat.js'),
-      loadScript(SDK + 'firebase-firestore-compat.js')
-    ]).then(function () {
+    /* app-compat MUST run before the other two: auth-compat and firestore-compat
+       read firebase.INTERNAL as they register, and loading all three at once
+       let them execute first, which is the intermittent "reading 'INTERNAL'"
+       crash. One after another, then the rest together. */
+    loading = loadScript(SDK + 'firebase-app-compat.js').then(function () {
+      return Promise.all([
+        loadScript(SDK + 'firebase-auth-compat.js'),
+        loadScript(SDK + 'firebase-firestore-compat.js')
+      ]);
+    }).then(function () {
       // A named app, so a page that runs its own Firebase project (the vocabulary
       // app does) never lends its default app to the teacher sign-in.
       var APP_NAME = 'oqab-site-teacher';
@@ -62,7 +72,54 @@
       }
       mods = { app: app, auth: auth, db: db };
       return mods;
-    });
+    }).catch(function (e) { loading = null; throw e; });
+    return loading;
+  }
+
+  /* ---- the ordinary account session ----
+     The console must accept the sign-in the rest of the site uses, not a second
+     one of its own. Given the modular handle (OQZ.api()), this builds the same
+     small surface the console's code already calls - collection/doc/get/set/
+     update/delete/where/orderBy/limit - on top of the modular SDK, so the page
+     does not need rewriting and no compat app is involved. */
+  function modularShim(mod) {
+    var db = mod.db, D = mod.dbMod;
+    function snap(d) { return { id: d.id, exists: true, data: function () { return d.data() || {}; } }; }
+    function docAt(path) {
+      var ref = D.doc(db, path);
+      return {
+        get: function () { return D.getDoc(ref).then(function (s) { return s.exists() ? snap(s) : { id: s.id, exists: false, data: function () { return {}; } }; }); },
+        set: function (v, o) { return D.setDoc(ref, v, o || {}); },
+        update: function (v) { return D.updateDoc(ref, v); },
+        delete: function () { return D.deleteDoc(ref); }
+      };
+    }
+    function colAt(path, q) {
+      var base = q || D.collection(db, path);
+      return {
+        get: function () { return D.getDocs(base).then(function (s) { return { docs: s.docs.map(snap), size: s.size }; }); },
+        where: function (f, op, v) { return colAt(path, D.query(base, D.where(f, op, v))); },
+        orderBy: function (f, dir) { return colAt(path, D.query(base, D.orderBy(f, dir || 'asc'))); },
+        limit: function (n) { return colAt(path, D.query(base, D.limit(n))); },
+        doc: function (id) { return docAt(path + '/' + id); }
+      };
+    }
+    return { collection: function (n) { return colAt(n); } };
+  }
+
+  /* Called by a page that has already proved, with the site's own two checks,
+     that this account is a teacher. It sets the same state the compat sign-in
+     used to set, so every listener and every console function keeps working. */
+  function attachAccount(mod, info) {
+    db = modularShim(mod);
+    auth = null;
+    state.uid = info.uid;
+    state.email = info.email || '';
+    state.isTeacher = true;
+    state.account = true;
+    mods = { app: null, auth: null, db: db, account: true };
+    listeners.slice().forEach(function (f) { try { f(state); } catch (e) {} });
+    return state;
   }
 
   function idleExpired() {
@@ -205,6 +262,7 @@
 
   window.OQTeacher = {
     ready: ready, onChange: onChange, signIn: signIn, signOut: signOut, audit: audit,
+    attachAccount: attachAccount,
     get state() { return state; },
     db: function () { return db; },
     VERSION: VERSION
