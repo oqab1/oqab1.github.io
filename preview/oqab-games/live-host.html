@@ -228,7 +228,7 @@ td.num,th.num{text-align:right}
       h+='<p class="err">No quizzes on this laptop yet. Open the sets page once on this laptop, then come back.</p>';
     }else{
       h+='<div class="grid">'+list.map(function(q,i){
-        return '<div class="card"><b>'+esc(q.title)+'</b><span class="small">'+q.n+' questions</span><div><button data-pick="'+i+'">Open a room</button></div></div>';
+        return '<div class="card"><b>'+esc(q.title)+'</b><span class="small">'+((typeof q.n==='number'&&q.n)||(q.qs&&q.qs.length)||(typeof q.count==='number'&&q.count)||0)+' questions</span><div><button data-pick="'+i+'">Open a room</button></div></div>';
       }).join('')+'</div>';
     }
     h+='<p class="small" style="margin-top:1rem">Relay: '+(liveDb()?'live database':'this device only (test mode)')+'</p>';

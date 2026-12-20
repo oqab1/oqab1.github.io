@@ -90,9 +90,10 @@
       var vis = g.visibility || 'private';
       var label = vis === 'public' ? 'Public' : (vis === 'draft' ? 'Draft' : 'Private');
       var qs = g.questions || g.qs || [];
+      var n = (typeof g.count === 'number' && isFinite(g.count)) ? g.count : qs.length;
       return '<div class="row" data-testid="cloud-row-' + i + '">' +
         '<div class="meta"><b>' + esc(g.title || 'Untitled') + '<span class="pill" data-testid="cloud-vis-' + i + '">' + label + '</span></b>' +
-        '<span class="small">' + esc(g.subject || 'No subject') + ' · Grade ' + esc(g.grade || '-') + ' · ' + qs.length + ' questions</span></div>' +
+        '<span class="small">' + esc(g.subject || 'No subject') + ' · Grade ' + esc(g.grade || '-') + ' · ' + n + ' questions</span></div>' +
         '<a class="btn b-dark" data-testid="cloud-open-' + i + '" href="/preview/quizzes/play/?id=' + encodeURIComponent(g.id) + '">Play</a>' +
         '<a class="btn b-blue" data-testid="cloud-edit-' + i + '" href="create-quiz.html?edit=' + encodeURIComponent(g.id) + '">Edit</a>' +
         '<button class="btn b-green" data-act="cloud-share" data-i="' + i + '" data-testid="cloud-share-' + i + '">Share</button>' +
