@@ -97,6 +97,7 @@
         '<a class="btn b-dark" data-testid="cloud-open-' + i + '" href="/preview/quizzes/play/?id=' + encodeURIComponent(g.id) + '">Play</a>' +
         '<a class="btn b-blue" data-testid="cloud-edit-' + i + '" href="create-quiz.html?edit=' + encodeURIComponent(g.id) + '">Edit</a>' +
         '<button class="btn b-green" data-act="cloud-share" data-i="' + i + '" data-testid="cloud-share-' + i + '">Share</button>' +
+        '<button class="btn b-dark" data-act="cloud-copy" data-i="' + i + '" data-testid="cloud-copy-' + i + '">Duplicate</button>' +
         '<select class="btn b-dark" data-act="cloud-vis" data-i="' + i + '" data-testid="cloud-privacy-' + i + '" style="color:#fff">' +
           ['public', 'private', 'draft'].map(function (v) { return '<option value="' + v + '"' + (v === vis ? ' selected' : '') + '>' + (v === 'public' ? 'Public' : v === 'draft' ? 'Draft' : 'Private') + '</option>'; }).join('') +
         '</select>' +
@@ -160,6 +161,10 @@
       var url = location.origin + '/preview/quizzes/play/?id=' + encodeURIComponent(cloud.id);
       if (navigator.share) navigator.share({ title: cloud.title, url: url }).catch(function () {});
       else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { $('note').textContent = 'Link copied.'; });
+    } else if (act === 'cloud-copy' && cloud) {
+      /* A copy is a new private draft; the original is never touched. */
+      run({ go: function () { return OQZ.duplicate(cloud.id); } })
+        .then(function () { $('note').textContent = 'Copied as a new private draft.'; draw(); }, draw);
     } else if (act === 'cloud-delete' && cloud) {
       if (!confirm('Delete "' + (cloud.title || 'this quiz') + '" from your account? This cannot be undone.')) return;
       run({ go: function () { return OQZ.remove(cloud.id); } }).then(draw, draw);
@@ -184,7 +189,6 @@
          short between the two steps. It is harmless but it shows as an empty
          quiz, so it is cleared here rather than left for the student to wonder
          about. */
-      .then(function () { return (OQZ.sweepOrphans ? OQZ.sweepOrphans() : null); })
       .then(draw, draw);
   } else draw();
   draw();
