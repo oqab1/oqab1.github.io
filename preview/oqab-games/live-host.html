@@ -228,7 +228,7 @@ td.num,th.num{text-align:right}
       h+='<p class="err">No quizzes on this laptop yet. Open the sets page once on this laptop, then come back.</p>';
     }else{
       h+='<div class="grid">'+list.map(function(q,i){
-        return '<div class="card"><b>'+esc(q.title)+'</b><span class="small">'+((typeof q.n==='number'&&q.n)||(q.qs&&q.qs.length)||(typeof q.count==='number'&&q.count)||0)+' questions</span><div><button data-pick="'+i+'">Open a room</button></div></div>';
+        return '<div class="card"><b>'+esc(q.title)+'</b><span class="small">'+q.n+' questions</span><div><button data-pick="'+i+'">Open a room</button></div></div>';
       }).join('')+'</div>';
     }
     h+='<p class="small" style="margin-top:1rem">Relay: '+(liveDb()?'live database':'this device only (test mode)')+'</p>';
@@ -296,9 +296,9 @@ td.num,th.num{text-align:right}
       try{localStorage.setItem('oqlive.host',code)}catch(e){}
       state.runId='r'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6);
       state.rev=0;
-      var meta={createdAt:Date.now(),hostUid:oqAuth.uid(),title:quiz.title,quizId:quiz.id||null,total:quiz.qs.length,phase:'lobby',qIndex:-1,points:state.points,limit:state.limit,runId:state.runId,revision:0,rulesVersion:state.rulesVersion||null};
+      var meta={createdAt:Date.now(),hostUid:oqAuth.uid(),title:quiz.title,quizId:quiz.id||null,total:quiz.qs.length,phase:'lobby',qIndex:-1,questionId:'lobby-'+Math.random().toString(36).slice(2,8),openedAt:Date.now(),points:state.points,limit:state.limit,runId:state.runId,revision:0,rulesVersion:state.rulesVersion||null};
       state.relay=makeRelay(code,onRoom);
-      save('meta',meta,function(){app.innerHTML='<div class="panel"><h1>Host a live quiz</h1><p class="err">The room could not be created on the server, so it would not have been real. Nothing was started.</p></div>';return false});
+      save('public/meta',meta,function(){app.innerHTML='<div class="panel"><h1>Host a live quiz</h1><p class="err">The room could not be created on the server, so it would not have been real. Nothing was started.</p></div>';return false});
       screenLobby();
   }
   /* Every room write goes through here: the page only moves on when the
@@ -328,7 +328,7 @@ td.num,th.num{text-align:right}
       var tries=0;
       var wait=setInterval(function(){
         tries++;
-        var m=(state.room&&state.room.meta)||null;
+        var m=(state.room&&getPath(state.room,'public/meta'))||null;
         if(m){
           clearInterval(wait);
           var q=null;
@@ -413,7 +413,7 @@ td.num,th.num{text-align:right}
   }
   function screenLobby(){
     state.phase='lobby';
-    var players=state.room.players||{};
+    var players=getPath(state.room,'public/players')||{};
     var dn=uniqueNames(players);
     var names=Object.keys(players).map(function(k){return {pid:k,name:dn[k]}});
     app.innerHTML='<div class="panel"><h1>'+esc(state.quiz.title)+'</h1>'+
@@ -454,7 +454,7 @@ td.num,th.num{text-align:right}
        an answer or a reveal can never be read against a different question. */
     var questionId='q'+(state.qIndex+1)+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6);
     state.questionId=questionId;
-    var old=state.room.meta||{};
+    var old=getPath(state.room,'public/meta')||{};
     /* One write: index, content, phase, start time and question id land
        together, and the previous question's answer and explanation are wiped.
        The correct answer is NOT written here: it stays on this host screen and
@@ -471,11 +471,15 @@ td.num,th.num{text-align:right}
          player page scores exactly the way the board does. */
       bonus:state.bonus?1:0,
       limit:state.limit,points:state.points,correct:null,why:null};
-    save('meta',meta);
+    save('public/meta',meta);
+    /* The key - the correct option and the explanation - lives in its own
+       host-only node. The room can read neither until the reveal writes them,
+       and the reveal is keyed to this question's id. */
+    save('key',{questionId:questionId,correct:state.answersKey[state.qIndex],explain:(state.quiz.qs[state.qIndex]||{}).w||''});
     /* The deadline is the server's, not this laptop's: read the stored opening
        time back and measure from it, correcting for this machine's clock. */
     setTimeout(function(){
-      var cur=(state.room&&state.room.meta)||{};
+      var cur=(state.room&&getPath(state.room,'public/meta'))||{};
       if(typeof cur.openedAt==='number'){
         /* How far this machine's clock is from the server's. */
         state.clockOffset=Date.now()-(cur.openedAt+700);
@@ -488,9 +492,9 @@ td.num,th.num{text-align:right}
   }
   function screenQuestion(fresh){
     state.phase='question';
-    var m=fresh||state.room.meta||{};var q=m.q;
+    var m=fresh||getPath(state.room,'public/meta')||{};var q=m.q;
     if(!q){return}
-    var players=state.room.players||{};
+    var players=getPath(state.room,'public/players')||{};
     var answered=0;Object.keys(players).forEach(function(k){if(getPath(players[k],'answers/'+m.qIndex))answered++;});
     app.innerHTML='<div class="panel"><p class="small">Question '+(m.qIndex+1)+' of '+m.total+' · '+answered+' of '+Object.keys(players).length+' answered</p>'+
       '<div class="q">'+esc(q.text)+'</div><div class="bar"><div id="pb"></div></div>'+
@@ -508,7 +512,7 @@ td.num,th.num{text-align:right}
       var now=(Date.now()-(state.clockOffset||0));
       var left=T-(now-m.qStart);
       var pb=document.getElementById('pb');if(pb)pb.style.width=Math.max(0,Math.min(100,left/T*100))+'%';
-      var players=state.room.players||{};var n=Object.keys(players).length,a=0;
+      var players=getPath(state.room,'public/players')||{};var n=Object.keys(players).length,a=0;
       Object.keys(players).forEach(function(k){if(getPath(players[k],'answers/'+m.qIndex))a++;});
       var head=document.querySelector('.panel .small');if(head)head.textContent='Question '+(m.qIndex+1)+' of '+m.total+' · '+a+' of '+n+' answered';
       /* Never act on a question whose own data has not landed yet: a stale
@@ -523,7 +527,7 @@ td.num,th.num{text-align:right}
      opening time forward by however long the pause lasted; +10 seconds extends
      the limit, which the rules already use as the answer window. */
   function togglePause(){
-    var m=Object.assign({},state.room.meta||{});
+    var m=Object.assign({},getPath(state.room,'public/meta')||{});
     if(!m.q||m.phase!=='question')return;
     state.rev=(state.rev||0)+1;
     if(m.pausedAt){
@@ -537,43 +541,47 @@ td.num,th.num{text-align:right}
       m.pausedAt=Date.now()-(state.clockOffset||0);
     }
     m.revision=state.rev;
-    save('meta',m);
+    save('public/meta',m);
     screenQuestion(m);
   }
   function addTenSeconds(){
-    var m=Object.assign({},state.room.meta||{});
+    var m=Object.assign({},getPath(state.room,'public/meta')||{});
     if(!m.q||m.phase!=='question')return;
     state.rev=(state.rev||0)+1;
     m.limit=(m.limit||LIMIT_DEFAULT)+10;
     m.closesAt=(m.closesAt||0)+10000;
     m.revision=state.rev;
-    save('meta',m);
+    save('public/meta',m);
     screenQuestion(m);
   }
   function reveal(){
     if(state.busy)return;state.busy=true;
     clearInterval(state.tick);
-    var m=state.room.meta||{};var q=m.q;
+    var m=getPath(state.room,'public/meta')||{};var q=m.q;
     /* A reveal belongs to one question only. If the room has moved on, drop it. */
     if(!q||!state.questionId||m.questionId!==state.questionId){state.busy=false;return}
     var qi=state.qIndex;
     var correct=state.answersKey[qi];
     var counts=q.options.map(function(){return 0});
-    var players=state.room.players||{};
+    var players=getPath(state.room,'public/players')||{};
     Object.keys(players).forEach(function(k){var a=getPath(players[k],'answers/'+m.qIndex);var ci=answerIndex(m.qIndex,a);if(ci>=0&&counts[ci]!=null)counts[ci]++;});
     var board=computeBoard(correct);
     /* Phase, answer and explanation go in one write, tagged with the question id. */
     state.rev=(state.rev||0)+1;
     var answered=0;Object.keys(players).forEach(function(k){if(getPath(players[k],'answers/'+m.qIndex))answered++;});
     var meta=Object.assign({},m,{phase:'reveal',correct:correct,why:(state.quiz.qs[qi]||{}).w||'',revision:state.rev,counts:counts,answeredCount:answered,playerCount:Object.keys(players).length});
-    save('meta',meta);
-    save('board',board);
+    save('public/meta',meta);
+    save('public/board',board);
+    /* The reveal record, keyed to the question it belongs to: a reveal for any
+       other question is refused by the rules, so a late write cannot land on
+       the next question's screen. */
+    save('public/reveal/'+m.questionId,{correct:correct,explain:(state.quiz.qs[qi]||{}).w||'',at:Date.now()});
     state.busy=false;
     screenReveal(correct,counts,board);
   }
   function screenReveal(correct,counts,board){
     state.phase='reveal';
-    var m=state.room.meta||{};var q=m.q;
+    var m=getPath(state.room,'public/meta')||{};var q=m.q;
     app.innerHTML='<div class="panel"><p class="small">Question '+(m.qIndex+1)+' of '+m.total+'</p>'+
       '<div class="q">'+esc(q.text)+'</div>'+
       '<div class="opts">'+q.options.map(function(o,i){
@@ -609,12 +617,12 @@ td.num,th.num{text-align:right}
       '</tbody></table>'+(withRank?'<p class="small">Correct answers decide the order. Points separate students on the same number correct, and average time separates them when the points are level too.</p>':'');
   }
   function computeBoard(correctOverride){
-    var m=state.room.meta||{};var P=m.points||P_DEFAULT;var T=(m.limit||LIMIT_DEFAULT)*1000;
+    var m=getPath(state.room,'public/meta')||{};var P=m.points||P_DEFAULT;var T=(m.limit||LIMIT_DEFAULT)*1000;
     /* The room's own setting wins, so a resumed room keeps the rule it started with. */
     var bonusOn=(typeof m.bonus==='number')?!!m.bonus:!!state.bonus;
     var key=state.answersKey.slice();
     if(typeof correctOverride==='number')key[m.qIndex]=correctOverride;
-    var players=state.room.players||{};
+    var players=getPath(state.room,'public/players')||{};
     var dn=uniqueNames(players);
     var rows=Object.keys(players).map(function(pid){
       var p=players[pid]||{};var ans=p.answers||{};var correct=0,bonus=0,tsum=0;
@@ -637,7 +645,7 @@ td.num,th.num{text-align:right}
   }
   /* Teacher-only results export. No new room state: the board is already there. */
   function exportResults(){
-    var board=Array.isArray(state.room.board)?state.room.board:computeBoard();
+    var board=Array.isArray(getPath(state.room,'public/board'))?getPath(state.room,'public/board'):computeBoard();
     var lines=['Rank,Name,Correct,Points,Average seconds'];
     board.forEach(function(r,i){
       var name=String(r.name==null?'':r.name).replace(/"/g,'""');
@@ -653,8 +661,8 @@ td.num,th.num{text-align:right}
     clearInterval(state.tick);
     var board=computeBoard();
     state.rev=(state.rev||0)+1;
-    save('board',board);
-    save('meta',Object.assign({},state.room.meta||{},{phase:'end',revision:state.rev}));
+    save('public/board',board);
+    save('public/meta',Object.assign({},getPath(state.room,'public/meta')||{},{phase:'end',revision:state.rev}));
     state.phase='end';
     app.innerHTML='<div class="panel"><h1>Final board</h1>'+boardTable(board,true)+
       '<div style="margin-top:1rem"><button class="go" id="again">Play again (new room)</button>'+
@@ -670,9 +678,9 @@ td.num,th.num{text-align:right}
     /* The deployed rules for this node refuse a delete, so the room is closed by
        marking it finished. The node stays until it is removed from the console. */
     try{
-      if(state.relay&&state.code&&state.room&&state.room.meta){
+      if(state.relay&&state.code&&state.room&&getPath(state.room,'public/meta')){
         state.rev=(state.rev||0)+1;
-        state.relay.put('meta',Object.assign({},state.room.meta,{phase:'finished',revision:state.rev}));
+        state.relay.put('public/meta',Object.assign({},getPath(state.room,'public/meta'),{phase:'finished',revision:state.rev}));
       }
     }catch(e){}
     try{localStorage.removeItem('oqlive.host')}catch(e){}
@@ -700,17 +708,17 @@ td.num,th.num{text-align:right}
     }
   }
   function renderRevealFromRoom(m){
-    var players=state.room.players||{};
+    var players=getPath(state.room,'public/players')||{};
     var counts=(m.q.options||[]).map(function(){return 0});
     Object.keys(players).forEach(function(k){var a=getPath(players[k],'answers/'+m.qIndex);
       var ci=answerIndex(m.qIndex,a);
       if(ci>=0&&counts[ci]!=null)counts[ci]++;});
-    var board=Array.isArray(state.room.board)?state.room.board:computeBoard();
+    var board=Array.isArray(getPath(state.room,'public/board'))?getPath(state.room,'public/board'):computeBoard();
     state.phase='reveal';
     screenReveal(typeof m.correct==='number'?m.correct:state.answersKey[m.qIndex],counts,board);
   }
   function renderEndFromRoom(){
-    var board=Array.isArray(state.room.board)?state.room.board:computeBoard();
+    var board=Array.isArray(getPath(state.room,'public/board'))?getPath(state.room,'public/board'):computeBoard();
     app.innerHTML='<div class="panel"><h1>Final board</h1>'+boardTable(board,true)+
       '<div style="margin-top:1rem"><button class="go" id="again">Play again (new room)</button>'+
       '<button class="ghost" id="export">Export results (CSV)</button>'+
