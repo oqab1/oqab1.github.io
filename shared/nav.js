@@ -3,10 +3,10 @@
 (function () {
   var NAV_ITEMS = [
     { label: 'Home', href: '/' },
-    { label: 'Practice', href: '/oqab-games/' },
-    { label: 'Vocabulary', href: '/oqab-games/#vocab-teams' },
+    { label: 'Quiz Sets', href: '/oqab-games/' },
+    { label: 'Vocabulary', href: '/english-vocabulary/' },
     { label: 'MAP', href: '/map-training/' },
-    { label: 'Skill Practice', href: '/skill-practice/' },
+    { label: 'Skill Lessons', href: '/skill-practice/' },
     { label: 'Grammar', href: '/grammar-grade-7/' },
     { label: 'Student Quizzes', href: '/quizzes/' },
     { label: 'Diagnostic', href: '/diagnostic/' }
@@ -143,6 +143,23 @@
   btn.className = 'oqhead-menu';
   barEl.appendChild(btn);
 
+  /* Variant B: a visible desktop row of the main sections inside the same bar.
+     Secondary sections stay in the menu under More. Hidden below 900px, so the
+     phone header is unchanged. */
+  var inline = document.createElement('nav');
+  inline.className = 'oqhead-inline';
+  inline.setAttribute('aria-label', 'Main sections');
+  ['Home|/', 'Quiz Sets|/oqab-games/', 'Vocabulary|/oqab-games/#vocab-teams', 'MAP|/map-training/', 'Grammar|/grammar-grade-7/'].forEach(function (pair) {
+    var bits = pair.split('|');
+    var a = document.createElement('a');
+    a.href = bits[1];
+    a.textContent = bits[0];
+    if (current(bits[1])) a.setAttribute('aria-current', 'page');
+    inline.appendChild(a);
+  });
+  barEl.appendChild(inline);
+
+
   var brand = document.createElement('a');
   brand.className = 'oqbrand';
   brand.href = '/';
@@ -155,19 +172,19 @@
   right.className = 'oqhead-right';
   barEl.appendChild(right);
 
-  var row = document.createElement('nav');
-  row.className = 'oqhead-nav';
-  row.setAttribute('aria-label', 'Sections');
-  NAV_ITEMS.forEach(function (it) {
-    var a = document.createElement('a');
-    a.href = it.href;
-    a.textContent = it.label;
-    if (current(it.href)) a.setAttribute('aria-current', 'page');
-    row.appendChild(a);
-  });
+  /* One 64px bar and nothing under it: the eight sections live in the menu.
+     On desktop a More control in the bar opens that same menu, so no link is
+     reachable only by guessing. */
+  var more = document.createElement('button');
+  more.type = 'button';
+  more.className = 'oqhead-more';
+  more.textContent = 'More';
+  more.setAttribute('aria-haspopup', 'true');
+  more.setAttribute('aria-controls', 'oqnav');
+  more.addEventListener('click', function () { open(); });
+  right.appendChild(more);
 
   head.appendChild(barEl);
-  head.appendChild(row);
   document.body.insertBefore(head, document.body.firstChild);
 
   var noChip = false;   /* the account slot is part of the one header, on every page */
@@ -191,7 +208,7 @@
 
   document.body.appendChild(ov);
   document.body.appendChild(nav);
-  var chipHost = row;
+  var chipHost = right;
 
   var closeBtn = nav.querySelector('.oqnav-close');
   var lastFocus = null;
@@ -246,6 +263,7 @@
   }
   setInterval(checkState, 1500);
   document.addEventListener('oq-account-ready', checkState);
+  document.addEventListener('oq:identity', checkState);
   document.addEventListener('oq-account-state', checkState);
 
 

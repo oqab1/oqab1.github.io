@@ -31,10 +31,10 @@ html[dir='rtl'] .oqnav.open{transform:translateX(0)}
 .oqnav a[aria-current='page']{background:#e7f3ec;color:#17543e;font-weight:700;box-shadow:inset 3px 0 0 #1f6b4f}
 html[dir='rtl'] .oqnav a[aria-current='page']{box-shadow:inset -3px 0 0 #1f6b4f}
 .oqnav .soon{color:#7a7365;cursor:default}
-.oqnav .soon .tag{font-size:.72rem;background:#e9e2d3;color:#6d6455;border-radius:1rem;padding:.12rem .5rem}
+.oqnav .soon .tag{font-size:.72rem;background:#e9e2d3;color:#5A6472;border-radius:1rem;padding:.12rem .5rem}
 .oqnav .wa{margin:.9rem 1rem 1.1rem;background:#25d366;color:#06301a;border-radius:.7rem;justify-content:center;font-weight:700;border:0}
 .oqnav .wa:hover,.oqnav .wa:focus-visible{background:#2ee06f;color:#06301a}
-.oqnav-foot{margin-top:auto;padding:.8rem 1rem 1.2rem;font-size:.78rem;color:#6d6455;border-top:1px solid #e4ddcf}
+.oqnav-foot{margin-top:auto;padding:.8rem 1rem 1.2rem;font-size:.78rem;color:#5A6472;border-top:1px solid #e4ddcf}
 @media(prefers-reduced-motion:reduce){.oqnav,.oqnav-overlay{transition:none}}
 
 /* header sign-in state chip */
@@ -44,7 +44,7 @@ html[dir='rtl'] .oqnav a[aria-current='page']{box-shadow:inset -3px 0 0 #1f6b4f}
 .oqnav-chip:hover,.oqnav-chip:focus-visible{background:rgba(255,255,255,.24);color:#fff}
 .oqnav .code{font-size:.75rem;background:#e7f3ec;color:#17543e;border-radius:1rem;padding:.1rem .5rem;margin-inline-end:.9rem;flex:none}
 /* shared footer */
-.oqfoot{max-width:760px;margin:0 auto;padding:1.2rem .9rem 2.2rem;color:#6d6455;font-size:.88rem;text-align:center;line-height:1.7}
+.oqfoot{max-width:760px;margin:0 auto;padding:1.2rem .9rem 2.2rem;color:#5A6472;font-size:.88rem;text-align:center;line-height:1.7}
 .oqfoot p{margin:.3rem 0}
 .oqfoot a{color:#1f6b4f}
 .oqfoot-wa{display:inline-block;background:#25d366;color:#06301a!important;border-radius:1.2rem;padding:.3rem .8rem;
@@ -180,8 +180,8 @@ html.dark .oqfoot-word .oqbrand-e,html[data-theme=dark] .oqfoot-word .oqbrand-e,
 html.dark .oqfoot a,html[data-theme=dark] .oqfoot a{color:#9fd8bd}
 html.dark .oqfoot-ver,html[data-theme=dark] .oqfoot-ver{opacity:1;color:#f6f2ea}
 /* light-surface footer: the gold and the small print hold their contrast on cream */
-.oqfoot-word .oqbrand-e{color:#86610f}
-.oqfoot-credit,.oqfoot-ver{color:#4f4738}
+.oqfoot-word .oqbrand-e{color:#86610F}
+.oqfoot-credit,.oqfoot-ver{color:#5A6472}
 .oqfoot-ver{opacity:1}
 
 /* ---- the footer follows the navy surface on the Practice app's game screens ---- */
@@ -274,7 +274,7 @@ html.oq-unified{padding-top:0}
 .oqhead{position:sticky;top:0;z-index:80;background:#0b2545;color:#f6f2ea;
   font-family:"Bree Serif",Georgia,serif;box-shadow:0 1px 0 rgba(255,255,255,.08)}
 .oqhead-bar{position:relative;display:flex;align-items:center;min-height:64px;padding:0 .6rem;gap:.5rem}
-.oqhead-menu{width:46px;height:46px;flex:none;border:0;border-radius:.7rem;background:#1f9d55;color:#fff;
+.oqhead-menu{width:46px;height:46px;flex:none;border:0;border-radius:.7rem;background:#1F6B4F;color:#fff;
   display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .oqhead-menu svg{width:24px;height:24px;display:block}
 .oqhead-menu:focus-visible{outline:2px solid #fff;outline-offset:2px}
@@ -298,7 +298,7 @@ html.oq-unified{padding-top:0}
 .oqhead-nav{display:flex;align-items:center;gap:.15rem;overflow-x:auto;overflow-y:hidden;
   padding:.2rem .5rem;background:#0f3057;scrollbar-width:none;-ms-overflow-style:none}
 .oqhead-nav::-webkit-scrollbar{display:none}
-.oqhead-nav a{color:#cfe0f7;text-decoration:none;padding:.5rem .7rem;border-radius:.4rem;
+.oqhead-nav a{color:#FAF7EF;text-decoration:none;padding:.5rem .7rem;border-radius:.4rem;
   white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;font-size:.95rem}
 .oqhead-nav a:hover,.oqhead-nav a:focus-visible{background:rgba(255,255,255,.12);color:#fff}
 .oqhead-nav a[aria-current=page]{background:rgba(255,255,255,.18);color:#fff;font-weight:700}
@@ -326,7 +326,7 @@ html.oq-unified #nav.nav{display:none!important}
    own CSS styles its links differently (the Vocabulary app did) */
 /* px, not rem: the Vocabulary app sets a larger root font size, and rem sizes
    would render bigger there than on the rest of the site */
-.oqhead-nav a{font-family:"Bree Serif",Georgia,serif!important;font-size:15px!important;font-weight:400!important;color:#cfe0f7!important}
+.oqhead-nav a{font-family:"Bree Serif",Georgia,serif!important;font-size:15px!important;font-weight:400!important;color:#FAF7EF!important}
 .oqhead-nav a:hover,.oqhead-nav a:focus-visible{color:#fff!important}
 .oqhead-nav a[aria-current=page]{font-weight:700!important;color:#fff!important}
 .oqhead-menu,.oqhead-menu svg{color:#fff!important;stroke:#fff!important;opacity:1!important}
@@ -357,11 +357,11 @@ html.oq-unified #nav.nav{display:none!important}
    The Vocabulary app has a dark theme that restyles every button on the page,
    including the menu button in the shared header. These pins keep the header
    identical to the rest of the site in both themes. */
-.oqhead-menu,.oqhead-menu:hover,.oqhead-menu:focus-visible{background:#1f9d55!important;color:#fff!important;opacity:1!important}
+.oqhead-menu,.oqhead-menu:hover,.oqhead-menu:focus-visible{background:#1F6B4F!important;color:#fff!important;opacity:1!important}
 .oqhead-menu svg,.oqhead-menu svg *{stroke:#fff!important;color:#fff!important;opacity:1!important}
 .oqhead,.oqhead-bar{background:#0b2545!important}
 .oqhead-nav{background:#0f3057!important}
-.oqhead-nav a{color:#cfe0f7!important}
+.oqhead-nav a{color:#FAF7EF!important}
 .oqhead-nav a[aria-current=page]{color:#fff!important}
 .oqhead-acct{color:#f6f2ea!important;border-color:rgba(255,255,255,.35)!important}
 .oqhead .oqbrand-word{color:#f6f2ea!important}
@@ -380,3 +380,46 @@ html.oq-unified #nav.nav{display:none!important}
 @media(max-width:380px){
   .oqhead-nav a{font-size:11px!important}
 }
+
+/* One-row header: the section row is gone, More opens the menu on desktop. */
+.oqhead-nav{display:none!important}
+.oqhead-more{display:none;min-height:44px;padding:0 .9rem;border:1.5px solid rgba(255,255,255,.45);border-radius:.7rem;background:transparent;color:#f6f2ea;font:600 .95rem/1 inherit;cursor:pointer}
+.oqhead-more:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(min-width:900px){.oqhead-more{display:inline-flex;align-items:center}}
+.oqhead{min-height:64px}
+.oqhead-bar{min-height:64px}
+
+/* Variant B: inline main-section row inside the 64px bar */
+.oqhead-inline{display:none;align-items:center;gap:.15rem;margin-left:.2rem}
+.oqhead-inline a{display:inline-flex;align-items:center;min-height:44px;padding:0 .6rem;border-radius:.55rem;color:#f6f2ea;text-decoration:none;font:600 .95rem/1 inherit;white-space:nowrap}
+.oqhead-inline a:hover{background:rgba(255,255,255,.1)}
+.oqhead-inline a[aria-current=page]{background:rgba(255,255,255,.16)}
+.oqhead-inline a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(min-width:900px){.oqhead-inline{display:inline-flex}}
+@media(min-width:900px) and (max-width:1099px){.oqhead-inline a:nth-child(n+4){display:none}}
+
+/* Variant D: logo left, sections centred, account and More right; menu hidden on desktop */
+@media(min-width:900px){
+  .oqhead-bar{display:flex;align-items:center;gap:.5rem}
+  .oqhead .oqbrand{position:static!important;left:auto!important;top:auto!important;transform:none!important;order:-1!important;margin:0;flex:0 0 auto}
+  .oqhead-inline{order:0}
+  .oqhead-inline{display:flex!important;flex:1 1 auto;justify-content:center;gap:.15rem;margin:0 .5rem}
+  .oqhead-menu{display:none!important}
+  .oqhead-right{margin-left:0;flex:0 0 auto}
+}
+
+/* footer: one compact block - the version and date moved into About */
+.oqfoot{padding:.9rem .9rem 1.4rem;line-height:1.6}
+.oqfoot .oqfoot-mark{width:40px!important;height:40px!important}
+.oqfoot-brand{margin:0 0 .3rem;gap:.5rem}
+.oqfoot p{margin:.15rem 0}
+.oqfoot-links a{min-height:32px}
+
+/* the account photo is a true circle in the header and in the drawer: a square
+   box with the photo centre-cropped, never a shape stretched by the pill */
+.oqhead-av{width:34px;height:34px;aspect-ratio:1/1;border-radius:50%;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;background:#e6c46a;color:#0b2545}
+.oqhead .oqhead-acct.on{width:44px;height:44px;min-height:44px;padding:2px!important;box-sizing:border-box;flex:none;border-radius:50%;justify-content:center;border-color:transparent!important;background:none}
+.oqhead .oqhead-acct.on .oqhead-av{width:38px;height:38px;border-radius:50%;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.45)}
+.oqhead .oqhead-acct:not(.on){width:auto;height:auto;border-radius:999px;padding:3px 12px!important}
+.oqhead-acct.on .oqhead-av{width:38px;height:38px}
+.oqnav-acct-av{aspect-ratio:1/1;overflow:hidden}

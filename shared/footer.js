@@ -5,10 +5,12 @@
 (function () {
   var VERSION = 'v1.12 - 16 Dec 2026';
   var WA = 'https://wa.me/966599840950';
+  /* one set of contact links: the three site pages and WhatsApp, in one row */
   var LINKS = [
     { label: 'About', href: '/about/' },
     { label: 'Suggestions', href: '/suggestions/' },
-    { label: 'Privacy notice', href: '/privacy/' }
+    { label: 'Privacy notice', href: '/privacy/' },
+    { label: 'WhatsApp +966 59 984 0950', href: WA, external: true }
   ];
   function build() {
     var f = document.createElement('footer');
@@ -31,23 +33,15 @@
       if (i) nav.appendChild(document.createTextNode(' \u00b7 '));
       var a = document.createElement('a');
       a.href = l.href; a.textContent = l.label;
+      if (l.external) { a.target = '_blank'; a.rel = 'noopener'; }
       nav.appendChild(a);
     });
-    var wa = document.createElement('a');
-    wa.className = 'oqfoot-wa';
-    wa.href = WA; wa.target = '_blank'; wa.rel = 'noopener';
-    wa.textContent = 'WhatsApp +966 59 984 0950';
     var credit = document.createElement('p');
     credit.className = 'oqfoot-credit';
     credit.textContent = 'Created by Mr. Ahmed Oqab';
-    var ver = document.createElement('span');
-    ver.className = 'oqfoot-ver';
-    ver.textContent = VERSION;
     f.appendChild(brand);
     f.appendChild(nav);
-    f.appendChild(wa);
     f.appendChild(credit);
-    f.appendChild(ver);
     return f;
   }
   function mount(target) {
