@@ -1,0 +1,143 @@
+{
+ "id": "sp-lesson-phrases-clauses-sentence-types",
+ "section": "skill-practice",
+ "unit": "L2",
+ "micro_skill": "phrases-clauses-sentence-types",
+ "map_skill": 8,
+ "skill_name_en": "Phrases and clauses; simple/compound/complex sentences",
+ "bands": "B-C",
+ "goal_en": "I can tell phrases from clauses and identify simple, compound, and complex sentences.",
+ "estimated_minutes": 5,
+ "version": 1,
+ "status": "draft",
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "goal_en": "I can tell phrases from clauses and identify simple, compound, and complex sentences.",
+   "text": "Sentences are built from parts. Today you will learn to count the complete thoughts and spot the parts that cannot stand alone."
+  },
+  {
+   "type": "rule",
+   "title": "The strategy: find the subject and verb",
+   "hint": "A clause has a subject and a verb. Then ask whether it can stand alone.",
+   "steps": [
+    "1. A phrase is a group of related words without a subject-verb pair, such as 'after the game' or 'running fast.'",
+    "2. A clause has a subject and a verb. An independent clause can stand alone as a complete sentence.",
+    "3. A dependent clause also has a subject and a verb, but a word such as because, when, although, or who makes it unable to stand alone.",
+    "4. Count clauses: simple = one independent clause; compound = two independent clauses; complex = one independent clause plus at least one dependent clause."
+   ]
+  },
+  {
+   "type": "example",
+   "title": "Worked example 1: phrase or clause?",
+   "question": "Which group of words is a dependent clause?",
+   "options": [
+    "after the long match",
+    "because the field was wet",
+    "the players walked home",
+    "walking across the field"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Step 1: Check for a subject and verb. 'The field was' gives both.",
+    "Step 2: Because makes the idea unfinished, so it cannot stand alone.",
+    "Step 3: 'After the long match' and 'walking across the field' have no subject-verb pair, so they are phrases.",
+    "Step 4: 'The players walked home' can stand alone, so it is independent."
+   ],
+   "explanation": {
+    "answer": "because the field was wet",
+    "evidence_or_rule": "It has the subject field and verb was, but because makes it dependent.",
+    "distractor_note": "After the long match looks like a time clause, but it has no subject and verb.",
+    "strategy": "First find a subject-verb pair, then test whether the group can stand alone."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 1",
+   "question": "Which group of words is a phrase?",
+   "options": [
+    "when the library opened",
+    "the librarian smiled",
+    "beside the tall shelves",
+    "because the room was quiet"
+   ],
+   "correct_index": 2,
+   "hint": "Look for the group with no subject-verb pair.",
+   "explanation": {
+    "answer": "beside the tall shelves",
+    "evidence_or_rule": "This prepositional phrase has no subject and verb.",
+    "distractor_note": "When the library opened has a subject and verb, so it is a dependent clause.",
+    "strategy": "No subject-verb pair means phrase."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 2",
+   "question": "What kind of sentence is this? The rain stopped, and the class went outside.",
+   "options": [
+    "simple",
+    "complex",
+    "fragment",
+    "compound"
+   ],
+   "correct_index": 3,
+   "hint": "Count the complete thoughts joined by and.",
+   "explanation": {
+    "answer": "compound",
+    "evidence_or_rule": "The rain stopped and the class went outside are two independent clauses joined by and.",
+    "distractor_note": "It is not complex because neither part begins with a subordinating word such as because or when.",
+    "strategy": "Two complete thoughts joined by and, but, or or usually make a compound sentence."
+   }
+  },
+  {
+   "type": "example",
+   "title": "Worked example 2: the common trap",
+   "question": "What kind of sentence is this? The students measured the plants and recorded the results.",
+   "options": [
+    "simple",
+    "compound",
+    "complex",
+    "fragment"
+   ],
+   "correct_index": 0,
+   "steps": [
+    "Step 1: The trap is the word and. It does not always join two complete thoughts.",
+    "Step 2: Find the subject: the students. They do two actions: measured and recorded.",
+    "Step 3: There is only one subject for both verbs, so there is one independent clause.",
+    "Step 4: One independent clause means the sentence is simple, even with two verbs."
+   ],
+   "explanation": {
+    "answer": "simple",
+    "evidence_or_rule": "One subject, students, has a compound predicate: measured and recorded.",
+    "distractor_note": "Compound needs two independent clauses, each able to stand alone.",
+    "strategy": "Do not count and. Count independent clauses."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 3: practice level",
+   "question": "What kind of sentence is this? Although the trail was steep, the hikers reached the top before noon.",
+   "options": [
+    "compound",
+    "simple",
+    "complex",
+    "fragment"
+   ],
+   "correct_index": 2,
+   "hint": "Although introduces a dependent clause.",
+   "explanation": {
+    "answer": "complex",
+    "evidence_or_rule": "Although the trail was steep is dependent, and the hikers reached the top before noon is independent.",
+    "distractor_note": "It is not compound because the although part cannot stand alone.",
+    "strategy": "A dependent clause plus an independent clause makes a complex sentence."
+   }
+  },
+  {
+   "type": "practice-entry",
+   "title": "You are ready to practice",
+   "text": "In practice, first look for a subject and verb. Then ask whether each clause can stand alone. Count the independent and dependent clauses before you name the sentence.",
+   "button": "Start practice"
+  }
+ ]
+}

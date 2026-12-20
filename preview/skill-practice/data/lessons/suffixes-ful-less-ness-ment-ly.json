@@ -1,0 +1,144 @@
+{
+ "bands": "A-B",
+ "cards": [
+  {
+   "goal_en": "I can use the suffixes -ful, -less, -ness, -ment, and -ly to work out and build words.",
+   "text": "A suffix is a word part added at the end. Five small suffixes can unlock hundreds of words. Today you will learn all five.",
+   "title": "Your goal",
+   "type": "goal"
+  },
+  {
+   "hint": "-ful and -less are opposites. -ness and -ment name things. -ly usually tells how.",
+   "steps": [
+    "1. -ful means full of: thankful = full of thanks. It is spelled with one l.",
+    "2. -less means without: cloudless = without clouds.",
+    "3. -ness names a quality: softness = the quality of being soft. It makes nouns from adjectives.",
+    "4. -ment names an action or result: payment = the act of paying. It makes nouns from verbs.",
+    "5. -ly usually makes adverbs telling how: slowly, bravely. Watch spelling: happy becomes happily, and gentle becomes gently."
+   ],
+   "title": "The five suffixes",
+   "type": "rule"
+  },
+  {
+   "correct_index": 1,
+   "explanation": {
+    "answer": "full of thanks",
+    "distractor_note": "Without thanks would need -less, giving thankless, the opposite word.",
+    "evidence_or_rule": "Thank + -ful means full of thanks, and the sentence shows gratitude for the help.",
+    "strategy": "Split the word first: base word, then suffix meaning."
+   },
+   "options": [
+    "without thanks",
+    "full of thanks",
+    "the act of thanking someone",
+    "in a thankful manner"
+   ],
+   "question": "Sami was thankful for the help carrying the heavy boxes. What does thankful mean?",
+   "steps": [
+    "Step 1: Split the word: thank + -ful.",
+    "Step 2: -ful means full of, so thankful means full of thanks.",
+    "Step 3: Check the sentence: he received help, so gratitude fits.",
+    "Step 4: Without thanks is the trap; that meaning belongs to -less."
+   ],
+   "title": "Worked example 1: -ful means full of",
+   "type": "example"
+  },
+  {
+   "correct_index": 2,
+   "explanation": {
+    "answer": "without clouds",
+    "distractor_note": "Full of clouds is the opposite and clashes with the bright blue sky.",
+    "evidence_or_rule": "Cloud + -less means without clouds.",
+    "strategy": "When you see -less, think 'without' before you read the options."
+   },
+   "hint": "-less means without. What is the sky without?",
+   "options": [
+    "full of clouds",
+    "in a cloudy way",
+    "without clouds",
+    "the state of being cloudy"
+   ],
+   "question": "It was a cloudless morning, and the sky was bright blue from edge to edge. What does cloudless mean?",
+   "title": "Try it 1",
+   "type": "try-it"
+  },
+  {
+   "correct_index": 3,
+   "explanation": {
+    "answer": "softness",
+    "distractor_note": "Softly is a real word, but it tells how something is done; the sentence needs a noun after The.",
+    "evidence_or_rule": "-ness turns the adjective soft into the noun softness, naming the quality.",
+    "strategy": "Check the blank's job: after The, you usually need a noun."
+   },
+   "hint": "The blank names a quality. Which suffix names qualities?",
+   "options": [
+    "softly",
+    "softful",
+    "softlessness",
+    "softness"
+   ],
+   "question": "The ______ of the blanket made the baby fall asleep quickly. Which word best completes the sentence?",
+   "title": "Try it 2",
+   "type": "try-it"
+  },
+  {
+   "correct_index": 0,
+   "explanation": {
+    "answer": "adjective",
+    "distractor_note": "Adverb is the trap: most -ly words are adverbs, but lovely describes the garden.",
+    "evidence_or_rule": "Lovely describes a noun, garden, so it is an adjective despite ending in -ly.",
+    "strategy": "Ask what the word describes. A noun means adjective, whatever the ending."
+   },
+   "options": [
+    "adjective",
+    "word telling how",
+    "action word",
+    "naming word"
+   ],
+   "question": "In the sentence 'The lovely garden was full of roses,' what part of speech is lovely?",
+   "steps": [
+    "Step 1: The trap: lovely ends in -ly, so it looks like an adverb.",
+    "Step 2: Ask what it describes. Lovely describes the garden, a noun.",
+    "Step 3: A word describing a noun is an adjective.",
+    "Step 4: Friendly and lonely work the same way. The job beats the ending."
+   ],
+   "title": "Worked example 2: the common trap",
+   "type": "example"
+  },
+  {
+   "correct_index": 2,
+   "explanation": {
+    "answer": "quietness",
+    "distractor_note": "Quietly tells how something is done, but the sentence needs the noun that helped the students.",
+    "evidence_or_rule": "-ness turns quiet into the noun quietness, naming the quality.",
+    "strategy": "The + blank + verb: choose the noun form."
+   },
+   "hint": "The blank is the subject. Which form is a noun?",
+   "options": [
+    "quietly",
+    "quietful",
+    "quietness",
+    "quietlessness"
+   ],
+   "question": "The ______ of the library helped the students concentrate on their reading. Which word best completes the sentence?",
+   "title": "Try it 3: practice level",
+   "type": "try-it"
+  },
+  {
+   "button": "Start practice",
+   "text": "In practice you will work out meanings, build words, spot part-of-speech changes, choose the word that fits, and fix spelling changes. Split the word, name the suffix, then check the sentence.",
+   "title": "You are ready to practice",
+   "type": "practice-entry"
+  }
+ ],
+ "estimated_minutes": 5,
+ "goal_en": "I can use the suffixes -ful, -less, -ness, -ment, and -ly to work out and build words.",
+ "id": "sp-lesson-suffixes-ful-less-ness-ment-ly",
+ "map_skill": 2,
+ "micro_skill": "suffixes-ful-less-ness-ment-ly",
+ "section": "skill-practice",
+ "skill_name_en": "Suffixes: -ful, -less, -ness, -ment, -ly",
+ "status": "draft",
+ "unit": "R2",
+ "version": 1
+}

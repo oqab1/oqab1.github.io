@@ -1,0 +1,148 @@
+{
+ "id": "sp-lesson-central-idea-details",
+ "section": "skill-practice",
+ "unit": "R4",
+ "micro_skill": "central-idea-details",
+ "map_skill": 5,
+ "skill_name_en": "Central idea and supporting details",
+ "bands": "B-C",
+ "estimated_minutes": 5,
+ "goal_en": "I can find the central idea of an informational passage and choose details that support it.",
+ "status": "draft",
+ "version": 1,
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "goal_en": "I can find the central idea of an informational passage and choose details that support it.",
+   "text": "Every informational passage is mostly about one big idea. Today you will learn to find that idea and tell it apart from single details."
+  },
+  {
+   "type": "rule",
+   "title": "The strategy: topic, details, big idea",
+   "hint": "The central idea is a full sentence. A topic is only a word or two.",
+   "steps": [
+    "1. Name the topic: who or what is the passage mostly about?",
+    "2. List the key details. What facts does the author give about the topic?",
+    "3. Join topic and details into one sentence. That is the central idea.",
+    "4. Test each choice: does it cover the whole passage, or only one part? Too narrow and too broad choices are both wrong."
+   ]
+  },
+  {
+   "type": "example",
+   "title": "Worked example 1: building the central idea",
+   "passage": "Bees help flowers make seeds by carrying pollen from flower to flower. When a bee visits a flower for nectar, pollen sticks to its body. At the next flower, some pollen rubs off. Many fruits and vegetables grow only because bees do this work. Farmers sometimes keep bee hives near their fields to help their crops grow.",
+   "question": "What is the central idea of the passage?",
+   "options": [
+    "Bees carry pollen and help plants grow.",
+    "Bees visit flowers to drink sweet nectar.",
+    "Farmers keep hives near their fields.",
+    "Pollen sticks to a bee's body easily."
+   ],
+   "correct_index": 0,
+   "steps": [
+    "Step 1: The topic is bees and flowers.",
+    "Step 2: Details: pollen sticks to bees, rubs off on flowers, fruits grow, farmers keep hives.",
+    "Step 3: Join them: bees carry pollen and help plants grow. That covers every detail.",
+    "Step 4: Nectar, hives, and sticky pollen are each only one detail, so they are too narrow."
+   ],
+   "explanation": {
+    "answer": "Bees carry pollen and help plants grow.",
+    "evidence_or_rule": "All details explain how bees move pollen and help crops.",
+    "distractor_note": "Drinking nectar is one detail, not the whole point.",
+    "strategy": "Choose the sentence that every detail supports."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 1",
+   "passage": "A lighthouse warns ships about dangerous rocks near the coast. Its bright light can be seen from far away at night. Some lighthouses also use fog horns when mist hides the light. Keepers once lived in the tower to light the lamp every evening.",
+   "question": "What is the central idea of the passage?",
+   "options": [
+    "Fog horns are louder than lighthouse lamps.",
+    "Keepers once lived inside lighthouse towers.",
+    "Lighthouses help ships travel safely near coasts.",
+    "Rocks near the coast are dangerous for ships."
+   ],
+   "correct_index": 2,
+   "hint": "Ask what the light, the horn, and the keeper were all for.",
+   "explanation": {
+    "answer": "Lighthouses help ships travel safely near coasts.",
+    "evidence_or_rule": "The light, fog horn, and keeper all serve safe travel.",
+    "distractor_note": "Keepers living in towers is one detail from the past.",
+    "strategy": "Find the job that all the details share."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 2: detail or central idea?",
+   "passage": "Recycling saves materials and energy. Making cans from recycled metal uses less energy than mining new metal. Paper, glass, and plastic can also be used again instead of thrown away. Towns that recycle send less waste to landfills.",
+   "question": "Which statement is a supporting detail, not the central idea?",
+   "options": [
+    "Recycling saves materials and energy.",
+    "Paper and glass can be used again.",
+    "Using things again helps towns and nature.",
+    "Recycling reduces waste and saves resources."
+   ],
+   "correct_index": 1,
+   "hint": "A detail is one fact. The central idea covers the whole passage.",
+   "explanation": {
+    "answer": "Paper and glass can be used again.",
+    "evidence_or_rule": "It is one example supporting the bigger idea about recycling.",
+    "distractor_note": "Saving materials and energy sums up the whole passage.",
+    "strategy": "If a choice covers everything, it is central, not a detail."
+   }
+  },
+  {
+   "type": "example",
+   "title": "Worked example 2: the common trap",
+   "passage": "Penguins are birds, but they do not fly. Their wings work like flippers for swimming fast underwater. Thick feathers and a layer of fat keep them warm in icy seas. On land they waddle slowly, yet in water they are graceful hunters.",
+   "question": "What is the central idea of the passage?",
+   "options": [
+    "Penguins are the fastest swimmers in the sea.",
+    "Penguins are built for life in cold water.",
+    "Penguins cannot fly like other birds.",
+    "Fat keeps penguins warm in icy seas."
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Step 1: The trap is picking an interesting true detail, like not flying.",
+    "Step 2: List details: flipper wings, thick feathers, fat, graceful swimming.",
+    "Step 3: All details point to one idea: penguins are built for cold water.",
+    "Step 4: Fastest swimmers goes too far; the passage never compares penguins with every sea animal."
+   ],
+   "explanation": {
+    "answer": "Penguins are built for life in cold water.",
+    "evidence_or_rule": "Flippers, feathers, fat, and swimming all fit cold-water life.",
+    "distractor_note": "Not flying is true, but it is only one detail.",
+    "strategy": "Beware true details and choices that claim too much."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 3: practice level",
+   "passage": "Wetlands act like giant sponges at the edge of rivers and coasts. Their plants and muddy soil soak up floodwater and release it slowly. Wetlands also filter dirt from water and give young fish a safe place to grow. When wetlands are drained for building, floods often become worse nearby.",
+   "question": "Which detail best supports the idea that wetlands protect people?",
+   "options": [
+    "Young fish grow safely in wetlands.",
+    "Wetland soil soaks up floodwater slowly.",
+    "Plants grow in muddy wetland soil.",
+    "Rivers and coasts have edges with wetlands."
+   ],
+   "correct_index": 1,
+   "hint": "Match the detail to protecting people, not helping fish.",
+   "explanation": {
+    "answer": "Wetland soil soaks up floodwater slowly.",
+    "evidence_or_rule": "Soaking up floodwater directly protects nearby people and homes.",
+    "distractor_note": "Safe young fish support wildlife, not people directly.",
+    "strategy": "Read the exact idea in the question before choosing."
+   }
+  },
+  {
+   "type": "practice-entry",
+   "title": "You are ready to practice",
+   "text": "In practice you will read short informational passages and choose the central idea, find supporting details, pick the best title, and spot details that do not belong. Name the topic, list the details, then join them into one big idea.",
+   "button": "Start practice"
+  }
+ ]
+}

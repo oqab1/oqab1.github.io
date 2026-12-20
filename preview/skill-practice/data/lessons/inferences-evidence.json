@@ -1,0 +1,143 @@
+{
+ "id": "sp-lesson-inferences-evidence",
+ "section": "skill-practice",
+ "unit": "R4",
+ "micro_skill": "inferences-evidence",
+ "map_skill": 6,
+ "skill_name_en": "Draw inferences and cite evidence",
+ "bands": "B-D",
+ "estimated_minutes": 5,
+ "version": 1,
+ "status": "draft",
+ "goal_en": "I can work out what a text suggests and point to the exact details that prove it.",
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "goal_en": "I can work out what a text suggests and point to the exact details that prove it.",
+   "text": "Writers do not always say everything directly. Today you will learn to read the clues and prove your thinking."
+  },
+  {
+   "type": "rule",
+   "title": "The strategy: clues plus knowledge",
+   "hint": "An inference must be supported by the text, not just possible.",
+   "steps": [
+    "1. Find the clues. Mark details about actions, objects, timing, and what people say.",
+    "2. Ask what the clues add up to. That conclusion is your inference.",
+    "3. Test it against every clue. If one clue disagrees, change the inference.",
+    "4. Cite evidence: choose the detail that proves your inference, not just a related detail."
+   ]
+  },
+  {
+   "type": "example",
+   "title": "Worked example 1: reading the clues",
+   "question": "Passage: Sami came in from the garden with muddy boots, an empty seed packet in his pocket, and soil under his nails. He washed his hands and wrote the date on a label for the first row. What can the reader infer?\nA. Sami has been planting seeds in the garden.\nB. Sami lost his seed packet somewhere outside.\nC. Sami was cleaning the garden tools that morning.\nD. Sami does not like working in the garden.",
+   "options": [
+    "Sami has been planting seeds in the garden.",
+    "Sami lost his seed packet somewhere outside.",
+    "Sami was cleaning the garden tools that morning.",
+    "Sami does not like working in the garden."
+   ],
+   "correct_index": 0,
+   "steps": [
+    "Step 1: Collect clues: muddy boots, empty seed packet, soil under nails, a dated label for a row.",
+    "Step 2: Ask what they add up to: Sami has just planted seeds.",
+    "Step 3: Test the other choices. A lost packet would not explain the label; cleaning tools would not empty the packet.",
+    "Step 4: The strongest evidence is the empty packet together with the row label."
+   ],
+   "explanation": {
+    "answer": "Sami has been planting seeds in the garden.",
+    "evidence_or_rule": "The empty packet, soil, and dated row label all point to planting.",
+    "distractor_note": "Losing the packet ignores the label Sami wrote for the row.",
+    "strategy": "Combine clues; do not build an inference on one detail alone."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 1",
+   "hint": "Look at what changed between morning and noon.",
+   "question": "Passage: In the morning, the schoolyard puddles were covered with thin ice. At noon, students splashed through the same puddles in short sleeves. What can the reader infer?\nA. The day became much warmer by noon.\nB. The puddles froze again during lunch break.\nC. Students were not allowed outside in the morning.\nD. The ice was thicker than it first appeared.",
+   "options": [
+    "The day became much warmer by noon.",
+    "The puddles froze again during lunch break.",
+    "Students were not allowed outside in the morning.",
+    "The ice was thicker than it first appeared."
+   ],
+   "correct_index": 0,
+   "explanation": {
+    "answer": "The day became much warmer by noon.",
+    "evidence_or_rule": "Ice in the morning and splashing in short sleeves at noon show warming.",
+    "distractor_note": "Freezing again contradicts splashing through liquid puddles.",
+    "strategy": "Compare the before and after details."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 2",
+   "hint": "Choose the detail that proves the idea, not a nearby detail.",
+   "question": "Passage: The old bridge was closed after engineers found cracks in two support beams. Workers placed barriers at both ends, and buses began using the longer road through the hills. Which detail best supports the inference that the bridge was unsafe?\nA. Buses used the longer road through the hills.\nB. Engineers found cracks in two support beams.\nC. Workers placed barriers at both ends of it.\nD. The bridge had been used for many years.",
+   "options": [
+    "Buses used the longer road through the hills.",
+    "Engineers found cracks in two support beams.",
+    "Workers placed barriers at both ends of it.",
+    "The bridge had been used for many years."
+   ],
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Engineers found cracks in two support beams.",
+    "evidence_or_rule": "Cracks in supports are the direct reason the bridge was unsafe.",
+    "distractor_note": "Barriers and bus routes are results of the closure, not the danger itself.",
+    "strategy": "Separate causes from results when citing evidence."
+   }
+  },
+  {
+   "type": "example",
+   "title": "Worked example 2: the common trap",
+   "question": "Passage: Yusuf practiced the piano every evening for a month. At the school concert, his hands shook before he began, but he played the whole piece without stopping. Which claim is NOT supported?\nA. Yusuf prepared carefully for the concert.\nB. Yusuf felt nervous before he started playing.\nC. Yusuf won a prize for the best performance.\nD. Yusuf finished the piece he had practiced.",
+   "options": [
+    "Yusuf prepared carefully for the concert.",
+    "Yusuf felt nervous before he started playing.",
+    "Yusuf won a prize for the best performance.",
+    "Yusuf finished the piece he had practiced."
+   ],
+   "correct_index": 2,
+   "steps": [
+    "Step 1: The trap is choosing something that sounds likely but is never hinted at.",
+    "Step 2: Daily practice supports preparation; shaking hands support nervousness.",
+    "Step 3: Playing without stopping supports finishing the piece.",
+    "Step 4: A prize is never mentioned. Likely is not the same as supported."
+   ],
+   "explanation": {
+    "answer": "Yusuf won a prize for the best performance.",
+    "evidence_or_rule": "The passage never mentions a prize or judging.",
+    "distractor_note": "Nervousness is supported by his shaking hands.",
+    "strategy": "For NOT supported, hunt for the claim with no clue behind it."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 3: practice level",
+   "hint": "Both details must point to the same conclusion.",
+   "question": "Passage: The village bakery began opening an hour earlier in winter. By seven, the shelves were often empty, and the baker started baking a second batch at dawn. Which pair of details best supports the inference that demand had grown?\nA. Earlier opening in winter and shelves near the bakery door.\nB. Winter mornings and empty shelves by seven.\nC. Empty shelves by seven and a second batch at dawn.\nD. A village bakery and shelves near the door.",
+   "options": [
+    "Earlier opening in winter and shelves near the bakery door.",
+    "Winter mornings and empty shelves by seven.",
+    "Empty shelves by seven and a second batch at dawn.",
+    "A village bakery and shelves near the door."
+   ],
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Empty shelves by seven and a second batch at dawn.",
+    "evidence_or_rule": "Selling out early plus baking more both show rising demand.",
+    "distractor_note": "Winter mornings alone say nothing about how much bread people want.",
+    "strategy": "In pair questions, reject any pair with one weak detail."
+   }
+  },
+  {
+   "type": "practice-entry",
+   "title": "You are ready to practice",
+   "button": "Start practice",
+   "text": "In practice you will draw inferences, choose the best evidence, spot unsupported claims, and combine two details. Always ask: which exact words in the text prove my answer?"
+  }
+ ]
+}

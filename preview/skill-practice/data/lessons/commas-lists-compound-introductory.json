@@ -1,0 +1,143 @@
+{
+ "bands": "B-C",
+ "cards": [
+  {
+   "goal_en": "I can use commas in lists, in compound sentences, and after opening phrases and clauses.",
+   "text": "A comma is a small signal. It shows the reader where one part of a sentence ends and the next part begins.",
+   "title": "Your goal",
+   "type": "goal"
+  },
+  {
+   "hint": "Lists, joins, and openings: three jobs, one small mark.",
+   "steps": [
+    "1. Lists: put commas between items in a list of three or more. Example: pens, paper, and glue.",
+    "2. Compound sentences: put a comma before and, but, or, so, yet, or for when the word joins two complete sentences.",
+    "3. Openings: put a comma after a long opening phrase or clause, before the main sentence begins.",
+    "4. Never put a comma between a subject and its verb, and never right after the joining word."
+   ],
+   "title": "The strategy: three jobs for a comma",
+   "type": "rule"
+  },
+  {
+   "correct_index": 1,
+   "explanation": {
+    "answer": "The team packed balls, cones, and water for the match.",
+    "distractor_note": "One choice is missing the comma after balls, and another puts a comma after and.",
+    "evidence_or_rule": "Commas separate each item in the list of three things the team packed.",
+    "strategy": "Say the list slowly and pause between items; each pause needs a comma."
+   },
+   "options": [
+    "The team packed balls cones, and water for the match today.",
+    "The team packed balls, cones, and water for the match.",
+    "The team packed, balls, cones and water for the match.",
+    "The team packed balls, cones, and, water for the match."
+   ],
+   "question": "Which sentence uses commas correctly?",
+   "steps": [
+    "Step 1: Find the list: balls, cones, water. Three items.",
+    "Step 2: Check every gap between items. Balls and cones need a comma between them.",
+    "Step 3: Cones and water also need a comma between them, before and.",
+    "Step 4: A comma right after and or right after packed does not separate list items, so those choices fail."
+   ],
+   "title": "Worked example 1: a list",
+   "type": "example"
+  },
+  {
+   "correct_index": 2,
+   "explanation": {
+    "answer": "The wind was strong, but the boat reached the shore safely.",
+    "distractor_note": "The comma belongs before but, not after it and not between the boat and reached.",
+    "evidence_or_rule": "But joins two complete sentences, so a comma goes before but.",
+    "strategy": "Test both sides of but; if each side stands alone, add the comma before but."
+   },
+   "hint": "Check both sides of but. Can each side stand alone as a sentence?",
+   "options": [
+    "The wind was strong but, the boat reached the shore safely today.",
+    "The wind was strong but the boat, reached the shore safely.",
+    "The wind was strong, but the boat reached the shore safely.",
+    "The wind, was strong but the boat reached the shore safely."
+   ],
+   "question": "Which sentence uses a comma correctly?",
+   "title": "Try it 1",
+   "type": "try-it"
+  },
+  {
+   "correct_index": 0,
+   "explanation": {
+    "answer": "After the long journey through the desert, the travelers rested by the well.",
+    "distractor_note": "The comma must wait until the whole opening phrase ends, and it never splits travelers from rested.",
+    "evidence_or_rule": "A comma follows a long opening phrase before the main sentence begins.",
+    "strategy": "Read the opening phrase as one chunk, then place the comma right after it."
+   },
+   "hint": "Read the opening phrase as one chunk. Where does it end?",
+   "options": [
+    "After the long journey through the desert, the travelers rested by the well.",
+    "After the long journey, through the desert the travelers rested by the well.",
+    "After the long journey through the desert the travelers, rested by the well today.",
+    "After, the long journey through the desert the travelers rested by the well."
+   ],
+   "question": "Which sentence uses a comma correctly?",
+   "title": "Try it 2",
+   "type": "try-it"
+  },
+  {
+   "correct_index": 3,
+   "explanation": {
+    "answer": "The boys ran to the gate and waved at the bus.",
+    "distractor_note": "A comma before and is tempting, but one subject does both actions, so no comma is needed.",
+    "evidence_or_rule": "No comma is needed before and when it joins two verbs with the same subject.",
+    "strategy": "Look for a new subject after and. No new subject usually means no comma."
+   },
+   "options": [
+    "The boys ran to the gate, and waved at the bus this morning.",
+    "The boys ran, to the gate and waved at the bus.",
+    "The boys, ran to the gate and waved at the bus.",
+    "The boys ran to the gate and waved at the bus."
+   ],
+   "question": "Which sentence is punctuated correctly?",
+   "steps": [
+    "Step 1: The trap is adding a comma before every and. And does not always need one.",
+    "Step 2: Check the subject: the boys ran and the boys waved. One subject, two verbs.",
+    "Step 3: A comma before and is for joining two complete sentences with their own subjects.",
+    "Step 4: Here there is no second subject, so the sentence needs no comma at all."
+   ],
+   "title": "Worked example 2: the common trap",
+   "type": "example"
+  },
+  {
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Because the path was muddy after the rain, we walked slowly and carefully.",
+    "distractor_note": "The comma belongs after the whole because clause, not in the middle of it.",
+    "evidence_or_rule": "An opening clause starting with because is followed by a comma.",
+    "strategy": "A because clause at the start is not complete alone; mark its end with a comma."
+   },
+   "hint": "The because clause is not complete alone. Mark where it ends.",
+   "options": [
+    "Because the path, was muddy after the rain we walked slowly and carefully today.",
+    "Because the path was muddy after the rain, we walked slowly and carefully.",
+    "Because, the path was muddy after the rain we walked slowly and carefully.",
+    "Because the path was muddy after the rain we, walked slowly and carefully."
+   ],
+   "question": "Which sentence uses a comma correctly?",
+   "title": "Try it 3: practice level",
+   "type": "try-it"
+  },
+  {
+   "button": "Start practice",
+   "text": "In practice you will fix lists, compound sentences, and opening phrases. Ask three questions each time: Is there a list? Does the joining word connect two complete sentences? Does the sentence open with a long phrase or clause?",
+   "title": "You are ready to practice",
+   "type": "practice-entry"
+  }
+ ],
+ "estimated_minutes": 5,
+ "goal_en": "I can use commas in lists, in compound sentences, and after opening phrases and clauses.",
+ "id": "sp-lesson-commas-lists-compound-introductory",
+ "map_skill": 9,
+ "micro_skill": "commas-lists-compound-introductory",
+ "section": "skill-practice",
+ "skill_name_en": "Commas: lists, compound sentences, introductory elements",
+ "status": "draft",
+ "unit": "L3",
+ "version": 1
+}

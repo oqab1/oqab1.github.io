@@ -1,0 +1,142 @@
+{
+ "id": "sp-lesson-commonly-confused-words",
+ "section": "skill-practice",
+ "unit": "L3",
+ "micro_skill": "commonly-confused-words",
+ "map_skill": 10,
+ "skill_name_en": "Commonly confused words (their/there, its/it's, then/than...)",
+ "bands": "B-C",
+ "goal_en": "I can choose the right word when two words sound alike but mean different things.",
+ "estimated_minutes": 5,
+ "version": 1,
+ "status": "draft",
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "goal_en": "I can choose the right word when two words sound alike but mean different things.",
+   "text": "Their, there, and they're sound the same, but only one fits each sentence. Today you will learn quick tests that never fail."
+  },
+  {
+   "type": "rule",
+   "title": "The strategy: test the meaning, not the sound",
+   "hint": "Never trust your ear with these words. Trust the job the word does.",
+   "steps": [
+    "1. Ask what job the word must do: show ownership, show a place, or join two words?",
+    "2. Expand contractions: it's means it is, you're means you are, they're means they are.",
+    "3. Swap in a test word: ownership words can swap with my or his; place words answer where?",
+    "4. Read the whole sentence with your choice. If the meaning breaks, choose again."
+   ]
+  },
+  {
+   "type": "example",
+   "title": "Worked example 1: their, there, or they're",
+   "question": "Choose the correct word: The students put ___ projects on the table over there.",
+   "options": [
+    "there",
+    "their",
+    "they're",
+    "theirs'"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Step 1: The projects belong to the students, so the word must show ownership.",
+    "Step 2: They're expands to they are, which fails: they are projects.",
+    "Step 3: There shows a place, and the sentence already uses it at the end.",
+    "Step 4: Their shows ownership, so their projects is correct."
+   ],
+   "explanation": {
+    "answer": "their",
+    "evidence_or_rule": "Their shows that the projects belong to the students.",
+    "distractor_note": "They're sounds the same but means they are.",
+    "strategy": "Expand contractions first; if they fail, test ownership."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 1",
+   "question": "Choose the correct word: The cat washed ___ paws after eating.",
+   "options": [
+    "it's",
+    "its",
+    "its'",
+    "it is"
+   ],
+   "correct_index": 1,
+   "hint": "Expand it's to it is and listen to the sentence.",
+   "explanation": {
+    "answer": "its",
+    "evidence_or_rule": "The paws belong to the cat, so possessive its is needed.",
+    "distractor_note": "It's means it is, which breaks the sentence.",
+    "strategy": "If it is does not fit, use its with no apostrophe."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 2",
+   "question": "Which sentence is correct?",
+   "options": [
+    "This bag is heavier then that bag by the door.",
+    "First wash your hands, than sit down to eat lunch.",
+    "First wash your hands, then sit down to eat.",
+    "My score was higher then yours in the quiz today."
+   ],
+   "correct_index": 2,
+   "hint": "One word shows time order; the other compares.",
+   "explanation": {
+    "answer": "First wash your hands, then sit down to eat.",
+    "evidence_or_rule": "Then shows what happens next in time.",
+    "distractor_note": "Than is only for comparisons, like heavier than.",
+    "strategy": "Time takes then; comparisons take than."
+   }
+  },
+  {
+   "type": "example",
+   "title": "Worked example 2: the apostrophe trap",
+   "question": "Choose the correct word: ___ going to rain, so take an umbrella.",
+   "options": [
+    "Its",
+    "It's",
+    "Its'",
+    "It"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Step 1: Expand the contraction: it is going to rain. That works.",
+    "Step 2: Its shows ownership, but rain does not belong to anything here.",
+    "Step 3: The trap is thinking apostrophes show ownership. In its and yours, they do not.",
+    "Step 4: Because it is fits, the answer is it's."
+   ],
+   "explanation": {
+    "answer": "It's",
+    "evidence_or_rule": "It's is short for it is, which fits the sentence.",
+    "distractor_note": "Its shows ownership and needs something owned after it.",
+    "strategy": "Possessive its, your, and their never take apostrophes."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 3",
+   "question": "Choose the correct word: The new rule will ___ students who arrive late.",
+   "options": [
+    "effect",
+    "affect",
+    "effects",
+    "affecting on"
+   ],
+   "correct_index": 1,
+   "hint": "Do you need an action or a result?",
+   "explanation": {
+    "answer": "affect",
+    "evidence_or_rule": "Affect is the verb meaning to influence.",
+    "distractor_note": "Effect is usually the noun, meaning a result.",
+    "strategy": "Affect is the Action; Effect is the End result."
+   }
+  },
+  {
+   "type": "practice-entry",
+   "title": "Ready to practice",
+   "text": "You have the tests: expand contractions, check ownership, and read for meaning. Start practice and use them on every question."
+  }
+ ]
+}

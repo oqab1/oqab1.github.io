@@ -1,0 +1,143 @@
+{
+ "bands": "A-C",
+ "cards": [
+  {
+   "goal_en": "I can use apostrophes correctly in possessives and contractions.",
+   "text": "An apostrophe has two main jobs: it shows ownership, or it marks missing letters. Today you will learn to tell them apart.",
+   "title": "Your goal",
+   "type": "goal"
+  },
+  {
+   "hint": "Ownership or missing letters? Decide the job first.",
+   "steps": [
+    "1. Possessive: one owner adds 's (the boy's bag). Plural owners ending in s add only ' (the boys' bags).",
+    "2. Irregular plurals without s add 's: children's, men's, people's.",
+    "3. Contraction: the apostrophe marks missing letters: it is becomes it's; do not becomes don't.",
+    "4. Possessive pronouns never take apostrophes: its, yours, theirs, whose."
+   ],
+   "title": "The strategy: name the apostrophe's job",
+   "type": "rule"
+  },
+  {
+   "correct_index": 1,
+   "explanation": {
+    "answer": "students'",
+    "distractor_note": "Student's would give the projects to one student only.",
+    "evidence_or_rule": "Many students made the projects, and students ends in s.",
+    "strategy": "Count the owners before you place the apostrophe."
+   },
+   "options": [
+    "student's",
+    "students'",
+    "students",
+    "students's"
+   ],
+   "question": "Choose the correct word: The ___ projects filled the hall.",
+   "steps": [
+    "Step 1: Who owns the projects? The students, more than one.",
+    "Step 2: Students is plural and already ends in s.",
+    "Step 3: Add only an apostrophe: students'.",
+    "Step 4: Student's would mean one student made every project."
+   ],
+   "title": "Worked example 1: plural owners",
+   "type": "example"
+  },
+  {
+   "correct_index": 2,
+   "explanation": {
+    "answer": "It's",
+    "distractor_note": "Its shows ownership, so the sentence would have no verb.",
+    "evidence_or_rule": "It's is short for it is, which fits before raining.",
+    "strategy": "Expand the contraction: it is raining makes sense."
+   },
+   "hint": "Try expanding the word to it is.",
+   "options": [
+    "Its",
+    "Its'",
+    "It's",
+    "It"
+   ],
+   "question": "Choose the correct word: ___ raining, so we stayed inside.",
+   "title": "Try it 1",
+   "type": "try-it"
+  },
+  {
+   "correct_index": 0,
+   "explanation": {
+    "answer": "children's",
+    "distractor_note": "Childrens' builds on a wrong plural form.",
+    "evidence_or_rule": "Children is already plural and does not end in s, so add 's.",
+    "strategy": "Check the plural form before adding anything."
+   },
+   "hint": "Children is already plural. Does it end in s?",
+   "options": [
+    "children's",
+    "childrens'",
+    "child's",
+    "children"
+   ],
+   "question": "Choose the correct word: The ___ books, belonging to several children, are on the shelf.",
+   "title": "Try it 2",
+   "type": "try-it"
+  },
+  {
+   "correct_index": 3,
+   "explanation": {
+    "answer": "computer's",
+    "distractor_note": "The sentence only counts computers; nothing belongs to them.",
+    "evidence_or_rule": "A plain plural takes no apostrophe; the word should be computers.",
+    "strategy": "If nothing is owned and no letters are missing, use no apostrophe."
+   },
+   "options": [
+    "school",
+    "bought",
+    "lab",
+    "computer's"
+   ],
+   "question": "Which word has an apostrophe mistake? 'The school bought new computer's for the lab.'",
+   "steps": [
+    "Step 1: The trap is using an apostrophe to make a plural.",
+    "Step 2: Ask: does a computer own anything here? No.",
+    "Step 3: Are letters missing? No.",
+    "Step 4: So the plain plural computers needs no apostrophe."
+   ],
+   "title": "Worked example 2: the common trap",
+   "type": "example"
+  },
+  {
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Omar and Yusuf's",
+    "distractor_note": "Marking both names would suggest two separate projects.",
+    "evidence_or_rule": "One shared project takes the possessive on the last name only.",
+    "strategy": "Shared item: one apostrophe, on the last owner."
+   },
+   "hint": "They share one project. Where does the apostrophe go?",
+   "options": [
+    "Omar's and Yusuf's",
+    "Omar and Yusuf's",
+    "Omars and Yusufs",
+    "Omar's and Yusuf"
+   ],
+   "question": "Choose the correct words: ___ project won first place. (Omar and Yusuf shared one project.)",
+   "title": "Try it 3: practice level",
+   "type": "try-it"
+  },
+  {
+   "button": "Start practice",
+   "text": "In practice you will meet singular and plural possessives, irregular plurals, contractions, and possessive pronouns. Name the apostrophe's job first, then place it.",
+   "title": "You are ready to practice",
+   "type": "practice-entry"
+  }
+ ],
+ "estimated_minutes": 5,
+ "goal_en": "I can use apostrophes correctly in possessives and contractions.",
+ "id": "sp-lesson-apostrophes-possessives-contractions",
+ "map_skill": 9,
+ "micro_skill": "apostrophes-possessives-contractions",
+ "section": "skill-practice",
+ "skill_name_en": "Apostrophes: possessives and contractions",
+ "status": "draft",
+ "unit": "L3",
+ "version": 1
+}

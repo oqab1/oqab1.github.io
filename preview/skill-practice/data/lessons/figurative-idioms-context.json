@@ -1,0 +1,143 @@
+{
+ "id": "sp-lesson-figurative-idioms-context",
+ "section": "skill-practice",
+ "unit": "R1",
+ "micro_skill": "figurative-idioms-context",
+ "map_skill": 1,
+ "skill_name_en": "Figurative meanings of words and phrases (idioms in context)",
+ "goal_en": "I can use clues in a sentence to work out what an idiom means.",
+ "bands": "B-C",
+ "estimated_minutes": 5,
+ "version": 1,
+ "status": "draft",
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "goal_en": "I can use clues in a sentence to work out what an idiom means.",
+   "text": "An idiom is a phrase whose meaning is different from its single words. The sentence around it gives you clues."
+  },
+  {
+   "type": "rule",
+   "title": "The strategy: do not trust the picture",
+   "hint": "Idioms paint a picture, but the real meaning is about people, feelings, or actions.",
+   "steps": [
+    "1. Read the whole sentence, not only the idiom.",
+    "2. Ask: what is really happening? Who feels what?",
+    "3. Ignore the literal picture. No ice, cake, or books may be real.",
+    "4. Replace the idiom with your meaning. If the sentence still makes sense, you have it."
+   ]
+  },
+  {
+   "type": "example",
+   "title": "Worked example 1: break the ice",
+   "question": "At the new club, a funny question helped break the ice, and soon everyone was talking. What does break the ice mean?",
+   "options": [
+    "crack frozen water",
+    "start friendly conversation",
+    "make the room colder",
+    "end a meeting early"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Step 1: What really happens? Everyone starts talking.",
+    "Step 2: The funny question helps people relax with new people.",
+    "Step 3: There is no real ice in the club.",
+    "Step 4: Test it: a funny question helped start friendly conversation. It fits."
+   ],
+   "explanation": {
+    "answer": "start friendly conversation",
+    "evidence_or_rule": "Soon everyone was talking shows conversation began.",
+    "distractor_note": "Cracking frozen water is the literal picture, not the event.",
+    "strategy": "Follow what people do after the idiom."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 1",
+   "question": "The spelling quiz was a piece of cake; Sami finished it in two minutes. What does a piece of cake mean?",
+   "options": [
+    "a sweet dessert",
+    "a hard test",
+    "something very easy",
+    "a birthday surprise"
+   ],
+   "correct_index": 2,
+   "hint": "Look at how fast Sami finished.",
+   "explanation": {
+    "answer": "something very easy",
+    "evidence_or_rule": "Finishing in two minutes shows the quiz was easy.",
+    "distractor_note": "Cake is food in the picture, but no dessert is eaten.",
+    "strategy": "Use the result in the sentence as your clue."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 2",
+   "question": "Exams start tomorrow, so tonight we need to hit the books. What does hit the books mean?",
+   "options": [
+    "start studying",
+    "throw books away",
+    "buy new books",
+    "clean the library"
+   ],
+   "correct_index": 0,
+   "hint": "Why would exams tomorrow change tonight?",
+   "explanation": {
+    "answer": "start studying",
+    "evidence_or_rule": "Exams tomorrow give a reason to study tonight.",
+    "distractor_note": "Hitting is the literal picture; nobody attacks books.",
+    "strategy": "Ask why the action is needed now."
+   }
+  },
+  {
+   "type": "example",
+   "title": "Worked example 2: the common trap",
+   "question": "Bilal stayed home because he was under the weather, with a fever and a cough. What does under the weather mean?",
+   "options": [
+    "standing in the rain",
+    "feeling sick",
+    "watching the sky",
+    "sleeping outside"
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Step 1: The trap is weather. Students choose rain or sky.",
+    "Step 2: Read the clues: stayed home, fever, cough.",
+    "Step 3: Those clues describe illness, not weather.",
+    "Step 4: Test it: he stayed home because he was feeling sick. It fits every clue."
+   ],
+   "explanation": {
+    "answer": "feeling sick",
+    "evidence_or_rule": "Fever and cough show Bilal is ill.",
+    "distractor_note": "Rain uses the word weather literally and ignores the illness clues.",
+    "strategy": "Never choose an answer that repeats a word from the idiom without checking clues."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 3: practice level",
+   "question": "After he forgot his homework again, Tariq knew he was in hot water with his teacher. What does in hot water mean?",
+   "options": [
+    "in a warm shower",
+    "in trouble",
+    "ready for a race",
+    "late for lunch"
+   ],
+   "correct_index": 1,
+   "hint": "Forgetting homework again causes a problem with a teacher.",
+   "explanation": {
+    "answer": "in trouble",
+    "evidence_or_rule": "Forgetting homework again puts Tariq in trouble.",
+    "distractor_note": "Hot water is the literal picture; no shower happens.",
+    "strategy": "Replace the idiom with your meaning and test the sentence."
+   }
+  },
+  {
+   "type": "practice-entry",
+   "title": "You are ready to practice",
+   "text": "In practice you will meet idioms in sentences, choose correct uses, separate literal from figurative, and pick the most precise idiom. Read the whole sentence, ignore the literal picture, and test your meaning.",
+   "button": "Start practice"
+  }
+ ]
+}

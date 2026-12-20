@@ -1,0 +1,143 @@
+{
+ "id": "sp-lesson-summarize-informational-text",
+ "section": "skill-practice",
+ "unit": "R4",
+ "micro_skill": "summarize-informational-text",
+ "map_skill": 5,
+ "bands": "B-C",
+ "skill_name_en": "Summarize informational text",
+ "goal_en": "I can write a short summary that keeps the main points of an informational text and leaves out details and opinions.",
+ "estimated_minutes": 5,
+ "version": 1,
+ "status": "draft",
+ "cards": [
+  {
+   "type": "goal",
+   "title": "Your goal",
+   "goal_en": "I can write a short summary that keeps the main points of an informational text and leaves out details and opinions.",
+   "text": "A summary is the whole text in a few sentences, in your own words. Today you will learn what to keep and what to leave out."
+  },
+  {
+   "type": "rule",
+   "title": "The strategy: main points only",
+   "steps": [
+    "1. Read the whole text. Ask: what is this mostly about, and what are the two or three main points?",
+    "2. Keep facts that explain the main idea. Leave out small details, examples, and numbers that only decorate.",
+    "3. Leave out opinions. Words like best, wonderful, or terrible are judgments, not facts.",
+    "4. Say it in your own words, briefly. Not too narrow (one detail) and not too broad (any text could fit)."
+   ],
+   "hint": "A good summary fits this text only, and covers all of it."
+  },
+  {
+   "type": "example",
+   "title": "Worked example 1: choosing the best summary",
+   "question": "Passage: Beavers build dams of sticks and mud across streams. The dam slows the water and forms a pond. In the pond, beavers build a lodge with an underwater entrance, safe from most predators. Which sentence best summarizes the passage?",
+   "options": [
+    "Beaver lodges have entrances hidden under the water.",
+    "Beavers build dams that form ponds where they live safely.",
+    "Sticks and mud are useful building materials for many animals.",
+    "Ponds are calm places where many animals can drink."
+   ],
+   "correct_index": 1,
+   "steps": [
+    "Step 1: The passage is mostly about why beavers build dams.",
+    "Step 2: The underwater entrance is one detail, so that choice is too narrow.",
+    "Step 3: Sticks and mud could fit many texts, so that choice is too broad.",
+    "Step 4: The dam, the pond, and safety are the main points, all in one sentence."
+   ],
+   "explanation": {
+    "answer": "Beavers build dams that form ponds where they live safely.",
+    "evidence_or_rule": "The dam creates the pond, and the lodge in it keeps beavers safe.",
+    "distractor_note": "The underwater entrance is a true detail, but only one part of the passage.",
+    "strategy": "Cross out choices that name only one detail or fit any text."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 1",
+   "question": "Passage: Honeybees communicate through dances. A bee that finds flowers returns to the hive and dances in a pattern. The pattern tells other bees the direction and distance of the flowers. Which detail belongs in a summary?",
+   "options": [
+    "Bees have wings that beat very fast when they fly home.",
+    "The dance shows direction and distance to flowers.",
+    "Honey is sweet and is sold in many shops.",
+    "A hive can contain thousands of worker bees."
+   ],
+   "correct_index": 1,
+   "hint": "Which detail explains how the dance works?",
+   "explanation": {
+    "answer": "The dance shows direction and distance to flowers.",
+    "evidence_or_rule": "Direction and distance are the message the dance carries.",
+    "distractor_note": "Fast wings do not explain the communication the passage describes.",
+    "strategy": "Keep the detail that carries the main idea."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 2",
+   "question": "Passage: Rain barrels collect water from roofs. Gardeners use the stored water for plants during dry weeks, saving tap water. Which sentence should NOT be in an objective summary?",
+   "options": [
+    "Rain barrels store roof water for later use in gardens.",
+    "Gardeners use the stored water during dry weeks.",
+    "Rain barrels are the finest invention for any garden.",
+    "Stored rainwater reduces the use of tap water."
+   ],
+   "correct_index": 2,
+   "hint": "Look for a judging word that shows opinion.",
+   "explanation": {
+    "answer": "Rain barrels are the finest invention for any garden.",
+    "evidence_or_rule": "Finest is a judgment, and objective summaries state facts only.",
+    "distractor_note": "Storing roof water is a fact taken from the passage.",
+    "strategy": "Superlatives like finest and best usually signal opinion."
+   }
+  },
+  {
+   "type": "example",
+   "title": "Worked example 2: the common trap",
+   "question": "Passage: Volcanoes form where melted rock pushes up through cracks in Earth's crust. Some eruptions are gentle flows of lava. Others explode, throwing ash high into the air. Over time, cooled lava builds new land. A student summarized: \"Exploding volcanoes throw ash into the air.\" What is wrong with this summary?",
+   "options": [
+    "It is too narrow; it covers only one kind of eruption.",
+    "It is too broad; it could describe any mountain at all.",
+    "It includes an opinion about volcanoes and their danger.",
+    "It copies the passage in exactly the same words."
+   ],
+   "correct_index": 0,
+   "steps": [
+    "Step 1: The trap is grabbing the most exciting detail and calling it the summary.",
+    "Step 2: The passage also covers how volcanoes form and how they build land.",
+    "Step 3: Ash from explosions is only one part, so the summary is too narrow.",
+    "Step 4: A better summary: Volcanoes form from melted rock and can build new land."
+   ],
+   "explanation": {
+    "answer": "It is too narrow; it covers only one kind of eruption.",
+    "evidence_or_rule": "Gentle flows, formation, and new land are main points left out.",
+    "distractor_note": "The sentence is specific, so the problem is narrowness, not breadth.",
+    "strategy": "If your summary matches one sentence of the text, widen it."
+   }
+  },
+  {
+   "type": "try-it",
+   "title": "Try it 3: practice level",
+   "question": "Passage: Mangrove trees grow along warm coasts where their roots stand in salty water. The tangled roots shelter young fish and protect the shore from waves. Which sentence best summarizes the passage?",
+   "options": [
+    "Young fish hide among roots to escape bigger fish.",
+    "Mangroves shelter young fish and protect coasts.",
+    "Warm coasts are pleasant places for people to visit.",
+    "Salt water is harmful to most kinds of trees."
+   ],
+   "correct_index": 1,
+   "hint": "Find the choice that covers both jobs of the roots.",
+   "explanation": {
+    "answer": "Mangroves shelter young fish and protect coasts.",
+    "evidence_or_rule": "Sheltering fish and protecting the shore are the two main points.",
+    "distractor_note": "Hiding from bigger fish is one detail inside the first point.",
+    "strategy": "When a passage gives two main points, the summary keeps both."
+   }
+  },
+  {
+   "type": "practice-entry",
+   "title": "You are ready to practice",
+   "text": "In practice you will choose best summaries, spot details that belong, remove opinions, fix summaries that are too narrow or too broad, and paraphrase key ideas. Keep the main points, drop the decoration, and use your own words.",
+   "button": "Start practice"
+  }
+ ]
+}

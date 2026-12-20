@@ -1,0 +1,142 @@
+{
+ "bands": "B-C",
+ "cards": [
+  {
+   "goal_en": "I can revise a sentence to remove repeated ideas and wordy phrases without losing meaning.",
+   "text": "Strong writing says each idea once, clearly. Today you will learn to cut the extra words.",
+   "title": "Your goal",
+   "type": "goal"
+  },
+  {
+   "hint": "Cut repeats and filler, but keep cause, contrast, and detail.",
+   "steps": [
+    "1. Find repeated meaning: free gift, repeat again, past history. Keep one part, cut the other.",
+    "2. Replace wordy phrases: due to the fact that becomes because, in order to becomes to.",
+    "3. Use strong verbs: made a decision becomes decided, conducted an investigation becomes investigated.",
+    "4. Check the meaning: the shorter sentence must still say everything important. Shortest is not always best."
+   ],
+   "title": "The strategy: say it once, say it clearly",
+   "type": "rule"
+  },
+  {
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Because the field was wet, practice moved indoors.",
+    "distractor_note": "In spite of the wet field changes the cause into a contrast, so the meaning flips.",
+    "evidence_or_rule": "Due to the fact that is a long way to say because.",
+    "strategy": "Swap long cause phrases for because, then reread to check the meaning."
+   },
+   "options": [
+    "In spite of the wet field, practice moved indoors.",
+    "Because the field was wet, practice moved indoors.",
+    "Due to the wet field being wet, practice moved indoors.",
+    "Practice moved indoors for the reason that the field was wet."
+   ],
+   "question": "Which revision is clearest and most concise? \"Due to the fact that the field was wet, practice moved indoors.\"",
+   "steps": [
+    "Step 1: Find the wordy phrase: due to the fact that.",
+    "Step 2: Replace it with because. The cause stays the same.",
+    "Step 3: Check the trap: in spite of would mean the wet field did not stop practice, which is the opposite.",
+    "Step 4: Read the revision aloud. Same meaning, fewer words."
+   ],
+   "title": "Worked example 1: replace a wordy phrase",
+   "type": "example"
+  },
+  {
+   "correct_index": 2,
+   "explanation": {
+    "answer": "Please return the book tomorrow.",
+    "distractor_note": "Return it back keeps the repeat, because return already means give back.",
+    "evidence_or_rule": "Return already contains the idea of back.",
+    "strategy": "Watch for back, again, and together after verbs that already include them."
+   },
+   "hint": "Return already means give back. Which word repeats it?",
+   "options": [
+    "Please return the book back tomorrow.",
+    "Please give the book back again tomorrow.",
+    "Please return the book tomorrow.",
+    "Please return back the book tomorrow."
+   ],
+   "question": "Which revision is clearest and most concise? \"Please return the book back tomorrow.\"",
+   "title": "Try it 1",
+   "type": "try-it"
+  },
+  {
+   "correct_index": 0,
+   "explanation": {
+    "answer": "today",
+    "distractor_note": "At the present time is shorter than the original but still wordy.",
+    "evidence_or_rule": "Today carries the whole meaning of on this present day.",
+    "strategy": "Long time phrases often hide one short time word."
+   },
+   "hint": "One short word names this day.",
+   "options": [
+    "today",
+    "at the present time",
+    "on this day in time",
+    "in the current day period"
+   ],
+   "question": "Choose the shortest clear replacement for the underlined phrase: \"On this present day, the club will choose its leader.\"",
+   "title": "Try it 2",
+   "type": "try-it"
+  },
+  {
+   "correct_index": 3,
+   "explanation": {
+    "answer": "Only members may enter after six.",
+    "distractor_note": "Members may enter is the shortest, but it drops only and after six, so the rule changes.",
+    "evidence_or_rule": "Only and after six carry real meaning; a good revision keeps them.",
+    "strategy": "Before choosing the shortest option, check what meaning it dropped."
+   },
+   "options": [
+    "Members may enter.",
+    "Members may enter after six.",
+    "Only members may enter.",
+    "Only members may enter after six."
+   ],
+   "question": "The common trap: the shortest sentence is not always the best. Which sentence keeps the full meaning of the sign \"Only members may enter after six\"?",
+   "steps": [
+    "Step 1: Mark the meaning words: only, members, enter, after six.",
+    "Step 2: Test the shortest option. Members may enter drops the limit and the time.",
+    "Step 3: A revision may cut repeats and filler, never real limits or details.",
+    "Step 4: The original sign is already concise. Sometimes the best revision changes nothing."
+   ],
+   "title": "Worked example 2: the common trap",
+   "type": "example"
+  },
+  {
+   "correct_index": 1,
+   "explanation": {
+    "answer": "Although the test was difficult, Omar finished early.",
+    "distractor_note": "The test was difficult, and Omar finished early loses the contrast that although shows.",
+    "evidence_or_rule": "Very and in nature add nothing; although carries the contrast and must stay.",
+    "strategy": "Cut empty intensifiers, keep signal words like although and because."
+   },
+   "hint": "Cut the empty words, but keep the contrast word.",
+   "options": [
+    "The test was difficult, and Omar finished early.",
+    "Although the test was difficult, Omar finished early.",
+    "Although the test was difficult in nature, Omar finished early.",
+    "Omar finished the difficult test early in time."
+   ],
+   "question": "Which revision is most concise without losing meaning? \"Although the test was difficult in nature, Omar finished early in time.\"",
+   "title": "Try it 3",
+   "type": "try-it"
+  },
+  {
+   "text": "You can now spot repeated ideas, replace wordy phrases, and protect the meaning. Start practice and revise like an editor.",
+   "title": "Ready to practice",
+   "type": "practice-entry"
+  }
+ ],
+ "estimated_minutes": 5,
+ "goal_en": "I can revise a sentence to remove repeated ideas and wordy phrases without losing meaning.",
+ "id": "sp-lesson-revise-clarity-concision",
+ "map_skill": 11,
+ "micro_skill": "revise-clarity-concision",
+ "section": "skill-practice",
+ "skill_name_en": "Revise for clarity and concision (remove redundancy)",
+ "status": "draft",
+ "unit": "L4",
+ "version": 1
+}
