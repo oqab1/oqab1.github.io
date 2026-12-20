@@ -173,7 +173,13 @@
   if (window.OQZ && OQZ.ready) {
     OQZ.ready.then(function () {
       return (OQZ.refreshUser ? OQZ.refreshUser() : Promise.resolve(null));
-    }).then(function () { return (OQZ.refresh ? OQZ.refresh() : null); }).then(draw, draw);
+    }).then(function () { return (OQZ.refresh ? OQZ.refresh() : null); })
+      /* An owner record with no body can only come from a write that was cut
+         short between the two steps. It is harmless but it shows as an empty
+         quiz, so it is cleared here rather than left for the student to wonder
+         about. */
+      .then(function () { return (OQZ.sweepOrphans ? OQZ.sweepOrphans() : null); })
+      .then(draw, draw);
   } else draw();
   draw();
 })();
