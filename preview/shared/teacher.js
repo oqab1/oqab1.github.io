@@ -97,7 +97,16 @@
     function colAt(path, q) {
       var base = q || D.collection(db, path);
       return {
-        get: function () { return D.getDocs(base).then(function (s) { return { docs: s.docs.map(snap), size: s.size }; }); },
+        get: function () {
+          return D.getDocs(base).then(function (s) {
+            var docs = s.docs.map(snap);
+            /* The console calls forEach on a query result, the way the compat
+               SDK answers, so the shim has to answer the same way or the page
+               dies on "forEach is not a function". */
+            return { docs: docs, size: s.size, empty: docs.length === 0,
+              forEach: function (fn) { docs.forEach(fn); } };
+          });
+        },
         where: function (f, op, v) { return colAt(path, D.query(base, D.where(f, op, v))); },
         orderBy: function (f, dir) { return colAt(path, D.query(base, D.orderBy(f, dir || 'asc'))); },
         limit: function (n) { return colAt(path, D.query(base, D.limit(n))); },

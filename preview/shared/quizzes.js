@@ -157,9 +157,18 @@
 
   function readQuizzes() {
     return load().then(function (a) {
-      var q = a.dbMod.query(a.dbMod.collection(a.db, 'quizzes'), a.dbMod.orderBy('approvedAt', 'desc'), a.dbMod.limit(200));
+      /* No orderBy: a body without approvedAt was invisible to an ordered
+         query, so seven public quizzes existed and could never appear. Read them
+         all and sort here, newest first, using whatever date the body carries. */
+      var q = a.dbMod.query(a.dbMod.collection(a.db, 'quizzes'), a.dbMod.limit(500));
       return a.dbMod.getDocs(q).then(function (snap) {
         cache.quizzes = snap.docs.map(function (d) { var o = d.data(); o.id = d.id; return o; });
+        var when = function (o) {
+          var v = o.approvedAt || o.publishedAt || o.createdAt || 0;
+          var t = (typeof v === 'string') ? Date.parse(v) : Number(v);
+          return isFinite(t) ? t : 0;
+        };
+        cache.quizzes.sort(function (x, y) { return when(y) - when(x); });
         return cache.quizzes;
       });
     });
@@ -418,18 +427,16 @@
       }).then(function (id) { return refresh().then(function () { return id; }); });
     },
 
-    /* An owner record with no body is harmless but it shows as an empty quiz.
-       This removes those, and only those. */
-    sweepOrphans: function () {
-      if (!cache.user) return Promise.resolve(0);
-      var orphans = cache.mine.filter(function (q) { return q.unavailable || !(q.questions || q.qs || []).length; });
-      if (!orphans.length) return Promise.resolve(0);
-      return load().then(function (a) {
-        return Promise.all(orphans.map(function (q) {
-          return a.dbMod.deleteDoc(a.dbMod.doc(a.db, 'quizOwners', q.id)).catch(function () { return null; });
-        }));
-      }).then(function () { return refresh(); }).then(function () { return orphans.length; });
-    },
+    /* SWITCHED OFF deliberately.
+       It was written to clear an owner record with no body, but it decided a
+       body was missing by looking only in the public collection, so a PRIVATE
+       quiz - whose body lives in quizPrivate - looked empty and had its owner
+       record deleted. That is a quiz disappearing from the account, which is
+       far worse than the phantom row it was cleaning up. It stays off until it
+       is proven with a private quiz, a public quiz and a draft, each surviving
+       two reloads, and until it checks both homes and never deletes on a failed
+       read. */
+    sweepOrphans: function () { return Promise.resolve(0); },
 
     /* Editing keeps the id, so every link already shared keeps working. */
     update: function (id, quiz, visibility) {
@@ -463,6 +470,26 @@
           return batch.commit();
         });
       }).then(refresh);
+    },
+
+    /* A copy is a NEW private draft owned by the same account: new random id,
+       original untouched, title says it is a copy. Same private save as the main
+       path, so the owner record and the body land together. */
+    duplicate: function (id) {
+      return whoami().then(function (me) {
+        if (!me) throw fail('auth', 'Sign in first.');
+        var src = cache.mine.filter(function (q) { return q.id === id; })[0];
+        if (!src) throw fail('missing', 'That quiz is not in your account.');
+        var qs = (src.questions || src.qs || []).map(function (q) {
+          return { q: q.q || q.text || '', opts: q.opts || q.options || [], ans: (typeof q.ans === 'number' ? q.ans : (q.answer || 0)), why: q.why || q.explain || '' };
+        });
+        if (!qs.length) throw fail('empty', 'That quiz has no questions to copy.');
+        return OQZ.publish({
+          title: String((src.title || 'Quiz') + ' (copy)').slice(0, 70),
+          subject: src.subject, grade: src.grade, level: src.level,
+          count: qs.length, questions: qs
+        }, 'draft');
+      });
     },
 
     /* Public <-> private <-> draft: the body moves and the owner record says
