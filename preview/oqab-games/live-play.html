@@ -53,6 +53,8 @@ button:disabled{opacity:.5}
    The student types the room code and a name. No account, no login, nothing kept
    on this device beyond the code and name so a refresh can rejoin the same room. */
 (function(){
+  /* every path and payload shape comes from one place */
+  var LR=window.OQLiveRoom;
   'use strict';
   /* ---- anonymous identity ----
      Each page signs itself in silently so the database knows who owns what:
@@ -461,8 +463,8 @@ button:disabled{opacity:.5}
     myJoined=joinedAt;
     try{localStorage.setItem(LS_JOIN,String(joinedAt))}catch(e){}
     /* Exactly the three fields the rules allow; a stray field refuses the whole write. */
-    var rec={name:String(name).slice(0,20),joinedAt:joinedAt,seen:Date.now()};
-    var pr=relay.patch?relay.patch('public/players/'+pid,rec):relay.put('public/players/'+pid,rec);
+    var rec=LR.playerRecord(name,joinedAt);
+    var pr=relay.patch?relay.patch(LR.path.player(pid),rec):relay.put(LR.path.player(pid),rec);
     if(pr&&pr.then){
       pr.then(function(res){
         if(res&&res.ok===false){screenJoinFailed('The room did not accept the join. Try again.');return}
@@ -511,7 +513,7 @@ button:disabled{opacity:.5}
     /* The rules want a plain number here, not a server timestamp, and the
        option id is capped at 8 characters: a longer id is written as its letter
        so the answer is never refused for its shape. */
-    var pr=relay.put('answers/'+m.questionId+'/'+pid,{optionId:String(oid).slice(0,8),at:ms,answeredAt:Date.now()});
+    var pr=relay.put(LR.path.answer(m.questionId,pid),LR.answer(oid,ms));
     if(pr&&pr.then){
       pr.then(function(res){ if(res&&res.ok===false){/* One answer per player per question, enforced by the database: a refusal
            usually means this answer already exists, so show it as answered
@@ -531,7 +533,7 @@ var have=getPath(room||{},'answers/'+m.questionId+'/'+pid);if(have){render();ret
   /* A quiet heartbeat, so the host can tell a student who is still here from
      one who has dropped. It writes only the presence field. */
   setInterval(function(){
-    if(joined&&relay&&pid){try{relay.put('public/players/'+pid+'/seen',Date.now())}catch(e){}}
+    if(joined&&relay&&pid){try{relay.put(LR.path.playerSeen(pid),Date.now())}catch(e){}}
   },15000);
   /* After a reload the room state can arrive a moment after the rejoin is
      accepted. Rather than park the student on the waiting screen for good, keep

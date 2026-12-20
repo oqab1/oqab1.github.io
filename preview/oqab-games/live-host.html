@@ -68,6 +68,7 @@ td.num,th.num{text-align:right}
    with more correct answers, because the bonus is capped below one question's
    points. Nothing is written anywhere except the room while it is open. */
 (function(){
+  var LR=window.OQLiveRoom;
   'use strict';
   /* ---- anonymous identity ----
      Each page signs itself in silently so the database knows who owns what:
@@ -296,9 +297,9 @@ td.num,th.num{text-align:right}
       try{localStorage.setItem('oqlive.host',code)}catch(e){}
       state.runId='r'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6);
       state.rev=0;
-      var meta={createdAt:Date.now(),hostUid:oqAuth.uid(),title:quiz.title,quizId:quiz.id||null,total:quiz.qs.length,phase:'lobby',qIndex:-1,questionId:'lobby-'+Math.random().toString(36).slice(2,8),openedAt:Date.now(),points:state.points,limit:state.limit,runId:state.runId,revision:0,rulesVersion:state.rulesVersion||null};
+      var meta={createdAt:Date.now(),hostUid:oqAuth.uid(),title:quiz.title,quizId:quiz.id||null,total:quiz.qs.length,phase:'lobby',qIndex:-1,questionId:'lobby-'+Math.random().toString(36).slice(2,8),openedAt:Date.now(),schema:(window.OQLiveRoom?OQLiveRoom.SCHEMA:1),points:state.points,limit:state.limit,runId:state.runId,revision:0,rulesVersion:state.rulesVersion||null};
       state.relay=makeRelay(code,onRoom);
-      save('public/meta',meta,function(){app.innerHTML='<div class="panel"><h1>Host a live quiz</h1><p class="err">The room could not be created on the server, so it would not have been real. Nothing was started.</p></div>';return false});
+      save(LR.path.meta,meta,function(){app.innerHTML='<div class="panel"><h1>Host a live quiz</h1><p class="err">The room could not be created on the server, so it would not have been real. Nothing was started.</p></div>';return false});
       screenLobby();
   }
   /* Every room write goes through here: the page only moves on when the
@@ -471,11 +472,11 @@ td.num,th.num{text-align:right}
          player page scores exactly the way the board does. */
       bonus:state.bonus?1:0,
       limit:state.limit,points:state.points,correct:null,why:null};
-    save('public/meta',meta);
+    save(LR.path.meta,meta);
     /* The key - the correct option and the explanation - lives in its own
        host-only node. The room can read neither until the reveal writes them,
        and the reveal is keyed to this question's id. */
-    save('key',{questionId:questionId,correct:state.answersKey[state.qIndex],explain:(state.quiz.qs[state.qIndex]||{}).w||''});
+    save(LR.path.key,LR.key(questionId,state.answersKey[state.qIndex],(state.quiz.qs[state.qIndex]||{}).w||''));
     /* The deadline is the server's, not this laptop's: read the stored opening
        time back and measure from it, correcting for this machine's clock. */
     setTimeout(function(){
@@ -541,7 +542,7 @@ td.num,th.num{text-align:right}
       m.pausedAt=Date.now()-(state.clockOffset||0);
     }
     m.revision=state.rev;
-    save('public/meta',m);
+    save(LR.path.meta,m);
     screenQuestion(m);
   }
   function addTenSeconds(){
@@ -551,7 +552,7 @@ td.num,th.num{text-align:right}
     m.limit=(m.limit||LIMIT_DEFAULT)+10;
     m.closesAt=(m.closesAt||0)+10000;
     m.revision=state.rev;
-    save('public/meta',m);
+    save(LR.path.meta,m);
     screenQuestion(m);
   }
   function reveal(){
@@ -570,12 +571,12 @@ td.num,th.num{text-align:right}
     state.rev=(state.rev||0)+1;
     var answered=0;Object.keys(players).forEach(function(k){if(getPath(players[k],'answers/'+m.qIndex))answered++;});
     var meta=Object.assign({},m,{phase:'reveal',correct:correct,why:(state.quiz.qs[qi]||{}).w||'',revision:state.rev,counts:counts,answeredCount:answered,playerCount:Object.keys(players).length});
-    save('public/meta',meta);
-    save('public/board',board);
+    save(LR.path.meta,meta);
+    save(LR.path.board,board);
     /* The reveal record, keyed to the question it belongs to: a reveal for any
        other question is refused by the rules, so a late write cannot land on
        the next question's screen. */
-    save('public/reveal/'+m.questionId,{correct:correct,explain:(state.quiz.qs[qi]||{}).w||'',at:Date.now()});
+    save(LR.path.reveal(m.questionId),LR.reveal(correct,(state.quiz.qs[qi]||{}).w||''));
     state.busy=false;
     screenReveal(correct,counts,board);
   }
@@ -661,8 +662,8 @@ td.num,th.num{text-align:right}
     clearInterval(state.tick);
     var board=computeBoard();
     state.rev=(state.rev||0)+1;
-    save('public/board',board);
-    save('public/meta',Object.assign({},getPath(state.room,'public/meta')||{},{phase:'end',revision:state.rev}));
+    save(LR.path.board,board);
+    save(LR.path.meta,Object.assign({},getPath(state.room,'public/meta')||{},{phase:'end',revision:state.rev}));
     state.phase='end';
     app.innerHTML='<div class="panel"><h1>Final board</h1>'+boardTable(board,true)+
       '<div style="margin-top:1rem"><button class="go" id="again">Play again (new room)</button>'+
