@@ -202,22 +202,6 @@
   }
 
   /* ---- links: one content link, one room invite ---- */
-  /* Where this build is served from, so the same files work at the site root and
-     under a subfolder such as /preview/. Derived from this script's own address. */
-  var ROOT = (function () {
-    try {
-      var s = document.currentScript;
-      if (!s || !s.src) {
-        var all = document.getElementsByTagName('script');
-        for (var i = all.length - 1; i >= 0; i--) {
-          if (/\/shared\/uqe\.js(\?|$)/.test(all[i].src)) { s = all[i]; break; }
-        }
-      }
-      if (s && s.src) return s.src.replace(/\/shared\/[^/]+$/, '');
-    } catch (e) {}
-    return location.origin;
-  })();
-
   function contract() { return w.OQ_LIVE_CONTRACT || null; }
 
   function inviteURL(code, quizId) {
@@ -225,7 +209,7 @@
     if (c) return c.inviteURL(code, quizId);
     var x = String(code || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 6);
     if (!x) return '';
-    return ROOT + '/oqab-games/live-play.html?code=' + encodeURIComponent(x) +
+    return location.origin + '/preview/oqab-games/live-play.html?code=' + encodeURIComponent(x) +
       (quizId ? '&quiz=' + encodeURIComponent(String(quizId)) : '');
   }
 
@@ -269,10 +253,16 @@
   /* Hosting is for approved roles unless the owner enables student hosting.
      Unknown means no: the Live panel then offers joining only. */
   function canHost() {
-    /* an explicit page flag wins, then the page's own teacher signal, then the
-       teacher unlock this browser set when a teacher signed in. */
+    /* Brief v3: any registered account can open a room - student, teacher or
+       parent. The teacher signal no longer decides; a signed-in session does.
+       An explicit page flag still wins, and a teacher is always allowed. */
     try { if (typeof w.OQ_HOST_PERMISSION === 'boolean') return w.OQ_HOST_PERMISSION; } catch (e) {}
-    try { if (w.OQTeacher && w.OQTeacher.state && typeof w.OQTeacher.state.isTeacher === 'boolean') return w.OQTeacher.state.isTeacher; } catch (e) {}
+    try {
+      if (w.OQTeacher && w.OQTeacher.state) {
+        if (w.OQTeacher.state.signedIn === true) return true;
+        if (w.OQTeacher.state.isTeacher === true) return true;
+      }
+    } catch (e) {}
     try { if (w.OQZ && typeof w.OQZ.isTeacher === 'function') return !!w.OQZ.isTeacher(); } catch (e) {}
     try { if (w.OQT && typeof w.OQT.isTeacher === 'function') return !!w.OQT.isTeacher(); } catch (e) {}
     try { if (sessionStorage.getItem('oqg.teacher.unlocked') === '1') return true; } catch (e) {}
@@ -437,7 +427,7 @@
 
   function hostURL(quiz) {
     var id = (quiz && quiz.id) || '';
-    return ROOT + '/oqab-games/live-host.html?uqe=1' + (id ? '&import=' + encodeURIComponent(id) : '');
+    return '/preview/oqab-games/live-host.html?uqe=1' + (id ? '&import=' + encodeURIComponent(id) : '');
   }
 
   /* ---- one shared chooser component for every page ---- */
