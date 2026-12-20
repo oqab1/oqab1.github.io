@@ -268,6 +268,7 @@ pre.prompt{background:#f3eee2;border-radius:.5rem;padding:.7rem;white-space:pre-
 <div id="app"></div>
 
 <script src="/preview/shared/live-contract.js?v=v1.21"></script>
+<script src="/preview/shared/quiz-validate.js?v=v1.21"></script>
 <script src="/preview/shared/uqe.js?v=v1.21"></script>
 <script>
 (function(){
@@ -998,6 +999,10 @@ function boot(first){
   var m=/#q=([A-Za-z0-9_-]+)/.exec(location.hash||'');
   if(m){
     unpackQuiz(m[1]).then(function(r){
+      /* A shared link carries its own questions, so the link is a door too: it
+         opens only a quiz that passes the same check the maker applies. */
+      var _v=(window.OQV?OQV.check(r.qs.map(function(x){return {q:x.q,c:x.opts,a:x.a,w:x.why}})):{ok:true,errors:[]});
+      if(!_v.ok){ S.screen='bad'; S.badWhy=_v.errors[0].msg; render(); return; }
       S.quiz=r.qs;S.author=r.author;S.title=r.title||'My quiz';S.screen='link';S.linkUrl=location.href;S.libMsg='';render();
     }).catch(function(){S.screen='bad';render()});
     return;

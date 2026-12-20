@@ -534,8 +534,31 @@ function renderSetup(){
   '<div class="actions"><button class="b-red big" data-act="start" id="startbtn">Start</button></div></div></div>';
   $('#app').innerHTML=h;
 }
+/* One validator for every path: a quiz with a formatting error cannot be
+   played in Solo or Teams either, whoever made it and however it got here. */
+function quizRefusal(g){
+  try{
+    if(!window.OQV||!g||!Array.isArray(g.qs))return '';
+    /* structure only: an old quiz that happens to repeat a question is still a
+       playable quiz, and must not stop working */
+    var r=OQV.check(g.qs,{duplicates:false});
+    if(r.ok)return '';
+    return r.errors.slice(0,6).map(function(e){return e.msg}).join(' ');
+  }catch(e){return ''}
+}
+function refuseQuiz(g){
+  var why=quizRefusal(g);
+  if(!why)return false;
+  $('#app').innerHTML='<div class="wrap"><div class="panel" data-testid="quiz-refused"><h2>This quiz cannot be played yet</h2>'
+    +'<p class="err" style="background:#fdeceb;border:1px solid #f3c3bd;color:#a63512;border-radius:.5rem;padding:.6rem .8rem">'+esc(why)+'</p>'
+    +'<p class="small">Open <a href="create-quiz.html?edit='+encodeURIComponent(g&&g.id||'')+'">Create your quiz</a>, fix the question above, then try again.</p>'
+    +'<div class="actions"><button class="b-dark" data-act="home">Back to sets</button></div></div></div>';
+  return true;
+}
+
 function startGame(){
   const g=gameById(S.gid);const n=settings.n;
+  if(refuseQuiz(g))return;
   shuffleOpts(g);
   const teams=Array.from({length:n},(_,i)=>({name:(settings.names[i]||'').trim()||'Team '+String.fromCharCode(65+i),score:0}));
   const special={},challenge={};
@@ -898,6 +921,7 @@ function renderChoice(){
 }
 function startSolo(){
   const g=gameById(S.gid);
+  if(refuseQuiz(g))return;
   shuffleOpts(g);
   solo={gid:g.id,order:shuffle(g.qs.map((_,i)=>i)),pos:0,picked:null,revealed:false,right:0};
   S={screen:'solo',gid:g.id};render();window.scrollTo(0,0);
@@ -1098,6 +1122,7 @@ render = function () {
 <script src="/preview/shared/firebase-config.js?v=v1.21"></script>
 <script src="/preview/shared/teacher.js?v=v1.21"></script>
 <script src="/preview/shared/footer.js?v=v1.21"></script>
+<script src="/preview/shared/quiz-validate.js?v=v1.21"></script>
 <script src="/preview/shared/nav.js?v=v1.21"></script>
 </body>
                                                                                                                                                                                                                                                                                                                                                                                                                                                                              </html>

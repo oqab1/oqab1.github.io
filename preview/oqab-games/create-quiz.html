@@ -45,6 +45,17 @@
   <h1>Create your quiz</h1>
   <p class="sub">One screen. Paste your questions, mark the right answer, press Create Quiz.</p>
 
+  <div class="card" id="signin-notice" data-testid="signin-notice" style="border-color:#d9a441;background:#fff8e8">
+    <b style="font-size:1.1rem">Save Your Quiz and Access It Anywhere</b>
+    <p style="margin:.4rem 0 .5rem">You must sign in or create a free account to save your quiz on the website, access it from any device, share it, and host a Live Quiz.</p>
+    <p style="margin:.2rem 0 .6rem"><b>If you are not signed in, your quiz will only be saved on this device.</b></p>
+    <div class="bar" style="margin:0">
+      <a class="btn btn-green" href="/preview/account/" target="_blank" rel="noopener" data-testid="notice-signin" style="text-decoration:none">Sign In</a>
+      <a class="btn btn-dark" href="/preview/account/#signup" target="_blank" rel="noopener" data-testid="notice-signup" style="text-decoration:none">Create Free Account</a>
+    </div>
+    <p class="hint" style="margin:.5rem 0 0">Having trouble signing up? <a href="https://wa.me/966599840950?text=Hello%20Mr.%20Ahmed%2C%20I%20am%20having%20trouble%20signing%20up%20for%20Oqab%20English" target="_blank" rel="noopener">Contact Mr. Ahmed on WhatsApp</a>.</p>
+  </div>
+
   <div class="card" id="form">
     <label for="title">Quiz title</label>
     <input id="title" type="text" maxlength="70" placeholder="e.g. Unit 8 vocabulary" autocomplete="off">
@@ -103,6 +114,7 @@ D. Run</pre>
       <button class="btn btn-green" type="button" id="create">Create Quiz</button>
       <span class="hint" id="state"></span>
     </div>
+    <p class="hint" id="savestate" data-testid="save-state" style="font-weight:700;margin:.4rem 0 0"></p>
     <div id="problems" aria-live="polite"></div>
     <div id="success" aria-live="polite"></div>
   </div>
@@ -111,6 +123,7 @@ D. Run</pre>
 </div>
 
 <script src="/preview/shared/firebase-config.js?v=v1.21"></script>
+<script src="/preview/shared/quiz-validate.js?v=v1.21"></script>
 <script src="/preview/shared/quizzes.js?v=v1.21"></script>
 <script src="/preview/shared/account.js?v=v1.21"></script>
 <script>
@@ -120,82 +133,30 @@ D. Run</pre>
   var MAXQ = 60, MINQ = 1, MAXOPT = 6, LIM = { title: 70, subject: 30, question: 200, option: 100 };
 
   /* ---------- reading what was pasted ---------- */
-  /* Accepts what Word, Google Docs, ChatGPT and plain text all produce:
-     numbered or bare questions, A. A) a) or - options, and (correct) in any
-     capitalisation. The marker is removed from the answer text, so it can never
-     appear during play. */
+  /* The rules live in shared/quiz-validate.js, so the create page, the player,
+     the import and a shared link all refuse the same thing for the same reason.
+     This page only maps what comes back into the shape the engine stores. */
   function parse(raw) {
-    var lines = String(raw || '').replace(/\r/g, '').split('\n');
-    var qs = [], cur = null;
-    function isQuestionLine(s) {
-      return /^\s*(\d+[.)]\s+|Q\s*\d*\s*[:.)]\s*)/i.test(s);
-    }
-    function isOptionLine(s) {
-      return /^\s*(?:[A-Fa-f][.)]|[A-Fa-f]\s*[-–]|[-•*])\s+/.test(s);
-    }
-    function stripMarker(s) {
-      var marked = /\(\s*correct\s*\)/i.test(s);
-      return { text: s.replace(/\s*\(\s*correct\s*\)\s*/i, '').trim(), marked: marked };
-    }
-    function push() { if (cur) qs.push(cur); cur = null; }
-    for (var i = 0; i < lines.length; i++) {
-      var line = lines[i].replace(/\u00a0/g, ' ');
-      if (!line.trim()) { continue; }
-      var expMatch = /^\s*(?:explanation|why|reason)\s*[:.]\s*(.*)$/i.exec(line);
-      if (expMatch && cur) { cur.why = (cur.why ? cur.why + ' ' : '') + expMatch[1].trim(); continue; }
-      if (isQuestionLine(line)) {
-        push();
-        cur = { q: line.replace(/^\s*(\d+[.)]\s+|Q\s*\d*\s*[:.)]\s*)/i, '').trim(), c: [], a: -1, why: '' };
-        continue;
-      }
-      if (isOptionLine(line)) {
-        if (!cur) continue;
-        var s = line.replace(/^\s*(?:[A-Fa-f][.)]|[A-Fa-f]\s*[-–]|[-•*])\s+/, '');
-        var m = stripMarker(s);
-        if (m.marked) cur.a = cur.c.length;
-        cur.c.push(m.text);
-        continue;
-      }
-      if (cur && cur.c.length) {
-        /* a wrapped option or explanation line: keep it with the last answer */
-        var mm = stripMarker(line);
-        if (mm.marked) cur.a = cur.c.length - 1;
-        cur.c[cur.c.length - 1] = (cur.c[cur.c.length - 1] + ' ' + mm.text).trim();
-      } else if (cur) {
-        cur.q = (cur.q + ' ' + line.trim()).trim();
-      }
-    }
-    push();
-    return qs;
+    var qs = (window.OQV ? OQV.parse(raw) : []);
+    return qs.map(function (q) {
+      return { q: q.q, c: q.opts, a: q.correct, why: q.why || '', n: q.n, marks: q.marks,
+               badMarker: q.badMarker, opts: q.opts };
+    });
   }
-
-  /* ---------- what would stop it being published ---------- */
   function validate(title, subject, qs) {
     var problems = [];
     if (!title.trim()) problems.push('Add a quiz title. It is what students see on the card.');
     else if (title.trim().length > LIM.title) problems.push('The title is ' + title.trim().length + ' characters. Shorten it to ' + LIM.title + ' or fewer.');
     if (subject.trim().length > LIM.subject) problems.push('The subject is ' + subject.trim().length + ' characters. Shorten it to ' + LIM.subject + ' or fewer.');
-    if (!qs.length) problems.push('No questions found. Paste at least one question with its answers.');
     if (qs.length > MAXQ) problems.push('You have ' + qs.length + ' questions. The most a quiz can hold is ' + MAXQ + '.');
+    var r = (window.OQV ? OQV.check(qs) : { errors: [], ok: true });
+    r.errors.forEach(function (e) { problems.push(e.msg); });
     qs.forEach(function (q, i) {
-      var n = i + 1;
-      if (!q.q) problems.push('Question ' + n + ': the question text is missing. Write the question line above its answers.');
-      else if (q.q.length > LIM.question) problems.push('Question ' + n + ': the question is ' + q.q.length + ' characters. Shorten it to ' + LIM.question + ' or fewer.');
-      if (q.c.length < 2) problems.push('Question ' + n + ': it has ' + q.c.length + ' answer. Add at least two answers, and mark one (correct).');
-      if (q.c.length > MAXOPT) problems.push('Question ' + n + ': it has ' + q.c.length + ' answers. The most is ' + MAXOPT + '.');
+      var n = q.n || (i + 1);
+      if (q.q.length > LIM.question) problems.push('Question ' + n + ': the question is ' + q.q.length + ' characters. Shorten it to ' + LIM.question + ' or fewer.');
       q.c.forEach(function (c, k) {
-        if (!c) problems.push('Question ' + n + ': answer ' + 'ABCDEF'[k] + ' is empty. Write it or delete the letter.');
-        else if (c.length > LIM.option) problems.push('Question ' + n + ': answer ' + 'ABCDEF'[k] + ' is ' + c.length + ' characters. Shorten it to ' + LIM.option + ' or fewer.');
-        if (/\(\s*correct\s*\)/i.test(c)) problems.push('Question ' + n + ': the word (correct) is still inside answer ' + 'ABCDEF'[k] + '. Put it after the answer text, not inside it.');
+        if (c.length > LIM.option) problems.push('Question ' + n + ': answer ' + 'ABCDEF'[k] + ' is ' + c.length + ' characters. Shorten it to ' + LIM.option + ' or fewer.');
       });
-      var seen = {};
-      q.c.forEach(function (c, k) {
-        var key = c.toLowerCase().replace(/\s+/g, ' ');
-        if (seen[key]) problems.push('Question ' + n + ': answers ' + seen[key] + ' and ' + 'ABCDEF'[k] + ' are the same. Change one of them.');
-        else seen[key] = 'ABCDEF'[k];
-      });
-      if (q.a < 0) problems.push('Question ' + n + ': no correct answer. Write (correct) after the right one.');
-      if (q.c.filter(function (c) { return /\(\s*correct\s*\)/i.test(c); }).length > 1) problems.push('Question ' + n + ': more than one answer is marked (correct). Keep exactly one.');
     });
     return problems;
   }
@@ -353,6 +314,7 @@ D. Run</pre>
 
   function ready(game, payload, acct) {
     acct = acct || {};
+    clearDraft();
     var base = location.pathname.replace(/[^/]*$/, '');
     /* The three mode buttons open the quiz in the engine's own chooser, which is
        where Solo, Team and Live are picked. Before this they pointed at this page
@@ -546,6 +508,104 @@ D. Run</pre>
     $('state').textContent = 'Editing "' + (g.title || '') + '". Press Save changes to update this quiz.';
   }
 
+  /* ---------- the check while you type, the button, and the save state ----------
+     One validator decides whether this page will create anything. The button is
+     disabled until every question passes, so a quiz with a formatting error
+     cannot be created by pressing the button anyway. */
+  var draftKey = 'oqg.compose.v1';
+  function questionsOnly() {
+    var qs = parse($('box').value);
+    return { qs: qs, r: (window.OQV ? OQV.check(qs) : { errors: [], ok: true }) };
+  }
+  function paintCheck() {
+    var v = questionsOnly();
+    var btn = $('create');
+    if (!v.qs.length) {
+      /* text in the box but nothing that reads as a numbered question: say so,
+         rather than going quiet and leaving the button dead */
+      if ($('box').value.trim()) {
+        $('problems').innerHTML = '<div class="err" data-testid="problems"><b>1 problem to fix:</b><ul><li>No questions found. Start each question with its number, like "1."</li></ul></div>';
+      } else {
+        $('problems').innerHTML = '';
+      }
+      if (btn) btn.disabled = true;
+      return;
+    }
+    if (v.r.ok) {
+      $('problems').innerHTML = '<div class="ok" data-testid="valid-all" style="background:#eaf6ef;border:1px solid #b9e0c8;color:#14512f;border-radius:.5rem;padding:.6rem .8rem;margin:.6rem 0 0">'
+        + 'All ' + v.qs.length + ' question' + (v.qs.length === 1 ? ' is' : 's are') + ' valid. Your quiz is ready to create!</div>';
+      if (btn) btn.disabled = false;
+    } else {
+      var list = v.r.errors.map(function (e) {
+        return '<li data-q="' + e.n + '">' + esc(e.msg) + ' <a href="#" data-jump="' + e.n + '" style="color:#a63512">Go to question ' + e.n + '</a></li>';
+      }).join('');
+      $('problems').innerHTML = '<div class="err" data-testid="problems"><b>' + v.r.errors.length
+        + (v.r.errors.length === 1 ? ' problem to fix:' : ' problems to fix:') + '</b><ul>' + list + '</ul></div>';
+      if (btn) btn.disabled = true;
+    }
+  }
+  /* "Go to question N" selects that question's text in the box, so the fix is
+     one glance away and nothing typed is ever replaced. */
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('[data-jump]') : null;
+    if (!a) return;
+    e.preventDefault();
+    var n = parseInt(a.getAttribute('data-jump'), 10);
+    var box = $('box');
+    var q = parse(box.value).filter(function (x) { return (x.n || 0) === n; })[0];
+    if (!q) return;
+    var lines = box.value.split('\n');
+    var start = lines.slice(0, Math.max(0, (q.line || 1) - 1)).join('\n').length;
+    var end = start + lines.slice(Math.max(0, (q.line || 1) - 1), (q.line || 1) + (q.lines ? q.lines.length - 1 : 0)).join('\n').length;
+    box.focus();
+    try { box.setSelectionRange(start, end); } catch (err) {}
+    box.scrollTop = Math.max(0, (q.line || 1) * 18 - 40);
+  });
+
+  /* The typed questions survive a sign-in: a draft is kept on this device on
+     every keystroke and put back when the page opens again, so signing in in
+     another tab (or coming back from the account page) costs nothing. */
+  function saveDraft() {
+    try {
+      localStorage.setItem(draftKey, JSON.stringify({ title: $('title').value, subject: $('subject').value,
+        grade: $('grade').value, level: $('level').value, box: $('box').value, at: Date.now() }));
+    } catch (e) {}
+  }
+  function clearDraft() { try { localStorage.removeItem(draftKey); } catch (e) {} }
+  function restoreDraft() {
+    if (editing) return;
+    try {
+      var d = JSON.parse(localStorage.getItem(draftKey) || 'null');
+      if (!d || !d.box) return;
+      if ($('box').value) return;
+      $('title').value = d.title || ''; $('subject').value = d.subject || '';
+      if (d.grade) $('grade').value = d.grade;
+      if (d.level) $('level').value = d.level;
+      $('box').value = d.box;
+    } catch (e) {}
+  }
+  ['box', 'title', 'subject'].forEach(function (id) {
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('input', function () { saveDraft(); paintCheck(); });
+    el.addEventListener('paste', function () { setTimeout(function () { saveDraft(); paintCheck(); }, 30); });
+  });
+
+  /* What will happen to this quiz, said at all times. */
+  function paintSaveState() {
+    var el = $('savestate');
+    if (!el) return;
+    var session = (window.OQZ && OQZ.whoami) ? OQZ.whoami() : Promise.resolve(null);
+    session.then(function (me) {
+      el.textContent = me
+        ? 'You are signed in: this quiz will be saved to your account.'
+        : 'Not signed in: this quiz will be saved on this device only.';
+      el.setAttribute('data-signed-in', me ? '1' : '0');
+      var notice = $('signin-notice');
+      if (notice && me) notice.style.display = 'none';
+    }, function () {});
+  }
+
   $('create').addEventListener('click', create);
   /* Nothing typed is ever thrown away without a question first. */
   function replacesTyped() {
@@ -561,6 +621,9 @@ D. Run</pre>
     $('box').value = $('fmt').textContent;
     $('box').focus();
   });
+  restoreDraft();
+  paintCheck();
+  paintSaveState();
   Array.prototype.forEach.call(document.querySelectorAll('input[name=vis]'), function (r) {
     r.addEventListener('change', function () {
       $('visnote').textContent = r.value === 'private'

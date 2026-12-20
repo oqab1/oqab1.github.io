@@ -63,6 +63,7 @@ td.num,th.num{text-align:right}
 <script src="/preview/shared/firebase-config.js?v=v1.21"></script>
 <script src="/preview/shared/account.js?v=v1.21"></script>
 <script src="/preview/shared/quizzes.js?v=v1.21"></script>
+<script src="/preview/shared/quiz-validate.js?v=v1.21"></script>
 <script src="/preview/shared/live-room.js?v=v1.21"></script>
 <script src="/preview/shared/teacher.js?v=v1.21"></script>
 
@@ -437,6 +438,10 @@ td.num,th.num{text-align:right}
       var ids2=q.options.map(function(o){return o.id});
       return {q:q.prompt,c:q.options.map(function(o){return String(o.text)}),a:ids2.indexOf(q.correctOptionId),w:(typeof q.explanation==='string'?q.explanation:''),optionIds:ids2};
     })};
+    /* The same rules as the maker: a quiz with a formatting error cannot open
+       a room either, whichever door it came through. */
+    var _r=(window.OQV?OQV.check(quiz.qs):{ok:true,errors:[]});
+    if(!_r.ok)return handoffRefuse('it has a formatting error: '+_r.errors[0].msg);
     state.limit=live.seconds;state.points=live.correct;state.bonus=!!live.speedBonus;state.rulesVersion=entry.rulesVersion;
     state.settingsNote='frozen handoff: '+state.limit+' seconds, '+state.points+' points, speed bonus '+(state.bonus?'on':'off')+', rules version '+state.rulesVersion;
     openRoom(quiz);
