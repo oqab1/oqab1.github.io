@@ -107,17 +107,27 @@
   }
 
   function localRows() {
-    var all = mine();
+    /* A draft that is already in an account is not a draft any more, and a
+       draft another account took belongs to that account: on a shared laptop
+       the next student must not see it, let alone be offered "Save to my
+       account" for it. */
+    var user = (window.OQZ && OQZ.user) ? OQZ.user() : null;
+    var all = mine().filter(function (g) {
+      if (!g.adoptedBy) return true;
+      return !!(user && g.adoptedBy === user.uid);
+    });
     if (!all.length) return '';
     return '<h2 style="font-size:1.1rem;margin:1rem 0 .5rem">On this device</h2>' +
       '<p class="small">These are drafts kept in this browser. Save one to your account to open it on another device.</p>' +
       all.map(function (g, i) {
         return '<div class="row" data-testid="quiz-row-' + i + '">' +
-          '<div class="meta"><b>' + esc(g.title) + '<span class="pill">Draft</span></b>' +
+          '<div class="meta"><b>' + esc(g.title) + '<span class="pill">' + (g.adoptedBy ? 'In your account' : 'Draft') + '</span></b>' +
           '<span class="small">' + esc(g.subject || 'No subject') + ' · Grade ' + esc(g.grade || '-') + ' · ' + g.qs.length + ' questions</span></div>' +
           '<a class="btn b-dark" data-testid="open-' + i + '" href="' + link(g) + '">Play</a>' +
           '<a class="btn b-blue" data-testid="edit-' + i + '" href="create-quiz.html?edit=' + encodeURIComponent(g.id) + '">Edit</a>' +
-          '<button class="btn b-green" data-act="import" data-i="' + i + '" data-testid="import-' + i + '">Save to my account</button>' +
+          (g.adoptedBy
+            ? (g.adoptedId ? '<a class="btn b-green" data-testid="in-account-' + i + '" href="/preview/quizzes/play/?id=' + encodeURIComponent(g.adoptedId) + '">Open in your account</a>' : '')
+            : '<button class="btn b-green" data-act="import" data-i="' + i + '" data-testid="import-' + i + '">Save to my account</button>') +
           '<button class="btn b-red" data-act="delete" data-i="' + i + '" data-testid="delete-' + i + '">Delete</button>' +
           '</div>';
       }).join('');
