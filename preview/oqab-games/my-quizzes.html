@@ -168,7 +168,13 @@
     run({ go: function () { return OQZ.setVisibility(cloud.id, b.value); } }).then(draw, draw);
   });
 
-  if (window.OQZ && OQZ.ready) OQZ.ready.then(draw, draw); else draw();
+  /* The cached user can be empty if this module loaded before the account layer
+     finished signing in, so ask the live session before deciding what to draw. */
+  if (window.OQZ && OQZ.ready) {
+    OQZ.ready.then(function () {
+      return (OQZ.refreshUser ? OQZ.refreshUser() : Promise.resolve(null));
+    }).then(function () { return (OQZ.refresh ? OQZ.refresh() : null); }).then(draw, draw);
+  } else draw();
   draw();
 })();
 </script>
