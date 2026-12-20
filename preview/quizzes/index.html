@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-<head>
-<meta name="robots" content="noindex,nofollow">
+<head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Student Quizzes | Oqab English</title>
@@ -59,7 +58,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);
     <label>Grade
       <select id="f-grade"><option value="">All grades</option></select>
     </label>
-    <a class="btn ghost submit" href="/quizzes/submit/">Submit a quiz</a>
+    <a class="btn ghost submit" href="/preview/quizzes/submit/">Submit a quiz</a>
   </div>
 
   <div id="list" class="grid"></div>
@@ -69,7 +68,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);
 <div data-oqfooter></div>
 <script src="/preview/shared/firebase-config.js"></script>
 <script>/* isolated build: ?fixture= swaps the Firestore layer for a synthetic record */
-document.write('<script src="'+(new URLSearchParams(location.search).get('fixture')?'/shared/uqe-fixture.js':'/shared/quizzes.js')+'"><\/script>');</script>
+document.write('<script src="'+(new URLSearchParams(location.search).get('fixture')?'/preview/shared/uqe-fixture.js':'/preview/shared/quizzes.js')+'"><\/script>');</script>
 <script src="/preview/shared/uqe.js"></script>
 <script src="/preview/shared/nav.js"></script>
 <script src="/preview/shared/footer.js"></script>
@@ -103,9 +102,9 @@ document.write('<script src="'+(new URLSearchParams(location.search).get('fixtur
           '<div class="by">' + esc(q.subject) + ' · Grade ' + esc(q.grade) + '</div>' +
           '<div class="acts">' +
             (window.OQE && OQE.flagOn()
-              ? '<a class="btn small" data-testid="play" href="/quizzes/play/?id=' + encodeURIComponent(q.id) + (new URLSearchParams(location.search).get('fixture') ? '&fixture=' + encodeURIComponent(new URLSearchParams(location.search).get('fixture')) : '') + '">Play</a>'
-              : '<a class="btn small" href="/quizzes/play/?id=' + encodeURIComponent(q.id) + '&mode=solo">Play solo</a>' +
-                '<a class="btn small ghost" href="/quizzes/play/?id=' + encodeURIComponent(q.id) + '&mode=team">Team game</a>') +
+              ? '<a class="btn small" data-testid="play" href="/preview/quizzes/play/?id=' + encodeURIComponent(q.id) + (new URLSearchParams(location.search).get('fixture') ? '&fixture=' + encodeURIComponent(new URLSearchParams(location.search).get('fixture')) : '') + '">Play</a>'
+              : '<a class="btn small" href="/preview/quizzes/play/?id=' + encodeURIComponent(q.id) + '&mode=solo">Play solo</a>' +
+                '<a class="btn small ghost" href="/preview/quizzes/play/?id=' + encodeURIComponent(q.id) + '&mode=team">Team game</a>') +
           '</div></article>';
       }).join('');
     }
