@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b2545">
+<title>Earth and Its Neighbors | Grade 3 Reading · Oqab Practice</title>
+<meta name="description" content="Grade 3 reading quiz: Earth and Its Neighbors. Twenty questions on the Sun, planets, satellites and telescopes, with an explanation after every answer.">
+<style>
+:root{--red:#f5513e;--green:#2fb36a;--blue:#1a6fbf;--gold:#f2a900;--ink:#2b2b2b;--navy:#0b2545}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Bree Serif",Georgia,"Times New Roman",serif;color:var(--ink);
+background:repeating-linear-gradient(135deg,#0b2545 0 90px,#123566 90px 180px);
+min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+#app{flex:1;width:100%;max-width:34rem;margin:0 auto;padding:.75rem .75rem 1rem}
+.top{display:flex;align-items:center;gap:.5rem;color:#fff;margin:.2rem 0 .6rem;min-height:2.3rem;flex-wrap:nowrap;overflow:hidden}
+.top .g3nav{flex:0 0 auto;white-space:nowrap}
+.top .g3-av{flex:0 0 auto}
+.top .snd{flex:0 0 auto;white-space:nowrap}
+.top .ttl{flex:1 1 auto;min-width:0;white-space:normal;overflow:visible}
+@media(max-width:560px){.top .ttl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:430px){.top{gap:.35rem}.top .g3nav{font-size:.84rem}.top .ttl{font-size:.84rem}.top .snd{font-size:.84rem;padding:.3rem .45rem}}
+.top .ttl{flex:1;font-size:.95rem;line-height:1.2;opacity:.92}
+.snd{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:.5rem;padding:.35rem .6rem;font:inherit;font-size:1rem;min-height:2.3rem;cursor:pointer}
+.card{background:#fff;border-radius:1rem;box-shadow:0 6px 18px rgba(0,0,0,.28);padding:1rem}
+.meta{display:flex;align-items:center;gap:.5rem;font-size:.95rem;color:#666}
+.pill{background:#3d3d3d;color:#fff;border-radius:2rem;padding:.2rem .7rem;white-space:nowrap}
+.score{margin-left:auto;background:#fff3c4;border:2px solid var(--gold);border-radius:2rem;padding:.15rem .7rem;font-size:1rem;color:#7a5b00;white-space:nowrap}
+.bar{height:.5rem;background:#e9e9e9;border-radius:1rem;overflow:hidden;margin:.6rem 0 .2rem}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
+.qtext{font-size:clamp(1.25rem,5.4vw,1.7rem);line-height:1.32;text-align:center;margin:1rem .1rem 1.1rem}
+.opts{display:grid;gap:.6rem}
+.opt{display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;background:#fff;color:var(--ink);
+border:4px solid #d8d8d8;border-radius:.8rem;padding:.65rem .7rem;font:inherit;
+font-size:clamp(1.02rem,4.3vw,1.2rem);line-height:1.25;min-height:3.7rem;cursor:pointer}
+.opt i{flex:none;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:.95rem}
+.opt.ok{background:var(--green);border-color:#1c7d49;color:#fff}
+.opt.ok i{background:#fff;color:#1c7d49}
+.opt.no{background:var(--red);border-color:#a63512;color:#fff}
+.opt.dim{opacity:.45}
+.opt:disabled{cursor:default}
+.fb{margin-top:.85rem;border-radius:.7rem;padding:.7rem .8rem;font-size:1rem;line-height:1.35}
+.fb.ok{background:#e6f7ee;border:2px solid var(--green)}
+.fb.no{background:#fdecea;border:2px solid var(--red)}
+.fb b{display:block;margin-bottom:.15rem;font-size:1.1rem}
+.fb span b{display:inline;margin:0;font-size:inherit}
+.next{width:100%;margin-top:.75rem;background:var(--blue);color:#fff;border:0;border-radius:.8rem;padding:.9rem;font:inherit;font-size:1.15rem;min-height:3.6rem;cursor:pointer}
+.hero{background:#0b2545;color:#fff;border-radius:1rem;padding:1.2rem .9rem;text-align:center;margin-bottom:.9rem;
+background-image:radial-gradient(circle at 10px 10px,rgba(255,255,255,.16) 3px,transparent 4px);background-size:32px 32px}
+.hero h1{margin:0;font-size:clamp(1.45rem,6.4vw,2rem);line-height:1.2}
+.hero p{margin:.35rem 0 0;color:#cfe0f7;font-size:1rem}
+.hero .tag{display:inline-block;background:var(--gold);color:#3a2a00;border-radius:2rem;padding:.15rem .8rem;font-size:.9rem;margin-bottom:.5rem}
+.btn{display:block;width:100%;border:0;border-radius:.8rem;color:#fff;font:inherit;font-size:1.2rem;min-height:3.7rem;cursor:pointer;padding:.8rem}
+.btn.green{background:var(--green)}.btn.blue{background:var(--blue)}.btn.grey{background:#666}
+.how{background:#f4f7fb;border-radius:.8rem;padding:.7rem .8rem;font-size:.95rem;color:#444;margin:.9rem 0;line-height:1.4}
+.how b{color:var(--ink)}
+.stars{text-align:center;font-size:2rem;letter-spacing:.15rem;margin:.2rem 0}
+.bigscore{text-align:center;font-size:clamp(2rem,10vw,3rem);margin:.2rem 0;line-height:1.15}
+.bigscore small{display:block;font-size:1rem;color:#666;margin-top:.25rem}
+.review{margin-top:.9rem;text-align:left;font-size:.95rem;color:#444}
+.review h3{font-size:1rem;margin:.9rem 0 .35rem}
+.review ul{margin:0;padding-left:1.1rem}
+.review li{margin:.4rem 0;line-height:1.35}
+.review b{color:#1c7d49}
+.review .why{display:block;margin-top:.15rem;color:#2b2b2b}
+.fb span{display:block;margin-top:.3rem}
+.review .others{margin-top:.35rem;font-size:.92em}
+.review .others summary{cursor:pointer;color:#1c5fa8}
+.review .others ul{margin:.3rem 0 0 1.1rem;padding:0}
+.credit{text-align:center;padding:.9rem .75rem calc(1.2rem + env(safe-area-inset-bottom));font-size:.9rem;color:#dbe7ff}
+.credit b{color:#fff}
+.credit a{color:#9fc9ff;text-decoration:none;margin:0 .25rem;white-space:nowrap}
+@media(min-width:720px){#app{max-width:40rem}.qtext{font-size:1.9rem}.opt{font-size:1.25rem}}
+.g3nav{color:#fff;font-weight:700;text-decoration:none;font-size:.92rem;padding:.15rem .1rem}
+.g3nav:hover{text-decoration:underline}
+</style>
+<style id="oq-photo-css">
+.oq-avatar{border-radius:50%;object-fit:cover;display:inline-block;vertical-align:middle;border:2px solid rgba(255,255,255,.55);background:#fff}
+.top .g3-av{width:30px;height:30px;margin-right:.45rem}
+.credit .foot-av{width:26px;height:26px;margin-right:.4rem;vertical-align:-7px;border-color:#d3c9b6}
+.credit .ver{display:block;font-size:.72rem;letter-spacing:.05em;margin-top:.2rem;opacity:.75}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<footer class="credit"><img class="oq-avatar foot-av" src="photo-96.webp" width="26" height="26" alt="" decoding="async">Created by <b>Mr. Ahmed Oqab</b> &middot; <a href="https://wa.me/966599840950" target="_blank" rel="noopener">WhatsApp Saudi Arabia +966 59 984 0950</a> &middot; <a href="https://wa.me/201154348709" target="_blank" rel="noopener">WhatsApp Egypt +20 11 5434 8709</a><span class="ver">v1.7 · 11 Dec 2026</span></footer>
+<script>
+var DATA = [{"q": "What does amount mean?", "c": ["how much there is", "how far away it is", "how old a thing is", "how heavy it feels"], "a": 0, "w": "Amount means how much of something there is.", "e": ["", "Distance is how far away something is, not how much of it there is.", "Age is how old something is, not how much of it there is.", "Weight is how heavy something is, not how much of it there is."]}, {"q": "Astronomy is the study of ___.", "c": ["plants and trees", "stars and planets", "rocks and rivers", "birds and big insects"], "a": 1, "w": "Astronomy is the study of stars, planets and space.", "e": ["Plants and trees are studied in biology, not astronomy.", "", "Rocks and rivers are part of the ground, not the stars.", "Birds and insects are animals on Earth, not stars and planets."]}, {"q": "A globe is ___.", "c": ["a flat map of the world", "a drawing of a star", "a round model of Earth", "a picture of the Sun"], "a": 2, "w": "A globe is a round model of Earth.", "e": ["A flat map of the world is a map, not a round model.", "A drawing of a star is a picture, not a model of Earth.", "", "A picture of the Sun shows the Sun, not Earth."]}, {"q": "The Sun and the planets that go around it make up the ___.", "c": ["planet Earth", "moon and stars", "sky and clouds", "solar system"], "a": 3, "w": "The Sun and the planets around it are the solar system.", "e": ["Earth is only one planet, not the Sun with all its planets.", "The Moon and the stars are not the Sun with the planets around it.", "Sky and clouds are around us, not a group of planets.", ""]}, {"q": "What does surface mean?", "c": ["the top of something", "the deepest part inside", "the colour of a thing", "the weight of a thing"], "a": 0, "w": "The surface is the top or outside of something.", "e": ["", "The deepest part inside is the opposite of the surface.", "Colour tells you how something looks, not where its top is.", "Weight tells you how heavy something is, not where its outside is."]}, {"q": "What does temperature tell you?", "c": ["how fast the wind blows", "how hot or cold it is", "how much rain will fall", "how high the Sun is now"], "a": 1, "w": "Temperature tells you how hot or cold something is.", "e": ["Wind speed tells you about wind, not how hot or cold it is.", "", "Rain tells you about wet weather, not heat or cold.", "The Sun's height in the sky is not temperature."]}, {"q": "The cat sat in the sun. It liked the ___.", "c": ["surface", "globe", "warmth", "amount"], "a": 2, "w": "Warmth is heat you can feel.", "e": ["The surface is the top of something, not the heat from the sun.", "A globe is a model of Earth, not heat.", "", "Amount is how much of something there is, not heat."]}, {"q": "Your team is losing. You cheer and say, 'You can do it!' That is ___.", "c": ["a globe", "the surface", "astronomy", "support"], "a": 3, "w": "Support means help. Cheering is a way to help.", "e": ["A globe is a model of Earth, and cheering is not a globe.", "The surface is the top of something, not help.", "Astronomy is the study of stars and planets, not help.", ""]}, {"q": "What did Galileo see on the Moon?", "c": ["rocks on it", "clouds on it", "plants on it", "water on it"], "a": 0, "w": "Galileo saw the Moon's rocky surface.", "e": ["", "Galileo had no telescope strong enough to see clouds on the Moon.", "The Moon has no plants, and Galileo did not see any.", "Galileo saw rocky ground, not water on the Moon."]}, {"q": "What do satellites do?", "c": ["make the Sun hotter", "take photos of Earth", "build big new telescopes", "send people to Mars"], "a": 1, "w": "Satellites take photos and collect information about space.", "e": ["Satellites cannot change the Sun's heat.", "", "Satellites do not build telescopes, though some carry one.", "Sending people to Mars is not what satellites do."]}, {"q": "Who was the first person to travel into space?", "c": ["Galileo", "Alan Shepard", "Yuri Gagarin", "Albert Einstein"], "a": 2, "w": "Yuri Gagarin went into space in 1961. Alan Shepard followed 23 days later.", "e": ["Galileo studied the sky with a telescope but never travelled into space.", "Alan Shepard flew 23 days after the first man, not before him.", "", "Einstein was a scientist who never travelled into space."]}, {"q": "Where is the Hubble telescope?", "c": ["on a high mountain top", "inside a big museum", "next to the Moon", "in space above Earth"], "a": 3, "w": "Hubble goes around Earth, above the clouds.", "e": ["A telescope on a mountain is on Earth, and Hubble is above the clouds.", "A museum telescope stays on the ground.", "Hubble goes around Earth, not around the Moon.", ""]}, {"q": "Rocky means ___.", "c": ["full of rocks", "made of cold ice", "very small", "hard to see"], "a": 0, "w": "The -y ending means full of. Rocky means full of rocks.", "e": ["", "The -y ending means full of, so rocky is not about ice.", "Smallness is a size, not what -y adds to a noun.", "Being hard to see is not what the -y ending means."]}, {"q": "Look closely means ___.", "c": ["look very quickly", "look carefully", "look away", "look down"], "a": 1, "w": "The -ly ending tells how. Closely means carefully.", "e": ["Quickly is about speed, not how carefully you look.", "", "Looking away is the opposite of looking closely.", "Looking down is a direction, not care."]}, {"q": "Apples grow on trees. Pears grow on trees. Which sentence is right?", "c": ["Apples and pears grows on trees.", "Apples or pears grow on trees.", "Apples and pears grow on trees.", "Apples, pears, grow on trees."], "a": 2, "w": "Join the two subjects with and, and keep one verb: grow.", "e": ["Two things joined by and need grow, not grows.", "Or gives a choice, and the two sentences are joined, not chosen between.", "", "Two commas cannot join the two subjects."]}, {"q": "We built sandcastles. We built forts. Which sentence is right?", "c": ["We built sandcastles or forts.", "We built and sandcastles and forts.", "We and built sandcastles forts.", "We built sandcastles and forts."], "a": 3, "w": "Keep 'We built' and join the two things with and.", "e": ["Or gives a choice, and the sentences say both were built.", "And belongs between the two things, not after built.", "We and built have been split, so the sentence has no order.", ""]}, {"q": "Which word goes with the pair? washes, cleans, ___", "c": ["scrubs", "screams", "spreads", "threads"], "a": 0, "w": "Scrubs goes with washes and cleans.", "e": ["", "Screams starts with scr- but means shouting, not cleaning.", "Spreads starts with spr- and means opening out, not cleaning.", "Threads means thin lines of cotton, not cleaning."]}, {"q": "Which word goes with the pair? powerful, mighty, ___", "c": ["strength", "strong", "streak", "scratch"], "a": 1, "w": "Strong goes with powerful and mighty. All three start with str-.", "e": ["Strength is a noun, and the pair needs an adjective like powerful and mighty.", "", "Streak starts with str- but means a line or a run, not being powerful.", "Scratch starts with scr- and means to scrape, not to be mighty."]}, {"q": "In 'I had to row my boat back to shore', what does row mean?", "c": ["a straight line of things", "cut through a tree trunk", "move a boat with oars", "a big wild animal"], "a": 2, "w": "Row here means to move a boat with oars.", "e": ["A row of things is a different meaning of row.", "Cutting a trunk is sawing, not rowing.", "", "A big wild animal is not what row means in this sentence."]}, {"q": "In 'The carpenter cut the wood with a saw', what does saw mean?", "c": ["a kind of small boat", "a loud noise", "a farm animal", "a cutting tool"], "a": 3, "w": "A saw is a tool for cutting. 'I saw it' means I noticed it.", "e": ["A small boat is a different meaning of saw in some places, and here he cut wood.", "A loud noise is not a tool for cutting wood.", "A farm animal is not what cut the wood.", ""]}];
+var LET='ABCD', COL=['#f5513e','#1a8fd6','#2fb36a','#f2a900'];
+var order=[], idx=0, picked=-1, revealed=false, score=0, missed=[], sound=true, screen='start';
+function $(s){return document.querySelector(s)}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+var ac=null;
+function tone(f,d,t,type,v){if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();var o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.value=v||.15;o.connect(g);g.connect(ac.destination);var s=ac.currentTime+(t||0);o.start(s);g.gain.setValueAtTime(v||.15,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.stop(s+d+.02)}catch(e){}}
+function sOk(){tone(523,.15);tone(659,.15,.12);tone(784,.3,.24)}
+function sNo(){tone(196,.35,0,'sawtooth',.12);tone(147,.4,.2,'sawtooth',.12)}
+function sTap(){tone(660,.07,0,'triangle',.12)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function topbar(extra){
+  return '<div class="top"><a class="g3nav" href="/preview/oqab-games/" title="Back to Practice">&larr; Practice</a><a class="g3nav" href="/preview/" title="Oqab hub home">Home</a><img class="oq-avatar g3-av" src="photo-96.webp" width="30" height="30" alt="" decoding="async"><span class="ttl">Earth and Its Neighbors &middot; Grade 3</span>'+(extra||'')+
+  '<button class="snd" data-act="sound" aria-label="Sound on or off">'+(sound?'&#128266; Sound ON':'&#128263; Sound OFF')+'</button></div>';
+}
+function start(){order=shuffle(DATA.map(function(_,i){return i}));idx=0;picked=-1;revealed=false;score=0;missed=[];screen='play';render()}
+function pick(i){
+  if(revealed)return;
+  picked=i;revealed=true;
+  var q=DATA[order[idx]];
+  if(i===q.a){score++;sOk()}else{missed.push(order[idx]);sNo()}
+  render();
+}
+function next(){if(idx<DATA.length-1){idx++;picked=-1;revealed=false;sTap();render()}else{screen='end';render()}}
+
+function render(){
+  var h='';
+  if(screen==='start'){
+    h=topbar()+
+      '<div class="hero"><span class="tag">GRADE 3 &middot; PRIVATE LESSON 01</span><h1>Earth and Its Neighbors</h1>'+
+      '<p>How did people learn about places they could not visit?</p></div>'+
+      '<div class="card"><div class="meta"><span class="pill">20 questions</span><span>4 answers each</span></div>'+
+      '<div class="how"><b>How to play:</b> read the question, then tap the answer you think is right. '+
+      'You see at once if you are right, and you get one point for each correct answer.</div>'+
+      '<button class="btn green" data-act="start">&#9654; Start</button></div>';
+  } else if(screen==='play'){
+    var q=DATA[order[idx]], n=DATA.length;
+    h=topbar()+'<div class="card"><div class="meta"><span class="pill">Question '+(idx+1)+' / '+n+'</span>'+
+      '<span class="score">&#11088; '+score+'</span></div>'+
+      '<div class="bar"><i style="width:'+Math.round((idx)/n*100)+'%"></i></div>'+
+      '<div class="qtext">'+esc(q.q)+'</div><div class="opts">';
+    for(var i=0;i<4;i++){
+      var st='';
+      if(revealed){st=(i===q.a)?'ok':(i===picked?'no':'dim')}
+      h+='<button class="opt '+st+'" data-i="'+i+'" '+(revealed?'disabled':'')+'><i style="background:'+COL[i]+'">'+LET[i]+'</i><span>'+esc(q.c[i])+'</span></button>';
+    }
+    h+='</div>';
+    if(revealed){
+      var good=(picked===q.a);
+      var missWhy=(q.e&&q.e[picked])||'';
+      h+='<div class="fb '+(good?'ok':'no')+'"><b>'+(good?'&#9989; Yes! +1 point':'&#10060; Not quite')+'</b>'+
+         (good
+           ? '<span>'+esc(q.w)+'</span>'
+           : '<span>You picked <b>'+esc(LET[picked])+': '+esc(q.c[picked])+'</b>. '+esc(missWhy)+'</span><span>Correct answer <b>'+esc(LET[q.a])+': '+esc(q.c[q.a])+'</b>. '+esc(q.w)+'</span>')+
+         '</div>'+
+         '<button class="next" data-act="next">'+(idx<n-1?'Next question &#9654;':'See my score &#9654;')+'</button>';
+    }
+    h+='</div>';
+  } else {
+    var pct=Math.round(score/DATA.length*100);
+    var stars=Math.max(1,Math.round(score/DATA.length*5));
+    var msg = score>=18?'Excellent! You know this lesson very well.'
+            : score>=14?'Great work! You learned a lot.'
+            : score>=10?'Good try. Read the lesson again and play once more.'
+            : 'Keep going. Read the lesson again and try again.';
+    h=topbar()+'<div class="card"><div class="bigscore">'+score+' / '+DATA.length+
+      '<small>correct answers &middot; '+pct+'%</small></div>'+
+      '<div class="stars">'+new Array(stars+1).join('&#11088;')+'</div>'+
+      '<div class="qtext" style="margin:.4rem 0 1rem">'+msg+'</div>';
+    if(missed.length){
+      h+='<div class="review"><h3>Look again at these '+missed.length+':</h3><ul>';
+      for(var k=0;k<missed.length;k++){var m=DATA[missed[k]];
+        var others='';
+        if(m.e){for(var j=0;j<m.c.length;j++){if(j!==m.a&&m.e[j])others+='<li><b>'+esc(m.c[j])+'</b> '+esc(m.e[j])+'</li>'}}
+        h+='<li>'+esc(m.q)+'<br><b>'+esc(m.c[m.a])+'</b><span class="why">'+esc(m.w||'')+'</span>'+(others?'<details class="others"><summary>Why the other answers are wrong</summary><ul>'+others+'</ul></details>':'')+'</li>'}
+      h+='</ul></div>';
+    }
+    h+='<button class="btn blue" style="margin-top:1rem" data-act="start">Play again &#8635;</button></div>';
+  }
+  $('#app').innerHTML=h;
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act],[data-i]');
+  if(!b)return;
+  if(b.hasAttribute('data-i')&&screen==='play'){pick(parseInt(b.getAttribute('data-i'),10));return}
+  var a=b.getAttribute('data-act');
+  if(a==='start')start();
+  else if(a==='next')next();
+  else if(a==='sound'){sound=!sound;if(sound)sTap();render()}
+});
+document.addEventListener('keydown',function(e){
+  if(screen==='play'){
+    if(e.key>='1'&&e.key<='4'){pick(parseInt(e.key,10)-1)}
+    else if((e.key==='Enter'||e.key===' ')&&revealed){e.preventDefault();next()}
+  } else if(e.key==='Enter'){start()}
+});
+render();
+</script>
+</body>
+</html>

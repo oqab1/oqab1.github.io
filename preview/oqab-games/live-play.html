@@ -102,8 +102,8 @@ button:disabled{opacity:.5}
 
   var app=document.getElementById('app');
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-  function setPath(o,p,v){var k=p.split('/preview/').filter(Boolean),t=o;for(var i=0;i<k.length-1;i++){t[k[i]]=t[k[i]]||{};t=t[k[i]]}t[k[k.length-1]]=v}
-  function getPath(o,p){var k=p.split('/preview/').filter(Boolean),t=o;for(var i=0;i<k.length;i++){if(!t)return null;t=t[k[i]]}return t}
+  function setPath(o,p,v){var k=p.split('/').filter(Boolean),t=o;for(var i=0;i<k.length-1;i++){t[k[i]]=t[k[i]]||{};t=t[k[i]]}t[k[k.length-1]]=v}
+  function getPath(o,p){var k=p.split('/').filter(Boolean),t=o;for(var i=0;i<k.length;i++){if(!t)return null;t=t[k[i]]}return t}
 
   /* One way to read a stored answer, used by every screen on this page.
      An answer may name its option by position (c, older quizzes) or by option

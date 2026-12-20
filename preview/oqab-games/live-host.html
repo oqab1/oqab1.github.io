@@ -112,8 +112,8 @@ td.num,th.num{text-align:right}
   var state={quiz:null,code:null,relay:null,room:{},answersKey:[],qIndex:-1,questionId:null,tick:null,phase:'pick',busy:false,runId:null,rev:0,resuming:false,clockOffset:0,limit:LIMIT_DEFAULT,points:P_DEFAULT,bonus:false,settingsNote:''};
 
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-  function setPath(o,p,v){var k=p.split('/preview/').filter(Boolean),t=o;for(var i=0;i<k.length-1;i++){t[k[i]]=t[k[i]]||{};t=t[k[i]]}t[k[k.length-1]]=v}
-  function getPath(o,p){var k=p.split('/preview/').filter(Boolean),t=o;for(var i=0;i<k.length;i++){if(!t)return null;t=t[k[i]]}return t}
+  function setPath(o,p,v){var k=p.split('/').filter(Boolean),t=o;for(var i=0;i<k.length-1;i++){t[k[i]]=t[k[i]]||{};t=t[k[i]]}t[k[k.length-1]]=v}
+  function getPath(o,p){var k=p.split('/').filter(Boolean),t=o;for(var i=0;i<k.length;i++){if(!t)return null;t=t[k[i]]}return t}
   function code6(){var s='';for(var i=0;i<6;i++)s+=ALPHA[Math.floor(Math.random()*ALPHA.length)];return s}
 
   /* ---- relay (same contract as the player page) ---- */
@@ -217,6 +217,33 @@ td.num,th.num{text-align:right}
     state.quiz=quiz;state.answersKey=quiz.qs.map(function(q){return q.a});
     app.innerHTML='<div class="panel"><h1>'+esc(quiz.title)+'</h1><p class="small">Opening a room ...</p></div>';
     oqAuth.ready.then(function(){
+      return hostAllowed().then(function(ok){
+        if(!ok){refuseHost();return null}
+        return startRoom(quiz);
+      });
+    }).catch(function(e){
+      app.innerHTML='<div class="panel"><h1>Host a live quiz</h1><p class="err">This laptop could not sign in to the quiz service, so a room cannot be opened. '+esc(String((e&&e.message)||e))+'</p></div>';
+    });
+  }
+  /* A host is an account whose uid has a flag at /hosts/<uid>, written only from
+     the console. Until those rules are deployed the path is not readable and the
+     check stays out of the way, so nothing changes on the site today. */
+  function hostAllowed(){
+    return oqAuth.ready.then(function(){
+      var uid=oqAuth.uid(), t=oqAuth.token();
+      if(!uid) return false;
+      var url=String(window.OQ_LIVE_DB).replace(/\/+$/,'')+'/hosts/'+encodeURIComponent(uid)+'.json'+(t?'?auth='+encodeURIComponent(t):'');
+      return fetch(url).then(function(r){
+        if(r.status===401||r.status===403) return true;   /* rules not live yet */
+        if(!r.ok) return true;
+        return r.json().then(function(v){return !!v});
+      }).catch(function(){return true});
+    });
+  }
+  function refuseHost(){
+    app.innerHTML='<div class="panel"><h1>Host a live quiz</h1><p class="err">Only an approved host can open a room. Ask Mr. Ahmed Oqab to add this account as a host.</p></div>';
+  }
+  function startRoom(quiz){
       var code=code6();
       state.code=code;
       try{localStorage.setItem('oqlive.host',code)}catch(e){}
@@ -226,9 +253,6 @@ td.num,th.num{text-align:right}
       state.relay=makeRelay(code,onRoom);
       save('meta',meta,function(){app.innerHTML='<div class="panel"><h1>Host a live quiz</h1><p class="err">The room could not be created on the server, so it would not have been real. Nothing was started.</p></div>';return false});
       screenLobby();
-    }).catch(function(e){
-      app.innerHTML='<div class="panel"><h1>Host a live quiz</h1><p class="err">This laptop could not sign in to the quiz service, so a room cannot be opened. '+esc(String((e&&e.message)||e))+'</p></div>';
-    });
   }
   /* Every room write goes through here: the page only moves on when the
      server has actually taken the write. */
