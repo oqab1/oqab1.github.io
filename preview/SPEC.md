@@ -168,6 +168,13 @@ A tile can be a body-weight challenge instead of a question (push-ups, squats, j
 - Done = **+15** and the team keeps its turn.
 - Skip = no points, no penalty.
 
+## Gift card (team games)
+- Fires after a **correct** answer, 25% of the time, never twice in a row for the same team.
+- The team takes **15 points from one other team**, chosen on a card in the middle of the screen.
+- Only teams that still have points are offered as targets. A team on zero is not an option.
+- If every other team is on zero the card does not appear at all: no empty card, no fallback to taking nothing.
+- Scores never go negative. This replaces the older rule that a team could be taken below zero (ruled by Ahmed, 2026-12-20).
+
 ## Look
 - Dark blue theme (#0b2545 / #123566), dark mode, large type for classroom projection.
 - Power-up (gift) card is large: wide card, big icon, big title, big team buttons with points shown.

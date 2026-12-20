@@ -259,7 +259,10 @@ body{background:var(--oq-cream);color:var(--oq-ink)}
 @media(max-width:600px){.csbanner{padding:.9rem}.card .body{padding:.5rem 1rem 1rem}}
 
 .hvisits[hidden]{display:none!important}
-.hvisits{margin:.45rem 0 0!important;font-size:.82rem!important;color:#b9cbe4!important;letter-spacing:.02em}
+.hvisits{margin:.45rem 0 0!important;display:flex;align-items:center;justify-content:center;gap:.35rem;font-size:.82rem!important;line-height:1;letter-spacing:.02em;color:rgba(250,247,239,.78)!important;background:none!important;border:0!important;padding:0!important;box-shadow:none!important}
+.hvisits svg{opacity:.8;flex:none}
+.hvisits b{color:#D9A441!important;font-weight:600;font-variant-numeric:tabular-nums}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 </style>
 </head>
 <body>
@@ -267,7 +270,7 @@ body{background:var(--oq-cream);color:var(--oq-ink)}
   <img class='photo' src='photo-192.webp' srcset='photo-96.webp 96w, photo-192.webp 192w' sizes='96px' width='96' height='96' alt='Mr. Ahmed Oqab' decoding='async' alt='Mr. Ahmed Oqab'>
   <h1>Mr. Ahmed Oqab</h1>
   <p>English Language Arts</p>
-  <p class='hvisits' hidden><span id='vcount'></span> visits</p></header>
+  <p class='hvisits' hidden><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-6.4 10-6.4S22 12 22 12s-3.6 6.4-10 6.4S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg><b id='vcount'></b><span class='sr-only'>visits</span></p></header>
 <main class='wrap'>
   <a class='card games' href='/preview/oqab-games/'>
     <div class='top'><span class="cico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>Quiz Sets</div>
@@ -493,7 +496,7 @@ body{background:var(--oq-cream);color:var(--oq-ink)}
     <div class='body'>
       <h2>About</h2>
       <p>Mr. Ahmed Oqab teaches English Language Arts in Riyadh and builds his own classroom materials, including these practice sets, the vocabulary course and the MAP practice, so students practise exactly what they meet in class.</p>
-      <p class='sitedate'>Site version v1.13 &middot; 20 December 2026</p>
+      <p class='sitedate'>Site version v1.14 &middot; 20 December 2026</p>
       <div class='links'>
         <a class='li' href='https://www.linkedin.com/in/oqab' target='_blank' rel='noopener'>LinkedIn &rarr;</a>
       </div>
@@ -507,7 +510,7 @@ body{background:var(--oq-cream);color:var(--oq-ink)}
 (function(){
   var HUB='https://abacus.jasoncameron.dev';
   function get(path){return fetch(HUB+path,{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){return (d&&typeof d.value==='number')?d.value:0}).catch(function(){return 0})}
-  function show(n){if(!n)return;var c=document.getElementById('vcount');if(!c)return;c.textContent=n.toLocaleString('en-US');var v=document.getElementById('visits');if(v)v.hidden=false;/* the Home visits line stays hidden by his own decision; the count still runs */}
+  function show(n){if(!n)return;var c=document.getElementById('vcount');if(!c)return;c.textContent=n.toLocaleString('en-US');var v=document.getElementById('visits');if(v)v.hidden=false;var line=document.querySelector('.hvisits');if(line)line.hidden=false;/* the Home visits line stays hidden by his own decision; the count still runs */}
   var mine=fetch(HUB+'/hit/oqab-hub/visits',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){return (d&&typeof d.value==='number')?d.value:0}).catch(function(){return 0});
   Promise.all([mine,get('/get/oqab-games/dashboard'),get('/get/ahmedokap2-vocab/visits'),get('/get/oqab-map/visits'),get('/get/oqab-skill-practice/visits')]).then(function(v){show(v[0]+v[1]+v[2]+v[3]+v[4])});
 })();
