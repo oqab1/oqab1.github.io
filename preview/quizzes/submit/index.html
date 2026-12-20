@@ -141,7 +141,7 @@ footer{max-width:760px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);f
       text: document.getElementById('text').value, questions: res.questions
     }).then(function () {
       st.className = 'state ok';
-      st.innerHTML = '<div><strong>Sent.</strong><div class="hint">Mr. Ahmed Oqab reads it first. When he approves it, it appears on the Student Quizzes page with your first name and class.</div></div>';
+      st.innerHTML = '<div><strong>Sent.</strong><div class="hint">Mr. Ahmed Oqab reads it first. When he approves it, it appears on the Community Quizzes page with your first name and class.</div></div>';
       f.reset(); subj.value = 'English'; gr.value = '7';
     }).catch(function (err) {
       st.className = 'state bad';
