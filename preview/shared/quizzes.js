@@ -299,6 +299,89 @@
 
   function fail(code, msg) { var e = new Error(msg); e.code = code; return e; }
 
+
+  /* ---------- quizzes made on this device, moved into the account ----------
+     A student can make a quiz without signing in; it lives in this browser's
+     library. The moment they sign in it should be in their account, openable
+     from another device - without ever landing in somebody else's account.
+
+     The rules this follows, because each one fails differently:
+       * one quiz at a time, and a quiz is either adopted whole or not at all:
+         the stamp on the draft is written only after the account has taken it;
+       * a draft is adopted once. The draft carries adoptedBy (the uid that took
+         it) and adoptedId (the account quiz), so a second sign-in is a no-op;
+       * a draft that already carries a different uid is never adopted by anyone
+         else - these are shared school laptops;
+       * a quiz the account already has - same id, or same content - is not
+         copied again, it is just stamped;
+       * the whole library is copied to oqg.games.backup.v1 once, before the
+         first adoption on this browser. */
+  var DEVICE_KEY = 'oqg.games.v1', DEVICE_BACKUP = 'oqg.games.backup.v1';
+
+  function deviceLibrary() {
+    try { var a = JSON.parse(localStorage.getItem(DEVICE_KEY) || '[]'); return Array.isArray(a) ? a : []; }
+    catch (e) { return []; }
+  }
+  function saveDeviceLibrary(a) { try { localStorage.setItem(DEVICE_KEY, JSON.stringify(a)); } catch (e) {} }
+  function contentKey(g) {
+    var s = String((g && g.title) || '') + '\u0001' + (g && g.qs ? g.qs.map(function (q) {
+      return String(q.q || q.prompt || '') + '|' + (q.c || q.opts || []).join('|') + '|' + (q.a != null ? q.a : q.ans);
+    }).join('\u0002') : '');
+    var h = 5381;
+    for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+    return 'c' + h.toString(36);
+  }
+
+  function adoptDevice() {
+    return whoami().then(function (me) {
+      if (!me) return { adopted: 0, skipped: 0, reason: 'signed out' };
+      var lib = deviceLibrary();
+      if (!lib.length) return { adopted: 0, skipped: 0, reason: 'no quizzes on this device' };
+      try { if (!localStorage.getItem(DEVICE_BACKUP)) localStorage.setItem(DEVICE_BACKUP, JSON.stringify(lib)); } catch (e) {}
+      return load().then(function () { return refresh(); }).then(function () {
+        var known = {};
+        (cache.mine || []).forEach(function (q) {
+          if (!q) return;
+          if (q.id) known['id:' + q.id] = 1;
+          known[contentKey(q)] = 1;
+        });
+        var out = { adopted: 0, skipped: 0, failed: 0, stopped: '' };
+        function step(i) {
+          if (i >= lib.length) return out;
+          var g = lib[i];
+          if (!g || !Array.isArray(g.qs) || !g.qs.length) return step(i + 1);
+          /* Only quizzes a person made here. The engine's own built-in sets are
+             in the same library and are not the student's work. */
+          if (g.madeHere !== true) { out.skipped++; return step(i + 1); }
+          if (g.adoptedBy && g.adoptedBy !== me.uid) { out.skipped++; return step(i + 1); }
+          if (g.adoptedBy === me.uid) { out.skipped++; return step(i + 1); }
+          if ((g.id && known['id:' + g.id]) || known[contentKey(g)]) {
+            g.adoptedBy = me.uid; saveDeviceLibrary(lib); out.skipped++; return step(i + 1);
+          }
+          return OQZ.publish({
+            title: g.title || 'My quiz', subject: g.subject || '', grade: g.grade || '', level: g.level || '',
+            count: g.qs.length,
+            questions: g.qs.map(function (q) {
+              return { q: q.q || q.prompt || '', opts: q.c || q.opts || [],
+                       ans: (q.a != null ? q.a : (q.ans != null ? q.ans : 0)), why: q.w || q.why || '' };
+            })
+          }, 'private').then(function (acctId) {
+            g.adoptedBy = me.uid; g.adoptedId = acctId; saveDeviceLibrary(lib);
+            if (acctId) known['id:' + acctId] = 1;
+            known[contentKey(g)] = 1;
+            out.adopted++; return step(i + 1);
+          }, function (e) {
+            /* all or nothing per quiz: nothing was stamped, and the rest are left
+               alone so the next attempt starts from the same place */
+            out.failed++; out.stopped = (e && (e.code || e.message)) || 'the account refused it';
+            return out;
+          });
+        }
+        return step(0);
+      });
+    });
+  }
+
   /* ---------- public API ---------- */
   var OQZ = {
     SUBJECTS: SUBJECTS,
@@ -324,6 +407,7 @@
         cache.mine.filter(function (q) { return q.id === id; })[0] || null;
     },
     mine: function () { return cache.mine.slice(); },
+    adoptDevice: adoptDevice,
     refresh: refresh,
     /* the loaded modular handle, for a page that needs the same session */
     api: function () { return load(); },

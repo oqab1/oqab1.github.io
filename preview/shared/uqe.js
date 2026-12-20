@@ -328,7 +328,7 @@
       if (!prompt) problems.push('Question ' + n + ': no question text.');
       if (opts.length !== 4) problems.push('Question ' + n + ': needs four choices, found ' + opts.length + '.');
       if (!(idx >= 0 && idx < opts.length)) problems.push('Question ' + n + ': no single right answer marked.');
-      if (!why) problems.push('Question ' + n + ': no explanation yet.');
+      /* no explanation is fine: it is optional in the maker and in Live */
       var seen = {}, dup = false;
       opts.forEach(function (o) { var k = o.trim().toLowerCase(); if (seen[k]) dup = true; seen[k] = 1; });
       if (dup) problems.push('Question ' + n + ': two choices are the same.');
