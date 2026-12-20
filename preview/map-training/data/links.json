@@ -1,0 +1,852 @@
+{
+ "1": {
+  "skillPractice": [
+   {
+    "id": "ctx-clues-definition-example",
+    "name": "Determine word meaning from context clues",
+    "unit": "R1"
+   },
+   {
+    "id": "ctx-clues-contrast-inference",
+    "name": "Determine word meaning from contrast and inference clues",
+    "unit": "R1"
+   },
+   {
+    "id": "figurative-idioms-context",
+    "name": "Figurative meanings of words and phrases",
+    "unit": "R1"
+   }
+  ],
+  "comingSoon": [
+   {
+    "id": "shades-of-meaning-choose-the-precise-word",
+    "name": "Shades of meaning: choose the precise word",
+    "unit": "R1"
+   },
+   {
+    "id": "synonyms-and-antonyms-in-context",
+    "name": "Synonyms and antonyms in context",
+    "unit": "R1"
+   },
+   {
+    "id": "academic-vocabulary-in-informational-text",
+    "name": "Academic vocabulary in informational text",
+    "unit": "R1"
+   }
+  ],
+  "grammar": [],
+  "vocabulary": {
+   "url": "/preview/english-vocabulary/",
+   "units": 15,
+   "words_per_unit": 20,
+   "note": "The Vocabulary section opens on its home; pick the unit named in the step. There is no per-unit URL."
+  }
+ },
+ "2": {
+  "skillPractice": [
+   {
+    "id": "prefixes-un-re-pre-dis-mis",
+    "name": "Prefixes: un-, re-, pre-, dis-, mis-",
+    "unit": "R2"
+   },
+   {
+    "id": "suffixes-ful-less-ness-ment-ly",
+    "name": "Suffixes: -ful, -less, -ness, -ment, -ly",
+    "unit": "R2"
+   },
+   {
+    "id": "greek-latin-roots-1",
+    "name": "Greek and Latin roots I",
+    "unit": "R2"
+   }
+  ],
+  "comingSoon": [
+   {
+    "id": "greek-and-latin-roots-ii",
+    "name": "Greek and Latin roots II",
+    "unit": "R2"
+   },
+   {
+    "id": "combine-word-parts-to-build-words",
+    "name": "Combine word parts to build words",
+    "unit": "R2"
+   },
+   {
+    "id": "word-families-and-related-words",
+    "name": "Word families and related words",
+    "unit": "R2"
+   }
+  ],
+  "grammar": [],
+  "vocabulary": {
+   "url": "/preview/english-vocabulary/",
+   "units": 15,
+   "words_per_unit": 20,
+   "note": "The Vocabulary section opens on its home; pick the unit named in the step. There is no per-unit URL."
+  }
+ },
+ "3": {
+  "skillPractice": [
+   {
+    "id": "theme-short-story",
+    "name": "Determine the theme of a short story",
+    "unit": "R3"
+   },
+   {
+    "id": "character-traits-motivations",
+    "name": "Character traits and motivations",
+    "unit": "R3"
+   }
+  ],
+  "comingSoon": [
+   {
+    "id": "plot-conflict-climax-resolution",
+    "name": "Plot: conflict, climax, resolution",
+    "unit": "R3"
+   },
+   {
+    "id": "point-of-view-and-narrator",
+    "name": "Point of view and narrator",
+    "unit": "R3"
+   }
+  ],
+  "grammar": [],
+  "vocabulary": {
+   "url": "/preview/english-vocabulary/",
+   "review": true
+  }
+ },
+ "4": {
+  "skillPractice": [
+   {
+    "id": "figurative-language-simile-metaphor-personification",
+    "name": "Figurative language: simile, metaphor, personification",
+    "unit": "R3"
+   }
+  ],
+  "comingSoon": [
+   {
+    "id": "author-s-craft-word-choice-and-tone",
+    "name": "Author's craft: word choice and tone",
+    "unit": "R3"
+   }
+  ],
+  "grammar": [],
+  "vocabulary": {
+   "url": "/preview/english-vocabulary/",
+   "review": true
+  }
+ },
+ "5": {
+  "skillPractice": [
+   {
+    "id": "central-idea-details",
+    "name": "Central idea and supporting details",
+    "unit": "R4"
+   },
+   {
+    "id": "summarize-informational-text",
+    "name": "Summarize informational text",
+    "unit": "R4"
+   }
+  ],
+  "comingSoon": [],
+  "grammar": [],
+  "vocabulary": null
+ },
+ "6": {
+  "skillPractice": [
+   {
+    "id": "inferences-evidence",
+    "name": "Draw inferences and cite evidence",
+    "unit": "R4"
+   }
+  ],
+  "comingSoon": [
+   {
+    "id": "author-s-purpose-and-point-of-view",
+    "name": "Author's purpose and point of view",
+    "unit": "R4"
+   },
+   {
+    "id": "text-structure-cause-compare-problem",
+    "name": "Text structure: cause, compare, problem",
+    "unit": "R4"
+   },
+   {
+    "id": "compare-two-texts-on-the-same-topic",
+    "name": "Compare two texts on the same topic",
+    "unit": "R4"
+   }
+  ],
+  "grammar": [],
+  "vocabulary": null
+ },
+ "7": {
+  "skillPractice": [
+   {
+    "id": "parts-of-speech",
+    "name": "Parts of speech in sentences",
+    "unit": "L1"
+   },
+   {
+    "id": "subject-verb-agreement",
+    "name": "Subject-verb agreement",
+    "unit": "L1"
+   },
+   {
+    "id": "verb-tense",
+    "name": "Verb tense: present, past, future, perfect",
+    "unit": "L1"
+   }
+  ],
+  "comingSoon": [
+   {
+    "id": "pronouns-and-antecedents",
+    "name": "Pronouns and antecedents",
+    "unit": "L1"
+   },
+   {
+    "id": "adjectives-and-adverbs",
+    "name": "Adjectives and adverbs",
+    "unit": "L1"
+   },
+   {
+    "id": "articles-and-proper-adjectives",
+    "name": "Articles and proper adjectives",
+    "unit": "L1"
+   }
+  ],
+  "grammar": [
+   {
+    "id": "grammar-lesson-07",
+    "name": "Nouns: Proper and Common",
+    "n": 7,
+    "unit": "G2",
+    "unit_n": 2,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-08",
+    "name": "Nouns: Concrete, Abstract, and Collective",
+    "n": 8,
+    "unit": "G2",
+    "unit_n": 2,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-09",
+    "name": "Nouns: Compound and Possessive",
+    "n": 9,
+    "unit": "G2",
+    "unit_n": 2,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-10",
+    "name": "Nouns: Distinguishing Plurals, Possessives, and Contractions",
+    "n": 10,
+    "unit": "G2",
+    "unit_n": 2,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-11",
+    "name": "Appositives",
+    "n": 11,
+    "unit": "G2",
+    "unit_n": 2,
+    "review": false
+   },
+   {
+    "id": "grammar-unit2-review",
+    "name": "Unit 2 Review",
+    "n": null,
+    "unit": "G2",
+    "unit_n": 2,
+    "review": true
+   },
+   {
+    "id": "grammar-lesson-12",
+    "name": "Action Verbs",
+    "n": 12,
+    "unit": "G3",
+    "unit_n": 3,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-13",
+    "name": "Verbs: Transitive and Intransitive",
+    "n": 13,
+    "unit": "G3",
+    "unit_n": 3,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-14",
+    "name": "Verbs with Indirect Objects",
+    "n": 14,
+    "unit": "G3",
+    "unit_n": 3,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-15",
+    "name": "Linking Verbs and Predicate Words",
+    "n": 15,
+    "unit": "G3",
+    "unit_n": 3,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-16",
+    "name": "Verb Tenses: Present, Past, and Future",
+    "n": 16,
+    "unit": "G3",
+    "unit_n": 3,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-17",
+    "name": "Main Verbs and Helping Verbs",
+    "n": 17,
+    "unit": "G3",
+    "unit_n": 3,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-18",
+    "name": "Progressive Forms: Present and Past",
+    "n": 18,
+    "unit": "G3",
+    "unit_n": 3,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-19",
+    "name": "Perfect Tenses: Present and Past",
+    "n": 19,
+    "unit": "G3",
+    "unit_n": 3,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-20",
+    "name": "Irregular Verbs I",
+    "n": 20,
+    "unit": "G3",
+    "unit_n": 3,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-21",
+    "name": "Irregular Verbs II",
+    "n": 21,
+    "unit": "G3",
+    "unit_n": 3,
+    "review": false
+   },
+   {
+    "id": "grammar-unit3-review",
+    "name": "Unit 3 Review",
+    "n": null,
+    "unit": "G3",
+    "unit_n": 3,
+    "review": true
+   },
+   {
+    "id": "grammar-lesson-22",
+    "name": "Pronouns: Personal",
+    "n": 22,
+    "unit": "G4",
+    "unit_n": 4,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-23",
+    "name": "Pronouns and Antecedents",
+    "n": 23,
+    "unit": "G4",
+    "unit_n": 4,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-24",
+    "name": "Using Pronouns Correctly",
+    "n": 24,
+    "unit": "G4",
+    "unit_n": 4,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-25",
+    "name": "Pronouns: Possessive and Indefinite",
+    "n": 25,
+    "unit": "G4",
+    "unit_n": 4,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-26",
+    "name": "Pronouns: Reflexive and Intensive",
+    "n": 26,
+    "unit": "G4",
+    "unit_n": 4,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-27",
+    "name": "Pronouns: Interrogative",
+    "n": 27,
+    "unit": "G4",
+    "unit_n": 4,
+    "review": false
+   },
+   {
+    "id": "grammar-unit4-review",
+    "name": "Unit 4 Review",
+    "n": null,
+    "unit": "G4",
+    "unit_n": 4,
+    "review": true
+   },
+   {
+    "id": "grammar-lesson-28",
+    "name": "Adjectives",
+    "n": 28,
+    "unit": "G5",
+    "unit_n": 5,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-29",
+    "name": "Articles and Proper Adjectives",
+    "n": 29,
+    "unit": "G5",
+    "unit_n": 5,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-30",
+    "name": "Comparative and Superlative Adjectives",
+    "n": 30,
+    "unit": "G5",
+    "unit_n": 5,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-31",
+    "name": "More Comparative and Superlative Adjectives",
+    "n": 31,
+    "unit": "G5",
+    "unit_n": 5,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-32",
+    "name": "Demonstratives",
+    "n": 32,
+    "unit": "G5",
+    "unit_n": 5,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-33",
+    "name": "Adverbs",
+    "n": 33,
+    "unit": "G5",
+    "unit_n": 5,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-34",
+    "name": "Intensifiers",
+    "n": 34,
+    "unit": "G5",
+    "unit_n": 5,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-35",
+    "name": "Adverbs: Comparative and Superlative",
+    "n": 35,
+    "unit": "G5",
+    "unit_n": 5,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-36",
+    "name": "Using Adverbs and Adjectives",
+    "n": 36,
+    "unit": "G5",
+    "unit_n": 5,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-37",
+    "name": "Avoiding Double Negatives",
+    "n": 37,
+    "unit": "G5",
+    "unit_n": 5,
+    "review": false
+   },
+   {
+    "id": "grammar-unit5-review",
+    "name": "Unit 5 Review",
+    "n": null,
+    "unit": "G5",
+    "unit_n": 5,
+    "review": true
+   }
+  ],
+  "vocabulary": null
+ },
+ "8": {
+  "skillPractice": [
+   {
+    "id": "complete-sentences-fragments-run-ons",
+    "name": "Complete sentences, fragments, and run-ons",
+    "unit": "L2"
+   },
+   {
+    "id": "phrases-clauses-sentence-types",
+    "name": "Phrases and clauses; simple/compound/complex sentences",
+    "unit": "L2"
+   },
+   {
+    "id": "combining-sentences",
+    "name": "Combining sentences with conjunctions and relative clauses",
+    "unit": "L2"
+   }
+  ],
+  "comingSoon": [
+   {
+    "id": "parallel-structure",
+    "name": "Parallel structure",
+    "unit": "L2"
+   },
+   {
+    "id": "misplaced-and-dangling-modifiers",
+    "name": "Misplaced and dangling modifiers",
+    "unit": "L2"
+   },
+   {
+    "id": "sentence-variety-and-length-control",
+    "name": "Sentence variety and length control",
+    "unit": "L2"
+   }
+  ],
+  "grammar": [
+   {
+    "id": "grammar-lesson-01",
+    "name": "Kinds of Sentences: Declarative and Interrogative",
+    "n": 1,
+    "unit": "G1",
+    "unit_n": 1,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-02",
+    "name": "Kinds of Sentences: Exclamatory and Imperative",
+    "n": 2,
+    "unit": "G1",
+    "unit_n": 1,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-03",
+    "name": "Subjects and Predicates",
+    "n": 3,
+    "unit": "G1",
+    "unit_n": 1,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-04",
+    "name": "Compound Subjects and Predicates",
+    "n": 4,
+    "unit": "G1",
+    "unit_n": 1,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-05",
+    "name": "Sentence Fragments",
+    "n": 5,
+    "unit": "G1",
+    "unit_n": 1,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-06",
+    "name": "Simple and Compound Sentences",
+    "n": 6,
+    "unit": "G1",
+    "unit_n": 1,
+    "review": false
+   },
+   {
+    "id": "grammar-unit1-review",
+    "name": "Unit 1 Review",
+    "n": null,
+    "unit": "G1",
+    "unit_n": 1,
+    "review": true
+   },
+   {
+    "id": "grammar-lesson-42",
+    "name": "Simple and Compound Sentences and Main Clauses",
+    "n": 42,
+    "unit": "G7",
+    "unit_n": 7,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-43",
+    "name": "Complex Sentences and Subordinate Clauses",
+    "n": 43,
+    "unit": "G7",
+    "unit_n": 7,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-44",
+    "name": "Adjective Clauses",
+    "n": 44,
+    "unit": "G7",
+    "unit_n": 7,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-45",
+    "name": "Adverb Clauses",
+    "n": 45,
+    "unit": "G7",
+    "unit_n": 7,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-46",
+    "name": "Noun Clauses",
+    "n": 46,
+    "unit": "G7",
+    "unit_n": 7,
+    "review": false
+   },
+   {
+    "id": "grammar-unit7-review",
+    "name": "Unit 7 Review",
+    "n": null,
+    "unit": "G7",
+    "unit_n": 7,
+    "review": true
+   },
+   {
+    "id": "grammar-lesson-47",
+    "name": "Participles and Participial Phrases",
+    "n": 47,
+    "unit": "G8",
+    "unit_n": 8,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-48",
+    "name": "Gerunds and Gerund Phrases",
+    "n": 48,
+    "unit": "G8",
+    "unit_n": 8,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-49",
+    "name": "Infinitives and Infinitive Phrases",
+    "n": 49,
+    "unit": "G8",
+    "unit_n": 8,
+    "review": false
+   },
+   {
+    "id": "grammar-unit8-review",
+    "name": "Unit 8 Review",
+    "n": null,
+    "unit": "G8",
+    "unit_n": 8,
+    "review": true
+   }
+  ],
+  "vocabulary": null
+ },
+ "9": {
+  "skillPractice": [
+   {
+    "id": "commas-lists-compound-introductory",
+    "name": "Commas: lists, compound sentences, introductory elements",
+    "unit": "L3"
+   },
+   {
+    "id": "apostrophes-possessives-contractions",
+    "name": "Apostrophes: possessives and contractions",
+    "unit": "L3"
+   }
+  ],
+  "comingSoon": [
+   {
+    "id": "capitalization-rules",
+    "name": "Capitalization rules",
+    "unit": "L3"
+   },
+   {
+    "id": "semicolons-colons-and-dashes",
+    "name": "Semicolons, colons, and dashes",
+    "unit": "L3"
+   }
+  ],
+  "grammar": [],
+  "vocabulary": null
+ },
+ "10": {
+  "skillPractice": [
+   {
+    "id": "commonly-confused-words",
+    "name": "Commonly confused words",
+    "unit": "L3"
+   }
+  ],
+  "comingSoon": [
+   {
+    "id": "spelling-patterns-and-suffix-rules",
+    "name": "Spelling patterns and suffix rules",
+    "unit": "L3"
+   }
+  ],
+  "grammar": [],
+  "vocabulary": null
+ },
+ "11": {
+  "skillPractice": [
+   {
+    "id": "revise-clarity-concision",
+    "name": "Revise for clarity and concision",
+    "unit": "L4"
+   },
+   {
+    "id": "stronger-verbs-precise-word-choice",
+    "name": "Stronger verbs and precise word choice",
+    "unit": "L4"
+   }
+  ],
+  "comingSoon": [],
+  "grammar": [
+   {
+    "id": "grammar-lesson-38",
+    "name": "Prepositions and Prepositional Phrases",
+    "n": 38,
+    "unit": "G6",
+    "unit_n": 6,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-39",
+    "name": "Pronouns as Objects of Prepositions",
+    "n": 39,
+    "unit": "G6",
+    "unit_n": 6,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-40",
+    "name": "Prepositional Phrases as Adjectives and Adverbs",
+    "n": 40,
+    "unit": "G6",
+    "unit_n": 6,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-41",
+    "name": "Conjunctions and Interjections",
+    "n": 41,
+    "unit": "G6",
+    "unit_n": 6,
+    "review": false
+   },
+   {
+    "id": "grammar-unit6-review",
+    "name": "Unit 6 Review",
+    "n": null,
+    "unit": "G6",
+    "unit_n": 6,
+    "review": true
+   }
+  ],
+  "vocabulary": null
+ },
+ "12": {
+  "skillPractice": [
+   {
+    "id": "transitions-cohesion",
+    "name": "Transitions and cohesion",
+    "unit": "L4"
+   }
+  ],
+  "comingSoon": [
+   {
+    "id": "topic-and-concluding-sentences",
+    "name": "Topic and concluding sentences",
+    "unit": "L4"
+   },
+   {
+    "id": "relevant-evidence-keep-cut-order",
+    "name": "Relevant evidence: keep, cut, order",
+    "unit": "L4"
+   },
+   {
+    "id": "formal-and-informal-tone",
+    "name": "Formal and informal tone",
+    "unit": "L4"
+   }
+  ],
+  "grammar": [
+   {
+    "id": "grammar-lesson-38",
+    "name": "Prepositions and Prepositional Phrases",
+    "n": 38,
+    "unit": "G6",
+    "unit_n": 6,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-39",
+    "name": "Pronouns as Objects of Prepositions",
+    "n": 39,
+    "unit": "G6",
+    "unit_n": 6,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-40",
+    "name": "Prepositional Phrases as Adjectives and Adverbs",
+    "n": 40,
+    "unit": "G6",
+    "unit_n": 6,
+    "review": false
+   },
+   {
+    "id": "grammar-lesson-41",
+    "name": "Conjunctions and Interjections",
+    "n": 41,
+    "unit": "G6",
+    "unit_n": 6,
+    "review": false
+   },
+   {
+    "id": "grammar-unit6-review",
+    "name": "Unit 6 Review",
+    "n": null,
+    "unit": "G6",
+    "unit_n": 6,
+    "review": true
+   }
+  ],
+  "vocabulary": null
+ }
+}

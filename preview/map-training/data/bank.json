@@ -1,0 +1,452 @@
+{
+ "bank_version": "5.0-all-480-tagged",
+ "placeholder": false,
+ "note": "480 items: Band A 120 + Band D 120 from the owner package (2026-12-12), and the existing Band B 120 + Band C 120 now carrying the owner-supplied Muse classification tags (difficulty 160-235, skill code, micro_skill_link, distractor mistake type). Content unchanged.",
+ "item_format": "spec-8.1",
+ "bands": [
+  "A",
+  "B",
+  "C",
+  "D"
+ ],
+ "batches": [
+  {
+   "file": "data/items/batch-01-language-band-b.json",
+   "items": 40,
+   "cells": [
+    {
+     "subject": "language",
+     "skill": "grammar",
+     "band": "B",
+     "count": 10
+    },
+    {
+     "subject": "language",
+     "skill": "mechanics-punctuation",
+     "band": "B",
+     "count": 10
+    },
+    {
+     "subject": "language",
+     "skill": "mechanics-spelling",
+     "band": "B",
+     "count": 10
+    },
+    {
+     "subject": "language",
+     "skill": "sentences",
+     "band": "B",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "file": "data/items/batch-02-language-band-c.json",
+   "items": 40,
+   "cells": [
+    {
+     "subject": "language",
+     "skill": "grammar",
+     "band": "C",
+     "count": 10
+    },
+    {
+     "subject": "language",
+     "skill": "mechanics-punctuation",
+     "band": "C",
+     "count": 10
+    },
+    {
+     "subject": "language",
+     "skill": "mechanics-spelling",
+     "band": "C",
+     "count": 10
+    },
+    {
+     "subject": "language",
+     "skill": "sentences",
+     "band": "C",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "file": "data/items/batch-03-language-writing.json",
+   "items": 40,
+   "cells": [
+    {
+     "subject": "language",
+     "skill": "writing-organisation",
+     "band": "B",
+     "count": 10
+    },
+    {
+     "subject": "language",
+     "skill": "writing-organisation",
+     "band": "C",
+     "count": 10
+    },
+    {
+     "subject": "language",
+     "skill": "writing-revision",
+     "band": "B",
+     "count": 10
+    },
+    {
+     "subject": "language",
+     "skill": "writing-revision",
+     "band": "C",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "file": "data/items/batch-04-reading-band-b.json",
+   "items": 40,
+   "cells": [
+    {
+     "subject": "reading",
+     "skill": "info-central-idea",
+     "band": "B",
+     "count": 5
+    },
+    {
+     "subject": "reading",
+     "skill": "info-inference",
+     "band": "B",
+     "count": 5
+    },
+    {
+     "subject": "reading",
+     "skill": "literary-craft",
+     "band": "B",
+     "count": 5
+    },
+    {
+     "subject": "reading",
+     "skill": "literary-theme",
+     "band": "B",
+     "count": 5
+    },
+    {
+     "subject": "reading",
+     "skill": "vocab-context",
+     "band": "B",
+     "count": 10
+    },
+    {
+     "subject": "reading",
+     "skill": "word-parts",
+     "band": "B",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "file": "data/items/batch-05-reading-band-c.json",
+   "items": 40,
+   "cells": [
+    {
+     "subject": "reading",
+     "skill": "info-central-idea",
+     "band": "C",
+     "count": 5
+    },
+    {
+     "subject": "reading",
+     "skill": "info-inference",
+     "band": "C",
+     "count": 5
+    },
+    {
+     "subject": "reading",
+     "skill": "literary-craft",
+     "band": "C",
+     "count": 5
+    },
+    {
+     "subject": "reading",
+     "skill": "literary-theme",
+     "band": "C",
+     "count": 5
+    },
+    {
+     "subject": "reading",
+     "skill": "vocab-context",
+     "band": "C",
+     "count": 10
+    },
+    {
+     "subject": "reading",
+     "skill": "word-parts",
+     "band": "C",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "file": "data/items/batch-06-reading-completion.json",
+   "items": 40,
+   "cells": [
+    {
+     "subject": "reading",
+     "skill": "info-central-idea",
+     "band": "B",
+     "count": 5
+    },
+    {
+     "subject": "reading",
+     "skill": "info-central-idea",
+     "band": "C",
+     "count": 5
+    },
+    {
+     "subject": "reading",
+     "skill": "info-inference",
+     "band": "B",
+     "count": 5
+    },
+    {
+     "subject": "reading",
+     "skill": "info-inference",
+     "band": "C",
+     "count": 5
+    },
+    {
+     "subject": "reading",
+     "skill": "literary-craft",
+     "band": "B",
+     "count": 5
+    },
+    {
+     "subject": "reading",
+     "skill": "literary-craft",
+     "band": "C",
+     "count": 5
+    },
+    {
+     "subject": "reading",
+     "skill": "literary-theme",
+     "band": "B",
+     "count": 5
+    },
+    {
+     "subject": "reading",
+     "skill": "literary-theme",
+     "band": "C",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "file": "data/items/batch-a-reading.json",
+   "items": 60,
+   "cells": [
+    {
+     "subject": "reading",
+     "skill": "info-central-idea",
+     "band": "A",
+     "count": 10
+    },
+    {
+     "subject": "reading",
+     "skill": "info-inference",
+     "band": "A",
+     "count": 10
+    },
+    {
+     "subject": "reading",
+     "skill": "literary-craft",
+     "band": "A",
+     "count": 10
+    },
+    {
+     "subject": "reading",
+     "skill": "literary-theme",
+     "band": "A",
+     "count": 10
+    },
+    {
+     "subject": "reading",
+     "skill": "vocab-context",
+     "band": "A",
+     "count": 10
+    },
+    {
+     "subject": "reading",
+     "skill": "word-parts",
+     "band": "A",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "file": "data/items/batch-a-language.json",
+   "items": 60,
+   "cells": [
+    {
+     "subject": "language",
+     "skill": "grammar",
+     "band": "A",
+     "count": 10
+    },
+    {
+     "subject": "language",
+     "skill": "mechanics-punctuation",
+     "band": "A",
+     "count": 10
+    },
+    {
+     "subject": "language",
+     "skill": "mechanics-spelling",
+     "band": "A",
+     "count": 10
+    },
+    {
+     "subject": "language",
+     "skill": "sentences",
+     "band": "A",
+     "count": 10
+    },
+    {
+     "subject": "language",
+     "skill": "writing-organization",
+     "band": "A",
+     "count": 10
+    },
+    {
+     "subject": "language",
+     "skill": "writing-revision",
+     "band": "A",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "file": "data/items/batch-d-reading.json",
+   "items": 60,
+   "cells": [
+    {
+     "subject": "reading",
+     "skill": "info-central-idea",
+     "band": "D",
+     "count": 10
+    },
+    {
+     "subject": "reading",
+     "skill": "info-inference",
+     "band": "D",
+     "count": 10
+    },
+    {
+     "subject": "reading",
+     "skill": "literary-craft",
+     "band": "D",
+     "count": 10
+    },
+    {
+     "subject": "reading",
+     "skill": "literary-theme",
+     "band": "D",
+     "count": 10
+    },
+    {
+     "subject": "reading",
+     "skill": "vocab-context",
+     "band": "D",
+     "count": 10
+    },
+    {
+     "subject": "reading",
+     "skill": "word-parts",
+     "band": "D",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "file": "data/items/batch-d-language.json",
+   "items": 60,
+   "cells": [
+    {
+     "subject": "language",
+     "skill": "grammar",
+     "band": "D",
+     "count": 10
+    },
+    {
+     "subject": "language",
+     "skill": "mechanics-punctuation",
+     "band": "D",
+     "count": 10
+    },
+    {
+     "subject": "language",
+     "skill": "mechanics-spelling",
+     "band": "D",
+     "count": 10
+    },
+    {
+     "subject": "language",
+     "skill": "sentences",
+     "band": "D",
+     "count": 10
+    },
+    {
+     "subject": "language",
+     "skill": "writing-organization",
+     "band": "D",
+     "count": 10
+    },
+    {
+     "subject": "language",
+     "skill": "writing-revision",
+     "band": "D",
+     "count": 10
+    }
+   ]
+  }
+ ],
+ "passages": [
+  "data/passages/map-r-passage-a-info-01.json",
+  "data/passages/map-r-passage-a-info-02.json",
+  "data/passages/map-r-passage-a-info-03.json",
+  "data/passages/map-r-passage-a-info-04.json",
+  "data/passages/map-r-passage-a-lit-01.json",
+  "data/passages/map-r-passage-a-lit-02.json",
+  "data/passages/map-r-passage-a-lit-03.json",
+  "data/passages/map-r-passage-a-lit-04.json",
+  "data/passages/map-r-passage-d-info-001.json",
+  "data/passages/map-r-passage-d-info-002.json",
+  "data/passages/map-r-passage-d-info-003.json",
+  "data/passages/map-r-passage-d-info-004.json",
+  "data/passages/map-r-passage-d-lit-001.json",
+  "data/passages/map-r-passage-d-lit-002.json",
+  "data/passages/map-r-passage-d-lit-003.json",
+  "data/passages/map-r-passage-d-lit-004.json",
+  "data/passages/pass-b-bee-dance.json",
+  "data/passages/pass-b-borrowed-ladder.json",
+  "data/passages/pass-b-first-flight.json",
+  "data/passages/pass-b-goalkeeper.json",
+  "data/passages/pass-b-kite.json",
+  "data/passages/pass-b-leaves.json",
+  "data/passages/pass-b-mangroves.json",
+  "data/passages/pass-b-morning-market.json",
+  "data/passages/pass-b-rain-gardens.json",
+  "data/passages/pass-b-seed-jar.json",
+  "data/passages/pass-b-two-plantings.json",
+  "data/passages/pass-b-water-clock.json",
+  "data/passages/pass-c-bridges.json",
+  "data/passages/pass-c-falconer.json",
+  "data/passages/pass-c-fog-nets.json",
+  "data/passages/pass-c-last-ferry.json",
+  "data/passages/pass-c-lighthouse.json",
+  "data/passages/pass-c-mapmaker.json",
+  "data/passages/pass-c-orchard.json",
+  "data/passages/pass-c-returned-wallet.json",
+  "data/passages/pass-c-sound-walls.json",
+  "data/passages/pass-c-sun-wind.json",
+  "data/passages/pass-c-tides.json",
+  "data/passages/pass-c-volcanoes.json"
+ ]
+}
