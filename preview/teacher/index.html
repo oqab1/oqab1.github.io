@@ -184,12 +184,22 @@ td.code{font-weight:700}
       if (!u || !OQZ.isTeacher()) return;
       OQZ.api().then(function (mod) {
         OQTeacher.attachAccount(mod, { uid: u.uid, email: u.displayName || u.code || '' });
+        accountOpened = true;
         document.querySelectorAll('#gate form, #gate input, #gate button').forEach(function (el) { el.style.display = 'none'; });
+        /* Open it here rather than waiting for a listener that may have already
+           fired with the compat app's empty session. */
+        gate(true);
+        try { loadStudents(); loadAudit(); loadStats(); } catch (e) {}
       }, function () {});
     }, function () {});
   })();
 
+  /* Once the account session has opened the console, the compat console's own
+     "nobody signed in" state must not close it again - that is what kept the
+     admin on the gate even after attachAccount ran. */
+  var accountOpened = false;
   OQTeacher.onChange(function (st) {
+    if (accountOpened || st.account) { gate(true); return; }
     gate(st.isTeacher);
     if (st.isTeacher) { loadStudents(); loadAudit(); loadStats(); }
   });
