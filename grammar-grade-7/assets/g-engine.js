@@ -73,6 +73,9 @@
   G.lessonPack = {
     cache: {},
     load: function (id) {
+      /* No lesson chosen yet: there is no file to ask for, and asking for
+         data/lessons/null.json only produced a 404 in the console. */
+      if (!id || id === 'null' || id === 'undefined') return Promise.resolve(null);
       if (G.lessonPack.cache[id]) return Promise.resolve(G.lessonPack.cache[id]);
       return fetch(G.ROOT + 'data/lessons/' + id + '.json', { cache: 'no-store' })
         .then(function (r) { if (!r.ok) throw new Error('no lesson'); return r.json(); })
