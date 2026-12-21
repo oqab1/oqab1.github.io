@@ -5,7 +5,7 @@
  * place that decision is made, so the pages cannot drift apart.
  *
  * A load is NOT counted when any of these is true:
- *   1. the path contains /            - a preview deploy, not the site
+ *   1. the path contains /preview/            - a preview deploy, not the site
  *   2. navigator.webdriver is true            - an automated browser (ours)
  *   3. ?nocount=1 or localStorage.oqab.nocount === '1' - an explicit marker
  *   4. the host is localhost / 127.0.0.1 / *.local - a local server
@@ -33,7 +33,7 @@
     if (marked == null) {
       try { marked = w.localStorage && w.localStorage.getItem('oqab.nocount') === '1'; } catch (err) { marked = false; }
     }
-    if (String(path).indexOf('/') >= 0) return 'preview';
+    if (String(path).indexOf('/preview/') >= 0) return 'preview';
     if (webdriver) return 'automated';
     if (/(^|[?&])nocount=1(&|$)/.test(String(search)) || marked) return 'flagged';
     var h = String(host || '');

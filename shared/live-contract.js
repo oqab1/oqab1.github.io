@@ -16,7 +16,7 @@
   'use strict';
 
   /* The folder this build is served from, so the links work at the root and in a
-     subfolder such as /. Derived from this script's own address. */
+     subfolder such as /preview/. Derived from this script's own address. */
   var ROOT = (function () {
     try {
       var s = document.currentScript;

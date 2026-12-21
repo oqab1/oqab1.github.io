@@ -1,6 +1,6 @@
 /* Student Quizzes - shared data layer and the seven-line quiz parser.
 
-   Storage is Firestore (project oqab-english---staging):
+   Storage is Firestore, in whichever project firebase-config.js names:
      quizzes/{id}          public quiz bodies, readable by everyone. A body
                            carries content only: no uid, no name, no class, no
                            email, no ownerUid - the rules refuse those fields.
@@ -139,7 +139,12 @@
     return claimed.then(function (isClaimed) {
       if (isClaimed) return true;
       return a.dbMod.getDoc(a.dbMod.doc(a.db, 'teachers', u.uid)).then(function (snap) {
-        return !!(snap.exists() && snap.data() && snap.data().active === true);
+        /* Two field names in use for the same thing: the deployed records say
+           isTeacher, the older ones say active. Either one, and nothing else,
+           makes a teacher. */
+        if (!snap.exists() || !snap.data()) return false;
+        var d = snap.data();
+        return d.active === true || d.isTeacher === true;
       }).catch(function () { return false; });
     });
   }
@@ -259,7 +264,10 @@
   function refresh() {
     var jobs = [quiet(readQuizzes()), quiet(readMine())];
     if (cache.user && (cache.user.teacher === true || cache.user.role === 'teacher')) jobs.push(quiet(readSubs()));
-    return Promise.all(jobs);
+    /* A late answer clears the "did not answer" message: the data is here now,
+       and a page that keeps the old error on screen is lying about the state. */
+    return Promise.all(jobs).then(function (r) { loaded = true; cache.error = ''; return r; },
+      function (e) { return r; });
   }
 
   var loaded = false;
@@ -285,7 +293,7 @@
       });
     })
     .then(function () { return refresh(); })
-    .then(function () { loaded = true; })
+    .then(function () { loaded = true; cache.error = ''; })
     .catch(function (e) { cache.error = (e && e.message) || 'Could not load the quizzes.'; });
 
   /* If the data service never answers, say so instead of showing a page that
@@ -447,7 +455,30 @@
       });
     },
 
+    /* A quiz a signed-in user saves is published at once - no review queue.
+       The owner keeps the right to delete it, and a report path still records
+       what was published and by whom so offending content can be found. */
     submit: function (sub) {
+      if (!cache.user) return Promise.reject(fail('auth', 'Sign in with your student code first, then send the quiz.'));
+      var self = this;
+      var body = {
+        title: sub.title, subject: sub.subject, grade: String(sub.grade),
+        count: sub.questions.length, questions: sub.questions
+      };
+      return self.publish(body, 'public').then(function (id) {
+        var rec = {
+          uid: cache.user.uid, title: sub.title, subject: sub.subject, grade: String(sub.grade),
+          firstName: sub.firstName, className: sub.className, displayName: sub.firstName + ' \u00b7 ' + sub.className,
+          text: sub.text, count: sub.questions.length, questions: sub.questions,
+          status: 'published', quizId: id, submittedAt: new Date().toISOString()
+        };
+        return load().then(function (a) {
+          return a.dbMod.addDoc(a.dbMod.collection(a.db, 'quizSubmissions'), rec);
+        }).then(function (ref) { rec.id = ref.id; return rec; });
+      });
+    },
+
+    submitPending: function (sub) {
       if (!cache.user) return Promise.reject(fail('auth', 'Sign in with your student code first, then send the quiz.'));
       var rec = {
         uid: cache.user.uid,
@@ -602,6 +633,23 @@
       var cur = cache.mine.filter(function (q) { return q.id === id; })[0];
       if (!cur) return Promise.reject(fail('missing', 'That quiz is not in your account.'));
       return OQZ.update(id, cur, vis);
+    },
+
+    /* A teacher's delete works on somebody else's quiz, so it cannot go through
+       the owner check remove() makes. The rules decide whether this is allowed;
+       the page only offers it to a teacher. */
+    adminRemove: function (id) {
+      return whoami().then(function (me) {
+        if (!me || !me.teacher) throw fail('auth', 'Only the teacher can remove a published quiz.');
+        return load().then(function (a) {
+          var dbMod = a.dbMod, db = a.db;
+          var batch = dbMod.writeBatch(db);
+          batch.delete(dbMod.doc(db, 'quizzes', id));
+          batch.delete(dbMod.doc(db, 'quizPrivate', id));
+          batch.delete(dbMod.doc(db, 'quizOwners', id));
+          return batch.commit();
+        });
+      }).then(refresh);
     },
 
     remove: function (id) {
