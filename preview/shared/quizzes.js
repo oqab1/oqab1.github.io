@@ -139,7 +139,12 @@
     return claimed.then(function (isClaimed) {
       if (isClaimed) return true;
       return a.dbMod.getDoc(a.dbMod.doc(a.db, 'teachers', u.uid)).then(function (snap) {
-        return !!(snap.exists() && snap.data() && snap.data().active === true);
+        /* Two field names in use for the same thing: the deployed records say
+           isTeacher, the older ones say active. Either one, and nothing else,
+           makes a teacher. */
+        if (!snap.exists() || !snap.data()) return false;
+        var d = snap.data();
+        return d.active === true || d.isTeacher === true;
       }).catch(function () { return false; });
     });
   }
