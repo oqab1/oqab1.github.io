@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
-<head><script src="/shared/env-scope.js"></script><meta name="robots" content="index,follow">
-<meta charset="utf-8">
+<head><script src="/shared/env-scope.js"></script>
+<meta charset="utf-8"><meta name="robots" content="index">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My quizzes | Oqab Practice</title>
 <meta name="description" content="The quizzes you made on this device: edit, delete, copy, share, or change who can see them.">
@@ -23,7 +23,7 @@
   .empty{background:var(--card);border:2px dashed var(--line);border-radius:.7rem;padding:1.2rem;text-align:center}
   .note{margin-top:1rem;font-size:.9rem;color:#5b5347}
 </style>
-<script src="/shared/count-guard.js?v=v1.28"></script>
+<script src="/shared/count-guard.js?v=v1.30"></script>
 </head>
 <body>
 <div class="wrap">
@@ -36,9 +36,9 @@
   <p class="note" id="note"></p>
   <p><a class="btn b-green" href="create-quiz.html">Create another quiz</a></p>
 </div>
-<script src="/shared/firebase-config.js?v=v1.28"></script>
-<script src="/shared/quizzes.js?v=v1.28"></script>
-<script src="/shared/account.js?v=v1.28"></script>
+<script src="/shared/firebase-config.js?v=v1.30"></script>
+<script src="/shared/quizzes.js?v=v1.30"></script>
+<script src="/shared/account.js?v=v1.30"></script>
 <script>
 (function () {
   'use strict';
@@ -119,7 +119,7 @@
     });
     if (!all.length) return '';
     return '<h2 style="font-size:1.1rem;margin:1rem 0 .5rem">On this device</h2>' +
-      '<p class="small">These are drafts kept in this browser. Save one to your account to open it on another device.</p>' +
+      '<p class="small">These are drafts kept in this browser, so they cannot be shared yet. Save one to your account to share it and open it anywhere.</p>' +
       all.map(function (g, i) {
         return '<div class="row" data-testid="quiz-row-' + i + '">' +
           '<div class="meta"><b>' + esc(g.title) + '<span class="pill">' + (g.adoptedBy ? 'In your account' : 'Draft') + '</span></b>' +

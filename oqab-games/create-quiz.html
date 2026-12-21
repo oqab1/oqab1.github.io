@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
-<head><script src="/shared/env-scope.js"></script><meta name="robots" content="index,follow">
-<meta charset="utf-8">
+<head><script src="/shared/env-scope.js"></script>
+<meta charset="utf-8"><meta name="robots" content="index">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Create your quiz | Oqab Practice</title>
 <meta name="description" content="Create your own quiz in one screen: paste your questions, mark the right answer with (correct), and play it Solo, Team or Live.">
@@ -38,7 +38,7 @@
   #qr{display:none;margin:.8rem 0 0;text-align:center}
   #qr img{width:180px;height:180px;image-rendering:pixelated}
 </style>
-<script src="/shared/count-guard.js?v=v1.28"></script>
+<script src="/shared/count-guard.js?v=v1.30"></script>
 </head>
 <body>
 <div class="wrap">
@@ -133,10 +133,10 @@ D. playing</pre>
   <p class="hint">Need help? <a href="how-to-make-a-quiz.html" style="color:var(--navy)">How to make a quiz</a> explains the format, with an example you can copy.</p>
 </div>
 
-<script src="/shared/firebase-config.js?v=v1.28"></script>
-<script src="/shared/quiz-validate.js?v=v1.28"></script>
-<script src="/shared/quizzes.js?v=v1.28"></script>
-<script src="/shared/account.js?v=v1.28"></script>
+<script src="/shared/firebase-config.js?v=v1.30"></script>
+<script src="/shared/quiz-validate.js?v=v1.30"></script>
+<script src="/shared/quizzes.js?v=v1.30"></script>
+<script src="/shared/account.js?v=v1.30"></script>
 <script>
 (function () {
   'use strict';
@@ -208,6 +208,11 @@ D. playing</pre>
      changes and it updates that id - it never makes a second quiz and never
      leaves a stray draft behind. */
   var editing = null;
+  /* The id in the URL, read once. An edit URL must never show a create button:
+     edit mode is armed from this id at the first paint, and only the source it
+     saves to (device or account) is resolved afterwards. */
+  var editId = '';
+  try { editId = (new URLSearchParams(location.search).get('edit') || '').trim(); } catch (e) { editId = ''; }
   function status(html, isErr) {
     var st = $('state');
     if (st) { st.innerHTML = html || ''; st.setAttribute('data-testid', isErr ? 'edit-refusal' : 'edit-state'); }
@@ -278,6 +283,7 @@ D. playing</pre>
 
   function saveEdit() {
     if (busy) return;
+    if (editing && editing.source === 'pending') return;   /* still loading: nothing to save onto yet */
     var title = $('title').value, subject = $('subject').value, grade = $('grade').value, level = $('level').value;
     var vis = (document.querySelector('input[name=vis]:checked') || {}).value || 'public';
     var qs = parse($('box').value);
@@ -343,7 +349,7 @@ D. playing</pre>
           ? '<p class="err" data-testid="account-state" style="margin:.5rem 0 0"><b>Not saved to your account:</b> ' + esc(acct.why) + '. It is still on this device - press Save to my account to try again.</p>'
           : acct.account === 'signedout'
             ? '<p class="hint" data-testid="account-state" style="margin:.5rem 0 0">It is on this device only. <a href="/account/">Sign in or create a free account</a> to open it anywhere and to host it live.</p>'
-            : '<p class="hint" data-testid="where" style="margin:.5rem 0 0">It opens from this link and stays on this device. Save it to your account to open it on another device.</p>') +
+            : '<p class="hint" data-testid="where" style="margin:.5rem 0 0">It stays on this device, so it cannot be shared yet. Save it to your account to share it and open it anywhere.</p>') +
       '<div class="bar" style="margin-top:.5rem">' +
       '<button class="btn btn-green" type="button" id="tosave" data-testid="save-to-account">Save to my account</button>' +
       '<span class="hint" id="savestate" data-testid="save-state" aria-live="polite"></span></div>' +
@@ -392,7 +398,11 @@ D. playing</pre>
         .then(function (id) {
           settled = true; clearTimeout(guard);
           st.innerHTML = 'Saved to your account. <a href="/quizzes/play/?id=' + encodeURIComponent(id) + '">Open it from your account</a>';
-          $('where').textContent = 'This quiz is in your account now, and the link above still works.';
+          /* #where is only drawn when the quiz was not already in the account:
+             a second save on the same screen has no such line, and setting it
+             threw on every repeat save. */
+          var whereLine=$('where');
+          if(whereLine)whereLine.textContent = 'This quiz is in your account now, and the link above still works.';
         }, function (e) {
           settled = true; clearTimeout(guard);
           /* No connection: say what actually happened, in the page's own voice,
@@ -476,11 +486,20 @@ D. playing</pre>
   /* ?edit=<id> loads a quiz already on this device back into the box, in the
      same format, so editing is the same screen rather than a second one. */
   (function loadForEdit() {
-    var id = new URLSearchParams(location.search).get('edit');
+    var id = editId;
     if (!id) return;
+    /* Arm edit mode before anything is looked up, so the button says Save changes
+       and cannot create a second quiz while the source is still resolving. */
+    editing = { id: id, source: 'pending' };
+    var btn0 = $('create');
+    if (btn0) { btn0.textContent = 'Save changes'; btn0.disabled = true; }
+    status('Loading the quiz\u2026');
     var all = [];
     try { all = JSON.parse(localStorage.getItem('oqg.games.v1') || '[]'); } catch (e) { all = []; }
     var g = (all || []).filter(function (x) { return x && x.id === id; })[0];
+    /* The copy on this device fills the screen at once, so an edit pressed in the
+       first second still updates this quiz rather than starting a new one. */
+    if (g) { window.__editSource = 'device'; fill(g); }
     /* The account comes FIRST. A quiz that was saved to the account also leaves a
        draft on this device under the same id, and editing that draft would look
        like a save while the account copy - the one students open - never changed.
@@ -496,7 +515,7 @@ D. playing</pre>
         (function look() {
         var c = (OQZ.mine ? OQZ.mine().filter(function (x) { return x && x.id === id; })[0] : null) || OQZ.get(id);
         if (!c && tries++ < 15) { setTimeout(look, 400); return; }
-        if (!c) { if (g) { window.__editSource = 'device'; fill(g); } else $('state').textContent = 'That quiz is not in your account any more.'; return; }
+        if (!c) { if (!g) status('That quiz is not in your account any more.', true); return; }
         var qs = (c.questions || c.qs || []).map(function (x) {
           return { q: x.q || x.text || '', c: x.opts || x.options || [], a: (typeof x.ans === 'number' ? x.ans : (x.answer || 0)), w: x.why || x.explain || '' };
         });
@@ -506,9 +525,7 @@ D. playing</pre>
       })();
       return;
     }
-    if (!g) return;
-    window.__editSource = 'device';
-    fill(g);
+    if (!g) status('That quiz is not on this device any more.', true);
   })();
   function fill(g) {
     $('title').value = g.title || '';
@@ -528,7 +545,7 @@ D. playing</pre>
        refuse must show its problem the moment its owner opens it. */
     try { paintCheck(); } catch (e) {}
     var btn = $('create');
-    if (btn) btn.textContent = 'Save changes';
+    if (btn) { btn.textContent = 'Save changes'; btn.disabled = false; }
     $('state').textContent = 'Editing "' + (g.title || '') + '". Press Save changes to update this quiz.';
   }
 
@@ -597,7 +614,7 @@ D. playing</pre>
   }
   function clearDraft() { try { localStorage.removeItem(draftKey); } catch (e) {} }
   function restoreDraft() {
-    if (editing) return;
+    if (editing || editId) return;   /* an edit URL never takes the new-quiz draft */
     try {
       var d = JSON.parse(localStorage.getItem(draftKey) || 'null');
       if (!d || !d.box) return;
