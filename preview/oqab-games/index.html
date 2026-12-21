@@ -473,6 +473,9 @@ const store={
 const defNames=n=>Array.from({length:10},(_,i)=>'Team '+String.fromCharCode(65+i));
 let settings=Object.assign({n:3,names:defNames(),sound:true,dark:false,timer:0,surprise:true,scale:1,mode:'board'},store.get('oqg.settings.v1',{}));
 if(!Array.isArray(settings.names)||settings.names.length<10)settings.names=defNames().map((d,i)=>(settings.names&&settings.names[i])||d);
+/* A stored mode from an older engine (Slideshow, or anything else) must never decide
+   what a teacher sees: only the two modes this screen offers are allowed through. */
+if(settings.mode!=='board'&&settings.mode!=='quick')settings.mode='board';
 let games=store.get('oqg.games.v1',null);
 if(!Array.isArray(games)||!games.length){games=JSON.parse(JSON.stringify(SEED));store.set('oqg.games.v1',games)}
 // retired on the owner's order: the Grade 3 private lesson is no longer offered here
@@ -518,6 +521,7 @@ function sha256hex(msg){
 
 try{const sv=store.get('oqg.seedv',null);if(sv!==SEEDV){const byId={};SEED.forEach(sg=>byId[sg.id]=sg);games=games.map(g=>byId[g.id]?JSON.parse(JSON.stringify(byId[g.id])):g);const have=new Set(games.map(g=>g.id));SEED.forEach(sg=>{if(!have.has(sg.id))games.push(JSON.parse(JSON.stringify(sg)))});store.set('oqg.seedv',SEEDV);store.set('oqg.games.v1',games)}}catch(e){}
 let session=store.get('oqg.session.v1',null);
+if(session&&session.mode!=='board'&&session.mode!=='quick')session.mode='board';
 /* a session only belongs to a quiz this page actually has */
 if(session&&!(Array.isArray(games)&&games.some(function(g){return g&&g.id===session.gid})))session=null;
 if(session&&session.special){
@@ -824,7 +828,7 @@ function renderPlay(){
   let h='<div class="wrap"><div class="topbar"><button class="b-dark" data-act="home">← Sets</button><h2>'+modeName(session.mode)+'</h2><span class="pill" data-testid="progress">'+done+'/'+g.qs.length+'</span>'+((window.OQE&&OQE.flagOn())?'<button class="b-dark" data-act="changemode" data-testid="team-change-mode">Change mode</button>':'')+'<button class="b-red endbtn" data-act="finish" data-testid="finish">'+(done>=g.qs.length?'Results':'End session')+'</button></div>';
   h+=nameBar(g,teamMeta());
   if(cur){h+=qCard(g);if(cur.sp)h+=spModal()}
-  else if(session.mode==='board'){
+  else if(session.mode!=='quick'){   /* board, and any unexpected value, so no empty screen */
     h+='<div class="turn" data-testid="turn">Turn: <b style="color:'+COLORS[session.turn]+'">'+esc(session.teams[session.turn].name)+'</b>. Pick a number.</div><div class="board" data-testid="board" style="--rows:'+Math.ceil(g.qs.length/5)+'">';
     const ord=(session.order&&session.order.length===g.qs.length)?session.order:g.qs.map((_,k)=>k);
     ord.forEach((qi,pos)=>{const u=session.used[qi];h+='<button class="tile" data-act="tile" data-i="'+qi+'" data-s="'+(u||'new')+'" '+(u?'disabled':'')+' style="background:'+TILE[pos%TILE.length]+'" aria-label="Question '+(pos+1)+(u?' done':'')+'">'+(u==='ok'?'✓':u==='no'?'✗':u==='skip'?'–':(pos+1))+'</button>'});
