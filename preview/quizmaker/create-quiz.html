@@ -371,8 +371,11 @@ D. playing</pre>
        and Live opens the live room. A room is hosted from the quiz in the
        account, so a quiz that is only on this device gets a button that says so
        instead of a link that goes nowhere. */
+    /* Live opens the host screen with this quiz already in it, which is the
+       screen that makes the room and shows the code. The host page is the same
+       one the site uses; it is not part of what was broken. */
     var acctPlay = (acct.account === 'saved' && acct.id)
-      ? (location.origin + base + 'play.html?id=' + encodeURIComponent(acct.id) + '&mode=live')
+      ? (location.origin + '/oqab-games/live-host.html?uqe=1&import=' + encodeURIComponent(acct.id))
       : '';
     $('success').innerHTML =
       '<div class="ok" data-testid="success"><b>Your quiz is ready!</b><br>' +
