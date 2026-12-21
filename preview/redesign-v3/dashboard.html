@@ -7,7 +7,7 @@
 <title>Oqab English · Design prototype v2 — Student dashboard</title>
 <meta name="theme-color" content="#FAF7EF">
 <link rel="icon" href="/preview/assets/logo/favicon.ico">
-<link rel="stylesheet" href="oqab-ds.css?v=10">
+<link rel="stylesheet" href="oqab-ds.css?v=11">
 <style>
   .proto-bar{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;background:var(--navy);color:var(--on-dark);font-size:.78rem;font-weight:650;padding:.42rem var(--gutter)}
   .proto-bar b{color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
@@ -92,6 +92,8 @@
       <p class="lead" style="max-width:58ch">Not a wall of numbers. Three measures of mastery, a short review list built from the questions you actually missed, and the badges you have earned.</p>
     </div>
   </section>
+
+  <div class="mascot-slot" data-oqab-mascot-slot="corner" data-mascot-slot="corner"></div>
 
   <div class="wrap split">
     <div style="display:grid;gap:var(--sp-4)">
@@ -205,6 +207,16 @@
 <script src="ds.js?v=12"></script>
 <script src="curriculum.js?v=3"></script>
 <script>if (window.renderCurriculum) renderCurriculum();</script>
-<div class="mascot-slot" data-oqab-mascot-slot="corner" data-mascot-slot="corner" aria-hidden="true"></div>
+  <script src="https://oqab1.github.io/preview/mascot/oqab-mascot.js" defer></script>
+  <script>
+  /* Mount the mascot into the slot this page owns. The component does not self-mount
+     on every page, and it is left untouched: this only asks it to dock. Guarded so a
+     self-mount inside the component, or a missing script, cannot double-mount or throw. */
+  document.addEventListener('DOMContentLoaded', function () {
+    var slot = document.querySelector('[data-oqab-mascot-slot]');
+    if (!slot || slot.children.length || !window.OqabMascot || !OqabMascot.mount) return;
+    try { window.oqabMascot = OqabMascot.mount(slot, {}); } catch (e) {}
+  });
+  </script>
 </body>
 </html>

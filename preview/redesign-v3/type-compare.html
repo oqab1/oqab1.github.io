@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Oqab English · Typeface comparison — Source Sans 3 vs Atkinson Hyperlegible</title>
 <link rel="icon" href="/preview/assets/logo/favicon.ico">
-<link rel="stylesheet" href="oqab-ds.css?v=10">
+<link rel="stylesheet" href="oqab-ds.css?v=11">
 <style>
   .cmp{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
   .cmp>div{background:var(--paper);padding:clamp(1rem,2.2vw,1.8rem)}
@@ -56,6 +56,8 @@
       <p class="lead" style="max-width:62ch">The same real lesson text, the same size and colour, side by side. Nothing else on the page changes, so the choice is only about the letterforms.</p>
     </div>
   </section>
+
+  <div class="mascot-slot" data-oqab-mascot-slot="corner" data-mascot-slot="corner"></div>
 
   <section class="section section--tight">
     <div class="wrap">
@@ -119,6 +121,16 @@
   </div>
 </footer>
 <script src="oqab-prefs.js?v=3"></script>
-<div class="mascot-slot" data-oqab-mascot-slot="corner" data-mascot-slot="corner" aria-hidden="true"></div>
+  <script src="https://oqab1.github.io/preview/mascot/oqab-mascot.js" defer></script>
+  <script>
+  /* Mount the mascot into the slot this page owns. The component does not self-mount
+     on every page, and it is left untouched: this only asks it to dock. Guarded so a
+     self-mount inside the component, or a missing script, cannot double-mount or throw. */
+  document.addEventListener('DOMContentLoaded', function () {
+    var slot = document.querySelector('[data-oqab-mascot-slot]');
+    if (!slot || slot.children.length || !window.OqabMascot || !OqabMascot.mount) return;
+    try { window.oqabMascot = OqabMascot.mount(slot, {}); } catch (e) {}
+  });
+  </script>
 </body>
 </html>
