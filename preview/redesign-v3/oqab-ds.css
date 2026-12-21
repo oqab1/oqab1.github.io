@@ -1373,3 +1373,9 @@ body.is-fs .mascot-slot,html[data-mascot="off"] .mascot-slot{display:none}
 .game-bar__title small{color:var(--on-dark-muted)}
 body.is-projector .board + p,
 body.is-projector .game-bar__title small{color:var(--ink-soft)!important}
+/* phone: the header row cannot hold the projector and full-screen buttons;
+   both stay reachable from the display menu */
+@media (max-width:600px){
+  .hdr__tools [data-projector-toggle],.hdr__tools [data-fullscreen]{display:none}
+  .hdr__tools{gap:.35rem}
+}
