@@ -774,7 +774,22 @@ function startGame(){
     const N=order0.length;const cand=[];for(let p=2;p<N;p++)cand.push(p);
     const picked=[];for(const p of shuffle(cand)){if(picked.length>=7)break;if(picked.some(c=>Math.abs(c-p)<=1))continue;picked.push(p)}
     picked.sort((a,b)=>a-b);
-    const powerPos=picked.slice(0,5),chalPos=picked.slice(5,7);
+    const powerPos=picked.slice(0,5);
+    /* Challenges get their own pass. They used to be the sixth and seventh pick of
+       the power-up pass, which meant a 12-question board (ten candidate positions,
+       five non-adjacent picks) could never hold one. The cap is still two, and a
+       challenge still keeps its distance from another challenge and, where the
+       board allows it, from a power tile. */
+    const chalPos=[],chFree=[],chLoose=[];
+    for(let p=2;p<N;p++){
+      if(powerPos.indexOf(p)>=0)continue;
+      if(powerPos.some(c=>Math.abs(c-p)<=1))chLoose.push(p); else chFree.push(p);
+    }
+    for(const p of shuffle(chFree)){if(chalPos.length>=2)break;if(chalPos.some(c=>Math.abs(c-p)<=1))continue;chalPos.push(p)}
+    /* A small board can have every spare position next to a power tile. A challenge
+       still belongs on it, so fill from those, never next to another challenge. */
+    if(chalPos.length<2){for(const p of shuffle(chLoose)){if(chalPos.length>=2)break;if(chalPos.some(c=>Math.abs(c-p)<=1))continue;chalPos.push(p)}}
+    chalPos.sort((a,b)=>a-b);
     const kinds=['steal','freeze','swap','double','fifty'];
     let rot=0;try{rot=+(store.get('oq.powerRot',0)||0)}catch(e){}
     if(rot%2===1)kinds[Math.floor(Math.random()*kinds.length)]='shield';
