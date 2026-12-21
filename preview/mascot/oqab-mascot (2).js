@@ -1,0 +1,645 @@
+/* Oqab - Your Learning Companion
+   One reusable mascot component for the Oqab English site.
+
+   Mount it with one call from any page:
+     <script src="/preview/mascot/oqab-mascot.js" defer></script>
+     <script>OqabMascot.mount();</script>
+
+   The component owns the character and its behaviour. It does not own the page
+   layout: it docks into an element marked data-oqab-mascot-slot, and falls back
+   to the hero element when no slot exists.
+
+   It never plays sound, never opens a panel on its own, never moves while the
+   student is reading or answering, and never covers questions, options, the
+   timer or the buttons.
+   v1.0.0 */
+(function (w, d) {
+  'use strict';
+  if (w.OqabMascot) return;
+
+  var VERSION = '1.0.0';
+
+  /* Every pose is described in units where the standing bird is 1000 units
+     tall, so one size setting scales the whole character. ax/ay is the anchor:
+     the feet line for a standing pose, the head line for an airborne one. */
+  var POSES = {
+    idle:      { w: 598,  h: 1020, ax: 299, ay: 1010, a: 'ground' },
+    wave:      { w: 843,  h: 1043, ax: 422, ay: 1034, a: 'ground' },
+    point:     { w: 1003, h: 1014, ax: 502, ay: 1003, a: 'ground' },
+    celebrate: { w: 1052, h: 1063, ax: 526, ay: 1053, a: 'ground' },
+    blink:     { w: 594,  h: 1052, ax: 297, ay: 1043, a: 'ground' },
+    look:      { w: 618,  h: 1082, ax: 309, ay: 1072, a: 'ground' },
+    encourage: { w: 688,  h: 1112, ax: 344, ay: 1100, a: 'ground' },
+    sleep:     { w: 624,  h: 1060, ax: 312, ay: 1051, a: 'ground' },
+    reading:   { w: 762,  h: 1018, ax: 382, ay: 1008, a: 'ground' },
+    thinking:  { w: 696,  h: 1054, ax: 348, ay: 1044, a: 'ground' },
+    takeoff:   { w: 1167, h: 1527, ax: 209, ay: 718,  a: 'air' },
+    flyup:     { w: 1350, h: 1131, ax: 350, ay: 727,  a: 'air' },
+    flydown:   { w: 1299, h: 918,  ax: 422, ay: 167,  a: 'air' },
+    landing:   { w: 1227, h: 1141, ax: 574, ay: 490,  a: 'air' }
+  };
+
+  /* Poses that are swapped in on top of the idle standing frame. Only these are
+     fetched up front; the airborne set loads when the entry run needs it. */
+  var EAGER = ['idle', 'blink', 'look', 'wave'];
+  var LAZY = ['landing', 'flydown', 'celebrate', 'encourage', 'reading', 'thinking'];
+
+  var LINES = {
+    correct: ['Nice work.', "That's right.", 'Yes - that is it.'],
+    wrong: ['Not quite. Look again.', 'Close. Read it once more.', "That is not it - try again."],
+    win: ['Finished. Well done.', 'All done - that was strong work.'],
+    hint: ['Here is a clue.', 'Look at the sentence again.'],
+    hello: ['Hi. Pick up where you left off, or start something new.']
+  };
+
+  var ACTIVE = null;
+  var STYLE_ID = 'oqm-style';
+  var CSS = [
+    '.oqm{--oqm-h:132px;--oqm-u:calc(var(--oqm-h)/1000);position:absolute;left:0;top:0;width:calc(598*var(--oqm-u));height:calc(1020*var(--oqm-u));z-index:60;pointer-events:none;-webkit-tap-highlight-color:transparent}',
+    '.oqm *{box-sizing:border-box}',
+    '.oqm__btn{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;border-radius:14px;transform-origin:50% 92%}',
+    '.oqm__btn:focus-visible{outline:3px solid #ba8033;outline-offset:4px}',
+    '.oqm__stage{position:absolute;inset:0;transform-origin:50% 92%;will-change:transform}',
+    '.oqm__pose{position:absolute;left:0;top:0;opacity:0;transition:opacity .14s linear;pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 6px 5px rgba(30,48,40,.10))}',
+    '.oqm__pose.is-on{opacity:1}',
+    '.oqm.is-breathing .oqm__stage{animation:oqm-breathe 5.2s ease-in-out infinite}',
+    '@keyframes oqm-breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.006,1.014)}}',
+    '.oqm.is-corner{position:fixed;right:18px;bottom:16px;left:auto;top:auto;transform:none;width:calc(598*var(--oqm-u));height:calc(1020*var(--oqm-u))}',
+    '.oqm__bubble{position:absolute;left:50%;bottom:calc(100% - 8px);transform:translate(-50%,4px);max-width:230px;width:max-content;background:#fffdf6;color:#1b3b34;border:1px solid #dcd8c6;border-radius:14px;padding:9px 12px;font:500 14px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 6px 18px rgba(20,40,35,.10);opacity:0;transition:opacity .18s ease,transform .18s ease;pointer-events:none;z-index:2}',
+    '.oqm__bubble.is-on{opacity:1;transform:translate(-50%,0)}',
+    '.oqm__bubble::after{content:"";position:absolute;left:50%;top:100%;width:10px;height:10px;margin-left:-5px;background:#fffdf6;border-right:1px solid #dcd8c6;border-bottom:1px solid #dcd8c6;transform:translateY(-5px) rotate(45deg)}',
+    '.oqm-panel{border:0;padding:0;background:#fffdf6;color:#17313f;width:min(360px,92vw);border-radius:20px;box-shadow:0 24px 60px rgba(16,36,30,.28);font:400 15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}',
+    '.oqm-panel::backdrop{background:rgba(14,38,52,.42)}',
+    '.oqm-panel__head{display:flex;align-items:flex-start;gap:10px;padding:18px 18px 8px}',
+    '.oqm-panel__title{margin:0;font:700 17px/1.25 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#142f47;flex:1}',
+    '.oqm-panel__x{border:0;background:#eef1ea;color:#2c4a42;width:30px;height:30px;border-radius:50%;font-size:18px;line-height:1;cursor:pointer}',
+    '.oqm-panel__x:focus-visible{outline:3px solid #ba8033;outline-offset:2px}',
+    '.oqm-panel__list{list-style:none;margin:6px 0 0;padding:0 10px}',
+    '.oqm-panel__list a{display:flex;align-items:baseline;gap:10px;padding:10px 10px;border-radius:12px;text-decoration:none;color:#17313f}',
+    '.oqm-panel__list a:hover,.oqm-panel__list a:focus-visible{background:#eef3ec;outline:none}',
+    '.oqm-panel__list b{font-weight:650;font-size:15px}',
+    '.oqm-panel__list small{display:block;color:#5c6f68;font-size:12.5px;font-weight:400}',
+    '.oqm-panel__ico{flex:0 0 22px;width:22px;height:22px;color:#2c6b52}',
+    '.oqm-panel__foot{border-top:1px solid #e7e3d3;margin-top:8px;padding:10px 18px 14px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}',
+    '.oqm-panel__foot label{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#4d635c;cursor:pointer}',
+    '.oqm-panel__foot input{accent-color:#2c6b52}',
+    '@media (prefers-reduced-motion: reduce){.oqm.is-breathing .oqm__stage{animation:none}.oqm__pose,.oqm__bubble{transition-duration:0s}}',
+    '@media (max-width:580px){.oqm{--oqm-h:104px}.oqm.is-corner{right:10px;bottom:10px}.oqm__bubble{max-width:190px;font-size:13px}}'
+  ].join('');
+
+  var reduceQuery = w.matchMedia ? w.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function prefersLess() { return !!(reduceQuery && reduceQuery.matches); }
+  function ls(k, v) {
+    try {
+      if (v === undefined) return w.localStorage.getItem(k);
+      w.localStorage.setItem(k, v);
+    } catch (e) {}
+    return null;
+  }
+  function ss(k, v) {
+    try {
+      if (v === undefined) return w.sessionStorage.getItem(k);
+      w.sessionStorage.setItem(k, v);
+    } catch (e) {}
+    return null;
+  }
+  function el(tag, cls, html) {
+    var n = d.createElement(tag);
+    if (cls) n.className = cls;
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+  function nowMs(v) {
+    if (!v) return 0;
+    var t = (typeof v === 'number') ? v : Date.parse(v);
+    return isNaN(t) ? 0 : t;
+  }
+
+  function injectStyle() {
+    if (d.getElementById(STYLE_ID)) return;
+    var s = el('style'); s.id = STYLE_ID; s.textContent = CSS;
+    d.head.appendChild(s);
+  }
+
+  /* ---------- routes and progress ---------- */
+
+  var SITE = (function () {
+    var src = '';
+    try {
+      var cs = d.currentScript;
+      if (!cs) {
+        var all = d.getElementsByTagName('script');
+        for (var i = all.length - 1; i >= 0; i--) {
+          if (/oqab-mascot\.js(\?|$)/.test(all[i].src)) { cs = all[i]; break; }
+        }
+      }
+      if (cs && cs.src) src = cs.src;
+    } catch (e) {}
+    if (!src) return '/preview/';
+    /* .../preview/mascot/oqab-mascot.js -> .../preview/ ; any other folder -> that folder */
+    var m = src.replace(/mascot\/[^/]*$/, '');
+    if (m !== src) return m;
+    return src.replace(/\/[^/]*$/, '/');
+  })();
+
+  var ROUTES = {
+    start: 'skill-practice/',
+    vocabulary: 'english-vocabulary/',
+    grammar: 'grammar-grade-7/',
+    play: 'oqab-games/',
+    live: 'oqab-games/live-play.html',
+    create: 'oqab-games/create-quiz.html',
+    map: 'map-training/',
+    progress: 'skill-practice/progress/',
+    account: 'account/'
+  };
+
+  function url(path) {
+    if (!path) return SITE;
+    if (/^https?:/.test(path)) return path;
+    return SITE + String(path).replace(/^\/+/, '');
+  }
+
+  /* The last real activity, read from the progress the site already stores.
+     MAP Training and Skill Practice share one profile; a micro-skill entry
+     carries a `last` stamp and the MAP history carries a `ts` per question.
+     Nothing is invented: when there is no record the panel says Start
+     Learning instead of Continue. */
+  function lastActivity() {
+    var raw = null, p = null;
+    try {
+      var key = 'oqab-map-profile-v1';
+      if (w.OQAccount && w.OQAccount.scopeKey) {
+        try { key = w.OQAccount.scopeKey(key) || key; } catch (e) {}
+      }
+      raw = w.localStorage.getItem(key);
+      if (!raw) raw = w.localStorage.getItem('oqab-map-profile-v1');
+      p = raw ? JSON.parse(raw) : null;
+    } catch (e) { p = null; }
+    if (!p || typeof p !== 'object') return null;
+
+    var best = null;
+    function take(t, target, label) {
+      if (!t) return;
+      if (!best || t > best.t) best = { t: t, href: target, label: label };
+    }
+    if (p.micro) {
+      for (var id in p.micro) {
+        var st = p.micro[id];
+        if (st && st.last) take(nowMs(st.last), url('skill-practice/skill/?skill=' + encodeURIComponent(id)), 'skill ' + id);
+      }
+    }
+    if (p.skills) {
+      for (var s in p.skills) {
+        var sk = p.skills[s];
+        if (sk && sk.last) take(nowMs(sk.last), url('map-training/'), 'MAP skill ' + s);
+      }
+    }
+    if (p.history && p.history.length) {
+      var h = p.history[p.history.length - 1];
+      if (h) take(nowMs(h.ts), url('map-training/'), 'MAP practice');
+    }
+    return best;
+  }
+
+  function signedIn() {
+    try {
+      if (w.OQAccount && w.OQAccount.state && w.OQAccount.state.user) return w.OQAccount.state.user;
+    } catch (e) {}
+    try {
+      var raw = w.localStorage.getItem('oqm-session');
+      if (raw) { var m = JSON.parse(raw); if (m && (m.code || m.uid)) return m; }
+    } catch (e) {}
+    return null;
+  }
+
+  /* ---------- the component ---------- */
+
+  function mount(opts, extra) {
+    /* mount(options) and mount(slotElement, options) both work */
+    if (opts && opts.nodeType === 1) {
+      var slotEl = opts;
+      opts = extra || {};
+      opts.slot = slotEl;
+    }
+    opts = opts || {};
+    if (ACTIVE) return ACTIVE;
+    injectStyle();
+
+    var cfg = {
+      height: opts.height || null,            /* bird height in px; CSS default otherwise */
+      slot: opts.slot || null,                /* selector or element to dock into */
+      hero: opts.hero || null,                /* element that scrolls out of view */
+      corner: opts.corner || 'bottom-right',
+      routes: opts.routes || {},
+      onNavigate: opts.onNavigate || null,
+      entry: opts.entry !== false
+    };
+    var R = {};
+    for (var k in ROUTES) R[k] = cfg.routes[k] || ROUTES[k];
+
+    var host = null;
+    if (cfg.slot) host = (typeof cfg.slot === 'string') ? d.querySelector(cfg.slot) : cfg.slot;
+    if (!host) host = d.querySelector('[data-oqab-mascot-slot]');
+    if (!host) {
+      var heroEl = (cfg.hero && ((typeof cfg.hero === 'string') ? d.querySelector(cfg.hero) : cfg.hero)) ||
+        d.querySelector('[data-oqab-hero]') || d.querySelector('header.hero') || d.querySelector('#hero') || d.querySelector('header');
+      if (heroEl) {
+        host = el('div');
+        host.setAttribute('data-oqab-mascot-slot', '');
+        host.style.cssText = 'position:absolute;right:0;bottom:0;width:1px;height:1px';
+        if (getComputedStyle(heroEl).position === 'static') heroEl.style.position = 'relative';
+        heroEl.appendChild(host);
+      }
+    }
+    if (!host) host = d.body;
+    if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+
+    var root = el('div', 'oqm');
+    root.setAttribute('data-oqm-root', '');
+    if (cfg.height) root.style.setProperty('--oqm-h', cfg.height + 'px');
+    var btn = el('button', 'oqm__btn');
+    btn.type = 'button';
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.setAttribute('aria-label', 'Oqab, your learning companion. Open the help menu.');
+    var stage = el('div', 'oqm__stage');
+    var layerA = el('img', 'oqm__pose is-on');
+    var layerB = el('img', 'oqm__pose');
+    [layerA, layerB].forEach(function (im) {
+      im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.decoding = 'async'; im.draggable = false;
+    });
+    stage.appendChild(layerA); stage.appendChild(layerB);
+    btn.appendChild(stage);
+    var bubble = el('div', 'oqm__bubble'); bubble.setAttribute('role', 'status'); bubble.setAttribute('aria-live', 'polite');
+    root.appendChild(btn); root.appendChild(bubble);
+    host.appendChild(root);
+
+    /* The slot's box is the contract: the character is centred across it and
+       stands on its bottom edge. A slot that is a single point behaves the way
+       a point should - centred above it. And whatever the slot says, the
+       character is never left hanging below the fold. */
+    function placeInSlot() {
+      if (docked) return;
+      var hw = host.clientWidth || 0, hh = host.clientHeight || 0;
+      var rw = root.offsetWidth || 0, rh = root.offsetHeight || 0;
+      if (!rw || !rh) return;
+      var left = (hw - rw) / 2;
+      var top = hh - rh;
+      var hostTop = 0;
+      try { hostTop = host.getBoundingClientRect().top - (host.clientTop || 0); } catch (e) {}
+      var vh = w.innerHeight || 0;
+      if (vh) {
+        var bottomOnScreen = hostTop + top + rh;
+        if (bottomOnScreen > vh - 8) top -= (bottomOnScreen - (vh - 8));
+        if (hostTop + top < 8) top = 8 - hostTop;
+      }
+      root.style.left = Math.round(left) + 'px';
+      root.style.top = Math.round(top) + 'px';
+    }
+    var resizeTimer = null;
+    function onResize() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () { try { placeInSlot(); } catch (e) {} }, 120);
+    }
+
+    var loaded = {};
+    var front = layerA, back = layerB;
+    var current = '';
+    var timers = [];
+    var destroyed = false;
+
+    function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
+    function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+
+    function place(im, name) {
+      var p = POSES[name], u = 1; /* sizes are percentages of the stage box */
+      var boxW = POSES.idle.w, boxH = POSES.idle.h;
+      im.style.width = (p.w / boxW * 100) + '%';
+      im.style.height = (p.h / boxH * 100) + '%';
+      var cx = 50, cy = (p.a === 'ground') ? 100 : 34;
+      im.style.left = (cx - p.ax / boxW * 100) + '%';
+      im.style.top = (cy - p.ay / boxH * 100) + '%';
+      im.style.objectFit = 'contain';
+    }
+
+    function srcFor(name) { return url('mascot/' + name + '.webp'); }
+
+    function preload(names, cb) {
+      var left = names.length;
+      if (!left) { if (cb) cb(); return; }
+      names.forEach(function (n) {
+        if (loaded[n]) { if (--left === 0 && cb) cb(); return; }
+        var im = new Image();
+        im.onload = im.onerror = function () { loaded[n] = true; if (--left === 0 && cb) cb(); };
+        im.src = srcFor(n);
+      });
+    }
+
+    /* Crossfade to a pose. The two layers swap, so a change is a dissolve of
+       the real artwork rather than a jump. */
+    function pose(name, ms) {
+      if (destroyed || !POSES[name]) return;
+      if (name === current) return;
+      var dur = (ms == null) ? 140 : ms;
+      if (prefersLess() || reduceMotion()) dur = 0;
+      var next = back;
+      place(next, name);
+      /* clear any inline opacity left by an earlier instant change: the class
+         decides what is visible, never a style left behind on the layer */
+      next.style.opacity = '';
+      front.style.opacity = '';
+      next.style.transitionDuration = dur + 'ms';
+      front.style.transitionDuration = dur + 'ms';
+      next.src = srcFor(name);
+      next.classList.add('is-on');
+      front.classList.remove('is-on');
+      var old = front;
+      front = next; back = old;
+      current = name;
+    }
+
+    function reduceMotion() { return ls('oqm.reduce') === '1'; }
+    function hiddenByPref() { return ls('oqm.hide') === '1'; }
+
+    function say(text, ms) {
+      bubble.textContent = text;
+      bubble.classList.add('is-on');
+      clearTimeout(bubble._t);
+      bubble._t = setTimeout(function () { bubble.classList.remove('is-on'); }, ms || 4200);
+    }
+
+    /* ---- entry ---- */
+    var entryDone = false;
+    function entry() {
+      if (entryDone) return; entryDone = true;
+      if (!cfg.entry || prefersLess() || reduceMotion() || ss('oqm.entry') === '1') {
+        pose('idle', 0); ss('oqm.entry', '1'); startIdle(); return;
+      }
+      ss('oqm.entry', '1');
+      preload(['flydown', 'landing'], function () {
+        pose('flydown', 0);
+        var frames = [
+          { transform: 'translate(150%,-135%) rotate(-9deg) scale(.82)', opacity: 0, offset: 0 },
+          { opacity: 1, offset: .18 },
+          { transform: 'translate(60%,-52%) rotate(-4deg) scale(.9)', opacity: 1, offset: .55 },
+          { transform: 'translate(0,-6%) rotate(0deg) scale(1)', opacity: 1, offset: .82 },
+          { transform: 'translate(0,0) rotate(0deg) scale(1)', opacity: 1, offset: 1 }
+        ];
+        var a = stage.animate(frames, { duration: 1550, easing: 'cubic-bezier(.22,.86,.18,1)' });
+        a.onfinish = function () {
+          pose('landing', 130);
+          stage.animate([
+            { transform: 'translateY(-3%) scale(1.02,.98)' },
+            { transform: 'translateY(0) scale(1,1)' }
+          ], { duration: 220, easing: 'cubic-bezier(.3,1.6,.5,1)' }).onfinish = function () {
+            pose('idle', 160);
+            later(function () {
+              pose('wave', 150);
+              later(function () { pose('idle', 220); startIdle(); }, 900);
+            }, 260);
+          };
+        };
+      });
+    }
+
+    /* ---- idle: blink, breathing, an occasional glance, spaced far apart ---- */
+    var idleTimer = null, paused = false;
+    function startIdle() {
+      if (destroyed) return;
+      root.classList.add('is-breathing');
+      schedule(6000 + Math.random() * 5000);
+    }
+    function schedule(ms) {
+      clearTimeout(idleTimer);
+      if (paused || destroyed || quiet || hiddenByPref() || prefersLess() || reduceMotion()) return;
+      idleTimer = setTimeout(function () {
+        if (paused || destroyed) return;
+        var r = Math.random();
+        if (r < .55) { pose('blink', 90); later(function () { pose('idle', 120); }, 120); schedule(6500 + Math.random() * 6000); }
+        else if (r < .8) { pose('look', 260); later(function () { pose('idle', 260); }, 1500); schedule(12000 + Math.random() * 8000); }
+        else { pose('idle', 0); schedule(9000 + Math.random() * 7000); }
+      }, ms);
+    }
+
+    /* ---- docking: once when the hero leaves the view, once when it returns ---- */
+    var docked = false, heroEl2 = null;
+    function heroNode() {
+      return (cfg.hero && ((typeof cfg.hero === 'string') ? d.querySelector(cfg.hero) : cfg.hero)) ||
+        d.querySelector('[data-oqab-hero]') || d.querySelector('header.hero') || d.querySelector('#hero') || host.parentElement || null;
+    }
+    function flip(toCorner) {
+      var before = root.getBoundingClientRect();
+      root.classList.toggle('is-corner', toCorner);
+      var after = root.getBoundingClientRect();
+      var dx = before.left - after.left, dy = before.top - after.top;
+      var s = after.width ? before.width / after.width : 1;
+      if (prefersLess() || reduceMotion()) return;
+      stage.animate([
+        { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')' },
+        { transform: 'translate(0,0) scale(1)' }
+      ], { duration: 460, easing: 'cubic-bezier(.3,.9,.2,1)' });
+    }
+    function watchHero() {
+      heroEl2 = heroNode();
+      if (!heroEl2 || !('IntersectionObserver' in w)) return;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting && !docked) { docked = true; flip(true); }
+          else if (e.isIntersecting && docked) { docked = false; flip(false); try { placeInSlot(); } catch (err) {} }
+        });
+      }, { threshold: 0, rootMargin: '-10% 0px 0px 0px' });
+      io.observe(heroEl2);
+      observers.push(io);
+    }
+    var observers = [];
+
+    /* ---- the panel ---- */
+    var panel = el('dialog', 'oqm-panel');
+    panel.setAttribute('aria-labelledby', 'oqm-title');
+    var ICO = {
+      go: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>',
+      book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18V4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v14h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>',
+      pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L20 8l-4-4L4 16z"/></svg>',
+      play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l12 7-12 7z"/></svg>',
+      live: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 16.5a6.4 6.4 0 0 0 0-9"/></svg>',
+      grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>',
+      chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15v-4M13 15V7M18 15v-6"/></svg>'
+    };
+
+    function buildPanel() {
+      var last = lastActivity();
+      var items = [
+        { k: 'go', label: last ? 'Continue Learning' : 'Start Learning', sub: last ? 'Back to where you stopped' : 'Begin with a short lesson', href: last ? last.href : url(R.start) },
+        { k: 'book', label: 'Vocabulary', sub: '300 words, 15 units', href: url(R.vocabulary) },
+        { k: 'pen', label: 'Grammar', sub: 'The book, lesson by lesson', href: url(R.grammar) },
+        { k: 'play', label: 'Play a Quiz', sub: 'Practice sets and team games', href: url(R.play) },
+        { k: 'live', label: 'Join Live', sub: 'Enter the room code', href: url(R.live) },
+        { k: 'grid', label: 'Create a Quiz', sub: 'Build your own', href: url(R.create) },
+        { k: 'chart', label: 'MAP Practice', sub: 'Reading and language', href: url(R.map) },
+        { k: 'chart', label: 'My Progress', sub: 'What you have done so far', href: url(R.progress) }
+      ];
+      var html = '<div class="oqm-panel__head"><h2 class="oqm-panel__title" id="oqm-title">Hi! How can I help you today?</h2>' +
+        '<button type="button" class="oqm-panel__x" aria-label="Close">' + '&times;' + '</button></div><ul class="oqm-panel__list">';
+      items.forEach(function (it) {
+        html += '<li><a href="' + it.href + '" data-oqm-go="' + it.href + '"><span class="oqm-panel__ico">' + (ICO[it.k] || ICO.go) + '</span>' +
+          '<span><b>' + it.label + '</b><small>' + it.sub + '</small></span></a></li>';
+      });
+      html += '</ul><div class="oqm-panel__foot">' +
+        '<label><input type="checkbox" data-oqm-pref="reduce"> Reduce motion</label>' +
+        '<label><input type="checkbox" data-oqm-pref="hide"> Hide Oqab</label></div>';
+      panel.innerHTML = html;
+
+      var rbox = panel.querySelector('[data-oqm-pref="reduce"]');
+      var hbox = panel.querySelector('[data-oqm-pref="hide"]');
+      rbox.checked = reduceMotion();
+      hbox.checked = hiddenByPref();
+      rbox.addEventListener('change', function () { ls('oqm.reduce', rbox.checked ? '1' : '0'); applyMotionPrefs(); });
+      hbox.addEventListener('change', function () { api.hide(hbox.checked); });
+
+      panel.querySelector('.oqm-panel__x').addEventListener('click', function () { closePanel(); });
+      panel.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('[data-oqm-go]') : null;
+        if (a) { e.preventDefault(); go(a.getAttribute('data-oqm-go')); return; }
+        if (e.target === panel) closePanel();   /* a click on the backdrop */
+      });
+      panel.addEventListener('close', function () { try { btn.focus({ preventScroll: true }); } catch (e) {} });
+    }
+
+    function applyMotionPrefs() {
+      var less = prefersLess() || reduceMotion();
+      root.classList.toggle('is-breathing', !less && !quiet && !hiddenByPref());
+    }
+
+    function openPanel() {
+      if (!panel.isConnected) { d.body.appendChild(panel); }
+      pose('wave', 150);
+      later(function () { if (!quiet) pose('idle', 260); }, 900);
+      if (typeof panel.showModal === 'function') panel.showModal();
+      else panel.setAttribute('open', '');
+    }
+    function closePanel() {
+      if (typeof panel.close === 'function' && panel.open) panel.close();
+      else panel.removeAttribute('open');
+    }
+
+    /* A shortcut goes to the site's own page. If a destination ever needs an
+       account, the student is sent to the account page with the destination
+       carried in the query, and comes back to it after signing in. */
+    function go(href, needsAuth) {
+      var dest = href;
+      if (needsAuth && !signedIn()) {
+        dest = url(R.account) + '?next=' + encodeURIComponent(href);
+      }
+      closePanel();
+      if (cfg.onNavigate) { cfg.onNavigate(dest); return; }
+      w.location.href = dest;
+    }
+
+    /* ---- public controls ---- */
+    var quiet = false;
+    var api = {
+      version: VERSION,
+      open: openPanel,
+      close: closePanel,
+      pose: function (n, ms) { quiet = false; pose(n, ms); return api; },
+      /* short encouragement after a right answer */
+      encourage: function () {
+        if (hiddenByPref()) return api;
+        pose('wave', 140);
+        say(LINES.correct[Math.floor(Math.random() * LINES.correct.length)]);
+        later(function () { if (!quiet) pose('idle', 220); }, 1100);
+        return api;
+      },
+      /* a friendly face on a wrong answer - never a hint, never an answer */
+      oops: function () {
+        if (hiddenByPref()) return api;
+        pose('encourage', 160);
+        say(LINES.wrong[Math.floor(Math.random() * LINES.wrong.length)]);
+        later(function () { if (!quiet) pose('idle', 240); }, 1400);
+        return api;
+      },
+      /* finishing a lesson or winning */
+      celebrate: function () {
+        if (hiddenByPref()) return api;
+        pose('celebrate', 160);
+        say(LINES.win[Math.floor(Math.random() * LINES.win.length)], 5200);
+        later(function () { if (!quiet) pose('idle', 300); }, 2200);
+        return api;
+      },
+      /* a hint only when the page asks for one, with text the page supplies */
+      hint: function (text) {
+        if (hiddenByPref()) return false;
+        pose('thinking', 180);
+        say(text || LINES.hint[Math.floor(Math.random() * LINES.hint.length)], 7000);
+        later(function () { if (!quiet) pose('idle', 260); }, 2000);
+        return true;
+      },
+      /* reading, answering, or a formal test: no motion, no comment */
+      quiet: function (on) {
+        quiet = !!on;
+        clearTimers();
+        if (quiet) { root.classList.remove('is-breathing'); if (current !== 'reading') pose('reading', 240); }
+        else { pose('idle', 240); startIdle(); }
+        return api;
+      },
+      hide: function (on) {
+        ls('oqm.hide', on ? '1' : '0');
+        root.style.display = on ? 'none' : '';
+        var box = panel.querySelector('[data-oqm-pref="hide"]');
+        if (box) box.checked = !!on;
+        if (!on) { pose('idle', 0); applyMotionPrefs(); }
+        return api;
+      },
+      destroy: function () {
+        destroyed = true;
+        clearTimers(); clearTimeout(idleTimer);
+        observers.forEach(function (o) { try { o.disconnect(); } catch (e) {} });
+        if (panel.isConnected) panel.remove();
+        root.remove();
+        w.removeEventListener('visibilitychange', onVis);
+        w.removeEventListener('resize', onResize);
+        ACTIVE = null;
+        delete w.OqabMascot;
+      }
+    };
+
+    function onVis() {
+      paused = d.hidden;
+      if (!paused) schedule(4000);
+    }
+    w.addEventListener('visibilitychange', onVis);
+
+    btn.addEventListener('click', function (e) { e.preventDefault(); openPanel(); });
+    d.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && panel.open) closePanel();
+    });
+
+    w.addEventListener('resize', onResize);
+    placeInSlot();
+    buildPanel();
+    preload(EAGER, function () {
+      pose('idle', 0);
+      if (hiddenByPref()) { root.style.display = 'none'; return; }
+      entry();
+    });
+    preload(LAZY);
+    watchHero();
+    applyMotionPrefs();
+    ACTIVE = api;
+    return api;
+  }
+
+  w.OqabMascot = { mount: mount, version: VERSION, poses: POSES };
+
+  /* Auto mount. A page that carries a slot gets the character without calling
+     anything; the explicit call still works and never mounts twice. */
+  (function () {
+    function start() {
+      if (ACTIVE) return;
+      if (!d.querySelector('[data-oqab-mascot-slot]')) return;
+      try { mount(); } catch (e) {}
+    }
+    if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start);
+    else start();
+  })();
+})(window, document);
