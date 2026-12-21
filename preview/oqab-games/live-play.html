@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-<head><script src="/preview/shared/env-scope.js?v=v1.28"></script>
+<head><script src="/preview/shared/env-scope.js?v=v1.29"></script>
 <meta charset="utf-8">
 <link rel="icon" href="../assets/logo/1-icon-512.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.28">
+<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.29">
 <style>
 :root{--navy:#0b2545;--navy2:#123566;--green:#1f6b4f;--red:#a63512;--ink:#12233b;--cream:#fbf7ee}
 *{box-sizing:border-box}
@@ -43,16 +43,16 @@ button:disabled{opacity:.5}
 .dots{display:inline-block;animation:pulse 1.4s infinite}
 @keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
 </style>
-<script src="/preview/shared/count-guard.js?v=v1.28"></script>
+<script src="/preview/shared/count-guard.js?v=v1.29"></script>
 </head>
 <body>
 <div class="nav" id="nav"></div>
 <div id="app"></div>
-<script src="/preview/shared/footer.js?v=v1.28"></script>
-<script src="/preview/shared/nav.js?v=v1.28"></script>
-<script src="/preview/shared/firebase-config.js?v=v1.28"></script>
-<script src="/preview/shared/live-contract.js?v=v1.28"></script>
-<script src="/preview/shared/live-room.js?v=v1.28"></script>
+<script src="/preview/shared/footer.js?v=v1.29"></script>
+<script src="/preview/shared/nav.js?v=v1.29"></script>
+<script src="/preview/shared/firebase-config.js?v=v1.29"></script>
+<script src="/preview/shared/live-contract.js?v=v1.29"></script>
+<script src="/preview/shared/live-room.js?v=v1.29"></script>
 
 <script>
 /* Live quiz - player page.
@@ -71,9 +71,18 @@ button:disabled{opacity:.5}
      win a race with this line. */
   function liveDb(){
     try{var q=new URLSearchParams(location.search).get('db');if(q)window.OQ_LIVE_DB=q}catch(e){}
+    /* the database comes from the config script and from nowhere else: read it
+       here, so a config that lands a moment late still counts */
+    if(!window.OQ_LIVE_DB){
+      var c=window.OQ_FIREBASE_CONFIG;
+      if(c&&c.databaseURL)window.OQ_LIVE_DB=c.databaseURL;
+    }
     return window.OQ_LIVE_DB||'';
   }
-  if(!liveDb())window.OQ_LIVE_DB=(window.OQ_FIREBASE_CONFIG&&window.OQ_FIREBASE_CONFIG.databaseURL)||'https://oqab-english---staging-default-rtdb.europe-west1.firebasedatabase.app';
+  /* No database configured, no room. This line used to end in a hard-coded
+     staging database, so a page that ran before firebase-config.js wrote a real
+     class into staging. The config is the only source now: no fallback URL. */
+  if(!liveDb())window.OQ_LIVE_DB='';
   var oqAuth=(function(){
     var base=window.OQ_LIVE_AUTH_BASE||'https://identitytoolkit.googleapis.com';
     var key=window.OQ_LIVE_KEY||((window.OQ_FIREBASE_CONFIG&&window.OQ_FIREBASE_CONFIG.apiKey)||'');
@@ -133,7 +142,7 @@ button:disabled{opacity:.5}
   var params=new URLSearchParams(location.search);
   var LS_CODE='oqlive.code', LS_NAME='oqlive.name', LS_PID='oqlive.pid', LS_JOIN='oqlive.joined';
   var myJoined=0; try{myJoined=parseInt(localStorage.getItem(LS_JOIN)||'0',10)||0}catch(e){}
-  var code=(params.get('code')||localStorage.getItem(LS_CODE)||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,6);
+  var code=(params.get('code')||localStorage.getItem(LS_CODE)||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
   var name=localStorage.getItem(LS_NAME)||'';
   var pid=null;   /* set from the silent sign-in: a student owns the entry carrying their id */
   var room=null, relay=null, joined=false, tick=null, sentQ=-1, shownQid=null, repaired=0;
@@ -449,7 +458,7 @@ button:disabled{opacity:.5}
       '<button class="go" id="go">Continue</button>'+
       '<p class="small" style="margin-top:.8rem">No account needed. You type a name and play.</p></div>';
     document.getElementById('go').onclick=function(){
-      var v=(document.getElementById('c').value||'').toUpperCase().replace(/[^A-Z]/g,'');
+      var v=(document.getElementById('c').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
       if(v.length!==6){document.getElementById('e').textContent='The code is six letters.';return}
       code=v;localStorage.setItem(LS_CODE,code);join();
     };
@@ -661,6 +670,16 @@ button:disabled{opacity:.5}
   }
 
   function join(){
+    if(!liveDb()){
+      /* No room server: say so, never join something that only exists here. */
+      try{app.innerHTML='<div class="panel"><h1>Join a live quiz</h1>'+
+        '<p class="err">This page could not load the room server, so it cannot join the room. Nothing was sent.</p>'+
+        '<p class="small">Reload the page and enter the code again.</p>'+
+        '<div><button class="go" id="dbretry2">Reload</button></div></div>';
+        var rb=document.getElementById('dbretry2'); if(rb)rb.onclick=function(){location.reload();};
+      }catch(e){}
+      return;
+    }
     if(!code){screenCode();return}
     if(!name){screenName();return}
     /* join time is the one place a stale page is stopped: it refreshes first,
@@ -812,10 +831,12 @@ button:disabled{opacity:.5}
     try{clearInterval(tick)}catch(e){}
     freshChecked=false;
     ensureFresh(function(){
-      app.innerHTML='<div class="panel wait"><div class="big">This page could not join the room</div>'+
-        '<p>Your name and the room code are kept. Reload to get the current version, then join again.</p>'+
+      /* The page is current, so a refusal is the room's answer: it has been
+         closed or it is gone. Say that, and do not invite a retry loop. */
+      app.innerHTML='<div class="panel wait"><div class="big">This room is closed</div>'+
+        '<p>The host has finished this room, so there is nothing to join. Ask for the new code, or open the link again.</p>'+
         '<p class="small">Room <b>'+esc(code)+'</b></p>'+
-        '<button class="go" id="joinreload">Reload and join</button></div>';
+        '<button class="ghost" id="joinreload">Reload the page</button></div>';
       var r=document.getElementById('joinreload');
       if(r)r.onclick=function(){ try{localStorage.setItem(LS_CODE,code);localStorage.setItem(LS_NAME,name);}catch(e){} location.reload(); };
     });
@@ -964,6 +985,15 @@ var have=getPath(room||{},'answers/'+m.questionId+'/'+pid);if(have){render();ret
       oqAuth.retry().then(boot).catch(function(){screenAuthBusy()});
     };
   }
+  if(!liveDb()){
+    /* No room server, so there is nothing to join. Say that plainly and stop
+       before any identity or room call is made. */
+    app.innerHTML='<div class="panel"><h1>Join a live quiz</h1>'+
+      '<p class="err">This page could not load the room server, so it cannot join the room. Nothing was sent.</p>'+
+      '<p class="small">Reload the page and enter the code again.</p>'+
+      '<div><button class="go" id="dbretry2">Reload</button></div></div>';
+    var rb2=document.getElementById('dbretry2'); if(rb2)rb2.onclick=function(){location.reload()};
+  }else{
   oqAuth.ready.then(boot).catch(function(e){
     try{window.__authErr={code:(e&&e.code)||'',msg:(e&&e.message)||String(e)}}catch(x){}
     var busy=(e&&(e.code==='busy'||/TOO_MANY|QUOTA|429|busy/i.test(String(e.code||e.message||''))));
@@ -974,6 +1004,7 @@ var have=getPath(room||{},'answers/'+m.questionId+'/'+pid);if(have){render();ret
     var r=document.getElementById('authretry');
     if(r)r.onclick=function(){r.disabled=true;r.textContent='Trying…';oqAuth.retry().then(boot).catch(function(){location.reload()})};
   });
+  }
 })();
 </script>
 </body>

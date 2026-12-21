@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
-<head><script src="/preview/shared/env-scope.js"></script><meta name="robots" content="noindex,nofollow">
-<meta charset="utf-8">
+<head><script src="/preview/shared/env-scope.js"></script>
+<meta charset="utf-8"><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Create your quiz | Oqab Practice</title>
 <meta name="description" content="Create your own quiz in one screen: paste your questions, mark the right answer with (correct), and play it Solo, Team or Live.">
@@ -38,7 +38,7 @@
   #qr{display:none;margin:.8rem 0 0;text-align:center}
   #qr img{width:180px;height:180px;image-rendering:pixelated}
 </style>
-<script src="/preview/shared/count-guard.js?v=v1.28"></script>
+<script src="/preview/shared/count-guard.js?v=v1.29"></script>
 </head>
 <body>
 <div class="wrap">
@@ -133,10 +133,10 @@ D. playing</pre>
   <p class="hint">Need help? <a href="how-to-make-a-quiz.html" style="color:var(--navy)">How to make a quiz</a> explains the format, with an example you can copy.</p>
 </div>
 
-<script src="/preview/shared/firebase-config.js?v=v1.28"></script>
-<script src="/preview/shared/quiz-validate.js?v=v1.28"></script>
-<script src="/preview/shared/quizzes.js?v=v1.28"></script>
-<script src="/preview/shared/account.js?v=v1.28"></script>
+<script src="/preview/shared/firebase-config.js?v=v1.29"></script>
+<script src="/preview/shared/quiz-validate.js?v=v1.29"></script>
+<script src="/preview/shared/quizzes.js?v=v1.29"></script>
+<script src="/preview/shared/account.js?v=v1.29"></script>
 <script>
 (function () {
   'use strict';
@@ -392,7 +392,11 @@ D. playing</pre>
         .then(function (id) {
           settled = true; clearTimeout(guard);
           st.innerHTML = 'Saved to your account. <a href="/preview/quizzes/play/?id=' + encodeURIComponent(id) + '">Open it from your account</a>';
-          $('where').textContent = 'This quiz is in your account now, and the link above still works.';
+          /* #where is only drawn when the quiz was not already in the account:
+             a second save on the same screen has no such line, and setting it
+             threw on every repeat save. */
+          var whereLine=$('where');
+          if(whereLine)whereLine.textContent = 'This quiz is in your account now, and the link above still works.';
         }, function (e) {
           settled = true; clearTimeout(guard);
           /* No connection: say what actually happened, in the page's own voice,
