@@ -1419,3 +1419,29 @@ body.is-projector .game-bar__title small{color:var(--ink-soft)!important}
     inset-block-end:calc(.75rem + env(safe-area-inset-bottom,0px));
   }
 }
+
+/* ---------- phone dock: the character never floats over the lesson ----------
+   At 390 the cards run edge to edge, so there is no gutter a 56px bird can
+   occupy without sitting on a heading or body text. Below 600px the slot
+   therefore leaves the floating layer and becomes a band at the end of the
+   hero: the bird stands in its own reserved space, right aligned, and no
+   content can pass under it. From 600px up the shell has a real gutter and
+   the corner dock above takes over again. */
+@media (max-width: 600px){
+  .mascot-slot, [data-oqab-mascot-slot]{
+    position: relative !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: calc(var(--mascot-size, 56px) * 1.72) !important;
+    margin: .25rem 0 0 !important;
+    pointer-events: none;
+  }
+  .mascot-slot > *, [data-oqab-mascot-slot] > *{
+    position: absolute !important;
+    inset: auto calc(16px + env(safe-area-inset-right, 0px)) 0 auto !important;
+    pointer-events: auto;
+  }
+}
