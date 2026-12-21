@@ -54,7 +54,7 @@
 
   var STYLE_ID = 'oqm-style';
   var CSS = [
-    '.oqm{--oqm-h:132px;--oqm-u:calc(var(--oqm-h)/1000);position:absolute;left:0;top:0;width:calc(598*var(--oqm-u));height:calc(1020*var(--oqm-u));z-index:60;pointer-events:none;-webkit-tap-highlight-color:transparent}',
+    '.oqm{--oqm-h:132px;--oqm-u:calc(var(--oqm-h)/1000);position:absolute;left:0;top:0;transform:translate(-50%,-100%);width:calc(598*var(--oqm-u));height:calc(1020*var(--oqm-u));z-index:60;pointer-events:none;-webkit-tap-highlight-color:transparent}',
     '.oqm *{box-sizing:border-box}',
     '.oqm__btn{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;border-radius:14px;transform-origin:50% 92%}',
     '.oqm__btn:focus-visible{outline:3px solid #ba8033;outline-offset:4px}',
@@ -63,7 +63,7 @@
     '.oqm__pose.is-on{opacity:1}',
     '.oqm.is-breathing .oqm__stage{animation:oqm-breathe 5.2s ease-in-out infinite}',
     '@keyframes oqm-breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.006,1.014)}}',
-    '.oqm.is-corner{position:fixed;right:18px;bottom:16px;left:auto;top:auto;width:calc(598*var(--oqm-u));height:calc(1020*var(--oqm-u))}',
+    '.oqm.is-corner{position:fixed;right:18px;bottom:16px;left:auto;top:auto;transform:none;width:calc(598*var(--oqm-u));height:calc(1020*var(--oqm-u))}',
     '.oqm__bubble{position:absolute;left:50%;bottom:calc(100% - 8px);transform:translate(-50%,4px);max-width:230px;width:max-content;background:#fffdf6;color:#1b3b34;border:1px solid #dcd8c6;border-radius:14px;padding:9px 12px;font:500 14px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 6px 18px rgba(20,40,35,.10);opacity:0;transition:opacity .18s ease,transform .18s ease;pointer-events:none;z-index:2}',
     '.oqm__bubble.is-on{opacity:1;transform:translate(-50%,0)}',
     '.oqm__bubble::after{content:"";position:absolute;left:50%;top:100%;width:10px;height:10px;margin-left:-5px;background:#fffdf6;border-right:1px solid #dcd8c6;border-bottom:1px solid #dcd8c6;transform:translateY(-5px) rotate(45deg)}',
