@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-<head><script src="/preview/shared/env-scope.js?v=v1.29"></script>
+<head><script src="/preview/shared/env-scope.js?v=v1.30"></script>
 <meta charset="utf-8">
 <link rel="icon" href="../assets/logo/1-icon-512.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.29">
+<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.30">
 <style>
 :root{--navy:#0b2545;--navy2:#123566;--green:#1f6b4f;--red:#a63512;--ink:#12233b;--cream:#fbf7ee}
 *{box-sizing:border-box}
@@ -43,16 +43,16 @@ button:disabled{opacity:.5}
 .dots{display:inline-block;animation:pulse 1.4s infinite}
 @keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
 </style>
-<script src="/preview/shared/count-guard.js?v=v1.29"></script>
+<script src="/preview/shared/count-guard.js?v=v1.30"></script>
 </head>
 <body>
 <div class="nav" id="nav"></div>
 <div id="app"></div>
-<script src="/preview/shared/footer.js?v=v1.29"></script>
-<script src="/preview/shared/nav.js?v=v1.29"></script>
-<script src="/preview/shared/firebase-config.js?v=v1.29"></script>
-<script src="/preview/shared/live-contract.js?v=v1.29"></script>
-<script src="/preview/shared/live-room.js?v=v1.29"></script>
+<script src="/preview/shared/footer.js?v=v1.30"></script>
+<script src="/preview/shared/nav.js?v=v1.30"></script>
+<script src="/preview/shared/firebase-config.js?v=v1.30"></script>
+<script src="/preview/shared/live-contract.js?v=v1.30"></script>
+<script src="/preview/shared/live-room.js?v=v1.30"></script>
 
 <script>
 /* Live quiz - player page.
@@ -450,6 +450,17 @@ button:disabled{opacity:.5}
   window.OQ_LIVE_INVITE_CHECK=showInviteMismatch;
 
   /* ---- screens ---- */
+
+  /* A cached copy of the config is not proof that the room server is reachable
+     now. One cache-bypassed read decides it; if it fails, the page refuses
+     instead of working from what it remembers. */
+  function freshConfig(done){
+    var tag=null;
+    try{tag=document.querySelector('script[src*="firebase-config.js"]')}catch(e){}
+    if(!tag||!tag.src){done(false);return}
+    var u=tag.src+(tag.src.indexOf('?')>=0?'&':'?')+'fresh='+Date.now();
+    fetch(u,{cache:'no-store'}).then(function(r){done(!!r.ok)},function(){done(false)});
+  }
   function screenCode(msg){
     app.innerHTML='<div class="panel"><h1>Join a live quiz</h1>'+
       '<p class="small">Type the code from the board.</p>'+
@@ -738,7 +749,7 @@ button:disabled{opacity:.5}
            moment before it. Draw from an explicit read of the room the moment
            the rejoin is acknowledged, and keep drawing on every later snapshot:
            no timer is load-bearing, so a slow phone cannot miss the question. */
-        joined=true;
+        joined=true;watchRoom();
         /* Join first, subscribe second: participation is proved by this roster
            node, so a stream opened before it would be refused and the player
            would sit on a blank room. */
@@ -757,7 +768,7 @@ button:disabled{opacity:.5}
         if(isRefusal(e)){screenRefused();return}
         screenJoinFailed('The room could not be reached. Check the connection and try again.');
       });
-    }else{joined=true;render()}
+    }else{joined=true;watchRoom();render()}
   }
   function showAnswerFailed(){
     var e=document.getElementById('anserr');
@@ -870,9 +881,40 @@ var have=getPath(room||{},'answers/'+m.questionId+'/'+pid);if(have){render();ret
         .catch(function(){ showAnswerFailed(); });
     }
   }
+  /* A student already in the room has to be told when the room goes away. The
+     host deletes the room, the stream delivers an empty room, and the lobby
+     screen would otherwise keep saying "waiting for the host" for ever. The
+     empty delivery is confirmed with one read before the screen changes, so a
+     reconnect that arrives empty for a moment does not accuse the room. */
+  /* The stream does not always tell a player that the room was deleted - a
+     deleted room can simply stop answering - so while a student is in a room
+     the page asks whether it still exists, slowly, and says so when it does
+     not. Two misses in a row, so one slow answer is not an accusation. */
+  var watchTimer=null, watchMisses=0;
+  function watchRoom(){
+    if(watchTimer)return;
+    watchTimer=setInterval(function(){
+      if(!joined){return}
+      metaNow().then(function(mm){
+        if(mm){watchMisses=0;return}
+        watchMisses++;
+        if(watchMisses>=2){try{clearInterval(watchTimer)}catch(e){}watchTimer=null;screenFinished();}
+      },function(){});
+    },8000);
+  }
+  var hadRoom=false, goneCheck=false;
   function onRoom(r){
     room=r||{};
     if(!joined){return}
+    if(getPath(room,'public/meta')){hadRoom=true;render();return}
+    if(!hadRoom||goneCheck){render();return}
+    goneCheck=true;
+    metaNow().then(function(mm){
+      goneCheck=false;
+      if(!mm){screenFinished();return}
+      setPath(room,'public/meta',mm);
+      render();
+    },function(){goneCheck=false;render()});
     render();
   }
   window.addEventListener('pagehide',function(){try{if(relay&&relay.close)relay.close()}catch(e){}});
@@ -994,6 +1036,15 @@ var have=getPath(room||{},'answers/'+m.questionId+'/'+pid);if(have){render();ret
       '<div><button class="go" id="dbretry2">Reload</button></div></div>';
     var rb2=document.getElementById('dbretry2'); if(rb2)rb2.onclick=function(){location.reload()};
   }else{
+  freshConfig(function(freshOk){
+  if(!freshOk){
+    app.innerHTML='<div class="panel"><h1>Join a live quiz</h1>'+
+      '<p class="err">This page could not load the room server, so it cannot join the room. Nothing was sent.</p>'+
+      '<p class="small">Reload the page and enter the code again.</p>'+
+      '<div><button class="go" id="dbretry3">Reload</button></div></div>';
+    var rb3=document.getElementById('dbretry3'); if(rb3)rb3.onclick=function(){location.reload()};
+    return;
+  }
   oqAuth.ready.then(boot).catch(function(e){
     try{window.__authErr={code:(e&&e.code)||'',msg:(e&&e.message)||String(e)}}catch(x){}
     var busy=(e&&(e.code==='busy'||/TOO_MANY|QUOTA|429|busy/i.test(String(e.code||e.message||''))));
@@ -1003,6 +1054,7 @@ var have=getPath(room||{},'answers/'+m.questionId+'/'+pid);if(have){render();ret
       '<button class="go" id="authretry">Try again</button></div>';
     var r=document.getElementById('authretry');
     if(r)r.onclick=function(){r.disabled=true;r.textContent='Trying…';oqAuth.retry().then(boot).catch(function(){location.reload()})};
+  });
   });
   }
 })();

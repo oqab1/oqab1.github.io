@@ -38,7 +38,7 @@
   #qr{display:none;margin:.8rem 0 0;text-align:center}
   #qr img{width:180px;height:180px;image-rendering:pixelated}
 </style>
-<script src="/preview/shared/count-guard.js?v=v1.29"></script>
+<script src="/preview/shared/count-guard.js?v=v1.30"></script>
 </head>
 <body>
 <div class="wrap">
@@ -133,10 +133,10 @@ D. playing</pre>
   <p class="hint">Need help? <a href="how-to-make-a-quiz.html" style="color:var(--navy)">How to make a quiz</a> explains the format, with an example you can copy.</p>
 </div>
 
-<script src="/preview/shared/firebase-config.js?v=v1.29"></script>
-<script src="/preview/shared/quiz-validate.js?v=v1.29"></script>
-<script src="/preview/shared/quizzes.js?v=v1.29"></script>
-<script src="/preview/shared/account.js?v=v1.29"></script>
+<script src="/preview/shared/firebase-config.js?v=v1.30"></script>
+<script src="/preview/shared/quiz-validate.js?v=v1.30"></script>
+<script src="/preview/shared/quizzes.js?v=v1.30"></script>
+<script src="/preview/shared/account.js?v=v1.30"></script>
 <script>
 (function () {
   'use strict';
@@ -343,7 +343,7 @@ D. playing</pre>
           ? '<p class="err" data-testid="account-state" style="margin:.5rem 0 0"><b>Not saved to your account:</b> ' + esc(acct.why) + '. It is still on this device - press Save to my account to try again.</p>'
           : acct.account === 'signedout'
             ? '<p class="hint" data-testid="account-state" style="margin:.5rem 0 0">It is on this device only. <a href="/preview/account/">Sign in or create a free account</a> to open it anywhere and to host it live.</p>'
-            : '<p class="hint" data-testid="where" style="margin:.5rem 0 0">It opens from this link and stays on this device. Save it to your account to open it on another device.</p>') +
+            : '<p class="hint" data-testid="where" style="margin:.5rem 0 0">It stays on this device, so it cannot be shared yet. Save it to your account to share it and open it anywhere.</p>') +
       '<div class="bar" style="margin-top:.5rem">' +
       '<button class="btn btn-green" type="button" id="tosave" data-testid="save-to-account">Save to my account</button>' +
       '<span class="hint" id="savestate" data-testid="save-state" aria-live="polite"></span></div>' +
