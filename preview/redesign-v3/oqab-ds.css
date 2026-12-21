@@ -1445,3 +1445,13 @@ body.is-projector .game-bar__title small{color:var(--ink-soft)!important}
     pointer-events: auto;
   }
 }
+
+/* ---------- display panel: controls never clip at laptop width ----------
+   The Teaching font segmented control is 222px wide on its own, which is
+   wider than the row's control column at 1280, so it used to run 35px past
+   the panel's right edge and lose its last button. Rows now wrap: the label
+   keeps its column and the control drops to its own line when it does not
+   fit, and a control wider than the panel wraps its own buttons. */
+.pop__row{flex-wrap:wrap}
+.pop__label{flex:1 1 132px;min-width:0}
+.pop__row .seg{flex:0 1 auto;max-width:100%;flex-wrap:wrap;justify-content:flex-start}
