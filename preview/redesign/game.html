@@ -4,23 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Oqab English · Design prototype — Game</title>
+<title>Oqab English · Design prototype v2 — Game</title>
 <meta name="theme-color" content="#0A1A2A">
 <link rel="icon" href="/preview/assets/logo/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ds.css?v=2">
+<link rel="stylesheet" href="ds.css?v=3">
+<link rel="stylesheet" href="ds2.css?v=3">
 <style>
-  .proto-bar{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;
-    background:#050F1A;color:var(--on-dark);font-size:.78rem;font-weight:650;padding:.42rem var(--gutter);border-bottom:1px solid rgba(247,243,232,.08)}
+  .proto-bar{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;background:#050F1A;color:var(--on-dark);font-size:.78rem;font-weight:650;padding:.42rem var(--gutter);border-bottom:1px solid rgba(247,243,232,.08)}
   .proto-bar b{color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
-  .board-head{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap;margin-bottom:var(--sp-3)}
-  .board-head h1{font-size:clamp(1.3rem,2.4vw,1.9rem);margin:0}
-  .board-head span{font-size:.82rem;color:var(--on-dark-muted)}
-  .legend{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:var(--sp-3);font-size:.76rem;color:var(--on-dark-muted)}
-  .legend span{display:inline-flex;align-items:center;gap:.4rem}
-  .legend i{width:12px;height:12px;border-radius:4px;display:block}
 </style>
 </head>
 <body class="game-page">
@@ -30,88 +24,55 @@
   <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></symbol>
   <symbol id="i-trophy" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 4h8v5a4 4 0 0 1-8 0zM8 5H5v2a3 3 0 0 0 3 3M16 5h3v2a3 3 0 0 1-3 3M10 13h4v4h-4zM8 20h8"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/></symbol>
 </svg>
 
-<div class="proto-bar"><b>Prototype</b> Oqab English v2 · classroom game · demo board, nothing saved</div>
+<div class="proto-bar"><b>Prototype v2</b> game · the v1.30 rules, unchanged · demo session</div>
 <div class="progress-rail"><i></i></div>
 
 <div class="wrap">
   <div class="game-top">
     <a class="brand" href="index.html">
       <img class="brand__mark" src="/preview/assets/logo/header-dark.png" alt="" width="40" height="40">
-      <span class="brand__name" style="color:var(--on-dark)">Oqab Practice<small>Team game · Grade 7 · Unit 1</small></span>
+      <span class="brand__name" style="color:var(--on-dark)">Oqab Practice<small>Team game · demo session</small></span>
     </a>
     <div class="game-top__right">
       <button class="btn btn--onDark btn--sm" data-set-sound="on"><svg class="ico"><use href="#i-sound"/></svg> <span data-sound-label>Sound: off</span></button>
-      <button class="btn btn--onDark btn--sm" data-podium><svg class="ico"><use href="#i-trophy"/></svg> Finish &amp; podium</button>
-      <button class="btn btn--onDark btn--sm" data-pop-toggle aria-label="Display settings"><svg class="ico"><use href="#i-settings"/></svg> Display</button>
+      <button class="btn btn--onDark btn--sm" data-projector aria-pressed="false">Projector mode</button>
+      <button class="btn btn--onDark btn--sm" data-fullscreen><svg class="ico"><use href="#i-expand"/></svg> Full screen</button>
+      <button class="btn btn--onDark btn--sm" data-podium><svg class="ico"><use href="#i-trophy"/></svg> Finish</button>
+      <button class="btn btn--onDark btn--sm" data-pop-toggle aria-label="Display settings"><svg class="ico"><use href="#i-settings"/></svg></button>
     </div>
     <div class="pop" role="dialog" aria-label="Display settings" style="inset-inline-end:var(--gutter)">
       <h4>Display</h4>
-      <div class="pop__row">
-        <span class="pop__label">Animation<span class="pop__hint">Calm mode for the classroom</span></span>
-        <div class="seg"><button data-set-motion="on">On</button><button data-set-motion="off">Off</button></div>
-      </div>
-      <div class="pop__row">
-        <span class="pop__label">Sound<span class="pop__hint">Score blips and fanfare</span></span>
-        <div class="seg"><button data-set-sound="on">On</button><button data-set-sound="off">Off</button></div>
-      </div>
-      <div class="pop__row">
-        <span class="pop__label">Theme<span class="pop__hint">The game is dark by design</span></span>
-        <div class="seg"><button data-set-theme="dark">Dark</button><button data-set-theme="light">Light</button></div>
-      </div>
+      <div class="pop__row"><span class="pop__label">Animation<span class="pop__hint">Calm mode for the classroom</span></span>
+        <div class="seg"><button data-set-motion="on">On</button><button data-set-motion="off">Off</button></div></div>
+      <div class="pop__row"><span class="pop__label">Sound<span class="pop__hint">Score blips and fanfare</span></span>
+        <div class="seg"><button data-set-sound="on">On</button><button data-set-sound="off">Off</button></div></div>
+      <div class="pop__row"><span class="pop__label">Theme<span class="pop__hint">The game is dark by design</span></span>
+        <div class="seg"><button data-set-theme="dark">Dark</button><button data-set-theme="light">Light</button></div></div>
     </div>
   </div>
 </div>
 
 <main class="wrap game-shell" data-game>
   <section>
-    <div class="board-head">
-      <h1>Pick a tile, Team A.</h1>
-      <span>20 tiles · 2 power-ups · 1 gift round · +15 correct, −5 wrong</span>
+    <div class="game-bar">
+      <div class="game-bar__title" data-quizname>Grade 7 · Unit 1 — Kinds of Sentences<small>Quiz name stays on screen for the whole game</small></div>
+      <div class="game-bar__spacer"></div>
+      <div class="chip chip--onDark">Turn: <b data-turn-name style="margin-inline-start:.3rem">Team A</b></div>
+      <div class="chip chip--onDark">+15 correct · −5 wrong</div>
     </div>
 
-    <div class="board" role="grid" aria-label="Game board">
-      <button class="tile" data-q="0"><span>1</span><span class="tile__lab">Statement</span></button>
-      <button class="tile" data-q="1"><span>2</span><span class="tile__lab">Identify</span></button>
-      <button class="tile tile--power" data-kind="power" data-power="Fifty"><span>50:50</span><span class="tile__lab">Power-up</span></button>
-      <button class="tile" data-q="2"><span>4</span><span class="tile__lab">Complete</span></button>
-      <button class="tile" data-q="3"><span>5</span><span class="tile__lab">Odd one out</span></button>
+    <div class="board" data-board role="grid" aria-label="Game board"></div>
 
-      <button class="tile" data-q="4"><span>6</span><span class="tile__lab">Revise</span></button>
-      <button class="tile" data-q="5"><span>7</span><span class="tile__lab">End marks</span></button>
-      <button class="tile" data-q="6"><span>8</span><span class="tile__lab">Identify</span></button>
-      <button class="tile tile--gift" data-kind="gift"><span>Gift</span><span class="tile__lab">All teams +10</span></button>
-      <button class="tile" data-q="7"><span>10</span><span class="tile__lab">End marks</span></button>
+    <p style="font-size:.78rem;color:var(--on-dark-muted);margin-top:var(--sp-3)">
+      One tile per question, exactly as the engine builds it. A power-up is never shown on the board: it is drawn after a correct answer, at the engine's 20% chance, from the six approved kinds.
+    </p>
 
-      <button class="tile" data-q="8"><span>11</span><span class="tile__lab">Punctuate</span></button>
-      <button class="tile" data-q="9"><span>12</span><span class="tile__lab">Identify</span></button>
-      <button class="tile" data-q="10"><span>13</span><span class="tile__lab">Exclamatory</span></button>
-      <button class="tile tile--power" data-kind="power" data-power="Freeze"><span>Freeze</span><span class="tile__lab">Power-up</span></button>
-      <button class="tile" data-q="11"><span>15</span><span class="tile__lab">Punctuate</span></button>
-
-      <button class="tile" data-q="12"><span>16</span><span class="tile__lab">Identify</span></button>
-      <button class="tile" data-q="13"><span>17</span><span class="tile__lab">Pairs</span></button>
-      <button class="tile" data-q="14"><span>18</span><span class="tile__lab">Odd one out</span></button>
-      <button class="tile" data-q="0"><span>19</span><span class="tile__lab">Statement</span></button>
-      <button class="tile" data-q="1"><span>20</span><span class="tile__lab">Identify</span></button>
-    </div>
-
-    <div class="legend">
-      <span><i style="background:rgba(233,186,98,.6)"></i> power-up tile</span>
-      <span><i style="background:rgba(87,186,140,.55)"></i> gift round</span>
-      <span><i style="background:rgba(247,243,232,.18)"></i> question</span>
-    </div>
-
-    <div class="teams">
-      <div class="team"><span class="team__dot" style="background:#E9BA62"></span><span class="team__name">Team A</span><span class="team__score">0</span></div>
-      <div class="team"><span class="team__dot" style="background:#57BA8C"></span><span class="team__name">Team B</span><span class="team__score">0</span></div>
-      <div class="team"><span class="team__dot" style="background:#7FB6E8"></span><span class="team__name">Team C</span><span class="team__score">0</span></div>
-      <div class="team"><span class="team__dot" style="background:#E8927C"></span><span class="team__name">Team D</span><span class="team__score">0</span></div>
-      <div class="team"><span class="team__dot" style="background:#C4A6E8"></span><span class="team__name">Team E</span><span class="team__score">0</span></div>
-    </div>
-
-    <div class="podium" data-podium-box hidden></div>
+    <div class="teams" data-teams></div>
+    <div class="powercard" data-powercard hidden></div>
+    <div class="podium-wrap" data-podium-box hidden style="margin-top:var(--sp-5)"></div>
   </section>
 
   <aside>
@@ -127,29 +88,31 @@
         </div>
         <button class="btn btn--onDark btn--sm" data-timer-toggle>Start timer</button>
       </div>
-      <p style="font-size:.78rem;color:var(--on-dark-muted);margin:.7rem 0 0">30 seconds a question. The ring drains; the number is for the back row.</p>
+      <p style="font-size:.78rem;color:var(--on-dark-muted);margin:.7rem 0 0">30 seconds a question. A frozen team plays its next turn on half the timer, exactly as the engine does it.</p>
     </div>
 
     <div class="panel" style="margin-top:var(--sp-3)">
-      <h3>Power-ups</h3>
-      <p style="font-size:.8rem;color:var(--on-dark-muted);margin:0">Earned with a correct answer, played on the next team.</p>
-      <div class="powerbar">
-        <button class="power" data-msg="Fifty: two wrong options removed"><span>50</span>Fifty</button>
-        <button class="power" data-msg="Freeze: the team's clock stops for 10s"><span>❄</span>Freeze</button>
-        <button class="power" data-msg="Power Shift: swap scores with the leader"><span>⇄</span>Shift</button>
-        <button class="power" data-msg="Rebound: +5 if answered within 5 seconds"><span>↺</span>Rebound</button>
-        <button class="power" data-msg="Swap: hand the question to another team"><span>⇋</span>Swap</button>
-        <button class="power" data-msg="Final Five: last five questions are worth double"><span>5</span>Final Five</button>
-      </div>
+      <h3>The six power-ups</h3>
+      <ul style="font-size:.8rem;color:var(--on-dark-muted);padding-inline-start:1rem;margin:0;display:grid;gap:.45rem">
+        <li><b>Steal</b> — take up to 15 from a team not on zero.</li>
+        <li><b>Power Shift</b> — move up to 30 from a team ahead; +15 if nobody is.</li>
+        <li><b>Freeze</b> — a chosen team plays its next turn on half the timer.</li>
+        <li><b>Double or Nothing</b> — safe (+15 / −5) or risk (+30 / −10).</li>
+        <li><b>50:50</b> — two wrong options removed.</li>
+        <li><b>Shield</b> — blocks the next Steal, Freeze or Shift.</li>
+      </ul>
+      <p style="font-size:.74rem;color:var(--on-dark-muted);margin:.7rem 0 0">Draws at 20% after a correct answer. The gift card is separate: 10%, steal up to 15, at most three a game.</p>
     </div>
 
     <div class="panel" style="margin-top:var(--sp-3)">
-      <h3>How this page behaves</h3>
+      <h3>What this skin adds</h3>
       <ul style="font-size:.82rem;color:var(--on-dark-muted);padding-inline-start:1rem;margin:0;display:grid;gap:.4rem">
-        <li>Big type and high contrast for the projector.</li>
-        <li>Score changes animate, then settle.</li>
-        <li>Animation can be switched off entirely, and respects the device's reduced-motion setting.</li>
-        <li>Sound is off until someone turns it on.</li>
+        <li>Tiles open and questions reveal with motion.</li>
+        <li>Each power-up has its own animation and its own card.</li>
+        <li>Scores move between teams visibly, never below zero.</li>
+        <li>Podium builds after the last tile.</li>
+        <li>Projector mode enlarges tiles, scores and answers.</li>
+        <li>Motion can be switched off; the timer and scoring never depend on it.</li>
       </ul>
     </div>
   </aside>
@@ -157,21 +120,23 @@
 
 <div class="modal" data-qmodal role="dialog" aria-label="Question">
   <div class="modal__box">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:var(--sp-3)">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:.8rem;margin-bottom:var(--sp-3);flex-wrap:wrap">
       <span class="chip" data-qteam>Team A answering</span>
-      <span class="chip chip--gold" data-qpoints>+15 correct · −5 wrong</span>
-      <button class="icon-btn" data-skip aria-label="Close"><svg><use href="#i-close"/></svg></button>
+      <span class="chip chip--line" data-quizname>Grade 7 · Unit 1</span>
+      <button class="icon-btn" aria-label="Close"><svg><use href="#i-close"/></svg></button>
     </div>
     <p class="modal__stem" data-qstem></p>
     <div class="modal__opts" data-qopts></div>
     <div class="feedback" data-qwhy hidden style="margin-top:var(--sp-3)"></div>
     <div class="modal__foot">
       <span style="font-size:.8rem;color:var(--muted)">Answer, read the reason, then the next team is up.</span>
-      <button class="btn btn--sm" data-skip>Skip</button>
     </div>
   </div>
 </div>
 
-<script src="ds.js?v=2"></script>
+<script src="content-data.js?v=3"></script>
+<script src="content.js?v=3"></script>
+<script src="falcon.js?v=3"></script>
+<script src="ds.js?v=3"></script>
 </body>
 </html>

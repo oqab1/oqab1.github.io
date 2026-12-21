@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Oqab English · Design prototype v2 — Vocabulary</title>
+<meta name="theme-color" content="#FAF7EF">
+<link rel="icon" href="/preview/assets/logo/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ds.css?v=3">
+<link rel="stylesheet" href="ds2.css?v=3">
+<style>
+  .proto-bar{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;background:var(--navy);color:var(--on-dark);font-size:.78rem;font-weight:650;padding:.42rem var(--gutter)}
+  .proto-bar b{color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M4.8 20c.6-3.6 3.6-5.6 7.2-5.6s6.6 2 7.2 5.6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 10v4h3l4 3.5v-11L8 10zM16 9.5a4 4 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h13M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="m5 13 4.5 4.5L19 7"/></symbol>
+</svg>
+
+<div class="proto-bar"><b>Prototype v2</b> vocabulary · words and definitions from the live vocabulary app, verbatim</div>
+<div class="progress-rail"><i></i></div>
+
+<header class="site-header">
+  <div class="wrap hdr">
+    <a class="brand" href="index.html">
+      <img class="brand__mark" src="/preview/assets/logo/header-dark.png" alt="" width="40" height="40">
+      <span class="brand__name">Oqab English<small>Mr. Ahmed Oqab</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/preview/oqab-games/">Practice</a>
+      <a href="vocabulary.html" aria-current="page">Vocabulary</a>
+      <a href="/preview/map-training/">MAP</a>
+      <a href="/preview/grammar-grade-7/">Grammar</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="index.html">Prototype home</a>
+    </nav>
+    <div class="hdr__tools">
+      <button class="icon-btn" data-pop-toggle aria-label="Display settings" aria-expanded="false"><svg><use href="#i-settings"/></svg></button>
+      <a class="icon-btn" href="/preview/account/" aria-label="Your account"><svg><use href="#i-user"/></svg></a>
+      <button class="icon-btn burger" data-drawer-open aria-label="Open menu"><svg><use href="#i-menu"/></svg></button>
+    </div>
+    <div class="pop" role="dialog" aria-label="Display settings">
+      <h4>Appearance</h4>
+      <div class="pop__row"><span class="pop__label">Theme<span class="pop__hint">Light, dark, or follow the device</span></span>
+        <div class="seg"><button data-set-theme="auto">Auto</button><button data-set-theme="light">Light</button><button data-set-theme="dark">Dark</button></div></div>
+      <div class="pop__row"><span class="pop__label">Animation<span class="pop__hint">Calm mode for focus</span></span>
+        <div class="seg"><button data-set-motion="on">On</button><button data-set-motion="off">Off</button></div></div>
+      <div class="pop__row"><span class="pop__label">Sound<span class="pop__hint">Card and answer tones</span></span>
+        <div class="seg"><button data-set-sound="on">On</button><button data-set-sound="off">Off</button></div></div>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" aria-hidden="true">
+  <div class="drawer__panel">
+    <div class="drawer__head"><span class="brand__name">Oqab English<small>Menu</small></span>
+      <button class="icon-btn" data-drawer-close aria-label="Close menu"><svg><use href="#i-close"/></svg></button></div>
+    <a href="/preview/english-vocabulary/">Full vocabulary app</a>
+    <a href="/preview/grammar-grade-7/">Grammar</a>
+    <a href="dashboard.html">Student dashboard</a>
+    <a href="index.html">Prototype home</a>
+  </div>
+</div>
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Oqab Vocabulary · Sadlier Workshop, Level B</p>
+      <h1>Words that come back until they stay.</h1>
+      <p class="lead" style="max-width:60ch">Cards flip, definitions and examples are the app's own, and the words you mark “again” return sooner. The full app still holds all 300 words in 15 units.</p>
+      <div class="unit-chips">
+        <button aria-pressed="true">All units</button>
+        <button aria-pressed="false">Unit 4</button>
+        <button aria-pressed="false">Unit 6</button>
+        <button aria-pressed="false">Unit 8</button>
+        <button aria-pressed="false">Unit 9</button>
+        <button aria-pressed="false">Unit 10</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap split">
+    <div class="flash" data-flash>
+      <div style="display:flex;justify-content:space-between;width:min(460px,100%);font-size:.8rem;color:var(--muted);font-weight:700">
+        <span>Card <b data-count>1 / 6</b></span>
+        <span><b data-known>0</b> marked known</span>
+      </div>
+      <div class="flash__bar"><i data-vbar></i></div>
+
+      <button class="flash__card" data-card aria-label="Flip the card">
+        <span class="flash__inner">
+          <span class="face face--front">
+            <span class="face__pos" data-pos>adj</span>
+            <span class="face__word" data-word>grueling</span>
+            <span class="face__say" data-say></span>
+            <span style="font-size:.8rem;color:var(--muted)">Tap the card to turn it over</span>
+          </span>
+          <span class="face face--back">
+            <span class="face__def" data-def></span>
+            <span class="face__ex" data-ex></span>
+            <span style="font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)">Example</span>
+          </span>
+        </span>
+      </button>
+
+      <div class="flash__row">
+        <button class="btn btn--sm btn--ghost" data-prev>Back</button>
+        <button class="btn btn--sm" data-rate="again" data-again>Again</button>
+        <button class="btn btn--sm btn--gold" data-rate="got">Got it</button>
+        <button class="btn btn--sm btn--ghost" data-next-card>Next card</button>
+      </div>
+      <p style="font-size:.8rem;color:var(--muted);text-align:center;max-width:46ch">“Again” brings the word back sooner; “Got it” moves it further away. Nothing is stored on a shared laptop.</p>
+    </div>
+
+    <aside class="side">
+      <div class="card" data-wotd>
+        <p class="eyebrow" style="margin-bottom:.3rem">Word of the day · <span data-unit></span></p>
+        <h3 class="wotd__word" data-w style="font-size:1.7rem">grueling</h3>
+        <p class="wotd__pos" data-pos></p>
+        <p class="wotd__say"><button data-speak aria-label="Hear the word"><svg style="width:15px;height:15px"><use href="#i-sound"/></svg></button><span data-say></span></p>
+        <p data-def style="font-size:.9rem"></p>
+        <p class="wotd__ex" data-ex style="font-size:.88rem"></p>
+        <p style="margin:var(--sp-3) 0 0;font-size:.78rem;color:var(--muted)">Same word, same day, on every page — one source for all of them.</p>
+      </div>
+      <div class="card">
+        <p class="eyebrow" style="margin-bottom:.4rem">This week</p>
+        <div class="kpi">
+          <div><div class="kpi__n">42</div><div class="kpi__l">Cards</div></div>
+          <div><div class="kpi__n">18</div><div class="kpi__l">Known</div></div>
+          <div><div class="kpi__n">4</div><div class="kpi__l">Days</div></div>
+        </div>
+      </div>
+      <div class="card" style="background:var(--gold-tint);border-color:rgba(217,164,65,.35)">
+        <p style="font-size:.86rem;margin:0 0 .5rem"><b>All 300 words</b> live in the app itself — units, quizzes, word games and certificates.</p>
+        <a class="btn btn--sm btn--gold" href="/preview/english-vocabulary/">Open the full app</a>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><div class="foot__bottom" style="margin-top:0;border-top:0">
+    <span>© 2026 Mr. Ahmed Oqab · Created by Mr. Ahmed Oqab</span>
+    <span class="ver">design prototype · v2.0-p2</span>
+  </div></div>
+</footer>
+
+<script src="content-data.js?v=3"></script>
+<script src="content.js?v=3"></script>
+<script src="falcon.js?v=3"></script>
+<script src="ds.js?v=3"></script>
+</body>
+</html>

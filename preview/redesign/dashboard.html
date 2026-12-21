@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Oqab English · Design prototype v2 — Student dashboard</title>
+<meta name="theme-color" content="#FAF7EF">
+<link rel="icon" href="/preview/assets/logo/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ds.css?v=3">
+<link rel="stylesheet" href="ds2.css?v=3">
+<style>
+  .proto-bar{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;background:var(--navy);color:var(--on-dark);font-size:.78rem;font-weight:650;padding:.42rem var(--gutter)}
+  .proto-bar b{color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
+  .kpi-card{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-3);text-align:center}
+  @media(max-width:720px){.kpi-card{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M4.8 20c.6-3.6 3.6-5.6 7.2-5.6s6.6 2 7.2 5.6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h13M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<div class="proto-bar"><b>Prototype v2</b> student dashboard · demo data · nothing saved</div>
+<div class="progress-rail"><i></i></div>
+
+<header class="site-header">
+  <div class="wrap hdr">
+    <a class="brand" href="index.html">
+      <img class="brand__mark" src="/preview/assets/logo/header-dark.png" alt="" width="40" height="40">
+      <span class="brand__name">Oqab English<small>Mr. Ahmed Oqab</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/preview/oqab-games/">Practice</a>
+      <a href="vocabulary.html">Vocabulary</a>
+      <a href="/preview/map-training/">MAP</a>
+      <a href="/preview/grammar-grade-7/">Grammar</a>
+      <a href="dashboard.html" aria-current="page">Dashboard</a>
+      <a href="index.html">Prototype home</a>
+    </nav>
+    <div class="hdr__tools">
+      <button class="icon-btn" data-pop-toggle aria-label="Display settings" aria-expanded="false"><svg><use href="#i-settings"/></svg></button>
+      <a class="icon-btn" href="/preview/account/" aria-label="Your account"><svg><use href="#i-user"/></svg></a>
+      <button class="icon-btn burger" data-drawer-open aria-label="Open menu"><svg><use href="#i-menu"/></svg></button>
+    </div>
+    <div class="pop" role="dialog" aria-label="Display settings">
+      <h4>Appearance</h4>
+      <div class="pop__row"><span class="pop__label">Theme<span class="pop__hint">Light, dark, or follow the device</span></span>
+        <div class="seg"><button data-set-theme="auto">Auto</button><button data-set-theme="light">Light</button><button data-set-theme="dark">Dark</button></div></div>
+      <div class="pop__row"><span class="pop__label">Animation<span class="pop__hint">Calm mode for focus</span></span>
+        <div class="seg"><button data-set-motion="on">On</button><button data-set-motion="off">Off</button></div></div>
+      <div class="pop__row"><span class="pop__label">Sound<span class="pop__hint">Answer feedback</span></span>
+        <div class="seg"><button data-set-sound="on">On</button><button data-set-sound="off">Off</button></div></div>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" aria-hidden="true">
+  <div class="drawer__panel">
+    <div class="drawer__head"><span class="brand__name">Oqab English<small>Menu</small></span>
+      <button class="icon-btn" data-drawer-close aria-label="Close menu"><svg><use href="#i-close"/></svg></button></div>
+    <a href="/preview/account/">Account settings</a>
+    <a href="/preview/grammar-grade-7/">Grammar</a>
+    <a href="vocabulary.html">Vocabulary</a>
+    <a href="index.html">Prototype home</a>
+  </div>
+</div>
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Student dashboard · demo data</p>
+      <h1>Where you are, and what to do next.</h1>
+      <p class="lead" style="max-width:58ch">Not a wall of numbers. Three measures of mastery, a short review list built from the questions you actually missed, and the badges you have earned.</p>
+    </div>
+  </section>
+
+  <div class="wrap split">
+    <div style="display:grid;gap:var(--sp-4)">
+
+      <div class="card reveal">
+        <div class="kpi-card">
+          <div><div class="kpi__n" data-count="128">0</div><div class="kpi__l">Questions this week</div></div>
+          <div><div class="kpi__n" data-count="76">0</div><div class="kpi__l">Correct</div></div>
+          <div><div class="kpi__n" data-count="12">0</div><div class="kpi__l">Day streak</div></div>
+          <div><div class="kpi__n" data-count="4">0</div><div class="kpi__l">Badges</div></div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <p class="eyebrow">Mastery</p>
+        <div class="rings">
+          <div><div class="ring" data-pct="78"><svg viewBox="0 0 100 100"><circle class="ring__track" cx="50" cy="50" r="45"/><circle class="ring__bar" cx="50" cy="50" r="45"/></svg><span class="ring__n">78%</span></div><div class="ring__l">Grammar</div></div>
+          <div><div class="ring" data-pct="64"><svg viewBox="0 0 100 100"><circle class="ring__track" cx="50" cy="50" r="45"/><circle class="ring__bar" cx="50" cy="50" r="45" style="stroke:#D9A441"/></svg><span class="ring__n">64%</span></div><div class="ring__l">Vocabulary</div></div>
+          <div><div class="ring" data-pct="41"><svg viewBox="0 0 100 100"><circle class="ring__track" cx="50" cy="50" r="45"/><circle class="ring__bar" cx="50" cy="50" r="45" style="stroke:#7FB6E8"/></svg><span class="ring__n">41%</span></div><div class="ring__l">MAP reading</div></div>
+        </div>
+        <p style="font-size:.82rem;color:var(--muted);margin:var(--sp-3) 0 0">On the real page these come from the student's own answers and never leave the account.</p>
+      </div>
+
+      <div class="card reveal">
+        <p class="eyebrow">Review built from your mistakes</p>
+        <div class="reco"><span class="reco__dot" style="background:#E8927C"></span><div><p class="reco__t">Interrogative end marks</p><p class="reco__s">4 of the last 6 mistakes came from this · 6-minute lesson</p></div><a class="btn btn--sm" href="lesson.html" style="margin-inline-start:auto">Review</a></div>
+        <div class="reco"><span class="reco__dot" style="background:#E9BA62"></span><div><p class="reco__t">Unit 6 vocabulary: reluctant, inimitable</p><p class="reco__s">Cards marked “again” twice · 12 words due</p></div><a class="btn btn--sm btn--ghost" href="vocabulary.html" style="margin-inline-start:auto">Cards</a></div>
+        <div class="reco"><span class="reco__dot" style="background:#57BA8C"></span><div><p class="reco__t">Reading: author's purpose</p><p class="reco__s">Skill at 41% · one 10-question set</p></div><a class="btn btn--sm btn--ghost" href="/preview/map-training/" style="margin-inline-start:auto">Practise</a></div>
+      </div>
+
+      <div class="card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap">
+          <p class="eyebrow" style="margin:0">Class leaderboard</p>
+          <span style="font-size:.76rem;color:var(--muted)">This week · demo names</span>
+        </div>
+        <div class="lb" data-leaderboard style="margin-top:var(--sp-3)">
+          <div class="lb__row" data-lb-row data-score="780" data-pct="78">
+            <span class="lb__rank" data-rank>1</span>
+            <div><div class="lb__name">Student 7E · 12</div><div class="lb__track"><i class="lb__bar" data-lb-bar></i></div></div>
+            <span class="lb__score">780</span>
+          </div>
+          <div class="lb__row" data-lb-row data-score="640" data-pct="64">
+            <span class="lb__rank" data-rank>2</span>
+            <div><div class="lb__name">Student 7D · 04</div><div class="lb__track"><i class="lb__bar" data-lb-bar></i></div></div>
+            <span class="lb__score">640</span>
+          </div>
+          <div class="lb__row" data-lb-row data-score="520" data-pct="52">
+            <span class="lb__rank" data-rank>3</span>
+            <div><div class="lb__name">Student 7H · 21</div><div class="lb__track"><i class="lb__bar" data-lb-bar></i></div></div>
+            <span class="lb__score">520</span>
+          </div>
+          <div class="lb__row" data-lb-row data-score="410" data-pct="41">
+            <span class="lb__rank" data-rank>4</span>
+            <div><div class="lb__name">You</div><div class="lb__track"><i class="lb__bar" data-lb-bar></i></div></div>
+            <span class="lb__score">410</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <p class="eyebrow">Badges</p>
+        <div class="badges">
+          <button class="badge-btn is-on" data-badge><span class="bi">🎯</span><span>First quiz</span></button>
+          <button class="badge-btn is-on" data-badge><span class="bi">🔥</span><span>7-day streak</span></button>
+          <button class="badge-btn is-on" data-badge><span class="bi">📚</span><span>50 cards</span></button>
+          <button class="badge-btn is-on" data-badge><span class="bi">⚡</span><span>Perfect set</span></button>
+          <button class="badge-btn" data-badge><span class="bi">🏆</span><span>Unit master</span></button>
+          <button class="badge-btn" data-badge><span class="bi">🦅</span><span>100 questions</span></button>
+        </div>
+        <p style="font-size:.8rem;color:var(--muted);margin:var(--sp-3) 0 0">Tap a badge to see the animation. Achievements are drawn from real results on the live page.</p>
+      </div>
+    </div>
+
+    <aside class="side">
+      <div class="card">
+        <p class="eyebrow" style="margin-bottom:.4rem">Next up</p>
+        <ul class="next-list">
+          <li><a href="lesson.html">Lesson 1 · Kinds of sentences</a><span class="tick">5 min</span></li>
+          <li><a href="game.html">Team game · Unit 1</a><span class="tick">15 Qs</span></li>
+          <li><a href="vocabulary.html">Vocabulary cards</a><span class="tick">12 due</span></li>
+        </ul>
+      </div>
+      <div class="card" style="background:var(--green-tint);border-color:rgba(31,107,79,.28)">
+        <p style="font-size:.86rem;margin:0 0 .5rem"><b>For parents:</b> this dashboard is what a progress report is built from — skills mastered, skills needing practice, and the work behind each number.</p>
+        <a class="btn btn--sm" href="/preview/diagnostic/">Open the diagnostic</a>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><div class="foot__bottom" style="margin-top:0;border-top:0">
+    <span>© 2026 Mr. Ahmed Oqab · Created by Mr. Ahmed Oqab</span>
+    <span class="ver">design prototype · v2.0-p2</span>
+  </div></div>
+</footer>
+
+<script src="content-data.js?v=3"></script>
+<script src="content.js?v=3"></script>
+<script src="falcon.js?v=3"></script>
+<script src="ds.js?v=3"></script>
+</body>
+</html>
