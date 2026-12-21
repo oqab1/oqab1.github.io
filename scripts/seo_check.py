@@ -46,6 +46,22 @@ NOINDEX = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*n
 HREF = re.compile(r'href=["\']([^"\'#?]+)', re.I)
 USER_AGENT = "Mozilla/5.0 (compatible; oqab-seo-check/1.0; +https://oqab1.github.io/)"
 
+# App screens and private pages stay out of the sitemap on purpose. They are
+# tools or pages behind a session, not public reading, and the owner asked for
+# them to be kept out of the index. Their absence is the fix, not a gap.
+EXCLUDE_PATHS = {
+    "/account/",
+    "/join/",
+    "/quizzes/play/",
+    "/quizzes/review/",
+    "/skill-practice/strand/",
+    "/oqab-games/create-quiz.html",
+    "/oqab-games/import-quiz.html",
+    "/oqab-games/live-host.html",
+    "/oqab-games/live-play.html",
+    "/oqab-games/my-quizzes.html",
+}
+
 
 def site_url(prefix, filename):
     if filename == "index.html":
@@ -82,7 +98,8 @@ def public_pages():
             found.insert(0, "index.html")
         for rel in found:
             pages.append(site_url(prefix, rel))
-    # one URL per page, in first-seen order
+    # one URL per page, in first-seen order, minus the app screens above
+    pages = [u for u in pages if u[len(ORIGIN):] not in EXCLUDE_PATHS]
     return list(dict.fromkeys(pages))
 
 
