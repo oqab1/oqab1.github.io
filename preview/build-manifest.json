@@ -161,7 +161,7 @@
   "grammar-grade-7/team/index.html": "fad750489b6b37623ede296ff475f8e709573daf9847316773eab97246042475",
   "grammar-grade-7/unit/index.html": "268bf1628e6be7e4518a9d706a711b908e3c8006d290124aea35174f7d0d4e66",
   "index.html": "014ce4b54cd18aeb030381360738076ce1c371359e7e2b3a7850a231139d8c57",
-  "join/index.html": "94eee869c8503010bd18ee34c3ba002f1648d3a8d6004e6bd980d04e0a28009b",
+  "join/index.html": "0d59601d49e97cc297ab8691ff4ae6957ddd01e5511e6ee89d6410f07935f70e",
   "map-training/assets/map-engine.js": "564da5b7a6b8405f0d215867be25f0ad0e458ffa37068053d1671fbd4be713b1",
   "map-training/assets/map-ui.js": "3175d8cced5daf608db5e06fbe0ec4a9e2c53137a98e97dc7d1f1b5a75f6bd82",
   "map-training/assets/map.css": "01cfb22509552d5c9d5adfa52167c71ea946994cae38d5550995d21cd732453b",
@@ -226,7 +226,7 @@
   "map-training/train/index.html": "a528ea7b81bb4208f27d53b61930976edc7e11c50c0f7abeb81b2a01fe98f0b4",
   "map-training/what-is-map/index.html": "1cd66034421796845d935788326778e858e9bff21c1b865c1937b0c401df5a39",
   "oqab-games/404.html": "6bec0c071b8e20f3eddca6b0111b27e96b2684bd05b9d329275629ffa5717b94",
-  "oqab-games/create-quiz.html": "1ceb7abc4671cac5876c9c4da7245259142a0cdebca8f71df769973c8597174a",
+  "oqab-games/create-quiz.html": "4a78c0ffbc26103fdd77e5e30b2608d4c42a616c07fc63ec2d2388adb475a120",
   "oqab-games/g3-earth-and-its-neighbors.html": "d74bb2859cc64555de7306a0d7536b6f381bfdcc5fb7da7ddff6619d387faa24",
   "oqab-games/g7-descriptive-writing-team.html": "0e7d22a22c7c7580a469405cd346e4ed841a7121ca26649728374920b75d45ca",
   "oqab-games/g7-spelling-compound-advanced.html": "7aa2b347c90c36f6a6da302dea61e83cf76bb9f79104da165743f585e9cea7b4",
@@ -417,7 +417,7 @@
   "suggestions/index.html": "7deedae4776837396d4410a5dc8314326257e525756922e6cf49d54922e1f40e",
   "teacher/index.html": "952427ceda1fc4097a7c5b1e05f1da58db12c34f5c7950b3f10bea4622c17e5a"
  },
- "generatedAt": "2026-12-21T19:36:04+03:00",
+ "generatedAt": "2026-12-21T20:27:12+03:00",
  "self": "build-manifest.json",
  "unserved": {
   ".github/workflows/seo.yml": "73cc1e9180130ae9b9c5e74aa9be6f6220f1d752c28c54352f6d3a0b64bd485a",
