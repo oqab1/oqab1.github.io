@@ -203,8 +203,12 @@ td.num,th.num{text-align:right}
        broken connection. */
     var opened=false, streamState='idle', lastStatus=0, firstPath='', snapshots=0, badSince=0;
     function markBad(){if(!badSince)badSince=Date.now()}
-    var diag=[]; function note(o){try{if(window.__oqliveDiag)diag.push(o)}catch(e){}}
-    function status(){return {opened:opened,state:streamState,status:lastStatus,firstPath:firstPath,snapshots:snapshots,badSince:badSince,log:diag}}
+    /* The switch IS the array: with ?livediag=1 the page creates it, and the
+       relay writes into it so whoever is watching can read the sequence from
+       window.__oqliveDiag. Without the switch there is no array and nothing is
+       recorded. */
+    function note(o){try{if(window.__oqliveDiag)window.__oqliveDiag.push(o)}catch(e){}}
+    function status(){return {opened:opened,state:streamState,status:lastStatus,firstPath:firstPath,snapshots:snapshots,badSince:badSince,log:(window.__oqliveDiag||[]).slice(0,40)}}
     /* A "patch" event carries only the fields a PATCH touched, so those fields
        are merged rather than replacing the node. */
     function apply(d,merge){
