@@ -160,7 +160,7 @@ td.num,th.num{text-align:right}
   var app=document.getElementById('app');
   var P_DEFAULT=15, LIMIT_DEFAULT=20, BONUS_CAP_RATIO=0.9;
   var ALPHA='BCDFGHJKLMNPQRSTVWXYZ';
-  var state={quiz:null,code:null,relay:null,room:{},answersKey:[],qIndex:-1,questionId:null,tick:null,phase:'pick',busy:false,runId:null,rev:0,resuming:false,clockOffset:0,limit:LIMIT_DEFAULT,points:P_DEFAULT,bonus:false,settingsNote:''};
+  var state={quiz:null,code:null,relay:null,room:{},answersKey:[],qIndex:-1,questionId:null,tick:null,phase:'pick',busy:false,runId:null,rev:0,resuming:false,clockOffset:0,advanceMode:'manual',autoSeconds:8,autoTimer:null,autoLeft:0,limit:LIMIT_DEFAULT,points:P_DEFAULT,bonus:false,settingsNote:''};
 
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function setPath(o,p,v){var k=p.split('/').filter(Boolean),t=o;for(var i=0;i<k.length-1;i++){t[k[i]]=t[k[i]]||{};t=t[k[i]]}t[k[k.length-1]]=v}
@@ -190,7 +190,8 @@ td.num,th.num{text-align:right}
     window.addEventListener('storage',function(e){if(e.key===key)emit()});
     return {mode:'local',get:read,
       put:function(path,value){var r=read();setPath(r,path,value);localStorage.setItem(key,JSON.stringify(r));if(bc)bc.postMessage({t:'put'});emit()},
-      remove:function(){localStorage.removeItem(key);if(bc)bc.postMessage({t:'put'});emit()}};
+      remove:function(){localStorage.removeItem(key);if(bc)bc.postMessage({t:'put'});emit()},
+      delPath:function(path){try{var r=JSON.parse(localStorage.getItem(key)||'{}');var parts=String(path).split('/');var o=r;for(var i=0;i<parts.length-1;i++){o=o&&o[parts[i]]}if(o)delete o[parts[parts.length-1]];localStorage.setItem(key,JSON.stringify(r));if(bc)bc.postMessage({t:'put'});emit()}catch(e){}}};
   }
   function rtdbRelay(c,onRoom){
     var base=String(liveDb()).replace(/\/+$/,'')+'/liveQuiz/'+c;
@@ -286,7 +287,13 @@ td.num,th.num{text-align:right}
          way back from the server. */
       put:function(path,value){try{setPath(s,path,value);onRoom(s)}catch(e){}
         return fetch(base+'/'+path+'.json'+auth(),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(value)})},
-      remove:function(){return fetch(base+'.json'+auth(),{method:'DELETE'})}};
+      /* remove() deletes the ROOM. A question's key is deleted on its own, so
+         it gets its own call and can never take the room with it. */
+      remove:function(){return fetch(base+'.json'+auth(),{method:'DELETE'})},
+      delPath:function(path){
+        try{setPath(s,path,null);onRoom(s)}catch(e){}
+        return fetch(base+'/'+path+'.json'+auth(),{method:'DELETE'});
+      }};
   }
   function makeRelay(c,onRoom){return liveDb()?rtdbRelay(c,onRoom):localRelay(c,onRoom)}
 
@@ -699,6 +706,8 @@ td.num,th.num{text-align:right}
           for(var i=0;i<list.length;i++){if(list[i].title===m.title){q=list[i];break}}
           if(q){state.quiz=q;state.answersKey=q.qs.map(function(x){return x.a});}
           state.qIndex=(typeof m.qIndex==='number')?m.qIndex:-1;
+          if(m.advanceMode==='auto'||m.advanceMode==='manual')state.advanceMode=m.advanceMode;
+          if(typeof m.autoSeconds==='number'&&m.autoSeconds>0)state.autoSeconds=m.autoSeconds;
           state.rev=m.revision||0;state.runId=m.runId||null;state.resuming=false;
           if(m.phase==='lobby'){state.phase='lobby';screenLobby();}
           else if(m.phase==='question'){state.phase='question';screenQuestion(m);}
@@ -825,12 +834,24 @@ td.num,th.num{text-align:right}
         return '<span class="chip"><i title="'+(live?'connected':'not connected')+'" style="display:inline-block;width:.55rem;height:.55rem;border-radius:50%;margin-right:.4rem;background:'+(live?'#2fb36a':'#9aa4ae')+'"></i>'+esc(p.name)+'</span>';
       }).join(''):'<span class="small">Nobody yet.</span>')+
       '</div>'+
+      '<div data-testid="advance-setting" style="margin-top:1rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">'+
+        '<b>Advance</b>'+
+        '<button class="ghost'+(state.advanceMode!=='auto'?'':' ')+'" id="mode-manual" data-testid="mode-manual" style="'+(state.advanceMode!=='auto'?'background:#1a8fd6;color:#fff;border-color:#1a8fd6':'')+'">Manual</button>'+
+        '<button class="ghost" id="mode-auto" data-testid="mode-auto" style="'+(state.advanceMode==='auto'?'background:#1a8fd6;color:#fff;border-color:#1a8fd6':'')+'">Auto</button>'+
+        (state.advanceMode==='auto'?'<label class="small">Show results for <select id="autosecs" data-testid="autosecs">'+[5,8,10,15,20,30].map(function(n){return '<option value="'+n+'"'+(state.autoSeconds===n?' selected':'')+'>'+n+' s</option>'}).join('')+'</select></label>':'')+
+      '</div>'+
+      '<p class="small" data-testid="advance-note" style="margin:.3rem 0 0">'+(state.advanceMode==='auto'?'Auto: the room moves to the next question by itself after the results have been shown. You can pause the countdown.':'Manual: the room waits for you to press Next question.')+'</p>'+
       '<div style="margin-top:1rem"><button class="go" id="start" '+(names.length?'':'disabled')+'>Start the game</button> '+
       '<button class="warn" id="lobbyclose" type="button">Close the room</button>'+
       '<button class="ghost" id="cancel">Close room</button></div></div>';
     drawQR(playerUrl());
     /* No kick control is rendered, so nothing is wired for one. */
     document.getElementById('start').onclick=function(){startGame();};
+    var mm=document.getElementById('mode-manual'), ma=document.getElementById('mode-auto');
+    if(mm)mm.onclick=function(){setAdvance('manual')};
+    if(ma)ma.onclick=function(){setAdvance('auto')};
+    var as=document.getElementById('autosecs');
+    if(as)as.onchange=function(){setAdvance('auto',parseInt(as.value,10)||8)};
     var lc=document.getElementById('lobbyclose');
     if(lc)lc.onclick=function(){closeRoom();};
     document.getElementById('cancel').onclick=function(){closeRoom();};
@@ -864,10 +885,24 @@ td.num,th.num{text-align:right}
       var svg=box.querySelector('svg'); if(svg){svg.style.width='9rem';svg.style.height='9rem';}
     }catch(e){box.innerHTML='<span class="small">QR not available</span>';}
   }
+  /* The room setting lives in the room document, so a host page that is
+     reloaded, and the student screens, all read the same value. */
+  function setAdvance(mode,secs){
+    state.advanceMode=(mode==='auto')?'auto':'manual';
+    if(secs&&secs>0)state.autoSeconds=secs;
+    var m=Object.assign({},getPath(state.room,'public/meta')||{});
+    if(m&&m.phase==='lobby'){
+      state.rev=(state.rev||0)+1;
+      m.advanceMode=state.advanceMode;m.autoSeconds=state.autoSeconds;m.revision=state.rev;
+      save(LR.path.meta,m);
+    }
+    screenLobby();
+  }
   function startGame(){
     state.qIndex=-1;nextQuestion();
   }
   function nextQuestion(){
+    clearAuto();
     state.qIndex++;
     if(state.qIndex>=state.quiz.qs.length){endGame();return}
     var q=state.quiz.qs[state.qIndex];
@@ -891,7 +926,8 @@ td.num,th.num{text-align:right}
       /* The speed bonus is a room setting, published with the question so the
          player page scores exactly the way the board does. */
       bonus:state.bonus?1:0,
-      limit:state.limit,points:state.points,correct:null,why:null};
+      limit:state.limit,points:state.points,correct:null,why:null,
+      advanceMode:state.advanceMode||'manual',autoSeconds:state.autoSeconds||8,autoUntil:null,autoPaused:false,autoLeftOnPause:null};
     save(LR.path.meta,meta);
     /* The key - the correct option and the explanation - lives in its own
        host-only node. The room can read neither until the reveal writes them,
@@ -921,9 +957,12 @@ td.num,th.num{text-align:right}
       '<div class="q">'+esc(q.text)+'</div><div class="bar"><div id="pb"></div></div>'+
       '<div class="opts">'+q.options.map(function(o,i){return '<div class="opt"><i style="background:'+['#f5513e','#1a8fd6','#2fb36a','#f2a900'][i]+'">'+'ABCD'[i]+'</i><span>'+esc(o)+'</span></div>';}).join('')+'</div>'+
       '<div style="margin-top:1rem"><button class="go" id="reveal">Show the answer now</button>'+
+      '<button class="ghost" id="skipq">Skip question</button>'+
       '<button class="ghost" id="pause">'+(m.pausedAt?'Resume':'Pause')+'</button>'+
-      '<button class="ghost" id="add10">+10 seconds</button></div></div>';
+      '<button class="ghost" id="add10">+10 seconds</button></div>'+
+      '<p class="small" style="margin-top:.4rem">Skip cancels this question: no points, no deduction, and it does not count towards accuracy.</p></div>';
     arm(document.getElementById('reveal'),reveal);
+    arm(document.getElementById('skipq'),skipQuestion);
     arm(document.getElementById('pause'),togglePause);
     arm(document.getElementById('add10'),addTenSeconds);
     clearInterval(state.tick);
@@ -975,6 +1014,82 @@ td.num,th.num{text-align:right}
     save(LR.path.meta,m);
     screenQuestion(m);
   }
+  /* Skip Question cancels the question without touching scoring. The correct
+     answer never reaches the room, and the host-only key for this question is
+     removed, so the board's own walk over the answers cannot score it either:
+     no points, no deduction, no streak, no accuracy. The answers students
+     already sent are left exactly as they are. */
+  function skipQuestion(){
+    if(state.busy)return;
+    var m=getPath(state.room,'public/meta')||{};
+    if(!m.q||m.phase!=='question'||!state.questionId||m.questionId!==state.questionId)return;
+    if(!window.confirm('Cancel this question? No points are given, nothing is deducted, and it does not count towards accuracy.'))return;
+    state.busy=true;clearInterval(state.tick);clearAuto();
+    var qid=m.questionId;
+    try{ if(state.relay.delPath) state.relay.delPath(LR.path.keyFor(qid)); }catch(e){}
+    state.rev=(state.rev||0)+1;
+    var meta=Object.assign({},m,{phase:'skipped',skippedAt:Date.now(),revision:state.rev});
+    save(LR.path.meta,meta);
+    state.busy=false;
+    screenSkipped();
+  }
+  function screenSkipped(){
+    state.phase='skipped';
+    var m=getPath(state.room,'public/meta')||{};
+    app.innerHTML='<div class="panel">'+bar(counter(m))+
+      '<div class="q">Question '+((m.qIndex||0)+1)+' cancelled</div>'+
+      '<p class="small">Nothing was scored for it: no points, no deduction, and it does not count towards accuracy. The answers students already sent are kept and are not counted.</p>'+
+      '<div style="margin-top:1rem"><button class="go" id="next">'+(state.qIndex>=state.quiz.qs.length-1?'Show the final board':'Next question')+'</button>'+
+      '<button class="warn" id="end">End the game</button></div></div>';
+    arm(document.getElementById('next'),nextQuestion);
+    arm(document.getElementById('end'),endGame);
+  }
+  /* Auto advance: after the results are shown the room moves on by itself, with
+     a host-set display duration. Pause stops the countdown where it is and Resume
+     continues from the same second, so nothing is lost by pausing to explain. */
+  function clearAuto(){if(state.autoTimer){clearInterval(state.autoTimer);state.autoTimer=null}}
+  function startAuto(){
+    clearAuto();
+    var m=getPath(state.room,'public/meta')||{};
+    if(m.advanceMode!=='auto'||m.autoPaused){paintAuto();return}
+    var secs=(typeof m.autoSeconds==='number'&&m.autoSeconds>0)?m.autoSeconds:8;
+    var until=(typeof m.autoUntil==='number')?m.autoUntil:(Date.now()-(state.clockOffset||0)+secs*1000);
+    state.autoTimer=setInterval(function(){
+      var left=Math.round((until-(Date.now()-(state.clockOffset||0)))/1000);
+      state.autoLeft=left;
+      paintAuto(left);
+      if(left<=0){clearAuto();nextQuestion();}
+    },250);
+    paintAuto();
+  }
+  function paintAuto(left){
+    var el=document.getElementById('autoline');if(!el)return;
+    var m=getPath(state.room,'public/meta')||{};
+    if(m.advanceMode!=='auto'){el.textContent='';return}
+    if(m.autoPaused){el.textContent='Auto advance is paused. Press Resume to carry on.';return}
+    var l=(typeof left==='number')?left:state.autoLeft;
+    el.textContent='Next question in '+Math.max(0,l)+' seconds.';
+  }
+  function toggleAuto(){
+    var m=Object.assign({},getPath(state.room,'public/meta')||{});
+    if(!m||m.phase!=='reveal')return;
+    state.rev=(state.rev||0)+1;
+    if(m.autoPaused){
+      var left=(typeof m.autoLeftOnPause==='number')?m.autoLeftOnPause:8;
+      m.autoPaused=false;
+      m.autoUntil=Date.now()-(state.clockOffset||0)+Math.max(1,left)*1000;
+      m.autoLeftOnPause=null;
+    }else{
+      var secs=(typeof m.autoSeconds==='number'&&m.autoSeconds>0)?m.autoSeconds:8;
+      var until=(typeof m.autoUntil==='number')?m.autoUntil:(Date.now()-(state.clockOffset||0)+secs*1000);
+      m.autoLeftOnPause=Math.max(1,Math.round((until-(Date.now()-(state.clockOffset||0)))/1000));
+      m.autoPaused=true;
+    }
+    m.revision=state.rev;
+    save(LR.path.meta,m);
+    if(m.autoPaused){clearAuto();paintAuto();}
+    else startAuto();
+  }
   function reveal(){
     if(state.busy)return;state.busy=true;
     clearInterval(state.tick);
@@ -991,7 +1106,9 @@ td.num,th.num{text-align:right}
     /* Phase, answer and explanation go in one write, tagged with the question id. */
     state.rev=(state.rev||0)+1;
     var answered=answeredCount(m.questionId);
-    var meta=Object.assign({},m,{phase:'reveal',correct:correct,why:(state.quiz.qs[qi]||{}).w||'',revision:state.rev,counts:counts,answeredCount:answered,playerCount:Object.keys(players).length});
+    var autoUntil=(state.advanceMode==='auto')?(Date.now()-(state.clockOffset||0)+((state.autoSeconds||8)*1000)):null;
+    var meta=Object.assign({},m,{phase:'reveal',correct:correct,why:(state.quiz.qs[qi]||{}).w||'',revision:state.rev,counts:counts,answeredCount:answered,playerCount:Object.keys(players).length,
+      advanceMode:state.advanceMode||'manual',autoSeconds:state.autoSeconds||8,autoUntil:autoUntil,autoPaused:false,autoLeftOnPause:null});
     save(LR.path.meta,meta);
     save(LR.path.board,publicBoard(board));
     /* The reveal record, keyed to the question it belongs to: a reveal for any
@@ -1011,10 +1128,14 @@ td.num,th.num{text-align:right}
       }).join('')+'</div>'+
       (m.why?'<p class="small" style="margin-top:.7rem"><b>Why it is right:</b> '+esc(m.why)+'</p>':'')+
       '<h2>Top five</h2>'+boardTable(board.slice(0,5),true)+
+      '<p class="small" id="autoline" style="margin-top:.7rem"></p>'+
       '<div style="margin-top:1rem"><button class="go" id="next">'+(state.qIndex>=state.quiz.qs.length-1?'Show the final board':'Next question')+'</button>'+
+      ((getPath(state.room,'public/meta')||{}).advanceMode==='auto'?'<button class="ghost" id="autopause">'+((getPath(state.room,'public/meta')||{}).autoPaused?'Resume auto advance':'Pause auto advance')+'</button>':'')+
       '<button class="warn" id="end">End the game</button></div></div>';
     arm(document.getElementById('next'),nextQuestion);
+    var ap=document.getElementById('autopause');if(ap)arm(ap,toggleAuto);
     arm(document.getElementById('end'),endGame);
+    startAuto();
   }
   /* A click aimed at the screen that was just replaced must not fire the button
      that took its place. */
@@ -1107,7 +1228,7 @@ td.num,th.num{text-align:right}
     document.body.appendChild(a);a.click();a.remove();
   }
   function endGame(){
-    clearInterval(state.tick);
+    clearInterval(state.tick);clearAuto();
     var board=computeBoard();
     state.rev=(state.rev||0)+1;
     save(LR.path.board,publicBoard(board));

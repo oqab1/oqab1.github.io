@@ -770,12 +770,18 @@ button:disabled{opacity:.5}
       });
     }else{joined=true;watchRoom();render()}
   }
-  function showAnswerFailed(){
+  function showAnswerFailed(why){
     var e=document.getElementById('anserr');
     if(!e){e=document.createElement('div');e.id='anserr';e.className='err';
       e.style.cssText='margin:.6rem 0;font-weight:700';
       var p=document.querySelector('.panel');if(p)p.appendChild(e);}
-    e.textContent='Your answer was not saved. Tap again.';
+    /* Two different events, two different sentences. A refusal that is not a
+       duplicate means the room did not take the answer; a connection failure
+       means it never arrived. Neither is "your answer was not saved" when the
+       first tap in fact saved it. */
+    e.textContent=(why==='offline')
+      ? 'Your answer did not reach the room. Check the connection, then tap your choice again.'
+      : 'The room did not take that answer. Tap your choice again.';
   }
   function screenJoining(){
     app.innerHTML='<div class="panel wait"><div class="big">Joining ...</div>'+
@@ -792,6 +798,14 @@ button:disabled{opacity:.5}
   /* The teacher closed the room. Without this the page kept saying "Waiting for
      the teacher to start" forever, including after a reload, so a student who
      joined early sat on a dead screen. */
+  function screenCancelled(m){
+    if(cancelledShown===m.questionId)return;
+    cancelledShown=m.questionId;
+    try{clearInterval(tick)}catch(e){}
+    app.innerHTML='<div class="panel wait"><div class="big">Question cancelled</div>'+
+      '<p class="small">Your teacher cancelled this question. Nothing was scored for it: no points, no deduction, and it does not count towards your accuracy.</p>'+
+      '<p class="small">Wait for the next question.</p></div>';
+  }
   function screenFinished(){
     if(finishedShown)return;
     finishedShown=true;
@@ -874,11 +888,26 @@ button:disabled{opacity:.5}
        so the answer is never refused for its shape. */
     var pr=relay.put(LR.path.answer(m.questionId,pid),LR.answer(oid,ms));
     if(pr&&pr.then){
-      pr.then(function(res){ if(res&&res.ok===false){/* One answer per player per question, enforced by the database: a refusal
-           usually means this answer already exists, so show it as answered
-           rather than asking the student to tap again. */
-var have=getPath(room||{},'answers/'+m.questionId+'/'+pid);if(have){render();return}showAnswerFailed();} })
-        .catch(function(){ showAnswerFailed(); });
+      pr.then(function(res){
+        if(res&&res.ok===false){
+          /* One answer per player per question, enforced by the database, so a
+             refusal usually means the FIRST tap already landed. The local copy of
+             the room lags the server, which is why checking it here used to tell
+             a student their answer was not saved when it was saved and scored.
+             Ask the server for that one path, and only then decide. */
+          var path=LR.path.answer(m.questionId,pid);
+          var have=getPath(room||{},path);
+          if(have){render();return}
+          var ask=(relay&&relay.node)?relay.node(path):Promise.resolve(null);
+          ask.then(function(res){
+            var v=(res&&res.ok)?res.value:(res&&res.value!==undefined?res.value:null);
+            if(v){render();return}
+            if(res&&res.ok===false&&(res.status===401||res.status===403)){render();return}  /* the rules say it is there */
+            showAnswerFailed('refused');
+          },function(){ showAnswerFailed('offline'); });
+        }
+      })
+      .catch(function(){ showAnswerFailed('offline'); });
     }
   }
   /* A student already in the room has to be told when the room goes away. The
@@ -997,12 +1026,18 @@ var have=getPath(room||{},'answers/'+m.questionId+'/'+pid);if(have){render();ret
       var rv=revealOf(m);
       screenResult(Object.assign({},m,{correct:rv.correct,why:rv.why}),q,getPath(room,'answers/'+m.questionId+'/'+pid));return;
     }
+    if(m.phase==='skipped'){
+      /* The teacher cancelled this question: nothing was scored, so nothing is
+         shown as right or wrong and no points move. */
+      if(m.questionId&&shownQid&&m.questionId!==shownQid){return}
+      screenCancelled(m);return;
+    }
     if(m.phase==='end'){screenEnd();return}
     screenWait();
   }
 
   /* ---- boot ---- */
-  var dead=false, refusedShown=false, finishedShown=false, noRoomTries=0;
+  var dead=false, refusedShown=false, finishedShown=false, noRoomTries=0, cancelledShown=null;
   function ended(){
     dead=true;joined=false;
     app.innerHTML='<div class="panel"><h1>Live quiz</h1><p>There is no game with that code any more. Ask your teacher for the new code.</p>'+
