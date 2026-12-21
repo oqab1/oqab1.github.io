@@ -135,7 +135,10 @@
       if (cs && cs.src) src = cs.src;
     } catch (e) {}
     if (!src) return '/preview/';
-    return src.replace(/mascot\/[^/]*$/, '').replace(/\/[^/]*$/, '/');
+    /* .../preview/mascot/oqab-mascot.js -> .../preview/ ; any other folder -> that folder */
+    var m = src.replace(/mascot\/[^/]*$/, '');
+    if (m !== src) return m;
+    return src.replace(/\/[^/]*$/, '/');
   })();
 
   var ROUTES = {
@@ -283,7 +286,7 @@
       im.style.objectFit = 'contain';
     }
 
-    function srcFor(name) { return url('mascot/poses/' + name + '.webp'); }
+    function srcFor(name) { return url('mascot/' + name + '.webp'); }
 
     function preload(names, cb) {
       var left = names.length;
