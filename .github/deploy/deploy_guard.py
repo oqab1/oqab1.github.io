@@ -17,6 +17,7 @@ Rules
   R7 link-separation     a root build has no /preview/ link; a preview build links under /preview/
   R8 manifest-last       the manifest is written only after every other path is written and verified
   R9 no-bypass           no flag skips a rule; an unevaluable rule fails the deploy
+  R10 database-url       no database URL anywhere except shared/firebase-config.js
 """
 import argparse, hashlib, json, os, subprocess, sys
 
@@ -151,6 +152,20 @@ def r7(a):
         raise Refuse(2, 'R7 link-separation', 'preview build does not link under /preview/')
     return 'ok'
 
+def r10(a, rels):
+    allowed = 'shared/firebase-config.js'
+    hits = []
+    for rel, t in text_files(a.package, rels):
+        if not t or rel == allowed:
+            continue
+        for needle in ('firebasedatabase.app', 'default-rtdb'):
+            if needle in t:
+                hits.append('%s carries a database URL (%s)' % (rel, needle))
+                break
+    if hits:
+        raise Refuse(2, 'R10 database-url', '; '.join(hits[:8]) + '; only %s may name a database' % allowed)
+    return 'ok (only %s names a database)' % allowed
+
 def main():
     ap = argparse.ArgumentParser(description='Oqab deploy guard: the only way we publish.')
     ap.add_argument('--target', required=True, choices=['preview', 'root'])
@@ -183,6 +198,7 @@ def main():
         results.append(('R5 env-separation', r5(a, all_files)))
         results.append(('R6 storage-scope', r6(a)))
         results.append(('R7 link-separation', r7(a)))
+        results.append(('R10 database-url', r10(a, all_files)))
         print('GUARD OK target=%s version=%s files=%d' % (a.target, m.get('version'), len(all_files)))
         for name, res in results:
             print('  %-22s %s' % (name, res))
