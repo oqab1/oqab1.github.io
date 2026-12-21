@@ -30,10 +30,14 @@ ORIGIN = "https://oqab1.github.io"
 SITEMAP = "sitemap.xml"
 
 # (checkout directory, URL prefix on the site)
+# The main checkout also carries the package copies of the project sites
+# (oqab-games/, english-vocabulary/) and the preview tree. Those are published
+# by the project repositories and the preview is noindex, so walking them here
+# produced every project URL twice. Exclude them from the main checkout.
 REPOS = [
-    (".", "/"),
-    ("_other/oqab-games", "/oqab-games/"),
-    ("_other/english-vocabulary", "/english-vocabulary/"),
+    (".", "/", {"oqab-games", "english-vocabulary", "preview", "docs"}),
+    ("_other/oqab-games", "/oqab-games/", set()),
+    ("_other/english-vocabulary", "/english-vocabulary/", set()),
 ]
 
 # Not public pages: the custom 404 and anything the file itself marks noindex.
@@ -53,14 +57,14 @@ def site_url(prefix, filename):
 
 def public_pages():
     pages = []
-    for directory, prefix in REPOS:
+    for directory, prefix, skip_dirs in REPOS:
         if not os.path.isdir(directory):
             print("warning: %s is not checked out, skipping it" % directory)
             continue
         found = []
         for root, dirs, files in os.walk(directory):
             # never walk into the other repositories or VCS folders
-            dirs[:] = sorted(d for d in dirs if d not in (".git", "_other", "node_modules"))
+            dirs[:] = sorted(d for d in dirs if d not in (".git", "_other", "node_modules") and d not in skip_dirs)
             for name in sorted(files):
                 if not name.endswith(".html") or name in SKIP_FILES:
                     continue
@@ -78,7 +82,8 @@ def public_pages():
             found.insert(0, "index.html")
         for rel in found:
             pages.append(site_url(prefix, rel))
-    return pages
+    # one URL per page, in first-seen order
+    return list(dict.fromkeys(pages))
 
 
 def write_sitemap(pages):
@@ -158,7 +163,7 @@ def check_live(pages):
 
 
 if __name__ == "__main__":
-    pages = public_pages()
+    pages = list(dict.fromkeys(public_pages()))
     if not pages:
         sys.exit("no public pages found")
     write_sitemap(pages)
