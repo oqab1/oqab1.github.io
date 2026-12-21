@@ -260,8 +260,9 @@ def r12(a, rels):
             if a.target == 'preview' and not after.startswith('/preview') and '/preview' not in after:
                 raise Refuse(2, 'R12 rewrite-safety', '%s: preview rewrite produced a non-preview path %r'
                              % (e.get('file'), after))
-    elif a.target == 'root':
-        raise Refuse(3, 'R12 rewrite-safety', 'a root build must come with a rewrite report (--rewrite-report)')
+    else:
+        raise Refuse(3, 'R12 rewrite-safety',
+                     'a rewritten %s build must come with a rewrite report (--rewrite-report)' % a.target)
 
     if a.target == 'root':
         allowed = {(e.get('file'), int(e.get('line') or 0), e.get('before'))
@@ -280,7 +281,7 @@ def r12(a, rels):
         if hits:
             raise Refuse(2, 'R12 rewrite-safety', '; '.join(hits[:8]))
         return 'ok (%d tokens checked, no bare literal rewritten)' % len(entries)
-    return 'ok (%d tokens checked)' % len(entries) if entries else 'ok (preview target, no rewrite report supplied)'
+    return 'ok (%d tokens checked)' % len(entries)
 
 
 def main():
