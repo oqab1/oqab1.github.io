@@ -99,7 +99,12 @@ document.write('<script src="'+(new URLSearchParams(location.search).get('fixtur
       } else if (state === 'mine') {
         msg = '<strong>This quiz could not be loaded.</strong><br>It is in your account but did not arrive. Reload the page, or open it again from <a href="/oqab-games/my-quizzes.html">My quizzes</a>.';
       } else if (onDevice) {
-        msg = '<strong>This quiz is not in your account.</strong><br>It was saved on the device that made it. Open it there, or sign in to that account to play the copy you saved.';
+        /* The ownership record is not readable without an account, so the page
+           cannot always say "private". It says what is true in every case: the
+           quiz is not public - private, or gone - and what to do next. It never
+           claims the quiz is on another device, which was wrong and sent people
+           looking in the wrong place. */
+        msg = '<strong>This quiz is not public.</strong><br>It may be private, or it may have been removed. Ask the person who sent you the link for a public link, or sign in if the quiz is yours.';
       } else if (UQE && wanted) {
         msg = '<strong>That quiz is not available.</strong><br>It may have been removed, or the link may be incomplete.';
       } else {
