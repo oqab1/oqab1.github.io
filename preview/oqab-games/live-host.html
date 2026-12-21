@@ -196,6 +196,15 @@ td.num,th.num{text-align:right}
     var base=String(liveDb()).replace(/\/+$/,'')+'/liveQuiz/'+c;
     function auth(){var t=oqAuth.token();return t?('?auth='+encodeURIComponent(t)):''}
     var s={};
+    /* The stream is attached by the page, after the site session is in place,
+       not the moment the relay is made: a first root read with the wrong
+       identity is refused, and the retries can be spent before the session
+       lands. Status is kept here so the lobby can tell an empty room from a
+       broken connection. */
+    var opened=false, streamState='idle', lastStatus=0, firstPath='', snapshots=0, badSince=0;
+    function markBad(){if(!badSince)badSince=Date.now()}
+    var diag=[]; function note(o){try{if(window.__oqliveDiag)diag.push(o)}catch(e){}}
+    function status(){return {opened:opened,state:streamState,status:lastStatus,firstPath:firstPath,snapshots:snapshots,badSince:badSince,log:diag}}
     /* A "patch" event carries only the fields a PATCH touched, so those fields
        are merged rather than replacing the node. */
     function apply(d,merge){
@@ -213,41 +222,58 @@ td.num,th.num{text-align:right}
     function stream(){
       if(dead)return;
       var opts={headers:{Accept:'text/event-stream'}};if(ctl)opts.signal=ctl.signal;
+      streamState='connecting';note({t:Date.now(),open:true});
       fetch(base+'.json'+auth(),opts).then(function(res){
+        lastStatus=res.status;note({t:Date.now(),status:res.status});
         if(!res.ok){
+          streamState=(res.status===401||res.status===403)?'refused':'failed';markBad();
           /* A refusal is an answer, not a hiccup. 402 means the room server is
              full: retrying every two seconds is what leaves a class staring at
              a frozen board, so the host is told instead. */
-          if(res.status===402){dead=true;hostRoomFull();return}
+          if(res.status===402){dead=true;streamState='full';markBad();hostRoomFull();return}
           /* A 401 before the token is attached is timing, not a refusal: the
              relay starts as the page loads and the token arrives a moment
              later. Retry a few times before calling it refused. */
           if(res.status===401||res.status===403){
             authFails++;
             if(authFails<=6){if(!dead)setTimeout(stream,1500);return}
-            dead=true;return;
+            dead=true;streamState='refused';markBad();return;
           }
           if(!dead)setTimeout(stream,2000);return;
         }
+        streamState='open';
         var rd=res.body.getReader(),dec=new TextDecoder(),buf='';
         (function pump(){
           rd.read().then(function(x){
-            if(x.done){if(!dead)setTimeout(stream,2000);return}
+            if(x.done){if(!dead){streamState='ended';markBad();setTimeout(stream,2000)}return}
             buf+=dec.decode(x.value,{stream:true});
             var i;
             while((i=buf.indexOf('\n\n'))>=0){
               var frame=buf.slice(0,i);buf=buf.slice(i+2);var ev='',data='';
               frame.split('\n').forEach(function(l){if(l.indexOf('event:')===0)ev=l.slice(6).trim();else if(l.indexOf('data:')===0)data=l.slice(5).trim();});
               /* A PUT arrives as "put", a multi-field PATCH as "patch"; both carry one changed path. */
-              if((ev==='put'||ev==='patch')&&data){try{apply(JSON.parse(data),ev==='patch')}catch(e){}}
+              if((ev==='put'||ev==='patch')&&data){badSince=0;
+                if(!firstPath){try{firstPath=String((JSON.parse(data)||{}).path||'/')}catch(e){}}
+                snapshots++;
+                try{apply(JSON.parse(data),ev==='patch')}catch(e){}
+              }
             }
             pump();
-          }).catch(function(){if(!dead)setTimeout(stream,2000)});
+          }).catch(function(){if(!dead){streamState='failed';markBad();setTimeout(stream,2000)}});
         })();
-      }).catch(function(){if(!dead)setTimeout(stream,2000)});
+      }).catch(function(){if(!dead){streamState='failed';markBad();setTimeout(stream,2000)}});
     }
-    stream();
-    return {mode:'rtdb',get:function(){return s},close:close,
+    /* One read of the whole room, used when the stream is open but silent. */
+    function reload(){
+      return fetch(base+'.json'+auth(),{cache:'no-store'}).then(function(r){
+        if(!r.ok)return null;
+        return r.json().catch(function(){return null});
+      }).then(function(j){
+        if(j&&typeof j==='object'){apply({path:'/',data:j},false);return true}
+        return false;
+      }).catch(function(){return false});
+    }
+    return {mode:'rtdb',get:function(){return s},close:close,attach:function(){if(opened||dead)return;opened=true;stream()},status:status,reload:reload,
       /* Keep our own copy in step the moment we write, so a question never
          runs on the previous question's start time while the echo is on its
          way back from the server. */
@@ -439,6 +465,10 @@ td.num,th.num{text-align:right}
      device opened whose activity is older than the three-hour window is
      removed. A room with recent activity, or one this page cannot read, is
      left alone. */
+  /* Diagnostics are off unless the page is opened with ?livediag=1: the relay
+     records stream opens, HTTP status and the first event path, and the page
+     never writes to the console on its own. */
+  try{if(new URLSearchParams(location.search).get('livediag')==='1')window.__oqliveDiag=[]}catch(e){}
   var ROOM_MS=3*60*60*1000;
   function roomList(){try{var a=JSON.parse(localStorage.getItem('oqlive.hosts')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
   function rememberRoom(code){
@@ -478,6 +508,7 @@ td.num,th.num{text-align:right}
     hostEnsureFresh(function(){ startRoomNow(quiz); });
   }
   function startRoomNow(quiz){
+      state.streamNote='';
       state.pendingQuiz=quiz||state.pendingQuiz;
       quiz=state.pendingQuiz;
       if(!quiz)return;
@@ -506,7 +537,49 @@ td.num,th.num{text-align:right}
         return false;
       });
       screenLobby();
+      /* The stream goes up only once the site session is in place: the first
+         root read is what the rules judge, and an anonymous identity is
+         refused. Then the lobby watches for a stream that never answers, so a
+         broken connection can never look like an empty room. */
+      useSiteSession().then(attachStream,attachStream);
       });
+  }
+  function attachStream(){
+    try{if(state.relay&&state.relay.attach)state.relay.attach()}catch(e){}
+    watchLobbyStream();
+  }
+  /* The lobby keeps an eye on its own connection. Three things can go wrong and
+     all three must be visible to the teacher: the stream never opened, it opened
+     and then died, or it is open but has delivered nothing. A read of the whole
+     room is tried once before any of that is said, so a slow first snapshot is
+     never mistaken for a broken room. */
+  function watchLobbyStream(){
+    if(state.watchTimer){clearInterval(state.watchTimer);state.watchTimer=null}
+    var misses=0, ticks=0;
+    state.watchTimer=setInterval(function(){
+      if(state.phase!=='lobby')return;
+      ticks++;
+      var st=null;try{st=state.relay&&state.relay.status?state.relay.status():null}catch(e){}
+      if(!st)return;
+      /* One small read of the room every few seconds is the only honest test of
+         whether the connection is alive: a cut stream can simply stop talking
+         without an error, and an empty lobby would look exactly like a room
+         nobody joined. The read also refreshes the roster. */
+      var r=null;try{r=state.relay&&state.relay.reload?state.relay.reload():null}catch(e){}
+      var settle=function(ok){
+        if(ok){misses=0;if(state.streamNote){state.streamNote='';screenLobby()}return}
+        misses++;
+        var broken=(st.state==='refused'||st.state==='failed'||st.state==='full'||st.state==='ended');
+        if(misses>=2||(broken&&misses>=1&&(Date.now()-(st.badSince||Date.now()))>9000))setLobbyNote(st);
+      };
+      if(r&&r.then)r.then(settle,function(){settle(false)});else settle(false);
+    },5000);
+  }
+  function setLobbyNote(st){
+    state.streamNote=(st&&(st.state==='refused'||st.state==='failed'||st.state==='full'||st.state==='ended'))
+      ? 'The room connection dropped, so the list below cannot be trusted. Reload this page to reconnect - the room code stays the same.'
+      : 'The room is not answering. Reload this page to reconnect - the room code stays the same.';
+    if(state.phase==='lobby')screenLobby();
   }
   /* Every room write goes through here: the page only moves on when the
      server has actually taken the write. */
@@ -683,6 +756,7 @@ td.num,th.num{text-align:right}
       '<div class="copyrow"><button class="ghost" id="copycode" type="button">Copy code</button>'+
       '<button class="ghost" id="copylink" type="button">Copy link</button></div></div>'+
       '<div class="qr" id="qr"></div></div>'+
+      (state.streamNote?'<p class="err" data-testid="lobby-stream" style="margin:.6rem 0">'+esc(state.streamNote)+'</p>':'')+
       '<h2>Who is in ('+names.length+')</h2><div class="players" id="pl">'+
       (names.length?names.map(function(p){
         var pl=players[p.pid]||{};
@@ -1012,6 +1086,8 @@ td.num,th.num{text-align:right}
   }
   function closeRoom(){
     clearInterval(state.tick);
+    if(state.watchTimer){clearInterval(state.watchTimer);state.watchTimer=null}
+    state.streamNote='';
     /* DELETE /liveQuiz/<code>.json is allowed for the host - the old comment
        here claimed the rules refused it, which was wrong and left every room
        behind. Deleting is what ends the students' streams too, so a finished
@@ -1026,6 +1102,7 @@ td.num,th.num{text-align:right}
   }
   function onRoom(r){
     state.room=r||{};
+    if(state.streamNote){state.streamNote='';if(state.phase==='lobby')setTimeout(screenLobby,0);}
     /* The room state lives at public/meta. Reading r.meta here meant the host
        never saw a phase change from its own stream, so the question screen was
        rebuilt from the wrong source and the reveal button was re-armed. */
