@@ -754,19 +754,8 @@
     var podBtn = game.querySelector("[data-podium]");
     if (podBtn) podBtn.addEventListener("click", openPodium);
 
-    var fsBtn = game.querySelector("[data-fullscreen]");
-    if (fsBtn) fsBtn.addEventListener("click", function () {
-      var el = document.documentElement;
-      if (!document.fullscreenElement) { (el.requestFullscreen || el.webkitRequestFullscreen || function () {}).call(el); fsBtn.setAttribute("aria-pressed", "true"); }
-      else { (document.exitFullscreen || document.webkitExitFullscreen || function () {}).call(document); fsBtn.setAttribute("aria-pressed", "false"); }
-    });
-
-    var projBtn = game.querySelector("[data-projector]");
-    if (projBtn) projBtn.addEventListener("click", function () {
-      var on = document.body.classList.toggle("is-projector");
-      projBtn.setAttribute("aria-pressed", String(on));
-      toast(on ? "Projector mode: bigger tiles and scores" : "Projector mode off");
-    });
+    /* projector mode and full screen are owned by oqab-prefs.js, so the
+       state is the same on every page and survives a reload */
 
     paintBoard(); paintTeams();
 

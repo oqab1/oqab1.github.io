@@ -1283,3 +1283,49 @@ body.game-page .modal__box p{color:var(--muted)}
   background:var(--navy-2);border-color:rgba(246,242,230,.2);color:var(--on-dark);
 }
 .section--dark .card p,.section--dark .scard p,.on-dark .card p,.on-dark .scard p{color:var(--on-dark-muted)}
+
+/* ---------- projector mode: a real state, not a style -------------------- */
+body.is-projector .proto-bar,body.is-projector .site-header,
+body.is-projector .site-footer,body.is-projector .game-top,
+body.is-projector .hdr__tools{display:none}
+body.is-projector .wrap{max-width:1400px}
+body.is-projector h1{font-size:clamp(2.2rem,3vw,3.1rem)}
+body.is-projector .lead,body.is-projector .hero__lead{font-size:1.35rem}
+body.is-projector .q-card__stem{font-size:1.9rem;line-height:1.4}
+body.is-projector .opt{font-size:1.45rem;padding:1rem 1.15rem;min-height:3.6rem}
+body.is-projector .explain,body.is-projector .feedback{font-size:1.3rem}
+body.is-projector .step-card p,body.is-projector .rule-steps li{font-size:1.25rem}
+body.is-projector .gm__line{font-size:1.9rem}
+body.is-projector .chip{font-size:1rem}
+body.is-projector .tile__n{font-size:2rem}
+body.is-projector .team__name{font-size:1.15rem}
+body.is-projector .team__score{font-size:1.7rem}
+body.is-projector .game-bar__title{font-size:1.3rem}
+body.is-projector .podium{min-height:260px}
+body.is-projector .mascot-slot{display:none}
+
+/* full screen: same enlargement, chrome hidden */
+body.is-fs .site-header,body.is-fs .proto-bar,body.is-fs .site-footer,
+body.is-fs .game-top,body.is-fs .hdr__tools{display:none}
+body.is-fs .q-card__stem{font-size:1.8rem;line-height:1.4}
+body.is-fs .opt{font-size:1.4rem;min-height:3.5rem}
+body.is-fs .explain,body.is-fs .feedback{font-size:1.25rem}
+body.is-fs .tile__n{font-size:1.9rem}
+body.is-fs .mascot-slot{display:none}
+
+/* ---------- mascot slot: the one mount point per page -------------------- */
+.mascot-slot{
+  position:fixed;
+  z-index:40;
+  inset-block-end:calc(1rem + env(safe-area-inset-bottom,0px));
+  inset-inline-end:calc(1rem + env(safe-area-inset-right,0px));
+  width:var(--mascot-size,88px);
+  height:var(--mascot-size,88px);
+  display:grid;
+  place-items:end end;
+  pointer-events:none;
+}
+.mascot-slot>*{pointer-events:auto}
+html[data-mascot="off"] .mascot-slot{display:none}
+@media print{.mascot-slot{display:none}}
+@media (max-width:600px){.mascot-slot{--mascot-size:64px;inset-block-end:calc(.6rem + env(safe-area-inset-bottom,0px))}}

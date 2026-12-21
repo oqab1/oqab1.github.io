@@ -34,7 +34,7 @@
     </a>
     <div class="game-top__right">
       <button class="btn btn--onDark btn--sm" data-set-sound="on"><svg class="ico"><use href="#i-sound"/></svg> <span data-sound-label>Sound: off</span></button>
-      <button class="btn btn--onDark btn--sm" data-projector aria-pressed="false">Projector mode</button>
+      <button class="btn btn--onDark btn--sm" data-projector-toggle aria-pressed="false">Projector mode</button>
       <button class="btn btn--onDark btn--sm" data-fullscreen><svg class="ico"><use href="#i-expand"/></svg> Full screen</button>
       <button class="btn btn--onDark btn--sm" data-podium><svg class="ico"><use href="#i-trophy"/></svg> Finish</button>
       <button class="btn btn--onDark btn--sm" data-pop-toggle aria-label="Display settings"><svg class="ico"><use href="#i-settings"/></svg></button>
@@ -51,6 +51,8 @@
         <div class="seg"><button data-set-font="source">Source Sans 3</button><button data-set-font="atkinson">Atkinson</button><button data-set-font="mixed">Mixed</button></div></div>
       <div class="pop__row"><span class="pop__label">Projector mode<span class="pop__hint">Bigger questions for the back row</span></span>
         <div class="seg"><button data-set-projector="off">Off</button><button data-set-projector="on">On</button></div></div>
+      <div class="pop__row"><span class="pop__label">Mascot<span class="pop__hint">Hide the character in class</span></span>
+        <div class="seg"><button data-set-mascot="on">On</button><button data-set-mascot="off">Off</button></div></div>
       <div class="pop__row"><span class="pop__label">Theme<span class="pop__hint">The game is dark by design</span></span>
         <div class="seg"><button data-set-theme="dark">Dark</button><button data-set-theme="light">Light</button></div></div>
     </div>
@@ -141,5 +143,6 @@
 <script src="falcon.js?v=12"></script>
 <script src="oqab-prefs.js?v=3"></script>
 <script src="ds.js?v=12"></script>
+<div class="mascot-slot" data-mascot-slot="corner" aria-hidden="true"></div>
 </body>
 </html>
