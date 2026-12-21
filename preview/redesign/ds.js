@@ -330,7 +330,14 @@
         if (step.dataset.doneFlag) return;
         step.dataset.doneFlag = "1"; done++; paint();
         var m = lesson.querySelector("[data-mastery]");
-        if (m) { m.dataset.pct = String(Math.round((done / Math.max(1, total)) * 100)); m.style.setProperty("--off", String(283 - (283 * Math.round((done / total) * 100)) / 100)); }
+        if (m) {
+          var pct = Math.round((done / Math.max(1, total)) * 100);
+          m.dataset.pct = String(pct);
+          m.style.setProperty("--off", String(283 - (283 * pct) / 100));
+          m.classList.add("is-in");
+          var num = m.querySelector(".ring__n");
+          if (num) num.textContent = pct + "%";
+        }
       });
     });
 
@@ -452,7 +459,7 @@
       opts.innerHTML = "";
       q.options.forEach(function (o, i) {
         var b = document.createElement("button");
-        b.type = "button"; b.className = "opt"; b.dataset.correct = String(i === q.correct);
+        b.type = "button"; b.className = "opt"; b.dataset.correct = (i === q.correct) ? "1" : "0";
         b.innerHTML = '<span class="opt__key">' + "ABCD"[i] + "</span><span>" + o + "</span>";
         b.addEventListener("click", function () { answer(b, q); });
         opts.appendChild(b);
