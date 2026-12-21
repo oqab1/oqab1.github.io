@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oqab mascot - component test rig</title>
+<meta name="robots" content="noindex,nofollow">
+<script src="/preview/shared/env-scope.js"></script>
+<style>
+  :root{--ink:#142f47;--cream:#faf8f0;--green:#1b5949;--gold:#ba8033;--line:#dddaca}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header.hero{position:relative;display:flex;gap:18px;align-items:center;padding:40px 6% 34px;border-bottom:1px solid var(--line);background:#f6f3e8}
+  header.hero img.photo{width:96px;height:96px;border-radius:50%;object-fit:cover;flex:0 0 auto}
+  header.hero h1{margin:0;font:700 30px/1.15 Georgia,serif}
+  header.hero p{margin:2px 0 0;color:#4f645d}
+  header.hero .slotbox{position:absolute;right:7%;bottom:0;width:1px;height:1px}
+  main{max-width:760px;margin:0 auto;padding:26px 6% 60px}
+  h2{font:700 21px/1.3 Georgia,serif;margin:26px 0 8px}
+  .bench{position:fixed;left:12px;bottom:12px;z-index:200;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-wrap:wrap;gap:6px;max-width:330px;box-shadow:0 8px 24px rgba(20,40,30,.12)}
+  .bench b{width:100%;font:600 12px/1.2 system-ui;color:#6b7d76;letter-spacing:.03em;text-transform:uppercase}
+  .bench button{font:600 12.5px system-ui;border:1px solid #cfd8d2;background:#f2f6f3;color:#1b4b3f;border-radius:9px;padding:6px 9px;cursor:pointer}
+  .bench button:hover{background:#e6efe9}
+  .bench output{width:100%;font:500 12px/1.4 ui-monospace,Menlo,monospace;color:#40544d;white-space:pre-wrap;max-height:92px;overflow:auto}
+  .note{background:#fffdf6;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:12px 14px;font-size:15px}
+  .filler p{color:#3c514a}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img class="photo" src="/preview/photo-192.webp" width="96" height="96" alt="Mr. Ahmed Oqab">
+  <div>
+    <h1>Mr. Ahmed Oqab</h1>
+    <p>English Language Arts</p>
+  </div>
+  <div class="slotbox" data-oqab-mascot-slot></div>
+</header>
+
+<main>
+  <h2>Oqab mascot - component test rig</h2>
+  <p class="note">This page is a test bench for the mascot component only. It is not a site page and it is not
+  linked from anywhere. The hero above carries the mount slot the design system will own:
+  <code>&lt;div data-oqab-mascot-slot&gt;&lt;/div&gt;</code>. Scroll down to see the character dock to the corner
+  and come back when the hero returns.</p>
+
+  <h2>What to look at</h2>
+  <div class="filler">
+    <p>The character flies in once per session, lands beside the photo, gives one wave and settles. A refresh in
+    the same session does not repeat it; a new tab does. Clicking it opens the panel. The panel closes on the
+    close button, a click outside, or Escape.</p>
+    <p>While you read this paragraph the character must stay still: no following the pointer, no motion on every
+    scroll, no sound. Only the hero leaving the view moves it, and only once in each direction.</p>
+    <p>The two switches in the panel footer are real preferences: reduce motion and hide the character. Both are
+    remembered on this device. A visitor whose system asks for reduced motion gets no flight and no breathing.</p>
+    <p>Scroll on. The paragraphs below exist only so the hero can leave the viewport.</p>
+    <p>Reading, answering a question and a formal test all put the character in quiet mode: it keeps still and
+    says nothing. A hint is shown only when the page asks for one, and the mascot never gives an answer and never
+    touches points or time.</p>
+    <p>Docking: when the hero is out of view the character moves once to the bottom-right corner at a smaller
+    size, and returns home when the hero comes back. It does not follow the scroll position.</p>
+    <p>Performance: the four standing poses load first (about 120 KB in total), the airborne poses load only when
+    the entry run needs them, and nothing animates while the tab is hidden.</p>
+    <p>The panel's shortcuts are wired to the site's own routes, not to this rig: Vocabulary, Grammar, Play a Quiz,
+    Join Live (room-code entry), Create a Quiz, MAP Practice and My Progress, plus Continue Learning, which reads
+    the progress the site already stores on this device and says Start Learning when there is none.</p>
+    <p>Nothing here is published to the main site. This folder lives under /preview/mascot/.</p>
+  </div>
+</main>
+
+<div class="bench" role="group" aria-label="Mascot test bench">
+  <b>Test bench</b>
+  <button data-t="encourage">encourage()</button>
+  <button data-t="oops">oops()</button>
+  <button data-t="celebrate">celebrate()</button>
+  <button data-t="hint">hint()</button>
+  <button data-t="quiet">quiet(true)</button>
+  <button data-t="loud">quiet(false)</button>
+  <button data-t="open">open panel</button>
+  <button data-t="reset">reset session</button>
+  <output id="out">ready</output>
+</div>
+
+<script src="/preview/mascot/oqab-mascot.js"></script>
+<script>
+  var api = OqabMascot.mount({ hero: 'header.hero' });
+  var out = document.getElementById('out');
+  function log(m) { out.textContent = m + '\n' + out.textContent; }
+  document.querySelector('.bench').addEventListener('click', function (e) {
+    var t = e.target.getAttribute('data-t');
+    if (!t) return;
+    if (t === 'encourage') { api.encourage(); log('encourage()'); }
+    if (t === 'oops') { api.oops(); log('oops()'); }
+    if (t === 'celebrate') { api.celebrate(); log('celebrate()'); }
+    if (t === 'hint') { api.hint('Look at how Sami felt at the top of the climb.'); log('hint(text)'); }
+    if (t === 'quiet') { api.quiet(true); log('quiet(true)'); }
+    if (t === 'loud') { api.quiet(false); log('quiet(false)'); }
+    if (t === 'open') { api.open(); log('open()'); }
+    if (t === 'reset') { try { sessionStorage.removeItem('oqm.entry'); } catch (err) {} log('session entry flag cleared - reload to see the flight'); }
+  });
+  log('mounted v' + api.version);
+</script>
+</body>
+</html>
