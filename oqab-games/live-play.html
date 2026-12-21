@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-<head><script src="/preview/shared/env-scope.js?v=v1.29"></script>
+<head><script src="/shared/env-scope.js?v=v1.28"></script>
 <meta charset="utf-8">
 <link rel="icon" href="../assets/logo/1-icon-512.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Join a live quiz | Oqab English</title>
-<meta name="robots" content="noindex">
+<meta name="robots" content="index">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.29">
+<link rel="stylesheet" href="/shared/nav.css?v=v1.28">
 <style>
 :root{--navy:#0b2545;--navy2:#123566;--green:#1f6b4f;--red:#a63512;--ink:#12233b;--cream:#fbf7ee}
 *{box-sizing:border-box}
@@ -43,16 +43,16 @@ button:disabled{opacity:.5}
 .dots{display:inline-block;animation:pulse 1.4s infinite}
 @keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
 </style>
-<script src="/preview/shared/count-guard.js?v=v1.29"></script>
+<script src="/shared/count-guard.js?v=v1.28"></script>
 </head>
 <body>
 <div class="nav" id="nav"></div>
 <div id="app"></div>
-<script src="/preview/shared/footer.js?v=v1.29"></script>
-<script src="/preview/shared/nav.js?v=v1.29"></script>
-<script src="/preview/shared/firebase-config.js?v=v1.29"></script>
-<script src="/preview/shared/live-contract.js?v=v1.29"></script>
-<script src="/preview/shared/live-room.js?v=v1.29"></script>
+<script src="/shared/footer.js?v=v1.28"></script>
+<script src="/shared/nav.js?v=v1.28"></script>
+<script src="/shared/firebase-config.js?v=v1.28"></script>
+<script src="/shared/live-contract.js?v=v1.28"></script>
+<script src="/shared/live-room.js?v=v1.28"></script>
 
 <script>
 /* Live quiz - player page.
@@ -133,7 +133,7 @@ button:disabled{opacity:.5}
   var params=new URLSearchParams(location.search);
   var LS_CODE='oqlive.code', LS_NAME='oqlive.name', LS_PID='oqlive.pid', LS_JOIN='oqlive.joined';
   var myJoined=0; try{myJoined=parseInt(localStorage.getItem(LS_JOIN)||'0',10)||0}catch(e){}
-  var code=(params.get('code')||localStorage.getItem(LS_CODE)||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
+  var code=(params.get('code')||localStorage.getItem(LS_CODE)||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,6);
   var name=localStorage.getItem(LS_NAME)||'';
   var pid=null;   /* set from the silent sign-in: a student owns the entry carrying their id */
   var room=null, relay=null, joined=false, tick=null, sentQ=-1, shownQid=null, repaired=0;
@@ -208,7 +208,7 @@ button:disabled{opacity:.5}
        key, so everything downstream keeps reading state.meta, state.board,
        state.reveal[qid], state.answers[qid][pid] exactly as before. */
     function apply(d,merge,sub){
-      var local=(d.path==='/preview/'||d.path===''||d.path==null)?(sub||''):((sub?sub+'/':'')+String(d.path).replace(/^\//,''));
+      var local=(d.path==='/'||d.path===''||d.path==null)?(sub||''):((sub?sub+'/':'')+String(d.path).replace(/^\//,''));
       if(local===''){state=d.data||{}}
       else if(merge&&d.data&&typeof d.data==='object'&&!Array.isArray(d.data)){
         var cur=getPath(state,local);
@@ -449,7 +449,7 @@ button:disabled{opacity:.5}
       '<button class="go" id="go">Continue</button>'+
       '<p class="small" style="margin-top:.8rem">No account needed. You type a name and play.</p></div>';
     document.getElementById('go').onclick=function(){
-      var v=(document.getElementById('c').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+      var v=(document.getElementById('c').value||'').toUpperCase().replace(/[^A-Z]/g,'');
       if(v.length!==6){document.getElementById('e').textContent='The code is six letters.';return}
       code=v;localStorage.setItem(LS_CODE,code);join();
     };
@@ -812,12 +812,10 @@ button:disabled{opacity:.5}
     try{clearInterval(tick)}catch(e){}
     freshChecked=false;
     ensureFresh(function(){
-      /* The page is current, so a refusal is the room's answer: it has been
-         closed or it is gone. Say that, and do not invite a retry loop. */
-      app.innerHTML='<div class="panel wait"><div class="big">This room is closed</div>'+
-        '<p>The host has finished this room, so there is nothing to join. Ask for the new code, or open the link again.</p>'+
+      app.innerHTML='<div class="panel wait"><div class="big">This page could not join the room</div>'+
+        '<p>Your name and the room code are kept. Reload to get the current version, then join again.</p>'+
         '<p class="small">Room <b>'+esc(code)+'</b></p>'+
-        '<button class="ghost" id="joinreload">Reload the page</button></div>';
+        '<button class="go" id="joinreload">Reload and join</button></div>';
       var r=document.getElementById('joinreload');
       if(r)r.onclick=function(){ try{localStorage.setItem(LS_CODE,code);localStorage.setItem(LS_NAME,name);}catch(e){} location.reload(); };
     });

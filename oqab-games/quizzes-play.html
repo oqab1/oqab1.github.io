@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-<head><script src="/preview/shared/env-scope.js"></script><meta name="robots" content="noindex,nofollow">
+<head><script src="/shared/env-scope.js"></script><meta name="robots" content="index,follow">
 <meta charset="utf-8">
 <link rel="icon" href="../assets/logo/1-icon-512.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.29">
+<link rel="stylesheet" href="/shared/nav.css?v=v1.28">
 <style>
 :root{--green:#1f6b4f;--green-d:#17543e;--navy:#0b2545;--navy2:#123566;--ink:#2b2b2b;--muted:#5f5648;--cream:#f6f2ea;--card:#fffdf7;--line:#d9d1c0;--gold:#e6c46a;--red:#a3311a}
 *{box-sizing:border-box}
@@ -45,7 +45,7 @@ input{width:100%;font:inherit;font-size:1rem;padding:.55rem .6rem;border:1px sol
 .preview{background:#fff8e1;border:1px solid #ecd9a8;color:#6b4d09;border-radius:.6rem;padding:.5rem .7rem;font-size:.82rem;margin-bottom:.8rem}
 footer{max-width:760px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);font-size:.85rem;text-align:center}
 </style>
-<script src="/preview/shared/count-guard.js?v=v1.29"></script>
+<script src="/shared/count-guard.js?v=v1.28"></script>
 </head>
 <body>
 <div data-oqnav></div>
@@ -60,11 +60,11 @@ footer{max-width:760px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);f
 </main>
 
 <div data-oqfooter></div>
-<script src="/preview/shared/firebase-config.js?v=v1.29"></script>
+<script src="/shared/firebase-config.js?v=v1.28"></script>
 <script>/* isolated build: ?fixture= swaps the Firestore layer for a synthetic record */
-document.write('<script src="'+(new URLSearchParams(location.search).get('fixture')?'/preview/shared/uqe-fixture.js':'/preview/shared/quizzes.js')+'"><\/script>');</script>
-<script src="/preview/shared/nav.js?v=v1.29"></script>
-<script src="/preview/shared/footer.js?v=v1.29"></script>
+document.write('<script src="'+(new URLSearchParams(location.search).get('fixture')?'/shared/uqe-fixture.js':'/shared/quizzes.js')+'"><\/script>');</script>
+<script src="/shared/nav.js?v=v1.28"></script>
+<script src="/shared/footer.js?v=v1.28"></script>
 <script>
 (function () {
   var params = new URLSearchParams(location.search);
@@ -76,7 +76,7 @@ document.write('<script src="'+(new URLSearchParams(location.search).get('fixtur
   var quiz = OQZ.get(params.get('id')) || OQZ.approved()[0];
   /* A document with no questions is not a playable quiz: a half-written or
      rejected record must never take the page down. */
-  if (!quiz || !Array.isArray(quiz.questions) || !quiz.questions.length) { app.innerHTML = '<div class="card">This quiz is not on the site yet. <a href="/preview/quizzes/">See all quizzes</a>.</div>'; return; }
+  if (!quiz || !Array.isArray(quiz.questions) || !quiz.questions.length) { app.innerHTML = '<div class="card">This quiz is not on the site yet. <a href="/quizzes/">See all quizzes</a>.</div>'; return; }
   document.getElementById('title').textContent = quiz.title;
   /* Public view: never show an account name, a student number or class metadata.
      Only an explicitly approved public alias may appear; otherwise a neutral label. */
@@ -267,11 +267,11 @@ document.write('<script src="'+(new URLSearchParams(location.search).get('fixtur
       var best = teams.slice().sort(function (a, b) { return b.score - a.score; });
       app.innerHTML = chips() + '<div class="card"><div class="qtext">Final score</div>' + scoreboard() +
         '<div class="why">' + (best.length > 1 && best[0].score === best[1].score ? 'It is a tie.' : esc(best[0].name) + ' wins.') + '</div>' +
-        '<div class="acts"><a class="btn" href="/preview/quizzes/">Back to quizzes</a><a class="btn ghost" href="?id=' + encodeURIComponent(quiz.id) + '&mode=team">Play again</a></div></div>';
+        '<div class="acts"><a class="btn" href="/quizzes/">Back to quizzes</a><a class="btn ghost" href="?id=' + encodeURIComponent(quiz.id) + '&mode=team">Play again</a></div></div>';
     } else {
       app.innerHTML = chips() + '<div class="card"><div class="qtext">You scored ' + score + ' out of ' + (qs.length * 15) + '</div>' +
         '<div class="why">' + (score >= qs.length * 15 * 0.7 ? 'Strong work.' : 'Read the reasons and try again.') + '</div>' +
-        '<div class="acts"><a class="btn" href="/preview/quizzes/">Back to quizzes</a><a class="btn ghost" href="?id=' + encodeURIComponent(quiz.id) + '&mode=solo">Play again</a></div></div>';
+        '<div class="acts"><a class="btn" href="/quizzes/">Back to quizzes</a><a class="btn ghost" href="?id=' + encodeURIComponent(quiz.id) + '&mode=solo">Play again</a></div></div>';
     }
   }
 
