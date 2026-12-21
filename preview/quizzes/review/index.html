@@ -154,20 +154,37 @@ footer{max-width:900px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);f
   }
 
   /* Only a signed-in teacher account gets past the gate; the rules enforce it too. */
-  function start() {
-    if (OQZ.error && OQZ.error()) {
-      document.getElementById('gate').hidden = false;
-      document.getElementById('gate').innerHTML = '<p style="margin:0 0 .4rem"><strong>The review page could not load.</strong><br>Check your connection and reload.</p>';
-      document.getElementById('body').hidden = true;
-      return;
-    }
-    /* Fail closed. Unknown, signed out, or a failed read all land on the gate:
-       the list is drawn only for an account the site itself calls a teacher. */
+  /* The teacher comes first: if the site calls this account a teacher, the list
+     is drawn and the reads are retried until they land. A slow or failed read
+     never replaces his list with an error - at worst it says it is still
+     loading, and the redraws fill it in. Everyone else gets the gate. */
+  function start(attempt) {
+    attempt = attempt || 0;
     var teacher = false;
     try { teacher = OQZ.isTeacher() === true && !!(OQZ.user && OQZ.user()); } catch (e) { teacher = false; }
-    document.getElementById('gate').hidden = teacher;
-    document.getElementById('body').hidden = !teacher;
-    if (teacher) render();
+    var gate = document.getElementById('gate'), body = document.getElementById('body');
+    if (!teacher) {
+      body.hidden = true;
+      gate.hidden = false;
+      if (OQZ.error && OQZ.error() && attempt < 4) {
+        gate.innerHTML = '<p style="margin:0 0 .4rem">Loading...</p>';
+        setTimeout(function () { OQZ.refresh().then(function () { start(attempt + 1); }, function () { start(attempt + 1); }); }, 1500);
+        return;
+      }
+      gate.innerHTML = '<p style="margin:0 0 .4rem">This page is for Mr. Ahmed Oqab only. Sign in with his account to open it.</p>' +
+        '<a class="btn" href="/preview/account/">Sign in</a>';
+      return;
+    }
+    gate.hidden = true;
+    body.hidden = false;
+    render();
+    if (attempt < 4 && !(OQZ.approved && OQZ.approved().length)) {
+      setTimeout(function () { OQZ.refresh().then(function () { start(attempt + 1); }, function () { start(attempt + 1); }); }, 2000);
+      return;
+    }
+    [4000, 9000].forEach(function (ms) {
+      setTimeout(function () { OQZ.refresh().then(render, function () {}); }, ms);
+    });
   }
   OQZ.ready.then(start, start);
 })();
