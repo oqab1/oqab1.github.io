@@ -1342,3 +1342,6 @@ html[data-mascot="off"] .mascot-slot{display:none}
 .gm .tok.is-end{color:var(--muted)}
 .gm__note,.gm__noted{color:var(--ink-soft)}
 .gm__legend,.gm__tools{color:var(--muted)}
+/* keep the whole sentence, end mark included, on one line in projector mode */
+body.is-projector .gm__line{font-size:1.72rem}
+.gm__legend i,.gm__legend .sw{border:1px solid rgba(27,42,52,.22);border-radius:3px}
