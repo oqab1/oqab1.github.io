@@ -308,6 +308,10 @@
       if (prefersLess() || reduceMotion()) dur = 0;
       var next = back;
       place(next, name);
+      /* clear any inline opacity left by an earlier instant change: the class
+         decides what is visible, never a style left behind on the layer */
+      next.style.opacity = '';
+      front.style.opacity = '';
       next.style.transitionDuration = dur + 'ms';
       front.style.transitionDuration = dur + 'ms';
       next.src = srcFor(name);
@@ -316,7 +320,6 @@
       var old = front;
       front = next; back = old;
       current = name;
-      if (dur === 0) { old.style.opacity = '0'; }
     }
 
     function reduceMotion() { return ls('oqm.reduce') === '1'; }
