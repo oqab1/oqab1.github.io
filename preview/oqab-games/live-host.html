@@ -201,17 +201,19 @@ td.num,th.num{text-align:right}
        identity is refused, and the retries can be spent before the session
        lands. Status is kept here so the lobby can tell an empty room from a
        broken connection. */
-    var opened=false, streamState='idle', lastStatus=0, firstPath='', snapshots=0, badSince=0;
+    var opened=false, streamState='idle', lastStatus=0, firstPath='', snapshots=0, badSince=0, lastEventAt=0;
     function markBad(){if(!badSince)badSince=Date.now()}
     /* The switch IS the array: with ?livediag=1 the page creates it, and the
        relay writes into it so whoever is watching can read the sequence from
        window.__oqliveDiag. Without the switch there is no array and nothing is
        recorded. */
     function note(o){try{if(window.__oqliveDiag)window.__oqliveDiag.push(o)}catch(e){}}
-    function status(){return {opened:opened,state:streamState,status:lastStatus,firstPath:firstPath,snapshots:snapshots,badSince:badSince,log:(window.__oqliveDiag||[]).slice(0,40)}}
+    function status(){return {opened:opened,state:streamState,status:lastStatus,firstPath:firstPath,snapshots:snapshots,badSince:badSince,lastEventAt:lastEventAt,log:(window.__oqliveDiag||[]).slice(0,40)}}
     /* A "patch" event carries only the fields a PATCH touched, so those fields
        are merged rather than replacing the node. */
     function apply(d,merge){
+      /* note: no bare "/" literal here - the preview build rewrites that string
+         to "/preview/" and the branch would never match */
       if(d.path==='/preview/'||d.path===''||d.path==null){s=d.data||{}}
       else if(merge&&d.data&&typeof d.data==='object'&&!Array.isArray(d.data)){
         var cur=getPath(s,d.path);
@@ -256,7 +258,7 @@ td.num,th.num{text-align:right}
               var frame=buf.slice(0,i);buf=buf.slice(i+2);var ev='',data='';
               frame.split('\n').forEach(function(l){if(l.indexOf('event:')===0)ev=l.slice(6).trim();else if(l.indexOf('data:')===0)data=l.slice(5).trim();});
               /* A PUT arrives as "put", a multi-field PATCH as "patch"; both carry one changed path. */
-              if((ev==='put'||ev==='patch')&&data){badSince=0;
+              if((ev==='put'||ev==='patch')&&data){badSince=0;lastEventAt=Date.now();
                 if(!firstPath){try{firstPath=String((JSON.parse(data)||{}).path||'/')}catch(e){}}
                 snapshots++;
                 try{apply(JSON.parse(data),ev==='patch')}catch(e){}
@@ -270,10 +272,11 @@ td.num,th.num{text-align:right}
     /* One read of the whole room, used when the stream is open but silent. */
     function reload(){
       return fetch(base+'.json'+auth(),{cache:'no-store'}).then(function(r){
+        note({t:Date.now(),reload:r.status});
         if(!r.ok)return null;
         return r.json().catch(function(){return null});
       }).then(function(j){
-        if(j&&typeof j==='object'){apply({path:'/',data:j},false);return true}
+        if(j&&typeof j==='object'){apply({path:'',data:j},false);return true}
         return false;
       }).catch(function(){return false});
     }
@@ -559,25 +562,28 @@ td.num,th.num{text-align:right}
      never mistaken for a broken room. */
   function watchLobbyStream(){
     if(state.watchTimer){clearInterval(state.watchTimer);state.watchTimer=null}
-    var misses=0, ticks=0;
+    var misses=0;
     state.watchTimer=setInterval(function(){
       if(state.phase!=='lobby')return;
-      ticks++;
       var st=null;try{st=state.relay&&state.relay.status?state.relay.status():null}catch(e){}
       if(!st)return;
-      /* One small read of the room every few seconds is the only honest test of
-         whether the connection is alive: a cut stream can simply stop talking
-         without an error, and an empty lobby would look exactly like a room
-         nobody joined. The read also refreshes the roster. */
+      /* A school proxy can buffer or block event-streams while ordinary reads
+         work perfectly. In that shape the stream says nothing and the lobby
+         would show nobody. So: while the stream is silent, the roster comes
+         from a read every four seconds; the moment events start arriving again
+         the reads stop and the stream is the source. Reads also decide the
+         banner, so a broken connection is still said out loud. */
+      var streamAlive=st.lastEventAt&&(Date.now()-st.lastEventAt)<12000;
+      if(streamAlive){misses=0;if(state.streamNote){state.streamNote='';screenLobby()}return}
       var r=null;try{r=state.relay&&state.relay.reload?state.relay.reload():null}catch(e){}
       var settle=function(ok){
         if(ok){misses=0;if(state.streamNote){state.streamNote='';screenLobby()}return}
         misses++;
         var broken=(st.state==='refused'||st.state==='failed'||st.state==='full'||st.state==='ended');
-        if(misses>=2||(broken&&misses>=1&&(Date.now()-(st.badSince||Date.now()))>9000))setLobbyNote(st);
+        if(misses>=2||(broken&&(Date.now()-(st.badSince||Date.now()))>9000))setLobbyNote(st);
       };
       if(r&&r.then)r.then(settle,function(){settle(false)});else settle(false);
-    },5000);
+    },4000);
   }
   function setLobbyNote(st){
     state.streamNote=(st&&(st.state==='refused'||st.state==='failed'||st.state==='full'||st.state==='ended'))
