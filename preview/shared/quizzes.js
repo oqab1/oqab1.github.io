@@ -264,7 +264,10 @@
   function refresh() {
     var jobs = [quiet(readQuizzes()), quiet(readMine())];
     if (cache.user && (cache.user.teacher === true || cache.user.role === 'teacher')) jobs.push(quiet(readSubs()));
-    return Promise.all(jobs);
+    /* A late answer clears the "did not answer" message: the data is here now,
+       and a page that keeps the old error on screen is lying about the state. */
+    return Promise.all(jobs).then(function (r) { loaded = true; cache.error = ''; return r; },
+      function (e) { return r; });
   }
 
   var loaded = false;
@@ -290,7 +293,7 @@
       });
     })
     .then(function () { return refresh(); })
-    .then(function () { loaded = true; })
+    .then(function () { loaded = true; cache.error = ''; })
     .catch(function (e) { cache.error = (e && e.message) || 'Could not load the quizzes.'; });
 
   /* If the data service never answers, say so instead of showing a page that
