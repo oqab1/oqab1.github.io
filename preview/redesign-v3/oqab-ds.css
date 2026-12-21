@@ -1257,3 +1257,29 @@ html[data-font="mixed"]{--font-ui:'Source Sans 3',system-ui,sans-serif;--font-te
 .hero__portrait{border-radius:50%;aspect-ratio:1;max-width:300px;border:0;background:transparent;overflow:hidden}
 .hero__portrait img{border-radius:50%}
 .hero__title{font-size:clamp(2rem,1.4rem+2vw,2.7rem);line-height:1.16}
+
+/* ---------- contrast: a light surface always carries dark text ------------ */
+.card,.scard,.step-card,.q-card,.wotd,.res,.parent__card,.modal__box,.powercard{color:var(--ink)}
+.card p,.scard p,.step-card p,.q-card p,.wotd p,.res p,.modal__box p,.powercard p{color:var(--muted)}
+
+/* the game page: side panels are part of the dark surface, not light cards */
+body.game-page .panel{
+  background:var(--navy-2);
+  border:1px solid rgba(246,242,230,.22);
+  color:var(--on-dark);
+}
+body.game-page .panel h3{color:#FFFDF8}
+body.game-page .panel p,body.game-page .panel li{color:#DCE4E8}
+body.game-page .panel b,body.game-page .panel strong{color:#FFFDF8}
+body.game-page .panel .timer__t{color:#FFFDF8}
+body.game-page .powercard{background:var(--paper);color:var(--ink);border-color:var(--line)}
+body.game-page .powercard h3{color:var(--ink)}
+body.game-page .powercard p{color:var(--muted)}
+body.game-page .modal__box{color:var(--ink)}
+body.game-page .modal__box p{color:var(--muted)}
+
+/* dark sections on any page */
+.section--dark .card,.section--dark .scard,.on-dark .card,.on-dark .scard{
+  background:var(--navy-2);border-color:rgba(246,242,230,.2);color:var(--on-dark);
+}
+.section--dark .card p,.section--dark .scard p,.on-dark .card p,.on-dark .scard p{color:var(--on-dark-muted)}
