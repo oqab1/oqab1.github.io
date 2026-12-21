@@ -1,38 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script src="/preview/shared/env-scope.js"></script><meta name="robots" content="noindex,nofollow">
+<head><script src="/shared/env-scope.js"></script><meta name="robots" content="index,follow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lesson | Oqab Grammar – Grade 7</title>
 <meta name="description" content="A five-minute grammar lesson: the goal, the rule in simple steps, worked examples, the common trap and a quick check.">
 <meta name="author" content="Mr. Ahmed Oqab">
-<link rel="canonical" href="/preview/grammar-grade-7/lesson/">
+<link rel="canonical" href="/grammar-grade-7/lesson/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/preview/map-training/assets/map.css?v=v1.29">
-<link rel="stylesheet" href="/preview/grammar-grade-7/assets/g.css?v=v1.29">
-<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.29">
+<link rel="stylesheet" href="/map-training/assets/map.css?v=v1.28">
+<link rel="stylesheet" href="/grammar-grade-7/assets/g.css?v=v1.28">
+<link rel="stylesheet" href="/shared/nav.css?v=v1.28">
 <!-- oq:icons - one shared brand icon set for every section -->
-<link rel="icon" href="/preview/assets/logo/favicon.ico?v=2" sizes="any">
-<link rel="icon" type="image/png" sizes="16x16" href="/preview/assets/logo/favicon-16.png?v=2">
-<link rel="icon" type="image/png" sizes="32x32" href="/preview/assets/logo/favicon-32.png?v=2">
-<link rel="icon" type="image/png" sizes="48x48" href="/preview/assets/logo/favicon-48.png?v=2">
-<link rel="apple-touch-icon" sizes="180x180" href="/preview/assets/logo/apple-touch-icon-180.png?v=2">
-<link rel="manifest" href="/preview/assets/logo/site.webmanifest">
+<link rel="icon" href="/assets/logo/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/logo/favicon-16.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/logo/favicon-48.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/logo/apple-touch-icon-180.png?v=2">
+<link rel="manifest" href="/assets/logo/site.webmanifest">
 <!-- /oq:icons -->
 </head>
 <body class="map-page">
 <header class="mt-top">
-  <a class="mt-home" href="/preview/grammar-grade-7/">&larr; Grammar</a>
+  <a class="mt-home" href="/grammar-grade-7/">&larr; Grammar</a>
   <div class="mt-name">Grammar – Grade 7</div>
   <div class="mt-scale"><button id="fminus" type="button" aria-label="Smaller text">A&minus;</button><button id="fplus" type="button" aria-label="Larger text">A+</button></div>
   <i class="hbar" id="hbar" aria-hidden="true"><b></b></i>
 </header>
 <nav class="mt-sub" aria-label="Grammar sections">
-  <a href="/preview/grammar-grade-7/">Start</a>
-  <a href="/preview/grammar-grade-7/#units">Units</a>
-  <a class="what" href="/preview/map-training/">MAP Training</a>
+  <a href="/grammar-grade-7/">Start</a>
+  <a href="/grammar-grade-7/#units">Units</a>
+  <a class="what" href="/map-training/">MAP Training</a>
 </nav>
 
 <main class="mt-wrap">
@@ -41,9 +41,9 @@
 
 <div class="oq-disc-wrap" style="max-width:760px;margin:0 auto;padding:0 16px 8px"><p class="disc">Original practice. Not affiliated with, sponsored, or endorsed by NWEA/HMH or IXL. All lessons and questions are original.</p></div>
 
-<script src="/preview/map-training/assets/map-engine.js?v=v1.29"></script>
-<script src="/preview/map-training/assets/map-ui.js?v=v1.29"></script>
-<script src="/preview/grammar-grade-7/assets/g-engine.js?v=v1.29"></script>
+<script src="/map-training/assets/map-engine.js?v=v1.28"></script>
+<script src="/map-training/assets/map-ui.js?v=v1.28"></script>
+<script src="/grammar-grade-7/assets/g-engine.js?v=v1.28"></script>
 <script>
 (function(){
   MAP.ui.init();
@@ -77,10 +77,10 @@
       document.title='Lesson not found | Oqab Grammar – Grade 7';
       document.getElementById('lesson').innerHTML='<section class="card"><h2>Lesson not found</h2>'+
         '<p>There is no lesson with this address. The address may be mistyped or copied from somewhere else.</p>'+
-        '<p><a href="/preview/grammar-grade-7/#units">See all 15 units</a></p></section>';
+        '<p><a href="/grammar-grade-7/#units">See all 15 units</a></p></section>';
       return;
     }
-    if(!L){ document.getElementById('lesson').innerHTML='<section class="card"><h2>Lesson coming soon</h2><p>This lesson has not arrived yet.</p><p><a href="/preview/grammar-grade-7/#units">Back to the units</a></p></section>'; return; }
+    if(!L){ document.getElementById('lesson').innerHTML='<section class="card"><h2>Lesson coming soon</h2><p>This lesson has not arrived yet.</p><p><a href="/grammar-grade-7/#units">Back to the units</a></p></section>'; return; }
     document.title=((meta&&meta.name)||'Lesson')+' | Oqab Grammar – Grade 7';
     focusMode(true,(meta&&meta.short)||(meta&&meta.name)||'Grammar');
     draw();
@@ -133,7 +133,7 @@
       '</section>';
 
     document.getElementById('next').addEventListener('click',function(){
-      if(!last){ i++; draw(); scrollToCard(); } else location.href='/preview/grammar-grade-7/practice/?lesson='+encodeURIComponent(id)+'&auto=1';
+      if(!last){ i++; draw(); scrollToCard(); } else location.href='/grammar-grade-7/practice/?lesson='+encodeURIComponent(id)+'&auto=1';
     });
     var prev=document.getElementById('prev');
     if(prev) prev.addEventListener('click',function(){ if(i){ i--; draw(); scrollToCard(); } });
@@ -155,12 +155,12 @@
 })();
 </script>
 <div data-oqfooter></div>
-<script src="/preview/shared/footer.js?v=v1.29"></script>
-<script src="/preview/shared/firebase-config.js?v=v1.29"></script>
-<script src="/preview/shared/teacher.js?v=v1.29"></script>
-<script src="/preview/shared/account.js?v=v1.29"></script>
-<script src="/preview/shared/nav.js?v=v1.29"></script>
-<script>window.OQ_LESSON_MODES={src:"/preview/grammar-grade-7/data/items/{lesson}.json",subject:"Grammar",grade:"7",level:"advanced"};</script>
-<script src="/preview/shared/lesson-modes.js?v=v1.29"></script>
+<script src="/shared/footer.js?v=v1.28"></script>
+<script src="/shared/firebase-config.js?v=v1.28"></script>
+<script src="/shared/teacher.js?v=v1.28"></script>
+<script src="/shared/account.js?v=v1.28"></script>
+<script src="/shared/nav.js?v=v1.28"></script>
+<script>window.OQ_LESSON_MODES={src:"/grammar-grade-7/data/items/{lesson}.json",subject:"Grammar",grade:"7",level:"advanced"};</script>
+<script src="/shared/lesson-modes.js?v=v1.28"></script>
 </body>
 </html>
