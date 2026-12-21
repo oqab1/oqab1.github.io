@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-<head><script src="/preview/shared/env-scope.js?v=v1.27"></script>
+<head><script src="/preview/shared/env-scope.js?v=v1.28"></script>
 <meta charset="utf-8">
 <link rel="icon" href="../assets/logo/1-icon-512.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.27">
+<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.28">
 <style>
 :root{--navy:#0b2545;--navy2:#123566;--green:#1f6b4f;--red:#a63512;--ink:#12233b;--cream:#fbf7ee}
 *{box-sizing:border-box}
@@ -43,16 +43,16 @@ button:disabled{opacity:.5}
 .dots{display:inline-block;animation:pulse 1.4s infinite}
 @keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
 </style>
-<script src="/preview/shared/count-guard.js?v=v1.27"></script>
+<script src="/preview/shared/count-guard.js?v=v1.28"></script>
 </head>
 <body>
 <div class="nav" id="nav"></div>
 <div id="app"></div>
-<script src="/preview/shared/footer.js?v=v1.27"></script>
-<script src="/preview/shared/nav.js?v=v1.27"></script>
-<script src="/preview/shared/firebase-config.js?v=v1.27"></script>
-<script src="/preview/shared/live-contract.js?v=v1.27"></script>
-<script src="/preview/shared/live-room.js?v=v1.27"></script>
+<script src="/preview/shared/footer.js?v=v1.28"></script>
+<script src="/preview/shared/nav.js?v=v1.28"></script>
+<script src="/preview/shared/firebase-config.js?v=v1.28"></script>
+<script src="/preview/shared/live-contract.js?v=v1.28"></script>
+<script src="/preview/shared/live-room.js?v=v1.28"></script>
 
 <script>
 /* Live quiz - player page.
@@ -623,7 +623,53 @@ button:disabled{opacity:.5}
     return Promise.resolve(null);
   }
   /* ---- actions ---- */
+  /* ---- is this page still the build the site is serving? ----
+     A student on an old cached page must not write to the room with an old
+     shape, and must not be turned away either: the page refreshes itself BEFORE
+     it joins, carrying the room code and the name the student typed, so nothing
+     is retyped and no place is lost. It never runs once a session is in play. */
+  function vkey(x){var m=String(x||'').match(/v(\d+(?:\.\d+)?)/);return m?m[0]:''}
+  var myVer=vkey((function(){try{var el=document.querySelector('script[src*="footer.js"]');var m=el&&el.src.match(/[?&]v=([^&]+)/);return m?m[1]:''}catch(e){return ''}})());
+  var freshChecked=false, reloading=false;
+  function ensureFresh(done){
+    if(freshChecked||reloading)return done();
+    var el=null; try{el=document.querySelector('script[src*="footer.js"]')}catch(e){}
+    var u=el?el.src:'';
+    if(!u)return done();
+    var ctl=(typeof AbortController!=='undefined')?new AbortController():null;
+    var t=setTimeout(function(){try{if(ctl)ctl.abort()}catch(e){}},2500);
+    fetch(u+(u.indexOf('?')>=0?'&':'?')+'ts='+Date.now(),{cache:'no-store',signal:ctl?ctl.signal:undefined})
+      .then(function(r){return r.text()})
+      .then(function(txt){
+        clearTimeout(t);
+        var m=txt.match(/VERSION\s*=\s*'([^']+)'/);
+        var cur=vkey(m?m[1]:'');
+        if(myVer&&cur&&cur!==myVer){
+          /* never loop: after two reloads on this tab, join on what we have */
+          var n=0; try{n=parseInt(sessionStorage.getItem('oqlive.freshtries')||'0',10)||0}catch(e){}
+          if(n>=2){freshChecked=true;done();return;}
+          try{sessionStorage.setItem('oqlive.freshtries',String(n+1))}catch(e){}
+          reloading=true;
+          try{localStorage.setItem(LS_CODE,code);localStorage.setItem(LS_NAME,name);}catch(e){}
+          location.reload();
+          return;
+        }
+        try{sessionStorage.removeItem('oqlive.freshtries')}catch(e){}
+        freshChecked=true;done();
+      })
+      .catch(function(){clearTimeout(t);freshChecked=true;done();});
+  }
+
   function join(){
+    if(!code){screenCode();return}
+    if(!name){screenName();return}
+    /* join time is the one place a stale page is stopped: it refreshes first,
+       with the code and name kept, then joins on the current build. */
+    if(!joined){ ensureFresh(function(){ joinOnFreshBuild(); }); return; }
+    joinOnFreshBuild();
+  }
+  function joinOnFreshBuild(){
+    if(joined)return;
     if(!code){screenCode();return}
     if(!name){screenName();return}
     if(!relay){relay=makeRelay(code,onRoom);}
@@ -655,7 +701,10 @@ button:disabled{opacity:.5}
           try{ var pp=relay.put(LR.path.presence(pid),presRec); if(pp&&pp.then)pp.catch(function(){}); }catch(e){}
         }
         if(res&&res.ok===false){
-          if(isRefusal(res)){screenRefused();return}
+          /* A join refused for permissions is usually a stale page trying to
+             write an old shape. Re-check the build first: if this page is behind,
+             it reloads with the code and name kept and joins on the new one. */
+          if(isRefusal(res)){screenJoinRefused();return}
           /* A join is refused by a room that has finished, or by a room that is
              not there any more. Someone opening the code later must be told the
              room is closed, not asked to retry. The page has usually never seen
@@ -755,9 +804,26 @@ button:disabled{opacity:.5}
     var r=document.getElementById('retryfull');
     if(r)r.onclick=function(){location.reload()};
   }
+  /* A refused join, said plainly, with the one action that fixes a stale page. */
+  var joinRefusedShown=false;
+  function screenJoinRefused(){
+    if(joinRefusedShown)return;
+    joinRefusedShown=true;
+    try{clearInterval(tick)}catch(e){}
+    freshChecked=false;
+    ensureFresh(function(){
+      app.innerHTML='<div class="panel wait"><div class="big">This page could not join the room</div>'+
+        '<p>Your name and the room code are kept. Reload to get the current version, then join again.</p>'+
+        '<p class="small">Room <b>'+esc(code)+'</b></p>'+
+        '<button class="go" id="joinreload">Reload and join</button></div>';
+      var r=document.getElementById('joinreload');
+      if(r)r.onclick=function(){ try{localStorage.setItem(LS_CODE,code);localStorage.setItem(LS_NAME,name);}catch(e){} location.reload(); };
+    });
+  }
   function screenJoinFailed(msg){
     app.innerHTML='<div class="panel wait"><div class="big">Not in yet</div>'+
-      '<p>'+esc(msg)+'</p><button class="go" id="retry">Try again</button></div>';
+      '<p>'+esc(msg)+'</p><p class="small">Nothing you typed is lost. Tap Try again.</p>'+
+      '<button class="go" id="retry">Try again</button></div>';
     var b=document.getElementById('retry');if(b)b.onclick=function(){join();};
   }
   function answer(choice){
