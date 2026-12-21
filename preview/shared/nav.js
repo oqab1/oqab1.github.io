@@ -20,7 +20,7 @@
   var WA = 'https://wa.me/966599840950';
   var path = location.pathname.replace(/\/index\.html$/, '/');
   function current(href) {
-    if (href === '/preview/') return path === '/preview/';
+    if (href === '/') return path === '/';
     if (href.indexOf('#') > -1) return false;
     return path.indexOf(href) === 0;
   }
