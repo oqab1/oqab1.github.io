@@ -255,14 +255,28 @@ D. playing</pre>
     var signedIn = !!me;
     if (signedIn && OQZ.publish) {
       status('Saving to your account ...');
+      /* A publish that never answers used to leave "Saving to your account ..."
+         on screen with the button dead, and no way to try again. The quiz is
+         already on the device at this point, so the wait has a floor: after 20
+         seconds the card appears saying it is not in the account yet, with Save
+         to my account as the retry. */
+      var settled = false;
+      var guard = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        busy = false; $('create').disabled = false; status('');
+        ready(game, payload, { account: 'failed', why: 'the account has not answered yet' });
+      }, 20000);
       OQZ.publish({
         id: id, title: game.title, subject: game.subject, grade: game.grade, level: game.level,
         count: game.qs.length,
         questions: game.qs.map(function (q) { return { q: q.q, opts: q.c, ans: q.a, why: q.w }; })
       }, vis === 'private' ? 'private' : 'public').then(function (acctId) {
+        settled = true; clearTimeout(guard);
         busy = false; $('create').disabled = false; status('');
         ready(game, payload, { account: 'saved', id: acctId });
       }, function (e) {
+        settled = true; clearTimeout(guard);
         var why = (e && (e.message || e.code)) ? String(e.message || e.code) : 'the account refused the save';
         busy = false; $('create').disabled = false; status('');
         ready(game, payload, { account: 'failed', why: why });
