@@ -19,6 +19,8 @@ Rules
   R9 no-bypass           no flag skips a rule; an unevaluable rule fails the deploy
   R10 database-url       no database URL anywhere except shared/firebase-config.js
   R11 sitemap            sitemap <loc> values are absolute on the site host and scoped to the target
+  R12 rewrite-safety     every rewritten token was a site path or URL; no JS/JSON literal was
+                         turned into a path it was not (a bare "/" is never rewritten)
 """
 import argparse, hashlib, json, os, subprocess, sys
 
@@ -197,6 +199,90 @@ def r11(a, rels):
     return 'ok (%d files, %d absolute entries)' % (len(files), entries)
 
 
+def _js_literals(text):
+    """String literals outside comments, as (line, value)."""
+    out = []
+    i, n, line = 0, len(text), 1
+    prev = ''
+    while i < n:
+        c = text[i]
+        if c == '\n':
+            line += 1; i += 1; prev = '\n'; continue
+        if c == '/' and i + 1 < n and text[i + 1] == '/':
+            j = text.find('\n', i); i = n if j < 0 else j; continue
+        if c == '/' and i + 1 < n and text[i + 1] == '*':
+            j = text.find('*/', i + 2)
+            if j < 0: break
+            line += text.count('\n', i, j); i = j + 2; continue
+        if c in '\'"`':
+            q, j, buf = c, i + 1, []
+            while j < n:
+                if text[j] == '\\':
+                    buf.append(text[j:j + 2]); j += 2; continue
+                if text[j] == q:
+                    break
+                buf.append(text[j]); j += 1
+            out.append((line, ''.join(buf)))
+            i = j + 1; prev = q; continue
+        if not c.isspace():
+            prev = c
+        i += 1
+    return out
+
+
+def _pathish(v):
+    if v.startswith('/') and len(v) > 1 and not v.startswith('//'):
+        return True
+    return v.startswith('https://oqab1.github.io/')
+
+
+def r12(a, rels):
+    entries = []
+    if a.rewrite_report:
+        try:
+            for ln in open(a.rewrite_report, encoding='utf-8'):
+                ln = ln.strip()
+                if ln:
+                    entries.append(json.loads(ln))
+        except Exception as e:
+            raise Refuse(3, 'R12 rewrite-safety', 'cannot read the rewrite report (%s)' % str(e)[:80])
+        for e in entries:
+            kind, before, after = e.get('kind', ''), e.get('before', ''), e.get('after', '')
+            if kind in ('skip-bare-root', 'storage-prefix-text', 'storage-prefix', 'robots-meta'):
+                continue
+            if not _pathish(before):
+                raise Refuse(2, 'R12 rewrite-safety',
+                             '%s line %s: rewritten token was not a site path or URL: %r -> %r'
+                             % (e.get('file'), e.get('line'), before, after))
+            if a.target == 'root' and '/preview' in after:
+                raise Refuse(2, 'R12 rewrite-safety', '%s: root rewrite produced a preview path %r'
+                             % (e.get('file'), after))
+            if a.target == 'preview' and not after.startswith('/preview') and '/preview' not in after:
+                raise Refuse(2, 'R12 rewrite-safety', '%s: preview rewrite produced a non-preview path %r'
+                             % (e.get('file'), after))
+    elif a.target == 'root':
+        raise Refuse(3, 'R12 rewrite-safety', 'a root build must come with a rewrite report (--rewrite-report)')
+
+    if a.target == 'root':
+        allowed = {(e.get('file'), int(e.get('line') or 0), e.get('before'))
+                   for e in entries if e.get('kind') == 'skip-bare-root'}
+        hits = []
+        for rel in rels:
+            if os.path.splitext(rel)[1].lower() not in ('.js', '.mjs', '.json', '.webmanifest'):
+                continue
+            t = read_text(os.path.join(a.package, rel))
+            if not t:
+                continue
+            for line, val in _js_literals(t):
+                if val in ('/preview', '/preview/'):
+                    if (rel, line, val) not in allowed:
+                        hits.append('%s:%d keeps a bare %r literal' % (rel, line, val))
+        if hits:
+            raise Refuse(2, 'R12 rewrite-safety', '; '.join(hits[:8]))
+        return 'ok (%d tokens checked, no bare literal rewritten)' % len(entries)
+    return 'ok (%d tokens checked)' % len(entries) if entries else 'ok (preview target, no rewrite report supplied)'
+
+
 def main():
     ap = argparse.ArgumentParser(description='Oqab deploy guard: the only way we publish.')
     ap.add_argument('--target', required=True, choices=['preview', 'root'])
@@ -205,6 +291,7 @@ def main():
     ap.add_argument('--expect-zip-sha')
     ap.add_argument('--expect-manifest-sha')
     ap.add_argument('--paths-file', help='newline list of repo paths to write (with prefix)')
+    ap.add_argument('--rewrite-report', help='JSONL of tokens rewritten by the scope rewrite')
     ap.add_argument('--apply', help='uploader command; receives repo paths on stdin, manifest excluded')
     ap.add_argument('--verify-remote', help='command printing "<repo path> <git blob sha>" lines')
     a = ap.parse_args()
@@ -231,6 +318,7 @@ def main():
         results.append(('R7 link-separation', r7(a)))
         results.append(('R10 database-url', r10(a, all_files)))
         results.append(('R11 sitemap', r11(a, all_files)))
+        results.append(('R12 rewrite-safety', r12(a, all_files)))
         print('GUARD OK target=%s version=%s files=%d' % (a.target, m.get('version'), len(all_files)))
         for name, res in results:
             print('  %-22s %s' % (name, res))
