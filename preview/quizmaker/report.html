@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/shared/env-scope.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a quiz | Oqab English</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--navy:#0b2545;--green:#1F6B4F;--cream:#f6f2ea;--gold:#D9A441;--ink:#1d1d1d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.top{background:var(--navy);color:#fff;padding:.7rem 1rem}
+.top a{color:#fff;text-decoration:none;font-weight:600}
+.wrap{max-width:44rem;margin:0 auto;padding:1.2rem 1rem 3rem}
+h1{font-size:1.6rem;margin:.4rem 0 .2rem}
+p.sub{margin:.2rem 0 1rem;color:#4a4a4a}
+form{background:#fffdf8;border:1px solid #e2d9c8;border-radius:.8rem;padding:1rem}
+label{display:block;font-weight:600;margin:.9rem 0 .3rem}
+input,select,textarea{width:100%;font:inherit;padding:.55rem .6rem;border:1px solid #c9c1b2;border-radius:.45rem;background:#fff}
+textarea{min-height:7rem}
+.hp{position:absolute;left:-9999px}
+button{margin-top:1rem;background:var(--green);color:#fff;border:0;border-radius:.5rem;padding:.7rem 1.1rem;font:inherit;font-weight:600;min-height:2.75rem}
+.note{color:#4a4a4a;font-size:.92rem}
+.ok{background:#eaf6ef;border:1px solid #b9e0c8;color:#14512f;border-radius:.5rem;padding:.7rem .9rem;margin-top:1rem}
+</style>
+</head>
+<body>
+<div class="top"><a href="community.html">← Community Quizzes</a></div>
+<div class="wrap">
+  <h1>Report a quiz</h1>
+  <p class="sub">Tell Mr. Ahmed about a quiz in Community Quizzes that breaks the rules: a wrong answer key, rude or unsafe wording, anything that is not school-appropriate, or someone else's work posted as their own.</p>
+
+  <form id="rp" action="https://formsubmit.co/4eb5d7d3457fa4fd38bcac62abda93b6" method="POST" accept-charset="UTF-8">
+    <input type="hidden" name="_subject" value="Quiz report (Community Quizzes)">
+    <input type="hidden" name="_url" value="https://oqab1.github.io/preview/quizmaker/report/">
+    <input type="hidden" name="_template" value="table">
+    <div class="hp" aria-hidden="true"><label for="rp-extra">Leave this field empty</label><input id="rp-extra" type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
+
+    <label for="rp-quiz">Which quiz? (its title, or paste its link)</label>
+    <input id="rp-quiz" name="quiz" type="text" maxlength="200" required>
+
+    <label for="rp-why">What is wrong with it?</label>
+    <select id="rp-why" name="reason" required>
+      <option value="">Choose one</option>
+      <option>A wrong answer or answer key</option>
+      <option>Rude, unkind or unsafe wording</option>
+      <option>Not school-appropriate</option>
+      <option>Copied from someone else or from a book</option>
+      <option>Personal details in the questions</option>
+      <option>Something else</option>
+    </select>
+
+    <label for="rp-detail">Anything else Mr. Ahmed should know? (optional)</label>
+    <textarea id="rp-detail" name="details" maxlength="800"></textarea>
+
+    <label for="rp-who">Your name (optional)</label>
+    <input id="rp-who" name="name" type="text" maxlength="60" autocomplete="off">
+
+    <p class="note">Your report goes straight to Mr. Ahmed. You do not need an account, and the person who made the quiz is not told who reported it.</p>
+    <button type="submit">Send the report</button>
+    <div id="done" class="ok" hidden><b>Thank you.</b> Mr. Ahmed has the report and will look at the quiz.</div>
+  </form>
+</div>
+<script>
+(function () {
+  var f = document.getElementById('rp');
+  f.addEventListener('submit', function () {
+    /* Say what happened even when the send is slow: a silent form reads as a
+       form that did not work. FormSubmit answers with its own page, so the
+       button is disabled and the thanks line is shown before it leaves. */
+    var b = f.querySelector('button');
+    if (b) { b.disabled = true; b.textContent = 'Sending…'; }
+    document.getElementById('done').hidden = false;
+  });
+})();
+</script>
+</body>
+</html>

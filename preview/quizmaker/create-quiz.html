@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/shared/env-scope.js"></script>
+<meta charset="utf-8"><meta name="robots" content="index">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Create your quiz | Oqab Practice</title>
+<meta name="description" content="Create your own quiz in one screen: paste your questions, mark the right answer with (correct), and play it Solo, Team or Live.">
+<link rel="icon" href="../assets/logo/1-icon-512.png">
+<style>
+  :root{--ink:#1d1b16;--bg:#fbf7ee;--card:#fffdf7;--line:#d9d1c0;--navy:#123566;--green:#1c7d49;--blue:#1a8fd6;--red:#a63512}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+  .wrap{max-width:46rem;margin:0 auto;padding:1rem}
+  h1{font-size:1.5rem;margin:.4rem 0 .3rem}
+  .sub{color:#5b5347;margin:0 0 1rem}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:.7rem;padding:1rem;margin:0 0 1rem}
+  label{display:block;font-weight:700;margin:.7rem 0 .2rem}
+  input[type=text],select,textarea{width:100%;font:inherit;padding:.55rem .6rem;border:2px solid var(--line);border-radius:.5rem;background:#fff;color:var(--ink)}
+  textarea{min-height:16rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.95rem;line-height:1.5}
+  .row{display:flex;gap:.7rem;flex-wrap:wrap}
+  .row>div{flex:1 1 10rem}
+  .hint{font-size:.9rem;color:#5b5347;margin:.25rem 0 0}
+  .btn{font:inherit;font-weight:700;border:0;border-radius:.5rem;padding:.75rem 1.1rem;min-height:2.9rem;cursor:pointer}
+  .btn-green{background:var(--green);color:#fff}
+  .btn-blue{background:var(--blue);color:#fff}
+  .btn-dark{background:var(--navy);color:#fff}
+  .btn[disabled]{opacity:.55;cursor:progress}
+  .err{background:#fdeceb;border:1px solid #f3c3bd;color:var(--red);border-radius:.5rem;padding:.6rem .8rem;margin:.6rem 0 0}
+  .err b{display:block;margin-bottom:.2rem}
+  .err ul{margin:.2rem 0 0;padding-left:1.1rem}
+  .ok{background:#eaf6ef;border:1px solid #b9e0c8;color:#14512f;border-radius:.5rem;padding:.8rem;margin:.6rem 0 0}
+  .modes{display:flex;gap:.5rem;flex-wrap:wrap;margin:.7rem 0 0}
+  .modes a{text-decoration:none;color:#fff;border-radius:.5rem;padding:.7rem 1rem;font-weight:700}
+  .privacy{display:flex;gap:1rem;flex-wrap:wrap;margin:.4rem 0 0}
+  .privacy label{font-weight:400;display:flex;gap:.4rem;align-items:center;margin:0}
+  .ex{background:#fff;border:1px dashed var(--line);border-radius:.5rem;padding:.7rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;white-space:pre-wrap;margin:.4rem 0 0}
+  .bar{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.8rem 0 0}
+  #qr{display:none;margin:.8rem 0 0;text-align:center}
+  #qr img{width:180px;height:180px;image-rendering:pixelated}
+</style>
+<script src="/shared/count-guard.js?v=v1.30"></script>
+</head>
+<body>
+<div class="wrap">
+  <p style="margin:.2rem 0 .6rem"><a href="index.html" style="color:var(--navy);font-weight:700;text-decoration:none">&larr; Quiz Sets</a></p>
+  <h1>Create your quiz</h1>
+  <p class="sub">One screen. Paste your questions, mark the right answer, press Create Quiz.</p>
+
+  <div class="card" id="signin-notice" data-testid="signin-notice" style="border-color:#d9a441;background:#fff8e8">
+    <b style="font-size:1.1rem">Save Your Quiz and Access It Anywhere</b>
+    <p style="margin:.4rem 0 .5rem">You must sign in or create a free account to save your quiz on the website, access it from any device, share it, and host a Live Quiz.</p>
+    <p style="margin:.2rem 0 .6rem"><b>If you are not signed in, your quiz will only be saved on this device.</b></p>
+    <div class="bar" style="margin:0">
+      <a class="btn btn-green" href="/account/" target="_blank" rel="noopener" data-testid="notice-signin" style="text-decoration:none">Sign In</a>
+      <a class="btn btn-dark" href="/account/#signup" target="_blank" rel="noopener" data-testid="notice-signup" style="text-decoration:none">Create Free Account</a>
+    </div>
+    <p class="hint" style="margin:.5rem 0 0">Having trouble signing up? <a href="https://wa.me/966599840950?text=Hello%20Mr.%20Ahmed%2C%20I%20am%20having%20trouble%20signing%20up%20for%20Oqab%20English" target="_blank" rel="noopener">Contact Mr. Ahmed on WhatsApp</a>.</p>
+  </div>
+
+  <div class="card" id="form">
+    <label for="title">Quiz title</label>
+    <input id="title" type="text" maxlength="70" placeholder="e.g. Unit 8 vocabulary" autocomplete="off">
+    <div class="row">
+      <div>
+        <label for="subject">Subject</label>
+        <input id="subject" type="text" maxlength="30" placeholder="e.g. Vocabulary" autocomplete="off">
+      </div>
+      <div>
+        <label for="grade">Grade</label>
+        <select id="grade">
+          <option value="">Choose</option>
+          <option>3</option><option>4</option><option>5</option><option>6</option>
+          <option>7</option><option>8</option><option>9</option><option>10</option>
+          <option>11</option><option>12</option>
+        </select>
+      </div>
+      <div>
+        <label for="level">Difficulty</label>
+        <select id="level">
+          <option value="advanced" selected>Advanced</option>
+          <option value="medium">Medium</option>
+          <option value="easy">Easy</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="box">Your questions</label>
+    <p class="hint"><b>Two kinds of question, and you can mix them in one quiz.</b> Multiple choice: four options, A to D. True/False: two options, True and False. Write <b>(correct)</b> after the right answer, one question then its answers, then a blank line. An explanation is optional.</p>
+    <textarea id="box" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="fmt"></textarea>
+    <div class="bar">
+      <button class="btn btn-dark" type="button" id="example">Copy the example</button>
+      <button class="btn btn-dark" type="button" id="clear">Clear</button>
+    </div>
+    <pre class="ex" id="fmt">1. The past tense of go is went.
+A. True (correct)
+B. False
+
+2. Ahmed ____ to school yesterday.
+A. goes
+B. went (correct)
+C. going
+D. go
+
+3. They ____ football last Friday.
+A. play
+B. plays
+C. played (correct)
+D. playing</pre>
+
+    <label>Who can see it</label>
+    <p class="hint" id="viswhy" data-testid="vis-why" hidden><b>Sign in to choose this.</b> Publishing and saving to the site need an account; while you are signed out the quiz stays on this device, and you can still play it here.</p>
+    <div class="privacy">
+      <label><input type="radio" name="vis" value="public" checked disabled> Public &mdash; anyone can find and play it</label>
+      <label><input type="radio" name="vis" value="private" disabled> Private &mdash; only me</label>
+    </div>
+    <p class="hint" id="visnote">Public is the default. Leave names, emails and personal details out of your questions.</p>
+
+    <div class="bar">
+      <div class="card" id="signin-notice-2" data-testid="signin-notice-2" style="border-color:#d9a441;background:#fff8e8;margin:.7rem 0 0;padding:.8rem">
+      <b>Save Your Quiz and Access It Anywhere</b>
+      <p class="hint" style="margin:.3rem 0 .5rem">You must sign in or create a free account to save your quiz on the website, access it from any device, share it, and host a Live Quiz. If you are not signed in, your quiz will only be saved on this device.</p>
+      <a class="btn btn-green" href="/account/" target="_blank" rel="noopener" data-testid="notice2-signin" style="text-decoration:none">Sign In</a>
+      <a class="btn btn-dark" href="/account/#signup" target="_blank" rel="noopener" data-testid="notice2-signup" style="text-decoration:none">Create Free Account</a>
+    </div>
+    <button class="btn btn-green" type="button" id="create">Create Quiz</button>
+      <span class="hint" id="state"></span>
+    </div>
+    <p class="hint" id="savestate" data-testid="save-state" style="font-weight:700;margin:.4rem 0 0"></p>
+    <div id="problems" aria-live="polite"></div>
+    <div id="success" aria-live="polite"></div>
+  </div>
+
+  <p class="hint">Need help? <a href="/oqab-games/how-to-make-a-quiz.html" style="color:var(--navy)">How to make a quiz</a> explains the format, with an example you can copy.</p>
+</div>
+
+<script src="/shared/firebase-config.js?v=v1.30"></script>
+<script src="/shared/quiz-validate.js?v=v1.30"></script>
+<script src="/shared/quizzes.js?v=v1.30"></script>
+<script src="/shared/account.js?v=v1.30"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var MAXQ = 60, MINQ = 1, MAXOPT = 6, LIM = { title: 70, subject: 30, question: 200, option: 100 };
+
+  /* ---------- reading what was pasted ---------- */
+  /* The rules live in shared/quiz-validate.js, so the create page, the player,
+     the import and a shared link all refuse the same thing for the same reason.
+     This page only maps what comes back into the shape the engine stores. */
+  function parse(raw) {
+    var qs = (window.OQV ? OQV.parse(raw) : []);
+    return qs.map(function (q) {
+      return { q: q.q, c: q.opts, a: q.correct, why: q.why || '', n: q.n, marks: q.marks,
+               badMarker: q.badMarker, opts: q.opts };
+    });
+  }
+  function validate(title, subject, qs) {
+    var problems = [];
+    if (!title.trim()) problems.push('Add a quiz title. It is what students see on the card.');
+    else if (title.trim().length > LIM.title) problems.push('The title is ' + title.trim().length + ' characters. Shorten it to ' + LIM.title + ' or fewer.');
+    if (subject.trim().length > LIM.subject) problems.push('The subject is ' + subject.trim().length + ' characters. Shorten it to ' + LIM.subject + ' or fewer.');
+    if (qs.length > MAXQ) problems.push('You have ' + qs.length + ' questions. The most a quiz can hold is ' + MAXQ + '.');
+    var r = (window.OQV ? OQV.check(qs) : { errors: [], ok: true });
+    r.errors.forEach(function (e) { problems.push(e.msg); });
+    qs.forEach(function (q, i) {
+      var n = q.n || (i + 1);
+      if (q.q.length > LIM.question) problems.push('Question ' + n + ': the question is ' + q.q.length + ' characters. Shorten it to ' + LIM.question + ' or fewer.');
+      q.c.forEach(function (c, k) {
+        if (c.length > LIM.option) problems.push('Question ' + n + ': answer ' + 'ABCDEF'[k] + ' is ' + c.length + ' characters. Shorten it to ' + LIM.option + ' or fewer.');
+      });
+    });
+    return problems;
+  }
+
+  /* ---------- packing, exactly as the maker does ---------- */
+  function b64e(bytes) {
+    var s = '';
+    for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function pack(title, qs, meta) {
+    var obj = { v: 1, a: '', t: String(title).slice(0, 60),
+      s: String((meta && meta.subject) || '').slice(0, 30),
+      g: String((meta && meta.grade) || ''),
+      l: String((meta && meta.level) || ''),
+      q: qs.map(function (q) { return [q.q, q.c, q.a, q.why || '']; }) };
+    return 'u' + b64e(new TextEncoder().encode(JSON.stringify(obj)));
+  }
+  function stableId(payload) {
+    /* The same questions always get the same id, so a double click or a retry
+       after a dropped connection updates one quiz instead of making a second. */
+    var h = 5381;
+    for (var i = 0; i < payload.length; i++) h = ((h * 33) ^ payload.charCodeAt(i)) >>> 0;
+    return 'my-' + h.toString(36);
+  }
+
+  /* ---------- the screen ---------- */
+  function showProblems(list) {
+    var box = $('problems');
+    if (!list.length) { box.innerHTML = ''; return; }
+    box.innerHTML = '<div class="err" data-testid="problems"><b>' + list.length + (list.length === 1 ? ' thing to fix' : ' things to fix') + ':</b><ul>' +
+      list.map(function (p) { return '<li>' + p.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</li>'; }).join('') + '</ul></div>';
+  }
+
+  /* ---------- create and edit are two modes of one screen ---------- */
+  /* null while creating something new. Set by ?edit=<id> to the quiz being
+     changed: {id, source:'device'|'account'}. In edit mode the button says Save
+     changes and it updates that id - it never makes a second quiz and never
+     leaves a stray draft behind. */
+  var editing = null;
+  /* The id in the URL, read once. An edit URL must never show a create button:
+     edit mode is armed from this id at the first paint, and only the source it
+     saves to (device or account) is resolved afterwards. */
+  var editId = '';
+  try { editId = (new URLSearchParams(location.search).get('edit') || '').trim(); } catch (e) { editId = ''; }
+  function status(html, isErr) {
+    var st = $('state');
+    if (st) { st.innerHTML = html || ''; st.setAttribute('data-testid', isErr ? 'edit-refusal' : 'edit-state'); }
+  }
+  var busy = false;
+  function create() {
+    if (editing) { saveEdit(); return; }
+    if (busy) return;                    /* a double click cannot create twice */
+    var title = $('title').value, subject = $('subject').value, grade = $('grade').value, level = $('level').value;
+    var vis = (document.querySelector('input[name=vis]:checked') || {}).value || 'public';
+    var qs = parse($('box').value);
+    var problems = validate(title, subject, qs);
+    showProblems(problems);
+    if (problems.length) { $('success').innerHTML = ''; $('state').textContent = ''; return; }
+    busy = true;
+    $('create').disabled = true;
+    $('state').textContent = 'Saving ...';
+    var payload = pack(title, qs, { subject: subject, grade: grade, level: level });
+    var id = stableId(payload);
+    var game = { id: id, title: title.trim(), subject: subject.trim(), grade: grade, level: level,
+                 qs: qs.map(function (q) { return { q: q.q, c: q.c, a: q.a, w: q.why || '', p: 15, d: level, e: [], n: '' }; }),
+                 visibility: vis, madeHere: true, createdAt: Date.now() };
+    /* Keep it where the engine looks, so Solo, Team and Live all find it at once. */
+    var all = [];
+    try { all = JSON.parse(localStorage.getItem('oqg.games.v1') || '[]'); } catch (e) { all = []; }
+    if (!Array.isArray(all)) all = [];
+    var at = -1;
+    for (var i = 0; i < all.length; i++) if (all[i] && all[i].id === id) { at = i; break; }
+    if (at >= 0) all[at] = game; else all.push(game);
+    try { localStorage.setItem('oqg.games.v1', JSON.stringify(all)); } catch (e) {}
+    /* One step, not two: pressing Create Quiz saves the quiz to the account as
+       well as to this device when someone is signed in. A signed-out visitor
+       keeps the device quiz and is told plainly that it is not in an account
+       yet. Either way the page says which of the two happened. */
+    /* OQZ.user() is a cached value read at load, so on a page opened straight
+       from a link it can be empty while the person is signed in. whoami() asks
+       the live session, which is what the rest of the site uses for this. */
+    var session = (window.OQZ && OQZ.whoami) ? OQZ.whoami() : Promise.resolve(!!(window.OQZ && OQZ.user && OQZ.user()));
+    session.then(function (me) {
+    var signedIn = !!me;
+    if (signedIn && OQZ.publish) {
+      status('Saving to your account ...');
+      OQZ.publish({
+        id: id, title: game.title, subject: game.subject, grade: game.grade, level: game.level,
+        count: game.qs.length,
+        questions: game.qs.map(function (q) { return { q: q.q, opts: q.c, ans: q.a, why: q.w }; })
+      }, vis === 'private' ? 'private' : 'public').then(function (acctId) {
+        busy = false; $('create').disabled = false; status('');
+        ready(game, payload, { account: 'saved', id: acctId });
+      }, function (e) {
+        var why = (e && (e.message || e.code)) ? String(e.message || e.code) : 'the account refused the save';
+        busy = false; $('create').disabled = false; status('');
+        ready(game, payload, { account: 'failed', why: why });
+      });
+      return;
+    }
+    setTimeout(function () {
+      busy = false;
+      $('create').disabled = false;
+      $('state').textContent = '';
+      ready(game, payload, { account: signedIn ? 'skipped' : 'signedout' });
+    }, 250);
+    }, function () {
+      busy = false; $('create').disabled = false;
+      ready(game, payload, { account: 'signedout' });
+    });
+  }
+
+  function saveEdit() {
+    if (busy) return;
+    if (editing && editing.source === 'pending') return;   /* still loading: nothing to save onto yet */
+    var title = $('title').value, subject = $('subject').value, grade = $('grade').value, level = $('level').value;
+    var vis = (document.querySelector('input[name=vis]:checked') || {}).value || 'public';
+    var qs = parse($('box').value);
+    var problems = validate(title, subject, qs);
+    showProblems(problems);
+    if (problems.length) {
+      /* The refusal must never cost the teacher what they typed: the box is
+         untouched and the message says so. */
+      status('Not saved. Fix the ' + problems.length + (problems.length === 1 ? ' item' : ' items') + ' above; your questions are still in the box.', true);
+      return;
+    }
+    busy = true; $('create').disabled = true;
+    status('Saving ...');
+    var game = { id: editing.id, title: title.trim(), subject: subject.trim(), grade: grade, level: level,
+                 qs: qs.map(function (q) { return { q: q.q, c: q.c, a: q.a, w: q.why || '', p: 15, d: level, e: [], n: '' }; }),
+                 visibility: vis, madeHere: true, updatedAt: Date.now() };
+    function done(msg, err) { busy = false; $('create').disabled = false; status(msg, err); }
+
+    if (editing.source === 'account') {
+      OQZ.update(editing.id, {
+        title: game.title, subject: game.subject, grade: game.grade, level: game.level,
+        questions: game.qs.map(function (q) { return { q: q.q, opts: q.c, ans: q.a, why: q.w }; })
+      }, vis === 'private' ? 'private' : 'public').then(function () {
+        done('Saved. The quiz in your account is updated - the same quiz, the same link.');
+      }, function (e) {
+        var why = (e && (e.message || e.code)) ? String(e.message || e.code) : 'the account refused the change';
+        done('Not saved: ' + why + '. Your questions are still in the box.', true);
+      });
+      return;
+    }
+
+    /* A quiz that lives on this device: update that one entry, keep its id (so
+       links already shared keep working), and never write a second copy. */
+    function saveDevice(note) {
+      var all = [];
+      try { all = JSON.parse(localStorage.getItem('oqg.games.v1') || '[]'); } catch (e) { all = []; }
+      if (!Array.isArray(all)) all = [];
+      var at = -1;
+      for (var i = 0; i < all.length; i++) if (all[i] && all[i].id === editing.id) { at = i; break; }
+      if (at < 0) { done('This quiz is not on this device any more, so there was nothing to change. Use Create Quiz to save it as a new quiz.', true); return; }
+      all[at] = Object.assign({}, all[at], game);
+      try { localStorage.setItem('oqg.games.v1', JSON.stringify(all)); }
+      catch (e) { done('Not saved: this browser refused to store the change (storage may be full). Your questions are still in the box.', true); return; }
+      done((note ? note + ' ' : '') + 'Saved on this device. <a href="my-quizzes.html">My Quizzes</a> saves it to your account.');
+    }
+    /* Signed in? The account copy is the one students open, so it is the one an
+       edit must change. The page used to stop at the device copy whenever it had
+       armed from it, which left the account showing the old title - and the only
+       way left to get the new one into the account was a save that creates a new
+       quiz. Update the account copy first; fall back to the device copy only when
+       the account genuinely does not hold this quiz, and say which happened. */
+    var acctPayload = {
+      title: game.title, subject: game.subject, grade: game.grade, level: game.level,
+      questions: game.qs.map(function (q) { return { q: q.q, opts: q.c, ans: q.a, why: q.w }; })
+    };
+    var visArg = vis === 'private' ? 'private' : 'public';
+    if (window.OQZ && OQZ.whoami) {
+      OQZ.whoami().then(function (me) {
+        if (!me || !OQZ.update) { saveDevice(); return; }
+        OQZ.update(editing.id, acctPayload, visArg).then(function () {
+          done('Saved. The quiz in your account is updated - the same quiz, the same link.');
+        }, function (e) {
+          var why = (e && (e.message || e.code)) ? String(e.message || e.code) : 'the account did not answer';
+          /* Not in the account, or the account refused: keep the change on this
+             device and say plainly that the account copy was not touched. */
+          saveDevice('This quiz is not in your account (' + why + '), so the account copy was left as it was.');
+        });
+      }, function () { saveDevice(); });
+      return;
+    }
+    saveDevice();
+  }
+
+  function ready(game, payload, acct) {
+    acct = acct || {};
+    clearDraft();
+    var base = location.pathname.replace(/[^/]*$/, '');
+    /* The three mode buttons open the quiz in the engine's own chooser, which is
+       where Solo, Team and Live are picked. Before this they pointed at this page
+       with #q=, which nothing on this page reads, so all three did nothing. */
+    var link = location.origin + base + 'index.html#q=' + payload;
+    /* Three buttons, three destinations (Ahmed, 21 Dec 2026). All three used to
+       point at the same packed-quiz link, so all three landed on the chooser and
+       Live ended in the team setup. Solo and Team now carry the mode they name,
+       and Live opens the live room. A room is hosted from the quiz in the
+       account, so a quiz that is only on this device gets a button that says so
+       instead of a link that goes nowhere. */
+    var acctPlay = (acct.account === 'saved' && acct.id)
+      ? (location.origin + '/quizzes/play/?id=' + encodeURIComponent(acct.id) + '&mode=live')
+      : '';
+    $('success').innerHTML =
+      '<div class="ok" data-testid="success"><b>Your quiz is ready!</b><br>' +
+      esc(game.title) + ' &middot; ' + esc(game.subject || 'No subject') + ' &middot; Grade ' + esc(game.grade || '-') +
+      ' &middot; ' + game.qs.length + ' questions</div>' +
+      /* Nothing is published yet: this quiz is a link and a draft on this device.
+         Saying "Public" here would claim something the page has not done. */
+      (acct.account === 'saved'
+        ? '<p class="hint" data-testid="account-state" style="margin:.5rem 0 0"><b>Saved to your account.</b> It opens on any device you sign in on.</p>'
+        : acct.account === 'failed'
+          ? '<p class="err" data-testid="account-state" style="margin:.5rem 0 0"><b>Not saved to your account:</b> ' + esc(acct.why) + '. It is still on this device - press Save to my account to try again.</p>'
+          : acct.account === 'signedout'
+            ? '<p class="hint" data-testid="account-state" style="margin:.5rem 0 0">It is on this device only. <a href="/account/">Sign in or create a free account</a> to open it anywhere and to host it live.</p>'
+            : '<p class="hint" data-testid="where" style="margin:.5rem 0 0">It stays on this device, so it cannot be shared yet. Save it to your account to share it and open it anywhere.</p>') +
+      '<div class="bar" style="margin-top:.5rem">' +
+      '<button class="btn btn-green" type="button" id="tosave" data-testid="save-to-account">Save to my account</button>' +
+      '<span class="hint" id="savestate" data-testid="save-state" aria-live="polite"></span></div>' +
+      '<div class="modes">' +
+      '<a data-testid="play-solo" style="background:var(--navy)" href="' + link + '&m=solo">Solo</a>' +
+      '<a data-testid="play-team" style="background:var(--blue)" href="' + link + '&m=team">Team</a>' +
+      (acctPlay
+        ? '<a data-testid="play-live" style="background:var(--green)" href="' + acctPlay + '">Live</a>'
+        : '<button type="button" data-testid="play-live-needs-account" id="liveneeds" style="background:var(--green)">Live</button>') +
+      '</div>' +
+      '<div class="bar">' +
+      '<button class="btn btn-dark" type="button" id="copy">Copy Link</button>' +
+      '<button class="btn btn-dark" type="button" id="share">Share</button>' +
+      '<button class="btn btn-dark" type="button" id="qrbtn">QR Code</button>' +
+      '<button class="btn btn-dark" type="button" id="edit">Edit Quiz</button>' +
+      (acct.account === 'saved' ? '<button class="btn btn-dark" type="button" id="vischange">Make ' + (game.visibility === 'private' ? 'public' : 'private') + '</button>' +
+        '<button class="btn btn-dark" type="button" id="del">Delete</button>' : '') +
+      '<a class="btn btn-blue" href="my-quizzes.html" style="text-decoration:none" data-testid="my-quizzes">My Quizzes</a>' +
+      '<span class="hint" id="copied"></span></div>' +
+      '<div id="qr"><div id="qrimg"></div><p class="hint">Scan to open the quiz.</p></div>';
+    var saveBtn = $('tosave');
+    if (saveBtn) saveBtn.onclick = function () {
+      var st = $('savestate');
+      if (!window.OQZ) { st.textContent = 'The account service is not available on this page.'; return; }
+      if (!OQZ.user()) {
+        /* Signed out: say so and offer the way in. No success state, ever. */
+        st.setAttribute('data-testid','publish-refusal');
+        st.innerHTML = '<b>Not saved.</b> Sign in to save this quiz to your account. <a href="/account/">Sign in</a>';
+        return;
+      }
+      saveBtn.disabled = true;
+      st.setAttribute('data-testid','publish-state');
+      st.textContent = 'Saving...';
+      /* "Saving..." must always resolve: one dropped promise is otherwise a
+         status that never changes and looks like a hang. */
+      var settled = false;
+      var guard = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        saveBtn.disabled = false;
+        st.setAttribute('data-testid','publish-refusal');
+        st.innerHTML = '<b>Still saving.</b> The account has not answered yet. Your quiz is safe on this device; try again in a moment.';
+      }, 20000);
+      var vis = game.visibility === 'public' ? 'public' : 'private';
+      OQZ.publish({ id: game.id, title: game.title, subject: game.subject, grade: game.grade, level: game.level,
+        count: game.qs.length,
+        questions: game.qs.map(function (q) { return { q: q.q, opts: q.c, ans: q.a, why: q.w || '' }; }) }, vis)
+        .then(function (id) {
+          settled = true; clearTimeout(guard);
+          st.innerHTML = 'Saved to your account. <a href="/quizzes/play/?id=' + encodeURIComponent(id) + '">Open it from your account</a>';
+          /* #where is only drawn when the quiz was not already in the account:
+             a second save on the same screen has no such line, and setting it
+             threw on every repeat save. */
+          var whereLine=$('where');
+          if(whereLine)whereLine.textContent = 'This quiz is in your account now, and the link above still works.';
+        }, function (e) {
+          settled = true; clearTimeout(guard);
+          /* No connection: say what actually happened, in the page's own voice,
+             and what happens next. Silence here reads as a lost quiz. */
+          if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+            st.setAttribute('data-testid','publish-offline');
+            st.innerHTML = '<b>Saved on this device, not yet in your account.</b> The connection is down. Your quiz is a draft here; press Save to my account again when you are back online and it will go up.';
+            saveBtn.disabled = false;
+            return;
+          }
+          /* A refusal must say why and must stay on screen: a publish that fails
+             silently reads as a publish that worked, and a student would walk
+             away believing their quiz was saved. */
+          var why = (e && (e.code ? e.code + ': ' : '') + (e.message || '')) || 'the account did not answer';
+          st.setAttribute('data-testid','publish-refusal');
+          st.innerHTML = '<b>That did not save.</b> ' + esc(why) + '. Nothing was changed.';
+          saveBtn.disabled = false;
+        });
+    };
+    var liveneeds = $('liveneeds');
+    if (liveneeds) liveneeds.onclick = function () {
+      /* Say the real reason and put the fix in front of them. */
+      status('A live room is hosted from the quiz in your account. Press Save to my account first, then Live.', false);
+      var b = $('tosave'); if (b && b.scrollIntoView) b.scrollIntoView({ block: 'center' });
+    };
+    $('copy').onclick = function () {
+      var done = function () { $('copied').textContent = 'Link copied.'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(done, done);
+      else { try { var t = document.createElement('textarea'); t.value = link; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done(); } catch (e) {} }
+    };
+    $('share').onclick = function () {
+      if (navigator.share) navigator.share({ title: game.title, url: link }).catch(function () {});
+      else $('copy').click();
+    };
+    $('qrbtn').onclick = function () {
+      var box = $('qr');
+      box.style.display = 'block';
+      var img = document.createElement('img');
+      img.alt = 'QR code for this quiz';
+      img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=360x360&data=' + encodeURIComponent(link);
+      $('qrimg').innerHTML = '';
+      $('qrimg').appendChild(img);
+    };
+    $('edit').onclick = function () {
+      /* Edit is a mode of this page, not a blank box: it keeps the quiz id and
+         the typed content, so Save changes updates this quiz. */
+      editing = { id: game.id, source: 'account' };
+      var b = $('create'); if (b) b.textContent = 'Save changes';
+      $('success').innerHTML = '';
+      status('Editing "' + esc(game.title) + '". Press Save changes to update this quiz.');
+      $('box').focus();
+    };
+    var visBtn = $('vischange');
+    if (visBtn) visBtn.onclick = function () {
+      var next = game.visibility === 'private' ? 'public' : 'private';
+      visBtn.disabled = true; status('Changing who can see it ...');
+      OQZ.setVisibility(acct.id, next).then(function () {
+        game.visibility = next; visBtn.disabled = false;
+        status('Saved. It is ' + next + ' now.', false);
+        ready(game, payload, acct);
+      }, function (e) {
+        visBtn.disabled = false;
+        status('Not changed: ' + esc(String((e && (e.message || e.code)) || 'the account refused it')) + '.', true);
+      });
+    };
+    var delBtn = $('del');
+    if (delBtn) delBtn.onclick = function () {
+      if (!confirm('Delete this quiz from your account? Links to it will stop working.')) return;
+      delBtn.disabled = true; status('Deleting ...');
+      OQZ.remove(acct.id).then(function () {
+        var rows = [];
+        try { rows = JSON.parse(localStorage.getItem('oqg.games.v1') || '[]'); } catch (e) { rows = []; }
+        rows = rows.filter(function (r) { return !(r && r.id === game.id); });
+        try { localStorage.setItem('oqg.games.v1', JSON.stringify(rows)); } catch (e) {}
+        $('success').innerHTML = '<div class="ok" data-testid="deleted"><b>Deleted.</b> That quiz is no longer in your account.</div>';
+        status('Deleted.', false);
+        $('create').textContent = 'Create Quiz'; editing = null;
+      }, function (e) {
+        delBtn.disabled = false;
+        status('Not deleted: ' + esc(String((e && (e.message || e.code)) || 'the account refused it')) + '.', true);
+      });
+    };
+    $('success').scrollIntoView({ block: 'nearest' });
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  /* ?edit=<id> loads a quiz already on this device back into the box, in the
+     same format, so editing is the same screen rather than a second one. */
+  (function loadForEdit() {
+    var id = editId;
+    if (!id) return;
+    /* Arm edit mode before anything is looked up, so the button says Save changes
+       and cannot create a second quiz while the source is still resolving. */
+    editing = { id: id, source: 'pending' };
+    var btn0 = $('create');
+    if (btn0) { btn0.textContent = 'Save changes'; btn0.disabled = true; }
+    status('Loading the quiz\u2026');
+    var all = [];
+    try { all = JSON.parse(localStorage.getItem('oqg.games.v1') || '[]'); } catch (e) { all = []; }
+    var g = (all || []).filter(function (x) { return x && x.id === id; })[0];
+    /* The copy on this device fills the screen at once, so an edit pressed in the
+       first second still updates this quiz rather than starting a new one. */
+    if (g) { window.__editSource = 'device'; fill(g); }
+    /* The account comes FIRST. A quiz that was saved to the account also leaves a
+       draft on this device under the same id, and editing that draft would look
+       like a save while the account copy - the one students open - never changed.
+       One question shape either way, so the rest of this function does not care
+       where it came from. */
+    if (window.OQZ && OQZ.get) {
+      /* Do not wait on OQZ.ready: it is the module's own load, not the account's
+         quiz list, and waiting on it left the box empty. Ask for the quiz a few
+         times instead, then fall back to the copy on this device. */
+      (function () {
+        var tries = 0;
+        try { if (OQZ.refresh) OQZ.refresh(); } catch (e) {}
+        (function look() {
+        var c = (OQZ.mine ? OQZ.mine().filter(function (x) { return x && x.id === id; })[0] : null) || OQZ.get(id);
+        if (!c && tries++ < 15) { setTimeout(look, 400); return; }
+        if (!c) { if (!g) status('That quiz is not in your account any more.', true); return; }
+        var qs = (c.questions || c.qs || []).map(function (x) {
+          return { q: x.q || x.text || '', c: x.opts || x.options || [], a: (typeof x.ans === 'number' ? x.ans : (x.answer || 0)), w: x.why || x.explain || '' };
+        });
+        window.__editSource = 'account';
+        fill({ id: id, title: c.title, subject: c.subject, grade: c.grade, level: c.level, visibility: c.visibility, qs: qs });
+        })();
+      })();
+      return;
+    }
+    if (!g) status('That quiz is not on this device any more.', true);
+  })();
+  function fill(g) {
+    $('title').value = g.title || '';
+    $('subject').value = g.subject || '';
+    if (g.grade) $('grade').value = String(g.grade);
+    if (g.level) $('level').value = g.level;
+    var vis = document.querySelector('input[name=vis][value="' + (g.visibility === 'private' ? 'private' : 'public') + '"]');
+    if (vis) vis.checked = true;
+    $('box').value = (g.qs || []).map(function (q, i) {
+      var lines = [(i + 1) + '. ' + q.q];
+      (q.c || []).forEach(function (c, k) { lines.push('ABCDEF'[k] + '. ' + c + (k === q.a ? ' (correct)' : '')); });
+      if (q.w) lines.push('Explanation: ' + q.w);
+      return lines.join('\n');
+    }).join('\n\n');
+    editing = { id: g.id, source: (window.__editSource || 'device') };
+    /* Say what is wrong straight away: an old quiz that the play rules now
+       refuse must show its problem the moment its owner opens it. */
+    try { paintCheck(); } catch (e) {}
+    var btn = $('create');
+    if (btn) { btn.textContent = 'Save changes'; btn.disabled = false; }
+    $('state').textContent = 'Editing "' + (g.title || '') + '". Press Save changes to update this quiz.';
+  }
+
+  /* ---------- the check while you type, the button, and the save state ----------
+     One validator decides whether this page will create anything. The button is
+     disabled until every question passes, so a quiz with a formatting error
+     cannot be created by pressing the button anyway. */
+  var draftKey = 'oqg.compose.v1';
+  function questionsOnly() {
+    var qs = parse($('box').value);
+    return { qs: qs, r: (window.OQV ? OQV.check(qs) : { errors: [], ok: true }) };
+  }
+  function paintCheck() {
+    var v = questionsOnly();
+    var btn = $('create');
+    /* The button used to go live on question format alone, so a quiz with no
+       title, or with 61 questions, still said "ready to create" and then refused
+       when pressed. The checks the press makes are made here too, with the same
+       words, so the button and the message never disagree. */
+    var extra = [];
+    if (!$('title').value.trim()) extra.push('Add a quiz title. It is what students see on the card.');
+    if (v.qs.length > MAXQ) extra.push('You have ' + v.qs.length + ' questions. The most a quiz can hold is ' + MAXQ + '.');
+    if (!v.qs.length) {
+      /* text in the box but nothing that reads as a numbered question: say so,
+         rather than going quiet and leaving the button dead */
+      if ($('box').value.trim()) {
+        $('problems').innerHTML = '<div class="err" data-testid="problems"><b>1 problem to fix:</b><ul><li>No questions found. Start each question with its number, like "1."</li></ul></div>';
+      } else {
+        $('problems').innerHTML = '';
+      }
+      if (btn) btn.disabled = true;
+      return;
+    }
+    if (v.r.ok && !extra.length) {
+      $('problems').innerHTML = '<div class="ok" data-testid="valid-all" style="background:#eaf6ef;border:1px solid #b9e0c8;color:#14512f;border-radius:.5rem;padding:.6rem .8rem;margin:.6rem 0 0">'
+        + 'All ' + v.qs.length + ' question' + (v.qs.length === 1 ? ' is' : 's are') + ' valid. Your quiz is ready to create!</div>';
+      if (btn) btn.disabled = false;
+    } else if (v.r.ok) {
+      $('problems').innerHTML = '<div class="err" data-testid="problems"><b>' + extra.length
+        + (extra.length === 1 ? ' thing to fix:' : ' things to fix:') + '</b><ul>'
+        + extra.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>';
+      if (btn) btn.disabled = true;
+    } else {
+      var list = v.r.errors.map(function (e) {
+        return '<li data-q="' + e.n + '">' + esc(e.msg) + ' <a href="#" data-jump="' + e.n + '" style="color:#a63512">Go to question ' + e.n + '</a></li>';
+      }).join('');
+      $('problems').innerHTML = '<div class="err" data-testid="problems"><b>' + v.r.errors.length
+        + (v.r.errors.length === 1 ? ' problem to fix:' : ' problems to fix:') + '</b><ul>' + list + '</ul></div>';
+      if (btn) btn.disabled = true;
+    }
+  }
+  /* "Go to question N" selects that question's text in the box, so the fix is
+     one glance away and nothing typed is ever replaced. */
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('[data-jump]') : null;
+    if (!a) return;
+    e.preventDefault();
+    var n = parseInt(a.getAttribute('data-jump'), 10);
+    var box = $('box');
+    var q = parse(box.value).filter(function (x) { return (x.n || 0) === n; })[0];
+    if (!q) return;
+    var lines = box.value.split('\n');
+    var start = lines.slice(0, Math.max(0, (q.line || 1) - 1)).join('\n').length;
+    var end = start + lines.slice(Math.max(0, (q.line || 1) - 1), (q.line || 1) + (q.lines ? q.lines.length - 1 : 0)).join('\n').length;
+    box.focus();
+    try { box.setSelectionRange(start, end); } catch (err) {}
+    box.scrollTop = Math.max(0, (q.line || 1) * 18 - 40);
+  });
+
+  /* The typed questions survive a sign-in: a draft is kept on this device on
+     every keystroke and put back when the page opens again, so signing in in
+     another tab (or coming back from the account page) costs nothing. */
+  function saveDraft() {
+    try {
+      localStorage.setItem(draftKey, JSON.stringify({ title: $('title').value, subject: $('subject').value,
+        grade: $('grade').value, level: $('level').value, box: $('box').value, at: Date.now() }));
+    } catch (e) {}
+  }
+  function clearDraft() { try { localStorage.removeItem(draftKey); } catch (e) {} }
+  function restoreDraft() {
+    if (editing || editId) return;   /* an edit URL never takes the new-quiz draft */
+    try {
+      var d = JSON.parse(localStorage.getItem(draftKey) || 'null');
+      if (!d || !d.box) return;
+      if ($('box').value) return;
+      $('title').value = d.title || ''; $('subject').value = d.subject || '';
+      if (d.grade) $('grade').value = d.grade;
+      if (d.level) $('level').value = d.level;
+      $('box').value = d.box;
+    } catch (e) {}
+  }
+  ['box', 'title', 'subject'].forEach(function (id) {
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener('input', function () { saveDraft(); paintCheck(); });
+    el.addEventListener('paste', function () { setTimeout(function () { saveDraft(); paintCheck(); }, 30); });
+  });
+
+  /* What will happen to this quiz, said at all times. */
+  var saveTries = 0;
+  function paintSaveState() {
+    var el = $('savestate');
+    if (!el) return;
+    var session = (window.OQZ && OQZ.whoami) ? OQZ.whoami() : Promise.resolve(null);
+    session.then(function (me) {
+      /* The account layer can still be signing in when this page loads, and it
+         answers null while it does. Ask again rather than telling a signed-in
+         teacher they are a guest; three asks over about three seconds is plenty. */
+      if (!me && saveTries < 2) { saveTries++; setTimeout(paintSaveState, 1200); return; }
+      el.textContent = me
+        ? 'You are signed in: this quiz will be saved to your account.'
+        : 'Not signed in: this quiz will be saved on this device only.';
+      el.setAttribute('data-signed-in', me ? '1' : '0');
+      ['signin-notice', 'signin-notice-2'].forEach(function (id) {
+        var n = $(id);
+        if (n) n.style.display = me ? 'none' : '';
+      });
+      /* Signed out, the who-can-see choice is disabled with the reason beside it:
+         publishing and cloud saving need an account. A guest can still make a
+         quiz and play it on this device, which is unchanged. */
+      var radios = document.querySelectorAll('input[name=vis]');
+      Array.prototype.forEach.call(radios, function (r) { r.disabled = !me; });
+      var why = $('viswhy');
+      if (why) why.hidden = !!me;
+      var note = $('visnote');
+      if (note) note.textContent = me
+        ? 'Public is the default. Anyone can find and play it. Leave personal details out.'
+        : 'This quiz stays on this device while you are signed out, and you can still play it here. Sign in to save it to your account and to choose who can see it.';
+    }, function () {});
+  }
+
+  $('create').addEventListener('click', create);
+  /* Nothing typed is ever thrown away without a question first. */
+  function replacesTyped() {
+    var v = $('box').value.trim();
+    return v.length > 0 && v !== $('fmt').textContent.trim();
+  }
+  $('clear').addEventListener('click', function () {
+    if (replacesTyped() && !confirm('Clear the questions in the box? They are not saved anywhere else.')) return;
+    $('box').value = ''; showProblems([]); $('success').innerHTML = ''; status('');
+  });
+  $('example').addEventListener('click', function () {
+    if (replacesTyped() && !confirm('Replace what is in the box with the example? Your questions are not saved anywhere else.')) return;
+    $('box').value = $('fmt').textContent;
+    $('box').focus();
+  });
+  restoreDraft();
+  paintCheck();
+  paintSaveState();
+  /* Ask once more when the account layer says it is ready. */
+  if (window.OQZ && OQZ.ready && OQZ.ready.then) { OQZ.ready.then(function () { saveTries = 0; paintSaveState(); }, function () {}); }
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=vis]'), function (r) {
+    r.addEventListener('change', function () {
+      $('visnote').textContent = r.value === 'private'
+        ? 'Private: it stays out of the public library. Only you can see it.'
+        : 'Public is the default. Anyone can find and play it. Leave personal details out.';
+    });
+  });
+})();
+</script>
+</body>
+</html>
