@@ -3,17 +3,16 @@
 <head><script src="/preview/shared/env-scope.js"></script><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oqab Skill Practice | MAP-linked skill lessons and practice · Mr. Ahmed Oqab</title>
-<meta name="description" content="Oqab Skill Practice: 48 micro-skills in 8 units, each with a five-minute lesson and ten questions with an explanation after every answer. Free, no login.">
+<title>Unit | Oqab Skill Practice</title>
+<meta name="description" content="One unit of micro-skills with mastery meters and the MAP skill it feeds.">
 <meta name="author" content="Mr. Ahmed Oqab">
-<link rel="canonical" href="/preview/skill-practice/">
+<link rel="canonical" href="/preview/skill-practice/unit/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/preview/map-training/assets/map.css?v=v1.26">
-<link rel="stylesheet" href="/preview/skill-practice/assets/sp.css?v=v1.26">
-<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.26">
-<link rel="stylesheet" href="/preview/shared/palette.css?v=v1.26">
+<link rel="stylesheet" href="/preview/map-training/assets/map.css?v=v1.27">
+<link rel="stylesheet" href="/preview/skill-practice/assets/sp.css?v=v1.27">
+<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.27">
 <!-- oq:icons - one shared brand icon set for every section -->
 <link rel="icon" href="/preview/assets/logo/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/preview/assets/logo/favicon-16.png?v=2">
@@ -30,70 +29,47 @@
   <div class="mt-scale"><button id="fminus" type="button" aria-label="Smaller text">A&minus;</button><button id="fplus" type="button" aria-label="Larger text">A+</button></div>
 </header>
 <nav class="mt-sub" aria-label="Skill Practice sections">
-  <a href="/preview/skill-practice/" aria-current="page">Start</a>
-  <a href="/preview/skill-practice/map/" >Skill Map</a>
+  <a href="/preview/skill-practice/" >Start</a>
+  <a href="/preview/skill-practice/map/" aria-current="page">Skill Map</a>
   <a href="/preview/skill-practice/progress/" >My Progress</a>
   <a href="/preview/skill-practice/parents/" >For Parents</a>
   <a class="what" href="/preview/map-training/">MAP Training</a>
 </nav>
 
 <main class="mt-wrap">
-  <section class="mt-hero">
-    <h1>Oqab Skill Practice</h1>
-    <p class="sub">One skill at a time: a 5-minute lesson, then 10 questions with an explanation after every answer.</p>
-    
-  </section>
-  
-  <p class="disc-short">48 micro-skills across 8 units. The skills with their lesson and questions are open now; the rest show Coming soon. Free, no login.</p>
-  <div id="recs"></div>
-  <section class="card">
-    <h2>The 8 units</h2>
-    <p>Each unit groups the micro-skills that feed one MAP skill. Open a unit to see its skills and your meter.</p>
-    <div class="units" id="units"></div>
-  </section>
-  <section class="parent" id="parentBlock">
-    <h2>For parents</h2>
-    <p>Skill Practice splits Reading and Language Usage into 48 small skills. Each skill opens with a five-minute lesson, then ten questions with an explanation straight after every answer.</p>
-    <ul>
-      <li>The Mastery Meter runs from 0 to 100, and the 60 and 80 marks never fall once reached.</li>
-      <li>Full mastery needs a check at least a day later, so the skill is remembered, not just answered once.</li>
-      <li>Progress is saved on this device only and appears on My Progress.</li>
-    </ul>
-    <p><a href="/preview/skill-practice/parents/">Parent report &rarr;</a> · <a href="/preview/map-training/what-is-map/">What is the MAP test? &rarr;</a></p>
-  </section>
+  <section class="card"><div id="unitHead"></div><div id="unitSkills"></div></section>
 </main>
 
 <div class="oq-disc-wrap" style="max-width:760px;margin:0 auto;padding:0 16px 8px"><p class="disc">Original practice. Not affiliated with, sponsored, or endorsed by NWEA/HMH or IXL. All lessons and questions are original.</p></div>
 
-<div data-oqfooter></div>
-<script src="/preview/shared/footer.js?v=v1.26"></script>
-<script src="/preview/map-training/assets/map-engine.js?v=v1.26"></script>
-<script src="/preview/map-training/assets/map-ui.js?v=v1.26"></script>
-<script src="/preview/skill-practice/assets/sp-engine.js?v=v1.26"></script>
+<script src="/preview/map-training/assets/map-engine.js?v=v1.27"></script>
+<script src="/preview/map-training/assets/map-ui.js?v=v1.27"></script>
+<script src="/preview/skill-practice/assets/sp-engine.js?v=v1.27"></script>
 
 <script>
 (function(){
   MAP.ui.init();
   var p=SP.store();
+  var id=new URLSearchParams(location.search).get('unit')||'R1';
   SP.load().then(function(){
-    var recs=SP.recommend(p);
-    document.getElementById('recs').innerHTML='<section class="card"><h2>Recommended for you</h2><div class="recs">'+
-      recs.map(function(r){return '<a class="rec" href="/preview/skill-practice/skill/?skill='+r.skill.id+'"><div class="rt"><div class="rn">'+r.skill.name+'</div><div class="rw">'+r.why+'</div></div><span class="tag">Open</span></a>';}).join('')+
-      '</div></section>';
-    document.getElementById('units').innerHTML=SP.data.units.map(function(u){
-      var pct=SP.unitProgress(p,u.id);
-      var list=SP.data.skills.filter(function(s){return s.unit===u.id;});
-      var open=list.filter(function(s){return s.ready;}).length;
-      return '<a class="unit" href="/preview/skill-practice/unit/?unit='+u.id+'"><span class="ring">'+SP.ring(pct)+'</span><div class="ut"><div class="un">'+u.id+' · '+u.subject.toUpperCase()+'</div><div class="uname">'+u.name+'</div><div class="umeta">'+open+' open now · '+list.length+' skills · '+pct+'%</div></div></a>';
-    }).join('');
+    var u=SP.unit(id)||SP.data.units[0];
+    document.getElementById('unitHead').innerHTML='<h2>'+u.id+' · '+u.name+'</h2><p class="muted small">Feeds MAP skill '+u.map_skill+'.</p>';
+    document.getElementById('unitSkills').innerHTML='<div class="skills">'+SP.data.skills.filter(function(s){return s.unit===u.id;}).map(function(s){
+      var st=p.micro&&p.micro[s.id]||{meter:0,attempts:0};
+      var lab=SP.meter.label(st.meter,st.attempts);
+      var inner='<div class="skn"><div class="skname">'+s.name+(s.starred?' <span class="star">★</span>':'')+'</div>'+
+        '<div class="skmeta">Bands '+s.bands+(s.ready?' · '+SP.nAnswers(st.attempts):'')+'</div></div>';
+      var meter='<div class="meterwrap"><div class="meterlab"><span>'+lab.en+'</span><span>'+st.meter+'/100</span></div><div class="meter"><i style="width:'+st.meter+'%"></i></div></div>';
+      return s.ready?'<a class="skrow" href="/preview/skill-practice/skill/?skill='+s.id+'">'+inner+meter+'</a>':'<div class="skrow locked">'+inner+'<span class="tag new">Coming soon</span></div>';
+    }).join('')+'</div>';
   });
 })();
 </script>
 
-
-<script src="/preview/shared/firebase-config.js?v=v1.26"></script>
-<script src="/preview/shared/account.js?v=v1.26"></script>
-<script src="/preview/shared/teacher.js?v=v1.26"></script>
-<script src="/preview/shared/nav.js?v=v1.26"></script>
+<div data-oqfooter></div>
+<script src="/preview/shared/footer.js?v=v1.27"></script>
+<script src="/preview/shared/firebase-config.js?v=v1.27"></script>
+<script src="/preview/shared/teacher.js?v=v1.27"></script>
+<script src="/preview/shared/nav.js?v=v1.27"></script>
 </body>
 </html>
