@@ -374,6 +374,46 @@ td.num,th.num{text-align:right}
       b.onclick=function(){openRoom(list[parseInt(b.getAttribute('data-pick'),10)]);};
     });
   }
+  /* A second room while one is still live is the teacher's decision, never the
+     page's: say what is open, and offer to go back to it or to end it. */
+  function liveRoomHere(){
+    var code=null;try{code=localStorage.getItem('oqlive.host')}catch(e){}
+    if(!code)return Promise.resolve(null);
+    var t=oqAuth.token();
+    var u=String(liveDb()).replace(/\/+$/,'')+'/liveQuiz/'+code+'/public/meta.json'+(t?('?auth='+encodeURIComponent(t)):'');
+    return fetch(u,{cache:'no-store'}).then(function(r){return r.ok?r.json().catch(function(){return null}):null})
+      .then(function(m){
+        if(m&&typeof m==='object'&&m.phase&&m.phase!=='finished'&&m.phase!=='closed')return {code:code,meta:m};
+        try{localStorage.removeItem('oqlive.host')}catch(e){}
+        return null;
+      }).catch(function(){return null});
+  }
+  function endRoomAnd(code,done){
+    var t=oqAuth.token();
+    var u=String(liveDb()).replace(/\/+$/,'')+'/liveQuiz/'+code+'.json'+(t?('?auth='+encodeURIComponent(t)):'');
+    return fetch(u,{method:'DELETE'}).catch(function(){}).then(function(){
+      try{localStorage.removeItem('oqlive.host')}catch(e){}
+      forgetRoom(code);
+      state.code=null;state.relay=null;state.room={};state.rev=0;
+      done();
+    });
+  }
+  function offerChoice(ex,onNew){
+    var n=(ex.meta&&typeof ex.meta.count==='number')?ex.meta.count:null;
+    app.innerHTML='<div class="panel" data-testid="second-room"><h1>You already have a session open</h1>'+
+      '<p>Room <b>'+esc(ex.code)+'</b> is still live'+(n!=null?(' with '+n+' student'+(n===1?'':'s')+' in it'):'')+'.</p>'+
+      '<p class="small">Nothing has been changed. Go back to that room, or end it and start a new one with this quiz.</p>'+
+      '<div class="bar" style="margin-top:.8rem">'+
+      '<button class="go" id="backexisting" data-testid="back-to-room">Go back to room '+esc(ex.code)+'</button> '+
+      '<button class="warn" id="endexisting" data-testid="end-and-new">End it and start a new one</button>'+
+      '</div></div>';
+    document.getElementById('backexisting').onclick=function(){resumeRoom(ex.code);};
+    document.getElementById('endexisting').onclick=function(){
+      var btn=this;btn.disabled=true;btn.textContent='Ending the old room ...';
+      endRoomAnd(ex.code,onNew);
+    };
+  }
+  function offerExistingRoom(quiz,ex){ offerChoice(ex,function(){ startRoom(quiz); }); }
   function openRoom(quiz){
     state.quiz=quiz;state.answersKey=quiz.qs.map(function(q){return q.a});
     app.innerHTML='<div class="panel"><h1>'+esc(quiz.title)+'</h1><p class="small">Opening a room ...</p></div>';
@@ -381,7 +421,10 @@ td.num,th.num{text-align:right}
       return hostAllowed().then(function(ok){
         if(!ok){refuseHost();return null}
         return useSiteSession().then(function(){
-          return startRoom(quiz);
+          return liveRoomHere().then(function(ex){
+            if(ex){offerExistingRoom(quiz,ex);return}
+            return startRoom(quiz);
+          });
         });
       });
     }).catch(function(e){
@@ -1197,11 +1240,17 @@ td.num,th.num{text-align:right}
            exists, resume it; otherwise fall through and open a fresh one. */
         var held=null;try{held=localStorage.getItem('oqlive.host')}catch(e){}
         if(held){
-          /* Resume what this laptop already holds. No pre-check: reading the
-             room before the site session is attached answers 401 and would open
-             a second room, which is exactly what a refresh must never do.
-             resumeRoom() says plainly if the room is gone and offers a way back. */
-          resumeRoom(held);
+          /* This device already holds a room. Opening a second one is his
+             decision, so ask: go back to the room that is live, or end it and
+             start this new quiz. Nothing is closed on its own. A plain reload of
+             the host page still resumes without asking - that is the refresh
+             case, and it is handled before this branch. */
+          useSiteSession().then(function(){
+            liveRoomHere().then(function(ex){
+              if(!ex){loadHandoff(id);return}
+              offerChoice(ex,function(){loadHandoff(id)});
+            },function(){loadHandoff(id)});
+          },function(){loadHandoff(id)});
           return;
         }
         loadHandoff(id);return;
