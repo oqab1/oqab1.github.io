@@ -256,7 +256,7 @@
   "privacy/index.html": "7206747a6572b80208eb504f9222986f8c6f5741215a70ae6f6c749fd14f5204",
   "quizzes/index.html": "7acff2a9aa9b8be6b967931751b6ff727c1a286990444e343ae2f50b9ddabe2b",
   "quizzes/play/index.html": "187ed8e8c097c00a093cbec9aef6231be09ece45b38bdf2263fd84c1a248a7fc",
-  "quizzes/review/index.html": "07a5b244e9fcdbbf23e873443b798ead9f068c8ff45818a5a82165b85debd088",
+  "quizzes/review/index.html": "005a4e616ab8caf10e2a0b23db91660f203c1b889b40008b9476b28ee96ee415",
   "quizzes/submit/index.html": "8eece55f848f5785d20c04d1328215253a75c56cb6ac0544abbca70ca21ebfcd",
   "robots.txt": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1",
   "shared/2-nav.css": "12dd9a77190868c9a80a60cff8973b688f43cb357fb8ad6c13150b7fa945b856",
@@ -273,7 +273,7 @@
   "shared/nav.js": "715ccf666df2e483d55736024c5d8de76afb974d7c5eac4eed68a67dde5dab2c",
   "shared/palette.css": "b4fa6f8ab57f1b803e2bc80eda837daf06612974ec91544ef78ff68f0b96b6b1",
   "shared/quiz-validate.js": "f6e159d0940ebed824c89c874efdd571b5d6b1fb04297aa84f397bdb9edbdd76",
-  "shared/quizzes.js": "8f66a6209a76959bb2be01cc69e5e39a0e7cfab963a5eed9b525366747ea5005",
+  "shared/quizzes.js": "1185a052b5a8e0c330670f59a57e3f0a4b844c124713d3cbb23394904e44839b",
   "shared/teacher.js": "77f1077e02487826617e945661885066201b6b4aefe4fe842fb3c42915f891a9",
   "shared/uqe-fixture.js": "673ba4fdf03967bbf47f8c8f3c326a5e47fb7ce97a3d147afc1bc63565801bae",
   "shared/uqe.js": "1d9bcaa4e1c96e430b1b688f024bf40707d2f8ce0061692f996bd1e3eb9cc1e2",
@@ -417,7 +417,7 @@
   "suggestions/index.html": "b146956a8434a04d9f7dfe20e583a947a28dcf5eec03211b9386a71957708182",
   "teacher/index.html": "c9d21f5014b9d9e9915ac1e6b236d1591ed318048aa07c561969153c60562b9d"
  },
- "generatedAt": "2026-12-21T14:05:12+03:00",
+ "generatedAt": "2026-12-21T14:30:19+03:00",
  "self": "build-manifest.json",
  "unserved": {
   ".github/workflows/seo.yml": "73cc1e9180130ae9b9c5e74aa9be6f6220f1d752c28c54352f6d3a0b64bd485a",
