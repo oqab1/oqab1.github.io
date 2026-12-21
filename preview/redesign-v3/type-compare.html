@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-textsize="m" data-font="mixed">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Oqab English · Typeface comparison — Source Sans 3 vs Atkinson Hyperlegible</title>
+<link rel="icon" href="/preview/assets/logo/favicon.ico">
+<link rel="stylesheet" href="oqab-ds.css?v=3">
+<style>
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+  .cmp>div{background:var(--paper);padding:clamp(1rem,2.2vw,1.8rem)}
+  .cmp h3{font-size:1rem;font-weight:600;color:var(--muted);margin-bottom:.9rem;font-family:var(--font-ui)}
+  .cmp .stem{font-size:1.35rem;line-height:1.5;margin-bottom:.9rem}
+  .cmp .opt{margin-bottom:.5rem}
+  .cmp p{font-size:1rem}
+  .sA{font-family:'Source Sans 3',sans-serif}
+  .sB{font-family:'Atkinson Hyperlegible',sans-serif}
+  .spec{font-size:2.1rem;letter-spacing:.02em;margin:.2rem 0 1rem}
+  .spec small{font-size:.8rem;display:block;color:var(--muted);letter-spacing:0;font-family:var(--font-ui)}
+  .pairs{display:grid;grid-template-columns:repeat(2,1fr);gap:.4rem 1.2rem;font-size:1.05rem}
+  .pairs span{color:var(--muted);font-size:.8rem;font-family:var(--font-ui)}
+  @media (max-width:860px){.cmp{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="proto-bar"><b>Prototype v3</b> typeface test · real page text, same size, same colour</div>
+
+<header class="site-header">
+  <div class="wrap hdr">
+    <a class="brand" href="index.html">
+      <img class="brand__mark" src="/preview/assets/logo/header-dark.png" alt="" width="40" height="40">
+      <span class="brand__name">Oqab English<small>Mr. Ahmed Oqab</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Prototype home</a>
+      <a href="lesson.html">Lesson</a>
+      <a href="vocabulary.html">Vocabulary</a>
+    </nav>
+    <div class="hdr__tools">
+      <div class="textsize" role="group" aria-label="Reading size">
+        <span>Text</span>
+        <button data-ts="s" style="font-size:.78rem" aria-label="Smaller text">A</button>
+        <button data-ts="m" style="font-size:.95rem" aria-pressed="true" aria-label="Normal text">A</button>
+        <button data-ts="l" style="font-size:1.12rem" aria-label="Larger text">A</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="section section--tight">
+    <div class="wrap">
+      <p class="eyebrow">Typography test</p>
+      <h1>Source Sans 3 or Atkinson Hyperlegible</h1>
+      <p class="lead" style="max-width:62ch">The same real lesson text, the same size and colour, side by side. Nothing else on the page changes, so the choice is only about the letterforms.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="cmp">
+        <div class="sA">
+          <h3>Source Sans 3 — 400 / 600 / 700</h3>
+          <div class="spec">I l 1 &nbsp; Il1 &nbsp; 0 O &nbsp; 5 S<small>Capital i, lower-case L, figure one</small></div>
+          <p class="stem">Which sentence is interrogative?</p>
+          <div class="opt"><span class="opt__key">A</span> The library opens at eight in the morning.</div>
+          <div class="opt"><span class="opt__key">B</span> When does the library open?</div>
+          <p>A sentence is a group of words that expresses a complete thought. A declarative sentence makes a statement and ends with a period. An interrogative sentence asks a question and ends with a question mark.</p>
+          <p style="margin-top:.8rem"><b>Explanation.</b> “When does the library open?” asks something, so it is interrogative.</p>
+        </div>
+        <div class="sB">
+          <h3>Atkinson Hyperlegible — 400 / 700</h3>
+          <div class="spec">I l 1 &nbsp; Il1 &nbsp; 0 O &nbsp; 5 S<small>Capital i, lower-case L, figure one</small></div>
+          <p class="stem">Which sentence is interrogative?</p>
+          <div class="opt"><span class="opt__key">A</span> The library opens at eight in the morning.</div>
+          <div class="opt"><span class="opt__key">B</span> When does the library open?</div>
+          <p>A sentence is a group of words that expresses a complete thought. A declarative sentence makes a statement and ends with a period. An interrogative sentence asks a question and ends with a question mark.</p>
+          <p style="margin-top:.8rem"><b>Explanation.</b> “When does the library open?” asks something, so it is interrogative.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <h2>What separates them</h2>
+      <div class="cmp" style="grid-template-columns:1fr">
+        <div>
+          <div class="pairs">
+            <div><span>Weights available</span><br>Source Sans 3: 200–900, plus italics — room for quiet hierarchy without bold everywhere.</div>
+            <div><span>Weights available</span><br>Atkinson: 400 and 700 only — hierarchy has to come from size and colour, not weight.</div>
+            <div><span>I / l / 1</span><br>Source Sans 3: distinguishable, but at distance the figure one and the lower-case L rely on the flag and base.</div>
+            <div><span>I / l / 1</span><br>Atkinson: designed so these three never look alike; the capital I carries crossbars.</div>
+            <div><span>At 18–20px on screen</span><br>Source Sans 3 sets compact and even; long paragraphs read quickly.</div>
+            <div><span>At 18–20px on screen</span><br>Atkinson sets wider with a taller x-height; fewer words per line, easier for a struggling reader.</div>
+            <div><span>Classroom projector</span><br>Source Sans 3 stays crisp but letters close up at 24px and above.</div>
+            <div><span>Classroom projector</span><br>Atkinson holds its shapes at 24–32px; the intended use is exactly this.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="card" style="padding:clamp(1rem,2.5vw,1.8rem)">
+        <h2 style="margin-bottom:.5rem">Recommendation</h2>
+        <p><b>Source Sans 3 for the interface, Atkinson Hyperlegible for the teaching text.</b> The interface benefits from Source Sans 3's weight range and compact setting — navigation, labels and buttons stay quiet without turning bold. The words a student must actually read — questions, options, explanations, definitions and the grammar animation — go in Atkinson, because at classroom distance the difference between I, l and 1 decides whether a child answers correctly, and its wider setting slows reading in a useful way.</p>
+        <p style="margin-top:.6rem">This is the “Mixed” setting in the display menu, and it is what the five prototypes ship with. Two other settings are there for him to try: all Source Sans 3, and all Atkinson. If he prefers one face for everything, the switch is one click and every page follows.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div class="foot__bottom"><span>© 2026 Oqab English</span><span class="ver">design prototype · v3.0</span></div>
+  </div>
+</footer>
+<script src="oqab-prefs.js?v=3"></script>
+</body>
+</html>
