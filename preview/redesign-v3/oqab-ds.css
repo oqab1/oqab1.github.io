@@ -1379,3 +1379,18 @@ body.is-projector .game-bar__title small{color:var(--ink-soft)!important}
   .hdr__tools [data-projector-toggle],.hdr__tools [data-fullscreen]{display:none}
   .hdr__tools{gap:.35rem}
 }
+/* mascot slot: the wide poses (celebrate, wave, point) are wider than the
+   standing box, so the box is wide and the home position is pulled inward.
+   The stage may grow leftward inside the box; the right edge stays clear of
+   the viewport edge on a 1366 and a 390 screen. */
+.mascot-slot,[data-oqab-mascot-slot]{
+  width:auto;
+  min-width:var(--mascot-size,88px);
+  max-width:min(240px,42vw);
+  justify-items:end;
+  align-items:end;
+  inset-inline-end:calc(40px + env(safe-area-inset-right,0px));
+}
+@media (max-width:600px){
+  .mascot-slot,[data-oqab-mascot-slot]{inset-inline-end:calc(16px + env(safe-area-inset-right,0px));max-width:min(200px,55vw)}
+}
