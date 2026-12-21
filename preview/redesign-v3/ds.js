@@ -116,15 +116,25 @@
   var pop = document.querySelector(".pop");
   var popBtn = document.querySelector("[data-pop-toggle]");
   if (pop && popBtn) {
+    /* The display panel paints above the mascot, so the character steps aside
+       while the panel is open and comes back when it closes. The component
+       owns the behaviour through quiet() on the handle the shell mounted;
+       nothing here reaches into its files or its markup. */
+    function mascotQuiet(on) {
+      var m = window.oqabMascot;
+      if (!m || typeof m.quiet !== "function") return;
+      try { m.quiet(!!on); } catch (e) {}
+    }
     popBtn.addEventListener("click", function (e) {
       e.stopPropagation();
       var open = pop.classList.toggle("is-open");
       popBtn.setAttribute("aria-expanded", String(open));
+      mascotQuiet(open);
     });
     document.addEventListener("click", function (e) {
-      if (!pop.contains(e.target) && e.target !== popBtn) { pop.classList.remove("is-open"); popBtn.setAttribute("aria-expanded", "false"); }
+      if (!pop.contains(e.target) && e.target !== popBtn) { pop.classList.remove("is-open"); popBtn.setAttribute("aria-expanded", "false"); mascotQuiet(false); }
     });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { pop.classList.remove("is-open"); popBtn.setAttribute("aria-expanded", "false"); } });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { pop.classList.remove("is-open"); popBtn.setAttribute("aria-expanded", "false"); mascotQuiet(false); } });
   }
 
   var searchBtn = document.querySelector("[data-search-open]");
