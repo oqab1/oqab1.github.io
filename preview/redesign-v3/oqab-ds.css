@@ -1345,3 +1345,28 @@ html[data-mascot="off"] .mascot-slot{display:none}
 /* keep the whole sentence, end mark included, on one line in projector mode */
 body.is-projector .gm__line{font-size:1.72rem}
 .gm__legend i,.gm__legend .sw{border:1px solid rgba(27,42,52,.22);border-radius:3px}
+/* game page and lesson tools: the small notes were using the pale grey meant
+   for dark panels on a cream page (1.57:1). They read as muted ink now. */
+.game-bar__title small{color:var(--muted)}
+body.is-projector .board + p,
+body.is-projector .panel p,
+body.is-projector .panel ul,
+body.is-projector .game-bar__title small,
+body.is-projector .gm__tools label{font-size:.95rem!important;color:var(--ink-soft)!important}
+/* the mascot component may render its own element carrying the contract
+   attribute; it docks in the same place as the shell's slot */
+[data-oqab-mascot-slot]{
+  position:fixed;
+  z-index:40;
+  inset-block-end:calc(1rem + env(safe-area-inset-bottom,0px));
+  inset-inline-end:calc(1rem + env(safe-area-inset-right,0px));
+  width:var(--mascot-size,88px);
+  height:var(--mascot-size,88px);
+  pointer-events:none;
+}
+[data-oqab-mascot-slot]>*{pointer-events:auto}
+body.is-projector [data-oqab-mascot-slot],body.is-fs [data-oqab-mascot-slot],
+html[data-mascot="off"] [data-oqab-mascot-slot],body.is-projector .mascot-slot,
+body.is-fs .mascot-slot,html[data-mascot="off"] .mascot-slot{display:none}
+@media print{[data-oqab-mascot-slot]{display:none}}
+@media (max-width:600px){[data-oqab-mascot-slot]{--mascot-size:64px;inset-block-end:calc(.6rem + env(safe-area-inset-bottom,0px))}}
