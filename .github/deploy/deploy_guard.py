@@ -18,6 +18,7 @@ Rules
   R8 manifest-last       the manifest is written only after every other path is written and verified
   R9 no-bypass           no flag skips a rule; an unevaluable rule fails the deploy
   R10 database-url       no database URL anywhere except shared/firebase-config.js
+  R11 sitemap            sitemap <loc> values are absolute on the site host and scoped to the target
 """
 import argparse, hashlib, json, os, subprocess, sys
 
@@ -166,6 +167,36 @@ def r10(a, rels):
         raise Refuse(2, 'R10 database-url', '; '.join(hits[:8]) + '; only %s may name a database' % allowed)
     return 'ok (only %s names a database)' % allowed
 
+def r11(a, rels):
+    import xml.etree.ElementTree as ET
+    site = 'https://oqab1.github.io'
+    files = [r for r in rels if os.path.basename(r).startswith('sitemap') and r.lower().endswith('.xml')]
+    if 'sitemap.xml' not in files:
+        raise Refuse(3, 'R11 sitemap', 'the package has no sitemap.xml')
+    entries = 0
+    for rel in files:
+        try:
+            tree = ET.parse(os.path.join(a.package, rel))
+        except Exception as e:
+            raise Refuse(2, 'R11 sitemap', '%s does not parse as XML (%s)' % (rel, str(e)[:80]))
+        locs = [el.text.strip() for el in tree.iter()
+                if el.tag.split('}')[-1] == 'loc' and el.text and el.text.strip()]
+        if not locs:
+            raise Refuse(2, 'R11 sitemap', '%s has no <loc> entries' % rel)
+        for u in locs:
+            if not u.startswith('https://'):
+                raise Refuse(2, 'R11 sitemap', '%s: <loc> is not an absolute https URL: %s' % (rel, u))
+            if not u.startswith(site + '/'):
+                raise Refuse(2, 'R11 sitemap', '%s: <loc> is not on %s: %s' % (rel, site, u))
+            path = u[len(site):]
+            if a.target == 'root' and path.startswith('/preview'):
+                raise Refuse(2, 'R11 sitemap', '%s: root sitemap lists a preview entry: %s' % (rel, u))
+            if a.target == 'preview' and not path.startswith('/preview/'):
+                raise Refuse(2, 'R11 sitemap', '%s: preview sitemap entry is not under /preview/: %s' % (rel, u))
+        entries += len(locs)
+    return 'ok (%d files, %d absolute entries)' % (len(files), entries)
+
+
 def main():
     ap = argparse.ArgumentParser(description='Oqab deploy guard: the only way we publish.')
     ap.add_argument('--target', required=True, choices=['preview', 'root'])
@@ -199,6 +230,7 @@ def main():
         results.append(('R6 storage-scope', r6(a)))
         results.append(('R7 link-separation', r7(a)))
         results.append(('R10 database-url', r10(a, all_files)))
+        results.append(('R11 sitemap', r11(a, all_files)))
         print('GUARD OK target=%s version=%s files=%d' % (a.target, m.get('version'), len(all_files)))
         for name, res in results:
             print('  %-22s %s' % (name, res))
