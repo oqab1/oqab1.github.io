@@ -1,6 +1,6 @@
 /* Student Quizzes - shared data layer and the seven-line quiz parser.
 
-   Storage is Firestore (project oqab-students):
+   Storage is Firestore (project oqab-english---staging):
      quizzes/{id}          public quiz bodies, readable by everyone. A body
                            carries content only: no uid, no name, no class, no
                            email, no ownerUid - the rules refuse those fields.
