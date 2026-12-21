@@ -1394,3 +1394,28 @@ body.is-projector .game-bar__title small{color:var(--ink-soft)!important}
 @media (max-width:600px){
   .mascot-slot,[data-oqab-mascot-slot]{inset-inline-end:calc(16px + env(safe-area-inset-right,0px));max-width:min(200px,55vw)}
 }
+/* mascot slot, measured contract from the mascot component:
+   standing bird 1000 units tall, standing box 598 wide, wave 843,
+   point 1003, celebrate 1052. The slot reserves the widest pose, so a
+   pose can never run past the viewport edge, and the brand name always
+   paints above the character. */
+.mascot-slot,[data-oqab-mascot-slot]{
+  width:calc(var(--mascot-size,88px) * 1.052);
+  min-width:calc(var(--mascot-size,88px) * 1.052);
+  max-width:calc(var(--mascot-size,88px) * 1.052);
+  inset-inline-end:calc(40px + env(safe-area-inset-right,0px));
+  justify-items:end;
+  align-items:end;
+  overflow:visible;
+}
+.brand__name{position:relative;z-index:41}
+@media (max-width:600px){
+  .mascot-slot,[data-oqab-mascot-slot]{
+    --mascot-size:56px;
+    width:calc(var(--mascot-size) * 1.052);
+    min-width:calc(var(--mascot-size) * 1.052);
+    max-width:calc(var(--mascot-size) * 1.052);
+    inset-inline-end:calc(24px + env(safe-area-inset-right,0px));
+    inset-block-end:calc(.75rem + env(safe-area-inset-bottom,0px));
+  }
+}
