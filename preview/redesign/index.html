@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Oqab English · Design prototype — Home</title>
+<meta name="theme-color" content="#FAF7EF">
+<meta name="description" content="Interactive design prototype of the Oqab English home page. Demo data only; nothing on this page is live.">
+<link rel="icon" href="/preview/assets/logo/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ds.css">
+<style>
+  /* page-only bits: prototype ribbon + search overlay */
+  .proto-bar{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;
+    background:var(--navy);color:var(--on-dark);font-size:.78rem;font-weight:650;padding:.42rem var(--gutter);letter-spacing:.02em}
+  .proto-bar b{color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
+  .search{position:fixed;inset:0;z-index:190;background:color-mix(in srgb,var(--navy) 55%,transparent);
+    display:grid;place-items:start center;padding:12vh var(--gutter) var(--gutter);
+    opacity:0;pointer-events:none;transition:opacity var(--t-2) var(--ease)}
+  .search.is-open{opacity:1;pointer-events:auto}
+  .search__box{width:min(620px,100%);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);
+    box-shadow:var(--sh-3);overflow:hidden;transform:translateY(-10px);transition:transform var(--t-3) var(--ease)}
+  .search.is-open .search__box{transform:none}
+  .search__in{display:flex;align-items:center;gap:.6rem;padding:1rem 1.1rem;border-bottom:1px solid var(--line)}
+  .search__in input{flex:1;border:0;background:transparent;font:inherit;font-size:1.02rem;color:var(--ink);outline:none}
+  .search__res{max-height:52vh;overflow:auto;padding:.5rem}
+  .sr-item{display:flex;flex-direction:column;gap:.1rem;padding:.6rem .7rem;border-radius:10px;color:var(--ink);text-decoration:none}
+  .sr-item:hover{background:var(--paper-2);text-decoration:none}
+  .sr-item small{color:var(--muted);font-size:.74rem;font-family:ui-monospace,Menlo,monospace}
+  .sr-empty{color:var(--muted);font-size:.9rem;padding:.8rem}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-practice" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 6.5h7v13H4zM13 6.5h7v13h-7zM4 6.5C6 5 8 5 7.5 3.5M20 6.5c-2-1.5-4-1.5-3.5-3"/></symbol>
+  <symbol id="i-vocab" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM17 7h2a2 2 0 0 1 2 2v11H9"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M8 8h6M8 12h6"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="m9 4 6 2 5-2v14l-5 2-6-2-5 2V6zM9 4v14M15 6v14"/></symbol>
+  <symbol id="i-grammar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 7h10M4 12h16M4 17h7"/><circle cx="18" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-skill" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-quiz" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 4h14v16H5zM8.5 9h7M8.5 13h7M8.5 17h4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h13M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m16 16 4 4"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M4.8 20c.6-3.6 3.6-5.6 7.2-5.6s6.6 2 7.2 5.6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="m5 13 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 13.7 9l5.5 1.7-5.5 1.7L12 18l-1.7-5.6L4.8 10.7 10.3 9z"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 10v4h3l4 3.5v-11L8 10zM16 9.5a4 4 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M6 3.5h7l5 5V20.5H6zM13 3.5v5h5"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8m-3.1 4c-.2 0-.5.1-.7.4-.3.3-.8.8-.8 1.9s.8 2.2 1 2.4c.1.2 1.6 2.6 4 3.5 1.9.8 2.3.6 2.7.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.3-1.7-.8c-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.6-.4z"/></symbol>
+</svg>
+
+<div class="proto-bar"><b>Prototype</b> Oqab English v2 · home concept · demo data, nothing here is live on the site yet</div>
+<div class="progress-rail"><i></i></div>
+
+<header class="site-header">
+  <div class="wrap hdr">
+    <a class="brand" href="/preview/">
+      <img class="brand__mark" src="/preview/assets/logo/header-dark.png" alt="" width="40" height="40">
+      <span class="brand__name">Oqab English<small>Mr. Ahmed Oqab</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/preview/oqab-games/">Practice</a>
+      <a href="/preview/english-vocabulary/">Vocabulary</a>
+      <a href="/preview/map-training/">MAP</a>
+      <a href="/preview/grammar-grade-7/">Grammar</a>
+      <a href="/preview/skill-practice/">Skills</a>
+      <a href="#resources">Resources</a>
+    </nav>
+    <div class="hdr__tools">
+      <button class="icon-btn" data-search-open aria-label="Search the site"><svg><use href="#i-search"/></svg></button>
+      <button class="icon-btn" data-pop-toggle aria-label="Display settings" aria-expanded="false"><svg><use href="#i-settings"/></svg></button>
+      <a class="icon-btn" href="/preview/account/" aria-label="Your account"><svg><use href="#i-user"/></svg></a>
+      <button class="icon-btn burger" data-drawer-open aria-label="Open menu"><svg><use href="#i-menu"/></svg></button>
+    </div>
+    <div class="pop" role="dialog" aria-label="Display settings">
+      <h4>Appearance</h4>
+      <div class="pop__row">
+        <span class="pop__label">Theme<span class="pop__hint">Light, dark, or follow the device</span></span>
+        <div class="seg">
+          <button data-set-theme="auto" aria-pressed="true">Auto</button>
+          <button data-set-theme="light" aria-pressed="false">Light</button>
+          <button data-set-theme="dark" aria-pressed="false">Dark</button>
+        </div>
+      </div>
+      <div class="pop__row">
+        <span class="pop__label">Animation<span class="pop__hint">Turn motion off for a calm page</span></span>
+        <div class="seg">
+          <button data-set-motion="on" aria-pressed="true">On</button>
+          <button data-set-motion="off" aria-pressed="false">Off</button>
+        </div>
+      </div>
+      <div class="pop__row">
+        <span class="pop__label">Sound<span class="pop__hint">Game blips and feedback tones</span></span>
+        <div class="seg">
+          <button data-set-sound="on" aria-pressed="false">On</button>
+          <button data-set-sound="off" aria-pressed="true">Off</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" aria-hidden="true">
+  <div class="drawer__panel">
+    <div class="drawer__head">
+      <span class="brand__name">Oqab English<small>Menu</small></span>
+      <button class="icon-btn" data-drawer-close aria-label="Close menu"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <a href="/preview/oqab-games/">Practice</a>
+    <a href="/preview/english-vocabulary/">Vocabulary</a>
+    <a href="/preview/map-training/">MAP Training</a>
+    <a href="/preview/grammar-grade-7/">Grammar · Grade 7</a>
+    <a href="/preview/skill-practice/">Skill Practice</a>
+    <a href="/preview/quizzes/">Student quizzes</a>
+    <a href="#resources">Resource Center</a>
+    <a href="/preview/account/">Your account</a>
+  </div>
+</div>
+
+<div class="search" data-search role="dialog" aria-label="Search">
+  <div class="search__box">
+    <div class="search__in">
+      <svg style="width:18px;height:18px;color:var(--muted)"><use href="#i-search"/></svg>
+      <input type="search" placeholder="Search pages, sets, lessons…" aria-label="Search">
+      <button class="icon-btn" onclick="this.closest('.search').classList.remove('is-open');document.body.classList.remove('is-locked')" aria-label="Close search"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="search__res" data-search-results></div>
+  </div>
+</div>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero" data-parallax>
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">Riyadh · English Language Arts</p>
+        <h1 class="hero__title">English that <em>moves</em> with you.</h1>
+        <p class="hero__lead">Practice sets, vocabulary, grammar and MAP training in one place — built by Mr. Ahmed Oqab for his Grade 7 students, with an explanation after every single answer.</p>
+        <div class="hero__actions">
+          <a class="btn btn--lg" href="/preview/oqab-games/">Start practising <svg class="ico"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost btn--lg" href="/preview/diagnostic/">Free diagnostic</a>
+        </div>
+        <div class="hero__meta">
+          <span class="chip chip--line">CELTA certified</span>
+          <span class="chip chip--line">10 years in international schools</span>
+          <span class="chip chip--line">Former MAP coordinator</span>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <div class="orbit" data-depth="16">
+          <span class="orbit__ring"></span>
+          <img src="/preview/photo-192.webp" alt="Mr. Ahmed Oqab" width="330" height="330">
+        </div>
+        <svg class="falcon" viewBox="0 0 100 100" role="img" aria-label="Saqr, the Oqab English falcon">
+          <defs>
+            <linearGradient id="fg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#E9BA62"/><stop offset="1" stop-color="#B8862B"/>
+            </linearGradient>
+          </defs>
+          <!-- head -->
+          <path d="M46 12c17 0 29 11 29 27 0 8-3 13-7 18l-5 6c-2 3-3 6-3 10 0 3 1 6 3 9H30c2-3 3-6 3-9 0-4-1-7-3-10l-5-6c-4-5-7-10-7-18 0-16 12-27 28-27Z" fill="#0E2438" stroke="url(#fg)" stroke-width="3" stroke-linejoin="round"/>
+          <!-- hood band -->
+          <path d="M22 30c8-6 16-9 25-9s17 3 25 9" fill="none" stroke="url(#fg)" stroke-width="3.4" stroke-linecap="round"/>
+          <!-- face mask -->
+          <ellipse cx="47" cy="43" rx="14" ry="15.5" fill="#F7F3E8"/>
+          <!-- eye -->
+          <circle class="falcon__eye" cx="50" cy="41" r="5.4" fill="#0E2438"/>
+          <circle cx="51.9" cy="39.1" r="1.7" fill="#F7F3E8"/>
+          <!-- brow -->
+          <path d="M40 31c6-3 12-3 18 0" fill="none" stroke="url(#fg)" stroke-width="3" stroke-linecap="round"/>
+          <!-- beak -->
+          <path d="M59 42 79 49l-20 8z" fill="url(#fg)"/>
+          <path d="M60 50.5h12" stroke="#0E2438" stroke-width="1.1" opacity=".4"/>
+          <!-- chest -->
+          <path d="M36 76c4 4 8 6 11 6s7-2 11-6" fill="none" stroke="url(#fg)" stroke-width="3" stroke-linecap="round"/>
+          <!-- crest -->
+          <path d="M40 13 36 4M52 12 52 3M63 16 68 7" stroke="url(#fg)" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="falcon__tip">Hi, I'm Saqr. Click me for a tip.</span>
+
+        <div class="float float--a" data-depth="26">
+          <span class="float__ico"><svg><use href="#i-spark"/></svg></span>
+          <span><span class="float__k">Word of the day</span><span class="float__v">grueling</span></span>
+        </div>
+        <div class="float float--b" data-depth="34">
+          <span class="float__ico"><svg><use href="#i-check"/></svg></span>
+          <span><span class="float__k">Today's streak</span><span class="float__v">3 days</span></span>
+        </div>
+        <div class="float float--c" data-depth="20">
+          <span class="float__ico"><svg><use href="#i-grammar"/></svg></span>
+          <span><span class="float__k">Grammar bank</span><span class="float__v">1,710 questions</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ IMPACT ============ -->
+  <section class="impact" aria-label="The site in numbers">
+    <div class="wrap impact__grid">
+      <div class="stat reveal"><div class="stat__n" data-count="300">0</div><div class="stat__l">Vocabulary words</div></div>
+      <div class="stat reveal" data-d="1"><div class="stat__n" data-count="480">0</div><div class="stat__l">MAP questions</div></div>
+      <div class="stat reveal" data-d="2"><div class="stat__n" data-count="720">0</div><div class="stat__l">Skill questions</div></div>
+      <div class="stat reveal" data-d="3"><div class="stat__n" data-count="1710">0</div><div class="stat__l">Grammar questions</div></div>
+      <div class="stat reveal" data-d="4"><div class="stat__n" data-count="10">0</div><div class="stat__l">Years teaching</div></div>
+    </div>
+  </section>
+
+  <!-- ============ SECTIONS ============ -->
+  <section class="section" id="learn">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-head__text">
+          <p class="eyebrow">Where to start</p>
+          <h2>Six ways to practise, one account.</h2>
+          <p class="lead">Everything saves to your account, so you can start on the laptop in class and finish on your phone at home.</p>
+        </div>
+        <a class="btn btn--ghost" href="/preview/oqab-games/">See all practice sets</a>
+      </div>
+
+      <div class="grid-3">
+        <a class="card card--hover scard reveal" href="/preview/oqab-games/">
+          <span class="scard__ico"><svg><use href="#i-practice"/></svg></span>
+          <h3>Oqab Practice</h3>
+          <p>Question sets for review, or the same sets played as a team quiz on the projector.</p>
+          <span class="scard__go">Open Quiz Sets <svg><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="card card--hover scard reveal" data-d="1" href="/preview/english-vocabulary/">
+          <span class="scard__ico"><svg><use href="#i-vocab"/></svg></span>
+          <h3>Oqab Vocabulary</h3>
+          <p>Sadlier Vocabulary Workshop, Level B: 300 words in 15 units, with flashcards that come back when you need them.</p>
+          <span class="scard__go">Open vocabulary <svg><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="card card--hover scard reveal" data-d="2" href="/preview/map-training/">
+          <span class="scard__ico"><svg><use href="#i-map"/></svg></span>
+          <h3>MAP Training</h3>
+          <p>Reading and Language Usage for Grades 5–8: a diagnostic, 12 skills, and an explanation after every answer.</p>
+          <span class="scard__go">Open MAP Training <svg><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="card card--hover scard reveal" href="/preview/grammar-grade-7/">
+          <span class="scard__ico"><svg><use href="#i-grammar"/></svg></span>
+          <h3>Grammar · Grade 7</h3>
+          <p>The grammar book lesson by lesson: the rule in simple steps, then 30 questions with a reason for each one.</p>
+          <span class="scard__go">Open Grammar <svg><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="card card--hover scard reveal" data-d="1" href="/preview/skill-practice/">
+          <span class="scard__ico"><svg><use href="#i-skill"/></svg></span>
+          <h3>Skill Practice</h3>
+          <p>48 micro-skills: a five-minute lesson, then ten questions with an explanation after every answer.</p>
+          <span class="scard__go">Open Skill Practice <svg><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="card card--hover scard reveal" data-d="2" href="/preview/oqab-games/make-your-own-quiz.html">
+          <span class="scard__ico"><svg><use href="#i-quiz"/></svg></span>
+          <h3>Make your own quiz</h3>
+          <p>Paste your questions, check every line, play them, and save your quiz where Mr. Ahmed checks it before it appears.</p>
+          <span class="scard__go">Make a quiz <svg><use href="#i-arrow"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GRAMMAR IN MOTION ============ -->
+  <section class="section section--paper2" id="motion">
+    <div class="wrap motion">
+      <div class="reveal">
+        <p class="eyebrow">Grammar in Motion</p>
+        <h2>The rule, moving instead of sitting still.</h2>
+        <p class="lead">Tap any word to see the job it does in the sentence. This is the same trick the lesson pages use: the grammar is the animation, not decoration around it.</p>
+        <div class="sentence" aria-label="Example sentence">
+          <button class="word is-subject" type="button">The library<span class="word__tag">subject</span></button>
+          <button class="word is-verb" type="button">opens<span class="word__tag">verb</span></button>
+          <button class="word is-object" type="button">at eight<span class="word__tag">phrase</span></button>
+          <button class="word is-object" type="button">in the morning.<span class="word__tag">end mark: .</span></button>
+        </div>
+        <div class="motion__legend">
+          <span class="legend-dot"><i style="background:rgba(31,107,79,.35)"></i> subject</span>
+          <span class="legend-dot"><i style="background:rgba(217,164,65,.55)"></i> verb</span>
+          <span class="legend-dot"><i style="background:rgba(14,36,56,.25)"></i> phrase</span>
+        </div>
+        <p style="margin-top:var(--sp-4)"><a class="btn" href="lesson.html">Try a full lesson <svg class="ico"><use href="#i-arrow"/></svg></a></p>
+      </div>
+      <div class="card reveal" data-d="2">
+        <p class="eyebrow" style="margin-bottom:.6rem">What it looks like in class</p>
+        <ul class="rule-steps" style="margin:0">
+          <li>Read the sentence aloud, then ask what it <b>does</b>: tells, or asks?</li>
+          <li>The end mark confirms it — period for a statement, question mark for a question.</li>
+          <li>Ten questions follow, each with a reason you can read after you answer.</li>
+        </ul>
+        <hr class="rule" style="margin:var(--sp-4) 0">
+        <p style="margin:0;font-size:.9rem;color:var(--muted)">Every wrong answer on the site carries the reason it is wrong. That is the part students actually learn from.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WORD OF THE DAY + CHALLENGE ============ -->
+  <section class="section" id="daily">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-head__text">
+          <p class="eyebrow">Today</p>
+          <h2>A word, a challenge, five minutes.</h2>
+          <p class="lead">The habit layer: something new every day, short enough to actually do between lessons.</p>
+        </div>
+      </div>
+
+      <div class="duo">
+        <article class="card wotd reveal" data-wotd>
+          <p class="eyebrow" style="margin-bottom:.2rem">Word of the day · Unit 6</p>
+          <h3 class="wotd__word" data-w>grueling</h3>
+          <p class="wotd__pos" data-pos>adjective</p>
+          <p class="wotd__say"><button data-speak aria-label="Hear the word"><svg style="width:15px;height:15px"><use href="#i-sound"/></svg></button><span data-say>/GROO-uh-ling/</span></p>
+          <p data-def style="margin-bottom:.7rem">Extremely tiring; demanding great effort over a long time.</p>
+          <p class="wotd__ex" data-ex>“The final set of the tournament was grueling, but she never slowed down.”</p>
+          <p style="margin:var(--sp-4) 0 0"><a class="btn btn--sm btn--ghost" href="/preview/english-vocabulary/">Practise this unit</a></p>
+        </article>
+
+        <article class="card reveal" data-d="1" data-challenge>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+            <p class="eyebrow" style="margin:0">Daily challenge</p>
+            <span class="streak" data-streak></span>
+          </div>
+          <h3 style="font-size:1.12rem;margin:.6rem 0 .2rem">Which sentence is interrogative?</h3>
+          <p style="font-size:.84rem;color:var(--muted);margin:0">One question a day. <span data-streak-label>3-day streak</span></p>
+          <div class="chal__opts">
+            <button class="opt" type="button" data-correct="0"><span class="opt__key">A</span><span>The boys left the ball at the gate.</span></button>
+            <button class="opt" type="button" data-correct="0"><span class="opt__key">B</span><span>Our class visited the museum.</span></button>
+            <button class="opt" type="button" data-correct="1"><span class="opt__key">C</span><span>Where did the boys leave the ball?</span></button>
+            <button class="opt" type="button" data-correct="0"><span class="opt__key">D</span><span>The ball rolled across the grass.</span></button>
+          </div>
+          <div class="feedback" data-right="It asks a question and ends with a question mark, so it is interrogative." data-wrong="Look at the end mark. A question ends with a question mark."></div>
+          <p style="margin:var(--sp-3) 0 0"><a class="btn btn--sm" data-next hidden href="lesson.html">Next: the full lesson <svg class="ico"><use href="#i-arrow"/></svg></a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DASHBOARD ============ -->
+  <section class="section section--dark" id="dashboard">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-head__text">
+          <p class="eyebrow">Student dashboard</p>
+          <h2>Your progress, and the one thing to do next.</h2>
+          <p class="lead">Not a wall of numbers. Three measures of mastery, then a short list of what to review, built from the questions you actually got wrong.</p>
+        </div>
+        <a class="btn btn--onDark" href="/preview/account/">Open your account</a>
+      </div>
+
+      <div class="dash">
+        <div class="card reveal" style="background:rgba(247,243,232,.06);border-color:rgba(247,243,232,.14);color:var(--on-dark)">
+          <div class="rings">
+            <div>
+              <div class="ring" data-pct="78">
+                <svg viewBox="0 0 100 100"><circle class="ring__track" cx="50" cy="50" r="45" style="stroke:rgba(247,243,232,.16)"/><circle class="ring__bar" cx="50" cy="50" r="45"/></svg>
+                <span class="ring__n">78%</span>
+              </div>
+              <div class="ring__l">Grammar</div>
+            </div>
+            <div>
+              <div class="ring" data-pct="64">
+                <svg viewBox="0 0 100 100"><circle class="ring__track" cx="50" cy="50" r="45" style="stroke:rgba(247,243,232,.16)"/><circle class="ring__bar" cx="50" cy="50" r="45" style="stroke:#D9A441"/></svg>
+                <span class="ring__n">64%</span>
+              </div>
+              <div class="ring__l">Vocabulary</div>
+            </div>
+            <div>
+              <div class="ring" data-pct="41">
+                <svg viewBox="0 0 100 100"><circle class="ring__track" cx="50" cy="50" r="45" style="stroke:rgba(247,243,232,.16)"/><circle class="ring__bar" cx="50" cy="50" r="45" style="stroke:#7FB6E8"/></svg>
+                <span class="ring__n">41%</span>
+              </div>
+              <div class="ring__l">MAP reading</div>
+            </div>
+          </div>
+          <hr class="rule" style="margin:var(--sp-4) 0;background:rgba(247,243,232,.14)">
+          <p style="font-size:.86rem;color:var(--on-dark-muted);margin:0">Demo data. On the real page these come from your own answers, and they never leave your account.</p>
+        </div>
+
+        <div class="card reveal" data-d="1" style="background:rgba(247,243,232,.06);border-color:rgba(247,243,232,.14);color:var(--on-dark)">
+          <p class="eyebrow" style="margin-bottom:.6rem">Review these next</p>
+          <div class="reco"><span class="reco__dot" style="background:#E8927C"></span><div><p class="reco__t">Interrogative end marks</p><p class="reco__s">4 of your last 6 mistakes · 6-minute lesson</p></div></div>
+          <div class="reco"><span class="reco__dot" style="background:#E9BA62"></span><div><p class="reco__t">Unit 6 vocabulary: grueling, ordain</p><p class="reco__s">Cards due today · 12 words</p></div></div>
+          <div class="reco"><span class="reco__dot" style="background:#57BA8C"></span><div><p class="reco__t">Reading: author's purpose</p><p class="reco__s">Skill at 41% · one 10-question set</p></div></div>
+          <p style="margin:var(--sp-3) 0 0"><a class="btn btn--gold btn--sm" href="lesson.html">Start the review</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESOURCES ============ -->
+  <section class="section" id="resources">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-head__text">
+          <p class="eyebrow">Resource Center</p>
+          <h2>Everything in one shelf, not nine pages deep.</h2>
+          <p class="lead">Filter by what you need. Each card opens the page it already lives on — this is organisation, not a second copy.</p>
+        </div>
+      </div>
+      <div class="chips" role="group" aria-label="Filter resources">
+        <button data-filter="all" aria-pressed="true">All</button>
+        <button data-filter="grammar" aria-pressed="false">Grammar</button>
+        <button data-filter="vocab" aria-pressed="false">Vocabulary</button>
+        <button data-filter="reading" aria-pressed="false">Reading</button>
+        <button data-filter="class" aria-pressed="false">For class</button>
+      </div>
+      <div class="res-grid" data-res-grid>
+        <a class="res" data-cat="grammar" href="/preview/grammar-grade-7/"><span class="res__ico"><svg><use href="#i-grammar"/></svg></span><span><p class="res__t">Grade 7 grammar banks</p><p class="res__s">49 lessons + 8 unit reviews · 1,710 questions</p></span></a>
+        <a class="res" data-cat="vocab" href="/preview/english-vocabulary/"><span class="res__ico"><svg><use href="#i-vocab"/></svg></span><span><p class="res__t">Vocabulary Units 1–15</p><p class="res__s">300 words · flashcards, quiz, word games</p></span></a>
+        <a class="res" data-cat="reading" href="/preview/map-training/"><span class="res__ico"><svg><use href="#i-map"/></svg></span><span><p class="res__t">MAP reading sets</p><p class="res__s">480 questions · Grades 5–8</p></span></a>
+        <a class="res" data-cat="class" href="/preview/oqab-games/"><span class="res__ico"><svg><use href="#i-practice"/></svg></span><span><p class="res__t">Team quiz games</p><p class="res__s">5 teams · power-ups · projector-ready</p></span></a>
+        <a class="res" data-cat="grammar" href="/preview/skill-practice/"><span class="res__ico"><svg><use href="#i-skill"/></svg></span><span><p class="res__t">Skill practice</p><p class="res__s">48 micro-skills · 5-minute lessons</p></span></a>
+        <a class="res" data-cat="class" href="/preview/quizzes/"><span class="res__ico"><svg><use href="#i-quiz"/></svg></span><span><p class="res__t">Student quizzes</p><p class="res__s">Made by students, checked before they appear</p></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PARENT ============ -->
+  <section class="section section--paper2" id="parents">
+    <div class="wrap parent">
+      <div class="parent__card reveal">
+        <p class="eyebrow">لأولياء الأمور</p>
+        <h2 style="font-size:1.6rem">تدريب إنجليزي لابنك، بخطة واضحة ومتابعة مستمرة</h2>
+        <ul class="parent__list ar" dir="rtl">
+          <li><svg><use href="#i-check"/></svg><span>مجموعات صغيرة أونلاين لطلاب المرحلة المتوسطة</span></li>
+          <li><svg><use href="#i-check"/></svg><span>تركيز على القراءة والمفردات والقواعد والاستعداد لاختبار MAP</span></li>
+          <li><svg><use href="#i-check"/></svg><span>تدريب يومي على الموقع بين الحصص، بأسئلة وشرح فوري</span></li>
+          <li><svg><use href="#i-check"/></svg><span>تقرير تقدم لولي الأمر يوضح نقاط القوة وما يحتاج تحسينًا</span></li>
+        </ul>
+        <p style="font-size:.86rem;color:var(--muted);margin:var(--sp-2) 0 var(--sp-4)">السعر يبدأ من — يُحدَّد بعد التشخيص.</p>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+          <a class="btn" href="https://wa.me/966599840950"><svg class="ico"><use href="#i-wa"/></svg> اسأل عن الحجز على واتساب</a>
+          <a class="btn btn--ghost" href="/preview/diagnostic/">ابدأ التشخيص المجاني</a>
+        </div>
+      </div>
+      <div class="reveal" data-d="1">
+        <p class="eyebrow">How the training works</p>
+        <h2 style="font-size:1.5rem">Diagnose, plan, practise, report.</h2>
+        <ul class="parent__list" style="margin-top:var(--sp-3)">
+          <li><svg><use href="#i-check"/></svg><span><b>Diagnose.</b> We find the level, the strengths and the gaps.</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Plan.</b> A skills plan that fits that level, not a generic course.</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Practise.</b> Lessons plus daily practice on the site, with explanations.</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Report.</b> A clear progress report for the parent.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot__brand">
+        <a class="brand" href="/preview/" style="margin-bottom:.8rem">
+          <img class="brand__mark" src="/preview/assets/logo/footer-light.png" alt="" width="40" height="40">
+          <span class="brand__name" style="color:var(--on-dark)">Oqab English<small style="color:var(--on-dark-muted)">Mr. Ahmed Oqab</small></span>
+        </a>
+        <p>English Language Arts for Grade 7 in Riyadh. Practice sets, vocabulary, grammar and MAP training — built and taught by Mr. Ahmed Oqab.</p>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <a href="/preview/oqab-games/">Practice</a>
+        <a href="/preview/english-vocabulary/">Vocabulary</a>
+        <a href="/preview/map-training/">MAP Training</a>
+        <a href="/preview/grammar-grade-7/">Grammar</a>
+        <a href="/preview/skill-practice/">Skill Practice</a>
+      </div>
+      <div>
+        <h4>More</h4>
+        <a href="/preview/quizzes/">Student quizzes</a>
+        <a href="/preview/diagnostic/">Diagnostic</a>
+        <a href="/preview/about/">About</a>
+        <a href="/preview/suggestions/">Suggestions</a>
+        <a href="/preview/privacy/">Privacy</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="https://wa.me/966599840950">WhatsApp</a>
+        <a href="/preview/account/">Your account</a>
+        <a href="lesson.html">Lesson prototype</a>
+        <a href="game.html">Game prototype</a>
+      </div>
+    </div>
+    <div class="foot__bottom">
+      <span>© 2026 Mr. Ahmed Oqab · Created by Mr. Ahmed Oqab</span>
+      <span class="ver">design prototype · v2.0-p1</span>
+    </div>
+  </div>
+</footer>
+
+<script src="ds.js"></script>
+<script>
+  /* home-only: resource filter */
+  document.querySelectorAll("[data-filter]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll("[data-filter]").forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
+      b.setAttribute("aria-pressed", "true");
+      var f = b.dataset.filter;
+      document.querySelectorAll("[data-cat]").forEach(function (card) {
+        card.hidden = !(f === "all" || card.dataset.cat === f);
+      });
+    });
+  });
+  /* home-only: word tags toggle */
+  document.querySelectorAll(".word").forEach(function (w) {
+    w.addEventListener("click", function () { w.classList.toggle("is-active"); });
+  });
+</script>
+</body>
+</html>

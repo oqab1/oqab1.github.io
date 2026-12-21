@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Oqab English · Design prototype — Lesson</title>
+<meta name="theme-color" content="#FAF7EF">
+<link rel="icon" href="/preview/assets/logo/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ds.css">
+<style>
+  .proto-bar{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;
+    background:var(--navy);color:var(--on-dark);font-size:.78rem;font-weight:650;padding:.42rem var(--gutter)}
+  .proto-bar b{color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h13M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m16 16 4 4"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M4.8 20c.6-3.6 3.6-5.6 7.2-5.6s6.6 2 7.2 5.6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="m5 13 4.5 4.5L19 7"/></symbol>
+</svg>
+
+<div class="proto-bar"><b>Prototype</b> Oqab English v2 · lesson page · real Grade 7 Unit 1 content, demo progress</div>
+<div class="progress-rail"><i></i></div>
+
+<header class="site-header">
+  <div class="wrap hdr">
+    <a class="brand" href="index.html">
+      <img class="brand__mark" src="/preview/assets/logo/header-dark.png" alt="" width="40" height="40">
+      <span class="brand__name">Oqab English<small>Mr. Ahmed Oqab</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/preview/oqab-games/">Practice</a>
+      <a href="/preview/english-vocabulary/">Vocabulary</a>
+      <a href="/preview/map-training/">MAP</a>
+      <a href="/preview/grammar-grade-7/" aria-current="page">Grammar</a>
+      <a href="/preview/skill-practice/">Skills</a>
+      <a href="index.html">Prototype home</a>
+    </nav>
+    <div class="hdr__tools">
+      <button class="icon-btn" aria-label="Search"><svg><use href="#i-search"/></svg></button>
+      <button class="icon-btn" data-pop-toggle aria-label="Display settings" aria-expanded="false"><svg><use href="#i-settings"/></svg></button>
+      <a class="icon-btn" href="/preview/account/" aria-label="Your account"><svg><use href="#i-user"/></svg></a>
+      <button class="icon-btn burger" data-drawer-open aria-label="Open menu"><svg><use href="#i-menu"/></svg></button>
+    </div>
+    <div class="pop" role="dialog" aria-label="Display settings">
+      <h4>Appearance</h4>
+      <div class="pop__row">
+        <span class="pop__label">Theme<span class="pop__hint">Light, dark, or follow the device</span></span>
+        <div class="seg"><button data-set-theme="auto">Auto</button><button data-set-theme="light">Light</button><button data-set-theme="dark">Dark</button></div>
+      </div>
+      <div class="pop__row">
+        <span class="pop__label">Animation<span class="pop__hint">Calm mode for focus</span></span>
+        <div class="seg"><button data-set-motion="on">On</button><button data-set-motion="off">Off</button></div>
+      </div>
+      <div class="pop__row">
+        <span class="pop__label">Sound<span class="pop__hint">Answer feedback</span></span>
+        <div class="seg"><button data-set-sound="on">On</button><button data-set-sound="off">Off</button></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" aria-hidden="true">
+  <div class="drawer__panel">
+    <div class="drawer__head">
+      <span class="brand__name">Oqab English<small>Menu</small></span>
+      <button class="icon-btn" data-drawer-close aria-label="Close menu"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <a href="/preview/grammar-grade-7/">All grammar lessons</a>
+    <a href="/preview/oqab-games/">Practice sets</a>
+    <a href="/preview/english-vocabulary/">Vocabulary</a>
+    <a href="index.html">Prototype home</a>
+    <a href="game.html">Game prototype</a>
+  </div>
+</div>
+
+<main data-lesson>
+
+  <section class="lesson-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="index.html">Home</a><span>›</span><a href="/preview/grammar-grade-7/">Grammar · Grade 7</a><span>›</span><span>Unit 1 · Lesson 1</span>
+      </nav>
+      <h1>Kinds of Sentences: Declarative and Interrogative</h1>
+      <div class="lesson-meta">
+        <span class="chip">Unit 1</span>
+        <span class="chip chip--gold">Lesson 1</span>
+        <span class="chip chip--line">5 minutes</span>
+        <span class="chip chip--line">30 questions</span>
+        <span class="chip chip--line">Book page 47</span>
+      </div>
+      <div class="lprog">
+        <span data-lprog-label>0 of 5 steps</span>
+        <span class="lprog__bar"><span class="lprog__fill"></span></span>
+        <span>Lesson progress</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap lesson-body">
+    <div class="lesson-main">
+
+      <!-- GOAL -->
+      <section class="card step-card reveal" data-step>
+        <span class="step-card__n">Your goal</span>
+        <p style="font-family:var(--font-display);font-size:1.24rem;margin:.4rem 0 0">I can tell declarative sentences from interrogative sentences and punctuate each one correctly.</p>
+      </section>
+
+      <!-- RULE -->
+      <section class="card step-card reveal" data-step>
+        <span class="step-card__n">The rule</span>
+        <h2>Purpose first, punctuation second.</h2>
+        <p>A sentence is a group of words that expresses a complete thought. A <b>declarative</b> sentence makes a statement, begins with a capital letter, and ends with a period. An <b>interrogative</b> sentence asks a question, begins with a capital letter, and ends with a question mark.</p>
+        <ol class="rule-steps">
+          <li>Ask what the sentence does: does it tell something, or ask something?</li>
+          <li>A statement is declarative: <i>The library opens at eight.</i></li>
+          <li>A question is interrogative: <i>When does the library open?</i></li>
+          <li>Check the end mark last: a period for a statement, a question mark for a question.</li>
+        </ol>
+        <p style="margin:var(--sp-3) 0 0;font-size:.9rem;color:var(--muted)"><b>Hint.</b> The end mark should match what the sentence does.</p>
+        <p style="margin-top:var(--sp-4)"><button class="btn btn--sm" data-complete>Mark the rule as read</button></p>
+      </section>
+
+      <!-- GRAMMAR IN MOTION -->
+      <section class="gm reveal" data-step data-gm>
+        <p class="eyebrow" style="color:var(--gold)">Grammar in Motion</p>
+        <div class="gm__switcher">
+          <button data-gm-switch="statement" aria-pressed="true">A statement</button>
+          <button data-gm-switch="question" aria-pressed="false">A question</button>
+        </div>
+        <div class="gm__line" data-gm-line></div>
+        <p class="gm__note" data-gm-note></p>
+        <p style="margin:var(--sp-3) 0 0;font-size:.8rem;color:var(--on-dark-muted)">Tap any word to highlight it. Colour shows the job the word does; the last chip shows the end mark.</p>
+      </section>
+
+      <!-- WORKED EXAMPLE 1 -->
+      <section class="card q-card reveal" data-step data-q>
+        <p class="eyebrow" style="margin-bottom:.5rem">Worked example 1</p>
+        <p class="q-card__stem">The school bus arrives at seven in the morning. What kind of sentence is this?</p>
+        <button class="opt" type="button" data-correct="0"><span class="opt__key">A</span><span>interrogative (asks a question)</span></button>
+        <button class="opt" type="button" data-correct="1"><span class="opt__key">B</span><span>declarative (makes a statement)</span></button>
+        <button class="opt" type="button" data-correct="0"><span class="opt__key">C</span><span>exclamatory (shows strong feeling)</span></button>
+        <button class="opt" type="button" data-correct="0"><span class="opt__key">D</span><span>imperative (gives a command or request)</span></button>
+        <div class="feedback"></div>
+        <div class="explain" hidden>
+          <div class="explain__row"><span class="explain__k">Answer</span><span>declarative (makes a statement)</span></div>
+          <div class="explain__row"><span class="explain__k">Rule</span><span>A declarative sentence makes a statement and ends with a period. This sentence states when the bus arrives.</span></div>
+          <div class="explain__row"><span class="explain__k">Why not</span><span>It does not ask a question, show strong feeling, or give a command.</span></div>
+          <div class="explain__row"><span class="explain__k">Strategy</span><span>Ask: does it tell, or does it ask?</span></div>
+        </div>
+      </section>
+
+      <!-- WORKED EXAMPLE 2 -->
+      <section class="card q-card reveal" data-step data-q>
+        <p class="eyebrow" style="margin-bottom:.5rem">Worked example 2</p>
+        <p class="q-card__stem">Did the boys bring their notebooks to class? What kind of sentence is this?</p>
+        <button class="opt" type="button" data-correct="0"><span class="opt__key">A</span><span>declarative (makes a statement)</span></button>
+        <button class="opt" type="button" data-correct="0"><span class="opt__key">B</span><span>exclamatory (shows strong feeling)</span></button>
+        <button class="opt" type="button" data-correct="1"><span class="opt__key">C</span><span>interrogative (asks a question)</span></button>
+        <button class="opt" type="button" data-correct="0"><span class="opt__key">D</span><span>imperative (gives a command or request)</span></button>
+        <div class="feedback"></div>
+        <div class="explain" hidden>
+          <div class="explain__row"><span class="explain__k">Answer</span><span>interrogative (asks a question)</span></div>
+          <div class="explain__row"><span class="explain__k">Rule</span><span>The sentence asks for information and ends with a question mark, so it is interrogative.</span></div>
+          <div class="explain__row"><span class="explain__k">Strategy</span><span>The question mark is the giveaway — but check the purpose first.</span></div>
+        </div>
+      </section>
+
+      <!-- PRACTICE -->
+      <section class="card q-card reveal" data-step data-q>
+        <p class="eyebrow" style="margin-bottom:.5rem">Practice · question 1 of 30</p>
+        <p class="q-card__stem">The library opens at eight in the morning. What kind of sentence is this?</p>
+        <button class="opt" type="button" data-correct="1"><span class="opt__key">A</span><span>declarative (makes a statement)</span></button>
+        <button class="opt" type="button" data-correct="0"><span class="opt__key">B</span><span>interrogative (asks a question)</span></button>
+        <button class="opt" type="button" data-correct="0"><span class="opt__key">C</span><span>exclamatory (shows strong feeling)</span></button>
+        <button class="opt" type="button" data-correct="0"><span class="opt__key">D</span><span>imperative (gives a command or request)</span></button>
+        <div class="feedback"></div>
+        <div class="explain" hidden>
+          <div class="explain__row"><span class="explain__k">Why</span><span>Yes: it states when the library opens and ends with a period. It asks nothing, shows no strong feeling, and gives no command.</span></div>
+        </div>
+      </section>
+
+      <section class="card q-card reveal" data-q>
+        <p class="eyebrow" style="margin-bottom:.5rem">Practice · question 2 of 30</p>
+        <p class="q-card__stem">Which sentence is interrogative?</p>
+        <button class="opt" type="button" data-correct="0"><span class="opt__key">A</span><span>The boys left the soccer ball near the school gate.</span></button>
+        <button class="opt" type="button" data-correct="0"><span class="opt__key">B</span><span>Our class visited the science museum last Tuesday morning.</span></button>
+        <button class="opt" type="button" data-correct="1"><span class="opt__key">C</span><span>Where did the boys leave the soccer ball?</span></button>
+        <button class="opt" type="button" data-correct="0"><span class="opt__key">D</span><span>The soccer ball rolled slowly across the wet grass today.</span></button>
+        <div class="feedback"></div>
+        <div class="explain" hidden>
+          <div class="explain__row"><span class="explain__k">Why</span><span>An interrogative sentence asks a question and ends with a question mark. Only C does that; the others are statements.</span></div>
+        </div>
+      </section>
+
+      <section class="card q-card reveal" data-q>
+        <p class="eyebrow" style="margin-bottom:.5rem">Practice · question 3 of 30</p>
+        <p class="q-card__stem">___ you finished your math homework? Choose the word that completes the interrogative sentence.</p>
+        <button class="opt" type="button" data-correct="0"><span class="opt__key">A</span><span>Yesterday</span></button>
+        <button class="opt" type="button" data-correct="0"><span class="opt__key">B</span><span>Because</span></button>
+        <button class="opt" type="button" data-correct="0"><span class="opt__key">C</span><span>The students</span></button>
+        <button class="opt" type="button" data-correct="1"><span class="opt__key">D</span><span>Have</span></button>
+        <div class="feedback"></div>
+        <div class="explain" hidden>
+          <div class="explain__row"><span class="explain__k">Why</span><span>“Have you finished your math homework?” asks a question, so it is interrogative.</span></div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="side">
+      <div class="card mastery">
+        <p class="eyebrow" style="justify-content:center">Lesson mastery</p>
+        <div class="ring" data-mastery data-pct="0">
+          <svg viewBox="0 0 100 100"><circle class="ring__track" cx="50" cy="50" r="45"/><circle class="ring__bar" cx="50" cy="50" r="45"/></svg>
+          <span class="ring__n">0%</span>
+        </div>
+        <p style="font-size:.84rem;color:var(--muted);margin:var(--sp-3) 0 0">Answer the questions to fill this. It saves to your account, not to this browser.</p>
+      </div>
+
+      <div class="card">
+        <p class="eyebrow" style="margin-bottom:.4rem">Next in Unit 1</p>
+        <ul class="next-list">
+          <li><a href="/preview/grammar-grade-7/lesson/">Lesson 2 · Subjects and predicates</a><span class="tick">5 min</span></li>
+          <li><a href="/preview/grammar-grade-7/lesson/">Lesson 3 · Compound sentences</a><span class="tick">6 min</span></li>
+          <li><a href="/preview/grammar-grade-7/">Unit 1 review</a><span class="tick">20 Qs</span></li>
+        </ul>
+        <hr class="rule" style="margin:var(--sp-3) 0">
+        <a class="btn btn--sm btn--ghost" href="/preview/grammar-grade-7/" style="width:100%;justify-content:center">All Grade 7 grammar</a>
+      </div>
+
+      <div class="card" style="background:var(--gold-tint);border-color:rgba(217,164,65,.35)">
+        <p style="font-size:.86rem;margin:0 0 .5rem"><b>Play this lesson as a team game.</b> The same 30 questions, five teams, one projector.</p>
+        <a class="btn btn--sm btn--gold" href="game.html">Open the game prototype</a>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot__bottom" style="margin-top:0;border-top:0">
+      <span>© 2026 Mr. Ahmed Oqab · Created by Mr. Ahmed Oqab</span>
+      <span class="ver">design prototype · v2.0-p1</span>
+    </div>
+  </div>
+</footer>
+
+<script src="ds.js"></script>
+</body>
+</html>
