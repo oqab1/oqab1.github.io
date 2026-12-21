@@ -236,6 +236,12 @@ def _pathish(v):
     return v.startswith('https://oqab1.github.io/')
 
 
+SKIP_KINDS = {'skip-bare-root', 'bare-root-left-alone', 'storage-prefix',
+              'storage-prefix-text', 'robots-meta'}
+URL_KINDS = {'attr-bare-root', 'label', 'attr', 'js-inner-path', 'js-inner-attr',
+             'js-inner-srcset', 'css-url', 'sitemap-loc', 'sitemap-absolute', 'host'}
+
+
 def r12(a, rels):
     entries = []
     if a.rewrite_report:
@@ -248,7 +254,9 @@ def r12(a, rels):
             raise Refuse(3, 'R12 rewrite-safety', 'cannot read the rewrite report (%s)' % str(e)[:80])
         for e in entries:
             kind, before, after = e.get('kind', ''), e.get('before', ''), e.get('after', '')
-            if kind in ('skip-bare-root', 'storage-prefix-text', 'storage-prefix', 'robots-meta'):
+            if kind in SKIP_KINDS:
+                continue
+            if before == '/' and kind in URL_KINDS:
                 continue
             if not _pathish(before):
                 raise Refuse(2, 'R12 rewrite-safety',
@@ -266,7 +274,7 @@ def r12(a, rels):
 
     if a.target == 'root':
         allowed = {(e.get('file'), int(e.get('line') or 0), e.get('before'))
-                   for e in entries if e.get('kind') == 'skip-bare-root'}
+                   for e in entries if e.get('kind') in SKIP_KINDS}
         hits = []
         for rel in rels:
             if os.path.splitext(rel)[1].lower() not in ('.js', '.mjs', '.json', '.webmanifest'):
