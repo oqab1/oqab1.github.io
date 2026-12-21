@@ -300,7 +300,17 @@ D. playing</pre>
     var game = { id: editing.id, title: title.trim(), subject: subject.trim(), grade: grade, level: level,
                  qs: qs.map(function (q) { return { q: q.q, c: q.c, a: q.a, w: q.why || '', p: 15, d: level, e: [], n: '' }; }),
                  visibility: vis, madeHere: true, updatedAt: Date.now() };
-    function done(msg, err) { busy = false; $('create').disabled = false; status(msg, err); }
+    /* A save that never answers must not leave the button dead and the words
+       "Saving ..." on screen for ever: say nothing is confirmed and let them
+       try again. */
+    var settled = false;
+    var guard = setTimeout(function () {
+      if (settled) return;
+      settled = true;
+      busy = false; $('create').disabled = false;
+      status('Still saving. The account has not answered yet and nothing is confirmed. Your questions are still in the box - try again in a moment.', true);
+    }, 20000);
+    function done(msg, err) { settled = true; clearTimeout(guard); busy = false; $('create').disabled = false; status(msg, err); }
 
     if (editing.source === 'account') {
       OQZ.update(editing.id, {
@@ -563,7 +573,33 @@ D. playing</pre>
         (function look() {
         var c = (OQZ.mine ? OQZ.mine().filter(function (x) { return x && x.id === id; })[0] : null) || OQZ.get(id);
         if (!c && tries++ < 15) { setTimeout(look, 400); return; }
-        if (!c) { if (!g) status('That quiz is not in your account any more.', true); return; }
+        if (!c) {
+          /* A device draft carrying the same id is not the account's copy: it can
+             hold an older title and an older visibility. Saving it would push
+             those back over the account, which is how a private quiz became
+             public again. If the account is signed in and does not hold this
+             quiz, refuse rather than arm the form from the draft. */
+          OQZ.whoami().then(function (me) {
+            if (me) {
+              editing = { id: id, source: 'pending' };
+              $('title').value = ''; $('subject').value = '';
+              $('box').value = '';
+              var b = $('create'); if (b) b.disabled = true;
+              status('That quiz is not in your account any more. Open <a href="my-quizzes.html">My Quizzes</a> to see what is there.', true);
+            } else if (!g) {
+              status('That quiz is not on this device.', true);
+            } else {
+              /* Signed out: the device copy is the only copy, and editing it is
+                 exactly what the person asked for. */
+              editing = { id: id, source: 'device' };
+              var b2 = $('create'); if (b2) b2.disabled = false;
+              status('Editing the copy on this device. Sign in to edit the copy in your account.', false);
+            }
+          }, function () {
+            if (!g) status('That quiz could not be loaded.', true);
+          });
+          return;
+        }
         var qs = (c.questions || c.qs || []).map(function (x) {
           return { q: x.q || x.text || '', c: x.opts || x.options || [], a: (typeof x.ans === 'number' ? x.ans : (x.answer || 0)), w: x.why || x.explain || '' };
         });

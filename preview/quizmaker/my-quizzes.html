@@ -95,7 +95,7 @@
       return '<div class="row" data-testid="cloud-row-' + i + '">' +
         '<div class="meta"><b>' + esc(g.title || 'Untitled') + '<span class="pill" data-testid="cloud-vis-' + i + '">' + label + '</span></b>' +
         '<span class="small">' + esc(g.subject || 'No subject') + ' · Grade ' + esc(g.grade || '-') + ' · ' + n + ' questions</span></div>' +
-        '<a class="btn b-dark" data-testid="cloud-open-' + i + '" data-id="' + esc(g.id) + '" href="/quizzes/play/?id=' + encodeURIComponent(g.id) + '">Play</a>' +
+        '<a class="btn b-dark" data-testid="cloud-open-' + i + '" data-id="' + esc(g.id) + '" href="play.html?id=' + encodeURIComponent(g.id) + '">Play</a>' +
         '<a class="btn b-blue" data-testid="cloud-edit-' + i + '" data-id="' + esc(g.id) + '" href="create-quiz.html?edit=' + encodeURIComponent(g.id) + '">Edit</a>' +
         '<button class="btn b-green" data-act="cloud-share" data-i="' + i + '" data-id="' + esc(g.id) + '" data-testid="cloud-share-' + i + '">Share</button>' +
         '<button class="btn b-dark" data-act="cloud-copy" data-i="' + i + '" data-id="' + esc(g.id) + '" data-testid="cloud-copy-' + i + '">Duplicate</button>' +
@@ -133,7 +133,7 @@
           '<a class="btn b-dark" data-testid="open-' + i + '" href="' + link(g) + '">Play</a>' +
           '<a class="btn b-blue" data-testid="edit-' + i + '" href="create-quiz.html?edit=' + encodeURIComponent(g.id) + '">Edit</a>' +
           (g.adoptedBy
-            ? (g.adoptedId ? '<a class="btn b-green" data-testid="in-account-' + i + '" href="/quizzes/play/?id=' + encodeURIComponent(g.adoptedId) + '">Open in your account</a>' : '')
+            ? (g.adoptedId ? '<a class="btn b-green" data-testid="in-account-' + i + '" href="play.html?id=' + encodeURIComponent(g.adoptedId) + '">Open in your account</a>' : '')
             : '<button class="btn b-green" data-act="import" data-i="' + i + '" data-id="' + esc(g.id) + '" data-testid="import-' + i + '">Save to my account</button>') +
           '<button class="btn b-red" data-act="delete" data-i="' + i + '" data-id="' + esc(g.id) + '" data-testid="delete-' + i + '">Delete</button>' +
           '</div>';
@@ -247,7 +247,8 @@
       /* Pressing Share must show the link, not just try to copy it: a teacher who
          cannot see the result cannot tell whether anything happened. The link is
          the account link, which is the one that survives an edit. */
-      var url = location.origin + '/quizzes/play/?id=' + encodeURIComponent(cloud.id);
+      /* The preview keeps its links inside the preview. */
+      var url = location.origin + location.pathname.replace(/[^/]*$/, '') + 'play.html?id=' + encodeURIComponent(cloud.id);
       var vis = cloud.visibility || 'private';
       var why = vis === 'public'
         ? 'Anyone with this link can open the quiz.'
