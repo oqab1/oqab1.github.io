@@ -261,6 +261,11 @@
         '<p class="small" data-testid="share-explain" style="margin:.3rem 0">This is the link to give students. It stays the same when you edit the quiz, and you can switch it Private or Public later.</p>' +
         '<p class="small" data-testid="share-visibility" style="margin:.3rem 0">' + esc(why) + '</p>' +
         '<input readonly data-testid="share-url" value="' + esc(url) + '" style="width:100%;font:inherit;padding:.5rem;border:1px solid #c9bfa9;border-radius:.5rem;background:#fbf7ee" onclick="this.select()">' +
+        /* The QR belongs beside the link, so it is still there after an edit:
+           the link does not change when a quiz is edited, and neither does its
+           QR. Before this the QR existed only on the create screen. */
+        '<div style="margin-top:.6rem"><img alt="QR code for this quiz" data-testid="share-qr" width="240" height="240" style="border:1px solid #e2d9c8;border-radius:.5rem;background:#fff" src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=' + encodeURIComponent(url) + '"></div>' +
+        '<p class="small" style="margin:.2rem 0 .5rem">Scan this to open the quiz.</p>' +
         '<div style="margin-top:.5rem"><button class="btn b-green" data-testid="share-copy" data-url="' + esc(url) + '">Copy the link</button>' +
         '<span class="small" data-testid="share-copied" style="margin-left:.6rem"></span></div></div>';
       box.scrollIntoView({ block: 'nearest' });
