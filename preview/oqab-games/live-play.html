@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-<head><script src="/preview/shared/env-scope.js?v=v1.26"></script>
+<head><script src="/preview/shared/env-scope.js?v=v1.27"></script>
 <meta charset="utf-8">
 <link rel="icon" href="../assets/logo/1-icon-512.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.26">
+<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.27">
 <style>
 :root{--navy:#0b2545;--navy2:#123566;--green:#1f6b4f;--red:#a63512;--ink:#12233b;--cream:#fbf7ee}
 *{box-sizing:border-box}
@@ -43,16 +43,16 @@ button:disabled{opacity:.5}
 .dots{display:inline-block;animation:pulse 1.4s infinite}
 @keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
 </style>
-<script src="/preview/shared/count-guard.js?v=v1.26"></script>
+<script src="/preview/shared/count-guard.js?v=v1.27"></script>
 </head>
 <body>
 <div class="nav" id="nav"></div>
 <div id="app"></div>
-<script src="/preview/shared/footer.js?v=v1.26"></script>
-<script src="/preview/shared/nav.js?v=v1.26"></script>
-<script src="/preview/shared/firebase-config.js?v=v1.26"></script>
-<script src="/preview/shared/live-contract.js?v=v1.26"></script>
-<script src="/preview/shared/live-room.js?v=v1.26"></script>
+<script src="/preview/shared/footer.js?v=v1.27"></script>
+<script src="/preview/shared/nav.js?v=v1.27"></script>
+<script src="/preview/shared/firebase-config.js?v=v1.27"></script>
+<script src="/preview/shared/live-contract.js?v=v1.27"></script>
+<script src="/preview/shared/live-room.js?v=v1.27"></script>
 
 <script>
 /* Live quiz - player page.
@@ -407,6 +407,9 @@ button:disabled{opacity:.5}
       /* PATCH changes only the named fields. A rejoin must never rewrite the
          whole player node: the student's answers live under it. */
       patch:function(path,value){return fetch(base+'/'+path+'.json'+auth(),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(value)})},
+      /* several paths in one request, so a rule that depends on one of them
+         being there sees them land together */
+      multi:function(pairs){return fetch(base+'.json'+auth(),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(pairs)})},
       remove:function(){return fetch(base+'.json'+auth(),{method:'DELETE'})}};
   }
   function makeRelay(c,onRoom){ return liveDb() ? rtdbRelay(c,onRoom) : localRelay(c,onRoom); }
@@ -634,11 +637,23 @@ button:disabled{opacity:.5}
     var joinedAt=(existing&&existing.joinedAt)||myJoined||Date.now();
     myJoined=joinedAt;
     try{localStorage.setItem(LS_JOIN,String(joinedAt))}catch(e){}
-    /* Exactly the three fields the rules allow; a stray field refuses the whole write. */
-    var rec=LR.playerRecord(name,joinedAt);
+    /* The playing name and nothing else goes under public - a classmate may read
+       that node. Join time and last-seen go to presence/<uid>, which only the
+       host reads. A stray field refuses the whole write. */
+    var rec=LR.playerRecord(name);
+    var presRec=LR.presenceRecord(joinedAt,Date.now());
+    /* Participation FIRST, on its own: public/players/<pid> is what proves the
+       join, and the presence rule depends on it existing. Presence is written
+       after the join resolves, and a refused presence write must never cost a
+       student the room - the host simply cannot tell liveness until the rule
+       for presence/ is in place. */
     var pr=relay.patch?relay.patch(LR.path.player(pid),rec):relay.put(LR.path.player(pid),rec);
     if(pr&&pr.then){
       pr.then(function(res){
+        /* now that the join has landed, write presence beside the room */
+        if(res&&res.ok!==false&&relay.put){
+          try{ var pp=relay.put(LR.path.presence(pid),presRec); if(pp&&pp.then)pp.catch(function(){}); }catch(e){}
+        }
         if(res&&res.ok===false){
           if(isRefusal(res)){screenRefused();return}
           /* A join is refused by a room that has finished, or by a room that is
