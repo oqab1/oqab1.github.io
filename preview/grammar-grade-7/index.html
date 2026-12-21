@@ -3,16 +3,17 @@
 <head><script src="/preview/shared/env-scope.js"></script><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unit | Oqab Grammar – Grade 7</title>
-<meta name="description" content="One unit of Oqab Grammar – Grade 7: its lessons, each with an explanation and 30 questions.">
+<title>Oqab Grammar – Grade 7 | Grammar, Language and Composition · Mr. Ahmed Oqab</title>
+<meta name="description" content="Oqab Grammar – Grade 7: the grammar book lesson by lesson, with a short explanation of each rule, 20 practice questions and a team game for class. Free, no login.">
 <meta name="author" content="Mr. Ahmed Oqab">
-<link rel="canonical" href="/preview/grammar-grade-7/unit/">
+<link rel="canonical" href="/preview/grammar-grade-7/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/preview/map-training/assets/map.css?v=v1.27">
 <link rel="stylesheet" href="/preview/grammar-grade-7/assets/g.css?v=v1.27">
 <link rel="stylesheet" href="/preview/shared/nav.css?v=v1.27">
+<link rel="stylesheet" href="/preview/shared/palette.css?v=v1.27">
 <!-- oq:icons - one shared brand icon set for every section -->
 <link rel="icon" href="/preview/assets/logo/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/preview/assets/logo/favicon-16.png?v=2">
@@ -24,23 +25,45 @@
 </head>
 <body class="map-page">
 <header class="mt-top">
-  <a class="mt-home" href="/preview/grammar-grade-7/">&larr; Grammar</a>
+  <a class="mt-home" href="/preview/">&larr; Home</a>
   <div class="mt-name">Grammar – Grade 7</div>
   <div class="mt-scale"><button id="fminus" type="button" aria-label="Smaller text">A&minus;</button><button id="fplus" type="button" aria-label="Larger text">A+</button></div>
 </header>
 <nav class="mt-sub" aria-label="Grammar sections">
-  <a href="/preview/grammar-grade-7/">Start</a>
-  <a href="/preview/grammar-grade-7/#units" aria-current="page">Units</a>
+  <a href="/preview/grammar-grade-7/" aria-current="page">Start</a>
+  <a href="#units">Units</a>
   <a class="what" href="/preview/map-training/">MAP Training</a>
 </nav>
 
 <main class="mt-wrap">
-  <section class="card" id="unitHead"></section>
-  <div id="unitLessons"></div>
+  <section class="mt-hero">
+    <h1>Oqab Grammar – Grade 7</h1>
+    <p class="sub">Your Grade 7 grammar book, lesson by lesson: a short explanation of the rule, then practice questions — on your own, or as a team game in class.</p>
+    <p class="hero-actions"><a class="plain" href="#units">See the 15 units</a></p>
+  </section>
+  
+  <p class="disc-short">57 lessons built across Units 1–8 so far, about 101 planned across all fifteen. Free, no login.</p>
+
+  <section class="card">
+    <h2>How a lesson works</h2>
+    <div class="steps3">
+      <div class="step3"><div class="sn3">Step 1</div><div class="st3">Understand the rule</div><p>A 5-minute explanation: the goal, the rule in simple steps, worked examples and the trap to avoid.</p></div>
+      <div class="step3"><div class="sn3">Step 2</div><div class="st3">Practice on your own</div><p>30 questions on the lesson. Every answer gets a why, and a wrong answer tells you what to do next time.</p></div>
+      <div class="step3"><div class="sn3">Step 3</div><div class="st3">Play as a team</div><p>The same questions as a class game: two teams, points on the board, and a turn for every student.</p></div>
+    </div>
+  </section>
+
+  <section class="card" id="units">
+    <h2>The 15 units</h2>
+    <p>Units 1–8 are open. Each lesson has its own explanation and its own questions.</p>
+    <div class="gunits" id="gunits"></div>
+  </section>
 </main>
 
 <div class="oq-disc-wrap" style="max-width:760px;margin:0 auto;padding:0 16px 8px"><p class="disc">Original practice. Not affiliated with, sponsored, or endorsed by NWEA/HMH or IXL. All lessons and questions are original.</p></div>
 
+<div data-oqfooter></div>
+<script src="/preview/shared/footer.js?v=v1.27"></script>
 <script src="/preview/map-training/assets/map-engine.js?v=v1.27"></script>
 <script src="/preview/map-training/assets/map-ui.js?v=v1.27"></script>
 <script src="/preview/grammar-grade-7/assets/g-engine.js?v=v1.27"></script>
@@ -48,52 +71,25 @@
 (function(){
   MAP.ui.init();
   var p=G.store();
-  var id=new URLSearchParams(location.search).get('unit');
   G.load().then(function(){
-    var u=G.unit(id)||(G.data.units||[])[0];
-    if(!u){ /* an empty unit list means the list itself failed to load (a dropped or throttled request), not that this unit is missing */document.getElementById('unitHead').innerHTML=((G.data&&(G.data.units||[]).length)?'<h2>Unit not found</h2><p><a href="/preview/grammar-grade-7/">Back to the units</a></p>':'<h2>This page could not load</h2><p>The unit list did not arrive. Check your connection, then reload.</p>'); return; }
-    document.title='Unit '+u.n+' · '+u.name+' | Oqab Grammar – Grade 7';
-    var nm=document.querySelector('.mt-top .mt-name'); if(nm) nm.textContent='Unit '+u.n;
-    var list=u.lessons||[];
-    var openCount=list.filter(function(l){return l.ready;}).length;
-    document.getElementById('unitHead').innerHTML='<h2>Unit '+u.n+' · '+MAP.esc(u.name)+'</h2>'+
-      '<p class="muted small">Grade 7 grammar · '+(u.open?(list.length?(openCount?openCount+' of '+list.length+' lessons open':list.length+' lessons, content on the way'):'Lessons are on the way'):'Coming soon')+'</p>';
-    if(!u.open){
-      document.getElementById('unitLessons').innerHTML='<section class="card"><div class="gempty"><b>Coming soon.</b> Unit '+u.n+' opens after Units 1–5. <a href="/preview/grammar-grade-7/#units">Back to the units</a></div></section>';
-      return;
-    }
-    if(!list.length){
-      document.getElementById('unitLessons').innerHTML='<section class="card"><div class="gempty"><b>This unit is being built.</b> Its lessons arrive lesson by lesson, each with its explanation and 30 questions. <a href="/preview/grammar-grade-7/#units">Back to the units</a></div></section>';
-      return;
-    }
-    document.getElementById('unitLessons').innerHTML='<section class="card"><h2>Lessons</h2><div class="glessons">'+
-      list.map(function(l){
-        var st=G.state(p,l.id);
-        if(!l.ready){
-          return '<div class="glesson soon"><span class="ln">'+(l.n||'&check;')+'</span><div class="lt">'+
-            '<div class="lname">'+MAP.esc(l.name)+'</div>'+
-            '<div class="lmeta">'+(l.review?'Unit review · on the way':'On the way')+'</div></div></div>';
-        }
-        var lab=G.meter.label(st.meter,st.attempts).en;
-        if(l.review){
-          return '<a class="glesson review" href="/preview/grammar-grade-7/lesson/?lesson='+l.id+'">'+
-            '<span class="ln">&#9733;</span><div class="lt"><div class="lname">'+MAP.esc(l.name)+'</div>'+
-            '<div class="lmeta">'+lab+(st.attempts?' · '+G.nAnswers(st.attempts):'')+'</div>'+
-            '<div class="gmeter"><i style="width:'+st.meter+'%"></i></div></div></a>';
-        }
-        return '<a class="glesson" href="/preview/grammar-grade-7/lesson/?lesson='+l.id+'">'+
-          '<span class="ln">'+l.n+'</span><div class="lt"><div class="lname">'+MAP.esc(l.name)+'</div>'+
-          '<div class="lmeta">'+lab+(st.attempts?' · '+G.nAnswers(st.attempts):'')+'</div>'+
-          '<div class="gmeter"><i style="width:'+st.meter+'%"></i></div></div></a>';
-      }).join('')+'</div></section>';
+    document.getElementById('gunits').innerHTML=(G.data.units||[]).map(function(u){
+      var list=u.lessons||[], open=list.filter(function(l){return l.ready;}).length;
+      if(!u.open){
+        return '<div class="gunit soon"><span class="gn">'+u.n+'</span><div class="gt"><div class="gname">'+MAP.esc(u.name)+'</div>'+
+          '<div class="gmeta">Unit '+u.n+'</div></div><span class="gsoon">Coming soon</span></div>';
+      }
+      var pct=G.unitProgress(p,u);
+      var meta=open? (open+' of '+list.length+' lessons open · '+pct+'%') : 'Lessons are on the way';
+      return '<a class="gunit" href="/preview/grammar-grade-7/unit/?unit='+u.id+'"><span class="gn">'+u.n+'</span><div class="gt">'+
+        '<div class="gname">'+MAP.esc(u.name)+'</div><div class="gmeta">Unit '+u.n+' · '+meta+'</div></div></a>';
+    }).join('');
   });
 })();
 </script>
-<div data-oqfooter></div>
-<script src="/preview/shared/footer.js?v=v1.27"></script>
+
 <script src="/preview/shared/firebase-config.js?v=v1.27"></script>
-<script src="/preview/shared/teacher.js?v=v1.27"></script>
 <script src="/preview/shared/account.js?v=v1.27"></script>
+<script src="/preview/shared/teacher.js?v=v1.27"></script>
 <script src="/preview/shared/nav.js?v=v1.27"></script>
 </body>
 </html>
