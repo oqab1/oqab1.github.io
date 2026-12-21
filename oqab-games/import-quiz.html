@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-<head><script src="/shared/env-scope.js"></script>
+<head><script src="/preview/shared/env-scope.js"></script>
 <meta charset="utf-8">
 <link rel="icon" href="../assets/logo/1-icon-512.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Import a quiz | Oqab English</title>
-<meta name="robots" content="index">
+<meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/shared/nav.css?v=v1.28">
+<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.29">
 <style>
 :root{--navy:#0b2545;--ink:#12233b;--cream:#fbf7ee;--red:#a63512;--green:#1f6b4f}
 *{box-sizing:border-box}
@@ -33,16 +33,16 @@ ul.ok li{margin:.2rem 0}
 pre.shape{background:#fff;border:1px solid #e0d7c4;border-radius:.5rem;padding:.6rem;font-size:.78rem;overflow:auto;margin:.4rem 0}
 code{background:#f1ead9;border-radius:.25rem;padding:0 .2rem}
 </style>
-<script src="/shared/count-guard.js?v=v1.28"></script>
+<script src="/preview/shared/count-guard.js?v=v1.29"></script>
 </head>
 <body>
 <div class="nav" id="nav"></div>
 <div id="app"></div>
-<script src="/shared/live-contract.js?v=v1.28"></script>
-<script src="/shared/quiz-validate.js?v=v1.28"></script>
-<script src="/shared/uqe.js?v=v1.28"></script>
-<script src="/shared/footer.js?v=v1.28"></script>
-<script src="/shared/nav.js?v=v1.28"></script>
+<script src="/preview/shared/live-contract.js?v=v1.29"></script>
+<script src="/preview/shared/quiz-validate.js?v=v1.29"></script>
+<script src="/preview/shared/uqe.js?v=v1.29"></script>
+<script src="/preview/shared/footer.js?v=v1.29"></script>
+<script src="/preview/shared/nav.js?v=v1.29"></script>
 <script>
 /* Import a quiz - isolated build.
    A quiz file arrives from another device. It is checked with the same rules
@@ -95,7 +95,7 @@ code{background:#f1ead9;border-radius:.25rem;padding:0 .2rem}
   function wire(quiz) {
     var play = document.querySelector('[data-testid="import-play"]');
     if (play) play.addEventListener('click', function () {
-      location.href = '/oqab-games/?uqe=1&quiz=' + encodeURIComponent(quiz.id);
+      location.href = '/preview/oqab-games/?uqe=1&quiz=' + encodeURIComponent(quiz.id);
     });
     var host = document.querySelector('[data-testid="import-host"]');
     if (host) host.addEventListener('click', function () {
@@ -156,6 +156,6 @@ code{background:#f1ead9;border-radius:.25rem;padding:0 .2rem}
 })();
 </script>
 <div data-oqfooter></div>
-<script src="/shared/footer.js?v=v1.28"></script>
+<script src="/preview/shared/footer.js?v=v1.29"></script>
 </body>
 </html>

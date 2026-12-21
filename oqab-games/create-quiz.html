@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><script src="/shared/env-scope.js"></script><meta name="robots" content="index,follow">
+<head><script src="/preview/shared/env-scope.js"></script><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Create your quiz | Oqab Practice</title>
@@ -38,7 +38,7 @@
   #qr{display:none;margin:.8rem 0 0;text-align:center}
   #qr img{width:180px;height:180px;image-rendering:pixelated}
 </style>
-<script src="/shared/count-guard.js?v=v1.28"></script>
+<script src="/preview/shared/count-guard.js?v=v1.29"></script>
 </head>
 <body>
 <div class="wrap">
@@ -51,8 +51,8 @@
     <p style="margin:.4rem 0 .5rem">You must sign in or create a free account to save your quiz on the website, access it from any device, share it, and host a Live Quiz.</p>
     <p style="margin:.2rem 0 .6rem"><b>If you are not signed in, your quiz will only be saved on this device.</b></p>
     <div class="bar" style="margin:0">
-      <a class="btn btn-green" href="/account/" target="_blank" rel="noopener" data-testid="notice-signin" style="text-decoration:none">Sign In</a>
-      <a class="btn btn-dark" href="/account/#signup" target="_blank" rel="noopener" data-testid="notice-signup" style="text-decoration:none">Create Free Account</a>
+      <a class="btn btn-green" href="/preview/account/" target="_blank" rel="noopener" data-testid="notice-signin" style="text-decoration:none">Sign In</a>
+      <a class="btn btn-dark" href="/preview/account/#signup" target="_blank" rel="noopener" data-testid="notice-signup" style="text-decoration:none">Create Free Account</a>
     </div>
     <p class="hint" style="margin:.5rem 0 0">Having trouble signing up? <a href="https://wa.me/966599840950?text=Hello%20Mr.%20Ahmed%2C%20I%20am%20having%20trouble%20signing%20up%20for%20Oqab%20English" target="_blank" rel="noopener">Contact Mr. Ahmed on WhatsApp</a>.</p>
   </div>
@@ -119,8 +119,8 @@ D. playing</pre>
       <div class="card" id="signin-notice-2" data-testid="signin-notice-2" style="border-color:#d9a441;background:#fff8e8;margin:.7rem 0 0;padding:.8rem">
       <b>Save Your Quiz and Access It Anywhere</b>
       <p class="hint" style="margin:.3rem 0 .5rem">You must sign in or create a free account to save your quiz on the website, access it from any device, share it, and host a Live Quiz. If you are not signed in, your quiz will only be saved on this device.</p>
-      <a class="btn btn-green" href="/account/" target="_blank" rel="noopener" data-testid="notice2-signin" style="text-decoration:none">Sign In</a>
-      <a class="btn btn-dark" href="/account/#signup" target="_blank" rel="noopener" data-testid="notice2-signup" style="text-decoration:none">Create Free Account</a>
+      <a class="btn btn-green" href="/preview/account/" target="_blank" rel="noopener" data-testid="notice2-signin" style="text-decoration:none">Sign In</a>
+      <a class="btn btn-dark" href="/preview/account/#signup" target="_blank" rel="noopener" data-testid="notice2-signup" style="text-decoration:none">Create Free Account</a>
     </div>
     <button class="btn btn-green" type="button" id="create">Create Quiz</button>
       <span class="hint" id="state"></span>
@@ -133,10 +133,10 @@ D. playing</pre>
   <p class="hint">Need help? <a href="how-to-make-a-quiz.html" style="color:var(--navy)">How to make a quiz</a> explains the format, with an example you can copy.</p>
 </div>
 
-<script src="/shared/firebase-config.js?v=v1.28"></script>
-<script src="/shared/quiz-validate.js?v=v1.28"></script>
-<script src="/shared/quizzes.js?v=v1.28"></script>
-<script src="/shared/account.js?v=v1.28"></script>
+<script src="/preview/shared/firebase-config.js?v=v1.29"></script>
+<script src="/preview/shared/quiz-validate.js?v=v1.29"></script>
+<script src="/preview/shared/quizzes.js?v=v1.29"></script>
+<script src="/preview/shared/account.js?v=v1.29"></script>
 <script>
 (function () {
   'use strict';
@@ -342,7 +342,7 @@ D. playing</pre>
         : acct.account === 'failed'
           ? '<p class="err" data-testid="account-state" style="margin:.5rem 0 0"><b>Not saved to your account:</b> ' + esc(acct.why) + '. It is still on this device - press Save to my account to try again.</p>'
           : acct.account === 'signedout'
-            ? '<p class="hint" data-testid="account-state" style="margin:.5rem 0 0">It is on this device only. <a href="/account/">Sign in or create a free account</a> to open it anywhere and to host it live.</p>'
+            ? '<p class="hint" data-testid="account-state" style="margin:.5rem 0 0">It is on this device only. <a href="/preview/account/">Sign in or create a free account</a> to open it anywhere and to host it live.</p>'
             : '<p class="hint" data-testid="where" style="margin:.5rem 0 0">It opens from this link and stays on this device. Save it to your account to open it on another device.</p>') +
       '<div class="bar" style="margin-top:.5rem">' +
       '<button class="btn btn-green" type="button" id="tosave" data-testid="save-to-account">Save to my account</button>' +
@@ -369,7 +369,7 @@ D. playing</pre>
       if (!OQZ.user()) {
         /* Signed out: say so and offer the way in. No success state, ever. */
         st.setAttribute('data-testid','publish-refusal');
-        st.innerHTML = '<b>Not saved.</b> Sign in to save this quiz to your account. <a href="/account/">Sign in</a>';
+        st.innerHTML = '<b>Not saved.</b> Sign in to save this quiz to your account. <a href="/preview/account/">Sign in</a>';
         return;
       }
       saveBtn.disabled = true;
@@ -391,7 +391,7 @@ D. playing</pre>
         questions: game.qs.map(function (q) { return { q: q.q, opts: q.c, ans: q.a, why: q.w || '' }; }) }, vis)
         .then(function (id) {
           settled = true; clearTimeout(guard);
-          st.innerHTML = 'Saved to your account. <a href="/quizzes/play/?id=' + encodeURIComponent(id) + '">Open it from your account</a>';
+          st.innerHTML = 'Saved to your account. <a href="/preview/quizzes/play/?id=' + encodeURIComponent(id) + '">Open it from your account</a>';
           $('where').textContent = 'This quiz is in your account now, and the link above still works.';
         }, function (e) {
           settled = true; clearTimeout(guard);

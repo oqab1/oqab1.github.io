@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-<head><script src="/shared/env-scope.js?v=v1.28"></script>
+<head><script src="/preview/shared/env-scope.js?v=v1.29"></script>
 <meta charset="utf-8">
 <link rel="icon" href="../assets/logo/1-icon-512.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Host a live quiz | Oqab English</title>
-<meta name="robots" content="index">
+<meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/shared/nav.css?v=v1.28">
+<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.29">
 <style>
 :root{--navy:#0b2545;--navy2:#123566;--green:#1f6b4f;--red:#a63512;--ink:#12233b;--cream:#fbf7ee}
 *{box-sizing:border-box}
@@ -53,20 +53,20 @@ td.num,th.num{text-align:right}
 .big{font-family:'Bree Serif',Georgia,serif;font-size:1.5rem}
 .err{color:var(--red);font-weight:700;min-height:1.2rem}
 </style>
-<script src="/shared/count-guard.js?v=v1.28"></script>
+<script src="/preview/shared/count-guard.js?v=v1.29"></script>
 </head>
 <body>
 <div class="nav" id="nav"></div>
 <div id="app"></div>
-<script src="qr.min.js?v=v1.28"></script>
-<script src="/shared/footer.js?v=v1.28"></script>
-<script src="/shared/nav.js?v=v1.28"></script>
-<script src="/shared/firebase-config.js?v=v1.28"></script>
-<script src="/shared/account.js?v=v1.28"></script>
-<script src="/shared/quizzes.js?v=v1.28"></script>
-<script src="/shared/quiz-validate.js?v=v1.28"></script>
-<script src="/shared/live-room.js?v=v1.28"></script>
-<script src="/shared/teacher.js?v=v1.28"></script>
+<script src="qr.min.js?v=v1.29"></script>
+<script src="/preview/shared/footer.js?v=v1.29"></script>
+<script src="/preview/shared/nav.js?v=v1.29"></script>
+<script src="/preview/shared/firebase-config.js?v=v1.29"></script>
+<script src="/preview/shared/account.js?v=v1.29"></script>
+<script src="/preview/shared/quizzes.js?v=v1.29"></script>
+<script src="/preview/shared/quiz-validate.js?v=v1.29"></script>
+<script src="/preview/shared/live-room.js?v=v1.29"></script>
+<script src="/preview/shared/teacher.js?v=v1.29"></script>
 
 <script>
 /* Live quiz - host page.
@@ -156,7 +156,20 @@ td.num,th.num{text-align:right}
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function setPath(o,p,v){var k=p.split('/').filter(Boolean),t=o;for(var i=0;i<k.length-1;i++){t[k[i]]=t[k[i]]||{};t=t[k[i]]}t[k[k.length-1]]=v}
   function getPath(o,p){var k=p.split('/').filter(Boolean),t=o;for(var i=0;i<k.length;i++){if(!t)return null;t=t[k[i]]}return t}
-  function code6(){var s='';for(var i=0;i<6;i++)s+=ALPHA[Math.floor(Math.random()*ALPHA.length)];return s}
+  /* Six digits: a teacher reads them out loud and a student types them on a
+     phone. Leading zeros are kept - the code is text everywhere, never a number. */
+  function code6(){var s='';for(var i=0;i<6;i++)s+=String(Math.floor(Math.random()*10));return s}
+  /* No two live rooms share a code: ask the database before using one, and take
+     another if it answers with a room. A refused read means nobody holds it. */
+  function freeCode(tries,done){
+    var c=code6();
+    if(tries<=0)return done(c);
+    var base=String(liveDb()).replace(/\/+$/,'')+'/liveQuiz/'+c+'.json'+(()=>{var t=oqAuth.token();return t?('?auth='+encodeURIComponent(t)):''})();
+    fetch(base,{cache:'no-store'}).then(function(r){return r.json().catch(function(){return null})}).then(function(j){
+      if(j&&typeof j==='object'&&Object.keys(j).length)return freeCode(tries-1,done);
+      done(c);
+    }).catch(function(){done(c)});
+  }
 
   /* ---- relay (same contract as the player page) ---- */
   function localRelay(c,onRoom){
@@ -177,7 +190,7 @@ td.num,th.num{text-align:right}
     /* A "patch" event carries only the fields a PATCH touched, so those fields
        are merged rather than replacing the node. */
     function apply(d,merge){
-      if(d.path==='/'||d.path===''||d.path==null){s=d.data||{}}
+      if(d.path==='/preview/'||d.path===''||d.path==null){s=d.data||{}}
       else if(merge&&d.data&&typeof d.data==='object'&&!Array.isArray(d.data)){
         var cur=getPath(s,d.path);
         if(!cur||typeof cur!=='object'||Array.isArray(cur)){setPath(s,d.path,d.data)}
@@ -256,7 +269,7 @@ td.num,th.num{text-align:right}
   function loadCatalog(){
     if(catalogAsked)return Promise.resolve(catalog);
     catalogAsked=true;
-    return fetch('/assets/quizzes.json').then(function(r){return r.ok?r.json():null}).then(function(j){
+    return fetch('/preview/assets/quizzes.json').then(function(r){return r.ok?r.json():null}).then(function(j){
       if(j&&Array.isArray(j.quizzes)){
         catalog=j.quizzes.map(function(q){return {id:q.id,title:q.title,n:q.count,qs:q.qs}});
       }
@@ -341,13 +354,23 @@ td.num,th.num{text-align:right}
          site signs in through, so the room is written with the real account. */
       var mod=(window.OQZ&&OQZ.api)?OQZ.api():Promise.resolve(null);
       return mod.then(function(m){
-        var u=(m&&m.auth&&m.auth.currentUser)?m.auth.currentUser:null;
-        if(!u)return false;
-        return u.getIdToken().then(function(t){
-          oqAuth.uid=function(){return u.uid};
-          oqAuth.token=function(){return t};
-          return true;
-        }).catch(function(){return false});
+        /* WAIT for the account layer to restore its session before deciding
+           there is none. Reading currentUser the moment the page loads answers
+           "no user", which is how the silent anonymous identity leaked into a
+           room that was then owned by two different accounts. One identity, and
+           it is the site session whenever there is one. */
+        var ready=(window.OQAccount&&typeof OQAccount.ready==='function')
+          ? OQAccount.ready().catch(function(){return null})
+          : Promise.resolve(null);
+        return ready.then(function(){
+          var u=(m&&m.auth&&m.auth.currentUser)?m.auth.currentUser:null;
+          if(!u)return false;
+          return u.getIdToken().then(function(t){
+            oqAuth.uid=function(){return u.uid};
+            oqAuth.token=function(){return t};
+            return true;
+          }).catch(function(){return false});
+        });
       });
     });
   }
@@ -387,7 +410,7 @@ td.num,th.num{text-align:right}
       state.pendingQuiz=quiz||state.pendingQuiz;
       quiz=state.pendingQuiz;
       if(!quiz)return;
-      var code=code6();
+      freeCode(8,function(code){
       state.code=code;
       try{localStorage.setItem('oqlive.host',code)}catch(e){}
       state.runId='r'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6);
@@ -408,6 +431,7 @@ td.num,th.num{text-align:right}
         return false;
       });
       screenLobby();
+      });
   }
   /* Every room write goes through here: the page only moves on when the
      server has actually taken the write. */
@@ -450,6 +474,17 @@ td.num,th.num{text-align:right}
     app.innerHTML='<div class="panel"><h1>Room '+esc(code)+'</h1><p class="small">Reading the room ...</p></div>';
     useSiteSession().then(function(){
       state.relay=makeRelay(code,onRoom);
+      /* One explicit read as well as the stream: a resumed room must draw from
+         an answer we already hold, not wait on a stream that may be a moment
+         behind. The interval below stays as the fallback. */
+      try{
+        var t0=oqAuth.token();
+        var u0=String(liveDb()).replace(/\/+$/,'')+'/liveQuiz/'+code+'.json'+(t0?('?auth='+encodeURIComponent(t0)):'');
+        fetch(u0,{cache:'no-store'}).then(function(r){return r.ok?r.json().catch(function(){return null}):null}).then(function(j){
+          /* the room is nested: public.meta, not a flat 'public/meta' key */
+          if(j&&typeof j==='object'&&j['public']&&j['public'].meta){state.room=j;onRoom(j);}
+        }).catch(function(){});
+      }catch(e){}
       var tries=0;
       var wait=setInterval(function(){
         tries++;
@@ -521,7 +556,10 @@ td.num,th.num{text-align:right}
     state.settingsNote='frozen handoff: '+state.limit+' seconds, '+state.points+' points, speed bonus '+(state.bonus?'on':'off')+', rules version '+state.rulesVersion;
     openRoom(quiz);
   }
-  function playerUrl(){return location.origin+location.pathname.replace(/live-host\.html$/,'live-play.html')+'?code='+state.code}
+  /* The fixed student entry point: /join, with the code filled in. One address
+     to say out loud, and it hands straight into the player page. */
+  function joinUrl(){return location.origin+location.pathname.replace(/oqab-games\/live-host\.html$/,'join/')+'?code='+state.code}
+  function playerUrl(){return joinUrl()}
   /* Two students can type the same name. The first to join keeps it, the
      next one becomes "Sara 2" and so on, in join order, so the board never
      shows two identical names. */
@@ -563,7 +601,9 @@ td.num,th.num{text-align:right}
     var names=Object.keys(players).map(function(k){return {pid:k,name:dn[k]}});
     app.innerHTML='<div class="panel"><h1>'+esc(state.quiz.title)+'</h1>'+
       '<p class="small">Students open <b>'+esc(playerUrl())+'</b> and type the code, or scan this.</p>'+
-      '<div class="joinrow"><div><div class="code">'+esc(state.code)+'</div><p class="small" style="text-align:center">room code</p></div>'+
+      '<div class="joinrow"><div><div class="code">'+esc(state.code)+'</div><p class="small" style="text-align:center">room code</p>'+
+      '<div class="copyrow"><button class="ghost" id="copycode" type="button">Copy code</button>'+
+      '<button class="ghost" id="copylink" type="button">Copy link</button></div></div>'+
       '<div class="qr" id="qr"></div></div>'+
       '<h2>Who is in ('+names.length+')</h2><div class="players" id="pl">'+
       (names.length?names.map(function(p){
@@ -580,14 +620,38 @@ td.num,th.num{text-align:right}
         return '<span class="chip"><i title="'+(live?'connected':'not connected')+'" style="display:inline-block;width:.55rem;height:.55rem;border-radius:50%;margin-right:.4rem;background:'+(live?'#2fb36a':'#9aa4ae')+'"></i>'+esc(p.name)+'</span>';
       }).join(''):'<span class="small">Nobody yet.</span>')+
       '</div>'+
-      '<div style="margin-top:1rem"><button class="go" id="start" '+(names.length?'':'disabled')+'>Start the game</button>'+
+      '<div style="margin-top:1rem"><button class="go" id="start" '+(names.length?'':'disabled')+'>Start the game</button> '+
+      '<button class="warn" id="lobbyclose" type="button">Close the room</button>'+
       '<button class="ghost" id="cancel">Close room</button></div></div>';
     drawQR(playerUrl());
     /* No kick control is rendered, so nothing is wired for one. */
     document.getElementById('start').onclick=function(){startGame();};
+    var lc=document.getElementById('lobbyclose');
+    if(lc)lc.onclick=function(){closeRoom();};
     document.getElementById('cancel').onclick=function(){closeRoom();};
   }
+  /* Copy the two things a teacher actually needs to hand out. If the browser
+     refuses the clipboard, the value is selected so a long press still copies. */
+  function wireCopy(){
+    function copy(value,label){
+      try{
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          try{
+            var pr=navigator.clipboard.writeText(value);
+            if(pr&&pr.catch)pr.catch(function(){});
+          }catch(e){}
+          return label+' copied';
+        }
+      }catch(e){}
+      try{var t=document.createElement('textarea');t.value=value;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);return label+' copied';}catch(e){}
+      return 'Copy this: '+value;
+    }
+    var a=document.getElementById('copycode'), b=document.getElementById('copylink');
+    if(a)a.onclick=function(){var m=copy(String(state.code||''),'Code');a.textContent=m;setTimeout(function(){a.textContent='Copy code'},1800);};
+    if(b)b.onclick=function(){var m=copy(joinUrl(),'Link');b.textContent=m;setTimeout(function(){b.textContent='Copy link'},1800);};
+  }
   function drawQR(text){
+    wireCopy();
     var box=document.getElementById('qr'); if(!box)return;
     try{
       var qr=qrcode(0,'M'); qr.addData(text); qr.make();
@@ -941,12 +1005,18 @@ td.num,th.num{text-align:right}
   (function sweepOldRoom(){
     var c=null;try{c=localStorage.getItem('oqlive.host')}catch(e){}
     if(!c)return;
-    oqAuth.ready.then(function(){
+    /* The pointer is only cleared on a definite answer that the room is gone.
+       A 401 here means the site session was not attached yet - clearing on that
+       is how a refresh lost the code a class was already typing. */
+    useSiteSession().then(function(){
       var t=oqAuth.token();
-      var b=String(liveDb()).replace(/\/+$/,'')+'/liveQuiz/'+c+'.json'+(t?'?auth='+encodeURIComponent(t):'');
-      return fetch(b).then(function(r){
-        if(r.ok)return;
-        /* a delete is refused on this node, so only the local pointer is cleared */
+      var b=String(liveDb()).replace(/\/+$/,'')+'/liveQuiz/'+c+'.json'+(t?('?auth='+encodeURIComponent(t)):'');
+      return fetch(b,{cache:'no-store'}).then(function(r){
+        if(r.status===401||r.status===403)return;      /* not our answer to act on */
+        if(r.ok)return r.json().catch(function(){return null}).then(function(j){
+          if(j&&typeof j==='object'&&Object.keys(j).length)return;   /* room is there */
+          try{localStorage.removeItem('oqlive.host')}catch(e){}
+        });
         try{localStorage.removeItem('oqlive.host')}catch(e){}
       });
     }).catch(function(){});
@@ -957,6 +1027,18 @@ td.num,th.num{text-align:right}
       if(qp.get('uqe')==='1'){
         var id=qp.get('import');
         if(!id){handoffRefuse('no quiz id was given');return}
+        /* A refresh of this very URL must not open a second room: the code a
+           class is already typing has to survive it. If the room we hold still
+           exists, resume it; otherwise fall through and open a fresh one. */
+        var held=null;try{held=localStorage.getItem('oqlive.host')}catch(e){}
+        if(held){
+          /* Resume what this laptop already holds. No pre-check: reading the
+             room before the site session is attached answers 401 and would open
+             a second room, which is exactly what a refresh must never do.
+             resumeRoom() says plainly if the room is gone and offers a way back. */
+          resumeRoom(held);
+          return;
+        }
         loadHandoff(id);return;
       }
     }catch(e){}
