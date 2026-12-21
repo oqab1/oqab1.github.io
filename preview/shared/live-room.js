@@ -12,7 +12,14 @@
  *                                Written WHOLE every time, revision +1 each write.
  *   public/board                 host write, everyone reads. {rows:[{pid,name,score,correct,rank}]}
  *   public/reveal/<questionId>   host write, everyone reads. {correct, explain, at}
- *   public/players/<uid>         that player writes it. {name, joinedAt, seen} - nothing else.
+ *   public/players/<uid>         that player writes it. {name} - the playing
+ *                                name and nothing else. This is the node that
+ *                                proves participation, so a player may read it.
+ *   presence/<uid>               that player writes it, the HOST reads it.
+ *                                {joinedAt, seen} - never under public, because
+ *                                a player who may read `public` must not learn
+ *                                when a classmate joined or when they were last
+ *                                seen.
  *   answers/<questionId>/<uid>   that player writes it, once per question.
  *                                {optionId, at, answeredAt} - answeredAt is a NUMBER.
  *   key                          host only. {questionId, correct, explain}
@@ -37,7 +44,8 @@
     board: 'public/board',
     reveal: function (qid) { return 'public/reveal/' + qid; },
     player: function (uid) { return 'public/players/' + uid; },
-    playerSeen: function (uid) { return 'public/players/' + uid + '/seen'; },
+    playerSeen: function (uid) { return 'presence/' + uid + '/seen'; },
+    presence: function (uid) { return 'presence/' + uid; },
     answer: function (qid, uid) { return 'answers/' + qid + '/' + uid; },
     key: 'key',
     /* One key node per question, so a board can be rebuilt after a resume and a
@@ -46,10 +54,16 @@
     root: ''
   };
 
-  /* A player's own record: exactly these three fields. A stray field refuses
-     the whole write, so nothing is ever added here casually. */
-  function playerRecord(name, joinedAt, seen) {
-    return { name: String(name || '').slice(0, 20), joinedAt: Number(joinedAt) || Date.now(), seen: Number(seen) || Date.now() };
+  /* The playing name, and nothing else. A stray field refuses the whole write,
+     so nothing is ever added here casually. */
+  function playerRecord(name) {
+    return { name: String(name || '').slice(0, 20) };
+  }
+
+  /* Join time and last-seen, written beside the room under presence/, where only
+     the host reads. */
+  function presenceRecord(joinedAt, seen) {
+    return { joinedAt: Number(joinedAt) || Date.now(), seen: Number(seen) || Date.now() };
   }
 
   /* One answer. optionId is capped at 8 characters and answeredAt is a plain
@@ -114,6 +128,7 @@
     SCHEMA: SCHEMA,
     path: path,
     playerRecord: playerRecord,
+    presenceRecord: presenceRecord,
     answer: answer,
     meta: meta,
     stamp: stamp,
