@@ -247,7 +247,7 @@
      in the component, or a missing script, cannot double-mount or throw. */
   document.addEventListener('DOMContentLoaded', function () {
     var slot = document.querySelector('[data-oqab-mascot-slot]');
-    if (!slot || slot.children.length || !window.OqabMascot || !OqabMascot.mount) return;
+    if (!slot || !window.OqabMascot || !OqabMascot.mount) return;
     try { window.oqabMascot = OqabMascot.mount(slot, {}); } catch (e) {}
   });
   </script>
