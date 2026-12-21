@@ -1329,3 +1329,16 @@ body.is-fs .mascot-slot{display:none}
 html[data-mascot="off"] .mascot-slot{display:none}
 @media print{.mascot-slot{display:none}}
 @media (max-width:600px){.mascot-slot{--mascot-size:64px;inset-block-end:calc(.6rem + env(safe-area-inset-bottom,0px))}}
+
+/* grammar in motion: the stage is a light surface, so its words are ink,
+   never the cream used on a dark panel */
+.gm,.gm__stage,.gm__line{color:var(--ink)}
+.gm .tok{color:var(--ink)}
+.gm .tok.is-mark{color:var(--ink)}
+.gm .tok.is-mark.is-subject{background:#DCEBE2;color:#1B4433}
+.gm .tok.is-mark.is-verb{background:#F6EFDD;color:#6B5320}
+.gm .tok.is-mark.is-question{background:#E3EBF3;color:#1B3A55}
+.gm .tok.is-mark.is-phrase{background:#EFEAD9;color:#4A4436}
+.gm .tok.is-end{color:var(--muted)}
+.gm__note,.gm__noted{color:var(--ink-soft)}
+.gm__legend,.gm__tools{color:var(--muted)}
