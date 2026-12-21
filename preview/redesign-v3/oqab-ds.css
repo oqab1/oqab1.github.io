@@ -1252,3 +1252,8 @@ html[data-font="mixed"]{--font-ui:'Source Sans 3',system-ui,sans-serif;--font-te
 .hero__caption{font-size:.92rem;color:var(--muted);margin-top:.5rem;text-align:center}
 .hero__visual{display:flex;flex-direction:column;align-items:center}
 @media (max-width:1180px){.textsize span{display:none}}
+
+/* portrait: circle crop, no ring left from the old orbit */
+.hero__portrait{border-radius:50%;aspect-ratio:1;max-width:300px;border:0;background:transparent;overflow:hidden}
+.hero__portrait img{border-radius:50%}
+.hero__title{font-size:clamp(2rem,1.4rem+2vw,2.7rem);line-height:1.16}
