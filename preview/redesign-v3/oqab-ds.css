@@ -1370,3 +1370,10 @@ html[data-mascot="off"] [data-oqab-mascot-slot],body.is-projector .mascot-slot,
 body.is-fs .mascot-slot,html[data-mascot="off"] .mascot-slot{display:none}
 @media print{[data-oqab-mascot-slot]{display:none}}
 @media (max-width:600px){[data-oqab-mascot-slot]{--mascot-size:64px;inset-block-end:calc(.6rem + env(safe-area-inset-bottom,0px))}}
+/* the game page is a dark surface by default and a cream one in projector
+   mode; its small notes follow the surface instead of one fixed grey */
+.game-bar__title small{color:var(--on-dark-muted)}
+body.is-projector .board + p,
+body.is-projector .panel p,
+body.is-projector .panel ul,
+body.is-projector .game-bar__title small{color:var(--ink-soft)!important}

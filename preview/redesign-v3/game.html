@@ -7,7 +7,7 @@
 <title>Oqab English · Design prototype v2 — Game</title>
 <meta name="theme-color" content="#0A1A2A">
 <link rel="icon" href="/preview/assets/logo/favicon.ico">
-<link rel="stylesheet" href="oqab-ds.css?v=5">
+<link rel="stylesheet" href="oqab-ds.css?v=6">
 <style>
   .proto-bar{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;background:#050F1A;color:var(--on-dark);font-size:.78rem;font-weight:650;padding:.42rem var(--gutter);border-bottom:1px solid rgba(247,243,232,.08)}
   .proto-bar b{color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
@@ -70,7 +70,7 @@
 
     <div class="board" data-board role="grid" aria-label="Game board"></div>
 
-    <p style="font-size:.78rem;color:var(--muted);margin-top:var(--sp-3)">
+    <p style="font-size:.78rem;color:var(--on-dark-muted);margin-top:var(--sp-3)">
       One tile per question, exactly as the engine builds it. A power-up is never shown on the board: it is drawn after a correct answer, at the engine's 20% chance, from the six approved kinds.
     </p>
 
@@ -92,12 +92,12 @@
         </div>
         <button class="btn btn--onDark btn--sm" data-timer-toggle>Start timer</button>
       </div>
-      <p style="font-size:.78rem;color:var(--muted);margin:.7rem 0 0">30 seconds a question. A frozen team plays its next turn on half the timer, exactly as the engine does it.</p>
+      <p style="font-size:.78rem;color:var(--on-dark-muted);margin:.7rem 0 0">30 seconds a question. A frozen team plays its next turn on half the timer, exactly as the engine does it.</p>
     </div>
 
     <div class="panel" style="margin-top:var(--sp-3)">
       <h3>The six power-ups</h3>
-      <ul style="font-size:.8rem;color:var(--muted);padding-inline-start:1rem;margin:0;display:grid;gap:.45rem">
+      <ul style="font-size:.8rem;color:var(--on-dark-muted);padding-inline-start:1rem;margin:0;display:grid;gap:.45rem">
         <li><b>Steal</b> — take up to 15 from a team not on zero.</li>
         <li><b>Power Shift</b> — move up to 30 from a team ahead; +15 if nobody is.</li>
         <li><b>Freeze</b> — a chosen team plays its next turn on half the timer.</li>
@@ -105,12 +105,12 @@
         <li><b>50:50</b> — two wrong options removed.</li>
         <li><b>Shield</b> — blocks the next Steal, Freeze or Shift.</li>
       </ul>
-      <p style="font-size:.74rem;color:var(--muted);margin:.7rem 0 0">Draws at 20% after a correct answer. The gift card is separate: 10%, steal up to 15, at most three a game.</p>
+      <p style="font-size:.74rem;color:var(--on-dark-muted);margin:.7rem 0 0">Draws at 20% after a correct answer. The gift card is separate: 10%, steal up to 15, at most three a game.</p>
     </div>
 
     <div class="panel" style="margin-top:var(--sp-3)">
       <h3>What this skin adds</h3>
-      <ul style="font-size:.82rem;color:var(--muted);padding-inline-start:1rem;margin:0;display:grid;gap:.4rem">
+      <ul style="font-size:.82rem;color:var(--on-dark-muted);padding-inline-start:1rem;margin:0;display:grid;gap:.4rem">
         <li>Tiles open and questions reveal with motion.</li>
         <li>Each power-up has its own animation and its own card.</li>
         <li>Scores move between teams visibly, never below zero.</li>
@@ -133,7 +133,7 @@
     <div class="modal__opts" data-qopts></div>
     <div class="feedback" data-qwhy hidden style="margin-top:var(--sp-3)"></div>
     <div class="modal__foot">
-      <span style="font-size:.8rem;color:var(--muted)">Answer, read the reason, then the next team is up.</span>
+      <span style="font-size:.8rem;color:var(--on-dark-muted)">Answer, read the reason, then the next team is up.</span>
     </div>
   </div>
 </div>
