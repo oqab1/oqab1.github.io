@@ -1,0 +1,132 @@
+/* Oqab English — design tokens only.
+   No element selectors, no component classes: safe to load on a page that
+   keeps its own markup and its own component CSS.
+   Palette: navy, soft green, cream, muted gold. Type: Source Sans 3 for
+   interface, Atkinson Hyperlegible for teaching text.
+   Generated from the same build as /preview/ds/oqab-ds.css. Do not edit by hand. */
+@font-face{font-family:'Atkinson Hyperlegible';font-style:italic;font-weight:400;font-display:swap;src:url('AtkinsonHyperlegible-400-italic-latin.woff2') format('woff2');}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url('AtkinsonHyperlegible-400-normal-latin.woff2') format('woff2');}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url('AtkinsonHyperlegible-700-normal-latin.woff2') format('woff2');}
+@font-face{font-family:'Source Sans 3';font-style:italic;font-weight:400;font-display:swap;src:url('SourceSans3-400-italic-latin.woff2') format('woff2');}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:400;font-display:swap;src:url('SourceSans3-400-normal-latin.woff2') format('woff2');}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:600;font-display:swap;src:url('SourceSans3-600-normal-latin.woff2') format('woff2');}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:700;font-display:swap;src:url('SourceSans3-700-normal-latin.woff2') format('woff2');}
+:root{
+  /* brand */
+  --navy:#0E2438;
+  --navy-deep:#0A1A2A;
+  --green:#1F6B4F;
+  --green-strong:#195840;
+  --green-tint:#E9F2ED;
+  --gold:#D9A441;
+  --gold-strong:#B8862B;
+  --gold-tint:#FBF1DA;
+
+  /* surfaces (light) */
+  --paper:#FAF7EF;
+  --paper-2:#F3EDE0;
+  --surface:#FFFDF8;
+  --surface-2:#FBF7EE;
+  --line:#E5E1D8;
+  --line-strong:#D6CFBF;
+
+  /* text */
+  --ink:#1B2A38;
+  --ink-soft:#3C4B5A;
+  --muted:#5A6472;
+  --on-dark:#F7F3E8;
+  --on-dark-muted:#B9C6D2;
+
+  /* feedback */
+  --ok:#1F6B4F;
+  --ok-tint:#E4F1E9;
+  --warn:#B4801F;
+  --warn-tint:#FBF1DA;
+  --bad:#B4372A;
+  --bad-tint:#FBE8E4;
+
+  /* type */
+  --font-display:"Bree Serif",Georgia,"Times New Roman",serif;
+  --font-body:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-ar:"Cairo","Segoe UI",Tahoma,sans-serif;
+
+  --fs-display:clamp(2.35rem,1.4rem + 3.6vw,4.15rem);
+  --fs-h1:clamp(1.9rem,1.25rem + 2.2vw,3rem);
+  --fs-h2:clamp(1.5rem,1.15rem + 1.4vw,2.15rem);
+  --fs-h3:clamp(1.15rem,1.02rem + .55vw,1.42rem);
+  --fs-lead:clamp(1.02rem,.96rem + .35vw,1.2rem);
+  --fs-body:1rem;
+  --fs-sm:.9rem;
+  --fs-xs:.79rem;
+
+  /* space */
+  --sp-1:.35rem; --sp-2:.6rem; --sp-3:.9rem; --sp-4:1.25rem;
+  --sp-5:1.75rem; --sp-6:2.4rem; --sp-7:3.4rem; --sp-8:4.8rem;
+  --wrap:1180px;
+  --gutter:clamp(1rem,4vw,2.5rem);
+
+  /* shape */
+  --r-sm:10px; --r-md:16px; --r-lg:22px; --r-xl:30px; --r-pill:999px;
+  --sh-1:0 1px 2px rgba(16,41,68,.06),0 2px 8px rgba(16,41,68,.05);
+  --sh-2:0 6px 18px rgba(16,41,68,.08),0 2px 6px rgba(16,41,68,.05);
+  --sh-3:0 18px 44px rgba(16,41,68,.13),0 6px 14px rgba(16,41,68,.07);
+  --sh-gold:0 10px 30px rgba(217,164,65,.28);
+
+  /* motion */
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --ease-soft:cubic-bezier(.4,0,.2,1);
+  --t-1:160ms; --t-2:260ms; --t-3:520ms; --t-4:760ms;
+}
+:root{
+  /* colour */
+  --navy:#17324B;
+  --navy-2:#1F3F5C;
+  --green:#2F6B54;
+  --green-2:#3E7D64;
+  --gold:#BE9A55;
+  --gold-2:#A8843F;
+  --cream:#F8F5EC;
+  --paper:#FFFDF8;
+  --paper-2:#F1ECDE;
+  --ink:#1B2A34;
+  --ink-soft:#33434E;
+  --muted:#55636B;
+  --line:#E1DAC7;
+  --line-2:#EDE7D8;
+  --on-dark:#F6F2E6;
+  --on-dark-muted:#C9D3D8;
+  --surface:#FFFDF8;
+
+  /* legacy token names kept so older components resolve to the calm values */
+  --navy-strong:#17324B;
+  --gold-strong:#A8843F;
+  --paper-1:#FFFDF8;
+  --green-strong:#2F6B54;
+  --danger:#9C3B2E;
+  --danger-soft:#F6E7E2;
+  --ok:#2F6B54;
+  --ok-soft:#E7EFE8;
+
+  /* type */
+  --font-ui:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-teach:'Atkinson Hyperlegible','Source Sans 3',system-ui,sans-serif;
+  --font-display:'Source Sans 3',system-ui,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+
+  /* shadows: barely there */
+  --sh-1:0 1px 2px rgba(23,50,75,.05);
+  --sh-2:0 1px 3px rgba(23,50,75,.06);
+  --sh-3:0 2px 8px rgba(23,50,75,.08);
+
+  /* radii, spacing */
+  --r-sm:8px; --r-md:10px; --r-lg:12px; --r-xl:14px; --r-pill:999px;
+  --sp-1:.25rem; --sp-2:.5rem; --sp-3:.75rem; --sp-4:1rem; --sp-5:1.5rem;
+  --sp-6:2rem; --sp-7:2.75rem; --sp-8:3.5rem;
+  --gutter:clamp(1rem,3vw,2rem);
+  --wrap:1120px;
+
+  /* motion: short, functional only */
+  --t-1:120ms; --t-2:180ms; --t-3:260ms; --t-4:360ms;
+  --ease:cubic-bezier(.2,.6,.2,1);
+  --ease-soft:cubic-bezier(.4,.5,.2,1);
+}
