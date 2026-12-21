@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.29">
+<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.30">
 <style>
 :root{--green:#1f6b4f;--green-d:#17543e;--navy:#0b2545;--ink:#2b2b2b;--muted:#5f5648;--cream:#f6f2ea;--card:#fffdf7;--line:#d9d1c0;--red:#a3311a}
 *{box-sizing:border-box}
@@ -47,17 +47,20 @@ footer{max-width:900px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);f
 <section class="hero">
   <div class="in">
     <h1>Quiz review</h1>
-    <p>Only Mr. Ahmed Oqab sees this page. Nothing appears on the site until a quiz is approved here.</p>
+    <p>Only Mr. Ahmed Oqab sees this page. Quizzes go live the moment a student saves one, and anything that breaks the rules is removed here.</p>
   </div>
 </section>
 
 <main class="wrap">
   <div id="gate" class="gate" hidden>
-    <p style="margin:0 0 .4rem">Sign in with the teacher account to review submissions.</p>
+    <p style="margin:0 0 .4rem">This page is for Mr. Ahmed Oqab only. Sign in with his account to open it.</p>
     <a class="btn" href="/preview/account/">Sign in</a>
   </div>
   <div id="body" hidden>
-    <h3 class="sect">Waiting for you <span id="pending-count"></span></h3>
+    <h3 class="sect">Published quizzes <span id="pub-count"></span></h3>
+    <p class="hint">A saved quiz is live straight away. Remove anything that should not be on the site.</p>
+    <div id="published"></div>
+    <h3 class="sect">Old submissions <span id="pending-count"></span></h3>
     <div id="pending"></div>
     <h3 class="sect">Decided</h3>
     <div id="decided"></div>
@@ -65,10 +68,10 @@ footer{max-width:900px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);f
 </main>
 
 <div data-oqfooter></div>
-<script src="/preview/shared/firebase-config.js?v=v1.29"></script>
-<script src="/preview/shared/quizzes.js?v=v1.29"></script>
-<script src="/preview/shared/nav.js?v=v1.29"></script>
-<script src="/preview/shared/footer.js?v=v1.29"></script>
+<script src="/preview/shared/firebase-config.js?v=v1.30"></script>
+<script src="/preview/shared/quizzes.js?v=v1.30"></script>
+<script src="/preview/shared/nav.js?v=v1.30"></script>
+<script src="/preview/shared/footer.js?v=v1.30"></script>
 <script>
 (function () {
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
@@ -87,6 +90,29 @@ footer{max-width:900px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);f
   }
 
   function render() {
+    /* the moderation list: every public quiz, with a delete */
+    var pubBox=document.getElementById('published');
+    var pubs=(OQZ.approved?OQZ.approved():[])||[];
+    document.getElementById('pub-count').textContent = pubs.length ? '('+pubs.length+')' : '(none)';
+    if(pubBox){
+      pubBox.innerHTML='';
+      if(!pubs.length){ pubBox.innerHTML='<p class="hint">Nothing published yet.</p>'; }
+      pubs.forEach(function(q){
+        var row=document.createElement('article');
+        row.className='sub';
+        row.innerHTML='<div class="subhead"><b>'+esc(q.title||'Untitled')+'</b>'+
+          '<span class="hint">'+esc(String(q.count||(q.questions&&q.questions.length)||0))+' questions</span></div>'+
+          '<div class="row"><a class="btn ghost" href="../play/?id='+encodeURIComponent(q.id)+'">Open</a>'+
+          '<button class="btn danger" type="button">Remove</button></div>';
+        var b=row.querySelector('button');
+        b.onclick=function(){
+          if(!confirm('Remove "'+(q.title||'this quiz')+'" from the site?'))return;
+          b.disabled=true;b.textContent='Removing...';
+          OQZ.adminRemove(q.id).then(render,function(err){b.disabled=false;b.textContent='Remove';alert((err&&err.message)||'Could not remove it.');});
+        };
+        pubBox.appendChild(row);
+      });
+    }
     var pend = OQZ.pending();
     var all = OQZ.submissions();
     document.getElementById('pending-count').textContent = pend.length ? '(' + pend.length + ')' : '(none)';
@@ -135,7 +161,10 @@ footer{max-width:900px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);f
       document.getElementById('body').hidden = true;
       return;
     }
-    var teacher = OQZ.isTeacher();
+    /* Fail closed. Unknown, signed out, or a failed read all land on the gate:
+       the list is drawn only for an account the site itself calls a teacher. */
+    var teacher = false;
+    try { teacher = OQZ.isTeacher() === true && !!(OQZ.user && OQZ.user()); } catch (e) { teacher = false; }
     document.getElementById('gate').hidden = teacher;
     document.getElementById('body').hidden = !teacher;
     if (teacher) render();
