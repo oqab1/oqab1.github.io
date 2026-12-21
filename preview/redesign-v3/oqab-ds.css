@@ -1349,8 +1349,6 @@ body.is-projector .gm__line{font-size:1.72rem}
    for dark panels on a cream page (1.57:1). They read as muted ink now. */
 .game-bar__title small{color:var(--muted)}
 body.is-projector .board + p,
-body.is-projector .panel p,
-body.is-projector .panel ul,
 body.is-projector .game-bar__title small,
 body.is-projector .gm__tools label{font-size:.95rem!important;color:var(--ink-soft)!important}
 /* the mascot component may render its own element carrying the contract
@@ -1374,6 +1372,4 @@ body.is-fs .mascot-slot,html[data-mascot="off"] .mascot-slot{display:none}
    mode; its small notes follow the surface instead of one fixed grey */
 .game-bar__title small{color:var(--on-dark-muted)}
 body.is-projector .board + p,
-body.is-projector .panel p,
-body.is-projector .panel ul,
 body.is-projector .game-bar__title small{color:var(--ink-soft)!important}
