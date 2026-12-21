@@ -1435,8 +1435,8 @@ body.is-projector .game-bar__title small{color:var(--ink-soft)!important}
     width: 100% !important;
     min-width: 0 !important;
     max-width: none !important;
-    height: calc(var(--mascot-size, 56px) * 1.72) !important;
-    margin: .25rem 0 0 !important;
+    height: calc(var(--mascot-size, 56px) * 2) !important;
+    margin: .5rem 0 .25rem !important;
     pointer-events: none;
   }
   .mascot-slot > *, [data-oqab-mascot-slot] > *{
