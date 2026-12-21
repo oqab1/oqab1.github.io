@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="/shared/env-scope.js"></script><meta name="robots" content="index,follow">
+<script>/* The quiz maker is create-quiz.html now. This page still plays a quiz that
+   someone shared with the whole quiz inside the link (#q=...), because those
+   links are already in students' hands and must keep working. Any other visit -
+   an old bookmark, an old post, a link in a lesson - goes to the current maker. */
+(function(){try{if(/#q=[A-Za-z0-9_-]+/.test(location.hash||''))return;location.replace('create-quiz.html');}catch(e){}})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make your own quiz · Oqab Practice</title>
+<meta name="description" content="Paste your own questions and play them with Mr. Ahmed Oqab's Practice engine: four options, +15 for a right answer, -5 for a wrong one, and an explanation under every answer. Save it to Community Quizzes and send it to a friend.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&display=swap" rel="stylesheet">
+<style>
+:root{--scale:1;--yellow:#ffc800;--gold:#fbb040;--teal:#1a9fb7;--red:#f5513e;--blue:#1a6fbf;--pink:#ee3a72;--purple:#7c3fc4;--green:#2fb36a;--dark:#3d3d3d;--ink:#2b2b2b}
+*{box-sizing:border-box}
+html{font-size:calc(16px * var(--scale))}
+body{margin:0;font-family:"Bree Serif",Georgia,"Times New Roman",serif;color:var(--ink);background:#f6f2ea radial-gradient(circle at 20px 20px,#e7dfd0 2px,transparent 3px) 0 0/40px 40px;min-height:100vh}
+body.play,body.mode-bg{background:repeating-linear-gradient(135deg,#0b2545 0 90px,#123566 90px 180px)}body.play .topbar h2,body.play .topbar .pill{color:#fff}body.play .credit{color:#dbe7ff}body.play .credit a{color:#9fc9ff}
+button{font-family:inherit;font-size:1rem;cursor:pointer;border:0;color:#fff;border-radius:.4rem;padding:.6rem 1rem;min-height:2.75rem;line-height:1.1}
+button:disabled{opacity:.45;cursor:not-allowed}
+.ch:disabled{opacity:1}
+.ch[data-s=dim]:disabled{opacity:.82}
+input,textarea,select{font-family:inherit;font-size:1rem;color:var(--ink)}
+.nav{background:var(--dark);color:#ddd;display:flex;align-items:center;gap:.25rem;padding:0 .75rem;min-height:2.8rem;flex-wrap:wrap}
+.nav .brand{font-size:1.25rem;color:#fff;margin-right:1rem;background:none;padding:.4rem 0;min-height:0}
+.nav button{background:none;color:#ddd;padding:.5rem .6rem;min-height:2.5rem}
+.nav .sp{flex:1}
+.nav .navhome{color:#ddd;text-decoration:none;margin-left:.3rem;padding:.5rem .6rem;min-height:2.5rem;display:inline-flex;align-items:center;border-radius:.4rem;font-size:1rem}.navhome:hover,.navhome:focus-visible{color:#fff;text-decoration:underline}.navhome:focus-visible{outline:2px solid #fff;outline-offset:2px}.tool{border:1px solid #666;margin-left:.3rem;padding:.3rem .55rem;min-height:2.2rem}
+.hero{background:#0b2545;text-align:center;padding:1rem .75rem;box-shadow:0 2px 6px rgba(0,0,0,.3);background-image:radial-gradient(circle at 10px 10px,rgba(255,255,255,.18) 3px,transparent 4px);background-size:34px 34px}
+.hero h1{margin:0;font-size:1.9rem;color:#fff}
+.hero p{margin:.2rem 0 0;color:#cfe0f7}
+.hero .hero html.dark .hero .lockwrap{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:40;padding:1rem}
+.lockbox{background:#fffdf7;border-radius:1rem;padding:1.2rem;max-width:22rem;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.lockbox h2{margin:.1rem 0 .3rem;font-size:1.4rem}
+.lockbox input{width:100%;font-size:1.7rem;letter-spacing:.45rem;text-align:center;padding:.55rem;border:2px solid #ccc;border-radius:.5rem;margin-top:.5rem;color:var(--ink)}
+html.dark .lockbox{background:#262a3d;color:#eee}
+html.dark .lockbox input{background:#1b1d2a;color:#eee;border-color:#555}
+.wrap{max-width:1180px;margin:0 auto;padding:1rem .75rem 5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:1rem}
+.card{background:#fffdf7;border-radius:.5rem;box-shadow:0 2px 5px rgba(0,0,0,.25);overflow:hidden;display:flex;flex-direction:column}
+.card .hd{background:var(--teal);color:#fff;text-align:center;padding:.7rem .6rem;font-size:1.15rem;line-height:1.25}
+.card .bd{padding:.8rem;display:flex;flex-direction:column;gap:.5rem;flex:1;text-align:center}
+.meta{color:#e0961a;font-size:.9rem}
+.desc{color:#777;font-size:.9rem;flex:1}
+.btns{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}
+.btns button{flex:1 1 auto}
+.b-red{background:var(--red)}.b-blue{background:var(--blue)}.b-pink{background:var(--pink)}.b-purple{background:var(--purple)}.b-teal{background:var(--teal)}.b-green{background:var(--green)}.b-dark{background:#555}.b-gold{background:#e0961a}
+.big{font-size:1.2rem;padding:.8rem 1.4rem}
+.panel{background:#fffdf7;border-radius:.5rem;box-shadow:0 2px 5px rgba(0,0,0,.25);padding:1rem;margin-bottom:1rem}
+.panel h2{margin:.2rem 0 .6rem;font-size:1.3rem}
+.resume{background:#fff3c4;border:3px solid var(--red);display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;justify-content:space-between}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.7rem}
+.mode{background:#fffdf7;border:4px solid #e2d9c8;color:var(--ink);padding:.8rem;text-align:center;border-radius:.6rem;min-height:7rem}
+.mode b{display:block;font-size:1.2rem;margin-bottom:.3rem}
+.mode span{font-size:.85rem;color:#5d5548}
+.mode.on{border-color:var(--red);background:#fff3f0}
+.row{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
+.stepper{display:flex;align-items:center;gap:.8rem}
+.stepper button{width:3rem;height:3rem;font-size:1.5rem;background:var(--teal);padding:0}
+.stepper b{font-size:2rem;min-width:2.5rem;text-align:center}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:.5rem;margin-top:.7rem}
+.nm{display:flex;align-items:center;gap:.4rem;border:3px solid;border-radius:.5rem;padding:.2rem .5rem;background:#fffdf7}
+.nm input{border:0;outline:0;flex:1;min-width:0;padding:.4rem 0;font-size:1.05rem}
+.dot{width:.9rem;height:.9rem;border-radius:50%;flex:none}
+.sw{display:flex;align-items:center;gap:.4rem}
+select{padding:.5rem;border-radius:.4rem;border:2px solid #c9bfa9;background:#fffdf7}
+.topbar{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem;position:sticky;top:0;z-index:70;background:repeating-linear-gradient(135deg,#0b2545 0 90px,#123566 90px 180px);padding:.4rem .2rem;border-radius:.4rem}
+.credit{text-align:center;padding:1rem .75rem 7rem;font-size:.95rem;color:#4a4438}.credit a{color:#0b5cad;font-weight:700;margin:0 .3rem;white-space:nowrap}html.dark .credit{color:#ccc}html.dark .credit a{color:#8fc7ff}
+.wa-row{display:inline-flex;gap:.45rem;align-items:center;margin-left:.5rem;vertical-align:middle}.credit a.wa{display:inline-flex;align-items:center;gap:.25rem;background:#25d366;color:#fff;border-radius:1.2rem;padding:.28rem .55rem;line-height:1;text-decoration:none;margin:0}.credit a.wa .cc{font-size:.7rem;letter-spacing:.04em;font-weight:bold;line-height:1;opacity:.95}.credit a.wa svg{display:block}@media(min-width:720px){.credit{font-size:1.1rem}}
+.topbar .endbtn{margin-left:auto}
+.topbar h2{margin:0;font-size:1.25rem;flex:1;min-width:8rem;white-space:normal;overflow:visible}
+.pill{background:var(--dark);color:#fff;border-radius:2rem;padding:.25rem .8rem}
+.turn{font-size:1.2rem;margin:.2rem 0 .7rem;background:rgba(255,255,255,.85);display:inline-block;padding:.35rem .8rem;border-radius:.4rem}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.2rem,1fr));gap:.7rem}
+.tile{aspect-ratio:1.1;font-size:2.2rem;border-radius:.6rem;border:0;box-shadow:0 5px 0 rgba(0,0,0,.28);position:relative;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.tile:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
+.tile[data-s=ok]{background:#2fb36a!important;opacity:.85;box-shadow:none}
+.tile[data-s=no]{background:#aaa!important;opacity:.75;box-shadow:none}
+.tile small{position:absolute;right:.3rem;bottom:.1rem;font-size:1rem}
+.qcard{background:#fffdf7;border-radius:.7rem;box-shadow:0 3px 8px rgba(0,0,0,.3);padding:1rem}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:.5rem;color:#777;flex-wrap:wrap}
+.badge{background:var(--pink);color:#fff;border-radius:2rem;padding:.2rem .7rem;font-size:.95rem}
+.qtext{font-size:1.6rem;line-height:1.3;margin:.7rem 0 1rem;text-align:center}
+.choices{display:grid;grid-template-columns:1fr;gap:.6rem}
+body.mode-bg .panel .topbar h2,body.mode-bg .panel .topbar .pill,.panel .topbar h2,.panel .topbar .pill{color:#12283f!important;background:#e9e1d0}
+.ch{display:flex;align-items:center;gap:.7rem;text-align:left;background:#fffdf7;color:var(--ink);border:4px solid #d3c9b6;border-radius:.6rem;padding:.7rem;font-size:1.2rem;min-height:3.6rem;line-height:1.25}
+.ch i{flex:none;font-style:normal;width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:1.1rem}
+.ch[data-s=picked]{border-color:var(--blue);background:#e5f1fb}
+.ch[data-s=right]{background:#c9efd9;color:#08331f;border-color:#1c7d49;font-weight:600}
+.ch[data-s=right] i{background:#fffdf7!important;color:#1c7d49}
+.ch[data-s=wrong]{background:#fbd6cd;color:#4a0f05;border-color:#a63512;font-weight:600}
+.ch[data-s=dim]{opacity:1;background:#f3eee2;color:#5f594e;border-color:#cfc6b4}
+.timer{height:.7rem;background:#ece5d7;border-radius:1rem;overflow:hidden;margin-top:.6rem}
+.timer div{height:100%;background:var(--green);width:100%}
+.award{margin-top:.8rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.award .chip{padding:.35rem .7rem;min-height:2.2rem;border:3px solid;background:#fffdf7;color:var(--ink)}
+.award .chip.on{color:#fff}
+.actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.9rem;align-items:center}
+.teams{position:sticky;bottom:0;display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;padding:.6rem .5rem;margin:1rem -.75rem -5rem;background:rgba(61,61,61,.92)}
+.team{flex:1 1 9rem;max-width:14rem;background:#fffdf7;border-radius:.5rem;border:4px solid;padding:.3rem .5rem;display:flex;flex-direction:column;align-items:center}
+.team.turn-on{box-shadow:0 0 0 4px #fff,0 0 14px 6px rgba(255,255,255,.8);transform:translateY(-4px)}
+.team .tn{background:none;color:var(--ink);padding:0;min-height:1.6rem;font-size:1rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.team .sc{font-size:2rem;line-height:1.1}
+.team .adj{display:flex;gap:.4rem}
+.team .adj button{background:#e8e0d0;color:#333;padding:0;min-height:1.7rem;width:2.2rem;font-size:.95rem}
+.sp-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:30}
+.sp-card{background:#fffdf7;color:#222;border-radius:1.4rem;padding:2.2rem 2.6rem;text-align:center;max-width:38rem;width:92vw;box-shadow:0 10px 40px rgba(0,0,0,.5);animation:sppop .25s ease-out}
+.sp-ico{font-size:5.6rem;line-height:1}
+.sp-card h2{margin:.5rem 0 .9rem;font-size:2.3rem}.sp-card p{font-size:1.3rem;line-height:1.35;margin:.4rem 0}
+.sp-teams{display:flex;flex-direction:column;gap:.5rem;margin-top:1rem}
+.sp-t{display:flex;justify-content:space-between;align-items:center;font-size:1.4rem;min-height:3.4rem;padding:.6rem 1rem}
+@keyframes sppop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.toast{position:fixed;left:50%;top:4rem;transform:translateX(-50%);background:#222;color:#fff;padding:.7rem 1.2rem;border-radius:2rem;font-size:1.2rem;z-index:20;box-shadow:0 4px 12px rgba(0,0,0,.4);max-width:90vw;text-align:center}
+.podium{display:grid;gap:.6rem;max-width:34rem;margin:1rem auto}
+.pod{display:flex;align-items:center;gap:.7rem;background:#fffdf7;border-radius:.6rem;padding:.7rem 1rem;font-size:1.4rem;border-left:12px solid}
+.pod b{margin-left:auto}
+.pod.first{background:#fff6cf;font-size:1.7rem}
+.slide .qtext{font-size:2rem}.chal{text-align:center;padding:.6rem 0}.chal-ico{font-size:5rem;line-height:1}.chal h2{font-size:2.2rem;margin:.5rem 0}.chal p{font-size:1.2rem;color:#5d5548;margin:.2rem 0 .8rem}
+.slide .choices{grid-template-columns:1fr}
+.ed-q{border:2px solid #e2d9c8;border-radius:.5rem;padding:.6rem;margin-bottom:.8rem;background:#fbf7ef}
+.ed-q textarea,.ed-q input[type=text],.panel input[type=text],.panel textarea{width:100%;padding:.5rem;border:2px solid #ccc;border-radius:.4rem;margin:.15rem 0}
+.ed-c{display:flex;gap:.5rem;align-items:center}
+.ed-c input[type=radio]{width:1.4rem;height:1.4rem;flex:none}
+.ed-c .l{font-size:1.1rem;width:1.4rem}
+.small{font-size:.85rem;color:#777}
+.err{color:#b00020}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
+.confetti span{position:absolute;top:-2rem;font-size:1.6rem;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media(min-width:720px){.choices{grid-template-columns:1fr 1fr}.qtext{font-size:2rem}.hero h1{font-size:2.4rem}.ch{font-size:1.3rem}}
+
+.tool.on{background:#2fb36a;border-color:#2fb36a;color:#fff;font-weight:bold}.tool.off{background:#c0392b;border-color:#c0392b;color:#fff;font-weight:bold}
+html.dark body{background:#1b1d2a radial-gradient(circle at 20px 20px,#242738 2px,transparent 3px) 0 0/40px 40px;color:#eee}
+html.dark body.play,html.dark body.mode-bg{background:repeating-linear-gradient(135deg,#2a2d44 0 90px,#303454 90px 180px)}
+html.dark .card,html.dark .panel,html.dark .qcard,html.dark .mode,html.dark .nm,html.dark .team,html.dark .pod,html.dark .ch,html.dark select,html.dark input,html.dark textarea,html.dark .award .chip{background:#262a3d;color:#eee}
+html.dark .mode.on{background:#3a2a2e}.html.dark .pod.first,html.dark .pod.first{background:#4a4220}
+html.dark .resume{background:#3a3520}html.dark .desc,html.dark .meta{color:#bbb}
+html.dark .team .tn,html.dark .team{color:#eee}html.dark .team .adj button{background:#444;color:#eee}
+html.dark .ch{border-color:#555}html.dark .hero{background-color:#071a33}html.dark .hero h1,html.dark .hero p{color:#fff}
+html.dark select,html.dark input,html.dark textarea{border-color:#555}
+html.dark .turn{background:#262a3d;color:#eee}html.dark pre{background:#1b1d2a!important;color:#eee}
+html.dark .sp-card{background:#1e1e28;color:#eee}
+html.dark .toast{background:#eee;color:#222}
+@media(max-width:719px){.teams{position:static;margin:1rem 0 1rem;padding:.4rem;gap:.35rem;border-radius:.5rem}
+.team{flex:1 1 4.6rem;max-width:none;border-width:3px;padding:.15rem .25rem}.team .sc{font-size:1.4rem}.team .tn{font-size:.8rem;min-height:1.2rem}.team .adj button{min-height:1.6rem;width:1.9rem}.team.turn-on{transform:none}}
+@media(min-width:720px){
+html{font-size:calc(var(--scale) * clamp(16px, min(1.35vw, 2.4vh), 44px))}
+.wrap{max-width:none;padding:.8rem 2rem 6rem}
+.board{grid-template-columns:repeat(5,1fr);gap:.9rem}
+.tile{aspect-ratio:auto;height:calc((100vh - 24.5rem)/var(--rows,4) - .9rem);min-height:4.5rem;font-size:3.4rem}
+.tile small{font-size:1.4rem}
+.turn{font-size:1.7rem}
+.qcard{padding:.8rem 1.6rem}
+.qtext{font-size:2.5rem;margin:.4rem 0 .8rem}
+.choices{gap:.7rem}
+.ch{font-size:1.9rem;min-height:4.4rem;padding:.5rem 1.1rem;border-radius:.8rem}
+.ch i{width:3rem;height:3rem;font-size:1.7rem}
+.award{margin-top:.5rem}.actions{margin-top:.5rem}
+.qtop{font-size:1.3rem}.wrap{padding-top:.5rem}
+.actions button,.award .chip{font-size:1.5rem;min-height:3.4rem}
+.award span{font-size:1.5rem}
+.topbar h2{font-size:1.8rem}.topbar button{font-size:1.3rem}
+.teams{padding:.5rem .8rem}
+.team{max-width:none;border-width:5px;padding:.4rem .8rem}
+.team .tn{font-size:1.4rem;min-height:1.7rem}.team .sc{font-size:2.8rem}
+.team .adj button{min-height:1.9rem;width:2.8rem;font-size:1.1rem}
+.nav .brand{font-size:1.5rem}.nav button{font-size:1.2rem}.nav .tool{font-size:1.2rem;min-height:2.6rem}
+.hero h1{font-size:3.2rem}.hero p{font-size:1.3rem}
+.grid{grid-template-columns:repeat(auto-fill,minmax(22rem,1fr));gap:1.4rem}
+.card .hd{font-size:1.5rem}.desc{font-size:1.1rem}.btns button{font-size:1.2rem}
+.pod{font-size:2rem}.pod.first{font-size:2.6rem}.podium{max-width:60rem}
+.slide .qtext{font-size:3rem}
+.timer{height:1rem}
+}
+
+/* compact nav (added v1.1): keeps the top bar on one row on a phone */
+#nav-more-panel{position:fixed;right:.5rem;z-index:60;background:#fffdf7;border:1px solid #ded3bf;border-radius:.6rem;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:.45rem;display:flex;flex-direction:column;gap:.4rem;min-width:11.5rem}
+#nav-more-panel[hidden]{display:none}
+#nav-more-panel .tool{display:block;width:100%;text-align:left;background:#f4efe4;color:#2b2b2b;border:1px solid #ded3bf;border-radius:.4rem;min-height:2.7rem;font-size:1rem;padding:.5rem .7rem;margin:0}
+html.dark #nav-more-panel{background:#262a3d;border-color:#3a4157}
+html.dark #nav-more-panel .tool{background:#1b1d2a;color:#eee;border-color:#3a4157}
+.nav.compact{gap:.15rem}
+@media(max-width:430px){.nav .brand{font-size:1.05rem;margin-right:.2rem}.nav button{padding:.5rem .45rem}.nav .navhome{margin-left:0;padding:.5rem .45rem}}
+
+ /* v1.4: readable headings on the dark patterned background (Review/Board) */
+ body.mode-bg .topbar h2,body.mode-bg .topbar .pill{color:#fff}
+ body.mode-bg .credit{color:#dbe7ff}
+ body.mode-bg .credit a{color:#9fc9ff}
+.visits{display:inline-block;margin-top:.55rem;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#cfe0f7;border-radius:2rem;padding:.25rem .85rem;font-size:.95rem}
+.visits b{color:#fff;font-weight:normal}
+.visits{color:#cfe0f7}
+ .qwhy.wrong{background:#fff3ee;border-left-color:#c2410c}
+.qwhy{margin-top:.7rem;background:#eef6ff;border-left:6px solid var(--blue);border-radius:.5rem;padding:.6rem .8rem;font-size:1.05rem;line-height:1.35;color:#10233d;text-align:left}
+ .slide .qwhy{font-size:1.6rem}
+ /* v1.4: keep the toast away from the heading */
+ .toast{top:auto;bottom:1.1rem}
+@media(max-width:560px){.topbar{flex-wrap:nowrap;gap:.3rem;padding:.35rem .2rem;margin-bottom:.4rem}.topbar h2{font-size:.9rem;line-height:1.15;white-space:normal;overflow-wrap:anywhere;text-align:left;min-width:0;flex:1 1 auto}.topbar .pill{font-size:.85rem;flex:0 0 auto}.topbar button{font-size:.9rem;padding:.35rem .5rem;flex:0 0 auto}.topbar .endbtn{margin-left:0}}
+.sp-hint{color:#a63512;font-weight:700;margin:0 0 .5rem}
+.sp-earn{font-size:1.7rem;font-weight:800;text-align:center;color:#0b2545;background:#ffe9a8;border-radius:.7rem;padding:.8rem 1rem;margin:0 0 .9rem;line-height:1.2}
+html.dark .sp-earn{background:#4a3c12;color:#ffe9a8}
+
+</style>
+<style id="oq-photo-css">
+
+.oq-avatar{border-radius:50%;object-fit:cover;display:inline-block;vertical-align:middle;border:2px solid rgba(255,255,255,.55);background:#fff}
+.brand .nav-av{width:26px;height:26px;margin-right:.45rem;vertical-align:-7px}
+.hero .hero-av{width:64px;height:64px;display:block;margin:0 auto .5rem;border-color:rgba(255,255,255,.65);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.credit .foot-av{width:26px;height:26px;margin-right:.45rem;vertical-align:-7px;border-color:#d3c9b6}
+@media(max-width:520px){.hero .hero-av{width:52px;height:52px}}
+</style>
+<style id="qm-css">
+.nav .sm{display:none}
+.nav a.navlink{color:#ddd;text-decoration:none;padding:.5rem .6rem;border-radius:.4rem;min-height:2.5rem;display:inline-flex;align-items:center;font-size:1rem}
+.nav a.navlink:hover,.nav a.navlink:focus-visible{color:#fff;text-decoration:underline}
+.nav a.brand{display:inline-flex;align-items:center;text-decoration:none;font-size:1.25rem;color:#fff;padding:.4rem 0;margin-right:1rem}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.5rem 0 .2rem}
+@media(max-width:560px){.fields{grid-template-columns:1fr}}
+.fields label{display:block;font-size:.95rem;color:#5d5548}
+.fields input{width:100%;padding:.5rem;border:2px solid #d3c9b6;border-radius:.4rem;margin-top:.25rem;background:#fff}
+.paste{width:100%;min-height:17rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:1rem;line-height:1.5;border:2px solid #d3c9b6;border-radius:.5rem;padding:.7rem;background:#fff;white-space:pre;overflow:auto;tab-size:2}
+.hint{color:#5d5548;margin:.4rem 0 .6rem;font-size:.98rem}
+.fmt summary{cursor:pointer;color:#1a6fbf;margin:.2rem 0}
+.fmt pre{background:#f3eee2;border-radius:.5rem;padding:.6rem;overflow:auto;font-size:.9rem;margin:.5rem 0 0;line-height:1.5}
+.problems{margin:.5rem 0 0;padding:0;list-style:none}
+.problems li{display:flex;gap:.6rem;align-items:flex-start;padding:.45rem 0;border-top:1px solid #ece5d7;line-height:1.35}
+.problems .ln{flex:none;background:#a63512;color:#fff;border-radius:.35rem;padding:.1rem .45rem;font-size:.85rem;margin-top:.1rem;white-space:nowrap}
+.problems.warn .ln{background:#b26b00}
+.actions .sp{flex:1}
+.ok{background:#1c7d49!important}
+.bad{background:#a63512!important}
+.more{margin:.4rem 0 0;font-size:1rem}
+.more a{color:#1a6fbf}
+.sharebox{margin-top:.7rem}
+.sharebox input{width:100%;padding:.5rem;border:2px solid #d3c9b6;border-radius:.4rem;font-size:.9rem;background:#fff}
+.slist{margin:.4rem 0 0;padding:0;list-style:none}
+.slist li{padding:.55rem 0;border-top:1px solid #ece5d7;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.slist .who{font-weight:600}
+.slist .meta{color:#5d5548;font-size:.9rem}
+.slist .sp{flex:1}
+.steps{margin:.3rem 0 .6rem 1.2rem;padding:0;line-height:1.5}
+.steps li{margin:.25rem 0}
+pre.prompt{background:#f3eee2;border-radius:.5rem;padding:.7rem;white-space:pre-wrap;font-size:.92rem;line-height:1.5;margin:.5rem 0 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace}
+@media(max-width:560px){.nav .sm{display:inline}.nav .lg{display:none}.nav{padding:0 .45rem;gap:.1rem}.nav a.brand{font-size:1.05rem;margin-right:.3rem}.nav a.navlink{font-size:.92rem;padding:.45rem .4rem}.topbar h2{order:9;flex:1 1 100%;font-size:1.05rem;margin:.1rem 0}}
+@media(max-width:430px){.nav a.homelink{display:none}}
+</style>
+<link rel="stylesheet" href="/shared/nav.css?v=v1.28">
+<!-- oq:icons - one shared brand icon set for every section -->
+<link rel="icon" href="/assets/logo/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/logo/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/logo/favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/logo/apple-touch-icon-180.png">
+<link rel="manifest" href="/assets/logo/site.webmanifest">
+<!-- /oq:icons -->
+<script src="/shared/count-guard.js?v=v1.28"></script>
+</head>
+<body>
+<div class="nav">
+  <a class="brand" href="index.html">Oqab Practice</a>
+  <a class="navlink" href="index.html">Sets</a>
+  <a class="navlink" href="how-to-make-a-quiz.html"><span class="lg">How to make a quiz</span><span class="sm">How to</span></a>
+  <span class="sp"></span>
+  <a class="navlink" href="/" title="Mr. Ahmed Oqab home" class="navlink homelink">Home</a>
+</div>
+<div id="app"></div>
+
+<script src="/shared/live-contract.js?v=v1.28"></script>
+<script src="/shared/quiz-validate.js?v=v1.28"></script>
+<script src="/shared/uqe.js?v=v1.28"></script>
+<script>
+(function(){
+'use strict';
+var UQE = !!(window.OQE && OQE.flagOn());
+var LET='ABCD';
+var COLORS=['#f5513e','#1a8fd6','#2fb36a','#f2a900'];
+var PTS=15, WRONG=15, MAXQ=100, MAXTXT=600;
+/* Unified flag: a frozen session overrides the page constants; flag off keeps them. */
+function ptsNow(){return (S&&S.run&&S.run.settings)?S.run.settings.solo.correct:PTS}
+function wrongNow(){return (S&&S.run&&S.run.settings)?(-S.run.settings.solo.wrong):WRONG}
+var FB_KEY='AIzaSyD5W-faAaLUt4Y1ZcRBNBEp--IemmTcGzc';  /* cloud save is off until the Firebase key is restricted; quizzes save to this device and to the Quiz Games library */
+var FB_PROJ='english-vocabulary-53522';
+var FB_COL='quiz_saves';
+var GAMES_KEY='oqg.games.v1';
+var SAVE_KEY='oqg.quizsaves.v1';
+var DRAFT_KEY='oqg.quizdraft.v1';
+function qn(n){n=Number(n)||0;return n+(n===1?' question':' questions')}
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function store(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var S={screen:'paste',text:'',quiz:null,i:0,picked:null,revealed:false,score:0,correct:0,author:'',title:'',link:null,saveMsg:'',savedRec:null};
+
+var EXAMPLE=[
+'Q: What is the past simple of "go"?',
+'A) goed',
+'B) went',
+'C) gone',
+'D) going',
+'ANSWER: B',
+'WHY: "Went" is the past simple form of "go".',
+'',
+'Q: Which word means "very big"?',
+'A) tiny',
+'B) huge',
+'C) narrow',
+'D) quiet',
+'ANSWER: B',
+'WHY: "Huge" means very big.',
+'',
+'Q: Choose the correct sentence.',
+'A) She don\'t like tea.',
+'B) She doesn\'t likes tea.',
+'C) She doesn\'t like tea.',
+'D) She not like tea.',
+'ANSWER: C',
+'WHY: After "she" we use "doesn\'t" and the base verb.',
+'',
+'Q: What is the plural of "child"?',
+'A) childs',
+'B) childrens',
+'C) children',
+'D) child',
+'ANSWER: C',
+'WHY: "Child" has the irregular plural "children".',
+'',
+'Q: Which word is an adjective?',
+'A) quickly',
+'B) happy',
+'C) run',
+'D) under',
+'ANSWER: B',
+'WHY: "Happy" describes a noun, so it is an adjective.'
+].join('\n');
+
+function normQ(t){return String(t||'').toLowerCase().replace(/\s+/g,' ').replace(/[\s.?!;:,]+$/,'').trim()}
+
+function parse(text){
+  var lines=String(text||'').split(/\r?\n/);
+  var qs=[],errors=[],warnings=[],cur=null,seen={};
+  var WANT=['A','B','C','D'];
+  function close(){
+    if(!cur)return;
+    var L=cur.line, perr=[];
+    function add(line,msg){perr.push({line:line,msg:msg})}
+    if(!cur.q)add(L,'The question is empty. Write it after Q:.');
+    var got=cur.opts.map(function(o){return o.letter});
+    var dup=got.filter(function(l,i){return got.indexOf(l)!==i});
+    var missing=WANT.filter(function(l){return got.indexOf(l)<0});
+    if(!cur.opts.length)add(L,'This question has no options. Add A), B), C) and D).');
+    else{
+      if(dup.length)add(L,'Option '+dup[0]+') is used twice. Use A), B), C) and D) once each.');
+      else if(missing.length)add(L,'This question needs four options. Missing: '+missing.map(function(l){return l+')'}).join(', ')+'.');
+      else if(got.filter(function(l){return WANT.indexOf(l)<0}).length)add(L,'Options must be lettered A), B), C) and D).');
+      var empty=cur.opts.filter(function(o){return !o.text})[0];
+      if(empty)add(empty.line,'Option '+empty.letter+') is empty.');
+      var byText={},dupt=null;
+      cur.opts.forEach(function(o){
+        var k=o.text.toLowerCase().replace(/\s+/g,' ').replace(/[.?!,;:]+$/,'').trim();
+        if(!k)return;
+        if(byText[k]){if(!dupt)dupt={line:o.line,msg:'Option '+o.letter+') has the same text as option '+byText[k]+'). Two choices cannot be the same.'}}
+        else byText[k]=o.letter;
+      });
+      if(dupt)add(dupt.line,dupt.msg);
+    }
+    var byL={};cur.opts.forEach(function(o){if(!(o.letter in byL))byL[o.letter]=o.text});
+    var complete=WANT.every(function(l){return typeof byL[l]==='string'&&byL[l]});
+    if(!cur.answer&&!cur.ansLine)add(L,'This question has no ANSWER: line.');
+    else if(WANT.indexOf(cur.answer)<0)add(cur.ansLine,'ANSWER: '+(cur.answer||'(empty)')+' is not A, B, C or D.');
+    else if(!byL[cur.answer])add(cur.ansLine,'ANSWER: '+cur.answer+' is not one of this question\'s options.');
+    if(!cur.why)add(L,'This question has no WHY: line. Add one short explanation.');
+    var nq=normQ(cur.q);
+    if(nq){if(seen[nq])add(L,'This question is the same as the one on line '+seen[nq]+'.');else seen[nq]=L}
+    if(complete&&cur.answer&&byL[cur.answer]){
+      var list=WANT.map(function(l){return byL[l]});
+      var ai=WANT.indexOf(cur.answer);
+      var longest=Math.max.apply(null,list.map(function(t){return t.length}));
+      if(list[ai].length===longest&&list.filter(function(t){return t.length===longest}).length===1)
+        warnings.push({line:L,msg:'The right answer is the longest option. The rule is that it should never be the longest.'});
+      qs.push({line:L,q:cur.q,opts:list,a:ai,why:cur.why});
+    }
+    // one error per problem: the first thing to fix is the only thing shown, so the student fixes one line and checks again
+    if(!cur.flagged&&perr.length)errors.push(perr[0]);
+    cur=null;
+  }
+  /* One letter only: "B", "B." or "Option B" / "Choice B". Anything else is
+     rejected instead of guessed. The old code took the first A-D letter anywhere
+     in the line, so "Choice B" was read as C and "FALSE" as A. */
+  function answerLetter(raw){
+    var s=String(raw||'').trim().toUpperCase();
+    if(/^[A-D][.):]?$/.test(s))return s.charAt(0);
+    if(/^\(?[A-D]\)$/.test(s))return s.replace(/[()]/g,'');
+    var m=/^(?:OPTION|CHOICE|ANSWER)\s*[:.\-]?\s*([A-D])[.):]?$/.exec(s);
+    return m?m[1]:'';
+  }
+
+  lines.forEach(function(raw,idx){
+    var n=idx+1,t=raw.trim();
+    if(!t||/^#/.test(t))return;
+    var mQ=/^Q\s*[:.)]\s*(.*)$/i.exec(t);
+    if(mQ){close();cur={line:n,q:mQ[1].trim(),opts:[],answer:'',ansLine:0,why:''};return}
+    var mA=/^ANSWER\s*[:.)]?\s*(.*)$/i.exec(t);
+    if(mA){if(!cur){errors.push({line:n,msg:'This line comes before any question. Start with a Q: line.'});return}
+      var letter=answerLetter(mA[1]);
+      cur.answer=letter;cur.ansLine=n;
+      if(!letter){errors.push({line:n,msg:'ANSWER: '+(mA[1].trim()||'(empty)')+' must be one letter, A, B, C or D (or "Option B").'});cur.flagged=true}
+      return}
+    var mW=/^(WHY|BECAUSE|EXPLANATION)\s*[:.)]?\s*(.*)$/i.exec(t);
+    if(mW){if(!cur){errors.push({line:n,msg:'This line comes before any question. Start with a Q: line.'});return}
+      cur.why=mW[2].trim();return}
+    var mO=/^([A-Da-d])\s*[).:\-]\s*(.*)$/.exec(t);
+    if(mO){if(!cur){errors.push({line:n,msg:'This line comes before any question. Start with a Q: line.'});return}
+      cur.opts.push({letter:mO[1].toUpperCase(),text:mO[2].trim(),line:n});return}
+    if(cur)cur.flagged=true;
+    errors.push({line:n,msg:'I do not know this line. A question starts with Q:, then A) B) C) D), then ANSWER: and WHY:.'});
+  });
+  close();
+  errors.sort(function(a,b){return a.line-b.line});
+  warnings.sort(function(a,b){return a.line-b.line});
+  return {qs:qs,errors:errors,warnings:warnings};
+}
+
+function heroHTML(){
+  return '<div class="hero"><img class="oq-avatar hero-av" src="photo-192.webp" srcset="photo-96.webp 96w, photo-192.webp 192w" sizes="64px" width="64" height="64" alt="Mr. Ahmed Oqab" decoding="async"><h1>Make your own quiz</h1><p>Paste your questions, check every line, then play. Right answer +15, nothing lost for a wrong one, and every answer has a reason.</p></div>';
+}
+
+var PROMPT = "You are writing a multiple-choice quiz for a Grade 7 English class.\n\nTopic: [write your topic here]\n\nWrite exactly 30 questions on that topic.\n\nRules:\n1. Exactly 30 questions, in order. Do not number them.\n2. Every question has four options and only one correct answer.\n3. Nothing may be answered by typing a word: every question must be answerable by choosing one of the four options.\n4. Use American spelling, and keep the English simple and clear.\n5. Do not make the correct answer the longest option every time, and vary which letter is correct.\n6. Nothing about romance, and nothing against religion or culture.\n\nReturn only the questions, in exactly this format, with one blank line between questions, nothing before the first Q: and nothing after the last WHY:.\n\nQ: the question text\nA) first option\nB) second option\nC) third option\nD) fourth option\nANSWER: B\nWHY: one short sentence saying why that answer is right";
+function pasteHTML(){
+  return heroHTML()+'<div class="wrap">'+
+  '<div class="qcard">'+
+    '<div class="qtop"><span><b>1.</b> Your quiz</span><span class="pill">Seven lines for every question</span></div>'+
+    '<div class="fields">'+
+      '<label for="author">Your name<input id="author" maxlength="40" autocomplete="name" placeholder="e.g. Student 7E" value="'+esc(S.author)+'"></label>'+
+      '<label for="title">Quiz title<input id="title" maxlength="60" placeholder="My quiz" value="'+esc(S.title)+'"></label>'+
+    '</div>'+
+    '<p class="hint">Write each question as seven lines: Q:, then A) B) C) D), then ANSWER: and WHY:. Put a blank line between questions.</p>'+
+    '<details class="fmt"><summary>Show the format</summary><pre>Q: What is the past simple of "go"?\nA) goed\nB) went\nC) gone\nD) going\nANSWER: B\nWHY: "Went" is the past simple form of "go".</pre></details>'+
+    '<textarea id="ta" class="paste" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Paste your questions here" placeholder="Q: your question\nA) option\nB) option\nC) option\nD) option\nANSWER: B\nWHY: one short explanation"></textarea>'+
+    '<div class="actions"><button class="b-dark" data-act="example">Try an example</button><button class="b-dark" data-act="clear">Clear</button><span class="sp"></span><button class="b-blue big" id="playbtn" data-act="play" disabled>Play my quiz</button></div>'+
+  '</div>'+
+  '</div>'+
+  '<div class="qcard" style="margin-top:1rem">'+
+    '<div class="qtop"><span><b>Get 30 questions from ChatGPT</b></span><span class="pill">Paste it, then paste the answer back</span></div>'+
+    '<p class="hint">Copy this, change only the topic line, and send it to ChatGPT. Paste what comes back into the box above.</p>'+
+    '<pre id="aiprompt" style="white-space:pre-wrap;word-break:break-word;font-size:.86rem;background:#fffdf7;border:1px solid #d9d1c0;border-radius:.5rem;padding:.7rem;margin:0;overflow:visible">'+esc(PROMPT)+'</pre>'+
+    '<div class="actions"><button class="b-green" data-act="copyai">Copy the prompt</button><span class="hint" id="copyaistate"></span></div>'+
+  '</div>'+
+  '<div class="qcard" id="status" aria-live="polite"></div>'+
+  '<p class="more"><a href="how-to-make-a-quiz.html">How to make a quiz</a> - the format, a prompt for an AI, and the steps. <a href="#" data-act="teacher" style="margin-left:.6rem">Teacher: saved quizzes</a></p>'+
+  '</div>';
+}
+
+function statusHTML(res){
+  if(!String(S.text||'').trim())return '<div class="qtop"><span><b>2.</b> Check</span></div><p class="hint" style="margin:.4rem 0 0">Paste your questions above. The checker reads every line as you type and tells you what to fix.</p>';
+  var h='<div class="qtop"><span><b>2.</b> Check</span><span class="pill '+(res.errors.length?'bad':'ok')+'">'+(res.errors.length?res.errors.length+(res.errors.length===1?' problem':' problems')+' to fix':res.qs.length+(res.qs.length===1?' question ready':' questions ready'))+'</span></div>';
+  if(res.errors.length){
+    h+='<ul class="problems">'+res.errors.map(function(e){return '<li><span class="ln">Line '+e.line+'</span><span>'+esc(e.msg)+'</span></li>'}).join('')+'</ul>';
+    h+='<p class="hint" style="margin:.7rem 0 0">The quiz cannot start until these lines are fixed.</p>';
+  }else{
+    h+='<p class="hint" style="margin:.5rem 0 0">Every question has four options, one ANSWER: and one WHY:. You can play it now, save it to Community Quizzes, or send the link to a friend.</p>'+(String(S.author||'').trim()?'':'<p class="hint" style="margin:.2rem 0 0;color:#a63512">Add your name at the top: it shows on your own screen and in your library on this device, not on the quiz you share.</p>');
+  }
+  if(res.warnings.length){
+    h+='<p class="hint" style="margin:.8rem 0 .2rem"><b>Check these (they still play):</b></p><ul class="problems warn">'+res.warnings.map(function(e){return '<li><span class="ln">Line '+e.line+'</span><span>'+esc(e.msg)+'</span></li>'}).join('')+'</ul>';
+  }
+  if(!res.errors.length&&res.qs.length){
+    h+='<div class="actions"><button class="b-green" data-act="share">Copy a link for a friend</button>'+(S.teamGid?'<button class="b-blue" data-act="team">Play as a team</button>':'')+'</div><div id="sharebox"></div>';
+  }
+  return h;
+}
+
+function qwhyHTML(q,picked){
+  var h='';
+  if(picked!=null&&picked!==q.a)h+='<div class="qwhy wrong"><b>You picked '+LET[picked]+':</b> '+esc(q.opts[picked])+'</div>';
+  h+='<div class="qwhy"><b>Correct answer '+LET[q.a]+':</b> '+esc(q.opts[q.a])+'<br><b>Why it is right:</b> '+esc(q.why)+'</div>';
+  return h;
+}
+
+function playHTML(){
+  var q=S.quiz[S.i],n=S.quiz.length;
+  var h='<div class="wrap"><div class="topbar"><button class="b-dark" data-act="edit">\u2190 Edit</button><h2>'+esc(S.title||'My quiz')+'</h2>'+
+    '<span class="pill">Question '+(S.i+1)+' of '+n+'</span><span class="pill">Score '+(S.score>0?'+':'')+S.score+'</span>'+
+    ((window.OQE&&OQE.flagOn())?'<button class="b-dark endbtn" data-act="changemode" data-testid="creator-change-mode">Change mode</button>':'')+'<button class="b-red endbtn" data-act="finish">'+(S.i+1>=n?'Results':'End')+'</button></div>';
+  h+='<div class="qcard"><div class="qtop"><span>Question '+(S.i+1)+' \u00b7 '+ptsNow()+' pts</span><span>Made by '+esc(S.author||'a student')+'</span></div>';
+  h+='<div class="qtext">'+esc(q.q)+'</div><div class="choices">';
+  q.opts.forEach(function(t,i){
+    var st=S.revealed?(i===q.a?'right':i===S.picked?'wrong':'dim'):(i===S.picked?'picked':'idle');
+    h+='<button class="ch" data-act="pick" data-i="'+i+'" data-s="'+st+'" '+(S.revealed?'disabled':'')+'><i style="background:'+COLORS[i]+'">'+LET[i]+'</i><span>'+esc(t)+'</span></button>';
+  });
+  h+='</div>';
+  if(S.revealed){
+    h+=qwhyHTML(q,S.picked);
+    h+='<div class="actions"><span style="font-size:1.5rem">'+(S.picked===q.a?'<b style="color:#1c7d49">Correct +'+ptsNow()+'</b>':'<b style="color:#a63512">Wrong '+(-wrongNow())+'</b>')+'</span><button class="b-blue big" data-act="next">'+(S.i+1>=n?'See my score \u2192':'Next \u2192')+'</button></div>';
+  }
+  return h+'</div></div>';
+}
+
+function endHTML(){
+  var n=S.quiz.length;
+  return '<div class="wrap"><div class="qcard">'+
+  '<div class="qtop"><span>Finished</span><span>Made by '+esc(S.author||'a student')+'</span></div>'+
+  '<div class="qtext">Your score: '+S.score+'</div>'+
+  '<p style="text-align:center;margin:.2rem 0 0">'+S.correct+' of '+n+' correct. Right +'+ptsNow()+', wrong '+(-wrongNow())+'.</p>'+
+  '<p class="hint" id="savestate" style="text-align:center;margin:.7rem 0 0">'+esc(S.saveMsg||'')+'</p>'+
+  '<div style="margin-top:1rem;padding-top:.8rem;border-top:1px dashed #d9d1c0;text-align:left">'+
+    '<label style="display:flex;gap:.55rem;align-items:flex-start;font-weight:700;margin:.2rem 0 .4rem"><input type="checkbox" id="pubswitch" style="margin-top:.25rem"><span>Make this quiz visible to students</span></label>'+
+    '<p class="hint" style="margin:.1rem 0 .5rem" id="pubhint">Off by default. While it is off nothing leaves this device and no one else can see the quiz.</p>'+
+    '<div id="pubbox" hidden>'+
+    '<b>Send it to Mr. Ahmed to check</b>'+
+    '<p class="hint" style="margin:.25rem 0 .6rem">Pick the section and the grade. Mr. Ahmed checks every quiz before it appears.</p>'+
+    '<div class="actions" style="justify-content:flex-start">'+
+      '<label class="hint">Section <select id="secsubj">'+SUBJECTS.map(function(x){return '<option>'+esc(x)+'</option>'}).join('')+'</select></label>'+
+      '<label class="hint">Grade <select id="secgrade">'+GRADES.map(function(x){return '<option>'+esc(x)+'</option>'}).join('')+'</select></label>'+
+      '<button class="b-green" data-act="saveq">Send it to Mr. Ahmed</button>'+
+    '</div>'+
+    '<div id="signbox" hidden style="margin-top:.5rem;padding:.6rem;border:1px solid #d9d1c0;border-radius:.5rem;background:#fffdf7">'+
+      '<b>Sign in to send it to Mr. Ahmed</b>'+
+      '<p class="hint" style="margin:.25rem 0 .5rem">Use the student code and PIN your teacher gave you. The quiz goes to him to check; your name is not shown with it.</p>'+
+      '<div class="actions" style="justify-content:flex-start">'+
+        '<label class="hint">Student code <input id="stcode" autocomplete="username" placeholder="e.g. 7e-0001" style="font:inherit;padding:.4rem;border:1px solid #d9d1c0;border-radius:.4rem"></label>'+
+        '<label class="hint">PIN <input id="stpin" type="password" autocomplete="current-password" style="font:inherit;padding:.4rem;border:1px solid #d9d1c0;border-radius:.4rem;width:7rem"></label>'+
+        '<button class="b-green" data-act="signsend">Sign in and send</button>'+
+      '</div>'+
+    '</div>'+
+    '</div>'+
+    '<p class="hint" id="quizsavestate">'+esc(S.quizSaveMsg||'')+'</p>'+
+  '</div>'+
+  '<div class="actions" style="justify-content:center"><button class="b-blue big" data-act="again">Play again</button><button class="b-dark" data-act="edit">Change my questions</button><button class="b-green" data-act="share">Copy a link for a friend</button>'+(S.teamGid?'<button class="b-blue" data-act="team">Play as a team</button>':'')+'</div>'+
+  '<div id="sharebox"></div></div></div>';
+}
+
+function chooserHTMLPage(){
+  var qs=(S.quiz||[]).map(function(q){return {stem:q.q,options:q.opts,correctIndex:q.a,why:q.why}});
+  return '<div class="wrap">'+
+    OQE.chooserHTML({id:S.teamGid||'myoq',title:S.title||'My quiz',subject:'',questions:qs})+
+    '<div class="actions" style="justify-content:center"><button class="b-dark" data-act="edit">\u2190 Back to my quiz</button>'+
+      ((window.OQE&&OQE.flagOn())?'<button class="b-green" data-act="savefile" data-testid="save-file">Save the quiz as a file</button>':'')+'</div>'+
+    '<p class="hint" id="filestate" style="text-align:center;margin:.5rem 0 0"></p>'+
+    '</div>';
+}
+
+function linkHTML(){
+  return '<div class="wrap"><div class="qcard">'+
+  '<div class="qtop"><span>A quiz from a friend</span><span class="pill">'+qn(S.quiz.length)+'</span></div>'+
+  '<div class="qtext">'+esc(S.title||'My quiz')+'</div>'+
+  '<p style="text-align:center;margin:.2rem 0 0">Made by '+esc(S.author||'a student')+'</p>'+
+  '<div class="actions" style="justify-content:center"><button class="b-blue big" data-act="startlink">Play</button><button class="b-green" data-act="addlib">Add to my library</button><button class="b-dark" data-act="edit">Make my own quiz</button></div>'+
+  '<p class="hint" id="libstate" style="text-align:center;margin:.7rem 0 0">'+esc(S.libMsg||'')+'</p>'+
+  '</div></div>';
+}
+
+function badHTML(){
+  return '<div class="wrap"><div class="qcard">'+
+  '<div class="qtop"><span>Quiz link</span></div>'+
+  '<div class="qtext">This quiz link does not work</div>'+
+  '<p style="text-align:center;margin:.2rem 0 0">The link was cut short or changed. Ask your friend to send it again.</p>'+
+  '<div class="actions" style="justify-content:center"><button class="b-blue big" data-act="edit">Make my own quiz</button><button class="b-dark" data-act="teacher" hidden>Teacher</button></div>'+
+  '</div></div>';
+}
+
+function render(){
+  var app=$('#app');
+  if(S.screen==='play'||S.screen==='end'){document.body.className='play';app.innerHTML=S.screen==='play'?playHTML():endHTML();return}
+  document.body.className='';
+  if(S.screen==='chooser'){app.innerHTML=chooserHTMLPage();OQE.wireChooser(app,function(which){
+    if(which==='solo'){S.run=OQE.freeze('solo',S.title||'myoq');startQuiz(S.quiz);return}
+    if(!S.teamGid)addTeamGame();
+    S.run=OQE.freeze('team',S.teamGid||S.title||'myoq');
+    if(S.teamGid)location.href='team-vocab-unit8.html?g='+encodeURIComponent(S.teamGid);
+  });return}
+  if(S.screen==='link'){app.innerHTML=linkHTML();return}
+  if(S.screen==='bad'){app.innerHTML=badHTML();return}
+  if(S.screen==='saved'){app.innerHTML=teacherHTML();return}
+  app.innerHTML=pasteHTML();
+  var ta=$('#ta');if(ta)ta.value=S.text;
+  updateCheck();
+}
+
+function updateCheck(){
+  var res=parse(S.text);
+  S.last=res;
+  var box=$('#status');if(box)box.innerHTML=statusHTML(res);
+  var b=$('#playbtn');if(b)b.disabled=!(res.qs.length&&!res.errors.length);
+}
+
+function startQuiz(qs){
+  S.quiz=qs;S.i=0;S.picked=null;S.revealed=false;S.score=0;S.correct=0;S.saveMsg='';S.screen='play';render();
+}
+
+function pick(i){
+  if(S.revealed||!S.quiz)return;
+  var q=S.quiz[S.i];
+  S.picked=i;S.revealed=true;
+  if(i===q.a){S.score+=ptsNow();S.correct++}else{S.score-=wrongNow()}
+  render();
+}
+
+function next(){
+  if(S.i+1>=S.quiz.length){finish();return}
+  S.i++;S.picked=null;S.revealed=false;render();
+}
+
+var SUBJECTS=['English','Math','Science','Social Studies','Arabic','Islamic Studies','Computer','Art','Other'];
+var GRADES=['7','8','9','10','11','12'];
+
+/* Save into the Community Quizzes section. The section and grade are chosen here, at save
+   time. No student name is stored with the quiz: a quiz may be public, a student may not. */
+function saveToStudentQuizzes(){
+  if(!S.quiz||!S.quiz.length)return;
+  if(S.savedOnce){ var el0=$('#quizsavestate'); if(el0)el0.textContent='This quiz is already saved. Change a question to make a new one.'; return; }
+  var subj=($('#secsubj')||{}).value||'English';
+  var grade=($('#secgrade')||{}).value||'7';
+  var rec={id:'stu-'+Date.now().toString(36)+'-'+Math.floor(Math.random()*1e4).toString(36),
+    title:String(S.title||'My quiz'),subject:subj,grade:grade,n:S.quiz.length,at:Date.now(),
+    quiz:S.quiz,section:'student-quizzes',status:'pending'};
+  saveLocal(rec);
+  var el=$('#quizsavestate');
+  var say=function(t){ if(el)el.textContent=t; S.quizSaveMsg=t; };
+  S.pendingRec=rec;
+  if(window.OQZ&&OQZ.user&&OQZ.user()){ sendToTeacher(rec,say); return; }
+  say('Saved to Community Quizzes on this device: '+subj+' · Grade '+grade+'. Sign in below to send it to Mr. Ahmed.');
+  var box=$('#signbox'); if(box)box.hidden=false;
+}
+
+function sendToTeacher(rec,say){
+  var payload={title:rec.title,subject:rec.subject,grade:rec.grade,firstName:'',className:'',text:'',
+    questions:rec.quiz.map(function(q){return {q:q.q,opts:q.opts,ans:q.a,why:q.why};})};
+  try{
+    var guard=new Promise(function(_,rej){setTimeout(function(){rej(new Error('no answer from the server after 15 seconds'))},15000)});
+    Promise.race([OQZ.submit(payload),guard])
+      .then(function(){ S.savedOnce=true; var btn=document.querySelector('[data-act="saveq"]'); if(btn){btn.disabled=true;btn.textContent='Saved';}
+        say('Sent to Mr. Ahmed: '+rec.subject+' · Grade '+rec.grade+'. He checks it before it appears in Community Quizzes.'); var b=$('#signbox'); if(b)b.hidden=true; })
+      .catch(function(e){ say('It did not reach Mr. Ahmed: '+(e&&e.message?e.message:'unknown error')+'.'); });
+  }catch(e){
+    say('The send step failed: '+(e&&e.message?e.message:'unknown error')+'.');
+  }
+}
+
+function signInAndSend(){
+  var rec=S.pendingRec||null;
+  var say=function(t){ var el=$('#quizsavestate'); if(el)el.textContent=t; };
+  var code=(($('#stcode')||{}).value||'').trim();
+  var pin=(($('#stpin')||{}).value||'').trim();
+  if(!rec){ say('Save the quiz first, then sign in.'); return; }
+  if(!code||!pin){ say('Type your student code and PIN.'); return; }
+  if(!window.OQAccount||!OQAccount.signIn){ say('The sign-in service is not on this page. Open Community Quizzes and sign in there.'); return; }
+  say('Signing in…');
+  OQAccount.signIn(code,pin).then(function(){
+    return (window.OQZ&&OQZ.refreshUser)?OQZ.refreshUser():null;
+  }).then(function(){ sendToTeacher(rec,say); })
+   .catch(function(e){ say('Sign-in failed: '+(e&&e.message?e.message:'check the code and PIN')+'.'); });
+}
+
+function finish(){
+  S.screen='end';saveQuiz();addTeamGame();render();
+}
+
+/* hand the same questions to the Teams board so they play under the Teams rules */
+function addTeamGame(){
+  try{
+    if(!S.quiz||!S.quiz.length)return '';
+    var game=gameFromQuiz();
+    var games=store('oq8.games.v1',null);
+    if(!Array.isArray(games))games=[];
+    games=games.filter(function(g){return !(g&&g.id===game.id)});
+    games.push(game);put('oq8.games.v1',games);
+    S.teamGid=game.id;return game.id;
+  }catch(e){S.teamGid='';return ''}
+}
+
+function b64e(bytes){var s='';for(var i=0;i<bytes.length;i++)s+=String.fromCharCode(bytes[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function b64d(str){var s=String(str).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var bin=atob(s);var out=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out}
+
+/* The questions to share: the ones being played, or, on the paste screen, the
+   ones the checker can read from the box right now. Sharing must never depend on
+   having pressed Play first. */
+function shareQuestions(){
+  if(S.screen==='paste'){
+    var res=parse(S.text);
+    if(res.errors.length||!res.qs.length)return {qs:null,reason:'fix'};
+    return {qs:res.qs,reason:''};
+  }
+  if(S.quiz&&S.quiz.length)return {qs:S.quiz,reason:''};
+  return {qs:null,reason:'empty'};
+}
+
+function packQuiz(){
+  /* The share link carries no name: a quiz link gets forwarded, and a student's name must not ride in a URL. The maker's own screen still shows it. */
+  var pick=shareQuestions();
+  if(!pick.qs)return Promise.reject(new Error(pick.reason||'empty'));
+  var obj={v:1,a:'',t:String(S.title||'My quiz').slice(0,60),
+    s:String(S.subject||'').slice(0,30),g:String(S.grade||''),l:String(S.level||''),
+    q:pick.qs.map(function(q){return [q.q,q.opts,q.a,q.why]})};
+  var raw=new TextEncoder().encode(JSON.stringify(obj));
+  if(typeof CompressionStream==='function'){
+    try{
+      var cs=new CompressionStream('deflate-raw');
+      return new Response(new Blob([raw]).stream().pipeThrough(cs)).arrayBuffer().then(function(ab){return 'z'+b64e(new Uint8Array(ab))});
+    }catch(e){}
+  }
+  return Promise.resolve('u'+b64e(raw));
+}
+
+function checkObj(obj){
+  if(!obj||obj.v!==1||!Array.isArray(obj.q))throw new Error('bad');
+  if(!obj.q.length||obj.q.length>MAXQ)throw new Error('bad');
+  var out=[];
+  for(var i=0;i<obj.q.length;i++){
+    var it=obj.q[i];
+    if(!Array.isArray(it)||it.length<4)throw new Error('bad');
+    var q=String(it[0]||''),opts=it[1],a=it[2],why=String(it[3]||'');
+    if(!q||!why||q.length>MAXTXT||why.length>MAXTXT)throw new Error('bad');
+    if(!Array.isArray(opts)||opts.length!==4)throw new Error('bad');
+    if(!(a===0||a===1||a===2||a===3))throw new Error('bad');
+    var o=opts.map(function(x){return String(x||'')});
+    if(o.some(function(x){return !x||x.length>MAXTXT}))throw new Error('bad');
+    out.push({q:q,opts:o,a:a,why:why});
+  }
+  return {qs:out,author:String(obj.a||'').slice(0,60),title:String(obj.t||'My quiz').slice(0,80)};
+}
+
+function unpackQuiz(payload){
+  var kind=String(payload||'').charAt(0),body=String(payload||'').slice(1);
+  var bytes=b64d(body),p;
+  if(kind==='z'){
+    if(typeof DecompressionStream!=='function')return Promise.reject(new Error('This browser cannot open quiz links. Use Chrome or Safari.'));
+    var ds=new DecompressionStream('deflate-raw');
+    p=new Response(new Blob([bytes]).stream().pipeThrough(ds)).arrayBuffer();
+  }else if(kind==='u'){p=Promise.resolve(bytes.buffer)}
+  else return Promise.reject(new Error('bad'));
+  return p.then(function(ab){return checkObj(JSON.parse(new TextDecoder().decode(ab)))});
+}
+
+function quizLink(){
+  var p;
+  try{p=packQuiz()}catch(e){return Promise.reject(e)}
+  return p.then(function(payload){
+    /* The link goes to the shared chooser, not back into this editor: a friend
+       opening it gets Solo, Team and Live with the same questions. */
+    var dir=location.pathname.replace(/[^/]*$/,'');
+    return location.origin+dir+'#q='+payload;
+  });
+}
+
+function showShare(){
+  var box=$('#sharebox');if(!box)return;
+  box.innerHTML='<p class="hint" style="margin:.7rem 0 .3rem">Making the link...</p>';
+  quizLink().then(function(url){
+    S.link=url;
+    var warn=url.length>6000?'<p class="hint" style="color:#a63512">This quiz is big, so the link is long. Some apps cut long links.</p>':'';
+    box.innerHTML='<div class="sharebox"><p class="hint" style="margin:.7rem 0 .3rem">Send this link. Your friend gets your quiz; your name is not in the link.</p><input id="linkin" readonly value="'+esc(url)+'"><div class="actions"><button class="b-blue" data-act="copy">Copy link</button><span class="hint" id="copied" style="margin:0"></span></div>'+warn+'</div>';
+    var inp=$('#linkin');if(inp){inp.focus();inp.select()}
+  }).catch(function(e){
+    var why=String((e&&e.message)||'');
+    box.innerHTML='<p class="hint" style="color:#a63512">'+(why==='fix'?'Fix the problems above first, then make the link.':why==='empty'?'Write the questions above first, then make the link.':'The link could not be made in this browser.')+'</p>';
+  });
+}
+
+function copyLink(){
+  var inp=$('#linkin');if(!inp)return;
+  var url=inp.value;
+  function done(){var c=$('#copied');if(c)c.textContent='Copied.'}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){inp.select();try{document.execCommand('copy');done()}catch(e){}}) }
+  else{inp.select();try{document.execCommand('copy');done()}catch(e){}}
+}
+
+function saveFile(){
+  /* A file the teacher can carry to another device: questions only, no author,
+     no class, no account name. Import a quiz checks it before it can be used. */
+  if(!(window.OQE&&OQE.flagOn()))return;
+  if(!S.quiz||!S.quiz.length){var e0=$('#filestate');if(e0)e0.textContent='Make the quiz first, then save the file.';return}
+  var snap=OQE.snapshot({id:'',title:S.title||'My quiz',questions:(S.quiz||[]).map(function(q){
+    return {prompt:q.q,options:q.opts,correctIndex:q.a,explanation:q.why};
+  })});
+  var name=String(S.title||'my-quiz').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40)||'my-quiz';
+  try{
+    var blob=new Blob([JSON.stringify(snap,null,1)],{type:'application/json'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download=name+'.quiz.json';
+    document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);
+    var st=$('#filestate');if(st)st.innerHTML='Saved. On the other device, open <a href="import-quiz.html">Import a quiz</a> and choose this file.';
+  }catch(e){var st2=$('#filestate');if(st2)st2.textContent='This browser could not save the file.'}
+}
+
+function gameFromQuiz(){
+  var id='stu-'+Date.now().toString(36)+'-'+Math.floor(Math.random()*1e4).toString(36);
+  return {id:id,title:String(S.title||'My quiz'),desc:'Made by '+String(S.author||'a student')+' \u00b7 '+qn(S.quiz.length)+' \u00b7 student quiz',author:String(S.author||'a student'),src:'student',qs:S.quiz.map(function(q){return {q:q.q,c:q.opts,a:q.a,d:'advanced',p:PTS,w:q.why}})};
+}
+
+function saveLocal(rec){
+  var all=store(SAVE_KEY,[]);
+  if(!Array.isArray(all))all=[];
+  all.unshift(rec);all=all.slice(0,60);put(SAVE_KEY,all);
+}
+
+function addToLibrary(game){
+  var games=store(GAMES_KEY,null);
+  if(!Array.isArray(games))games=[];
+  if(games.some(function(g){return g&&g.id===game.id}))return true;
+  games.push(game);put(GAMES_KEY,games);return true;
+}
+
+var fbToken=null;
+function anonToken(){
+  if(!FB_KEY)return Promise.reject(new Error('cloud off'));
+  if(fbToken)return Promise.resolve(fbToken);
+  return fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+FB_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({returnSecureToken:true})})
+    .then(function(r){return r.json()}).then(function(j){if(!j.idToken)throw new Error('no token');fbToken=j.idToken;return fbToken});
+}
+
+function cloudSave(rec){
+  var base='https://firestore.googleapis.com/v1/projects/'+FB_PROJ+'/databases/(default)/documents/'+FB_COL;
+  return anonToken().then(function(tok){
+    var body={fields:{author:{stringValue:rec.author},title:{stringValue:rec.title},count:{integerValue:String(rec.n)},at:{timestampValue:new Date(rec.at).toISOString()},link:{stringValue:rec.link||''},quiz:{stringValue:JSON.stringify(rec.quiz)}}};
+    return fetch(base+'?key='+FB_KEY,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},body:JSON.stringify(body)});
+  }).then(function(r){if(!r.ok)throw new Error('cloud '+r.status);return true});
+}
+
+function addLinkToLibrary(){
+  if(!S.quiz||!S.quiz.length)return;
+  var game=gameFromQuiz();
+  var rec={id:game.id,author:String(S.author||'a student'),title:String(S.title||'My quiz'),n:S.quiz.length,at:Date.now(),quiz:S.quiz,link:S.linkUrl||''};
+  addToLibrary(game);saveLocal(rec);
+  S.libMsg='Saved to Practice Sets on this device. Open Practice Sets to see it.';
+  var el=$('#libstate');
+  if(el)el.innerHTML='Saved to <b>Practice Sets</b> on this device. <a href="index.html">Open Practice Sets</a> to see it.';
+}
+
+function saveQuiz(){
+  if(!S.quiz||!S.quiz.length)return;
+  var game=gameFromQuiz();
+  var rec={id:game.id,author:String(S.author||'a student'),title:String(S.title||'My quiz'),n:S.quiz.length,at:Date.now(),quiz:S.quiz,link:''};
+  addToLibrary(game);
+  saveLocal(rec);
+  var st=$('#savestate');
+  if(st)st.textContent='Saved in Practice Sets. Open Practice Sets to see it.';
+  quizLink().then(function(u){rec.link=u;}).catch(function(){});
+  cloudSave(rec).then(function(){
+    S.savedRec=rec;
+    if(st)st.innerHTML='Saved in <b>Practice Sets</b>. <a href="index.html">Open Practice Sets</a> to see it on this device with your name on it.';
+  }).catch(function(){
+    S.savedRec=rec;
+    if(st)st.innerHTML='Saved on this device and added to <a href="index.html">Practice Sets</a> on it. The shared copy is not online yet.';
+  });
+}
+
+var T={cloud:[],local:[],msg:''};
+function deviceTeacher(){
+  try{return !!localStorage.getItem('oq_teacher_uid')}catch(e){return false}
+}
+function unlocked(){try{return sessionStorage.getItem('oqg.teacher.unlocked')==='1'}catch(e){return false}}
+function teacherHTML(){
+  if(!unlocked()){
+    return '<div class="wrap"><div class="qcard"><div class="qtop"><span>Teacher</span><span class="pill">Saved quizzes</span></div>'+
+    '<p class="hint">Sign in as the teacher on the main site, then come back to this page to see every quiz saved from this site.</p>'+
+    '<div class="actions">'+(deviceTeacher()?'<button class="b-green big" data-act="unlock">Open my saved quizzes on this device</button>':'')+'<a class="b-blue big" href="/" target="_blank" rel="noopener">Sign in on the main site</a><button class="b-dark" data-act="edit">\u2190 Back</button></div>'+
+    (deviceTeacher()?'<p class="hint">This device was signed in as the teacher before, so you can open the saved list here without signing in again.</p>':'')+
+    '<p class="hint" id="terr" style="color:#a63512"></p></div></div>';
+  }
+  return '<div class="wrap"><div class="qcard"><div class="qtop"><span>Saved quizzes</span><span class="pill">Teacher</span></div>'+
+  '<p class="hint" id="tstat">Loading...</p><ul class="slist" id="tlist"></ul>'+
+  '<div class="actions"><button class="b-dark" data-act="edit">\u2190 Back</button><button class="b-dark" data-act="refresh">Refresh</button></div></div></div>';
+}
+
+function savedRows(){
+  var rows=[];
+  T.cloud.forEach(function(r){rows.push(r)});
+  T.local.forEach(function(r){if(!rows.some(function(x){return x.id===r.id}))rows.push(r)});
+  rows.sort(function(a,b){return (b.at||0)-(a.at||0)});
+  return rows;
+}
+
+function paintSaved(){
+  var list=$('#tlist'),st=$('#tstat');if(!list||!st)return;
+  var rows=savedRows();
+  st.innerHTML=T.msg||(''+rows.length+(rows.length===1?' quiz':' quizzes')+' saved.');
+  list.innerHTML=rows.length?rows.map(function(r){
+    var d=new Date(r.at||Date.now());
+    return '<li><span class="who">'+esc(r.title||'My quiz')+'</span><span class="meta">Made by '+esc(r.author||'a student')+' \u00b7 '+qn(r.n||0)+' \u00b7 '+esc(d.toLocaleDateString())+'</span><span class="sp"></span><button class="b-blue" data-act="playsaved" data-id="'+esc(r.id)+'">Play</button></li>';
+  }).join(''):'<li><span class="meta">Nothing saved yet.</span></li>';
+}
+
+function loadSaved(){
+  var local=store(SAVE_KEY,[]);T.local=Array.isArray(local)?local:[];
+  T.msg='';
+  paintSaved();
+  var base='https://firestore.googleapis.com/v1/projects/'+FB_PROJ+'/databases/(default)/documents/'+FB_COL;
+  anonToken().then(function(tok){
+    return fetch(base+'?key='+FB_KEY+'&pageSize=200',{headers:{'Authorization':'Bearer '+tok}});
+  }).then(function(r){if(!r.ok)throw new Error('read '+r.status);return r.json()}).then(function(j){
+    var docs=(j&&j.documents)||[];
+    T.cloud=docs.map(function(d){
+      var f=d.fields||{};
+      var quiz=[];try{quiz=JSON.parse((f.quiz&&f.quiz.stringValue)||'[]')}catch(e){}
+      var at=Date.parse((f.at&&f.at.timestampValue)||'')||0;
+      return {id:d.name,author:(f.author&&f.author.stringValue)||'a student',title:(f.title&&f.title.stringValue)||'My quiz',n:Number((f.count&&f.count.integerValue)||quiz.length||0),at:at,quiz:quiz};
+    });
+    T.msg='';paintSaved();
+  }).catch(function(){
+    T.msg='Showing the quizzes saved on this device. The shared list is not online yet.';
+    paintSaved();
+  });
+}
+
+function openSaved(){
+  S.screen='saved';render();
+  if(unlocked())loadSaved();
+}
+
+function unlockTeacher(){
+  var err=$('#terr');
+  var uid='';
+  try{uid=localStorage.getItem('oq_teacher_uid')||''}catch(e){}
+  if(uid){try{sessionStorage.setItem('oqg.teacher.unlocked','1')}catch(e){}render();loadSaved();return}
+  if(err)err.textContent='This device is not signed in as the teacher. Sign in on the main site first.';
+}
+
+function playSaved(id){
+  var all=T.local.concat(T.cloud);
+  var rec=all.filter(function(r){return r.id===id})[0];
+  if(!rec||!rec.quiz||!rec.quiz.length)return;
+  try{
+    var c=checkObj({v:1,a:rec.author,t:rec.title,q:rec.quiz});
+    S.author=c.author;S.title=c.title;startQuiz(c.qs);
+  }catch(e){}
+}
+
+function saveDraft(){
+  // nothing is written to this device: on a shared laptop the next student must not
+  // inherit the previous one's name or questions, so the page always opens clean
+  try{localStorage.removeItem(DRAFT_KEY)}catch(e){}
+}
+
+document.addEventListener('click',function(e){
+  var el=e.target&&e.target.closest?e.target.closest('[data-act]'):null;
+  if(!el)return;
+  var act=el.getAttribute('data-act');
+  if(act==='example'){e.preventDefault();S.text=EXAMPLE;var ta=$('#ta');if(ta)ta.value=S.text;updateCheck();saveDraft();return}
+  if(act==='clear'){S.text='';var t2=$('#ta');if(t2)t2.value='';updateCheck();saveDraft();return}
+  if(act==='play'){var res=parse(S.text);if(res.qs.length&&!res.errors.length){if(UQE){S.quiz=res.qs;S.title=S.title||'My quiz';S.screen='chooser';render();return}startQuiz(res.qs)}return}
+  if(act==='pick'){pick(Number(el.getAttribute('data-i')));return}
+  if(act==='next'){next();return}
+  if(act==='finish'){finish();return}
+  if(act==='again'){if(UQE){S.screen='chooser';render();return}startQuiz(S.quiz.slice());return}
+  if(act==='edit'){e.preventDefault();S.screen='paste';S.quiz=null;render();return}
+  if(act==='share'){showShare();return}
+  if(act==='savefile'){saveFile();return}
+  if(act==='changemode'){S.screen='chooser';S.picked=null;S.revealed=false;render();window.scrollTo(0,0);return}
+  if(act==='team'){if(S.teamGid)location.href='team-vocab-unit8.html?g='+encodeURIComponent(S.teamGid);return}
+  if(act==='saveq'){try{saveToStudentQuizzes()}catch(err){var es=document.getElementById('quizsavestate');if(es)es.textContent='Save failed: '+(err&&err.message?err.message:err);}return}
+  if(act==='signsend'){signInAndSend();return}
+  if(act==='copy'){copyLink();return}
+  if(act==='copyai'){var el=document.getElementById('aiprompt');var st=document.getElementById('copyaistate');
+    var txt=el?el.textContent:PROMPT;
+    try{navigator.clipboard.writeText(txt).then(function(){if(st)st.textContent='Copied. Paste it into ChatGPT.';},function(){if(st)st.textContent='Press Ctrl+C to copy the box.';});}
+    catch(err){if(st)st.textContent='Press Ctrl+C to copy the box.';}
+    return}
+  if(act==='startlink'){if(UQE){S.screen='chooser';render();return}startQuiz(S.quiz);return}
+  if(act==='addlib'){addLinkToLibrary();return}
+  if(act==='teacher'){e.preventDefault();openSaved();return}
+  if(act==='unlock'){unlockTeacher();return}
+  if(act==='refresh'){loadSaved();return}
+  if(act==='playsaved'){playSaved(el.getAttribute('data-id'));return}
+});
+
+document.addEventListener('change',function(e){
+  var id=e.target&&e.target.id;
+  if(id==='pubswitch'){
+    var box=document.getElementById('pubbox'), hint=document.getElementById('pubhint');
+    if(box) box.hidden=!e.target.checked;
+    if(hint) hint.textContent = e.target.checked
+      ? 'On. The quiz can now be sent to Mr. Ahmed; he still checks it before any student sees it.'
+      : 'Off by default. While it is off nothing leaves this device and no one else can see the quiz.';
+  }
+});
+document.addEventListener('input',function(e){
+  var id=e.target&&e.target.id;
+  if(id==='ta'){S.text=e.target.value;updateCheck();saveDraft()}
+  else if(id==='author'){S.author=e.target.value;saveDraft()}
+  else if(id==='title'){S.title=e.target.value;saveDraft()}
+});
+
+document.addEventListener('keydown',function(e){
+  if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  if(S.screen==='play'&&S.quiz){
+    var k=String(e.key||'').toLowerCase();
+    if(!S.revealed&&'abcd'.indexOf(k)>=0){var i=LET.indexOf(k.toUpperCase());if(i>=0&&i<S.quiz[S.i].opts.length)pick(i)}
+    else if(!S.revealed&&'1234'.indexOf(k)>=0){var j=Number(k)-1;if(j<S.quiz[S.i].opts.length)pick(j)}
+    else if(e.key==='Enter'&&S.revealed){next()}
+  }
+});
+
+function boot(first){
+  // a draft saved by an older build is removed on sight, and never restored
+  try{localStorage.removeItem(DRAFT_KEY)}catch(e){}
+  if(first){S.text='';S.author='';S.title='';}
+  var m=/#q=([A-Za-z0-9_-]+)/.exec(location.hash||'');
+  if(m){
+    unpackQuiz(m[1]).then(function(r){
+      /* A shared link carries its own questions, so the link is a door too: it
+         opens only a quiz that passes the same check the maker applies. */
+      var _v=(window.OQV?OQV.check(r.qs.map(function(x){return {q:x.q,c:x.opts,a:x.a,w:x.why}})):{ok:true,errors:[]});
+      if(!_v.ok){ S.screen='bad'; S.badWhy=_v.errors[0].msg; render(); return; }
+      S.quiz=r.qs;S.author=r.author;S.title=r.title||'My quiz';S.screen='link';S.linkUrl=location.href;S.libMsg='';render();
+    }).catch(function(){S.screen='bad';render()});
+    return;
+  }
+  render();
+}
+window.addEventListener('hashchange',function(){boot(false)});
+boot(true);
+})();
+</script>
+
+<div data-oqfooter></div>
+<script src="/shared/footer.js?v=v1.28"></script>
+<script src="/shared/firebase-config.js?v=v1.28"></script>
+<script src="/shared/quizzes.js?v=v1.28"></script>
+<script src="/shared/account.js?v=v1.28"></script>
+<script src="/shared/nav.js?v=v1.28"></script>
+</body>
+</html>

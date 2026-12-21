@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/shared/env-scope.js"></script><meta name="robots" content="index,follow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My quizzes | Oqab Practice</title>
+<meta name="description" content="The quizzes you made on this device: edit, delete, copy, share, or change who can see them.">
+<link rel="icon" href="../assets/logo/1-icon-512.png">
+<style>
+  :root{--ink:#1d1b16;--bg:#fbf7ee;--card:#fffdf7;--line:#d9d1c0;--navy:#123566;--green:#1c7d49;--blue:#1a8fd6;--red:#a63512}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+  .wrap{max-width:52rem;margin:0 auto;padding:1rem}
+  h1{font-size:1.5rem;margin:.4rem 0 .3rem}
+  .sub{color:#5b5347;margin:0 0 1rem}
+  .row{background:var(--card);border:2px solid var(--line);border-radius:.7rem;padding:.9rem;margin:0 0 .8rem;display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
+  .row .meta{flex:1 1 16rem}
+  .row b{display:block}
+  .small{font-size:.9rem;color:#5b5347}
+  .btn{font:inherit;font-weight:700;border:0;border-radius:.5rem;padding:.55rem .9rem;min-height:2.6rem;cursor:pointer;text-decoration:none;color:#fff;display:inline-block}
+  .b-dark{background:var(--navy)}.b-blue{background:var(--blue)}.b-green{background:var(--green)}.b-red{background:var(--red)}
+  .pill{display:inline-block;font-size:.78rem;font-weight:700;padding:.15rem .5rem;border-radius:1rem;background:#e8e2d2;color:#4a4437;margin-left:.4rem}
+  .empty{background:var(--card);border:2px dashed var(--line);border-radius:.7rem;padding:1.2rem;text-align:center}
+  .note{margin-top:1rem;font-size:.9rem;color:#5b5347}
+</style>
+<script src="/shared/count-guard.js?v=v1.28"></script>
+</head>
+<body>
+<div class="wrap">
+  <p style="margin:.2rem 0 .6rem"><a href="index.html" style="color:var(--navy);font-weight:700;text-decoration:none">&larr; Quiz Sets</a></p>
+  <h1>My quizzes</h1>
+  <p class="sub">Your quizzes, saved to your account. Open them on any device, edit them, share them, or change who can see them.</p>
+  <p class="small" id="status" data-testid="sync-status" style="min-height:1.4rem;font-weight:700"></p>
+  <div id="list"></div>
+  <div id="localwrap"></div>
+  <p class="note" id="note"></p>
+  <p><a class="btn b-green" href="create-quiz.html">Create another quiz</a></p>
+</div>
+<script src="/shared/firebase-config.js?v=v1.28"></script>
+<script src="/shared/quizzes.js?v=v1.28"></script>
+<script src="/shared/account.js?v=v1.28"></script>
+<script>
+(function () {
+  'use strict';
+  var KEY = 'oqg.games.v1';
+  function read() { try { var a = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function write(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function b64e(bytes) { var s = ''; for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function pack(g) {
+    var obj = { v: 1, a: '', t: String(g.title || 'My quiz').slice(0, 60), q: (g.qs || []).map(function (q) { return [q.q, q.c, q.a, q.w || '']; }) };
+    return 'u' + b64e(new TextEncoder().encode(JSON.stringify(obj)));
+  }
+  function link(g) { return location.origin + location.pathname.replace(/[^/]*$/, '') + '#q=' + pack(g); }
+  function mine() { return read().filter(function (g) { return g && g.madeHere && Array.isArray(g.qs) && g.qs.length; }); }
+  function $(id) { return document.getElementById(id); }
+  function status(t) { var el = $('status'); if (el) el.textContent = t || ''; }
+
+  /* Saving, Saved, Offline, Sync failed - said plainly, with a retry. */
+  var retry = null, adoptedNote = 0, signedIn = false, drawTries = 0;
+  function say(state, what) {
+    if (state === 'saving') status('Saving...');
+    else if (state === 'saved') { status('Saved to your account.'); retry = null; }
+    else if (state === 'offline') { status('You are offline. Your change is kept here and can be retried.'); retry = what; }
+    else if (state === 'failed') {
+      /* Never leave a refusal silent: the reason goes on screen and stays there
+         until the next action, because a write that fails quietly reads as a
+         write that worked. */
+      status('That did not save: ' + ((what && what.msg) ? what.msg : 'the account refused the write') + '. Nothing was changed.');
+      retry = what;
+    }
+    else status('');
+  }
+  function run(what) {
+    say('saving');
+    return what.go().then(function (r) { say('saved'); return r; }, function (e) {
+      var offline = (typeof navigator !== 'undefined' && navigator.onLine === false);
+      say(offline ? 'offline' : 'failed', { go: what.go, msg: (e && e.message) || '' });
+      throw e;
+    });
+  }
+  function retryButton() {
+    if (!retry) return '';
+    return '<p><button class="btn b-blue" data-act="retry" data-testid="retry">Try again</button></p>';
+  }
+
+  function cloudRows() {
+    var list = (window.OQZ && OQZ.mine) ? OQZ.mine() : [];
+    if (!list.length) return '';
+    return '<h2 style="font-size:1.1rem;margin:1rem 0 .5rem">In your account</h2>' + list.map(function (g, i) {
+      var vis = g.visibility || 'private';
+      var label = vis === 'public' ? 'Public' : (vis === 'draft' ? 'Draft' : 'Private');
+      var qs = g.questions || g.qs || [];
+      var n = (typeof g.count === 'number' && isFinite(g.count)) ? g.count : qs.length;
+      return '<div class="row" data-testid="cloud-row-' + i + '">' +
+        '<div class="meta"><b>' + esc(g.title || 'Untitled') + '<span class="pill" data-testid="cloud-vis-' + i + '">' + label + '</span></b>' +
+        '<span class="small">' + esc(g.subject || 'No subject') + ' · Grade ' + esc(g.grade || '-') + ' · ' + n + ' questions</span></div>' +
+        '<a class="btn b-dark" data-testid="cloud-open-' + i + '" data-id="' + esc(g.id) + '" href="/quizzes/play/?id=' + encodeURIComponent(g.id) + '">Play</a>' +
+        '<a class="btn b-blue" data-testid="cloud-edit-' + i + '" data-id="' + esc(g.id) + '" href="create-quiz.html?edit=' + encodeURIComponent(g.id) + '">Edit</a>' +
+        '<button class="btn b-green" data-act="cloud-share" data-i="' + i + '" data-id="' + esc(g.id) + '" data-testid="cloud-share-' + i + '">Share</button>' +
+        '<button class="btn b-dark" data-act="cloud-copy" data-i="' + i + '" data-id="' + esc(g.id) + '" data-testid="cloud-copy-' + i + '">Duplicate</button>' +
+        '<select class="btn b-dark" data-act="cloud-vis" data-i="' + i + '" data-id="' + esc(g.id) + '" data-testid="cloud-privacy-' + i + '" style="color:#fff">' +
+          ['public', 'private', 'draft'].map(function (v) { return '<option value="' + v + '"' + (v === vis ? ' selected' : '') + '>' + (v === 'public' ? 'Public' : v === 'draft' ? 'Draft' : 'Private') + '</option>'; }).join('') +
+        '</select>' +
+        '<button class="btn b-red" data-act="cloud-delete" data-i="' + i + '" data-id="' + esc(g.id) + '" data-testid="cloud-delete-' + i + '">Delete</button>' +
+        '</div>';
+    }).join('');
+  }
+
+  function localRows() {
+    /* A draft that is already in an account is not a draft any more, and a
+       draft another account took belongs to that account: on a shared laptop
+       the next student must not see it, let alone be offered "Save to my
+       account" for it. */
+    var user = (window.OQZ && OQZ.user) ? OQZ.user() : null;
+    var all = mine().filter(function (g) {
+      if (!g.adoptedBy) return true;
+      return !!(user && g.adoptedBy === user.uid);
+    });
+    if (!all.length) return '';
+    return '<h2 style="font-size:1.1rem;margin:1rem 0 .5rem">On this device</h2>' +
+      '<p class="small">These are drafts kept in this browser. Save one to your account to open it on another device.</p>' +
+      all.map(function (g, i) {
+        return '<div class="row" data-testid="quiz-row-' + i + '">' +
+          '<div class="meta"><b>' + esc(g.title) + '<span class="pill">' + (g.adoptedBy ? 'In your account' : 'Draft') + '</span></b>' +
+          '<span class="small">' + esc(g.subject || 'No subject') + ' · Grade ' + esc(g.grade || '-') + ' · ' + g.qs.length + ' questions</span></div>' +
+          '<a class="btn b-dark" data-testid="open-' + i + '" href="' + link(g) + '">Play</a>' +
+          '<a class="btn b-blue" data-testid="edit-' + i + '" href="create-quiz.html?edit=' + encodeURIComponent(g.id) + '">Edit</a>' +
+          (g.adoptedBy
+            ? (g.adoptedId ? '<a class="btn b-green" data-testid="in-account-' + i + '" href="/quizzes/play/?id=' + encodeURIComponent(g.adoptedId) + '">Open in your account</a>' : '')
+            : '<button class="btn b-green" data-act="import" data-i="' + i + '" data-id="' + esc(g.id) + '" data-testid="import-' + i + '">Save to my account</button>') +
+          '<button class="btn b-red" data-act="delete" data-i="' + i + '" data-id="' + esc(g.id) + '" data-testid="delete-' + i + '">Delete</button>' +
+          '</div>';
+      }).join('');
+  }
+
+  function draw() {
+    var keep = $('status') ? $('status').textContent : '';
+    /* The cached user is filled when the module loads, which can be before the
+       account layer has signed in - that is how a signed-in teacher was told to
+       sign in. Ask the live session, and redraw when the answer changes. */
+    var user = (window.OQZ && OQZ.user) ? OQZ.user() : null;
+    if (!user && window.OQZ && OQZ.whoami) {
+      OQZ.whoami().then(function (me) {
+        if (me) { signedIn = true; draw(); }
+      }, function () {});
+    }
+    var known = user || signedIn;
+    $('list').innerHTML = known ? cloudRows() : '<div class="empty"><b>Sign in to see the quizzes saved to your account.</b><p class="small">Your drafts on this device are below.</p></div>';
+    /* The account's quizzes arrive after the first draw. If the session is known
+       but the list is still empty, look again rather than showing a signed-in
+       teacher an empty page. */
+    if (known && window.OQZ && OQZ.mine && !OQZ.mine().length && drawTries < 12) {
+      drawTries++; setTimeout(draw, 600);
+    } else if (known && window.OQZ && OQZ.mine && OQZ.mine().length) { drawTries = 0; }
+    $('localwrap').innerHTML = localRows();
+    $('note').innerHTML = (window.OQZ && OQZ.error && OQZ.error() ? '<b>' + esc(OQZ.error()) + '</b><br>' : '') +
+      (retry ? retryButton() : '');
+    /* A failure message survives a redraw; a success message does not. */
+    if (keep && keep.indexOf('did not save') >= 0 && $('status')) $('status').textContent = keep;
+    if (adoptedNote && $('status') && !$('status').textContent) {
+      $('status').textContent = (adoptedNote === 1 ? '1 quiz from this device was added to your account.' : adoptedNote + ' quizzes from this device were added to your account.');
+    }
+    if (!mine().length && user && !(OQZ.mine() || []).length) {
+      $('list').innerHTML = '<div class="empty"><b>No quizzes in your account yet.</b><p class="small">Create one and it appears here on every device you sign in on.</p></div>';
+    }
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!b) return;
+    var act = b.getAttribute('data-act'), i = parseInt(b.getAttribute('data-i'), 10);
+    var wantId = b.getAttribute('data-id') || '';
+    if (act === 'retry') { if (retry) run(retry).then(draw, draw); return; }
+    var all = read(), list = mine(), g = list[i];
+    /* The row is found by its quiz id, not by where it sat when the page drew:
+       a redraw between the click and this handler used to leave the lookup empty
+       and the action did nothing, with nothing said. */
+    var cloudList = (window.OQZ && OQZ.mine) ? OQZ.mine() : [];
+    var cloud = (wantId && cloudList.filter(function (q) { return q && q.id === wantId; })[0]) || cloudList[i] || null;
+    if (wantId && g && g.id !== wantId) {
+      g = list.filter(function (x) { return x && x.id === wantId; })[0] || g;
+      if (g) { at = all.findIndex(function (x) { return x && x.id === g.id; }); }
+    }
+    var isCloudAct = act && act.indexOf('cloud-') === 0;
+    if (isCloudAct && !cloud) {
+      status('That quiz is not in your account any more. Reloading the list.');
+      draw();
+      return;
+    }
+    var at = g ? all.findIndex(function (x) { return x && x.id === g.id; }) : -1;
+
+    if (act === 'delete' && g) {
+      if (!confirm('Delete "' + g.title + '"? This cannot be undone.')) return;
+      if (at >= 0) all.splice(at, 1);
+      write(all); draw();
+    } else if (act === 'import' && g) {
+      /* Consent is the click itself, and it saves THIS draft only. The sign-in
+         adoption must not then sweep every other draft in the same visit, and
+         the draft must remember it is in the account so it stops offering to
+         save itself again. */
+      adoptRan = true;
+      var draft = g;
+      run({ go: function () {
+        return OQZ.publish({ title: draft.title, subject: draft.subject, grade: draft.grade, count: draft.qs.length,
+          questions: draft.qs.map(function (q) { return { q: q.q, opts: q.c, ans: q.a, why: q.w || '' }; }) }, 'private');
+      } }).then(function (acctId) {
+        try {
+          var lib = read();
+          var at2 = -1;
+          for (var k = 0; k < lib.length; k++) if (lib[k] && lib[k].id === draft.id) { at2 = k; break; }
+          if (at2 >= 0 && acctId) {
+            lib[at2].adoptedBy = (window.OQZ && OQZ.user && OQZ.user()) ? OQZ.user().uid : 'me';
+            lib[at2].adoptedId = acctId;
+            write(lib);
+          }
+        } catch (e) {}
+        $('note').textContent = 'Saved to your account as a private quiz. This draft is in your account now, so there is nothing left to save from here.';
+        draw();
+      }, draw);
+    } else if (act === 'cloud-share' && cloud) {
+      /* Pressing Share must show the link, not just try to copy it: a teacher who
+         cannot see the result cannot tell whether anything happened. The link is
+         the account link, which is the one that survives an edit. */
+      var url = location.origin + '/quizzes/play/?id=' + encodeURIComponent(cloud.id);
+      var vis = cloud.visibility || 'private';
+      var why = vis === 'public'
+        ? 'Anyone with this link can open the quiz.'
+        : (vis === 'draft' ? 'This quiz is a Draft, so the link only opens for you. Set it to Public above to let students in.'
+                            : 'This quiz is Private right now, so the link only opens for you. Set it to Public above to let students in.');
+      var box = document.getElementById('sharebox');
+      if (!box) { box = document.createElement('div'); box.id = 'sharebox'; var host = document.getElementById('list'); (host ? host.parentNode : document.body).insertBefore(box, host ? host.nextSibling : null); }
+      box.innerHTML = '<div class="card" data-testid="share-panel" style="border:2px solid #1f6b4f;border-radius:.7rem;padding:.9rem;margin:.8rem 0;background:#fff">' +
+        '<b data-testid="share-title">Link for "' + esc(cloud.title || 'this quiz') + '"</b>' +
+        '<p class="small" data-testid="share-explain" style="margin:.3rem 0">This is the link to give students. It stays the same when you edit the quiz, and you can switch it Private or Public later.</p>' +
+        '<p class="small" data-testid="share-visibility" style="margin:.3rem 0">' + esc(why) + '</p>' +
+        '<input readonly data-testid="share-url" value="' + esc(url) + '" style="width:100%;font:inherit;padding:.5rem;border:1px solid #c9bfa9;border-radius:.5rem;background:#fbf7ee" onclick="this.select()">' +
+        '<div style="margin-top:.5rem"><button class="btn b-green" data-testid="share-copy" data-url="' + esc(url) + '">Copy the link</button>' +
+        '<span class="small" data-testid="share-copied" style="margin-left:.6rem"></span></div></div>';
+      box.scrollIntoView({ block: 'nearest' });
+      /* The panel is the result, always. If the system share sheet is missing or
+         refuses, say which, so the button never reads as dead. */
+      var say = box.querySelector('[data-testid="share-copied"]');
+      if (navigator.share) {
+        try {
+          var pr = navigator.share({ title: cloud.title, url: url });
+          if (pr && pr.catch) pr.catch(function () { if (say) say.textContent = 'The share sheet is not available here. Copy the link above.'; });
+        } catch (e) { if (say) say.textContent = 'The share sheet is not available here. Copy the link above.'; }
+      } else if (say) {
+        say.textContent = 'Copy the link above and send it to your students.';
+      }
+    } else if (act === 'cloud-copy' && cloud) {
+      /* A copy is a new private draft; the original is never touched. */
+      run({ go: function () { return OQZ.duplicate(cloud.id); } })
+        .then(function () { $('note').textContent = 'Copied as a new private draft.'; draw(); }, draw);
+    } else if (act === 'cloud-delete' && cloud) {
+      if (!confirm('Delete "' + (cloud.title || 'this quiz') + '" from your account? This cannot be undone.')) return;
+      run({ go: function () { return OQZ.remove(cloud.id); } }).then(draw, draw);
+    }
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-testid="share-copy"]') : null;
+    if (!b) return;
+    var url = b.getAttribute('data-url');
+    var say = document.querySelector('[data-testid="share-copied"]');
+    var input = document.querySelector('[data-testid="share-url"]');
+    if (input) { input.select(); try { document.execCommand('copy'); } catch (err) {} }
+    if (navigator.clipboard) navigator.clipboard.writeText(url).catch(function () {});
+    if (say) say.textContent = 'Copied. Paste it to your students.';
+  });
+  document.addEventListener('change', function (e) {
+    var b = e.target.closest ? e.target.closest('select[data-act="cloud-vis"]') : null;
+    if (!b) return;
+    var i = parseInt(b.getAttribute('data-i'), 10), wantId = b.getAttribute('data-id') || '';
+    var list = (window.OQZ && OQZ.mine) ? OQZ.mine() : [];
+    var cloud = (wantId && list.filter(function (q) { return q && q.id === wantId; })[0]) || list[i] || null;
+    if (!cloud) { status('That quiz is not in your account any more. Reloading the list.'); draw(); return; }
+    run({ go: function () { return OQZ.setVisibility(cloud.id, b.value); } }).then(draw, draw);
+  });
+
+  /* The cached user can be empty if this module loaded before the account layer
+     finished signing in, and OQZ.ready fires before Firebase has restored a
+     saved session - so a page opened straight after signing in used to run the
+     adoption while it still looked signed out, and give up. Ask the live session
+     instead, and wait for it to answer before deciding there is nothing to do. */
+  var adoptRan = false;
+  function accountWork(tries) {
+    if (!window.OQZ || !OQZ.whoami) { draw(); return; }
+    OQZ.whoami().then(function (me) {
+      if (!me) {
+        draw();
+        if (tries < 12) setTimeout(function () { accountWork(tries + 1); }, 700);
+        return;
+      }
+      signedIn = true;
+      draw();
+      if (adoptRan) return;
+      adoptRan = true;
+      (OQZ.refreshUser ? OQZ.refreshUser() : Promise.resolve(null))
+        .then(function () { return (OQZ.refresh ? OQZ.refresh() : null); })
+        /* Quizzes made on this device before signing in belong in the account.
+           One at a time, once each, and never one that another account already
+           took (shared laptops). Says what it did, then redraws. */
+        .then(function () { return (OQZ.adoptDevice ? OQZ.adoptDevice() : null); })
+        .then(function (r) {
+          if (r && r.adopted) {
+            status(r.adopted === 1 ? '1 quiz from this device was added to your account.' : r.adopted + ' quizzes from this device were added to your account.');
+            adoptedNote = r.adopted;
+          } else if (r && r.failed) {
+            status('Your quizzes on this device could not be added to your account yet: ' + (r.stopped || 'the account refused it') + '. They are still on this device.');
+          }
+          draw();
+        }, draw);
+    }, function () { draw(); });
+  }
+  accountWork(0);
+  draw();
+})();
+</script>
+</body>
+</html>
