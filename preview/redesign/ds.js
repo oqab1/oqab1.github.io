@@ -423,7 +423,7 @@
       }
       if (b) { b.querySelector("[data-def]").textContent = w.def; b.querySelector("[data-ex]").textContent = "“" + w.ex + "”"; }
       card.classList.remove("is-flipped"); flipped = false;
-      var c = vf.querySelector("[data-count]"); if (c) c.textContent = (i2 + 1) + " / " + list.length;
+      var c = vf.querySelector("[data-cardcount]"); if (c) c.textContent = (i2 + 1) + " / " + list.length;
       var k = vf.querySelector("[data-known]"); if (k) k.textContent = Object.keys(known).length;
       var bar = vf.querySelector("[data-vbar]"); if (bar) bar.style.width = Math.round((Object.keys(known).length / list.length) * 100) + "%";
     }
