@@ -39,6 +39,7 @@ button{margin-top:1rem;background:var(--green);color:#fff;border:0;border-radius
 
     <label for="rp-quiz">Which quiz? (its title, or paste its link)</label>
     <input id="rp-quiz" name="quiz" type="text" maxlength="200" required>
+    <input id="rp-quizid" name="quiz_id" type="hidden" value="">
 
     <label for="rp-why">What is wrong with it?</label>
     <select id="rp-why" name="reason" required>
@@ -64,6 +65,14 @@ button{margin-top:1rem;background:var(--green);color:#fff;border:0;border-radius
 </div>
 <script>
 (function () {
+  /* A card's Report link arrives with the quiz already named, so the report
+     does not depend on the person retyping the title correctly. */
+  try {
+    var p = new URLSearchParams(location.search);
+    var t = p.get('title'), id = p.get('quiz');
+    if (t) { document.getElementById('rp-quiz').value = t; }
+    if (id) { document.getElementById('rp-quizid').value = id; }
+  } catch (e) {}
   var f = document.getElementById('rp');
   f.addEventListener('submit', function () {
     /* Say what happened even when the send is slow: a silent form reads as a

@@ -114,6 +114,7 @@ document.write('<script src="'+(new URLSearchParams(location.search).get('fixtur
               ? '<a class="btn small" data-testid="play" href="play.html?id=' + encodeURIComponent(q.id) + (new URLSearchParams(location.search).get('fixture') ? '&fixture=' + encodeURIComponent(new URLSearchParams(location.search).get('fixture')) : '') + '">Play</a>'
               : '<a class="btn small" href="play.html?id=' + encodeURIComponent(q.id) + '&mode=solo">Play solo</a>' +
                 '<a class="btn small ghost" href="play.html?id=' + encodeURIComponent(q.id) + '&mode=team">Team game</a>') +
+            '<a class="btn small ghost" data-testid="report" href="report.html?quiz=' + encodeURIComponent(q.id) + '&title=' + encodeURIComponent(q.title || '') + '" title="Report this quiz to Mr. Ahmed">Report</a>' +
           '</div></article>';
       }).join('');
     }
