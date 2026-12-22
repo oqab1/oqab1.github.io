@@ -22,7 +22,7 @@
   'use strict';
   if (w.OqabMascot) return;
 
-  var VERSION = '1.2.1';
+  var VERSION = '1.2.2';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -437,7 +437,7 @@
     function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
     function clearTimers() { timers.forEach(clearTimeout); timers = []; }
 
-    var INK = {idle:[-842, -1622, 2186, 2197],open:[-931,-1182,2468,1744],t01:[-640,-1542,1920,2119],t02:[-766,-1147,2130,1469],f01:[-669,-1737,1874,1391],f02:[-599,-1459,1839,1112],f03:[-762,-1057,1785,680],f04:[-699,-1057,1736,752],f05:[-601,-1057,1642,1300],f06:[-606,-1057,1651,1712],l01:[-714,-1655,1976,2084],l02:[-794,-1186,2253,1766],blink:[-331,-1152,669,1300],celebrate:[-896, -1641, 2227, 2216],encourage:[-369,-1145,735,1293],look:[-339,-1152,676,1300],point:[-591,-1152,1189,1300],reading:[-939, -1697, 2285, 2272],sleep:[-354,-1145,698,1300],thinking:[-398,-1145,787,1300],wave:[-487,-1152,966,1300]};
+    var INK = {idle:[-842, -1622, 2186, 2197],open:[-931,-1182,2468,1744],t01:[-640,-1542,1920,2119],t02:[-766,-1147,2130,1469],f01:[-669,-1737,1874,1391],f02:[-599,-1459,1839,1112],f03:[-762,-1057,1785,680],f04:[-699,-1057,1736,752],f05:[-601,-1057,1642,1300],f06:[-606,-1057,1651,1712],l01:[-714,-1655,1976,2084],l02:[-794,-1186,2253,1766],blink:[-331,-1152,669,1300],celebrate:[-896, -1641, 2227, 2216],encourage:[-369,-1145,735,1293],look:[-339,-1152,676,1300],point:[-591,-1152,1189,1300],reading:[-939, -1697, 2285, 2272],blink:[-878, -1622, 2303, 2197],sleep:[-354,-1145,698,1300],thinking:[-398,-1145,787,1300],wave:[-487,-1152,966,1300]};
     /* the drawing's real footprint, in the same units as the anchor: the canvas
        is 2600 wide but the character inside it is not, and sizing the box to the
        canvas is what hung the bird out of a narrow slot and widened the page */
@@ -488,7 +488,7 @@
     /* Only the V6 drawings exist on the server. A state that asks for a
        drawing we do not have falls back to the standing pose instead of
        swapping in an empty layer, which is what a 404 src does. */
-    var ART = {idle:1,open:1,t01:1,t02:1,f01:1,f02:1,f03:1,f04:1,f05:1,f06:1,l01:1,l02:1,reading:1,celebrate:1};
+    var ART = {idle:1,open:1,t01:1,t02:1,f01:1,f02:1,f03:1,f04:1,f05:1,f06:1,l01:1,l02:1,reading:1,celebrate:1,blink:1};
     function hasArt(n){ return !!ART[n]; }
 
     /* Crossfade to a pose. The two layers swap, so a change is a dissolve of
