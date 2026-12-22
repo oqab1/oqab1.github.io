@@ -22,7 +22,7 @@
   'use strict';
   if (w.OqabMascot) return;
 
-  var VERSION = '1.4.0';
+  var VERSION = '1.4.1';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -628,7 +628,7 @@
           { transform: 'translate(' + (dir * 0.30 * hh) + 'px,' + (-0.25 * hh) + 'px) rotate(' + (dir * -1.2) + 'deg)', opacity: 1, offset: .76 },
           { transform: 'translate(' + (dir * 0.05 * hh) + 'px,' + (-0.05 * hh) + 'px) rotate(0deg)', opacity: 1, offset: .94 },
           { transform: 'translate(0,0) rotate(0deg)', opacity: 1, offset: 1 }
-        ], { duration: D, easing: 'cubic-bezier(.32,.62,.28,1)' });
+        ], { duration: D, easing: 'cubic-bezier(.32,.62,.28,1)', fill: 'both' });
         /* the capture hook reads this: the path, the frame clock and the
            settle all live on one timeline, so freezing the animation and
            cutting the matching frame gives the exact state at any time */
