@@ -1507,3 +1507,34 @@ body.is-projector .game-bar__title small{color:var(--ink-soft)!important}
   background:#2F6B54;
   color:#FFFFFF;
 }
+
+/* ---------- header: one row, shorter, and a phone that keeps one line ----
+   Measured before: 68px on one row, 108px whenever the nav and the tools
+   cluster could not share the line (1280). Everything below trims the row and
+   holds it on one line from 1200 up. */
+.hdr{min-height:56px;gap:clamp(.45rem,1.1vw,.9rem);row-gap:.25rem}
+.brand__mark{width:34px;height:34px;padding:2px}
+.brand__name{font-size:1rem;line-height:1.02}
+.brand__name small{font-size:.62rem;letter-spacing:.12em}
+.nav{gap:0}
+.nav a{padding:.4rem .56rem;font-size:.95rem}
+.hdr__tools{gap:.22rem}
+.icon-btn{width:38px;height:38px}
+@media (min-width:1200px){.hdr{flex-wrap:nowrap}}
+
+/* ---------- breathing room, not emptiness ------------------------------ */
+.hero{padding-block:clamp(1.5rem,2.6vw,2.2rem) clamp(2rem,4vw,3rem)}
+.section{padding-block:clamp(2rem,4vw,3.4rem)}
+.section--tight{padding-block:clamp(1.4rem,2.6vw,2.2rem)}
+
+/* ---------- the three hero buttons: one alignment, one shape ----------- */
+.hero__ctas .cta{text-align:start;align-items:stretch;justify-content:flex-start;min-height:5.2rem}
+.hero__ctas .cta b,
+.hero__ctas .cta small{text-align:start}
+
+/* Join Live on the dark ground: the navy button sat on a navy page, so it had
+   no edge at all. It keeps its navy identity with a lifted surface and a
+   visible border. */
+[data-theme="dark"] .cta--live{background:#16324C;border-color:#3A5A76}
+[data-theme="dark"] .cta--live:hover{background:#1B3C5A;border-color:#4A6E8C}
+[data-theme="dark"] .cta--live small{color:#C9D3D8}
