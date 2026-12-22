@@ -441,9 +441,9 @@
 
     /* ---- entry: the flight, once per session ---- */
     var entryDone = false;
-    function entry() {
+    function entry(force) {
       if (entryDone) return; entryDone = true;
-      if (!cfg.entry || prefersLess() || reduceMotion() || ss('oqm.entry') === '1') {
+      if (!force && (!cfg.entry || prefersLess() || reduceMotion() || ss('oqm.entry') === '1')) {
         pose('idle', 0); ss('oqm.entry', '1'); startIdle(); return;
       }
       ss('oqm.entry', '1');
@@ -623,6 +623,9 @@
     var api = {
       version: VERSION,
       open: openPanel,
+      /* play the welcome again on demand: the page's own once-per-session gate
+         is untouched, this is for a demo, a test, or a capture */
+      replay: function () { entryDone = false; entry(true); return api; },
       close: closePanel,
       pose: function (n, ms) { quiet = false; pose(n, ms); return api; },
       /* short encouragement after a right answer */
