@@ -382,6 +382,13 @@ body.play .oqfoot,body.play [data-oqfooter]{display:none}
 html.dark .qbar{background:#232c3f;color:#f4f0e6;border-color:rgba(255,255,255,.22)}
 @media (max-width:420px){.qname{font-size:.95rem}.qmeta{font-size:.78rem}.qbar{padding:.35rem .5rem}}
 
+/* Power-up badges carry the power-up's own identity colour instead of the shared pink. */
+.qtop .badge[title^="Steal:"]{background:#7C3B57;color:#FFF7EC}
+.qtop .badge[title^="Power Swap:"]{background:#2F6B54;color:#FFF7EC}
+.qtop .badge[title^="Freeze:"]{background:#245C77;color:#FFF7EC}
+.qtop .badge[title^="Double or Nothing:"]{background:#8C5A1E;color:#FFF7EC}
+.qtop .badge[title^="50:50:"]{background:#4A4E77;color:#FFF7EC}
+.qtop .badge[title^="Shield:"]{background:#5A6B3A;color:#FFF7EC}
 </style>
 <script src="/preview/shared/count-guard.js?v=v1.33"></script>
 </head>
