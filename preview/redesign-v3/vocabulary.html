@@ -16,6 +16,9 @@
   /* Word-of-the-day card: the falcon docks to the page-head slot and hangs over
      this card's text column. A right gutter keeps the definition and the example
      whole at every width, and the bird stands in the clear. */
+  /* The falcon docks to the page head, so it must live inside that head own height: anchored at its top-right, standing below the anchor, it stays clear of the side column at every scroll position. */
+  .page-head{position:relative;padding-bottom:.5rem}
+  .page-head .mascot-slot{position:absolute!important;left:auto!important;right:1.5rem!important;top:.6rem!important;bottom:auto!important;width:1px!important;height:1px!important}
   .card[data-wotd] [data-def],.card[data-wotd] .wotd__ex{padding-right:3.6rem}
   @media (max-width:600px){.card[data-wotd] [data-def],.card[data-wotd] .wotd__ex{padding-right:2.6rem}}
 </style>
