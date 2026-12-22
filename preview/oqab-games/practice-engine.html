@@ -273,6 +273,126 @@ html.dark .qbar{background:#232c3f;color:#f4f0e6;border-color:rgba(255,255,255,.
  body.play #teamrow .team .sc{font-size:1.6rem}
  body.play #teamrow .team .tn{font-size:.95rem}
 }
+
+/* power-up colour identity: one calm tone per power-up on the modal, its icon disc,
+   its heading and its earned chip. Names, icons and rules are unchanged. */
+.sp-card{--pu:#4A4E77;--pu-text:#4A4E77;--pu-ink:#FFFDF8}
+.sp-card.sp-steal{--pu:#7C3B57;--pu-text:#7C3B57}
+.sp-card.sp-swap{--pu:#2F6B54;--pu-text:#2F6B54}
+.sp-card.sp-freeze{--pu:#245C77;--pu-text:#245C77}
+.sp-card.sp-double{--pu:#8C5A1E;--pu-text:#8C5A1E}
+.sp-card.sp-fifty{--pu:#4A4E77;--pu-text:#4A4E77}
+.sp-card.sp-shield{--pu:#5A6B3A;--pu-text:#5A6B3A}
+.sp-card .sp-ico{display:flex;align-items:center;justify-content:center;width:7.6rem;height:7.6rem;margin:0 auto .2rem;border-radius:999px;background:color-mix(in srgb,var(--pu) 14%,#fffdf7);box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--pu) 38%,transparent)}
+.sp-card h2{color:var(--pu-text)}
+.sp-card .sp-earn{background:var(--pu);color:var(--pu-ink)}
+html.dark .sp-card.sp-steal{--pu:#3C2A3B;--pu-text:#DAC8D0;--pu-ink:#DAC8D0}
+html.dark .sp-card.sp-swap{--pu:#1E3C3A;--pu-text:#C5D6CF;--pu-ink:#C5D6CF}
+html.dark .sp-card.sp-freeze{--pu:#1A3747;--pu-text:#C2D1D9;--pu-ink:#C2D1D9}
+html.dark .sp-card.sp-double{--pu:#423625;--pu-text:#DFD1C0;--pu-ink:#DFD1C0}
+html.dark .sp-card.sp-fifty{--pu:#293147;--pu-text:#CCCDD9;--pu-ink:#CCCDD9}
+html.dark .sp-card.sp-shield{--pu:#2F3C30;--pu-text:#D1D6C8;--pu-ink:#D1D6C8}
+html.dark .sp-card .sp-ico{background:color-mix(in srgb,var(--pu) 45%,#1e1e28);box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--pu) 70%,transparent)}
+html.dark .sp-card .sp-earn{background:var(--pu);color:var(--pu-ink)}
+html.dark .toast{background:#eee;color:#222}
+@media(max-width:719px){.teams{position:static;margin:1rem 0 1rem;padding:.4rem;gap:.35rem;border-radius:.5rem}
+.team{flex:1 1 4.6rem;max-width:none;border-width:3px;padding:.15rem .25rem}.team .sc{font-size:1.4rem}.team .tn{font-size:.8rem;min-height:1.2rem}.team .adj button{min-height:1.6rem;width:1.9rem}.team.turn-on{transform:none}}
+@media(min-width:720px){
+html{font-size:calc(var(--scale) * clamp(16px, min(1.35vw, 2.4vh), 44px))}
+.wrap{max-width:none;padding:.8rem 2rem 6rem}
+.board{grid-template-columns:repeat(5,1fr);gap:.9rem}
+.tile{aspect-ratio:auto;height:calc((100vh - 24.5rem)/var(--rows,4) - .9rem);min-height:4.5rem;font-size:3.4rem}
+.tile small{font-size:1.4rem}
+.turn{font-size:1.7rem}
+.qcard{padding:.8rem 1.6rem}
+.qtext{font-size:2.5rem;margin:.4rem 0 .8rem}
+.choices{gap:.7rem}
+.ch{font-size:1.9rem;min-height:4.4rem;padding:.5rem 1.1rem;border-radius:.8rem}
+.ch i{width:3rem;height:3rem;font-size:1.7rem}
+.award{margin-top:.5rem}.actions{margin-top:.5rem}
+.qtop{font-size:1.3rem}.wrap{padding-top:.5rem}
+.actions button,.award .chip{font-size:1.5rem;min-height:3.4rem}
+.award span{font-size:1.5rem}
+.topbar h2{font-size:1.8rem}.topbar button{font-size:1.3rem}
+.teams{padding:.5rem .8rem}
+.team{max-width:none;border-width:5px;padding:.4rem .8rem}
+.team .tn{font-size:1.4rem;min-height:1.7rem}.team .sc{font-size:2.8rem}
+.team .adj button{min-height:1.9rem;width:2.8rem;font-size:1.1rem}
+.nav .brand{font-size:1.5rem}.nav button{font-size:1.2rem}.nav .tool{font-size:1.2rem;min-height:2.6rem}
+.hero h1{font-size:3.2rem}.hero p{font-size:1.3rem}
+.grid{grid-template-columns:repeat(auto-fill,minmax(22rem,1fr));gap:1.4rem}
+.card .hd{font-size:1.5rem}.desc{font-size:1.1rem}.btns button{font-size:1.2rem}
+.pod{font-size:2rem}.pod.first{font-size:2.6rem}.podium{max-width:60rem}
+.slide .qtext{font-size:3rem}
+.timer{height:1rem}
+}
+
+/* compact nav (added v1.1): keeps the top bar on one row on a phone */
+/* the secondary tools live in the shared drawer now, so the page bar keeps only its links */
+#nav .tool{display:none!important}
+#nav-more-panel{position:fixed;right:.5rem;z-index:60;background:#fffdf7;border:1px solid #ded3bf;border-radius:.6rem;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:.45rem;display:flex;flex-direction:column;gap:.4rem;min-width:11.5rem}
+#nav-more-panel[hidden]{display:none}
+#nav-more-panel .tool{display:block;width:100%;text-align:left;background:#f4efe4;color:#2b2b2b;border:1px solid #ded3bf;border-radius:.4rem;min-height:2.7rem;font-size:1rem;padding:.5rem .7rem;margin:0}
+html.dark #nav-more-panel{background:#262a3d;border-color:#3a4157}
+html.dark #nav-more-panel .tool{background:#1b1d2a;color:#eee;border-color:#3a4157}
+.nav.compact{gap:.15rem}
+@media(max-width:430px){.nav .brand{font-size:1.05rem;margin-right:.2rem}.nav button{padding:.5rem .45rem}.nav .navhome{margin-left:0;padding:.5rem .45rem}}
+
+ /* v1.4: readable headings on the dark patterned background (Review/Board) */
+ body.mode-bg .topbar h2,body.mode-bg .topbar .pill{color:#fff}
+ body.mode-bg .credit{color:#FAF7EF}
+ body.mode-bg .credit a{color:#D9A441}
+.visits{display:inline-block;margin-top:.55rem;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#FAF7EF;border-radius:2rem;padding:.25rem .85rem;font-size:.95rem}
+.visits b{color:#fff;font-weight:normal}
+.visits{color:#FAF7EF}
+ .qwhy.wrong{background:#fff3ee;border-left-color:#c2410c}
+.qwhy{margin-top:.7rem;background:#eef6ff;border-left:6px solid var(--blue);border-radius:.5rem;padding:.6rem .8rem;font-size:1.05rem;line-height:1.35;color:#10233d;text-align:left}
+ .slide .qwhy{font-size:1.6rem}
+ /* v1.4: keep the toast away from the heading */
+ .toast{top:auto;bottom:1.1rem}
+@media(max-width:560px){.topbar{flex-wrap:nowrap;gap:.3rem;padding:.35rem .2rem;margin-bottom:.4rem}.topbar h2{font-size:.9rem;line-height:1.15;white-space:normal;overflow-wrap:anywhere;text-align:left;min-width:0;flex:1 1 auto}.topbar .pill{font-size:.85rem;flex:0 0 auto}.topbar button{font-size:.9rem;padding:.35rem .5rem;flex:0 0 auto}.topbar .endbtn{margin-left:0}}
+.sp-hint{color:#a63512;font-weight:700;margin:0 0 .5rem}
+.sp-earn{font-size:1.7rem;font-weight:800;text-align:center;color:#0b2545;background:#ffe9a8;border-radius:.7rem;padding:.8rem 1rem;margin:0 0 .9rem;line-height:1.2}
+html.dark .sp-earn{background:#4a3c12;color:#ffe9a8}
+/* Pinned score bar during play: the team row sticks to the top of the screen
+   for the whole game, the site header and the play sub-bar scroll away, and the
+   row keeps a fixed compact height so names and scores stay readable across a room. */
+body.play .oqhead{position:static}
+body.play .topbar{position:static}
+body.play .wrap{display:flex;flex-direction:column}
+body.play #teamrow{order:-3;position:sticky;top:0;z-index:80;margin:0 0 .35rem;padding:.25rem .45rem;max-height:none;
+  background:rgba(40,40,40,.98);border-bottom:1px solid rgba(255,255,255,.18);box-shadow:0 4px 12px rgba(0,0,0,.28);
+  display:flex;flex-wrap:nowrap;gap:.4rem;align-items:stretch;overflow:hidden}
+body.play #teamrow .team{flex:1 1 0;min-width:0;padding:.12rem .35rem;border-width:4px;display:flex;flex-direction:column;justify-content:center}
+body.play #teamrow .team .tn{font-size:clamp(.95rem,1.5vw,1.3rem);font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.play #teamrow .team .sc{font-size:clamp(1.5rem,3vw,2.3rem);font-weight:800;line-height:1.05}
+body.play .turn{order:-1}
+body:has(#teamrow){padding-bottom:0}
+body.play:has(#teamrow){padding-bottom:7.5rem}
+/* one counter and one End button at desktop: the pinned row carries them */
+@media (min-width:900px){body.play .topbar [data-testid="progress"]{display:none}body.play .topbar .endbtn{display:none}}
+
+/* compact end-session button inside the pinned row (desktop only) */
+body.play #teamrow .oqend{display:flex;align-items:center;gap:.45rem;flex:0 0 auto;margin-left:.35rem}
+body.play #teamrow .oqprog{font-size:.82rem;font-weight:800;color:#dbe4ef;letter-spacing:.02em}
+body.play #teamrow .oqendbtn{font:inherit;font-size:.86rem;font-weight:800;padding:.32rem .62rem;border-radius:.45rem;border:1px solid #b23b2e;background:#b23b2e;color:#fff;cursor:pointer;line-height:1.1}
+body.play #teamrow .oqendbtn:hover{background:#98301f;border-color:#98301f}
+@media (max-width:899px){body.play #teamrow .oqend{display:none}}
+
+
+body.play .oqfoot,body.play [data-oqfooter]{display:none}
+.oq-saved{display:inline-block;background:#fff3d6;border:1px solid #e2c17a;color:#7a5b13;border-radius:1rem;padding:.05rem .5rem;font-size:.75rem;font-weight:700;letter-spacing:.02em}
+/* The quiz name bar: the real quiz name on top of the play screen, with the
+   counter, the score and the seconds under it. One line each with an ellipsis,
+   so a 70-character name cannot push the question down a phone. It carries its
+   own light background because it sits on the cream card on the question screen
+   and straight on the dark play background on the board. */
+.qbar{margin:0 0 .55rem;padding:.4rem .6rem;border-radius:.5rem;background:#fffdf7;color:#12233b;border:1px solid rgba(0,0,0,.14);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.qname{font-weight:800;font-size:1rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.qmeta{font-size:.82rem;opacity:.85;margin-top:.12rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html.dark .qbar{background:#232c3f;color:#f4f0e6;border-color:rgba(255,255,255,.22)}
+@media (max-width:420px){.qname{font-size:.95rem}.qmeta{font-size:.78rem}.qbar{padding:.35rem .5rem}}
+
 </style>
 <script src="/preview/shared/count-guard.js?v=v1.33"></script>
 </head>
