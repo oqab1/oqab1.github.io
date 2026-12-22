@@ -83,37 +83,7 @@
   --t-1:160ms; --t-2:260ms; --t-3:520ms; --t-4:760ms;
 }
 
-[data-theme="dark"]{
-  --navy:#081726;
-  --navy-deep:#050F1A;
-  --green:#57BA8C;
-  --green-strong:#6FCCA0;
-  --green-tint:#13301F;
-  --gold:#E9BA62;
-  --gold-strong:#F3CD86;
-  --gold-tint:#2A2214;
 
-  --paper:#0A1725;
-  --paper-2:#0D1E2E;
-  --surface:#122638;
-  --surface-2:#0F2131;
-  --line:#22384A;
-  --line-strong:#2F4A5E;
-
-  --ink:#EDE7DA;
-  --ink-soft:#D3DCE4;
-  --muted:#9FB0BE;
-  --on-dark:#F7F3E8;
-  --on-dark-muted:#A9BAC8;
-
-  --ok:#57BA8C; --ok-tint:#12301F;
-  --warn:#E9BA62; --warn-tint:#2A2214;
-  --bad:#F0806F; --bad-tint:#331714;
-
-  --sh-1:0 1px 2px rgba(0,0,0,.4);
-  --sh-2:0 8px 22px rgba(0,0,0,.45);
-  --sh-3:0 20px 48px rgba(0,0,0,.55);
-}
 
 /* ---------- 2. Base ------------------------------------------------------ */
 *,*::before,*::after{box-sizing:border-box}
@@ -1479,3 +1449,38 @@ body.is-projector .game-bar__title small{color:var(--ink-soft)!important}
    last control was being pushed past the edge. Wrapping is the graceful failure: the
    tools drop to a second line instead of running off the page. */
 .hdr{flex-wrap:wrap;row-gap:.35rem}
+
+/* Dark palette overrides. This block MUST stay last in the build: the
+   palette :root above is declared again in this layer, and an equal-specificity
+   rule that comes later would win. Moving it earlier silently disables dark mode. */
+[data-theme="dark"]{
+  --navy:#081726;
+  --navy-deep:#050F1A;
+  --green:#57BA8C;
+  --green-strong:#6FCCA0;
+  --green-tint:#13301F;
+  --gold:#E9BA62;
+  --gold-strong:#F3CD86;
+  --gold-tint:#2A2214;
+
+  --paper:#0A1725;
+  --paper-2:#0D1E2E;
+  --surface:#122638;
+  --surface-2:#0F2131;
+  --line:#22384A;
+  --line-strong:#2F4A5E;
+
+  --ink:#EDE7DA;
+  --ink-soft:#D3DCE4;
+  --muted:#9FB0BE;
+  --on-dark:#F7F3E8;
+  --on-dark-muted:#A9BAC8;
+
+  --ok:#57BA8C; --ok-tint:#12301F;
+  --warn:#E9BA62; --warn-tint:#2A2214;
+  --bad:#F0806F; --bad-tint:#331714;
+
+  --sh-1:0 1px 2px rgba(0,0,0,.4);
+  --sh-2:0 8px 22px rgba(0,0,0,.45);
+  --sh-3:0 20px 48px rgba(0,0,0,.55);
+}
