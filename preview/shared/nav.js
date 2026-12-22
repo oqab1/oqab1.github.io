@@ -1,21 +1,26 @@
 /* Site navigation drawer. Injects a menu button and a side drawer on any page.
    Items marked soon:true render as plain text, never as a dead link. */
 (function () {
+  /* One header per page. A page that has been converted carries the header component
+     (header.site-header); this runtime bar would be a second header above it, so it
+     stands down and leaves the page alone. Every unconverted page has no .site-header
+     and is unaffected. */
+  try { if (document.querySelector('header.site-header')) return; } catch (e) {}
   var NAV_ITEMS = [
-    { label: 'Home', href: '/preview/' },
-    { label: 'Quiz Sets', href: '/preview/oqab-games/' },
-    { label: 'Vocabulary', href: '/preview/english-vocabulary/' },
-    { label: 'MAP', href: '/preview/map-training/' },
-    { label: 'Skill Lessons', href: '/preview/skill-practice/' },
-    { label: 'Grammar', href: '/preview/grammar-grade-7/' },
-    { label: 'Community Quizzes', href: '/preview/quizzes/' },
-    { label: 'Diagnostic', href: '/preview/diagnostic/' }
+    { label: 'Home', href: '/' },
+    { label: 'Quiz Sets', href: '/oqab-games/' },
+    { label: 'Vocabulary', href: '/english-vocabulary/' },
+    { label: 'MAP', href: '/map-training/' },
+    { label: 'Skill Lessons', href: '/skill-practice/' },
+    { label: 'Grammar', href: '/grammar-grade-7/' },
+    { label: 'Community Quizzes', href: '/quizzes/' },
+    { label: 'Diagnostic', href: '/diagnostic/' }
   ];
   var DRAWER_EXTRA = [
-    { label: 'For parents', href: '/preview/#parents' },
-    { label: 'About Mr. Ahmed Oqab', href: '/preview/about/' },
-    { label: 'Suggestions', href: '/preview/suggestions/' },
-    { label: 'Privacy notice', href: '/preview/privacy/' }
+    { label: 'For parents', href: '/#parents' },
+    { label: 'About Mr. Ahmed Oqab', href: '/about/' },
+    { label: 'Suggestions', href: '/suggestions/' },
+    { label: 'Privacy notice', href: '/privacy/' }
   ];
   var WA = 'https://wa.me/966599840950';
   var path = location.pathname.replace(/\/index\.html$/, '/');
@@ -41,7 +46,7 @@
   nav.setAttribute('aria-label', 'Site menu');
   nav.setAttribute('aria-hidden', 'true');
   nav.innerHTML =
-    '<div class="oqnav-head"><img class="oqnav-mark" src="/preview/assets/logo/header-56-3x.png" width="44" height="44" alt="" decoding="async"><div class="t">Oqab English<span class="s">Mr. Ahmed Oqab</span></div>' +
+    '<div class="oqnav-head"><img class="oqnav-mark" src="/assets/logo/header-56-3x.png" width="44" height="44" alt="" decoding="async"><div class="t">Oqab English<span class="s">Mr. Ahmed Oqab</span></div>' +
     '<button type="button" class="oqnav-close" aria-label="Close menu">&times;</button></div><ul></ul>' +
     '<a class="oqnav-wa wa" href="' + WA + '" target="_blank" rel="noopener">WhatsApp +966 59 984 0950</a>';
 
@@ -87,7 +92,7 @@
     signinRow.innerHTML = '';
     var a = document.createElement('a');
     a.className = 'oqnav-acct';
-    a.href = '/preview/account/';
+    a.href = '/account/';
     if (st.signedIn) {
       a.style.display = 'flex'; a.style.alignItems = 'center'; a.style.gap = '.45rem'; a.style.flexWrap = 'wrap';
       a.appendChild(accountAvatar(st, 'oqnav-acct-av'));
@@ -149,7 +154,7 @@
   var inline = document.createElement('nav');
   inline.className = 'oqhead-inline';
   inline.setAttribute('aria-label', 'Main sections');
-  ['Home|/preview/', 'Quiz Sets|/preview/oqab-games/', 'Vocabulary|/preview/oqab-games/#vocab-teams', 'MAP|/preview/map-training/', 'Grammar|/preview/grammar-grade-7/'].forEach(function (pair) {
+  ['Home|/', 'Quiz Sets|/oqab-games/', 'Vocabulary|/oqab-games/#vocab-teams', 'MAP|/map-training/', 'Grammar|/grammar-grade-7/'].forEach(function (pair) {
     var bits = pair.split('|');
     var a = document.createElement('a');
     a.href = bits[1];
@@ -162,9 +167,9 @@
 
   var brand = document.createElement('a');
   brand.className = 'oqbrand';
-  brand.href = '/preview/';
+  brand.href = '/';
   brand.setAttribute('aria-label', 'Oqab English - home');
-  brand.innerHTML = '<img class="oqbrand-mark" src="/preview/assets/logo/header-56-3x.png" srcset="/preview/assets/logo/header-56-3x.png 3x" width="56" height="56" alt="Oqab English logo" decoding="async">' +
+  brand.innerHTML = '<img class="oqbrand-mark" src="/assets/logo/header-56-3x.png" srcset="/assets/logo/header-56-3x.png 3x" width="56" height="56" alt="Oqab English logo" decoding="async">' +
     '<span class="oqbrand-word"><span class="oqbrand-o">Oqab</span> <span class="oqbrand-e">English</span></span>';
   barEl.appendChild(brand);
 
@@ -189,7 +194,7 @@
 
   var noChip = false;   /* the account slot is part of the one header, on every page */
   var chip = document.createElement('a');
-  chip.href = '/preview/account/';
+  chip.href = '/account/';
   if (!noChip) right.appendChild(chip);
   function paintChip(st) {
     if (noChip) return;
@@ -342,7 +347,7 @@
       if (window.OQTeacher && OQTeacher.state.isTeacher) {
         // a page that owns its own teacher tools (Vocabulary) can take over here
         if (typeof window.OQTeacherPanel === 'function') { window.OQTeacherPanel(); return; }
-        location.href = '/preview/teacher/'; return;
+        location.href = '/teacher/'; return;
       }
       var e = document.getElementById('oqteacher-err');
       if (e) e.textContent = '';
@@ -398,7 +403,7 @@
     if (window.OQ_NO_ACCOUNT) return;
     if (document.querySelector('script[src*="shared/account.js"]')) return;
     var me = document.querySelector('script[src*="shared/nav.js"]');
-    var base = me && me.src ? me.src.replace(/nav\.js.*$/, '') : '/preview/shared/';
+    var base = me && me.src ? me.src.replace(/nav\.js.*$/, '') : '/shared/';
     var acc = document.createElement('script');
     acc.src = base + 'account.js';
     acc.defer = true;
