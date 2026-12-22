@@ -314,6 +314,19 @@
       /* the anchor is the component's to own: a page rule that pins left,
          right, top or bottom would otherwise place the character against the
          wrong box, which is how it ends up over a photo instead of beside it */
+      /* the phone gets its own height: at the photo's outer bottom corner the
+         page's desktop height put his head over the jaw, so on a narrow screen
+         the character is drawn at 45, which is 100px of ink for the standing
+         pose and 18px of overlap with the photo's edge - the slight edge
+         overlap the placement allows. A page can pin its own value with
+         data-oqab-h on the slot. */
+      try {
+        var vw = w.innerWidth || d.documentElement.clientWidth;
+        if (!(host.hasAttribute && host.hasAttribute('data-oqab-h'))) {
+          if (vw <= 480) root.style.setProperty('--oqm-h', '45px');
+          else root.style.removeProperty('--oqm-h');
+        }
+      } catch (e) {}
       /* a slot with a real box sizes the character: the drawing has to fit
          inside the box it was given, so a narrow slot makes a smaller bird
          rather than one hanging out of the page. A point slot (the hero) keeps
