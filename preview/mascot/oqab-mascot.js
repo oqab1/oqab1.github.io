@@ -22,7 +22,7 @@
   'use strict';
   if (w.OqabMascot) return;
 
-  var VERSION = '1.5.1';
+  var VERSION = '1.5.2';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -374,7 +374,11 @@
         if (!clip || !btn) return;
         var cr = clip.getBoundingClientRect();
         var rr = root.getBoundingClientRect();
-        if (!cr.width || !cr.height) return;
+        if (!cr.width || !cr.height) {
+          /* the drawing has not been laid out yet: try again next frame */
+          w.requestAnimationFrame(function () { try { sizeButton(); } catch (e) {} });
+          return;
+        }
         var bx = cr.left - rr.left, by = cr.top - rr.top, bw = cr.width, bh = cr.height;
         var vw = w.innerWidth || d.documentElement.clientWidth;
         if (vw <= 480) {
@@ -384,9 +388,7 @@
         btn.style.left = bx + 'px'; btn.style.top = by + 'px';
         btn.style.width = bw + 'px'; btn.style.height = bh + 'px';
       } catch (e) {}
-      if (!btn || !btn.style.width) {
-        w.requestAnimationFrame(function () { try { sizeButton(); } catch (e) {} });
-      }
+
     }
 
     function placeInSlot() {
