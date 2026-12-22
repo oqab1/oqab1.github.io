@@ -365,7 +365,10 @@
        a wide box is a blemish, an empty page is a bug */
     var INK_DEFAULT = [-1000, -1843, 2600, 2400];
     function fitLayer(im, name) {
-      var k = INK[name] || INK_DEFAULT;
+      /* REVERTED to the whole canvas: the footprint clipping hid the drawing,
+         and a wide box is better than a blank page. Restores the exact geometry
+         the page had before the footprint attempt. */
+      var k = INK_DEFAULT;
       var u = charH() / 1000;
       var c = im.parentNode;
       if (!c) return;
