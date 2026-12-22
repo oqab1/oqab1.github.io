@@ -462,11 +462,11 @@
       current = name;
     }
 
-    function flight(step, done) {
+    function flight(step, done, noArc) {
       step = step || 66;                 /* 15 drawings a second */
       root.classList.remove('is-breathing');
       var hh = charH();
-      try {
+      if (!noArc) try {
         stage.animate([
           { transform: 'translate(0,0)' },
           { transform: 'translate(' + (-0.10 * hh) + 'px,' + (-0.22 * hh) + 'px)', offset: .18 },
@@ -495,22 +495,38 @@
       preload(FLIGHT.concat(['open']), function () {
         pose('open', 0);
         var hh = charH();
-        /* no scale anywhere in the entry: the character keeps one size from
-           the first airborne frame to standing, and only the position and a
-           slight tilt change */
+        /* one path for the whole entry, from off the edge to the slot, instead
+           of an approach that hands over to a second arc: the handover was the
+           small hesitation he could see between flying and landing.
+
+           dir is the side the character comes from: the side its slot is on, so
+           it enters over the edge nearest its landing point and never crosses
+           the page. The rise is held low on purpose - on the phone the slot is
+           at the photo's bottom-left corner, and a high arc took it across his
+           face. */
+        var dir = 1;
+        try {
+          var hr0 = host.getBoundingClientRect();
+          dir = (hr0.left + hr0.width / 2) < (w.innerWidth || d.documentElement.clientWidth) / 2 ? -1 : 1;
+        } catch (e) {}
+        var D = 500 + FLIGHT.length * 66 + 120;
         var a = stage.animate([
-          { transform: 'translate(' + (2.0 * hh) + 'px,' + (-1.5 * hh) + 'px) rotate(-7deg)', opacity: 0, offset: 0 },
-          { opacity: 1, offset: .18 },
-          { transform: 'translate(' + (0.34 * hh) + 'px,' + (-0.34 * hh) + 'px) rotate(-2deg)', opacity: 1, offset: .8 },
+          { transform: 'translate(' + (dir * 2.0 * hh) + 'px,' + (-0.55 * hh) + 'px) rotate(' + (dir * -6) + 'deg)', opacity: 0, offset: 0 },
+          { transform: 'translate(' + (dir * 1.35 * hh) + 'px,' + (-0.60 * hh) + 'px) rotate(' + (dir * -5) + 'deg)', opacity: 1, offset: .16 },
+          { transform: 'translate(' + (dir * 0.78 * hh) + 'px,' + (-0.52 * hh) + 'px) rotate(' + (dir * -3) + 'deg)', opacity: 1, offset: .45 },
+          { transform: 'translate(' + (dir * 0.30 * hh) + 'px,' + (-0.30 * hh) + 'px) rotate(' + (dir * -1.2) + 'deg)', opacity: 1, offset: .76 },
+          { transform: 'translate(' + (dir * 0.05 * hh) + 'px,' + (-0.05 * hh) + 'px) rotate(0deg)', opacity: 1, offset: .94 },
           { transform: 'translate(0,0) rotate(0deg)', opacity: 1, offset: 1 }
-        ], { duration: 820, easing: 'cubic-bezier(.22,.86,.18,1)' });
-        a.onfinish = function () {
+        ], { duration: D, easing: 'cubic-bezier(.32,.62,.28,1)' });
+        /* the frames ride the same clock as the path: the first drawing lands
+           just after the character appears, the last one at the settle */
+        later(function () {
           flight(66, function () {
             REST = 'open';                 /* lands with the wings visible and stays there */
             cut('open');                   /* a cut, not a dissolve: no second bird at the settle */
             later(function () { startIdle(); }, 620);
-          });
-        };
+          }, true);
+        }, 500);
       });
     }
 
