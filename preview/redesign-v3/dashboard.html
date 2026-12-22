@@ -13,6 +13,13 @@
   .proto-bar b{color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
   .kpi-card{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-3);text-align:center}
   @media(max-width:720px){.kpi-card{grid-template-columns:repeat(2,1fr)}}
+  /* The character belongs to the head, not the viewport: it stands in the head's
+     bottom-right corner and scrolls away with it, the same as the vocabulary page.
+     The design system pins .mascot-slot to the corner with !important; this page
+     rule wins on specificity so the bird is a place in the page, not a floating
+     companion over the cards. */
+  .page-head{position:relative;padding-bottom:.5rem}
+  .page-head .mascot-slot{position:absolute!important;left:auto!important;right:1.5rem!important;top:auto!important;bottom:0!important;width:1px!important;height:1px!important}
 </style>
 </head>
 <body>
