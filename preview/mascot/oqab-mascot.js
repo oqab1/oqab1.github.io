@@ -22,7 +22,7 @@
   'use strict';
   if (w.OqabMascot) return;
 
-  var VERSION = '1.2.2';
+  var VERSION = '1.2.3';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -36,8 +36,12 @@
     names.forEach(function (n) { POSES[n] = { w: CW, h: CH, ax: AX, ay: AY, a: 'ground', file: file ? file(n) : n }; });
   }
   reg(['idle', 'open', 't01', 't02', 'f01', 'f02', 'f03', 'f04', 'f05', 'f06', 'l01', 'l02']);
-  reg(['wave', 'point', 'celebrate', 'blink', 'look', 'encourage', 'sleep', 'reading', 'thinking'],
+  reg(['wave', 'point', 'look', 'encourage', 'sleep', 'thinking'],
       function (n) { return 'v4-' + n; });
+  /* these three are drawn in the current style and live under their own names;
+     the v4 files of the same names are the old lesson artwork and must not be
+     used for them any more */
+  reg(['blink', 'reading', 'celebrate']);
   /* Poses that are swapped in on top of the idle standing frame. Only these are
      fetched up front; the airborne set loads when the entry run needs it. */
   var EAGER = ['idle', 'open', 'blink', 'look'];
