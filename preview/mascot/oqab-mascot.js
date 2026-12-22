@@ -17,12 +17,12 @@
    every placement, and there is no viewport clamp. A slot that moves takes the
    character with it, even below the fold. Fix a bad placement by fixing the
    slot, never by clamping here.
-   v1.0.0 */
+   v1.1.0 */
 (function (w, d) {
   'use strict';
   if (w.OqabMascot) return;
 
-  var VERSION = '1.0.0';
+  var VERSION = '1.1.0';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -248,7 +248,12 @@
       onNavigate: opts.onNavigate || null,
       entry: opts.entry !== false,
       menu: opts.menu !== false,          /* false: no panel, no click target */
-      greet: opts.greet === true          /* one light welcome motion only */
+      greet: opts.greet === true,         /* one light welcome motion only */
+      /* dock:true (default) sends the character to a fixed viewport corner once
+         the hero scrolls away. dock:false keeps it in its own slot at every
+         scroll position, which is what a page wants when its slot is the only
+         place the character belongs. */
+      dock: opts.dock !== false
     };
     var R = {};
     for (var k in ROUTES) R[k] = cfg.routes[k] || ROUTES[k];
@@ -603,6 +608,7 @@
       ], { duration: 460, easing: 'cubic-bezier(.3,.9,.2,1)' });
     }
     function watchHero() {
+      if (!cfg.dock) return;              /* the page keeps the character in its slot */
       heroEl2 = heroNode();
       if (!heroEl2 || !('IntersectionObserver' in w)) return;
       var io = new IntersectionObserver(function (entries) {
