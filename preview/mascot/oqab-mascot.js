@@ -22,7 +22,7 @@
   'use strict';
   if (w.OqabMascot) return;
 
-  var VERSION = '1.3.3';
+  var VERSION = '1.3.4';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -526,16 +526,21 @@
       /* the bubble is centred on the anchor, and the anchor sits in a corner:
          at the photo's edge it ran off the page and over the photo. Keep it
          inside the viewport with an 8px margin instead of shrinking the text. */
-      try {
-        var br = bubble.getBoundingClientRect();
-        var vw = w.innerWidth || d.documentElement.clientWidth;
-        var dx = 0;
-        /* under the bird and pushed out towards the page edge, so it clears the
-           line that sits under the photo */
-        if (br.left < 8) dx = 8 - br.left;
-        else if (br.right > vw - 8) dx = (vw - 8) - br.right;
-        if (dx) bubble.style.marginLeft = Math.round(dx) + 'px';
-      } catch (e) {}
+      var placeBubble = function () {
+        try {
+          bubble.style.marginLeft = '0px';
+          var br = bubble.getBoundingClientRect();
+          var vw = w.innerWidth || d.documentElement.clientWidth;
+          var dx = 0;
+          /* under the bird and pushed out towards the page edge, so it clears
+             the line that sits under the photo - but never off the page */
+          if (br.left < 8) dx = 8 - br.left;
+          else if (br.right > vw - 8) dx = (vw - 8) - br.right;
+          if (dx) bubble.style.marginLeft = Math.round(dx) + 'px';
+        } catch (e) {}
+      };
+      placeBubble();
+      w.requestAnimationFrame(placeBubble);
       clearTimeout(bubble._t);
       bubble._t = setTimeout(function () { bubble.classList.remove('is-on'); }, ms || 4200);
     }
