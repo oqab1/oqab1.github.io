@@ -68,6 +68,12 @@ footer{max-width:640px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);f
 <style>
 /* the header's own wrapper: a page's legacy .wrap must not shrink it */
 header.site-header .wrap{width:min(100% - 2*var(--gutter),var(--wrap));max-width:none;margin-inline:auto;padding:0}
+/* a page's bare element rules (button{...}, a{...}) must not reshape the header */
+header.site-header button{min-height:0;margin:0}
+header.site-header .textsize button{padding:0}
+header.site-header .icon-btn{padding:0}
+header.site-header .icon-btn:hover{background:var(--paper-2);border-color:var(--line);color:var(--ink-soft)}
+header.site-header a{text-decoration:none}
 </style>
 <header class="site-header">
   <div class="wrap hdr">
