@@ -1471,7 +1471,11 @@ body.is-projector .game-bar__title small{color:var(--ink-soft)!important}
    and clipped, so search, display settings and the account link vanished at
    1024 while the nav links stayed. Below 1130 the links move into the drawer
    and every tool control stays on the row. */
-@media (max-width:1130px){
+@media (max-width:66em){
   .nav{display:none}
   .burger{display:grid}
 }
+/* At a large reading size the row is wider than the window on a wide screen, and the
+   last control was being pushed past the edge. Wrapping is the graceful failure: the
+   tools drop to a second line instead of running off the page. */
+.hdr{flex-wrap:wrap;row-gap:.35rem}
