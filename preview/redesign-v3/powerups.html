@@ -6,10 +6,13 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Oqab English · Power-up colours — six calm colours, preview</title>
 <link rel="icon" href="/preview/assets/logo/favicon.ico">
-<link rel="stylesheet" href="oqab-ds.css?v=24">
+<link rel="stylesheet" href="oqab-ds.css?v=26">
 <style>
   .pu{display:flex;align-items:flex-start;gap:.75rem;background:var(--pu-bg);color:var(--pu-fg);
-      border-radius:var(--r-md);padding:.85rem .95rem;position:relative}
+      border:1px solid transparent;border-radius:var(--r-md);padding:.85rem .95rem;position:relative}
+  /* In dark the blocks sat at 1.4:1 against the page with no edge: the colour only
+     existed in the words. A hairline in the card's own ink makes each one a block. */
+  [data-theme="dark"] .pu{border-color:rgba(255,253,248,.30)}
   .pu__icon{flex:0 0 auto;display:grid;place-items:center}
   .pu__icon svg{display:block}
   .pu__body{display:flex;flex-direction:column;gap:.15rem;min-width:0}
