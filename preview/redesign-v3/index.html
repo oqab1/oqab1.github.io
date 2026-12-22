@@ -4,117 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Oqab English Â· Design prototype v2 â Home</title>
+<title>Oqab English Â· Design prototype v2 â Student dashboard</title>
 <meta name="theme-color" content="#FAF7EF">
-<meta name="description" content="Second interactive design prototype of the Oqab English home page. Demo data only.">
 <link rel="icon" href="/preview/assets/logo/favicon.ico">
-<link rel="stylesheet" href="oqab-ds.css?v=26">
+<link rel="stylesheet" href="oqab-ds.css?v=24">
 <style>
   .proto-bar{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;background:var(--navy);color:var(--on-dark);font-size:.78rem;font-weight:650;padding:.42rem var(--gutter)}
-  .proto-bar b{color:var(--gold);font-size:.8rem;font-weight:600}
-  .search{position:fixed;inset:0;z-index:190;background:color-mix(in srgb,var(--navy) 55%,transparent);display:grid;place-items:start center;padding:12vh var(--gutter) var(--gutter);opacity:0;pointer-events:none;transition:opacity var(--t-2) var(--ease)}
-  .search.is-open{opacity:1;pointer-events:auto}
-  .search__box{width:min(620px,100%);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-3);overflow:hidden;transform:translateY(-10px);transition:transform var(--t-3) var(--ease)}
-  .search.is-open .search__box{transform:none}
-  .search__in{display:flex;align-items:center;gap:.6rem;padding:1rem 1.1rem;border-bottom:1px solid var(--line)}
-  .search__in input{flex:1;border:0;background:transparent;font:inherit;font-size:1.02rem;color:var(--ink);outline:none}
-  .search__res{max-height:52vh;overflow:auto;padding:.5rem}
-  .sr-item{display:flex;flex-direction:column;gap:.1rem;padding:.6rem .7rem;border-radius:10px;color:var(--ink);text-decoration:none}
-  .sr-item:hover{background:var(--paper-2);text-decoration:none}
-  .sr-item small{color:var(--muted);font-size:.74rem;font-family:ui-monospace,Menlo,monospace}
-  .sr-empty{color:var(--muted);font-size:.9rem;padding:.8rem}
-
-  /* the mascot's landing point: a small anchor at the photo's bottom-right,
-     inset far enough that a wings-open bird (about 184 px) stays inside the
-     photo and clear of the page edge. On a phone it moves to the bottom-left
-     so the left-facing pose looks into the text column. */
-  /* ---------- word of the day: the caption opens the word --------------- */
-  .hero__caption .wotd-open{
-    font:inherit;color:var(--muted);background:none;border:1px solid transparent;
-    border-radius:var(--r-pill);padding:.3rem .7rem;cursor:pointer;
-    display:inline-flex;align-items:center;gap:.35rem;
-    transition:background var(--t-1) var(--ease),color var(--t-1) var(--ease),border-color var(--t-1) var(--ease)
-  }
-  .hero__caption .wotd-open b{color:var(--green);font-weight:700}
-  .hero__caption .wotd-open:hover,.hero__caption .wotd-open:focus-visible{
-    background:var(--green-tint);color:var(--ink);border-color:var(--line)
-  }
-  .wotd-open__go{font-size:1.15em;line-height:1}
-  .wotd-panel{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:1rem}
-  .wotd-panel[hidden]{display:none}
-  .wotd-panel__scrim{position:absolute;inset:0;background:rgba(11,37,69,.55)}
-  .wotd-panel__box{
-    position:relative;background:var(--paper);color:var(--ink);border:1px solid var(--line);
-    border-radius:1.2rem;padding:1.6rem 1.6rem 1.4rem;width:min(34rem,100%);
-    max-height:90vh;overflow:auto;box-shadow:0 20px 60px rgba(11,37,69,.28)
-  }
-  .wotd-panel__x{
-    position:absolute;inset-block-start:.7rem;inset-inline-end:.7rem;width:2.2rem;height:2.2rem;
-    border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);
-    font-size:1.2rem;line-height:1;cursor:pointer
-  }
-  .wotd-panel__kicker{margin:0 0 .2rem;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-  .wotd-panel__word{margin:.1rem 0 .4rem;font-size:clamp(1.7rem,1.3rem+1.4vw,2.2rem);color:var(--navy)}
-  .wotd-panel__say{display:flex;align-items:center;gap:.5rem;margin:0 0 .8rem;color:var(--ink-soft);font-size:.95rem}
-  .wotd-panel__speak{
-    width:2.1rem;height:2.1rem;border-radius:50%;border:1px solid var(--line);background:var(--paper);
-    color:var(--green);display:grid;place-items:center;cursor:pointer
-  }
-  .wotd-panel__pos{font-style:italic;color:var(--muted)}
-  .wotd-panel__def{margin:0 0 .6rem;font-size:1.02rem;line-height:1.55}
-  .wotd-panel__ex{margin:0 0 1.1rem;padding-inline-start:.8rem;border-inline-start:3px solid var(--green-tint);color:var(--ink-soft);font-style:italic}
-  .wotd-panel__prac{border-top:1px solid var(--line);padding-top:1rem}
-  .wotd-panel__q{margin:0 0 .35rem;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-  .wotd-panel__cloze{margin:0 0 .8rem;font-size:1.02rem}
-  .wotd-panel__opts{display:flex;flex-wrap:wrap;gap:.5rem}
-  .wotd-panel__opts button{
-    font:inherit;font-weight:600;padding:.55rem 1rem;border-radius:var(--r-pill);
-    border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer
-  }
-  .wotd-panel__opts button:hover:not(:disabled){border-color:var(--green);color:var(--green)}
-  .wotd-panel__opts button[data-state="right"]{background:var(--green);border-color:var(--green);color:#fff}
-  .wotd-panel__opts button[data-state="wrong"]{background:#D04535;border-color:#D04535;color:#fff}
-  .wotd-panel__fb{margin:.7rem 0 0;font-size:.95rem;color:var(--ink-soft);min-height:1.2em}
-  /* The photo crops itself with its own 50% radius, so the figure never needed to clip
-     anything except the mascot that docks to its corner. */
-  .hero__portrait{position:relative;overflow:visible!important}
-  .hero__portrait .mascot-slot{position:absolute!important;left:auto!important;top:auto!important;
-    right:-101px!important;bottom:-41px!important;width:1px!important;height:1px!important;
-    display:block!important;margin:0!important;pointer-events:none}
-  /* Anchor 55px right of the photo edge at 1280. The bird is a fixed size while the photo
-     walks toward the page edge as the window narrows, so below 1280 the offset ramps in and
-     the wings-open ink always finishes inside the page edge. */
-  /* One offset at every width. The old ramps pulled the bird back toward the
-     photo as the window narrowed, so at 1024 it stood inside the portrait
-     instead of on its outer edge. The anchor is the bird's ground point, so a
-     constant offset keeps the same relationship to the photo's rim at 1024,
-     1280 and 1440 alike, in both themes. */
-  /* On a phone the header row cannot hold the inline reading-size group and the four
-     tool buttons: the row measured 488px wide on a 360, 390 and 430 viewport and pushed
-     the icons past the edge. Reading size lives in the display-settings panel, so the
-     inline group goes and the three controls the user asked for stay. */
-  @media (max-width:600px){
-    /* Phone: the outer bottom-LEFT corner of the photo, feet on its bottom line.
-       left:-10px puts the anchor 10px outside the photo's left edge (x 28 at 390,
-       x 13 at 360), the same relationship desktop keeps on the right. */
-    .hero__portrait .mascot-slot{right:auto!important;left:-10px!important;bottom:0!important}
-    /* One line: the logo, the name, search and the menu. Reading size, display
-       settings and the account link live in the drawer, where the menu already is. */
-    .hdr__tools .textsize{display:none!important}
-    .hdr__tools [data-pop-toggle],
-    .hdr__tools a.icon-btn[aria-label="Your account"]{display:none!important}
-    .hdr__tools{gap:.2rem!important}
-    .hdr__tools .icon-btn{width:40px!important;height:40px!important}
-    .brand__name{font-size:.95rem!important}
-    .drawer__panel .drawer__set{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
-      width:100%;padding:.85rem .6rem;border:0;border-bottom:1px solid var(--line);background:none;
-      font:inherit;font-weight:650;color:var(--ink);text-align:start;cursor:pointer}
-    .drawer__panel .drawer__set:hover{background:var(--surface)}
-  }
-  @media (min-width:601px){ .drawer__panel .drawer__set{display:none} }
-  @media (max-width:600px){
-    .impact__grid > .stat:last-child:nth-child(odd){grid-column:1/-1;justify-self:center}
-  }
+  .proto-bar b{color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
+  .kpi-card{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-3);text-align:center}
+  @media(max-width:720px){.kpi-card{grid-template-columns:repeat(2,1fr)}}
+  /* The character belongs to the head, not the viewport: it stands in the head's
+     bottom-right corner and scrolls away with it, the same as the vocabulary page.
+     The design system pins .mascot-slot to the corner with !important; this page
+     rule wins on specificity so the bird is a place in the page, not a floating
+     companion over the cards. */
+  .page-head{position:relative;padding-bottom:.5rem;overflow-x:clip}
+  .page-head .mascot-slot{position:absolute!important;left:auto!important;right:1.5rem!important;top:auto!important;bottom:0!important;width:1px!important;height:1px!important}
 </style>
 </head>
 <body>
@@ -125,20 +30,10 @@
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M4.8 20c.6-3.6 3.6-5.6 7.2-5.6s6.6 2 7.2 5.6"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="m5 13 4.5 4.5L19 7"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h13M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-sound" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 10v4h3l4 3.5v-11L8 10zM16 9.5a4 4 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></symbol>
-  <symbol id="i-practice" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 6.5h7v13H4zM13 6.5h7v13h-7z"/></symbol>
-  <symbol id="i-vocab" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M8 8h6M8 12h6"/></symbol>
-  <symbol id="i-map" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="m9 4 6 2 5-2v14l-5 2-6-2-5 2V6zM9 4v14M15 6v14"/></symbol>
-  <symbol id="i-grammar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 7h10M4 12h16M4 17h7"/><circle cx="18" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
-  <symbol id="i-skill" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
-  <symbol id="i-quiz" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 4h14v16H5zM8.5 9h7M8.5 13h7M8.5 17h4"/></symbol>
-  <symbol id="i-spark" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 13.7 9l5.5 1.7-5.5 1.7L12 18l-1.7-5.6L4.8 10.7 10.3 9z"/></symbol>
-  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8m-3.1 4c-.2 0-.5.1-.7.4-.3.3-.8.8-.8 1.9s.8 2.2 1 2.4c.1.2 1.6 2.6 4 3.5 1.9.8 2.3.6 2.7.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.3-1.7-.8c-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.6-.4z"/></symbol>
 </svg>
 
-<div class="proto-bar"><b>Prototype v3</b> home Â· demo data Â· nothing here is live on the site</div>
+<div class="proto-bar"><b>Prototype v3</b> student dashboard Â· demo data Â· nothing saved</div>
 <div class="progress-rail"><i></i></div>
 
 <header class="site-header">
@@ -153,7 +48,7 @@
       <a href="/preview/map-training/">MAP</a>
       <a href="/preview/grammar-grade-7/">Grammar</a>
       <a href="/preview/skill-practice/">Skills</a>
-      <a href="dashboard.html">Dashboard</a>
+      <a href="dashboard.html" aria-current="page">Dashboard</a>
     </nav>
     <div class="hdr__tools">
       <div class="textsize" role="group" aria-label="Reading size">
@@ -186,23 +81,6 @@
   </div>
 </header>
 
-<div class="drawer" aria-hidden="true">
-  <div class="drawer__panel">
-    <div class="drawer__head"><span class="brand__name">Oqab English<small>Menu</small></span>
-      <button class="icon-btn" data-drawer-close aria-label="Close menu"><svg><use href="#i-close"/></svg></button></div>
-    <a href="/preview/oqab-games/">Practice</a>
-    <a href="vocabulary.html">Vocabulary</a>
-    <a href="/preview/map-training/">MAP Training</a>
-    <a href="/preview/grammar-grade-7/">Grammar</a>
-    <a href="/preview/skill-practice/">Skill Practice</a>
-    <a href="dashboard.html">Student dashboard</a>
-    <a href="lesson.html">Lesson prototype</a>
-    <a href="game.html">Game prototype</a>
-    <button class="drawer__set" type="button" data-drawer-settings>Display settings<span aria-hidden="true">A</span></button>
-    <a href="/preview/account/">Your account</a>
-  </div>
-</div>
-
 <div class="search" data-search role="dialog" aria-label="Search">
   <div class="search__box">
     <div class="search__in">
@@ -214,460 +92,139 @@
   </div>
 </div>
 
+<div class="drawer" aria-hidden="true">
+  <div class="drawer__panel">
+    <div class="drawer__head"><span class="brand__name">Oqab English<small>Menu</small></span>
+      <button class="icon-btn" data-drawer-close aria-label="Close menu"><svg><use href="#i-close"/></svg></button></div>
+    <a href="/preview/account/">Account settings</a>
+    <a href="/preview/grammar-grade-7/">Grammar</a>
+    <a href="vocabulary.html">Vocabulary</a>
+    <a href="index.html">Prototype home</a>
+  </div>
+</div>
+
 <main>
-  <!-- HERO -->
-  <section class="hero" data-oqab-hero>
-    <div class="wrap hero__grid">
-      <div class="hero__copy">
-        <div class="hero__eyebrow-row">
-          <p class="eyebrow" style="margin:0">Riyadh Â· English Language Arts</p>
-        </div>
-        <h1 class="hero__title">English that <em>moves</em> with you.</h1>
-        <p class="hero__lead">Build your vocabulary, strengthen your grammar, improve your reading, and prepare for MAP tests through interactive practice, personalized feedback, and classroom games.</p>
-
-        <div class="hero__ctas">
-          <a class="cta cta--primary" href="/preview/oqab-games/">
-            <b>Start Learning</b><small>Pick a set and begin</small>
-          </a>
-          <button class="cta cta--live" type="button" data-join-live>
-            <b>Join Live</b><small>Enter a room code</small>
-          </button>
-          <a class="cta" href="/preview/oqab-games/make-your-own-quiz.html">
-            <b>Create a Quiz</b><small>Paste, check, play</small>
-          </a>
-        </div>
-
-        <div class="hero__meta">
-          <span class="chip chip--line">CELTA certified</span>
-          <span class="chip chip--line">10 years in international schools</span>
-          <span class="chip chip--line">Former MAP coordinator</span>
-        </div>
-      </div>
-
-      <div class="hero__visual">
-        <figure class="hero__portrait">
-          <img src="/preview/photo-192.webp" alt="Mr. Ahmed Oqab" width="340" height="340">
-          <div class="mascot-slot" data-oqab-mascot-slot="hero" data-oqab-dock="slot" data-mascot-slot="hero"></div>
-        </figure>
-        <p class="hero__caption">
-          <button class="wotd-open" type="button" data-wotd-open aria-expanded="false" aria-controls="wotdPanel">
-            Word of the day Â· <b data-wotd-word>grueling</b><span class="wotd-open__go" aria-hidden="true">âº</span>
-          </button>
-        </p>
-      </div>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Student dashboard Â· demo data</p>
+      <h1>Where you are, and what to do next.</h1>
+      <p class="lead" style="max-width:58ch">Not a wall of numbers. Three measures of mastery, a short review list built from the questions you actually missed, and the badges you have earned.</p>
+      <div class="mascot-slot" data-oqab-mascot-slot="corner" data-oqab-dock="slot" data-mascot-slot="corner"></div>
     </div>
   </section>
 
+  <div class="wrap split">
+    <div style="display:grid;gap:var(--sp-4)">
 
-  <!-- WORD OF THE DAY -->
-  <div class="wotd-panel" id="wotdPanel" hidden>
-    <div class="wotd-panel__scrim" data-wotd-close></div>
-    <div class="wotd-panel__box" role="dialog" aria-modal="true" aria-labelledby="wotdTitle">
-      <button class="wotd-panel__x" type="button" data-wotd-close aria-label="Close">Ã</button>
-      <p class="wotd-panel__kicker">Word of the day</p>
-      <h2 class="wotd-panel__word" id="wotdTitle" data-w>grueling</h2>
-      <p class="wotd-panel__say">
-        <button class="wotd-panel__speak" type="button" data-speak aria-label="Hear the word"><svg style="width:16px;height:16px"><use href="#i-sound"/></svg></button>
-        <span data-say></span><span class="wotd-panel__pos" data-pos></span>
-      </p>
-      <p class="wotd-panel__def" data-def></p>
-      <p class="wotd-panel__ex" data-ex></p>
-      <div class="wotd-panel__prac">
-        <p class="wotd-panel__q">Quick check â which word fits here?</p>
-        <p class="wotd-panel__cloze" data-cloze></p>
-        <div class="wotd-panel__opts" data-opts></div>
-        <p class="wotd-panel__fb" data-fb role="status"></p>
+      <div class="card reveal">
+        <div class="kpi-card">
+          <div><div class="kpi__n" data-count="128">0</div><div class="kpi__l">Questions this week</div></div>
+          <div><div class="kpi__n" data-count="76">0</div><div class="kpi__l">Correct</div></div>
+          <div><div class="kpi__n" data-count="12">0</div><div class="kpi__l">Day streak</div></div>
+          <div><div class="kpi__n" data-count="4">0</div><div class="kpi__l">Badges</div></div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <p class="eyebrow">Mastery</p>
+        <div class="rings">
+          <div><div class="ring" data-pct="78"><svg viewBox="0 0 100 100"><circle class="ring__track" cx="50" cy="50" r="45"/><circle class="ring__bar" cx="50" cy="50" r="45"/></svg><span class="ring__n">78%</span></div><div class="ring__l">Grammar</div></div>
+          <div><div class="ring" data-pct="64"><svg viewBox="0 0 100 100"><circle class="ring__track" cx="50" cy="50" r="45"/><circle class="ring__bar" cx="50" cy="50" r="45" style="stroke:#D9A441"/></svg><span class="ring__n">64%</span></div><div class="ring__l">Vocabulary</div></div>
+          <div><div class="ring" data-pct="41"><svg viewBox="0 0 100 100"><circle class="ring__track" cx="50" cy="50" r="45"/><circle class="ring__bar" cx="50" cy="50" r="45" style="stroke:#7FB6E8"/></svg><span class="ring__n">41%</span></div><div class="ring__l">MAP reading</div></div>
+        </div>
+        <p style="font-size:.82rem;color:var(--muted);margin:var(--sp-3) 0 0">On the real page these come from the student's own answers and never leave the account.</p>
+      </div>
+
+      <div class="card reveal">
+        <p class="eyebrow">Review built from your mistakes</p>
+        <div class="reco"><span class="reco__dot" style="background:#E8927C"></span><div><p class="reco__t">Interrogative end marks</p><p class="reco__s">4 of the last 6 mistakes came from this Â· 6-minute lesson</p></div><a class="btn btn--sm" href="lesson.html" style="margin-inline-start:auto">Review</a></div>
+        <div class="reco"><span class="reco__dot" style="background:#E9BA62"></span><div><p class="reco__t">Unit 6 vocabulary: reluctant, inimitable</p><p class="reco__s">Cards marked âagainâ twice Â· 12 words due</p></div><a class="btn btn--sm btn--ghost" href="vocabulary.html" style="margin-inline-start:auto">Cards</a></div>
+        <div class="reco"><span class="reco__dot" style="background:#57BA8C"></span><div><p class="reco__t">Reading: author's purpose</p><p class="reco__s">Skill at 41% Â· one 10-question set</p></div><a class="btn btn--sm btn--ghost" href="/preview/map-training/" style="margin-inline-start:auto">Practise</a></div>
+      </div>
+
+      <div class="card reveal">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap">
+          <p class="eyebrow" style="margin:0">Class leaderboard</p>
+          <span style="font-size:.76rem;color:var(--muted)">This week Â· demo names</span>
+        </div>
+        <div class="lb" data-leaderboard style="margin-top:var(--sp-3)">
+          <div class="lb__row" data-lb-row data-score="780" data-pct="78">
+            <span class="lb__rank" data-rank>1</span>
+            <div><div class="lb__name">Student 7E Â· 12</div><div class="lb__track"><i class="lb__bar" data-lb-bar></i></div></div>
+            <span class="lb__score">780</span>
+          </div>
+          <div class="lb__row" data-lb-row data-score="640" data-pct="64">
+            <span class="lb__rank" data-rank>2</span>
+            <div><div class="lb__name">Student 7D Â· 04</div><div class="lb__track"><i class="lb__bar" data-lb-bar></i></div></div>
+            <span class="lb__score">640</span>
+          </div>
+          <div class="lb__row" data-lb-row data-score="520" data-pct="52">
+            <span class="lb__rank" data-rank>3</span>
+            <div><div class="lb__name">Student 7H Â· 21</div><div class="lb__track"><i class="lb__bar" data-lb-bar></i></div></div>
+            <span class="lb__score">520</span>
+          </div>
+          <div class="lb__row" data-lb-row data-score="410" data-pct="41">
+            <span class="lb__rank" data-rank>4</span>
+            <div><div class="lb__name">You</div><div class="lb__track"><i class="lb__bar" data-lb-bar></i></div></div>
+            <span class="lb__score">410</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <p class="eyebrow">Badges</p>
+        <div class="badges">
+          <button class="badge-btn is-on" data-badge><span class="bi">ð¯</span><span>First quiz</span></button>
+          <button class="badge-btn is-on" data-badge><span class="bi">ð¥</span><span>7-day streak</span></button>
+          <button class="badge-btn is-on" data-badge><span class="bi">ð</span><span>50 cards</span></button>
+          <button class="badge-btn is-on" data-badge><span class="bi">â¡</span><span>Perfect set</span></button>
+          <button class="badge-btn" data-badge><span class="bi">ð</span><span>Unit master</span></button>
+          <button class="badge-btn" data-badge><span class="bi">ð¦</span><span>100 questions</span></button>
+        </div>
+        <p style="font-size:.8rem;color:var(--muted);margin:var(--sp-3) 0 0">Tap a badge to see the animation. Achievements are drawn from real results on the live page.</p>
       </div>
     </div>
+
+    <aside class="side">
+      <div class="card">
+        <p class="eyebrow" style="margin-bottom:.4rem">Next up</p>
+        <ul class="next-list">
+          <li><a href="lesson.html">Lesson 1 Â· Kinds of sentences</a><span class="tick">5 min</span></li>
+          <li><a href="game.html">Team game Â· Unit 1</a><span class="tick">15 Qs</span></li>
+          <li><a href="vocabulary.html">Vocabulary cards</a><span class="tick">12 due</span></li>
+        </ul>
+      </div>
+      <div class="card" style="background:var(--green-tint);border-color:rgba(31,107,79,.28)">
+        <p style="font-size:.86rem;margin:0 0 .5rem"><b>For parents:</b> this dashboard is what a progress report is built from â skills mastered, skills needing practice, and the work behind each number.</p>
+        <a class="btn btn--sm" href="/preview/diagnostic/">Open the diagnostic</a>
+      </div>
+    </aside>
   </div>
 
-  <!-- NUMBERS -->
-  <section class="impact" aria-label="The site in numbers">
-    <div class="wrap impact__grid">
-      <div class="stat reveal"><div class="stat__n" data-count="300">0</div><div class="stat__l">Vocabulary words</div></div>
-      <div class="stat reveal" data-d="1"><div class="stat__n" data-count="480">0</div><div class="stat__l">MAP questions</div></div>
-      <div class="stat reveal" data-d="2"><div class="stat__n" data-count="720">0</div><div class="stat__l">Skill questions</div></div>
-      <div class="stat reveal" data-d="3"><div class="stat__n" data-count="1710">0</div><div class="stat__l">Grammar questions</div></div>
-      <div class="stat reveal" data-d="4"><div class="stat__n" data-count="49">0</div><div class="stat__l">Grammar lessons</div></div>
-    </div>
-  </section>
-
-  <!-- SECTIONS -->
-  <section class="section" id="learn">
+  <section class="section section--tight">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-head__text">
-          <p class="eyebrow">Where to start</p>
-          <h2>Six ways to practise, one account.</h2>
-          <p class="lead">Everything saves to your account, so a student can start on the laptop in class and finish on a phone at home.</p>
-        </div>
-        <a class="btn btn--ghost" href="/preview/oqab-games/">See all practice sets</a>
-      </div>
-      <div class="grid-3">
-        <a class="card card--hover scard reveal" href="/preview/oqab-games/">
-          <span class="scard__ico"><svg><use href="#i-practice"/></svg></span>
-          <h3>Oqab Practice</h3><p>Question sets for review, or the same sets played as a team quiz on the projector.</p>
-          <span class="scard__go">Open Quiz Sets <svg><use href="#i-arrow"/></svg></span></a>
-        <a class="card card--hover scard reveal" data-d="1" href="vocabulary.html">
-          <span class="scard__ico"><svg><use href="#i-vocab"/></svg></span>
-          <h3>Oqab Vocabulary</h3><p>Sadlier Vocabulary Workshop, Level B: 300 words in 15 units, with cards that come back when you need them.</p>
-          <span class="scard__go">Open vocabulary <svg><use href="#i-arrow"/></svg></span></a>
-        <a class="card card--hover scard reveal" data-d="2" href="/preview/map-training/">
-          <span class="scard__ico"><svg><use href="#i-map"/></svg></span>
-          <h3>MAP Training</h3><p>Reading and Language Usage: a diagnostic, 12 skills, and an explanation after every answer.</p>
-          <span class="scard__go">Open MAP Training <svg><use href="#i-arrow"/></svg></span></a>
-        <a class="card card--hover scard reveal" href="/preview/grammar-grade-7/">
-          <span class="scard__ico"><svg><use href="#i-grammar"/></svg></span>
-          <h3>Grammar Â· Grade 7</h3><p>The grammar book lesson by lesson: the rule in simple steps, then 30 questions with a reason for each one.</p>
-          <span class="scard__go">Open Grammar <svg><use href="#i-arrow"/></svg></span></a>
-        <a class="card card--hover scard reveal" data-d="1" href="/preview/skill-practice/">
-          <span class="scard__ico"><svg><use href="#i-skill"/></svg></span>
-          <h3>Skill Practice</h3><p>48 micro-skills: a five-minute lesson, then ten questions with an explanation after every answer.</p>
-          <span class="scard__go">Open Skill Practice <svg><use href="#i-arrow"/></svg></span></a>
-        <a class="card card--hover scard reveal" data-d="2" href="dashboard.html">
-          <span class="scard__ico"><svg><use href="#i-quiz"/></svg></span>
-          <h3>Student dashboard</h3><p>What is mastered, what is slipping, and the one thing worth reviewing next.</p>
-          <span class="scard__go">Open dashboard <svg><use href="#i-arrow"/></svg></span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- GRAMMAR IN MOTION -->
-  <section class="section section--paper2" id="motion">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-head__text">
-          <p class="eyebrow">Grammar in Motion</p>
-          <h2>Watch the sentence change shape.</h2>
-          <p class="lead">A statement becomes a question, and the words show what they are doing at every step. Replay it, slow it down, and tap any word to read its job.</p>
-        </div>
-      </div>
-      <div class="gm reveal" data-gm>
-        <div class="gm__chips" data-gm-chips></div>
-        <div class="gm__stage" data-gm-stage></div>
-        <p class="gm__note" data-gm-note></p>
-        <div class="gm__tools">
-          <button class="btn btn--sm" data-gm-toggle>Show the question</button>
-          <button class="btn btn--sm btn--ghost" data-gm-replay>Replay the movement</button>
-          <label style="font-size:.78rem;color:var(--muted)">Speed
-            <select data-gm-speed><option value="0.5">0.5Ã</option><option value="1" selected>1Ã</option><option value="1.6">1.6Ã</option></select>
-          </label>
-        </div>
-        <div class="gm__legend" data-gm-legend></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- QUESTION + WORD -->
-  <section class="section" id="today">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-head__text">
-          <p class="eyebrow">Today</p>
-          <h2>A real question, and a word worth keeping.</h2>
-          <p class="lead">The same question bank the site uses, answered right here â with the reason, not just the mark.</p>
-        </div>
-      </div>
-      <div class="duo">
-        <article class="card reveal" data-question>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
-            <p class="eyebrow" style="margin:0">Try a question</p>
-            <span class="streak" data-streak></span>
-          </div>
-          <h3 style="font-size:1.12rem;margin:.6rem 0 .2rem" data-q-stem></h3>
-          <p style="font-size:.82rem;color:var(--muted);margin:0">From <span data-q-source></span> Â· <span data-streak-label>3-day streak</span></p>
-          <div class="chal__opts" data-q-opts></div>
-          <div class="feedback" data-q-why hidden></div>
-          <p style="margin:var(--sp-3) 0 0;display:flex;gap:.5rem;flex-wrap:wrap">
-            <a class="btn btn--sm" data-next hidden href="lesson.html">Open the full lesson <svg class="ico"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn--sm btn--ghost" href="dashboard.html">See your dashboard</a>
-          </p>
-        </article>
-
-        <article class="card wotd reveal" data-d="1" data-wotd>
-          <p class="eyebrow" style="margin-bottom:.2rem">Word of the day Â· <span data-unit>Unit 6</span></p>
-          <h3 class="wotd__word" data-w>grueling</h3>
-          <p class="wotd__pos" data-pos>adjective</p>
-          <p class="wotd__say"><button data-speak aria-label="Hear the word"><svg style="width:15px;height:15px"><use href="#i-sound"/></svg></button><span data-say></span></p>
-          <p data-def style="margin-bottom:.7rem"></p>
-          <p class="wotd__ex" data-ex></p>
-          <p style="margin:var(--sp-4) 0 0"><a class="btn btn--sm btn--ghost" href="vocabulary.html">Practise this unit</a></p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- DASHBOARD TEASER -->
-  <section class="section section--dark" id="dashboard">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-head__text">
-          <p class="eyebrow">Student dashboard</p>
-          <h2>Progress, and the one thing to do next.</h2>
-          <p class="lead">Three measures of mastery, then a short list of what to review, built from the questions a student actually got wrong.</p>
-        </div>
-        <a class="btn btn--onDark" href="dashboard.html">Open the dashboard</a>
-      </div>
-      <div class="dash">
-        <div class="card reveal" style="background:rgba(247,243,232,.06);border-color:rgba(247,243,232,.14);color:var(--on-dark)">
-          <div class="rings">
-            <div><div class="ring" data-pct="78"><svg viewBox="0 0 100 100"><circle class="ring__track" cx="50" cy="50" r="45" style="stroke:rgba(247,243,232,.16)"/><circle class="ring__bar" cx="50" cy="50" r="45"/></svg><span class="ring__n">78%</span></div><div class="ring__l">Grammar</div></div>
-            <div><div class="ring" data-pct="64"><svg viewBox="0 0 100 100"><circle class="ring__track" cx="50" cy="50" r="45" style="stroke:rgba(247,243,232,.16)"/><circle class="ring__bar" cx="50" cy="50" r="45" style="stroke:#D9A441"/></svg><span class="ring__n">64%</span></div><div class="ring__l">Vocabulary</div></div>
-            <div><div class="ring" data-pct="41"><svg viewBox="0 0 100 100"><circle class="ring__track" cx="50" cy="50" r="45" style="stroke:rgba(247,243,232,.16)"/><circle class="ring__bar" cx="50" cy="50" r="45" style="stroke:#7FB6E8"/></svg><span class="ring__n">41%</span></div><div class="ring__l">MAP reading</div></div>
-          </div>
-          <hr class="rule" style="margin:var(--sp-4) 0;background:rgba(247,243,232,.14)">
-          <p style="font-size:.84rem;color:var(--on-dark-muted);margin:0">Demo data. On the real page these come from the student's own answers.</p>
-        </div>
-        <div class="card reveal" data-d="1" style="background:rgba(247,243,232,.06);border-color:rgba(247,243,232,.14);color:var(--on-dark)">
-          <p class="eyebrow" style="margin-bottom:.6rem">Review these next</p>
-          <div class="reco"><span class="reco__dot" style="background:#E8927C"></span><div><p class="reco__t">Interrogative end marks</p><p class="reco__s">4 of the last 6 mistakes Â· 6-minute lesson</p></div></div>
-          <div class="reco"><span class="reco__dot" style="background:#E9BA62"></span><div><p class="reco__t">Unit 6 vocabulary: reluctant, inimitable</p><p class="reco__s">Cards due today Â· 12 words</p></div></div>
-          <div class="reco"><span class="reco__dot" style="background:#57BA8C"></span><div><p class="reco__t">Reading: author's purpose</p><p class="reco__s">Skill at 41% Â· one 10-question set</p></div></div>
-          <p style="margin:var(--sp-3) 0 0"><a class="btn btn--gold btn--sm" href="lesson.html">Start the review</a></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- RESOURCES -->
-  <section class="section" id="resources">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-head__text">
-          <p class="eyebrow">Resource Center</p>
-          <h2>Everything on one shelf, not nine pages deep.</h2>
-          <p class="lead">Filter by what you need. Each card opens the page it already lives on â this is organisation, not a second copy.</p>
-        </div>
-      </div>
-      <div class="chips" role="group" aria-label="Filter resources">
-        <button data-filter="all" aria-pressed="true">All</button>
-        <button data-filter="grammar" aria-pressed="false">Grammar</button>
-        <button data-filter="vocab" aria-pressed="false">Vocabulary</button>
-        <button data-filter="reading" aria-pressed="false">Reading</button>
-        <button data-filter="practice" aria-pressed="false">Practice</button>
-      </div>
-      <div class="res-grid">
-        <a class="res" data-cat="grammar" href="/preview/grammar-grade-7/"><span class="res__ico"><svg><use href="#i-grammar"/></svg></span><span><p class="res__t">Grade 7 grammar banks</p><p class="res__s">49 lessons + 8 unit reviews Â· 1,710 questions</p></span></a>
-        <a class="res" data-cat="vocab" href="vocabulary.html"><span class="res__ico"><svg><use href="#i-vocab"/></svg></span><span><p class="res__t">Vocabulary Units 1â15</p><p class="res__s">300 words Â· flashcards, quiz, word games</p></span></a>
-        <a class="res" data-cat="reading" href="/preview/map-training/"><span class="res__ico"><svg><use href="#i-map"/></svg></span><span><p class="res__t">MAP reading sets</p><p class="res__s">480 questions Â· diagnostic and 12 skills</p></span></a>
-        <a class="res" data-cat="practice" href="/preview/oqab-games/"><span class="res__ico"><svg><use href="#i-practice"/></svg></span><span><p class="res__t">Team quiz games</p><p class="res__s">5 teams Â· power-ups Â· projector-ready</p></span></a>
-        <a class="res" data-cat="grammar" href="/preview/skill-practice/"><span class="res__ico"><svg><use href="#i-skill"/></svg></span><span><p class="res__t">Skill practice</p><p class="res__s">48 micro-skills Â· 5-minute lessons</p></span></a>
-        <a class="res" data-cat="practice" href="/preview/quizzes/"><span class="res__ico"><svg><use href="#i-quiz"/></svg></span><span><p class="res__t">Student quizzes</p><p class="res__s">Quizzes created and shared by our community. Content is user-generated and may not have been reviewed by Oqab English.</p></span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- PARENT -->
-  <section class="section section--paper2" id="parents">
-    <div class="wrap parent">
-      <div class="parent__card reveal">
-        <p class="eyebrow">ÙØ£ÙÙÙØ§Ø¡ Ø§ÙØ£ÙÙØ±</p>
-        <h2 style="font-size:1.6rem">ØªØ¯Ø±ÙØ¨ Ø¥ÙØ¬ÙÙØ²Ù ÙØ§Ø¨ÙÙØ Ø¨Ø®Ø·Ø© ÙØ§Ø¶Ø­Ø© ÙÙØªØ§Ø¨Ø¹Ø© ÙØ³ØªÙØ±Ø©</h2>
-        <ul class="parent__list ar" dir="rtl">
-          <li><svg><use href="#i-check"/></svg><span>ÙØ¬ÙÙØ¹Ø§Øª ØµØºÙØ±Ø© Ø£ÙÙÙØ§ÙÙ ÙØ·ÙØ§Ø¨ Ø§ÙÙØ±Ø­ÙØ© Ø§ÙÙØªÙØ³Ø·Ø©</span></li>
-          <li><svg><use href="#i-check"/></svg><span>ØªØ±ÙÙØ² Ø¹ÙÙ Ø§ÙÙØ±Ø§Ø¡Ø© ÙØ§ÙÙÙØ±Ø¯Ø§Øª ÙØ§ÙÙÙØ§Ø¹Ø¯ ÙØ§ÙØ§Ø³ØªØ¹Ø¯Ø§Ø¯ ÙØ§Ø®ØªØ¨Ø§Ø± MAP</span></li>
-          <li><svg><use href="#i-check"/></svg><span>ØªØ¯Ø±ÙØ¨ ÙÙÙÙ Ø¹ÙÙ Ø§ÙÙÙÙØ¹ Ø¨ÙÙ Ø§ÙØ­ØµØµØ Ø¨Ø£Ø³Ø¦ÙØ© ÙØ´Ø±Ø­ ÙÙØ±Ù</span></li>
-          <li><svg><use href="#i-check"/></svg><span>ØªÙØ±ÙØ± ØªÙØ¯Ù ÙÙÙÙ Ø§ÙØ£ÙØ± ÙÙØ¶Ø­ ÙÙØ§Ø· Ø§ÙÙÙØ© ÙÙØ§ ÙØ­ØªØ§Ø¬ ØªØ­Ø³ÙÙÙØ§</span></li>
-        </ul>
-        <p style="font-size:.86rem;color:var(--muted);margin:var(--sp-2) 0 var(--sp-4)">Ø§ÙØ³Ø¹Ø± ÙØ¨Ø¯Ø£ ÙÙ â ÙÙØ­Ø¯ÙÙØ¯ Ø¨Ø¹Ø¯ Ø§ÙØªØ´Ø®ÙØµ.</p>
-        <div style="display:flex;gap:.6rem;flex-wrap:wrap">
-          <a class="btn" href="https://wa.me/966599840950"><svg class="ico"><use href="#i-wa"/></svg> Ø§Ø³Ø£Ù Ø¹Ù Ø§ÙØ­Ø¬Ø² Ø¹ÙÙ ÙØ§ØªØ³Ø§Ø¨</a>
-          <a class="btn btn--ghost" href="/preview/diagnostic/">Ø§Ø¨Ø¯Ø£ Ø§ÙØªØ´Ø®ÙØµ Ø§ÙÙØ¬Ø§ÙÙ</a>
-        </div>
-      </div>
-      <div class="reveal" data-d="1">
-        <p class="eyebrow">How the training works</p>
-        <h2 style="font-size:1.5rem">Diagnose, plan, practise, report.</h2>
-        <ul class="parent__list" style="margin-top:var(--sp-3)">
-          <li><svg><use href="#i-check"/></svg><span><b>Diagnose.</b> We find the level, the strengths and the gaps.</span></li>
-          <li><svg><use href="#i-check"/></svg><span><b>Plan.</b> A skills plan that fits that level, not a generic course.</span></li>
-          <li><svg><use href="#i-check"/></svg><span><b>Practise.</b> Lessons plus daily practice on the site, with explanations.</span></li>
-          <li><svg><use href="#i-check"/></svg><span><b>Report.</b> A clear progress report for the parent.</span></li>
-        </ul>
-      </div>
+      <p class="eyebrow">Progress per book and level</p>
+      <h2>Same unit name, separate record</h2>
+      <p class="lead" style="max-width:64ch">A student's work is stored against the full key, so Unit 1 in Grade 7 and Unit 1 in Grade 8 never share a number.</p>
+      <div class="cur" data-levelprogress></div>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
-  <div class="wrap">
-    <div class="foot">
-      <div class="foot__brand">
-        <a class="brand" href="/preview/" style="margin-bottom:.8rem">
-          <img class="brand__mark" src="/preview/assets/logo/footer-light.png" alt="" width="40" height="40">
-          <span class="brand__name" style="color:var(--on-dark)">Oqab English</span>
-        </a>
-        <p>English Language Arts in Riyadh. Practice sets, vocabulary, grammar and MAP training â built and taught by Mr. Ahmed Oqab.</p>
-      </div>
-      <div><h4>Learn</h4>
-        <a href="/preview/oqab-games/">Practice</a><a href="vocabulary.html">Vocabulary</a>
-        <a href="/preview/map-training/">MAP Training</a><a href="/preview/grammar-grade-7/">Grammar</a>
-        <a href="/preview/skill-practice/">Skill Practice</a></div>
-      <div><h4>More</h4>
-        <a href="/preview/quizzes/">Student quizzes</a><a href="/preview/diagnostic/">Diagnostic</a>
-        <a href="/preview/about/">About</a><a href="/preview/suggestions/">Suggestions</a>
-        <a href="/preview/privacy/">Privacy</a></div>
-      <div><h4>Prototypes</h4>
-        <a href="lesson.html">Lesson</a><a href="game.html">Game</a>
-        <a href="vocabulary.html">Vocabulary</a><a href="dashboard.html">Dashboard</a></div>
-    </div>
-    <div class="foot__bottom">
-      <span>Â© 2026 Oqab English</span>
-      <span class="ver">design prototype Â· v3.0</span>
-    </div>
-  </div>
+  <div class="wrap"><div class="foot__bottom" style="margin-top:0;border-top:0">
+    <span>Â© 2026 Oqab English</span>
+    <span class="ver">design prototype Â· v3.0</span>
+  </div></div>
 </footer>
 
-<script src="content-data.js?v=1"></script>
+<script src="content-data.js?v=12"></script>
 <script src="content.js?v=12"></script>
 <script src="oqab-prefs.js?v=3"></script>
 <script src="ds.js?v=16"></script>
-<script>
-  document.querySelectorAll("[data-filter]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      document.querySelectorAll("[data-filter]").forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
-      b.setAttribute("aria-pressed", "true");
-      var f = b.dataset.filter;
-      document.querySelectorAll("[data-cat]").forEach(function (c) { c.hidden = !(f === "all" || c.dataset.cat === f); });
-    });
-  });
-  }
-</script>
-
-<div class="modal" id="joinlive" role="dialog" aria-modal="true" aria-labelledby="jl-title">
-  <div class="modal__box">
-    <button class="icon-btn" data-close-modal aria-label="Close" style="position:absolute;top:.6rem;inset-inline-end:.6rem"><svg><use href="#i-close"/></svg></button>
-    <h2 id="jl-title" style="margin-bottom:.3rem">Join a live game</h2>
-    <p style="color:var(--muted);margin-bottom:1rem">Type the six-character code from the board. No account needed to join.</p>
-    <form class="roomcode" data-roomcode-form>
-      <label class="sr-only" for="roomcode">Room code</label>
-      <input id="roomcode" name="roomcode" inputmode="text" autocomplete="off" spellcheck="false" maxlength="8" placeholder="ABC123">
-      <button class="btn btn--gold" type="submit">Join the game</button>
-      <p class="hint">This is a prototype: the code is checked against demo rooms only, and nothing is sent anywhere.</p>
-    </form>
-  </div>
-</div>
-<script>
-(function(){
-  var m=document.getElementById('joinlive');
-  document.addEventListener('click',function(e){
-    if(e.target.closest('[data-join-live]')){e.preventDefault();m.classList.add('is-open');document.body.classList.add('is-locked');var i=m.querySelector('input');if(i)setTimeout(function(){i.focus()},60);}
-    if(e.target.closest('[data-close-modal]')||e.target===m){m.classList.remove('is-open');document.body.classList.remove('is-locked');}
-  });
-  var f=m.querySelector('[data-roomcode-form]');
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    var v=(f.querySelector('input').value||'').trim().toUpperCase();
-    var hint=f.querySelector('.hint');
-    if(v.length<4){hint.textContent='A room code is at least four characters.';return;}
-    hint.textContent='Demo only: â'+v+'â would open the join screen for that room.';
-  });
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){m.classList.remove('is-open');document.body.classList.remove('is-locked');}});
-})();
-</script>
+<script src="curriculum.js?v=3"></script>
+<script>if (window.renderCurriculum) renderCurriculum();</script>
   <script src="https://oqab1.github.io/preview/mascot/oqab-mascot.js?v=1.4.1" defer></script>
-  <script>
-  /* The five numbers come from stats.json, which tools/count-content.py generates by
-     scanning the real question banks. The markup keeps its last known values so the
-     page still reads correctly if the file is missing. */
-  (function () {
-    var LABELS = {
-      "vocabulary words": "vocabulary_words",
-      "map questions": "map_questions",
-      "skill questions": "skill_questions",
-      "grammar questions": "grammar_questions",
-      "grammar lessons": "grammar_lessons"
-    };
-    if (!window.fetch) return;
-    fetch("stats.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (s) {
-      if (!s) return;
-      Array.prototype.forEach.call(document.querySelectorAll(".stat"), function (stat) {
-        var lab = stat.querySelector(".stat__l"), num = stat.querySelector(".stat__n");
-        if (!lab || !num) return;
-        var key = LABELS[lab.textContent.trim().toLowerCase()];
-        if (!key || !s[key] || typeof s[key].count !== "number") return;
-        var n = s[key].count;
-        num.setAttribute("data-count", n);
-        if (!num.textContent.trim() || num.textContent.trim() === "0") num.textContent = n.toLocaleString("en-US");
-      });
-    }).catch(function () {});
-  })();
-  </script>
-  <script>
-  /* Word of the day: the hero caption opens the word itself, its sound, its meaning,
-     the example from the site's own word list, and one short check built from that
-     example. Nothing is re-typed: every field comes from OQAB_DATA.words. */
-  function wotdInit() {
-    var D = window.OQAB_DATA || { words: [] };
-    var C = window.OQAB_CONTENT;
-    var word = C && C.wordOfTheDay ? C.wordOfTheDay() : null;
-    if (!word) return;
-    var btn = document.querySelector("[data-wotd-open]");
-    var panel = document.getElementById("wotdPanel");
-    if (!btn || !panel) return;
-    function set(sel, val) { var e = panel.querySelector(sel); if (e) e.textContent = val; }
-    var POS = { adj: "adjective", v: "verb", n: "noun", adv: "adverb" };
-    set("[data-w]", word.w);
-    set("[data-say]", word.say ? "/" + word.say + "/" : "");
-    set("[data-pos]", POS[word.pos] || word.pos || "");
-    set("[data-def]", word.def || "");
-    set("[data-ex]", word.ex ? "\u201C" + word.ex + "\u201D" : "");
-    var safe = word.w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    var re = new RegExp("\\b" + safe + "\\w*\\b", "i");
-    set("[data-cloze]", (word.ex || "").replace(re, "_____"));
-    var others = D.words.filter(function (x) { return x.w !== word.w && x.pos === word.pos; }).slice(0, 2);
-    if (others.length < 2) others = D.words.filter(function (x) { return x.w !== word.w; }).slice(0, 2);
-    var opts = [word.w].concat(others.map(function (x) { return x.w; }));
-    var seed = 0, i; for (i = 0; i < word.w.length; i++) seed += word.w.charCodeAt(i);
-    var shift = seed % opts.length;
-    opts = opts.slice(shift).concat(opts.slice(0, shift));
-    var box = panel.querySelector("[data-opts]");
-    var fb = panel.querySelector("[data-fb]");
-    var answered = false;
-    opts.forEach(function (w) {
-      var b = document.createElement("button");
-      b.type = "button"; b.textContent = w;
-      b.addEventListener("click", function () {
-        if (answered) return;
-        answered = true;
-        Array.prototype.forEach.call(box.querySelectorAll("button"), function (x) {
-          x.disabled = true;
-          if (x.textContent === word.w) x.setAttribute("data-state", "right");
-        });
-        if (w === word.w) { fb.textContent = "Right. " + word.w + " is the word that fits."; }
-        else { b.setAttribute("data-state", "wrong"); fb.textContent = "Not quite. The word that fits is " + word.w + "."; }
-      });
-      box.appendChild(b);
-    });
-    var lastFocus = null;
-    function open() {
-      lastFocus = document.activeElement;
-      panel.hidden = false;
-      btn.setAttribute("aria-expanded", "true");
-      var x = panel.querySelector(".wotd-panel__x"); if (x) x.focus();
-    }
-    function close() {
-      panel.hidden = true;
-      btn.setAttribute("aria-expanded", "false");
-      if (lastFocus && lastFocus.focus) lastFocus.focus();
-    }
-    btn.addEventListener("click", open);
-    Array.prototype.forEach.call(panel.querySelectorAll("[data-wotd-close]"), function (el) {
-      el.addEventListener("click", close);
-    });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) close(); });
-    var sp = panel.querySelector("[data-speak]");
-    if (sp) sp.addEventListener("click", function () {
-      if ("speechSynthesis" in window) {
-        var ut = new SpeechSynthesisUtterance(word.w); ut.lang = "en-US"; ut.rate = 0.92;
-        window.speechSynthesis.cancel(); window.speechSynthesis.speak(ut);
-      }
-    });
-  }
-  /* the word list is a separate script: wait for it, then wire the caption */
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wotdInit);
-  else wotdInit();
-  </script>
   <script>
   /* Mount the mascot into the slot this page owns. The component does not self-mount
      on every page, and it is left untouched: this only asks it to dock. Guarded so a
@@ -678,20 +235,6 @@
     try { window.oqabMascot = OqabMascot.mount(slot, { dock: false }); } catch (e) {}
   });
   </script>
-<script>
-  /* Phone: display settings sit in the drawer. This row opens the same panel the
-     header button opens, and closes the drawer behind it. */
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-drawer-settings]');
-    if (!b) return;
-    e.preventDefault();
-    var drawer = document.querySelector('.drawer');
-    if (drawer) drawer.classList.remove('is-open');
-    document.body.classList.remove('is-locked');
-    var t = document.querySelector('.hdr [data-pop-toggle]');
-    if (t) t.click();
-  });
-</script>
 </body>
 </html>
 
