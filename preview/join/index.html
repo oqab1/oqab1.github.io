@@ -97,6 +97,17 @@
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style>
+  /* phone: keep the mascot in the card's top-right corner, out of the text.
+     At this width the cell was falling back into the title's flow, so the
+     character landed on the heading and the lead. */
+  @media (max-width:520px){
+    .mascot-slot{position:absolute !important;right:4px !important;top:-8px !important;width:76px !important;height:76px !important}
+    .mascot-slot .oqm{--oqm-h:56px !important}
+    .jtitle{padding-right:84px !important}
+    p.lead{padding-right:84px !important}
+  }
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
