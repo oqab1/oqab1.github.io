@@ -142,10 +142,15 @@
   if (searchBtn && searchBox) {
     var input = searchBox.querySelector("input");
     var list = searchBox.querySelector("[data-search-results]");
-    var INDEX = (C.sections || []).map(function (s) { return { t: s.t, u: s.u, k: s.s + " " + s.cat }; });
+    /* Built on every render, not once at parse: content.js can publish its sections
+       after this file runs, and an index captured at parse time stayed empty. */
+    function index() {
+      var src = (window.OQAB_CONTENT || C || {}).sections || [];
+      return src.map(function (s) { return { t: s.t, u: s.u, k: s.s + " " + s.cat }; });
+    }
     function render(q) {
       q = (q || "").trim().toLowerCase();
-      var rows = INDEX.filter(function (r) { return !q || (r.t + " " + r.k).toLowerCase().indexOf(q) > -1; });
+      var rows = index().filter(function (r) { return !q || (r.t + " " + r.k).toLowerCase().indexOf(q) > -1; });
       list.innerHTML = rows.length
         ? rows.map(function (r) { return '<a class="sr-item" href="' + r.u + '"><span>' + r.t + "</span><small>" + r.u + "</small></a>"; }).join("")
         : '<p class="sr-empty">Nothing matches “' + (q || "") + '”. Try “vocabulary”, “grammar” or “MAP”.</p>';
