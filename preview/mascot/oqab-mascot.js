@@ -22,7 +22,7 @@
   'use strict';
   if (w.OqabMascot) return;
 
-  var VERSION = '1.1.0';
+  var VERSION = '1.1.1';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
