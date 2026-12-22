@@ -1,6 +1,11 @@
 /* Site navigation drawer. Injects a menu button and a side drawer on any page.
    Items marked soon:true render as plain text, never as a dead link. */
 (function () {
+  /* One header per page. A page that has been converted carries the header component
+     (header.site-header); this runtime bar would be a second header above it, so it
+     stands down and leaves the page alone. Every unconverted page has no .site-header
+     and is unaffected. */
+  try { if (document.querySelector('header.site-header')) return; } catch (e) {}
   var NAV_ITEMS = [
     { label: 'Home', href: '/' },
     { label: 'Quiz Sets', href: '/oqab-games/' },
