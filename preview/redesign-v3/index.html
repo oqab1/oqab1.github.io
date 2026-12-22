@@ -112,6 +112,9 @@
     .drawer__panel .drawer__set:hover{background:var(--surface)}
   }
   @media (min-width:601px){ .drawer__panel .drawer__set{display:none} }
+  @media (max-width:600px){
+    .impact__grid > .stat:last-child:nth-child(odd){grid-column:1/-1;justify-self:center}
+  }
 </style>
 </head>
 <body>
@@ -218,10 +221,9 @@
       <div class="hero__copy">
         <div class="hero__eyebrow-row">
           <p class="eyebrow" style="margin:0">Riyadh · English Language Arts</p>
-          <span class="chip chip--line">Grades 5–9</span>
         </div>
         <h1 class="hero__title">English that <em>moves</em> with you.</h1>
-        <p class="hero__lead">Vocabulary, grammar, reading and MAP practice for middle school — one account, an explanation after every answer, and a team game for the classroom.</p>
+        <p class="hero__lead">Build your vocabulary, strengthen your grammar, improve your reading, and prepare for MAP tests through interactive practice, personalized feedback, and classroom games.</p>
 
         <div class="hero__ctas">
           <a class="cta cta--primary" href="/preview/oqab-games/">
@@ -312,7 +314,7 @@
           <span class="scard__go">Open vocabulary <svg><use href="#i-arrow"/></svg></span></a>
         <a class="card card--hover scard reveal" data-d="2" href="/preview/map-training/">
           <span class="scard__ico"><svg><use href="#i-map"/></svg></span>
-          <h3>MAP Training</h3><p>Reading and Language Usage for Grades 5–8: a diagnostic, 12 skills, and an explanation after every answer.</p>
+          <h3>MAP Training</h3><p>Reading and Language Usage: a diagnostic, 12 skills, and an explanation after every answer.</p>
           <span class="scard__go">Open MAP Training <svg><use href="#i-arrow"/></svg></span></a>
         <a class="card card--hover scard reveal" href="/preview/grammar-grade-7/">
           <span class="scard__ico"><svg><use href="#i-grammar"/></svg></span>
@@ -447,7 +449,7 @@
       <div class="res-grid">
         <a class="res" data-cat="grammar" href="/preview/grammar-grade-7/"><span class="res__ico"><svg><use href="#i-grammar"/></svg></span><span><p class="res__t">Grade 7 grammar banks</p><p class="res__s">49 lessons + 8 unit reviews · 1,710 questions</p></span></a>
         <a class="res" data-cat="vocab" href="vocabulary.html"><span class="res__ico"><svg><use href="#i-vocab"/></svg></span><span><p class="res__t">Vocabulary Units 1–15</p><p class="res__s">300 words · flashcards, quiz, word games</p></span></a>
-        <a class="res" data-cat="reading" href="/preview/map-training/"><span class="res__ico"><svg><use href="#i-map"/></svg></span><span><p class="res__t">MAP reading sets</p><p class="res__s">480 questions · Grades 5–8</p></span></a>
+        <a class="res" data-cat="reading" href="/preview/map-training/"><span class="res__ico"><svg><use href="#i-map"/></svg></span><span><p class="res__t">MAP reading sets</p><p class="res__s">480 questions · diagnostic and 12 skills</p></span></a>
         <a class="res" data-cat="practice" href="/preview/oqab-games/"><span class="res__ico"><svg><use href="#i-practice"/></svg></span><span><p class="res__t">Team quiz games</p><p class="res__s">5 teams · power-ups · projector-ready</p></span></a>
         <a class="res" data-cat="grammar" href="/preview/skill-practice/"><span class="res__ico"><svg><use href="#i-skill"/></svg></span><span><p class="res__t">Skill practice</p><p class="res__s">48 micro-skills · 5-minute lessons</p></span></a>
         <a class="res" data-cat="practice" href="/preview/quizzes/"><span class="res__ico"><svg><use href="#i-quiz"/></svg></span><span><p class="res__t">Student quizzes</p><p class="res__s">Quizzes created and shared by our community. Content is user-generated and may not have been reviewed by Oqab English.</p></span></a>
@@ -495,7 +497,7 @@
           <img class="brand__mark" src="/preview/assets/logo/footer-light.png" alt="" width="40" height="40">
           <span class="brand__name" style="color:var(--on-dark)">Oqab English</span>
         </a>
-        <p>English Language Arts for middle school in Riyadh. Practice sets, vocabulary, grammar and MAP training — built and taught by Mr. Ahmed Oqab.</p>
+        <p>English Language Arts in Riyadh. Practice sets, vocabulary, grammar and MAP training — built and taught by Mr. Ahmed Oqab.</p>
       </div>
       <div><h4>Learn</h4>
         <a href="/preview/oqab-games/">Practice</a><a href="vocabulary.html">Vocabulary</a>
