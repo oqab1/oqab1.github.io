@@ -22,7 +22,7 @@
   'use strict';
   if (w.OqabMascot) return;
 
-  var VERSION = '1.2.0';
+  var VERSION = '1.2.1';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -335,12 +335,18 @@
       inkFrac[name] = f;
       cb(f);
     }
-    function levelFeet() {
+    function levelFeet(tries) {
+      tries = tries || 0;
       try {
         var vw = w.innerWidth || d.documentElement.clientWidth;
         if (vw > 480) return;
         var im = (layerA.getAttribute('src') ? layerA : layerB);
-        if (!im || !im.naturalWidth || !im.getBoundingClientRect) return;
+        /* the drawing is not on screen yet at mount: try again shortly rather
+           than leave the feet off the line for the whole session */
+        if (!im || !im.naturalWidth || !im.getBoundingClientRect) {
+          if (tries < 6) later(function () { levelFeet(tries + 1); }, 250);
+          return;
+        }
         var name = current || 'idle';
         var hr = host.getBoundingClientRect();
         inkBottomFrac(im, name, function (f) {
