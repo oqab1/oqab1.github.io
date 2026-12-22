@@ -133,6 +133,7 @@ header.site-header a{text-decoration:none}
     <a href="/preview/diagnostic/">Diagnostic</a>
     <a href="/preview/join/">Join a live quiz</a>
     <a href="/preview/account/">Account</a>
+    <a href="/preview/teacher/" id="oq-teacher-link" hidden>Teacher console</a>
     <a href="/preview/about/">About</a>
     <a href="/preview/suggestions/">Suggestions</a>
     <a href="/preview/privacy/">Privacy</a>
@@ -146,7 +147,7 @@ header.site-header a{text-decoration:none}
 <main>
   <section class="card gate" id="gate">
     <h2>Teacher sign-in needed</h2>
-    <p>This page opens for a signed-in teacher only. Use the Teacher button in the header, or the button below, and sign in with the teacher email and password.</p>
+    <p>This page opens for a signed-in teacher only. Use the Teacher console entry in the menu (it appears once a teacher is signed in), or the button below, and sign in with the teacher email and password.</p>
     <p class="muted">The role is checked by the database rules, not by this page, so nothing here is readable by a student or a guest even if they open the address directly.</p>
     <div class="row"><button class="btn primary" id="opensignin">Open the sign-in form</button></div>
   </section>
@@ -626,5 +627,24 @@ header.site-header a{text-decoration:none}
 <script src="/preview/redesign-v3/content.js?v=12"></script>
 <script src="/preview/redesign-v3/oqab-prefs.js?v=3"></script>
 <script src="/preview/redesign-v3/ds.js?v=16"></script>
+<script>
+/* the Teacher console entry: shown to a signed-in teacher only, the same
+   condition shared/nav.js used for its chip */
+(function () {
+  function sync(st) {
+    var a = document.getElementById('oq-teacher-link');
+    if (!a) return;
+    var on = (st && typeof st.isTeacher === 'boolean') ? st.isTeacher
+      : !!(window.OQTeacher && window.OQTeacher.state && window.OQTeacher.state.isTeacher);
+    a.hidden = !on;
+  }
+  try {
+    if (window.OQTeacher && window.OQTeacher.onChange) window.OQTeacher.onChange(sync);
+    else sync();
+    document.addEventListener('oq-account-ready', function () { sync(); });
+    document.addEventListener('oq:identity', function () { sync(); });
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
