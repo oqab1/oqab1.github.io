@@ -462,7 +462,7 @@
         a.onfinish = function () {
           flight(66, function () {
             REST = 'open';                 /* lands with the wings visible and stays there */
-            pose('open', 110);
+            cut('open');                   /* a cut, not a dissolve: no second bird at the settle */
             later(function () { startIdle(); }, 620);
           });
         };
