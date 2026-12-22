@@ -321,9 +321,10 @@
       try {
         /* a slot can carry a width, a height, or both; fit to whichever it
            actually has, so a 66x1 strip still constrains the drawing */
-        var byW = hw > 2 ? hw / 2.468 : Infinity;
-        var byH = hh > 2 ? hh / 2.229 : Infinity;
-        var fitH = Math.min(byW, byH);
+        /* only a real box (both sides over 2px) constrains the drawing: a 1px
+           tall anchor point still carries the page's own width, and treating
+           that width as a box shrank the home page's bird to a stamp */
+        var fitH = (hw > 2 && hh > 2) ? Math.min(hw / 2.468, hh / 2.229) : Infinity;
         if (fitH !== Infinity && fitH > 8) root.style.setProperty('--oqm-h', Math.round(fitH) + 'px');
         else root.style.removeProperty('--oqm-h');
         [layerA, layerB].forEach(function (im) { if (im.getAttribute('src')) fitLayer(im, current || 'idle'); });
