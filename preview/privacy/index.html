@@ -56,6 +56,10 @@ footer{max-width:720px;margin:0 auto;padding:0 .9rem 2rem;color:var(--muted);fon
   <symbol id="i-menu" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></symbol>
 </svg>
+<style>
+/* the header's own wrapper: a page's legacy .wrap must not shrink it */
+header.site-header .wrap{width:min(100% - 2*var(--gutter),var(--wrap));max-width:none;margin-inline:auto;padding:0}
+</style>
 <header class="site-header">
   <div class="wrap hdr">
     <a class="brand" href="/preview/">
