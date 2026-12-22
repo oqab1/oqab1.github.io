@@ -323,7 +323,7 @@
       try {
         var vw = w.innerWidth || d.documentElement.clientWidth;
         if (!(host.hasAttribute && host.hasAttribute('data-oqab-h'))) {
-          if (vw <= 480) root.style.setProperty('--oqm-h', '45px');
+          if (vw <= 480) root.style.setProperty('--oqm-h', '45px', 'important');
           else root.style.removeProperty('--oqm-h');
         }
       } catch (e) {}
