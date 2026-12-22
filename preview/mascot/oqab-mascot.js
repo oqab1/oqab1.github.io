@@ -279,7 +279,10 @@
       if (docked) return;
       /* the root is a zero-size anchor: it marks the character's ground point,
          so the slot's bottom centre is exactly where the feet go */
-      var hw = host.clientWidth || 0, hh = host.clientHeight || 0;
+      var hr = null;
+      try { hr = host.getBoundingClientRect(); } catch (e) {}
+      var hw = (hr && hr.width) || host.clientWidth || 0;
+      var hh = (hr && hr.height) || host.clientHeight || 0;
       var left = hw / 2, top = hh;
       var hostTop = 0;
       try { hostTop = host.getBoundingClientRect().top - (host.clientTop || 0); } catch (e) {}
