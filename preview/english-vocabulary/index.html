@@ -317,31 +317,126 @@ html[data-theme=dark] #oqnav .oqnav-wa { margin: 14.4px 16px 17.6px; border-radi
 html[data-theme=dark] #oqnav .oqnav-foot { padding: 12.8px 16px 19.2px; font-size: 12.48px; }
 </style>
 <script src="/preview/shared/count-guard.js?v=v1.33"></script>
+<link rel="stylesheet" href="/preview/ds/oqab-tokens.css">
 <style id="story-round-css">
-/* Vocabulary in Context: story rounds, inside the existing Context Clues activity */
-#view-story .story-text{font-size:1.06rem;line-height:1.85;color:var(--ink);margin:0 0 10px}
-#view-story .story-line{display:inline}
-#view-story .story-word{background:#fdf3d6;color:inherit;padding:0 .18em;border-radius:6px;font-weight:700;box-shadow:inset 0 -2px 0 #e6c96a}
-html[data-theme=dark] #view-story .story-word{background:#3a3416;box-shadow:inset 0 -2px 0 #8a7734}
-#view-story .story-hint{background:#f2f7fb;border-left:4px solid var(--blue);padding:10px 12px;border-radius:10px;margin:12px 0;color:var(--ink)}
-html[data-theme=dark] #view-story .story-hint{background:#1b2a36}
-#view-story .story-actions{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
-#view-story .story-hint-btn{border:1px dashed var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:10px 14px;font:inherit;cursor:pointer;min-height:44px}
-#view-story .story-hint-btn:hover{background:#eef4fa}
-#view-story .story-card{display:grid;gap:16px;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start;margin:6px 0 14px}
-@media (max-width:620px){#view-story .story-card{grid-template-columns:1fr}}
-#view-story .story-word-big{font-size:clamp(1.6rem,6vw,2.1rem);line-height:1.1;margin:0 0 6px}
-#view-story .story-ipa{color:var(--muted);margin:0 0 8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-#view-story .story-audio{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;cursor:pointer;min-height:38px}
-#view-story .story-pos{font-weight:700;color:var(--blue);margin:0 0 4px}
-#view-story .feedback .story-clue{color:var(--ink);margin-top:6px}
-#view-story .story-blank{letter-spacing:.08em;font-weight:700;color:var(--blue)}
-#view-story .options button{text-align:left}
-.story-mascot{position:fixed;left:18px;bottom:10px;width:170px;height:130px;z-index:3;pointer-events:none}
-#story-mascot-holder{display:none}
+/* Vocabulary in Context: the story round inside Context Clues.
+   Type and colour come from the approved design tokens: interface face for
+   chrome, teaching face for the story, questions, options and explanations. */
+#view-story,#view-story-results{
+  --sr-surface:var(--surface,#FFFDF8);
+  --sr-line:var(--line,#E1DAC7);
+  --sr-line-2:var(--line-2,#EDE7D8);
+  --sr-paper:var(--paper-2,#F1ECDE);
+  --sr-ink:var(--ink,#1B2A34);
+  --sr-muted:var(--muted,#55636B);
+  --sr-green:var(--green,#2F6B54);
+  --sr-gold:var(--gold,#BE9A55);
+  --sr-gold-tint:var(--gold-tint,#FBF1DA);
+  --sr-ok-soft:var(--ok-soft,#E7EFE8);
+  --sr-bad:var(--danger,#9C3B2E);
+  --sr-bad-soft:var(--danger-soft,#F6E7E2);
+  font-family:var(--font-ui,'Source Sans 3',system-ui,sans-serif);
+  color:var(--sr-ink);
+}
+#view-story .sr-topbar,#view-story-results .sr-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 10px}
+#view-story .sr-kicker,#view-story-results .sr-kicker{margin:0;font-size:.82rem;font-weight:600;color:var(--sr-muted)}
+#view-story .sr-count{margin:3px 0 0;font-size:.98rem;font-weight:600}
+#view-story .sr-steps{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+#view-story .sr-steps li{font-size:.78rem;color:var(--sr-muted);border:1px solid var(--sr-line);border-radius:999px;padding:3px 9px}
+@media (max-width:560px){#view-story .sr-steps li{display:none}#view-story .sr-steps li[data-on="1"]{display:inline-block}}
+#view-story .sr-steps li[data-on="1"]{border-color:var(--sr-green);color:var(--sr-green);font-weight:600}
+#view-story .sr-steps li[data-done="1"]{color:var(--sr-ink);background:var(--sr-paper);border-color:var(--sr-paper)}
+#view-story progress{display:block;width:100%;height:6px;margin:0 0 16px}
+#view-story .sr-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:880px){#view-story .sr-grid{grid-template-columns:1fr}}
+#view-story .sr-card,#view-story-results .sr-card{background:var(--sr-surface);border:1px solid var(--sr-line);border-radius:12px;padding:16px 18px}
+#view-story .sr-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+#view-story .sr-card-title{margin:0;font-size:.92rem;font-weight:600;color:var(--sr-muted)}
+#view-story .sr-mascot-home{width:66px;min-height:66px;flex:none;position:relative}
+#view-story .sr-mascot-inline{width:64px;height:64px;flex:none;position:relative}
+#view-story-results .sr-mascot-home{width:92px;height:92px;margin:0 auto 6px;position:relative}
+#view-story .sr-story-text{font-family:var(--font-teach,'Atkinson Hyperlegible',system-ui,sans-serif);font-size:1.1rem;line-height:1.72;margin:0}
+#view-story .sr-story-text p{margin:0 0 10px}
+#view-story .sr-story-text p:last-child{margin-bottom:0}
+#view-story .sr-word{background:var(--sr-gold-tint);border-radius:4px;padding:0 .14em;font-weight:700;box-shadow:inset 0 -2px 0 var(--sr-gold)}
+#view-story .sr-clue{border-radius:3px;padding:0 .08em;transition:background var(--t-2,180ms) ease}
+#view-story .sr-story-text.is-revealed .sr-clue{background:var(--sr-ok-soft);box-shadow:inset 0 -2px 0 var(--sr-green)}
+#view-story .sr-story-text p.is-pointed{background:var(--sr-gold-tint);box-shadow:0 0 0 4px var(--sr-gold-tint);border-radius:4px}
+#view-story .sr-clue-key{margin:10px 0 0;font-size:.8rem;color:var(--sr-muted)}
+#view-story .sr-q{font-family:var(--font-teach,'Atkinson Hyperlegible',system-ui,sans-serif);font-size:1.22rem;line-height:1.4;margin:0 0 12px;font-weight:700}
+#view-story .sr-sentence{font-family:var(--font-teach,'Atkinson Hyperlegible',system-ui,sans-serif);font-size:1.05rem;line-height:1.6;margin:0 0 12px}
+#view-story .sr-blank{font-weight:700;color:var(--sr-green);letter-spacing:.06em}
+#view-story .sr-choices{display:grid;gap:8px;margin:0 0 12px}
+#view-story .sr-choice{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:var(--sr-surface);border:1px solid var(--sr-line);border-radius:10px;padding:11px 13px;font-family:var(--font-teach,'Atkinson Hyperlegible',system-ui,sans-serif);font-size:1rem;line-height:1.45;color:var(--sr-ink);cursor:pointer;min-height:52px}
+#view-story .sr-choice:hover:not(:disabled){border-color:var(--sr-green);background:var(--sr-ok-soft)}
+#view-story .sr-choice:focus-visible{outline:2px solid var(--sr-green);outline-offset:2px}
+#view-story .sr-choice:disabled{cursor:default;opacity:1}
+#view-story .sr-letter{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--sr-line);display:flex;align-items:center;justify-content:center;font-family:var(--font-ui);font-size:.76rem;font-weight:600;color:var(--sr-muted);margin-top:1px}
+#view-story .sr-choice.is-correct{border-color:var(--sr-green);background:var(--sr-ok-soft)}
+#view-story .sr-choice.is-correct .sr-letter{border-color:var(--sr-green);color:var(--sr-green)}
+#view-story .sr-choice.is-wrong{border-color:var(--sr-bad);background:var(--sr-bad-soft)}
+#view-story .sr-choice.is-wrong .sr-letter{border-color:var(--sr-bad);color:var(--sr-bad)}
+#view-story .sr-hintrow{margin:0 0 10px}
+#view-story .sr-hintbtn{background:transparent;border:1px dashed var(--sr-line);border-radius:999px;padding:7px 13px;font-family:var(--font-ui);font-size:.88rem;color:var(--sr-muted);cursor:pointer;min-height:38px}
+#view-story .sr-hintbtn:hover{border-color:var(--sr-gold);color:var(--sr-ink)}
+#view-story .sr-hint{display:flex;gap:10px;align-items:center;background:var(--sr-paper);border-left:3px solid var(--sr-gold);border-radius:8px;padding:10px 12px;margin:0 0 12px;font-family:var(--font-teach,'Atkinson Hyperlegible',system-ui,sans-serif);font-size:.98rem;line-height:1.5}
+#view-story .sr-verdict{font-weight:700;margin:0 0 6px;font-size:1rem;scroll-margin-top:96px}
+#view-story-results .sr-score-unit{font-size:1rem;font-weight:400;color:var(--sr-muted)}
+#view-story .sr-verdict.is-ok{color:var(--sr-green)}
+#view-story .sr-verdict.is-bad{color:var(--sr-bad)}
+#view-story .sr-explain{font-family:var(--font-teach,'Atkinson Hyperlegible',system-ui,sans-serif);font-size:1rem;line-height:1.65;margin:0 0 12px}
+#view-story .sr-why{margin:8px 0 0;padding:0 0 0 16px;font-family:var(--font-teach,'Atkinson Hyperlegible',system-ui,sans-serif);font-size:.94rem;line-height:1.55;color:var(--sr-muted)}
+#view-story .sr-why li{margin:0 0 4px}
+#view-story .sr-stage-title{font-size:.92rem;font-weight:600;color:var(--sr-muted);margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--sr-line-2)}
+#view-story .sr-stage-title .sr-optional{font-weight:400;color:var(--sr-muted);font-size:.82rem}
+#view-story .sr-wordcard{border:1px solid var(--sr-line-2);border-radius:10px;padding:12px 14px;background:var(--sr-surface)}
+#view-story .sr-word-big{font-family:var(--font-ui);font-size:1.5rem;font-weight:600;margin:0 0 2px}
+#view-story .sr-ipa{font-family:var(--font-ui);font-size:.9rem;color:var(--sr-muted);margin:0 0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#view-story .sr-audio{border:1px solid var(--sr-line);background:transparent;color:var(--sr-ink);border-radius:999px;padding:4px 10px;font-family:var(--font-ui);font-size:.82rem;cursor:pointer;min-height:32px}
+#view-story .sr-pos{font-family:var(--font-ui);font-size:.85rem;color:var(--sr-muted);margin:0 0 4px}
+#view-story .sr-def{font-family:var(--font-teach,'Atkinson Hyperlegible',system-ui,sans-serif);font-size:1rem;line-height:1.55;margin:0 0 6px}
+#view-story .sr-example{font-family:var(--font-teach,'Atkinson Hyperlegible',system-ui,sans-serif);font-size:.94rem;line-height:1.55;color:var(--sr-muted);margin:0;font-style:italic}
+#view-story .sr-feedback{font-family:var(--font-teach,'Atkinson Hyperlegible',system-ui,sans-serif);font-size:.96rem;line-height:1.55;margin:0 0 12px}
+#view-story .sr-feedback.is-ok{color:var(--sr-green)}
+#view-story .sr-feedback.is-bad{color:var(--sr-bad)}
+#view-story .sr-actions,#view-story-results .sr-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+#view-story .sr-primary,#view-story-results .sr-primary{background:var(--sr-green);color:#fff;border:1px solid var(--sr-green);border-radius:10px;padding:11px 18px;font-family:var(--font-ui);font-size:.98rem;font-weight:600;cursor:pointer;min-height:46px}
+#view-story .sr-ghost,#view-story-results .sr-ghost{background:transparent;color:var(--sr-ink);border:1px solid var(--sr-line);border-radius:10px;padding:11px 18px;font-family:var(--font-ui);font-size:.98rem;cursor:pointer;min-height:46px}
+#view-story-results .sr-card{max-width:780px;margin:0 auto;padding:22px 24px}
+#view-story-results h1{font-family:var(--font-ui);font-size:1.6rem;font-weight:600;margin:0 0 4px}
+#view-story-results .sr-pass{font-family:var(--font-ui);font-size:.98rem;color:var(--sr-muted);margin:0 0 4px}
+#view-story-results .sr-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+#view-story-results .sr-stats div{border:1px solid var(--sr-line);border-radius:10px;padding:10px 12px}
+#view-story-results .sr-stats dt{font-size:.8rem;color:var(--sr-muted);margin:0}
+#view-story-results .sr-stats dd{margin:3px 0 0;font-size:1.1rem;font-weight:600}
+#view-story-results .sr-note{font-size:.9rem;color:var(--sr-muted);margin:10px 0 0}
+
+/* ---- one compact header band while the round is open ---- */
+body.sr-story-mode #main-header{padding:8px max(16px,calc((100vw - 1240px)/2));row-gap:6px;align-items:center}
+body.sr-story-mode #main-header .brand{flex:0 1 auto;gap:8px;align-items:center}
+body.sr-story-mode #main-header .brand img{width:32px;height:32px;border-width:1px}
+body.sr-story-mode #main-header .brand strong{font-size:1rem;letter-spacing:-.02em;line-height:1.15}
+body.sr-story-mode #main-header .brand small{display:none}
+body.sr-story-mode #main-header nav{width:auto;flex:0 1 auto;margin-left:auto;justify-content:flex-end;row-gap:4px;gap:2px}
+body.sr-story-mode #main-header nav button,body.sr-story-mode #main-header nav a{font-size:.76rem;padding:.3rem .55rem;min-height:32px}
+body.sr-story-mode #main-header nav svg{width:13px;height:13px}
+body.sr-story-mode #main-header nav #nav-user-info{font-size:.76rem}
+.sr-header-slot{flex:1 1 100%;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:16px;row-gap:6px;padding-top:2px}
+.sr-header-slot[hidden]{display:none}
+.sr-header-slot .sr-hs-line{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.sr-header-slot .sr-kicker{margin:0;font-size:.78rem;font-weight:600;color:var(--sr-muted)}
+.sr-header-slot .sr-count{margin:0;font-size:.95rem;font-weight:600;color:var(--sr-ink)}
+.sr-header-slot .sr-steps{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap;justify-content:flex-end}
+.sr-header-slot .sr-steps li{font-size:.74rem;color:var(--sr-muted);border:1px solid var(--sr-line);border-radius:999px;padding:2px 8px}
+.sr-header-slot .sr-steps li[data-on="1"]{border-color:var(--sr-green);color:var(--sr-green);font-weight:600}
+.sr-header-slot .sr-steps li[data-done="1"]{color:var(--sr-ink);background:var(--sr-paper);border-color:var(--sr-paper)}
+.sr-header-slot progress{grid-column:1/-1;display:block;width:100%;height:6px;margin:0}
 @media (max-width:700px){
-  #story-mascot-holder{display:flex;justify-content:center;margin:4px 0 10px}
-  .story-mascot{position:static;width:96px;height:96px;margin:0;pointer-events:none}
+  body.sr-story-mode #main-header nav{width:100%;flex:1 1 100%;margin-left:0;justify-content:flex-start}
+  .sr-header-slot{grid-template-columns:1fr}
+  .sr-header-slot .sr-steps{justify-content:flex-start}
+  .sr-header-slot .sr-steps li{display:none}
+  .sr-header-slot .sr-steps li[data-on="1"]{display:inline-block}
 }
 </style>
 </head>
@@ -377,54 +472,42 @@ html[data-theme=dark] #view-story .story-hint{background:#1b2a36}
     <section id="view-game-wordsearch" class="view" hidden><div class="row heading"><div><h1>Word Search</h1><p id="ws-section-badge"></p></div><label class="small" for="ws-level" style="display:flex;align-items:center;gap:.35rem;font-weight:600">Level<select id="ws-level" aria-label="Word search level"><option value="10">Easy · 10 × 10</option><option value="12">Medium · 12 × 12</option><option value="15">Hard · 15 × 15</option></select></label><button data-action="ws-menu">New puzzle</button></div><p class="small" id="ws-size-note">Size is not the difficulty: what changes between Easy, Medium and Hard is the directions the words run and how tightly they are packed. A long word can make any grid bigger.</p><p class="small">Drag in a straight line, or tap the first and last letters. Keyboard: arrows to move; Enter to start/end; Escape to cancel. Words may run backwards or diagonally. Accents are omitted in the grid.</p><label class="check"><input type="checkbox" id="ws-large"> Larger grid cells</label><div class="ws-layout"><div class="panel ws-wrap"><div id="ws-grid" class="ws-grid" role="grid" aria-label="Word-search letters"></div></div><div class="panel ws-clues-panel"><div class="row"><h2>Hints</h2><strong id="ws-count"></strong></div><div id="ws-word-list"></div><p class="small muted" id="ws-hint-cost">A hint reveals the word and its first square. Each hint reduces puzzle XP by 3.</p></div></div><p id="ws-feedback" class="feedback" role="status"></p><button id="ws-finish" class="primary" data-action="ws-finish" hidden>View puzzle results</button></section>
     <section id="view-quiz" class="view narrow-wide" hidden><div class="row heading"><div><p class="eyebrow" id="quiz-variant-label"></p><h1 id="quiz-title">Quiz</h1></div><strong id="quiz-counter"></strong></div><progress id="quiz-progress-bar" value="0" max="20" aria-label="Questions answered"></progress><div class="panel question"><p id="quiz-instruction" class="eyebrow"></p><h2 id="quiz-question"></h2><div id="quiz-options-container" class="options"></div><div id="quiz-feedback-area" class="feedback" role="status"></div><button id="quiz-prev-btn" data-action="question-prev" hidden>Previous question</button><button id="quiz-next-btn" class="primary full" data-action="question-next" hidden>Next question →</button></div><p class="small muted">Your answers are saved on this browser. You can return home and continue later.</p></section>
     <section id="view-story" class="view narrow-wide" hidden>
-      <div class="row heading"><div><p class="eyebrow" id="story-kicker">Read and infer</p><h1>Vocabulary in Context</h1></div><strong id="story-counter"></strong></div>
-      <progress id="story-progress" value="0" max="1" aria-label="Words finished in this round"></progress>
-      <div id="story-mascot-holder"></div>
-
-      <div class="panel" id="story-step-read">
-        <p class="eyebrow">Read the story</p>
-        <p class="story-text" id="story-text"></p>
-        <p class="small muted">The highlighted word is the one you will work out. Read the whole story before you decide.</p>
-        <button class="primary full" data-action="story-read-done">I have read it</button>
-      </div>
-
-      <div class="panel" id="story-step-infer" hidden>
-        <p class="eyebrow">Infer the meaning</p>
-        <h2 id="story-infer-word"></h2>
-        <p class="small muted">Use the story, not the dictionary. What does the word mean here?</p>
-        <div class="options" id="story-infer-options"></div>
-        <div id="story-hint-box" class="story-hint" role="status" hidden></div>
-        <div class="story-actions"><button id="story-hint-btn" class="story-hint-btn" type="button" data-action="story-hint">Need a hint?</button></div>
-        <div class="feedback" id="story-infer-feedback" role="status"></div>
-        <button class="primary full" id="story-infer-next" data-action="story-infer-next" hidden>See the word</button>
-      </div>
-
-      <div class="panel" id="story-step-card" hidden>
-        <p class="eyebrow">The word</p>
-        <div class="story-card">
-          <div>
-            <h2 class="story-word-big" id="story-card-word"></h2>
-            <p class="story-ipa"><span id="story-card-ipa"></span><button class="story-audio" type="button" data-action="story-audio">🔊 Listen</button></p>
+      <div class="sr-grid">
+        <article class="sr-card">
+          <div class="sr-card-head">
+            <h2 class="sr-card-title" id="story-card-title">Story</h2>
+            <div class="sr-mascot-home" id="story-mascot-home"></div>
           </div>
-          <div>
-            <p class="story-pos" id="story-card-pos"></p>
-            <p id="story-card-def"></p>
-            <p class="small muted" id="story-card-note"></p>
-          </div>
-        </div>
-        <button class="primary full" data-action="story-card-next">Use it in a new sentence</button>
-      </div>
-
-      <div class="panel" id="story-step-apply" hidden>
-        <p class="eyebrow">Apply it</p>
-        <h2 id="story-apply-sentence"></h2>
-        <p class="small muted">This is a different sentence. Choose the word that fits.</p>
-        <div class="options" id="story-apply-options"></div>
-        <div class="feedback" id="story-apply-feedback" role="status"></div>
-        <button class="primary full" id="story-apply-next" data-action="story-apply-next" hidden>Next word</button>
+          <div class="sr-story-text" id="story-text"></div>
+          <p class="sr-clue-key" id="story-clue-key" hidden>Highlighted words are the clues that give the meaning.</p>
+          <p class="sr-clue-key" id="story-collapse-note" hidden><button class="sr-hintbtn" type="button" data-action="story-toggle-story">Show the story</button></p>
+        </article>
+        <article class="sr-card" id="story-work"></article>
       </div>
     </section>
-    <section id="view-results" class="view narrow-wide" hidden><div class="panel results"><span class="activity-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.4h8v4.2a4 4 0 0 1-8 0z"/><path d="M8 5.9H5.4v1.6A3 3 0 0 0 8.4 10.5"/><path d="M16 5.9h2.6v1.6a3 3 0 0 1-3 3"/><path d="M12 12.6v3.4"/><path d="M8.4 19.6h7.2"/></svg></span><p class="eyebrow" id="results-unit"></p><h1 id="results-title"></h1><p id="results-message"></p><div class="stats result-stats"><div><strong id="results-score"></strong><span>Result</span></div><div><strong id="results-xp"></strong><span>XP earned</span></div></div><div class="row controls"><button class="primary" data-action="home">Back to Dashboard</button><button id="results-review" data-action="result-review">Practice missed words</button><button data-action="result-copy">Copy result</button><button data-action="result-download">Download result</button></div><div id="result-copy-box" hidden><label for="result-copy-text">Select and copy this result</label><textarea id="result-copy-text" readonly rows="6"></textarea></div></div><div id="results-details"></div></section>
+
+    <section id="view-story-results" class="view narrow-wide" hidden>
+      <article class="sr-card">
+        <div class="sr-mascot-home" id="story-mascot-results"></div>
+        <p class="sr-kicker">Round complete</p>
+        <h1 id="sr-score"></h1>
+        <p class="sr-pass" id="sr-pass"></p>
+        <dl class="sr-stats">
+          <div><dt>Words practised</dt><dd id="sr-words">0</dd></div>
+          <div><dt>Correct first attempt</dt><dd id="sr-first">0</dd></div>
+          <div><dt>Needed hints</dt><dd id="sr-hinted">0</dd></div>
+          <div><dt>To review</dt><dd id="sr-review">0</dd></div>
+          <div><dt>XP earned</dt><dd id="sr-xp">0</dd></div>
+        </dl>
+        <p class="sr-note" id="sr-note"></p>
+        <div class="sr-actions">
+          <button class="sr-primary" type="button" data-action="story-review-mistakes" id="sr-review-btn">Review mistakes</button>
+          <button class="sr-ghost" type="button" data-action="story-retry">Retry difficult words</button>
+          <button class="sr-ghost" type="button" data-action="story-continue">Continue learning</button>
+        </div>
+      </article>
+    </section>
+        <section id="view-results" class="view narrow-wide" hidden><div class="panel results"><span class="activity-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.4h8v4.2a4 4 0 0 1-8 0z"/><path d="M8 5.9H5.4v1.6A3 3 0 0 0 8.4 10.5"/><path d="M16 5.9h2.6v1.6a3 3 0 0 1-3 3"/><path d="M12 12.6v3.4"/><path d="M8.4 19.6h7.2"/></svg></span><p class="eyebrow" id="results-unit"></p><h1 id="results-title"></h1><p id="results-message"></p><div class="stats result-stats"><div><strong id="results-score"></strong><span>Result</span></div><div><strong id="results-xp"></strong><span>XP earned</span></div></div><div class="row controls"><button class="primary" data-action="home">Back to Dashboard</button><button id="results-review" data-action="result-review">Practice missed words</button><button data-action="result-copy">Copy result</button><button data-action="result-download">Download result</button></div><div id="result-copy-box" hidden><label for="result-copy-text">Select and copy this result</label><textarea id="result-copy-text" readonly rows="6"></textarea></div></div><div id="results-details"></div></section>
     <section id="view-progress" class="view" hidden><div class="row heading"><div><h1>Progress</h1><p>Progress is personal to your name on this browser.</p></div><div class="controls row"><button data-action="export-progress">Download progress CSV</button><button data-action="export-history">Download history CSV</button><button data-action="export-backup">Download backup</button><button data-action="import-backup">Restore backup</button><button data-action="print-progress">Print teacher summary / PDF</button></div></div><p class="notice">Secure: three correct answers across two skills and attempts. Mastered also requires a successful review after at least 24 hours. Learning means you have tried the word. Recognition practice and original writing are reported separately.</p><div id="progress-summary" class="stats"></div><h2>Across all 15 units</h2><div id="course-report" class="table-wrap"></div><h2>Skill accuracy</h2><div id="skill-report" class="table-wrap"></div><h2>Words in this unit</h2><div class="table-wrap"><table><thead><tr><th>Word</th><th>Status</th><th>Correct / answered</th><th>Next review</th></tr></thead><tbody id="progress-words"></tbody></table></div><h2>Recent results</h2><p class="small muted">Up to 200 results per student are kept here. Export your history to keep a longer record.</p><div id="progress-history"></div></section>
     <section id="view-help" class="view narrow-wide" hidden><div class="panel"><h1>Guide</h1><ol><li>Study five words, noticing meanings, examples, and phrases.</li><li>Recall before flipping a flashcard.</li><li>Practice with games and write original sentences.</li><li>Try quizzes A, B, and C on separate occasions.</li><li>Return to Today’s Review for due words across every unit.</li></ol><h2>Learning and scores</h2><p>Secure means three consecutive correct answers across two skills and two attempts. Mastered also requires a successful answer at least 24 hours after the first correct answer in that sequence. Old records without dates need a later review. Flashcard ratings show confidence; writing requires separate feedback.</p><p>XP rewards participation. Repeating the same activity on the same day earns no additional XP. First assessment scores are retained separately. Assessment feedback appears after submission; answers can be changed beforehand.</p><select hidden disabled id="attempt-limit"><option value="0">Unlimited</option></select><h2>Saving and profiles</h2><p>Each profile has a unique ID. Unfinished activities save separately. On shared devices, switch learners and leave Remember this learner unchecked. Download a backup before moving the file or clearing browser data. Restore creates a separate copy and does not replace another learner’s progress.</p><p>If another tab saves newer progress, saving here pauses. Back up this tab if needed, then load the latest saved version. If storage is unavailable or full, keep this page open and download a backup.</p><h2>Pronunciation</h2><p>Natural dictionary recordings need internet. Cambridge American audio is tried first, with a dictionary fallback and an accent label when known. IPA stays visible offline. No synthetic speech is used. Some words have different noun and verb stress; a single linked recording may cover only one form.</p><h2>Keyboard and display</h2><p>Use Tab, Enter, and Space. Word searches also support arrows, Home, End, and Escape. Large grids scroll sideways; on touchscreens, scroll from the padding around the letter grid. The phone's own zoom changes the text size.</p><h2>About this edition</h2><p>Oqab Vocabulary 5.0 · Revised September 20, 2026. All 300 original headwords and unit assignments are preserved. Source: the supplied Level B app; its exact textbook edition was not supplied. Assessment contexts were newly authored. Audio remains linked to external dictionaries; no offline audio rights are implied.</p><p id="local-open-count" class="small muted"></p><span id="public-total-visits" hidden></span><button class="primary" data-action="home">Return to Dashboard</button></div><h2>Spelling</h2><p>This app uses American English spelling throughout, for example <em>behavior</em>, <em>color</em>, <em>program</em> and <em>center</em>. A reading text reproduced from a book keeps the book&rsquo;s own spelling.</p></section>
   <section id="view-writing" class="view narrow-wide" hidden><h1>Writing</h1><p>Write an original sentence using each word. Include a context clue. Aim for at least eight words, choosing clarity over length.</p><label for="writing-group">Group</label><select id="writing-group"><option value="0">Words 1–5</option><option value="1">Words 6–10</option><option value="2">Words 11–15</option><option value="3">Words 16–20</option></select><p class="notice">Drafts save as you type. Check meaning, context clues, grammar, and punctuation with your teacher; the app does not automatically grade writing.</p><div id="writing-list"></div><button data-action="print-writing">Print sentences / PDF</button><button data-action="export-writing">Download sentences</button></section><section id="view-hardquiz" class="view narrow" hidden>
@@ -2908,148 +2991,145 @@ button.primary:hover,.primary:hover,.panel .primary:hover,.quiz-games-entry .pri
 </script>
 <script src="/preview/mascot/oqab-mascot.js"></script>
 <script id="story-round-js">
-/* ===== Vocabulary in Context: story rounds =====
-   Merged into the existing Context Clues activity: same card, same entry, same
-   unit words, same progress engine. PREVIEW BUILD.
-   Only the story sentences, the hint lines and the clue note below are new
-   content, and they are waiting for the owner's review. Every definition,
-   example sentence, fill-in sentence, distractor, part of speech, IPA and
-   recording this round uses comes from the approved content already in the app. */
+/* ===== Vocabulary in Context: the story round inside Context Clues =====
+   Read and discover, infer, hints, check and explain, explore the word, apply,
+   an optional advanced challenge, then a review that feeds Today's review.
+   PREVIEW BUILD. The story text, hints, option wording, apply sentences and
+   challenges below are new content awaiting the owner's review. Definitions,
+   example sentences, parts of speech, IPA and recordings come from the
+   approved content already in the app. */
 (function () {
   'use strict';
 
-  var STORY_ITEMS = [
+  /* ---------- content under review (two sample words) ---------- */
+  var CONTENT = [
     {
       word: 'adjacent',
+      clueType: 'description',
       story: [
-        'The English room has one long wall in common with the library, and the two rooms are so close that you can hear a chair move in the other.',
-        'Our classroom and the [[adjacent]] reading room share a wall.',
-        'On exam days the librarian hangs a sign asking for quiet, because every sound crosses into the room next door.'
+        'The clinic moved into the old bank building, and the pharmacy took the [[adjacent]] room, the one that {{shares the clinic\u2019s back wall}}.',
+        'A single {{side door joins the two counters}}.'
       ],
       hints: [
-        'Look at what the two rooms have in common.',
-        'The last sentence calls it “the room next door”.'
+        { text: 'Read what the pharmacy\u2019s room shares with the clinic.', sentence: 0 },
+        { text: 'A shared wall and one door between the two counters: does that put the rooms side by side, or facing each other across a space?', sentence: 0 }
       ],
-      explain: '“share a wall”, “so close that you can hear a chair move” and “the room next door” all point the same way.'
+      options: [
+        { t: 'located right across the hall', why: 'Across the hall means facing from the other side. Two rooms that share a back wall are not facing each other across a space.' },
+        { t: 'located next to the clinic', ok: true },
+        { t: 'located two floors above it', why: 'A different floor would need stairs or a lift. The story gives one side door between the two counters.' },
+        { t: 'located at the far end', why: 'A room at the far end would not share a wall, and one door could not join the two counters.' }
+      ],
+      explain: 'The room \u201cshares the clinic\u2019s back wall\u201d, and \u201ca single side door joins the two counters\u201d. A shared wall and one door between them put the rooms side by side, so adjacent means near, next to, adjoining.',
+      apply: {
+        sentence: 'To make it easier for patients to collect their medicine, the hospital built a pharmacy ______ the main entrance.',
+        options: [{ t: 'adjacent to', ok: true }, { t: 'across from' }, { t: 'far from' }, { t: 'away from' }],
+        why: 'Only adjacent to means next to it. Across from would put the pharmacy on the other side of the entrance, and far from and away from describe a gap, which would not make collecting medicine easier.'
+      },
+      challenge: {
+        kind: 'situation',
+        prompt: 'Which situation best shows that two places are adjacent?',
+        options: [
+          { t: 'Two classrooms sit on different floors of the school.' },
+          { t: 'Two classrooms face each other across the open courtyard.' },
+          { t: 'Two classrooms share a door that joins them together.', ok: true },
+          { t: 'Two classrooms are at opposite ends of the corridor.' }
+        ],
+        why: 'A shared door joins the two rooms directly. The others describe rooms separated by a floor, a courtyard or a corridor.'
+      }
     },
     {
       word: 'barren',
+      clueType: 'contrast and example',
       story: [
         'The farmers of Wadi Numan had worked this land for years.',
-        'Then a river changed its course and left their fields dry, and now the soil is [[barren]]: no wheat, no barley, not even a weed pushes through it.',
-        'The valley on the other side of the hill, where water still runs, is green from edge to edge.'
+        'Then the river changed its course and the fields dried out.',
+        'The soil is now [[barren]]: {{nothing comes up, not even a weed}}.',
+        'On the other side of the hill, where water still runs, the valley is {{green from edge to edge}}.'
       ],
       hints: [
-        'Read the list of things that do not grow in the field.',
-        'Compare the field with the valley on the other side.'
+        { text: 'Read what does not grow in the dried field.', sentence: 2 },
+        { text: 'The dried field is set against a green valley. What does the story want you to see in that difference?', sentence: 3 }
       ],
-      explain: 'The field has “no wheat, no barley, not even a weed”, and the next sentence sets it against a valley that is “green from edge to edge”. That contrast is the clue.'
+      options: [
+        { t: 'rich and good for growing crops', why: 'That is the opposite of this field. The green valley is rich land; this one has nothing growing in it.' },
+        { t: 'damaged by long spells of rain', why: 'Long spells of rain would not stop every plant from coming up. The story says the river changed course and the fields dried out.' },
+        { t: 'unable to produce anything at all', ok: true },
+        { t: 'dry only in the summer months', why: 'The field is dry now and nothing comes up at all, not just in one season; the farmers may have to leave.' }
+      ],
+      explain: '\u201cNothing comes up, not even a weed\u201d in the dried field, and the story sets it against a valley that is \u201cgreen from edge to edge\u201d. Land that produces nothing at all is barren: not productive, bare.',
+      apply: {
+        sentence: 'After years of severe drought, the once-fertile region became ______, forcing many farmers to leave.',
+        options: [{ t: 'fertile' }, { t: 'crowded' }, { t: 'humid' }, { t: 'barren', ok: true }],
+        why: 'Only barren explains why farmers would leave. Fertile land would keep them, and humid or crowded do not describe land that cannot grow crops.'
+      },
+      challenge: {
+        kind: 'evidence',
+        prompt: 'Which piece of evidence best supports the idea that the land was barren?',
+        options: [
+          { t: 'The farmers had worked the land for many years.' },
+          { t: 'Nothing grew there for three whole seasons of planting.', ok: true },
+          { t: 'The region was far from the nearest large city.' },
+          { t: 'The farmers had planted two different kinds of crops.' }
+        ],
+        why: 'Repeated planting with nothing growing is direct evidence. The others describe effort, distance or method, not the result.'
+      }
     }
   ];
 
-  var run = null;
-  var mascot = null;
+  var STEPS = ['Read', 'Infer', 'Explain', 'Explore', 'Apply', 'Challenge'];
+  var run = null, mascot = null, slot = null, storyOpen = true;
 
   function el(id) { return document.getElementById(id); }
   function esc(v) { try { return escapeHTML(v); } catch (e) { return String(v == null ? '' : v); } }
   function info(w) { try { return byWord.get(w); } catch (e) { return null; } }
-  function shuffle(list) {
-    var a = list.slice();
-    if (typeof shuffleArray === 'function') { try { return shuffleArray(a); } catch (e) {} }
-    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
-    return a;
-  }
+  function ipaFor(w) { try { var r = dictionaryPronunciations.get(w); return r && r.ipa ? r.ipa : ''; } catch (e) { return ''; } }
+  function correctIndex(list) { for (var i = 0; i < list.length; i++) if (list[i].ok) return i; return -1; }
   function itemsForUnit(unit) {
     var words = [];
     try { words = vocabData[unit] || []; } catch (e) { words = []; }
     return words.map(function (w) {
-      for (var i = 0; i < STORY_ITEMS.length; i++) if (STORY_ITEMS[i].word === w.word) return STORY_ITEMS[i];
+      for (var i = 0; i < CONTENT.length; i++) if (CONTENT[i].word === w.word) return CONTENT[i];
       return null;
     }).filter(Boolean);
   }
   function prepare(item) {
     var w = info(item.word) || {};
-    var correct = { text: String(w.def || ''), word: item.word };
-    var wrong = (w.distractors || []).map(function (d) {
-      var o = info(d);
-      return { text: o ? String(o.def || '') : '', word: d };
-    }).filter(function (o) { return o.text; });
-    var contexts = w.contexts || [];
-    var applyWords = [item.word].concat((w.distractors || []).filter(function (d) { return !!info(d); }));
     return {
-      word: item.word, story: item.story, hints: item.hints, explain: item.explain,
-      pos: w.pos || '', note: w.note || '',
-      correct: correct,
-      options: shuffle([correct].concat(wrong)),
-      apply: { sentence: contexts[1] || contexts[0] || '', options: shuffle(applyWords) }
+      word: item.word, story: item.story, hints: item.hints, options: item.options,
+      explain: item.explain, apply: item.apply, challenge: item.challenge,
+      pos: w.pos || '', def: String(w.def || ''), example: String(w.context || ''),
+      ipa: ipaFor(item.word)
     };
   }
-  function ipaFor(word) {
-    try { var r = dictionaryPronunciations.get(word); return r && r.ipa ? r.ipa : ''; } catch (e) { return ''; }
-  }
 
-  /* ---------- the mascot: reading, thinking, encouraging, celebrating ---------- */
-  var slot = null;
+  /* ---------- mascot: one bird, held in place, beside the work ---------- */
   function ensureMascot() {
     if (mascot) return mascot;
     if (!window.OqabMascot || !window.OqabMascot.mount) return null;
     if (!slot) {
       slot = document.createElement('div');
       slot.id = 'story-mascot-slot';
-      slot.className = 'story-mascot';
       slot.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(slot);
+      slot.style.cssText = 'position:absolute;inset:0';
     }
-    placeSlot();
-    try { mascot = window.OqabMascot.mount({ slot: slot, menu: false, greet: false, entry: false, height: 104 }); }
+    var host = el('story-mascot-home');
+    if (host && slot.parentElement !== host) host.appendChild(slot);
+    try { mascot = window.OqabMascot.mount({ slot: slot, menu: false, greet: false, entry: false, height: 66, hero: document.body }); }
     catch (e) { mascot = null; }
-    window.addEventListener('resize', placeSlot);
     return mascot;
   }
-  /* Wide screens: the bird stands in the bottom-left corner of the window.
-     Narrow screens: it sits in the flow above the story, so it never covers
-     the text or a button. */
-  function placeSlot() {
+  function mascotTo(hostId) {
     if (!slot) return;
-    var holder = el('story-mascot-holder');
-    var narrow = window.innerWidth <= 700;
-    if (narrow && holder) { if (slot.parentElement !== holder) holder.appendChild(slot); }
-    else if (slot.parentElement !== document.body) document.body.appendChild(slot);
+    var host = el(hostId);
+    if (!host || slot.parentElement === host) return;
+    host.appendChild(slot);
+    try { window.dispatchEvent(new Event('resize')); } catch (e) {}
   }
-  function showMascot(on) {
-    if (slot) slot.style.display = on ? '' : 'none';
-  }
-  /* The component runs its own idle cycle, which returns the bird to idle after
-     a blink. A page-driven pose therefore has to be held: quiet(true) freezes
-     the reading pose, and any other pose is re-asserted on a short interval. */
-  var holdTimer = null, holdPose = null, quietOn = false;
-  function pose(name) {
+  function mascotHold(name) { if (!mascot) return; try { mascot.hold(name); } catch (e) {} }
+  function mascotRelease() { if (!mascot) return; try { mascot.release(); } catch (e) {} }
+  function mascotReact(kind, text) {
     if (!mascot) return;
-    try {
-      if (name === 'reading' && mascot.quiet) {
-        quietOn = true; holdPose = 'reading';
-        mascot.quiet(true);
-        clearInterval(holdTimer);
-        holdTimer = setInterval(function () {
-          if (!mascot) return;
-          try { mascot.quiet(true); } catch (e) {}
-        }, 1200);
-        return;
-      }
-      if (quietOn && mascot.quiet) { mascot.quiet(false); quietOn = false; }
-      holdPose = name;
-      mascot.pose(name);
-      clearInterval(holdTimer);
-      holdTimer = setInterval(function () {
-        if (!mascot || !holdPose) return;
-        try { mascot.pose(holdPose); } catch (e) {}
-      }, 1200);
-    } catch (e) {}
-  }
-  function stopPose() { clearInterval(holdTimer); holdTimer = null; holdPose = null; }
-  function react(kind, text) {
-    if (!mascot) return;
-    stopPose();
     try {
       if (kind === 'right' && mascot.encourage) mascot.encourage();
       else if (kind === 'wrong' && mascot.oops) mascot.oops();
@@ -3058,214 +3138,339 @@ button.primary:hover,.primary:hover,.panel .primary:hover,.quiz-games-entry .pri
     } catch (e) {}
   }
 
-  /* ---------- the round ---------- */
-  function startRound() {
-    var items = itemsForUnit(currentUnit);
-    if (!currentUser || !items.length) {
-      try { alertCustom('The story round is not ready for this unit yet.'); } catch (e) {}
-      return;
-    }
+  /* ---------- round ---------- */
+  function startRound(opts) {
+    opts = opts || {};
+    var words = opts.words && opts.words.length ? opts.words : itemsForUnit(currentUnit);
+    if (!currentUser) return;
+    if (!words.length) { try { alertCustom('The story round is not ready for this unit yet.'); } catch (e) {} return; }
     try { prepareActivity(); } catch (e) {}
     try { stopAudio(); } catch (e) {}
     run = {
       id: 'story-' + Date.now().toString(36) + '-' + (currentUser.sequence++),
-      kind: 'story', label: 'Read and infer', unit: currentUnit,
-      items: items.map(prepare), index: 0, step: 'read',
-      answers: [], hintsUsed: 0, hintsThis: 0, completed: false
+      unit: currentUnit, retry: !!opts.retry,
+      items: words.map(prepare), index: 0, stage: 'infer',
+      hintsThis: 0, hintsUsed: 0, xp: 0, answers: [],
+      results: words.map(function (w) { return { word: w.word, meaning: null, hints: 0, apply: null, challenge: null }; })
     };
+    storyOpen = true;
     ensureMascot();
     navigate('story');
     render();
     try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
   }
+  /* the round's own line lives inside the app header while the round is open,
+     so the page carries one header band instead of a stack of them */
+  var headerSlot = null;
+  function ensureHeaderSlot() {
+    if (headerSlot) return headerSlot;
+    var header = document.getElementById('main-header');
+    if (!header) return null;
+    var slot = document.createElement('div');
+    slot.id = 'sr-header-slot';
+    slot.className = 'sr-header-slot';
+    slot.hidden = true;
+    slot.innerHTML = '<div class="sr-hs-line">' +
+        '<p class="sr-kicker" id="story-kicker">Read and infer</p>' +
+        '<p class="sr-count" id="story-counter">Word 1 of 2</p>' +
+      '</div>' +
+      '<ol class="sr-steps" id="story-steps" aria-label="Stages in this word"></ol>' +
+      '<progress id="story-progress" value="0" max="1" aria-label="Words finished in this round"></progress>';
+    header.appendChild(slot);
+    headerSlot = slot;
+    return slot;
+  }
+  function setStoryMode(on, view) {
+    try { document.body.classList.toggle('sr-story-mode', !!on); } catch (e) {}
+    var slot = ensureHeaderSlot();
+    if (slot) slot.hidden = !(on && view === 'story');
+  }
+
   function current() { return run ? run.items[run.index] : null; }
+  function curResult() { return run ? run.results[run.index] : null; }
+
+  function stepMarkup() {
+    var map = { infer: 1, explain: 2, challenge: 5 };
+    var on = map[run.stage] != null ? map[run.stage] : 0;
+    return STEPS.map(function (s, i) {
+      var attr = i === on ? ' data-on="1"' : (i < on ? ' data-done="1"' : '');
+      return '<li' + attr + '>' + s + '</li>';
+    }).join('');
+  }
 
   function render() {
     if (!run) return;
-    var item = current();
-    showMascot(true);
-    el('story-kicker').textContent = 'Read and infer · Unit ' + run.unit;
+    var item = current(), r = curResult();
+    el('story-kicker').textContent = run.retry ? 'Review round' : 'Read and infer';
     el('story-counter').textContent = 'Word ' + (run.index + 1) + ' of ' + run.items.length;
+    el('story-steps').innerHTML = stepMarkup();
     el('story-progress').max = run.items.length;
     el('story-progress').value = run.index;
-    ['read', 'infer', 'card', 'apply'].forEach(function (step) {
-      var box = el('story-step-' + step);
-      if (box) box.hidden = (run.step !== step);
-    });
+    mascotTo('story-mascot-home');
+    renderStory(item, r);
+    renderWork(item, r);
+  }
 
-    if (run.step === 'read') {
-      el('story-text').innerHTML = item.story.map(function (line) {
-        return '<span class="story-line">' + esc(line).replace(/\[\[(.+?)\]\]/g, '<mark class="story-word">$1</mark>') + '</span>';
-      }).join(' ');
-      pose('reading');
+  function storyHTML(item) {
+    return item.story.map(function (line, i) {
+      var html = esc(line)
+        .replace(/\[\[(.+?)\]\]/g, '<mark class="sr-word">$1</mark>')
+        .replace(/\{\{(.+?)\}\}/g, '<span class="sr-clue">$1</span>');
+      return '<p data-line="' + i + '">' + html + '</p>';
+    }).join('');
+  }
+  function renderStory(item, r) {
+    var box = el('story-text');
+    box.className = 'sr-story-text' + (r.meaning != null ? ' is-revealed' : '');
+    box.innerHTML = storyHTML(item);
+    if (r.meaning != null) {
+      var pointed = [];
+      if (r.hints > 0) pointed.push(0);
+      if (r.hints > 1) pointed.push(1);
+      pointed.forEach(function (h) {
+        var hd = item.hints[h];
+        if (!hd) return;
+        var p = box.querySelector('p[data-line="' + hd.sentence + '"]');
+        if (p) p.classList.add('is-pointed');
+      });
     }
+    el('story-clue-key').hidden = r.meaning == null;
+  }
 
-    if (run.step === 'infer') {
-      el('story-infer-word').textContent = 'What does “' + item.word + '” mean here?';
-      el('story-infer-options').innerHTML = item.options.map(function (o, i) {
-        return '<button type="button" data-action="story-meaning" data-index="' + i + '">' + esc(o.text) + '</button>';
-      }).join('');
-      var hintBox = el('story-hint-box');
-      hintBox.hidden = true;
-      hintBox.textContent = '';
-      var fb = el('story-infer-feedback');
-      fb.className = 'feedback';
-      fb.innerHTML = '';
-      el('story-infer-next').hidden = true;
-      run.hintsThis = 0;
-      var hintBtn = el('story-hint-btn');
-      hintBtn.hidden = !item.hints.length;
-      hintBtn.disabled = false;
-      hintBtn.textContent = 'Need a hint?';
-      pose('look');
-    }
+  function choicesHTML(list, action, chosen) {
+    var ci = correctIndex(list);
+    return list.map(function (o, i) {
+      var cls = 'sr-choice';
+      if (chosen != null) {
+        if (i === ci) cls += ' is-correct';
+        else if (i === chosen) cls += ' is-wrong';
+      }
+      return '<button type="button" class="' + cls + '" data-action="' + action + '" data-i="' + i + '"' + (chosen != null ? ' disabled' : '') + '>' +
+        '<span class="sr-letter">' + 'ABCD'.charAt(i) + '</span><span>' + esc(o.t) + '</span></button>';
+    }).join('');
+  }
 
-    if (run.step === 'card') {
-      el('story-card-word').textContent = item.word;
-      el('story-card-ipa').textContent = ipaFor(item.word);
-      el('story-card-pos').textContent = item.pos;
-      el('story-card-def').textContent = item.correct.text;
-      el('story-card-note').textContent = item.note || '';
-      pose('point');
-    }
-
-    if (run.step === 'apply') {
-      el('story-apply-sentence').innerHTML = esc(item.apply.sentence).replace(/_{3,}/g, '<span class="story-blank">______</span>');
-      el('story-apply-options').innerHTML = item.apply.options.map(function (w, i) {
-        return '<button type="button" data-action="story-apply" data-index="' + i + '">' + esc(w) + '</button>';
-      }).join('');
-      var afb = el('story-apply-feedback');
-      afb.className = 'feedback';
-      afb.innerHTML = '';
-      el('story-apply-next').hidden = true;
-      el('story-apply-next').textContent = (run.index === run.items.length - 1) ? 'Finish the round' : 'Next word';
-      pose('look');
+  /* every card in a set gets the same height, so a longer option cannot be
+     spotted or dismissed by its size, at any width */
+  function equalizeChoices() {
+    var boxes = document.querySelectorAll('#view-story .sr-choices');
+    for (var i = 0; i < boxes.length; i++) {
+      var btns = boxes[i].querySelectorAll('button');
+      if (!btns.length) continue;
+      var k, max = 0;
+      for (k = 0; k < btns.length; k++) btns[k].style.minHeight = '';
+      for (k = 0; k < btns.length; k++) max = Math.max(max, Math.round(btns[k].getBoundingClientRect().height));
+      if (max) for (k = 0; k < btns.length; k++) btns[k].style.minHeight = max + 'px';
     }
   }
 
-  function chooseMeaning(index) {
-    if (!run || run.step !== 'infer') return;
-    var item = current();
-    var chosen = item.options[index];
-    if (!chosen) return;
-    var buttons = el('story-infer-options').querySelectorAll('button');
-    if (!buttons.length || buttons[0].disabled) return;
-    var correct = chosen.text === item.correct.text;
-    for (var i = 0; i < buttons.length; i++) {
-      buttons[i].disabled = true;
-      if (item.options[i].text === item.correct.text) buttons[i].className = 'correct';
-      else if (i === index) buttons[i].className = 'incorrect';
+  function renderWork(item, r) {
+    var box = el('story-work');
+    var html = '';
+    if (run.stage === 'infer') {
+      html += '<h2 class="sr-q" id="story-question">What does \u201c' + esc(item.word) + '\u201d mean here?</h2>';
+      html += '<div class="sr-choices" id="story-choices" role="group" aria-labelledby="story-question">' +
+        choicesHTML(item.options, 'story-choice', r.meaning) + '</div>';
+      if (r.meaning == null) {
+        html += '<div class="sr-hintrow"><button type="button" class="sr-hintbtn" data-action="story-hint">' +
+          (r.hints === 0 ? 'Need a hint?' : 'Another hint') + '</button></div>';
+      }
+      if (r.hintTexts && r.hintTexts.length) {
+        html += '<div class="sr-hint" id="story-hint-box"><div class="sr-mascot-inline" id="story-mascot-hint"></div><div>' +
+          r.hintTexts.map(function (t) { return '<p style="margin:0">' + esc(t) + '</p>'; }).join('') + '</div></div>';
+      }
     }
-    run.answers.push({
-      word: item.word,
-      prompt: 'What does “' + item.word + '” mean in the story?',
-      chosen: chosen.text,
-      correct: correct,
-      explanation: item.correct.text + ' ' + item.explain,
-      skill: 'infer'
-    });
-    try { recordLearning(item.word, 'infer', correct, run.id); } catch (e) {}
-    var fb = el('story-infer-feedback');
-    fb.className = 'feedback ' + (correct ? 'good' : 'bad');
-    if (correct) {
-      fb.innerHTML = '<strong>Correct.</strong><p><b>' + esc(item.word) + '</b> means ' + esc(item.correct.text) + '</p><p class="story-clue">' + esc(item.explain) + '</p>';
+    if (run.stage === 'explain') {
+      var ci = correctIndex(item.options);
+      var ok = r.meaning === ci;
+      html += '<h2 class="sr-q">What does \u201c' + esc(item.word) + '\u201d mean here?</h2>';
+      html += '<div class="sr-choices">' + choicesHTML(item.options, 'story-choice', r.meaning) + '</div>';
+      html += '<p class="sr-verdict ' + (ok ? 'is-ok' : 'is-bad') + '">' +
+        (ok ? 'Correct.' : 'Not quite. ' + esc(item.word) + ' means ' + esc(item.def)) + '</p>';
+      html += '<p class="sr-explain">' + esc(item.explain) + '</p>';
+      var wrong = [];
+      if (!ok && r.meaning != null && item.options[r.meaning] && item.options[r.meaning].why) {
+        wrong.push('<li><strong>' + esc(item.options[r.meaning].t) + '</strong> \u2014 ' + esc(item.options[r.meaning].why) + '</li>');
+      }
+      if (wrong.length) html += '<ul class="sr-why">' + wrong.join('') + '</ul>';
+      html += '<div class="sr-wordcard">' +
+        '<div><h3 class="sr-word-big">' + esc(item.word) + '</h3>' +
+        '<p class="sr-ipa"><span>' + esc(item.ipa) + '</span>' +
+        '<button type="button" class="sr-audio" data-action="story-audio">Listen</button></p>' +
+        '<p class="sr-pos">' + esc(item.pos) + '</p></div>' +
+        '<div><p class="sr-def">' + esc(item.def) + '</p>' +
+        (item.example ? '<p class="sr-example">' + esc(item.example) + '</p>' : '') + '</div></div>';
+      html += '<h3 class="sr-stage-title">Apply it in a new sentence</h3>';
+      html += '<p class="sr-sentence">' + esc(item.apply.sentence).replace(/_{3,}/g, '<span class="sr-blank">______</span>') + '</p>';
+      html += '<div class="sr-choices" id="story-apply-choices">' + choicesHTML(item.apply.options, 'story-apply', r.apply) + '</div>';
+      if (r.apply != null) {
+        var aok = r.apply === correctIndex(item.apply.options);
+        html += '<p class="sr-feedback ' + (aok ? 'is-ok' : 'is-bad') + '">' +
+          (aok ? 'Correct. ' : 'Not quite. ') + esc(item.apply.why) + '</p>';
+        html += '<div class="sr-actions"><button type="button" class="sr-primary" data-action="story-next">' +
+          (run.index === run.items.length - 1 ? 'Finish the round' : 'Next word') + '</button>' +
+          '<button type="button" class="sr-ghost" data-action="story-skip">Try the challenge</button></div>';
+      }
+    }
+    if (run.stage === 'challenge') {
+      html += '<h3 class="sr-stage-title">Advanced challenge <span class="sr-optional">optional</span></h3>';
+      html += '<p class="sr-sentence">' + esc(item.challenge.prompt) + '</p>';
+      html += '<div class="sr-choices" id="story-challenge-choices">' + choicesHTML(item.challenge.options, 'story-challenge', r.challenge) + '</div>';
+      if (r.challenge != null) {
+        var cok = r.challenge === correctIndex(item.challenge.options);
+        html += '<p class="sr-feedback ' + (cok ? 'is-ok' : 'is-bad') + '">' + (cok ? 'Correct. ' : 'Not quite. ') + esc(item.challenge.why) + '</p>';
+      }
+      html += '<div class="sr-actions"><button type="button" class="sr-primary" data-action="story-next">' +
+        (r.challenge == null
+          ? (run.index === run.items.length - 1 ? 'Finish the round' : 'Skip to the next word')
+          : (run.index === run.items.length - 1 ? 'Finish the round' : 'Next word')) + '</button></div>';
+    }
+    box.innerHTML = html;
+    equalizeChoices();
+    if (r.hintTexts && r.hintTexts.length && run.stage === 'infer') {
+      mascotTo('story-mascot-hint');
+      mascotHold('thinking');
     } else {
-      fb.innerHTML = '<strong>Not quite. ' + esc(item.word) + ' means ' + esc(item.correct.text) + '</strong>'
-        + '<p><b>You picked “' + esc(chosen.text) + '”.</b> That is what <b>' + esc(chosen.word) + '</b> means, so it does not fit this story.</p>'
-        + '<p class="story-clue">' + esc(item.explain) + '</p>';
+      mascotTo('story-mascot-home');
+      mascotHold(r.meaning == null ? 'reading' : 'point');
     }
-    el('story-hint-btn').hidden = true;
-    el('story-infer-next').hidden = false;
-    react(correct ? 'right' : 'wrong');
+  }
+
+  function chooseMeaning(i) {
+    var r = curResult(), item = current();
+    if (!run || run.stage !== 'infer' || r.meaning != null) return;
+    var ci = correctIndex(item.options), ok = i === ci;
+    r.meaning = i; r.hints = run.hintsThis;
+    if (!run.retry) {
+      try { recordLearning(item.word, 'infer', ok, run.id); } catch (e) {}
+      if (r.hints > 0) { try { var p = progressFor(item.word); p.flagged = true; p.due = Date.now(); saveUser(); } catch (e) {} }
+      if (ok) run.xp += (r.hints > 0 ? 1 : 2);
+    } else {
+      try {
+        var p2 = progressFor(item.word);
+        if (ok && r.hints === 0) { p2.flagged = false; p2.due = Date.now() + 86400000; }
+        saveUser();
+      } catch (e) {}
+    }
+    run.answers.push({ word: item.word, prompt: 'What does \u201c' + item.word + '\u201d mean here?', chosen: item.options[i].t, correct: ok, explanation: item.def + ' ' + item.explain, skill: 'infer' });
+    run.stage = 'explain';
+    mascotReact(ok ? 'right' : 'wrong');
+    render();
+    if (window.innerWidth <= 880) {
+      setTimeout(function () {
+        var v = document.querySelector('#story-work .sr-verdict');
+        if (v && v.scrollIntoView) { try { v.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }
+      }, 80);
+    }
   }
 
   function showHint() {
-    if (!run || run.step !== 'infer') return;
-    var item = current();
-    var left = item.hints.length - run.hintsThis;
-    if (left <= 0) return;
-    var text = item.hints[run.hintsThis];
+    var r = curResult(), item = current();
+    if (!run || run.stage !== 'infer' || r.meaning != null) return;
+    if (r.hints >= item.hints.length) return;
+    r.hints++;
     run.hintsThis++;
     run.hintsUsed++;
-    var box = el('story-hint-box');
-    box.hidden = false;
-    box.textContent = box.textContent ? (box.textContent + ' ' + text) : text;
-    var btn = el('story-hint-btn');
-    btn.textContent = 'Need another hint?';
-    btn.hidden = (item.hints.length - run.hintsThis) <= 0;
-    /* Word Search already flags a word when a hint is used; the story round does the same. */
-    try { var p = progressFor(item.word); p.flagged = true; p.due = Date.now(); saveUser(); } catch (e) {}
-    react('hint', text);
-    pose('thinking');
+    r.hintTexts = r.hintTexts || [];
+    r.hintTexts.push(item.hints[r.hints - 1].text);
+    render();
+    mascotReact('hint', item.hints[r.hints - 1].text);
   }
 
-  function chooseApply(index) {
-    if (!run || run.step !== 'apply') return;
-    var item = current();
-    var chosen = item.apply.options[index];
-    if (!chosen) return;
-    var buttons = el('story-apply-options').querySelectorAll('button');
-    if (!buttons.length || buttons[0].disabled) return;
-    var correct = chosen === item.word;
-    for (var i = 0; i < buttons.length; i++) {
-      buttons[i].disabled = true;
-      if (item.apply.options[i] === item.word) buttons[i].className = 'correct';
-      else if (i === index) buttons[i].className = 'incorrect';
+  function chooseApply(i) {
+    var r = curResult(), item = current();
+    if (!run || run.stage !== 'explain' || r.apply != null) return;
+    var ok = i === correctIndex(item.apply.options);
+    r.apply = i;
+    if (!run.retry) {
+      try { recordLearning(item.word, 'apply', ok, run.id); } catch (e) {}
+      if (ok) run.xp += 1;
     }
-    run.answers.push({
-      word: item.word,
-      prompt: item.apply.sentence,
-      chosen: chosen,
-      correct: correct,
-      explanation: 'In a new sentence, ' + item.word + ' means ' + item.correct.text,
-      skill: 'apply'
-    });
-    try { recordLearning(item.word, 'apply', correct, run.id); } catch (e) {}
-    var fb = el('story-apply-feedback');
-    fb.className = 'feedback ' + (correct ? 'good' : 'bad');
-    fb.innerHTML = correct
-      ? '<strong>Correct.</strong><p><b>' + esc(item.word) + '</b> fits this sentence.</p>'
-      : '<strong>Not quite. The word is ' + esc(item.word) + '.</strong><p><b>You picked ' + esc(chosen) + '.</b> It does not fit this sentence.</p>';
-    el('story-apply-next').hidden = false;
-    react(correct ? 'right' : 'wrong');
+    run.answers.push({ word: item.word, prompt: item.apply.sentence, chosen: item.apply.options[i].t, correct: ok, explanation: item.apply.why, skill: 'apply' });
+    mascotReact(ok ? 'right' : 'wrong');
+    render();
   }
 
-  function nextItem() {
+  function chooseChallenge(i) {
+    var r = curResult(), item = current();
+    if (!run || run.stage !== 'challenge' || r.challenge != null) return;
+    var ok = i === correctIndex(item.challenge.options);
+    r.challenge = i;
+    if (!run.retry && ok) run.xp += 1;
+    run.answers.push({ word: item.word, prompt: item.challenge.prompt, chosen: item.challenge.options[i].t, correct: ok, explanation: item.challenge.why, skill: 'challenge' });
+    mascotReact(ok ? 'right' : 'wrong');
+    render();
+  }
+
+  function nextStage() {
     if (!run) return;
+    if (run.stage === 'explain') { run.stage = 'challenge'; render(); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} return; }
     if (run.index < run.items.length - 1) {
-      run.index++;
-      run.step = 'read';
+      run.index++; run.stage = 'infer'; run.hintsThis = 0;
       render();
       try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
-    } else {
-      finishRound();
-    }
+    } else finishRound();
   }
 
   function finishRound() {
-    if (!run || run.ending) return;
-    var answers = run.answers.slice();
-    var total = answers.length;
-    var correct = answers.filter(function (a) { return a.correct; }).length;
-    var pct = total ? correct / total : 0;
-    /* Same shape as the rest of the app: 2 XP per correct answer (the Context
-       Clues rate), the 60% gate, and Word Search's price of 3 XP per hint. */
-    var xp = pct >= 0.6 ? Math.max(5, correct * 2 - 3 * run.hintsUsed) : 0;
-    var detail = 'Two answers for each word: what it means, then using it in a new sentence. '
-      + (run.hintsUsed ? run.hintsUsed + ' hint' + (run.hintsUsed === 1 ? '' : 's') + ' used. ' : '')
-      + (pct >= 0.6 ? '' : 'Score 60% or more to earn XP. ')
-      + 'These words now count towards mastery and come back in Today’s review when they are due.';
-    run.ending = true;
-    react('finish');
-    var finished = run;
-    setTimeout(function () {
-      run = null;
-      try { finishRun(finished, { score: correct + ' / ' + total + ' (' + Math.round(pct * 100) + '%)', correct: correct, total: total, xp: xp, detail: detail }); }
-      catch (e) { try { navigate('results'); } catch (e2) {} }
-    }, 1200);
+    if (!run) return;
+    var total = run.items.length, first = 0, hinted = 0, review = 0, correct = 0, totalAnswers = 0;
+    run.results.forEach(function (r) {
+      var item = run.items.filter(function (x) { return x.word === r.word; })[0];
+      if (r.meaning != null) { totalAnswers++; if (r.meaning === correctIndex(item.options)) { correct++; if (r.hints === 0) first++; } }
+      if (r.apply != null) { totalAnswers++; if (r.apply === correctIndex(item.apply.options)) correct++; }
+      if (r.challenge != null) { totalAnswers++; if (r.challenge === correctIndex(item.challenge.options)) correct++; }
+      if (r.hints > 0) hinted++;
+      if (r.meaning !== correctIndex(item.options) || r.hints > 0 || r.apply !== correctIndex(item.apply.options)) review++;
+    });
+    var pct = totalAnswers ? Math.round(correct / totalAnswers * 100) : 0;
+    var summary = {
+      words: total, first: first, hinted: hinted, review: review,
+      correct: correct, total: totalAnswers, pct: pct, xp: run.xp, retry: run.retry,
+      mistakes: run.results.filter(function (r) {
+        var item = run.items.filter(function (x) { return x.word === r.word; })[0];
+        return r.meaning !== correctIndex(item.options);
+      }).map(function (r) { return r.word; }),
+      difficult: run.results.filter(function (r) {
+        var item = run.items.filter(function (x) { return x.word === r.word; })[0];
+        return r.hints > 0 || r.apply !== correctIndex(item.apply.options);
+      }).map(function (r) { return r.word; }),
+      answers: run.answers
+    };
+    run = null;
+    renderResults(summary);
+    navigate('story-results');
+    try { window.scrollTo({ top: 0 }); } catch (e) {}
   }
 
-  /* ---------- entry point: inside the existing Context Clues dialog ---------- */
+  function renderResults(s) {
+    el('sr-score').innerHTML = s.correct + ' / ' + s.total + ' <span class="sr-score-unit">answers correct</span>';
+    el('sr-pass').textContent = s.pct + '% \u00b7 ' + (s.pct >= 60 ? 'passed' : 'below the 60% pass mark') + (s.retry ? ' \u00b7 review round, no XP' : '');
+    el('sr-words').textContent = String(s.words);
+    el('sr-first').textContent = String(s.first);
+    el('sr-hinted').textContent = String(s.hinted);
+    el('sr-review').textContent = String(s.review);
+    el('sr-xp').textContent = '+' + s.xp;
+    el('sr-note').textContent = s.review
+      ? 'Words that needed a hint or a second look are flagged in Today\u2019s review, so they come back on their own.'
+      : 'Every word was answered independently. They now count towards mastery and return in Today\u2019s review when due.';
+    var btn = el('sr-review-btn');
+    if (btn) { btn.hidden = !s.mistakes.length; btn.dataset.words = s.mistakes.join(','); }
+    var retry = document.querySelector('[data-action="story-retry"]');
+    if (retry) { retry.hidden = !s.difficult.length; retry.dataset.words = s.difficult.join(','); }
+    mascotTo('story-mascot-results');
+    mascotReact('finish');
+  }
+
+  function restartWith(words, retry) {
+    var list = words.map(function (w) {
+      for (var i = 0; i < CONTENT.length; i++) if (CONTENT[i].word === w) return CONTENT[i];
+      return null;
+    }).filter(Boolean);
+    if (list.length) startRound({ words: list, retry: !!retry });
+  }
+
+  /* ---------- entry, deep link, events ---------- */
   function addStoryEntry(mode) {
     if (mode !== 'context') return;
     var host = el('variant-buttons');
@@ -3273,45 +3478,49 @@ button.primary:hover,.primary:hover,.panel .primary:hover,.quiz-games-entry .pri
     var items = itemsForUnit(currentUnit);
     if (!items.length) return;
     if (host.querySelector('[data-action="story-start"]')) return;
-    var button = document.createElement('button');
-    button.type = 'button';
-    button.setAttribute('data-action', 'story-start');
-    button.innerHTML = 'Read and infer<small>' + items.length + ' words · a short story for each · a hint if you need one</small>';
-    host.insertBefore(button, host.firstChild);
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('data-action', 'story-start');
+    b.innerHTML = 'Read and infer<small>' + items.length + ' words \u00b7 a short story for each \u00b7 a hint if you need one</small>';
+    host.insertBefore(b, host.firstChild);
     var note = el('variant-description');
     if (note) note.textContent = 'Read a short story, work out what the word means, then use it in a new sentence. The sentence sets below are the same practice without the story.';
   }
 
   document.addEventListener('click', function (event) {
-    var button = event.target && event.target.closest ? event.target.closest('[data-action]') : null;
-    if (!button || button.disabled) return;
-    var action = button.dataset.action || '';
-    if (action.indexOf('story-') !== 0) return;
+    var b = event.target && event.target.closest ? event.target.closest('[data-action]') : null;
+    if (!b || b.disabled) return;
+    var a = b.dataset.action || '';
+    if (a.indexOf('story-') !== 0) return;
     event.preventDefault();
-    if (action === 'story-start') {
-      try { document.querySelectorAll('dialog[open]').forEach(function (d) { d.close(); }); } catch (e) {}
-      startRound();
-    } else if (action === 'story-read-done') {
-      if (run) { run.step = 'infer'; render(); }
-    } else if (action === 'story-hint') {
-      showHint();
-    } else if (action === 'story-meaning') {
-      chooseMeaning(Number(button.dataset.index));
-    } else if (action === 'story-infer-next') {
-      if (run) { run.step = 'card'; render(); }
-    } else if (action === 'story-audio') {
-      var item = current();
-      if (item) { try { playAudio(item.word); } catch (e) {} }
-    } else if (action === 'story-card-next') {
-      if (run) { run.step = 'apply'; render(); }
-    } else if (action === 'story-apply') {
-      chooseApply(Number(button.dataset.index));
-    } else if (action === 'story-apply-next') {
-      nextItem();
-    }
+    if (a === 'story-start') { try { document.querySelectorAll('dialog[open]').forEach(function (d) { d.close(); }); } catch (e) {} startRound(); }
+    else if (a === 'story-choice') chooseMeaning(Number(b.dataset.i));
+    else if (a === 'story-hint') showHint();
+    else if (a === 'story-apply') chooseApply(Number(b.dataset.i));
+    else if (a === 'story-challenge') chooseChallenge(Number(b.dataset.i));
+    else if (a === 'story-next') nextStage();
+    else if (a === 'story-skip') { if (run) { run.stage = 'challenge'; render(); } }
+    else if (a === 'story-audio') { var it = current(); if (it) { try { playAudio(it.word); } catch (e) {} } }
+    else if (a === 'story-toggle-story') { storyOpen = !storyOpen; var t = el('story-text'); if (t) t.hidden = !storyOpen; el('story-collapse-note').hidden = storyOpen; b.textContent = storyOpen ? 'Hide the story' : 'Show the story'; }
+    else if (a === 'story-review-mistakes') restartWith((b.dataset.words || '').split(',').filter(Boolean), true);
+    else if (a === 'story-retry') restartWith((b.dataset.words || '').split(',').filter(Boolean), true);
+    else if (a === 'story-continue') { try { navigate('student-dash'); } catch (e) {} }
   });
 
-  /* Wrap the dialog opener so the story entry appears inside the same card. */
+  /* phone: the story collapses so the question fits on the same screen */
+  function syncStoryToggle() {
+    var note = el('story-collapse-note');
+    if (!note) return;
+    var narrow = window.innerWidth <= 880;
+    note.hidden = !narrow;
+    var t = el('story-text');
+    if (t) t.hidden = narrow ? !storyOpen : false;
+    var btn = note.querySelector('[data-action="story-toggle-story"]');
+    if (btn) btn.textContent = storyOpen ? 'Hide the story' : 'Show the story';
+  }
+  window.addEventListener('resize', syncStoryToggle);
+  window.addEventListener('resize', function () { try { equalizeChoices(); } catch (e) {} });
+
   try {
     var openOriginal = (typeof openVariantModal === 'function') ? openVariantModal : window.openVariantModal;
     if (typeof openOriginal === 'function') {
@@ -3321,18 +3530,34 @@ button.primary:hover,.primary:hover,.panel .primary:hover,.quiz-games-entry .pri
     }
   } catch (e) {}
 
-  /* Leaving the story view stops any word audio that is still playing. */
   try {
     var navOriginal = navigate;
     if (typeof navOriginal === 'function') {
       var navWrapped = function (view, push) {
-        if (currentView === 'story' && view !== 'story') { try { stopAudio(); } catch (e) {} showMascot(false); }
-        return navOriginal(view, push);
+        if ((currentView === 'story' || currentView === 'story-results') && view !== currentView) { try { stopAudio(); } catch (e) {} mascotRelease(); }
+        var out = navOriginal(view, push);
+        try { setStoryMode(view === 'story' || view === 'story-results', view); } catch (e) {}
+        if (view === 'story') { try { syncStoryToggle(); } catch (e) {} }
+        if (view === 'story' || view === 'story-results') { setTimeout(function () { try { window.dispatchEvent(new Event('resize')); } catch (e) {} }, 60); }
+        return out;
       };
       try { navigate = navWrapped; } catch (e) {}
       try { window.navigate = navWrapped; } catch (e) {}
     }
   } catch (e) {}
+
+  /* direct link: ?activity=infer opens the round for the current unit */
+  (function () {
+    var q = new URLSearchParams(location.search);
+    if (q.get('activity') !== 'infer') return;
+    var tries = 0;
+    function attempt() {
+      tries++;
+      if (currentUser) { if (!run) { currentUnit = currentUnit || 1; startRound(); } return; }
+      if (tries < 40) setTimeout(attempt, 800);
+    }
+    window.addEventListener('load', function () { setTimeout(attempt, 500); });
+  })();
 
   window.OqabStoryRound = {
     start: startRound,
