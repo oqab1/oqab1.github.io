@@ -3360,7 +3360,7 @@ try{
       card.insertBefore(qh,card.firstChild);
     }
     var fb=document.getElementById('fc-feedback');
-    if(fb&&/^Think first, then flip and rate your recall\.$/.test(fb.textContent.trim())) fb.textContent='Say the answer out loud, then tap I tried.';
+    if(fb&&/^Think first, then flip and rate your recall\.$/.test(fb.textContent.trim())) fb.textContent='';
     if(w&&ask){
       var dir='word';try{dir=document.getElementById('fc-direction').value;}catch(e){}
       var letters=Array.from(w.word).length;
