@@ -140,8 +140,12 @@
   var searchBtn = document.querySelector("[data-search-open]");
   var searchBox = document.querySelector("[data-search]");
   if (searchBtn && searchBox) {
-    var input = searchBox.querySelector("input");
-    var list = searchBox.querySelector("[data-search-results]");
+    /* Resolved on use, not once at load: the header shell can replace the overlay's
+       inner nodes after this file runs, and a captured node then takes every write
+       while the panel on screen stays empty. */
+    function liveBox() { return document.querySelector("[data-search]") || searchBox; }
+    function liveInput() { return liveBox().querySelector("input"); }
+    function liveList() { return liveBox().querySelector("[data-search-results]"); }
     /* Built on every render, not once at parse: content.js can publish its sections
        after this file runs, and an index captured at parse time stayed empty. */
     function index() {
@@ -150,20 +154,25 @@
     }
     function render(q) {
       q = (q || "").trim().toLowerCase();
+      var list = liveList();
+      if (!list) return;
       var rows = index().filter(function (r) { return !q || (r.t + " " + r.k).toLowerCase().indexOf(q) > -1; });
       list.innerHTML = rows.length
         ? rows.map(function (r) { return '<a class="sr-item" href="' + r.u + '"><span>' + r.t + "</span><small>" + r.u + "</small></a>"; }).join("")
         : '<p class="sr-empty">Nothing matches “' + (q || "") + '”. Try “vocabulary”, “grammar” or “MAP”.</p>';
     }
     searchBtn.addEventListener("click", function () {
-      searchBox.classList.add("is-open"); document.body.classList.add("is-locked");
-      render(""); input.value = ""; setTimeout(function () { input.focus(); }, 40);
+      var box = liveBox(), inp = liveInput();
+      box.classList.add("is-open"); document.body.classList.add("is-locked");
+      render(""); if (inp) inp.value = ""; setTimeout(function () { var i2 = liveInput(); if (i2) i2.focus(); }, 40);
     });
-    searchBox.addEventListener("click", function (e) { if (e.target === searchBox) { searchBox.classList.remove("is-open"); document.body.classList.remove("is-locked"); } });
-    input.addEventListener("input", function () { render(input.value); });
+    searchBox.addEventListener("click", function (e) { var box = liveBox(); if (e.target === box) { box.classList.remove("is-open"); document.body.classList.remove("is-locked"); } });
+    searchBox.addEventListener("input", function (e) { if (e.target && e.target.tagName === "INPUT") render(e.target.value); });
+    var firstInput = liveInput();
+    if (firstInput) firstInput.addEventListener("input", function () { render(firstInput.value); });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && searchBox.classList.contains("is-open")) { searchBox.classList.remove("is-open"); document.body.classList.remove("is-locked"); }
-      if ((e.metaKey || e.ctrlKey) && e.key === "k") { e.preventDefault(); searchBox.classList.add("is-open"); document.body.classList.add("is-locked"); input.focus(); }
+      if (e.key === "Escape" && liveBox().classList.contains("is-open")) { liveBox().classList.remove("is-open"); document.body.classList.remove("is-locked"); }
+      if ((e.metaKey || e.ctrlKey) && e.key === "k") { e.preventDefault(); liveBox().classList.add("is-open"); document.body.classList.add("is-locked"); var ik = liveInput(); if (ik) ik.focus(); }
     });
   }
 
