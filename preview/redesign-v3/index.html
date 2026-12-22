@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FAF7EF">
 <meta name="description" content="Second interactive design prototype of the Oqab English home page. Demo data only.">
 <link rel="icon" href="/preview/assets/logo/favicon.ico">
-<link rel="stylesheet" href="oqab-ds.css?v=20">
+<link rel="stylesheet" href="oqab-ds.css?v=21">
 <style>
   .proto-bar{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;background:var(--navy);color:var(--on-dark);font-size:.78rem;font-weight:650;padding:.42rem var(--gutter)}
   .proto-bar b{color:var(--gold);font-size:.8rem;font-weight:600}
@@ -166,6 +166,8 @@
     </div>
     <div class="pop" role="dialog" aria-label="Display settings">
       <h4>Appearance</h4>
+      <div class="pop__row"><span class="pop__label">Projector mode (bigger text for the back row)</span>
+        <div class="seg"><button data-set-projector="off">Off</button><button data-set-projector="on">On</button></div></div>
       <div class="pop__row"><span class="pop__label">Theme<span class="pop__hint">Light, dark, or follow the device</span></span>
         <div class="seg"><button data-set-theme="auto">Auto</button><button data-set-theme="light">Light</button><button data-set-theme="dark">Dark</button></div></div>
       <div class="pop__row"><span class="pop__label">Animation<span class="pop__hint">Turn motion off for a calm page</span></span>
@@ -176,8 +178,6 @@
         <div class="seg"><button data-set-textsize="s">Small</button><button data-set-textsize="m">Normal</button><button data-set-textsize="l">Large</button></div></div>
       <div class="pop__row"><span class="pop__label">Teaching font<span class="pop__hint">Questions, options and explanations</span></span>
         <div class="seg"><button data-set-font="source">Source Sans 3</button><button data-set-font="atkinson">Atkinson</button><button data-set-font="mixed">Mixed</button></div></div>
-      <div class="pop__row"><span class="pop__label">Projector mode<span class="pop__hint">Bigger questions for the back row</span></span>
-        <div class="seg"><button data-set-projector="off">Off</button><button data-set-projector="on">On</button></div></div>
       <div class="pop__row"><span class="pop__label">Mascot<span class="pop__hint">Hide the character in class</span></span>
         <div class="seg"><button data-set-mascot="on">On</button><button data-set-mascot="off">Off</button></div></div>
   </div>
