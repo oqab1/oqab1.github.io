@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-<head><script src="/preview/shared/env-scope.js?v=v1.33"></script>
+<head><script src="/preview/shared/env-scope.js?v=v1.39"></script>
 <meta charset="utf-8">
 <link rel="icon" href="../assets/logo/1-icon-512.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.33">
+<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.39">
 <style>
 :root{--navy:#17324B;--navy2:#1F3F5C;--green:#2F6B54;--red:#9C3B2E;--ink:#1B2A34;--cream:#F8F5EC}
 *{box-sizing:border-box}
@@ -60,20 +60,20 @@ td.num,th.num{text-align:right}
 :root{--navy:#17324B;--navy2:#1F3F5C;--green:#2F6B54;--red:#9C3B2E;--ink:#1B2A34;--cream:#F8F5EC;
       --oq-line:#E1DAC7;--oq-muted:#5C6B76;--oq-paper:#FFFDF8}
 </style>
-<script src="/preview/shared/count-guard.js?v=v1.33"></script>
+<script src="/preview/shared/count-guard.js?v=v1.39"></script>
 </head>
 <body>
 <div class="nav" id="nav"></div>
 <div id="app"></div>
-<script src="qr.min.js?v=v1.33"></script>
-<script src="/preview/shared/footer.js?v=v1.33"></script>
-<script src="/preview/shared/nav.js?v=v1.33"></script>
-<script src="/preview/shared/firebase-config.js?v=v1.33"></script>
-<script src="/preview/shared/account.js?v=v1.33"></script>
-<script src="/preview/shared/quizzes.js?v=v1.33"></script>
-<script src="/preview/shared/quiz-validate.js?v=v1.33"></script>
-<script src="/preview/shared/live-room.js?v=v1.33"></script>
-<script src="/preview/shared/teacher.js?v=v1.33"></script>
+<script src="qr.min.js?v=v1.39"></script>
+<script src="/preview/shared/footer.js?v=v1.39"></script>
+<script src="/preview/shared/nav.js?v=v1.39"></script>
+<script src="/preview/shared/firebase-config.js?v=v1.39"></script>
+<script src="/preview/shared/account.js?v=v1.39"></script>
+<script src="/preview/shared/quizzes.js?v=v1.39"></script>
+<script src="/preview/shared/quiz-validate.js?v=v1.39"></script>
+<script src="/preview/shared/live-room.js?v=v1.39"></script>
+<script src="/preview/shared/teacher.js?v=v1.39"></script>
 
 <script>
 /* Live quiz - host page.
@@ -220,6 +220,18 @@ td.num,th.num{text-align:right}
     /* A "patch" event carries only the fields a PATCH touched, so those fields
        are merged rather than replacing the node. */
     function apply(d,merge){
+      /* A removed child arrives as a put whose data is null. Leaving the key in
+         place with a null value kept it in Object.keys(), so a player who left
+         the lobby stayed in the roster and the count never came down. A bare "/"
+         literal is avoided on purpose: the preview build rewrites it. */
+      if(d.data===null||typeof d.data==='undefined'){
+        var segs=String(d.path||'').split(String.fromCharCode(47)).filter(Boolean);
+        var node=s;
+        for(var i=0;i<segs.length-1&&node;i++){node=node[segs[i]];}
+        if(node&&segs.length){try{delete node[segs[segs.length-1]]}catch(e){}}
+        onRoom(s);
+        return;
+      }
       /* note: no bare "/" literal here - the preview build rewrites that string
          to "/preview/" and the branch would never match */
       if(d.path==='/preview/'||d.path===''||d.path==null){s=d.data||{}}
@@ -388,12 +400,32 @@ td.num,th.num{text-align:right}
       b.onclick=function(){openRoom(list[parseInt(b.getAttribute('data-pick'),10)]);};
     });
   }
+  /* The token is not there the instant a page loads, and oqAuth.ready is not
+     always set on this page, so ask until it arrives rather than reading once.
+     Without this a second tab decided there was no live room and offered a new
+     one, which could orphan the room still running. */
+  function waitToken(ms){
+    return new Promise(function(res){
+      var end=Date.now()+(ms||5000);
+      (function poll(){
+        var t=null;
+        try{ t=(window.oqAuth&&oqAuth.token)?oqAuth.token():null; }catch(e){}
+        if(t)return res(t);
+        if(Date.now()>end)return res('');
+        setTimeout(poll,150);
+      })();
+    });
+  }
   /* A second room while one is still live is the teacher's decision, never the
      page's: say what is open, and offer to go back to it or to end it. */
   function liveRoomHere(){
     var code=null;try{code=localStorage.getItem('oqlive.host')}catch(e){}
     if(!code)return Promise.resolve(null);
-    var t=oqAuth.token();
+    /* A fresh tab asks this before the account layer has restored the session, so
+       a token read here came back empty, the room read was refused, and the page
+       decided there was no live room - a teacher opening a second tab was offered
+       a new room and could orphan the one still running. Wait for auth first. */
+    return waitToken().then(function(t){
     var u=String(liveDb()).replace(/\/+$/,'')+'/liveQuiz/'+code+'/public/meta.json'+(t?('?auth='+encodeURIComponent(t)):'');
     return fetch(u,{cache:'no-store'}).then(function(r){return r.ok?r.json().catch(function(){return null}):null})
       .then(function(m){
@@ -401,6 +433,7 @@ td.num,th.num{text-align:right}
         try{localStorage.removeItem('oqlive.host')}catch(e){}
         return null;
       }).catch(function(){return null});
+    });
   }
   function endRoomAnd(code,done){
     var t=oqAuth.token();
@@ -807,7 +840,7 @@ td.num,th.num{text-align:right}
     var t=(state.quiz&&state.quiz.title)||'';
     if(!t&&!extra)return '';
     return '<div class="qbar">'+(t?'<div class="qname" title="'+esc(t)+'">'+esc(t)+'</div>':'')+
-      (extra?'<div class="qmeta">'+extra+'</div>':'')+'</div>';
+      (extra?'<div class="qmeta" id="qmeta"><span id="answeredcount" data-testid="answered-count">'+extra+'</span></div>':'')+'</div>';
   }
   function counter(m){
     if(!m||typeof m.qIndex!=='number')return '';
@@ -976,6 +1009,23 @@ td.num,th.num{text-align:right}
     },700);
     screenQuestion(meta);
   }
+  /* The answered line, recomputed from the live room. It used to be written by
+     the tick into document.querySelector('.panel .small'), which is whichever
+     small line happens to come first on the panel; when that was not the counter
+     the line never moved while the question was open. It is now its own node, and
+     it is refreshed by the tick, by every room change during the question, and
+     when a player joins mid-question. */
+  function refreshAnswered(m){
+    var el=document.getElementById('answeredcount');
+    if(!el)return;
+    var mm=m||getPath(state.room,'public/meta')||{};
+    if(mm.phase!=='question')return;
+    var players=getPath(state.room,'public/players')||{};
+    var n=Object.keys(players).length;
+    var a=answeredCount(mm.questionId);
+    el.textContent=counter(mm)+' · '+a+' of '+n+' answered';
+  }
+
   function screenQuestion(fresh){
     state.phase='question';
     var m=fresh||getPath(state.room,'public/meta')||{};var q=m.q;
@@ -1001,9 +1051,7 @@ td.num,th.num{text-align:right}
       var now=(Date.now()-(state.clockOffset||0));
       var left=T-(now-m.qStart);
       var pb=document.getElementById('pb');if(pb)pb.style.width=Math.max(0,Math.min(100,left/T*100))+'%';
-      var players=getPath(state.room,'public/players')||{};var n=Object.keys(players).length;
-      var a=answeredCount(m.questionId);
-      var head=document.querySelector('.panel .small');if(head)head.textContent='Question '+(m.qIndex+1)+' of '+m.total+' · '+a+' of '+n+' answered';
+      refreshAnswered(m);
       /* Never act on a question whose own data has not landed yet: a stale
          copy carries the previous question's start time and would fire at once. */
       if(!m.questionId||m.questionId!==state.questionId)return;
@@ -1316,6 +1364,65 @@ td.num,th.num{text-align:right}
     state.room={};state.code=null;state.relay=null;
     screenPick();
   }
+  /* The count is the room's own truth: the number of player records present at
+     this moment, recomputed whenever that set changes - a join, a leave, a
+     rejoin - rather than a running total that can drift or a number written once
+     at creation and never again. It rides on meta because meta is the one node
+     every player and the host already read. Nothing here sets a cap: maxPlayers
+     stays whatever the room was created with, so no room that never asked for a
+     limit can refuse a student. */
+  function syncCount(m){
+    if(!LR||!LR.path||!m||!state.relay)return;
+    if(state.countBusy)return;
+    var pls=getPath(state.room,'public/players')||{};
+    var keys=Object.keys(pls);
+    if(Number(m.count)===keys.length&&Array.isArray(m.roster)&&m.roster.length===keys.length)return;
+    var dnames=uniqueNames(pls);
+    var next={};
+    Object.keys(m).forEach(function(k){next[k]=m[k]});
+    next.count=keys.length;
+    next.roster=keys.map(function(k){return dnames[k]||(pls[k]&&pls[k].name)||''});
+    state.countBusy=true;
+    save(LR.path.meta,next,function(){state.countBusy=false;});
+    setTimeout(function(){state.countBusy=false;},4000);
+  }
+  /* A player who is gone from the lobby is a ghost: their record would sit in the
+     roster and could push the room to its start count with nobody behind it.
+     Only the lobby, only with evidence, and never after the first question - the
+     record is then a seat and a score, and a student who loses connection must
+     come back to both. The evidence is a presence record whose last-seen is older
+     than the window; a record with no presence at all is left alone, because
+     there is nothing to judge it by. */
+  var GHOST_MS=150000;
+  function pruneGhosts(m){
+    if(!LR||!LR.path||!state.relay||!state.relay.delPath)return;
+    if(!m||m.phase!=='lobby')return;
+    if(state.pruneBusy)return;
+    var pls=getPath(state.room,'public/players')||{};
+    var pres=getPath(state.room,'presence')||{};
+    var now=Date.now(), doomed=[];
+    Object.keys(pls).forEach(function(uid){
+      var p=pres[uid]||{};
+      var seen=Number(p.seen||0);
+      if(!seen)return;
+      if(now-seen<GHOST_MS)return;
+      doomed.push(uid);
+    });
+    if(!doomed.length)return;
+    state.pruneBusy=true;
+    var jobs=doomed.map(function(uid){
+      try{ return state.relay.delPath(LR.path.player(uid)); }catch(e){ return null; }
+    });
+    Promise.all(jobs).then(function(){state.pruneBusy=false;},function(){state.pruneBusy=false;});
+  }
+  /* The lobby is quiet between joins, so the prune needs its own beat rather
+     than waiting for a stream event that may never come. */
+  setInterval(function(){
+    try{
+      var m=getPath(state.room||{},'public/meta')||{};
+      if(m&&m.phase==='lobby')pruneGhosts(m);
+    }catch(e){}
+  },30000);
   function onRoom(r){
     state.room=r||{};
     if(state.streamNote){state.streamNote='';if(state.phase==='lobby')setTimeout(screenLobby,0);}
@@ -1323,6 +1430,8 @@ td.num,th.num{text-align:right}
        never saw a phase change from its own stream, so the question screen was
        rebuilt from the wrong source and the reveal button was re-armed. */
     var m=getPath(r||{},'public/meta')||{};
+    syncCount(m);
+    pruneGhosts(m);
     if(state.resuming){
       if(m.phase==='lobby'){state.phase='lobby';screenLobby();return}
       if(m.phase==='question'){screenQuestion(m);return}
@@ -1330,6 +1439,7 @@ td.num,th.num{text-align:right}
       if(m.phase==='end'){state.phase='end';renderEndFromRoom();return}
       return;
     }
+    if(state.phase==='question'){refreshAnswered(m);}
     if(state.phase==='lobby'){
       /* Rebuild the lobby only when the roster itself changes. Presence writes
          arrive constantly, and rebuilding on every one of them detached the
