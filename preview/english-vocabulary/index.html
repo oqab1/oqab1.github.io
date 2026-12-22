@@ -919,6 +919,104 @@ html[data-theme=dark] #view-flashcards select{background:#172736!important;color
 /* a status region with nothing in it should not hold space open; it stays in the tree, so it can still announce when it fills */
 [role=status]:empty,[aria-live]:empty{margin:0;min-height:0}
 </style>
+<style id="matching-design-css">
+/* Matching: the design layer of the Vocabulary in Context round, carried across.
+   Design only: the words, definitions, pairing rules and scoring are untouched. */
+
+#view-game-matching{
+  --m-card:var(--surface,#FFFDF8);
+  --m-line:var(--line,#E1DAC7);
+  --m-line-2:var(--line-2,#EDE7D8);
+  --m-ink:var(--ink,#1B2A34);
+  --m-muted:var(--muted,#55636B);
+  --m-navy:var(--navy,#17324B);
+  --m-green:var(--green,#2F6B54);
+  --m-tint:var(--ok-tint,#E7EFE8);
+  --m-edge:var(--line-2,#D8E0D6);
+  --m-primary:#195840;
+  --m-sel-bg:#EDF1F6;--m-sel-edge:#17324B;
+  --m-ok-bg:#E4F1E9;--m-ok-edge:#2F6B54;--m-ok-ink:#14392A;
+  --m-bad-bg:#FBE9E7;--m-bad-edge:#B3261E;--m-bad-ink:#6E1A14;
+  font-family:var(--font-ui,'Source Sans 3',system-ui,sans-serif);
+  color:var(--m-ink);
+}
+
+/* chrome: the round's heading, kicker, score and status line */
+#view-game-matching .row.heading h1{font-family:"Bree Serif",Georgia,serif;font-weight:400;color:var(--m-navy);letter-spacing:-.01em}
+#view-game-matching #match-round{margin:2px 0 0;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;color:var(--m-muted)}
+#view-game-matching #match-score{font-family:var(--font-ui,'Source Sans 3',system-ui,sans-serif);font-size:.95rem;font-weight:600;color:var(--m-navy);
+  border:1px solid var(--m-line);border-radius:999px;padding:6px 14px;background:var(--m-card);white-space:nowrap}
+#view-game-matching > p{color:var(--m-muted);font-size:1rem;line-height:1.5;max-width:62ch}
+#view-game-matching #match-feedback{margin:18px 0 6px;font-size:.98rem;color:var(--m-muted);min-height:0}
+#view-game-matching #match-feedback:empty{margin:0;min-height:0}
+#view-game-matching #match-next{margin-top:10px;background:var(--m-primary);border:1px solid var(--m-primary);color:#fff;font-weight:600;border-radius:10px;padding:12px 18px}
+
+/* the board: a flat grid of equal cells, no gradient, no neumorphic shadow */
+#view-game-matching #match-grid,
+#view-game-matching #match-grid.bubble-board{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;
+  padding:0;background:none;border:0;border-radius:0;min-width:0;
+}
+#view-game-matching .match-card,
+#view-game-matching .bubble-board .match-card{
+  min-width:0;min-height:104px;padding:16px 14px;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  border-radius:12px;border:1px solid var(--m-edge);
+  background:var(--m-card);box-shadow:none;
+  color:var(--m-ink);font-weight:500;line-height:1.4;overflow-wrap:anywhere;
+}
+#view-game-matching .match-card.word,
+#view-game-matching .bubble-board .match-card.word{
+  font-family:"Bree Serif",Georgia,serif;font-size:1.15rem;font-weight:400;color:var(--m-navy);
+}
+#view-game-matching .match-card.def,
+#view-game-matching .bubble-board .match-card.def{
+  font-family:var(--font-teach,'Atkinson Hyperlegible',system-ui,sans-serif);font-size:.95rem;font-weight:400;color:var(--m-ink);
+  border-radius:12px;background:var(--m-card);
+}
+
+/* states: one accent each, measured against the card's own ground */
+#view-game-matching .match-card.selected,
+#view-game-matching .bubble-board .match-card.selected{
+  background:#EDF1F6;border:2px solid #17324B;color:#17324B;transform:none;
+}
+#view-game-matching .match-card.matched,
+#view-game-matching .bubble-board .match-card.matched{
+  background:#D8EADF;border:1px solid #2F6B54;color:#14392A;opacity:1;box-shadow:none;animation:none;
+}
+#view-game-matching .match-card.wrong,
+#view-game-matching .bubble-board .match-card.wrong{
+  background:#FBE9E7;border:2px solid #B3261E;color:#6E1A14;
+}
+#view-game-matching .match-card:focus-visible{outline:3px solid var(--m-navy);outline-offset:3px}
+
+@media (max-width:900px){
+  #view-game-matching #match-grid,
+  #view-game-matching #match-grid.bubble-board{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #view-game-matching .match-card,
+  #view-game-matching .bubble-board .match-card{min-height:96px;padding:14px 12px}
+  #view-game-matching .match-card.word{font-size:1.05rem}
+  #view-game-matching .match-card.def{font-size:.92rem}
+}
+
+/* dark */
+html[data-theme=dark] #view-game-matching{
+  --m-card:#172736;--m-line:#2C4256;--m-line-2:#2C4256;--m-edge:#33465A;
+  --m-ink:#E6EDF3;--m-muted:#A9B8C6;--m-navy:#E6EDF3;
+  --m-sel-bg:#1D3347;--m-sel-edge:#7FB2D8;
+  --m-ok-bg:#1B3A30;--m-ok-edge:#5FBF9A;--m-ok-ink:#D6EBDD;
+  --m-bad-bg:#3A1D22;--m-bad-edge:#C97A72;--m-bad-ink:#FFD9D9;
+}
+html[data-theme=dark] #view-game-matching #match-score{background:#172736;border-color:#2C4256;color:#E6EDF3}
+html[data-theme=dark] #view-game-matching .row.heading h1{color:#E6EDF3}
+html[data-theme=dark] #view-game-matching .match-card,
+html[data-theme=dark] #view-game-matching .bubble-board .match-card{background:#172736;border-color:#33465A;color:#E6EDF3}
+html[data-theme=dark] #view-game-matching .match-card.word{color:#E6EDF3}
+html[data-theme=dark] #view-game-matching .match-card.def{color:#D7E1EA;background:#172736}
+html[data-theme=dark] #view-game-matching .match-card.selected{background:#1D3347;border-color:#7FB2D8;color:#E6EDF3}
+html[data-theme=dark] #view-game-matching .match-card.matched{background:#1B3A30;border-color:#5FBF9A;color:#D6EBDD}
+html[data-theme=dark] #view-game-matching .match-card.wrong{background:#3A1D22;border-color:#C97A72;color:#FFD9D9}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main-container">Skip to activity</a>
