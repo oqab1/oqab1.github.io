@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-<head><script src="/preview/shared/env-scope.js?v=v1.32"></script>
+<head><script src="/preview/shared/env-scope.js?v=v1.33"></script>
 <meta charset="utf-8">
 <link rel="icon" href="../assets/logo/1-icon-512.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.32">
+<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.33">
 <style>
 :root{--navy:#0b2545;--navy2:#123566;--green:#1f6b4f;--red:#a63512;--ink:#12233b;--cream:#fbf7ee}
 *{box-sizing:border-box}
@@ -43,16 +43,16 @@ button:disabled{opacity:.5}
 .dots{display:inline-block;animation:pulse 1.4s infinite}
 @keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
 </style>
-<script src="/preview/shared/count-guard.js?v=v1.32"></script>
+<script src="/preview/shared/count-guard.js?v=v1.33"></script>
 </head>
 <body>
 <div class="nav" id="nav"></div>
 <div id="app"></div>
-<script src="/preview/shared/footer.js?v=v1.32"></script>
-<script src="/preview/shared/nav.js?v=v1.32"></script>
-<script src="/preview/shared/firebase-config.js?v=v1.32"></script>
-<script src="/preview/shared/live-contract.js?v=v1.32"></script>
-<script src="/preview/shared/live-room.js?v=v1.32"></script>
+<script src="/preview/shared/footer.js?v=v1.33"></script>
+<script src="/preview/shared/nav.js?v=v1.33"></script>
+<script src="/preview/shared/firebase-config.js?v=v1.33"></script>
+<script src="/preview/shared/live-contract.js?v=v1.33"></script>
+<script src="/preview/shared/live-room.js?v=v1.33"></script>
 
 <script>
 /* Live quiz - player page.
@@ -304,6 +304,10 @@ button:disabled{opacity:.5}
           }
           if(!rec.stop){lostConn();setTimeout(function(){stream(sub)},2000)}return;
         }
+        /* The stream is open again: whatever was wrong is over, so the banner
+           goes before a single frame is parsed. */
+        hideConn();
+        lastFrame=Date.now();
         var rd=res.body.getReader(),dec=new TextDecoder(),buf='';
         (function pump(){
           rd.read().then(function(x){
@@ -318,7 +322,7 @@ button:disabled{opacity:.5}
                 else if(l.indexOf('data:')===0)data=l.slice(5).trim();
               });
               /* A PUT arrives as "put", a multi-field PATCH as "patch"; both carry one changed path. */
-              if((ev==='put'||ev==='patch')&&data){try{lastFrame=Date.now();apply(JSON.parse(data),ev==='patch',sub);if(connLost){connLost=false;hideConn()}}catch(e){}}
+              if((ev==='put'||ev==='patch')&&data){lastFrame=Date.now();hideConn();try{apply(JSON.parse(data),ev==='patch',sub)}catch(e){}}
               else if(ev==='cancel'||ev==='auth_revoked'){if(!rec.stop){lostConn();setTimeout(function(){stream(sub)},2000)}return}
             }
             pump();
@@ -518,6 +522,7 @@ button:disabled{opacity:.5}
      Nothing here clears the room, the score or the answers already sent. */
   function lostConn(){
     if(dead||finishedShown)return;
+    connLost=true;
     var el=document.getElementById('connlost');
     if(!el){
       el=document.createElement('div');
@@ -532,6 +537,7 @@ button:disabled{opacity:.5}
     }
   }
   function hideConn(){
+    connLost=false;
     var el=document.getElementById('connlost');
     if(el&&el.parentNode)el.parentNode.removeChild(el);
   }
@@ -967,12 +973,15 @@ button:disabled{opacity:.5}
     if(connWatch)return;
     connWatch=setInterval(function(){
       if(dead||finishedShown)return;
-      if(Date.now()-lastFrame<10000)return;
+      /* With the banner up, ask every time: in a quiet lobby no frames arrive at
+         all, so "no traffic" is not evidence either way and the probe is the
+         only thing that can tell a live connection from a dead one. */
+      if(!connLost&&Date.now()-lastFrame<10000)return;
       var probe=(relay&&relay.node)?relay.node('public/meta'):null;
       if(!probe||!probe.then)return;
       probe.then(function(res){
-        if(res&&res.ok){lastFrame=Date.now();if(connLost){connLost=false;hideConn()}}
-        else {connLost=true;lostConn()}
+        if(res&&res.ok){lastFrame=Date.now();hideConn()}
+        else lostConn()
       },function(){connLost=true;lostConn()});
     },5000);
   }
