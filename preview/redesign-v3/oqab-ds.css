@@ -1314,8 +1314,13 @@ body.is-fs .tile__n{font-size:1.9rem}
 body.is-fs .mascot-slot{display:none}
 
 /* ---------- mascot slot: the one mount point per page -------------------- */
+/* The component sets position:relative inline on its host so its own offsets
+   resolve against the slot. That also defeated the fixed docking below, which
+   dropped the character to the end of a long page on a phone (8,545 px down on
+   the home page). The docking wins here on purpose, so the character is on
+   screen beside the hero on every viewport. */
 .mascot-slot{
-  position:fixed;
+  position:fixed!important;
   z-index:40;
   inset-block-end:calc(1rem + env(safe-area-inset-bottom,0px));
   inset-inline-end:calc(1rem + env(safe-area-inset-right,0px));
@@ -1354,7 +1359,7 @@ body.is-projector .gm__tools label{font-size:.95rem!important;color:var(--ink-so
 /* the mascot component may render its own element carrying the contract
    attribute; it docks in the same place as the shell's slot */
 [data-oqab-mascot-slot]{
-  position:fixed;
+  position:fixed!important;
   z-index:40;
   inset-block-end:calc(1rem + env(safe-area-inset-bottom,0px));
   inset-inline-end:calc(1rem + env(safe-area-inset-right,0px));
