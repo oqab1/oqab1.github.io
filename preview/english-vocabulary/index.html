@@ -684,6 +684,107 @@ html[data-theme=dark] #view-quiz .options button.incorrect{background:var(--qz-b
 html[data-theme=dark] #view-quiz .feedback.good{color:#5fbf9a}
 html[data-theme=dark] #view-quiz .feedback.bad{color:#e59a86}
 </style>
+<style id="writing-design-css">
+/* Writing: the design layer of the Vocabulary in Context round, carried across.
+   Design only: the prompt, the rubric words and the saved drafts are untouched. */
+
+#view-writing{
+  --oq-card:var(--surface,#FFFDF8);
+  --oq-line:var(--line,#E1DAC7);
+  --oq-ink:var(--ink,#1B2A34);
+  --oq-muted:var(--muted,#55636B);
+  --oq-radius:var(--r-md,10px);
+  --oq-shadow:var(--sh-2,0 1px 3px rgba(23,50,75,.06));
+  --wr-line-2:var(--line-2,#EDE7D8);
+  --wr-green:var(--green,#2F6B54);
+  --wr-gold:var(--gold,#BE9A55);
+  --wr-gold-tint:var(--gold-tint,#FBF1DA);
+  font-family:var(--font-ui,'Source Sans 3',system-ui,sans-serif);
+  color:var(--oq-ink);
+}
+
+/* type: interface face for chrome, teaching face where a student reads and writes closely */
+#view-writing button,#view-writing input,#view-writing select,#view-writing textarea{
+  font-family:var(--font-ui,'Source Sans 3',system-ui,sans-serif);
+}
+#view-writing .write-card p,
+#view-writing .write-rubric,
+#view-writing .write-card textarea{
+  font-family:var(--font-teach,'Atkinson Hyperlegible',system-ui,sans-serif);
+}
+
+/* the card and spacing system of the round */
+#view-writing .write-card{
+  background:var(--oq-card);
+  border:1px solid var(--wr-line-2);
+  border-radius:var(--oq-radius);
+  box-shadow:var(--oq-shadow);
+  padding:var(--sp-4,1rem);
+  margin-bottom:var(--sp-3,.75rem);
+}
+#view-writing .write-card h2{color:var(--navy,#17324B)!important;line-height:1.1;text-align:left!important}
+#view-writing .write-card p{font-size:1rem;line-height:1.55;margin:var(--sp-2,.5rem) 0 var(--sp-3,.75rem)}
+#view-writing .write-card label{
+  display:block;margin:0 0 var(--sp-2,.5rem);
+  font-family:var(--font-ui,'Source Sans 3',system-ui,sans-serif);
+  font-size:.76rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--oq-muted);
+}
+#view-writing .write-card textarea{
+  display:block;width:100%;min-height:130px;resize:vertical;
+  background:var(--oq-card);color:var(--oq-ink);
+  border:1px solid var(--oq-line);border-radius:var(--r-sm,8px);
+  padding:var(--sp-3,.75rem) var(--sp-4,1rem);
+  font-size:1rem;line-height:1.6;
+}
+#view-writing .write-card textarea:focus-visible{outline:2px solid var(--wr-green)!important;outline-offset:2px}
+
+/* the rubric is guidance, so it takes the gold treatment the round gives its hint */
+#view-writing .write-rubric{
+  background:var(--wr-gold-tint)!important;
+  border-left:3px solid var(--wr-gold);
+  border-radius:0 var(--r-sm,8px) var(--r-sm,8px) 0;
+  padding:var(--sp-3,.75rem) var(--sp-4,1rem);
+  margin:var(--sp-3,.75rem) 0 0;
+  color:var(--oq-ink);font-size:.92rem;line-height:1.5;
+}
+
+/* the standing note under the group picker */
+#view-writing .notice{
+  background:var(--wr-gold-tint)!important;
+  border:1px solid var(--oq-line)!important;
+  border-radius:var(--r-sm,8px)!important;
+  color:var(--oq-ink)!important;
+  font-size:.95rem;line-height:1.5;
+}
+
+/* print and download are secondary actions: quiet buttons, no filled primary on this page */
+#view-writing button[data-action=print-writing],
+#view-writing button[data-action=export-writing]{
+  background:transparent!important;color:var(--oq-ink)!important;
+  border:1px solid var(--oq-line)!important;border-radius:var(--r-sm,8px)!important;
+  font-weight:400!important;min-height:44px;
+}
+#view-writing button[data-action=print-writing]:hover,
+#view-writing button[data-action=export-writing]:hover{border-color:var(--oq-muted)!important}
+#view-writing :focus-visible{outline:2px solid var(--wr-green)!important;outline-offset:2px}
+
+/* dark mode parity: the round's dark set, including the word heading that was navy on navy */
+html[data-theme=dark] #view-writing{
+  --oq-card:#172736;--oq-line:#33465a;--oq-ink:#e6edf3;--oq-muted:#a9b8c6;
+  --wr-line-2:#2c4256;--wr-green:#5fbf9a;--wr-gold:#d9b26a;--wr-gold-tint:#3a3524;
+}
+html[data-theme=dark] #view-writing .write-card h2{color:#e6edf3!important}
+html[data-theme=dark] #view-writing .write-card textarea{
+  background:#1d3042;color:#e6edf3;border-color:var(--wr-line-2);
+}
+html[data-theme=dark] #view-writing .write-rubric{background:var(--wr-gold-tint)!important;border-left-color:var(--wr-gold);color:#e6edf3}
+html[data-theme=dark] #view-writing .notice{background:var(--wr-gold-tint)!important;border-color:var(--wr-line-2)!important;color:#e6edf3!important}
+html[data-theme=dark] #view-writing button[data-action=print-writing],
+html[data-theme=dark] #view-writing button[data-action=export-writing]{
+  background:transparent!important;color:#e6edf3!important;border-color:var(--wr-line-2)!important;
+}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main-container">Skip to activity</a>
