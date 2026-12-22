@@ -45,22 +45,22 @@
     border-radius:16px;
     padding:clamp(.9rem,3.5vw,1.35rem);
   }
-  .jtitle{display:block;padding-right:80px;margin-bottom:.2rem}
+  .jtitle{display:block;padding-right:88px;margin-bottom:.2rem}
   h1{
     font-family:var(--oq-font-ui,'Source Sans 3','Segoe UI',system-ui,sans-serif);
     font-weight:700;font-size:clamp(1.45rem,1.1rem + 1.6vw,1.85rem);
     line-height:1.2;margin:0;letter-spacing:-.1px;
   }
-  /* the mascot sits beside the title: a 74 px cell holding a 64 px bird
-     (the component draws the bird at twice --oqm-h), anchored bottom-centre
-     so the character stands in the middle of its cell, not on its corner */
-  .mascot-slot{position:absolute;right:6px;top:-10px;width:74px;height:74px;display:block}
+  /* the mascot sits beside the title: --oqm-h is the bird's own height, so
+     64 px here, anchored bottom-centre in its cell. The title and the lead
+     both carry a right inset so no text ever runs under the character. */
+  .mascot-slot{position:absolute;right:2px;top:-8px;width:84px;height:84px;display:block}
   .mascot-slot .oqm{
-    --oqm-h:32px;
+    --oqm-h:64px;
     left:50% !important;right:auto !important;top:auto !important;bottom:0 !important;
     transform:translateX(-50%);
   }
-  p.lead{margin:.35rem 0 .9rem;color:var(--oq-muted,#5C6B76);font-size:.97rem}
+  p.lead{margin:.35rem 0 .9rem;padding-right:88px;color:var(--oq-muted,#5C6B76);font-size:.97rem}
   label{display:block;font-weight:600;margin:.75rem 0 .3rem;font-size:.97rem}
   input{
     width:100%;padding:.85rem 1rem;font-family:inherit;color:var(--oq-ink,#1B2A34);
@@ -87,9 +87,11 @@
     .jbrand span{font-size:.98rem}
     .jcard{padding:.85rem .85rem 1rem}
     .jtitle{padding-right:70px}
-    /* phone: a 66 px cell holding a 56 px bird */
-    .mascot-slot{right:2px;top:-8px;width:66px;height:66px}
-    .mascot-slot .oqm{--oqm-h:28px}
+    /* phone: a 76 px cell holding a 56 px bird */
+    .jtitle{padding-right:80px}
+    p.lead{padding-right:80px}
+    .mascot-slot{right:0;top:-6px;width:76px;height:76px}
+    .mascot-slot .oqm{--oqm-h:56px}
     main{padding-top:.6rem}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
