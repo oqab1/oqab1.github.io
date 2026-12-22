@@ -72,6 +72,11 @@
     '.oqm.is-mirror .oqm__inner{transform:scaleX(-1)}',
     '.oqm.is-breathing .oqm__stage{animation:oqm-breathe 5.2s ease-in-out infinite}',
     '@keyframes oqm-breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.006,1.014)}}',
+    /* the phone draws the character at 45, so the same percentage is half the
+       movement in pixels; a slightly wider breath keeps it alive at that size
+       without changing the cycle or the easing */
+    '@media (max-width:480px){.oqm.is-breathing .oqm__stage{animation-name:oqm-breathe-sm}}',
+    '@keyframes oqm-breathe-sm{0%,100%{transform:scale(1,1)}50%{transform:scale(1.012,1.028)}}',
     '.oqm.is-corner{position:fixed;right:18px;bottom:16px;left:auto;top:auto;transform:none;width:0;height:0}',
     '.oqm__bubble{position:absolute;left:0;bottom:calc(104*var(--oqm-u));transform:translate(-50%,4px);max-width:230px;width:max-content;background:#fffdf6;color:#1b3b34;border:1px solid #dcd8c6;border-radius:14px;padding:9px 12px;font:500 14px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 6px 18px rgba(20,40,35,.10);opacity:0;transition:opacity .18s ease,transform .18s ease;pointer-events:none;z-index:2}',
     '.oqm__bubble.is-on{opacity:1;transform:translate(-50%,0)}',
