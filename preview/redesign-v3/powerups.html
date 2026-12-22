@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Oqab English · Power-up colours — six calm colours, preview</title>
+<title>Oqab English · Power-ups — the six drawn icons and their sizes</title>
 <link rel="icon" href="/preview/assets/logo/favicon.ico">
 <link rel="stylesheet" href="oqab-ds.css?v=26">
 <style>
@@ -53,9 +53,41 @@
 .pu--shield{--pu-bg:#5A6B3A;--pu-fg:#FFFDF8}
 [data-theme="dark"] .pu--shield{--pu-bg:#2F3C30;--pu-fg:#D1D6C8}
 </style>
+<style>
+  /* the card as the game draws it: same icon, same sizes, measured at 390 and 1366 */
+  .pu{background:var(--pu-bg);color:var(--pu-fg);border-radius:.9rem;padding:.9rem 1rem;display:flex;gap:.7rem;align-items:flex-start}
+  .pu__icon{flex:none;display:grid;place-items:center;width:53px;height:53px;border-radius:999px;background:rgba(255,253,248,.14)}
+  .pu__icon svg{width:66%;height:66%;display:block}
+  .pu--lg .pu__icon{width:53px;height:53px}
+  .pu--sm .pu__icon{width:51px;height:51px}
+  .pu--lg .pu__name{font-size:30.6px;line-height:1.08}
+  .pu--lg .pu__rule{font-size:19.5px;line-height:1.38}
+  .pu--sm .pu__name{font-size:26.6px;line-height:1.1}
+  .pu--sm .pu__rule{font-size:17px;line-height:1.38}
+  .pu__name{white-space:nowrap}
+  .pu__body{gap:.15rem}
+  @media (max-width:700px){.pu--lg .pu__icon{width:51px;height:51px}.pu--lg .pu__name{font-size:26.6px}.pu--lg .pu__rule{font-size:17px}}
+</style>
+<style>
+  /* the card as the game draws it: same icon, same sizes, measured at 390 and 1366 */
+  .pu{background:var(--pu-bg);color:var(--pu-fg);border-radius:.9rem;padding:.9rem 1rem;display:block}
+  .pu__head{display:flex;align-items:center;gap:.7rem}
+  .pu__icon{flex:none;display:grid;place-items:center;width:53px;height:53px;border-radius:999px;background:rgba(255,253,248,.14)}
+  .pu__icon svg{width:66%;height:66%;display:block}
+  .pu--sm .pu__icon{width:51px;height:51px}
+  .pu--lg .pu__name{font-size:30.6px;line-height:1.08}
+  .pu--lg .pu__rule{font-size:19.5px;line-height:1.38}
+  .pu--sm .pu__name{font-size:26.6px;line-height:1.1}
+  .pu--sm .pu__rule{font-size:17px;line-height:1.38}
+  .pu__name{white-space:nowrap}
+  .pu__rule{margin:.5rem 0 0}
+  .pu__ratio{margin-left:auto;font-size:12px;opacity:.85}
+  .grid-sm{grid-template-columns:1fr;max-width:359px;gap:.7rem}
+  @media (max-width:700px){.grid-lg{grid-template-columns:1fr;max-width:359px}.pu--lg .pu__icon{width:51px;height:51px}.pu--lg .pu__name{font-size:26.6px}.pu--lg .pu__rule{font-size:17px}}
+</style>
 </head>
 <body>
-<div class="proto-bar"><b>Prototype v3</b> power-up colours · proposal only, nothing applied to the games</div>
+<div class="proto-bar"><b>Prototype v3</b> power-up spec · these icons and sizes are live in the games</div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m16 16 4 4"/></symbol>
@@ -146,46 +178,40 @@
 <main>
   <section class="section section--tight">
     <div class="wrap">
-      <p class="eyebrow">Game skin proposal</p>
-      <h1>Six calm power-up colours</h1>
-      <p class="lead" style="max-width:64ch">The six power-ups keep their names and their rules word for word. Only the colour changes: each one gets a calm tone drawn from the site palette, its own drawn icon, and its name written beside it, so no power-up is ever identified by colour alone.</p>
+      <p class="eyebrow">Power-up spec</p>
+      <h1>Six power-ups, one calm colour each</h1>
+      <p class="lead" style="max-width:64ch">These are the six drawn icons and the sizes that are live in the games: 17px rules and a 26px name on a 390px phone, 19.5px rules and a 30.6px name on a 1366 projector. Names, rules and the engine are the game's own; only the drawing, the colour and the size live here.</p>
     </div>
   </section>
 
   <section class="section section--tight">
     <div class="wrap">
-      <h2 style="font-size:1.15rem;margin-bottom:.2rem">Projector size</h2>
-      <p class="muted" style="font-size:.9rem;margin-bottom:1rem">What the back row sees: 40px icon, 24px name, 16px rule.</p>
+      <h2 style="font-size:1.15rem;margin-bottom:.2rem">Projector, as the game draws it</h2>
+      <p class="muted" style="font-size:.9rem;margin-bottom:1rem">53px icon, 30.6px name, 19.5px rule. Measured in the game at 1366x900.</p>
       <div class="grid-lg">
         <article class="pu pu--steal pu--lg">
-          <span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9M8 8.5l4 4 4-4"/><path d="M4 17.5c2.4 1.9 5.2 2.9 8 2.9s5.6-1 8-2.9"/></svg></span>
-          <span class="pu__body"><b class="pu__name">Steal</b><span class="pu__rule">Take up to 20 points from a team you choose, after a right answer.</span></span>
-          <span class="pu__ratio" title="Text contrast on this tile">7.88:1</span>
+          <div class="pu__head"><span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></svg></span><b class="pu__name">Steal</b><span class="pu__ratio" title="Text contrast on this tile">7.88:1</span></div>
+          <p class="pu__rule">Take up to 15 points from a team you choose and add them to your score. A team never goes below zero.</p>
         </article>
         <article class="pu pu--swap pu--lg">
-          <span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h13l-3.2-3.2"/><path d="M20 15.5H7l3.2 3.2"/></svg></span>
-          <span class="pu__body"><b class="pu__name">Power Swap</b><span class="pu__rule">Move up to 15 points from a team ahead of you to your own team.</span></span>
-          <span class="pu__ratio" title="Text contrast on this tile">6.16:1</span>
+          <div class="pu__head"><span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4.4" cy="12" r="2.4"/><circle cx="19.6" cy="12" r="2.4"/><path d="M8.5 9.1h6.9"/><path d="m13.4 6.9 2.2 2.2-2.2 2.2"/><path d="M15.5 14.9H8.6"/><path d="m10.6 12.7-2.2 2.2 2.2 2.2"/></svg></span><b class="pu__name">Power Swap</b><span class="pu__ratio" title="Text contrast on this tile">6.16:1</span></div>
+          <p class="pu__rule">Swap your score with a team that is ahead. If they are more than 30 ahead, 30 of their points move to you instead.</p>
         </article>
         <article class="pu pu--freeze pu--lg">
-          <span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg></span>
-          <span class="pu__body"><b class="pu__name">Freeze</b><span class="pu__rule">A team you choose plays their next turn on half the timer.</span></span>
-          <span class="pu__ratio" title="Text contrast on this tile">7.19:1</span>
+          <div class="pu__head"><span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.3" stroke-opacity=".45"/><path d="M12 3.7a8.3 8.3 0 0 1 8.3 8.3" stroke-width="2.2"/><path d="M12 7.4v9.2M8.1 9.7l7.8 4.6M15.9 9.7l-7.8 4.6"/></svg></span><b class="pu__name">Freeze</b><span class="pu__ratio" title="Text contrast on this tile">7.19:1</span></div>
+          <p class="pu__rule">The team you choose plays its next turn on half the timer. A right answer still scores the normal +15.</p>
         </article>
         <article class="pu pu--double pu--lg">
-          <span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 8h14M9 20h6"/><path d="M5 8l-2.6 5.2h5.2z"/><path d="M19 8l-2.6 5.2h5.2z"/></svg></span>
-          <span class="pu__body"><b class="pu__name">Double or Nothing</b><span class="pu__rule">Play safe for +15 or take the risk for +30.</span></span>
-          <span class="pu__ratio" title="Text contrast on this tile">5.74:1</span>
+          <div class="pu__head"><span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.2" y="4.2" width="15.6" height="15.6" rx="4.2" transform="rotate(-8 12 12)"/><circle cx="9" cy="9.1" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="14.9" r="1.2" fill="currentColor" stroke="none"/></svg></span><b class="pu__name">Double or Nothing</b><span class="pu__ratio" title="Text contrast on this tile">5.74:1</span></div>
+          <p class="pu__rule">Safe: +15 if right, -5 if wrong. Risk: +30 if right, -10 if wrong.</p>
         </article>
         <article class="pu pu--fifty pu--lg">
-          <span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg></span>
-          <span class="pu__body"><b class="pu__name">50:50</b><span class="pu__rule">Two wrong options are removed before you answer.</span></span>
-          <span class="pu__ratio" title="Text contrast on this tile">7.80:1</span>
+          <div class="pu__head"><span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 3.4a8.6 8.6 0 0 1 0 17.2z" fill="currentColor" stroke="none"/></svg></span><b class="pu__name">50:50</b><span class="pu__ratio" title="Text contrast on this tile">7.80:1</span></div>
+          <p class="pu__rule">Two wrong answers are removed before you answer.</p>
         </article>
         <article class="pu pu--shield pu--lg">
-          <span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8V12c0 4.2-2.9 7.3-7 9-4.1-1.7-7-4.8-7-9V5.8z"/></svg></span>
-          <span class="pu__body"><b class="pu__name">Shield</b><span class="pu__rule">A right answer earns a shield that blocks the next Steal, Freeze or Swap.</span></span>
-          <span class="pu__ratio" title="Text contrast on this tile">5.74:1</span>
+          <div class="pu__head"><span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.1 5 5.7v5.7c0 4.2 2.9 7.7 7 9.5 4.1-1.8 7-5.3 7-9.5V5.7z"/><path d="m9.1 11.7 2.1 2.1 3.7-4"/></svg></span><b class="pu__name">Shield</b><span class="pu__ratio" title="Text contrast on this tile">5.74:1</span></div>
+          <p class="pu__rule">Blocks the next Steal, Freeze or Swap aimed at you.</p>
         </article>
       </div>
     </div>
@@ -193,38 +219,32 @@
 
   <section class="section section--tight">
     <div class="wrap">
-      <h2 style="font-size:1.15rem;margin-bottom:.2rem">Phone size</h2>
-      <p class="muted" style="font-size:.9rem;margin-bottom:1rem">What a student sees on a 390px screen: 22px icon, 16px name, 12px rule.</p>
+      <h2 style="font-size:1.15rem;margin-bottom:.2rem">Phone, as the game draws it</h2>
+      <p class="muted" style="font-size:.9rem;margin-bottom:1rem">51px icon, 26.6px name, 17px rule. Measured in the game at 390x844.</p>
       <div class="grid-sm">
         <article class="pu pu--steal pu--sm">
-          <span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9M8 8.5l4 4 4-4"/><path d="M4 17.5c2.4 1.9 5.2 2.9 8 2.9s5.6-1 8-2.9"/></svg></span>
-          <span class="pu__body"><b class="pu__name">Steal</b><span class="pu__rule">Take up to 20 points from a team you choose, after a right answer.</span></span>
-          <span class="pu__ratio" title="Text contrast on this tile">7.88:1</span>
+          <div class="pu__head"><span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></svg></span><b class="pu__name">Steal</b><span class="pu__ratio" title="Text contrast on this tile">7.88:1</span></div>
+          <p class="pu__rule">Take up to 15 points from a team you choose and add them to your score. A team never goes below zero.</p>
         </article>
         <article class="pu pu--swap pu--sm">
-          <span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h13l-3.2-3.2"/><path d="M20 15.5H7l3.2 3.2"/></svg></span>
-          <span class="pu__body"><b class="pu__name">Power Swap</b><span class="pu__rule">Move up to 15 points from a team ahead of you to your own team.</span></span>
-          <span class="pu__ratio" title="Text contrast on this tile">6.16:1</span>
+          <div class="pu__head"><span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4.4" cy="12" r="2.4"/><circle cx="19.6" cy="12" r="2.4"/><path d="M8.5 9.1h6.9"/><path d="m13.4 6.9 2.2 2.2-2.2 2.2"/><path d="M15.5 14.9H8.6"/><path d="m10.6 12.7-2.2 2.2 2.2 2.2"/></svg></span><b class="pu__name">Power Swap</b><span class="pu__ratio" title="Text contrast on this tile">6.16:1</span></div>
+          <p class="pu__rule">Swap your score with a team that is ahead. If they are more than 30 ahead, 30 of their points move to you instead.</p>
         </article>
         <article class="pu pu--freeze pu--sm">
-          <span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg></span>
-          <span class="pu__body"><b class="pu__name">Freeze</b><span class="pu__rule">A team you choose plays their next turn on half the timer.</span></span>
-          <span class="pu__ratio" title="Text contrast on this tile">7.19:1</span>
+          <div class="pu__head"><span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.3" stroke-opacity=".45"/><path d="M12 3.7a8.3 8.3 0 0 1 8.3 8.3" stroke-width="2.2"/><path d="M12 7.4v9.2M8.1 9.7l7.8 4.6M15.9 9.7l-7.8 4.6"/></svg></span><b class="pu__name">Freeze</b><span class="pu__ratio" title="Text contrast on this tile">7.19:1</span></div>
+          <p class="pu__rule">The team you choose plays its next turn on half the timer. A right answer still scores the normal +15.</p>
         </article>
         <article class="pu pu--double pu--sm">
-          <span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 8h14M9 20h6"/><path d="M5 8l-2.6 5.2h5.2z"/><path d="M19 8l-2.6 5.2h5.2z"/></svg></span>
-          <span class="pu__body"><b class="pu__name">Double or Nothing</b><span class="pu__rule">Play safe for +15 or take the risk for +30.</span></span>
-          <span class="pu__ratio" title="Text contrast on this tile">5.74:1</span>
+          <div class="pu__head"><span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.2" y="4.2" width="15.6" height="15.6" rx="4.2" transform="rotate(-8 12 12)"/><circle cx="9" cy="9.1" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="14.9" r="1.2" fill="currentColor" stroke="none"/></svg></span><b class="pu__name">Double or Nothing</b><span class="pu__ratio" title="Text contrast on this tile">5.74:1</span></div>
+          <p class="pu__rule">Safe: +15 if right, -5 if wrong. Risk: +30 if right, -10 if wrong.</p>
         </article>
         <article class="pu pu--fifty pu--sm">
-          <span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg></span>
-          <span class="pu__body"><b class="pu__name">50:50</b><span class="pu__rule">Two wrong options are removed before you answer.</span></span>
-          <span class="pu__ratio" title="Text contrast on this tile">7.80:1</span>
+          <div class="pu__head"><span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 3.4a8.6 8.6 0 0 1 0 17.2z" fill="currentColor" stroke="none"/></svg></span><b class="pu__name">50:50</b><span class="pu__ratio" title="Text contrast on this tile">7.80:1</span></div>
+          <p class="pu__rule">Two wrong answers are removed before you answer.</p>
         </article>
         <article class="pu pu--shield pu--sm">
-          <span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8V12c0 4.2-2.9 7.3-7 9-4.1-1.7-7-4.8-7-9V5.8z"/></svg></span>
-          <span class="pu__body"><b class="pu__name">Shield</b><span class="pu__rule">A right answer earns a shield that blocks the next Steal, Freeze or Swap.</span></span>
-          <span class="pu__ratio" title="Text contrast on this tile">5.74:1</span>
+          <div class="pu__head"><span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.1 5 5.7v5.7c0 4.2 2.9 7.7 7 9.5 4.1-1.8 7-5.3 7-9.5V5.7z"/><path d="m9.1 11.7 2.1 2.1 3.7-4"/></svg></span><b class="pu__name">Shield</b><span class="pu__ratio" title="Text contrast on this tile">5.74:1</span></div>
+          <p class="pu__rule">Blocks the next Steal, Freeze or Swap aimed at you.</p>
         </article>
       </div>
     </div>
@@ -234,70 +254,58 @@
     <div class="wrap">
       <h2 style="font-size:1.15rem;margin-bottom:.6rem">The same six in dark</h2>
       <div class="dark-block" data-theme="dark">
-        <div class="grid-lg" style="margin-bottom:1rem">
+      <div class="grid-lg">
         <article class="pu pu--steal pu--lg">
-          <span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9M8 8.5l4 4 4-4"/><path d="M4 17.5c2.4 1.9 5.2 2.9 8 2.9s5.6-1 8-2.9"/></svg></span>
-          <span class="pu__body"><b class="pu__name">Steal</b><span class="pu__rule">Take up to 20 points from a team you choose, after a right answer.</span></span>
-          <span class="pu__ratio" title="Text contrast on this tile">8.29:1</span>
+          <div class="pu__head"><span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></svg></span><b class="pu__name">Steal</b><span class="pu__ratio" title="Text contrast on this tile">8.29:1</span></div>
+          <p class="pu__rule">Take up to 15 points from a team you choose and add them to your score. A team never goes below zero.</p>
         </article>
         <article class="pu pu--swap pu--lg">
-          <span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h13l-3.2-3.2"/><path d="M20 15.5H7l3.2 3.2"/></svg></span>
-          <span class="pu__body"><b class="pu__name">Power Swap</b><span class="pu__rule">Move up to 15 points from a team ahead of you to your own team.</span></span>
-          <span class="pu__ratio" title="Text contrast on this tile">7.88:1</span>
+          <div class="pu__head"><span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4.4" cy="12" r="2.4"/><circle cx="19.6" cy="12" r="2.4"/><path d="M8.5 9.1h6.9"/><path d="m13.4 6.9 2.2 2.2-2.2 2.2"/><path d="M15.5 14.9H8.6"/><path d="m10.6 12.7-2.2 2.2 2.2 2.2"/></svg></span><b class="pu__name">Power Swap</b><span class="pu__ratio" title="Text contrast on this tile">7.88:1</span></div>
+          <p class="pu__rule">Swap your score with a team that is ahead. If they are more than 30 ahead, 30 of their points move to you instead.</p>
         </article>
         <article class="pu pu--freeze pu--lg">
-          <span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg></span>
-          <span class="pu__body"><b class="pu__name">Freeze</b><span class="pu__rule">A team you choose plays their next turn on half the timer.</span></span>
-          <span class="pu__ratio" title="Text contrast on this tile">7.98:1</span>
+          <div class="pu__head"><span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.3" stroke-opacity=".45"/><path d="M12 3.7a8.3 8.3 0 0 1 8.3 8.3" stroke-width="2.2"/><path d="M12 7.4v9.2M8.1 9.7l7.8 4.6M15.9 9.7l-7.8 4.6"/></svg></span><b class="pu__name">Freeze</b><span class="pu__ratio" title="Text contrast on this tile">7.98:1</span></div>
+          <p class="pu__rule">The team you choose plays its next turn on half the timer. A right answer still scores the normal +15.</p>
         </article>
         <article class="pu pu--double pu--lg">
-          <span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 8h14M9 20h6"/><path d="M5 8l-2.6 5.2h5.2z"/><path d="M19 8l-2.6 5.2h5.2z"/></svg></span>
-          <span class="pu__body"><b class="pu__name">Double or Nothing</b><span class="pu__rule">Play safe for +15 or take the risk for +30.</span></span>
-          <span class="pu__ratio" title="Text contrast on this tile">7.85:1</span>
+          <div class="pu__head"><span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.2" y="4.2" width="15.6" height="15.6" rx="4.2" transform="rotate(-8 12 12)"/><circle cx="9" cy="9.1" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="14.9" r="1.2" fill="currentColor" stroke="none"/></svg></span><b class="pu__name">Double or Nothing</b><span class="pu__ratio" title="Text contrast on this tile">7.85:1</span></div>
+          <p class="pu__rule">Safe: +15 if right, -5 if wrong. Risk: +30 if right, -10 if wrong.</p>
         </article>
         <article class="pu pu--fifty pu--lg">
-          <span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg></span>
-          <span class="pu__body"><b class="pu__name">50:50</b><span class="pu__rule">Two wrong options are removed before you answer.</span></span>
-          <span class="pu__ratio" title="Text contrast on this tile">8.19:1</span>
+          <div class="pu__head"><span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 3.4a8.6 8.6 0 0 1 0 17.2z" fill="currentColor" stroke="none"/></svg></span><b class="pu__name">50:50</b><span class="pu__ratio" title="Text contrast on this tile">8.19:1</span></div>
+          <p class="pu__rule">Two wrong answers are removed before you answer.</p>
         </article>
         <article class="pu pu--shield pu--lg">
-          <span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8V12c0 4.2-2.9 7.3-7 9-4.1-1.7-7-4.8-7-9V5.8z"/></svg></span>
-          <span class="pu__body"><b class="pu__name">Shield</b><span class="pu__rule">A right answer earns a shield that blocks the next Steal, Freeze or Swap.</span></span>
-          <span class="pu__ratio" title="Text contrast on this tile">7.83:1</span>
+          <div class="pu__head"><span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.1 5 5.7v5.7c0 4.2 2.9 7.7 7 9.5 4.1-1.8 7-5.3 7-9.5V5.7z"/><path d="m9.1 11.7 2.1 2.1 3.7-4"/></svg></span><b class="pu__name">Shield</b><span class="pu__ratio" title="Text contrast on this tile">7.83:1</span></div>
+          <p class="pu__rule">Blocks the next Steal, Freeze or Swap aimed at you.</p>
         </article>
-        </div>
-        <div class="grid-sm">
+      </div>
+      <div class="grid-sm">
         <article class="pu pu--steal pu--sm">
-          <span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9M8 8.5l4 4 4-4"/><path d="M4 17.5c2.4 1.9 5.2 2.9 8 2.9s5.6-1 8-2.9"/></svg></span>
-          <span class="pu__body"><b class="pu__name">Steal</b><span class="pu__rule">Take up to 20 points from a team you choose, after a right answer.</span></span>
-          <span class="pu__ratio" title="Text contrast on this tile">8.29:1</span>
+          <div class="pu__head"><span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></svg></span><b class="pu__name">Steal</b><span class="pu__ratio" title="Text contrast on this tile">8.29:1</span></div>
+          <p class="pu__rule">Take up to 15 points from a team you choose and add them to your score. A team never goes below zero.</p>
         </article>
         <article class="pu pu--swap pu--sm">
-          <span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h13l-3.2-3.2"/><path d="M20 15.5H7l3.2 3.2"/></svg></span>
-          <span class="pu__body"><b class="pu__name">Power Swap</b><span class="pu__rule">Move up to 15 points from a team ahead of you to your own team.</span></span>
-          <span class="pu__ratio" title="Text contrast on this tile">7.88:1</span>
+          <div class="pu__head"><span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4.4" cy="12" r="2.4"/><circle cx="19.6" cy="12" r="2.4"/><path d="M8.5 9.1h6.9"/><path d="m13.4 6.9 2.2 2.2-2.2 2.2"/><path d="M15.5 14.9H8.6"/><path d="m10.6 12.7-2.2 2.2 2.2 2.2"/></svg></span><b class="pu__name">Power Swap</b><span class="pu__ratio" title="Text contrast on this tile">7.88:1</span></div>
+          <p class="pu__rule">Swap your score with a team that is ahead. If they are more than 30 ahead, 30 of their points move to you instead.</p>
         </article>
         <article class="pu pu--freeze pu--sm">
-          <span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg></span>
-          <span class="pu__body"><b class="pu__name">Freeze</b><span class="pu__rule">A team you choose plays their next turn on half the timer.</span></span>
-          <span class="pu__ratio" title="Text contrast on this tile">7.98:1</span>
+          <div class="pu__head"><span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.3" stroke-opacity=".45"/><path d="M12 3.7a8.3 8.3 0 0 1 8.3 8.3" stroke-width="2.2"/><path d="M12 7.4v9.2M8.1 9.7l7.8 4.6M15.9 9.7l-7.8 4.6"/></svg></span><b class="pu__name">Freeze</b><span class="pu__ratio" title="Text contrast on this tile">7.98:1</span></div>
+          <p class="pu__rule">The team you choose plays its next turn on half the timer. A right answer still scores the normal +15.</p>
         </article>
         <article class="pu pu--double pu--sm">
-          <span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M5 8h14M9 20h6"/><path d="M5 8l-2.6 5.2h5.2z"/><path d="M19 8l-2.6 5.2h5.2z"/></svg></span>
-          <span class="pu__body"><b class="pu__name">Double or Nothing</b><span class="pu__rule">Play safe for +15 or take the risk for +30.</span></span>
-          <span class="pu__ratio" title="Text contrast on this tile">7.85:1</span>
+          <div class="pu__head"><span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.2" y="4.2" width="15.6" height="15.6" rx="4.2" transform="rotate(-8 12 12)"/><circle cx="9" cy="9.1" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="14.9" r="1.2" fill="currentColor" stroke="none"/></svg></span><b class="pu__name">Double or Nothing</b><span class="pu__ratio" title="Text contrast on this tile">7.85:1</span></div>
+          <p class="pu__rule">Safe: +15 if right, -5 if wrong. Risk: +30 if right, -10 if wrong.</p>
         </article>
         <article class="pu pu--fifty pu--sm">
-          <span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg></span>
-          <span class="pu__body"><b class="pu__name">50:50</b><span class="pu__rule">Two wrong options are removed before you answer.</span></span>
-          <span class="pu__ratio" title="Text contrast on this tile">8.19:1</span>
+          <div class="pu__head"><span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 3.4a8.6 8.6 0 0 1 0 17.2z" fill="currentColor" stroke="none"/></svg></span><b class="pu__name">50:50</b><span class="pu__ratio" title="Text contrast on this tile">8.19:1</span></div>
+          <p class="pu__rule">Two wrong answers are removed before you answer.</p>
         </article>
         <article class="pu pu--shield pu--sm">
-          <span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8V12c0 4.2-2.9 7.3-7 9-4.1-1.7-7-4.8-7-9V5.8z"/></svg></span>
-          <span class="pu__body"><b class="pu__name">Shield</b><span class="pu__rule">A right answer earns a shield that blocks the next Steal, Freeze or Swap.</span></span>
-          <span class="pu__ratio" title="Text contrast on this tile">7.83:1</span>
+          <div class="pu__head"><span class="pu__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.1 5 5.7v5.7c0 4.2 2.9 7.7 7 9.5 4.1-1.8 7-5.3 7-9.5V5.7z"/><path d="m9.1 11.7 2.1 2.1 3.7-4"/></svg></span><b class="pu__name">Shield</b><span class="pu__ratio" title="Text contrast on this tile">7.83:1</span></div>
+          <p class="pu__rule">Blocks the next Steal, Freeze or Swap aimed at you.</p>
         </article>
-        </div>
+      </div>
       </div>
     </div>
   </section>
@@ -305,7 +313,7 @@
   <section class="section section--tight">
     <div class="wrap">
       <h2 style="font-size:1.15rem;margin-bottom:.2rem">Measured contrast</h2>
-      <p class="muted" style="font-size:.9rem">Text on the tile itself, WCAG 2.1. Everything here clears 4.5:1, the body-text threshold, not just the 3:1 large-text one.</p>
+      <p class="muted" style="font-size:.9rem">Text on the tile itself, WCAG 2.1. Everything here clears 4.5:1, the body-text threshold, not just the 3:1 large-text one. These numbers stay on this page and appear in no game.</p>
       <table class="m">
         <thead><tr><th>Power-up</th><th>Light</th><th>Dark</th></tr></thead>
         <tbody>
@@ -317,7 +325,7 @@
           <tr><td><span class="sw" style="background:#5A6B3A"></span>Shield</td><td>5.74:1</td><td><span class="sw" style="background:#2F3C30"></span>7.83:1</td></tr>
         </tbody>
       </table>
-      <p class="muted" style="font-size:.86rem;margin-top:1rem;max-width:64ch">Closest pair of colours is Freeze and 50:50, 18.7 in CIE76 distance, so they read as different tones even before the icon and the name. Names, icons and rules are the v1.30 originals. Nothing on this page has been applied to /preview/oqab-games/ or /preview/quizmaker/.</p>
+      <p class="muted" style="font-size:.86rem;margin-top:1rem;max-width:64ch">The rule lines above are the engine's own numbers: Steal takes the question's points (15) and never pushes a team below zero; Power Swap exchanges scores up to a 30-point gap and moves 30 beyond it; Freeze halves the next turn's timer; Double or Nothing pays +15/-5 safe and +30/-10 risky; 50:50 removes two wrong options; Shield blocks the next Steal, Freeze or Swap. An earlier version of this page said 20 for Steal and 15 for Swap - both were wrong.</p>
     </div>
   </section>
 </main>
