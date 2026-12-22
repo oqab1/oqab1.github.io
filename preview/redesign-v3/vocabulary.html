@@ -7,7 +7,7 @@
 <title>Oqab English · Design prototype v2 — Vocabulary</title>
 <meta name="theme-color" content="#FAF7EF">
 <link rel="icon" href="/preview/assets/logo/favicon.ico">
-<link rel="stylesheet" href="oqab-ds.css?v=20">
+<link rel="stylesheet" href="oqab-ds.css?v=21">
 <style>
   .proto-bar{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;background:var(--navy);color:var(--on-dark);font-size:.78rem;font-weight:650;padding:.42rem var(--gutter)}
   .proto-bar b{color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
@@ -50,12 +50,15 @@
         <button data-ts="m" style="font-size:.95rem" aria-pressed="true" aria-label="Normal text">A</button>
         <button data-ts="l" style="font-size:1.12rem" aria-label="Larger text">A</button>
       </div>
+      <button class="icon-btn" data-search-open aria-label="Search the site"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m16 16 4 4"/></svg></button>
       <button class="icon-btn" data-pop-toggle aria-label="Display settings" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg></button>
       <a class="icon-btn" href="/preview/account/" aria-label="Your account"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
       <button class="icon-btn burger" data-drawer-open aria-label="Open menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3.5 7h17M3.5 12h17M3.5 17h17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <div class="pop" role="dialog" aria-label="Display settings">
       <h4>Appearance</h4>
+      <div class="pop__row"><span class="pop__label">Projector mode (bigger text for the back row)</span>
+        <div class="seg"><button data-set-projector="off">Off</button><button data-set-projector="on">On</button></div></div>
       <div class="pop__row"><span class="pop__label">Theme<span class="pop__hint">Light, dark, or follow the device</span></span>
         <div class="seg"><button data-set-theme="auto">Auto</button><button data-set-theme="light">Light</button><button data-set-theme="dark">Dark</button></div></div>
       <div class="pop__row"><span class="pop__label">Animation<span class="pop__hint">Turn motion off for a calm page</span></span>
@@ -66,8 +69,6 @@
         <div class="seg"><button data-set-textsize="s">Small</button><button data-set-textsize="m">Normal</button><button data-set-textsize="l">Large</button></div></div>
       <div class="pop__row"><span class="pop__label">Teaching font<span class="pop__hint">Questions, options and explanations</span></span>
         <div class="seg"><button data-set-font="source">Source Sans 3</button><button data-set-font="atkinson">Atkinson</button><button data-set-font="mixed">Mixed</button></div></div>
-      <div class="pop__row"><span class="pop__label">Projector mode<span class="pop__hint">Bigger questions for the back row</span></span>
-        <div class="seg"><button data-set-projector="off">Off</button><button data-set-projector="on">On</button></div></div>
       <div class="pop__row"><span class="pop__label">Mascot<span class="pop__hint">Hide the character in class</span></span>
         <div class="seg"><button data-set-mascot="on">On</button><button data-set-mascot="off">Off</button></div></div>
   </div>
