@@ -22,7 +22,7 @@
   'use strict';
   if (w.OqabMascot) return;
 
-  var VERSION = '1.2.3';
+  var VERSION = '1.2.5';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -82,7 +82,7 @@
     '@media (max-width:480px){.oqm.is-breathing .oqm__stage{animation-name:oqm-breathe-sm}}',
     '@keyframes oqm-breathe-sm{0%,100%{transform:scale(1,1)}50%{transform:scale(1.012,1.028)}}',
     '.oqm.is-corner{position:fixed;right:18px;bottom:16px;left:auto;top:auto;transform:none;width:0;height:0}',
-    '.oqm__bubble{position:absolute;left:0;bottom:calc(104*var(--oqm-u));transform:translate(-50%,4px);max-width:230px;width:max-content;background:#fffdf6;color:#1b3b34;border:1px solid #dcd8c6;border-radius:14px;padding:9px 12px;font:500 14px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 6px 18px rgba(20,40,35,.10);opacity:0;transition:opacity .18s ease,transform .18s ease;pointer-events:none;z-index:2}',
+    '.oqm__bubble{position:absolute;left:0;bottom:calc(364*var(--oqm-u));transform:translate(-50%,4px);max-width:230px;width:max-content;background:#fffdf6;color:#1b3b34;border:1px solid #dcd8c6;border-radius:14px;padding:9px 12px;font:500 14px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 6px 18px rgba(20,40,35,.10);opacity:0;transition:opacity .18s ease,transform .18s ease;pointer-events:none;z-index:2}',
     '.oqm__bubble.is-on{opacity:1;transform:translate(-50%,0)}',
     '.oqm__bubble::after{content:"";position:absolute;left:50%;top:100%;width:10px;height:10px;margin-left:-5px;background:#fffdf6;border-right:1px solid #dcd8c6;border-bottom:1px solid #dcd8c6;transform:translateY(-5px) rotate(45deg)}',
     '.oqm-panel{border:0;padding:0;background:#fffdf6;color:#17313f;width:min(360px,92vw);border-radius:20px;box-shadow:0 24px 60px rgba(16,36,30,.28);font:400 15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}',
@@ -522,6 +522,18 @@
     function say(text, ms) {
       bubble.textContent = text;
       bubble.classList.add('is-on');
+      bubble.style.marginLeft = '0px';
+      /* the bubble is centred on the anchor, and the anchor sits in a corner:
+         at the photo's edge it ran off the page and over the photo. Keep it
+         inside the viewport with an 8px margin instead of shrinking the text. */
+      try {
+        var br = bubble.getBoundingClientRect();
+        var vw = w.innerWidth || d.documentElement.clientWidth;
+        var dx = 0;
+        if (br.left < 8) dx = 8 - br.left;
+        else if (br.right > vw - 8) dx = (vw - 8) - br.right;
+        if (dx) bubble.style.marginLeft = Math.round(dx) + 'px';
+      } catch (e) {}
       clearTimeout(bubble._t);
       bubble._t = setTimeout(function () { bubble.classList.remove('is-on'); }, ms || 4200);
     }
