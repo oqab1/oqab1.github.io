@@ -22,7 +22,7 @@
   'use strict';
   if (w.OqabMascot) return;
 
-  var VERSION = '1.2.5';
+  var VERSION = '1.3.0';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -917,12 +917,23 @@
     w.addEventListener('resize', onResize);
     placeInSlot();
     buildPanel();
-    preload(EAGER, function () {
-      pose('idle', 0);
-      if (hiddenByPref()) { root.style.display = 'none'; return; }
-      if (cfg.greet) greet(); else entry();
-    });
-    preload(LAZY);
+    if (cfg.entry === false) {
+      /* no flight: the character is simply there, at its place, as soon as its
+         own drawing decodes. Nothing else is waited for and nothing moves, so
+         there is no gap where the animation used to be. */
+      preload(['idle'], function () {
+        if (hiddenByPref()) { root.style.display = 'none'; return; }
+        if (cfg.greet) greet(); else { pose('idle', 0); startIdle(); }
+        preload(LAZY);
+      });
+    } else {
+      preload(EAGER, function () {
+        pose('idle', 0);
+        if (hiddenByPref()) { root.style.display = 'none'; return; }
+        if (cfg.greet) greet(); else entry();
+      });
+      preload(LAZY);
+    }
     watchHero();
     applyMotionPrefs();
     ACTIVE = api;
@@ -936,8 +947,10 @@
   (function () {
     function start() {
       if (ACTIVE) return;
-      if (!d.querySelector('[data-oqab-mascot-slot]')) return;
-      try { mount(); } catch (e) {}
+      var slot = d.querySelector('[data-oqab-mascot-slot]');
+      if (!slot) return;
+      var off = (slot.getAttribute('data-oqab-entry') || '').toLowerCase();
+      try { mount({ entry: !(off === 'off' || off === 'none' || off === 'false') }); } catch (e) {}
     }
     if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start);
     else start();
