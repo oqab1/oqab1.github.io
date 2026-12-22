@@ -22,7 +22,7 @@
   'use strict';
   if (w.OqabMascot) return;
 
-  var VERSION = '1.4.1';
+  var VERSION = '1.5.0';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -366,6 +366,26 @@
       } catch (e) {}
     }
 
+    /* the menu button must be as big as the drawing a student can see, and on a
+       phone at least 44x44 so a finger can hit it */
+    function sizeButton() {
+      try {
+        var clip = (layerA && layerA.parentNode) || null;
+        if (!clip || !btn) return;
+        var cr = clip.getBoundingClientRect();
+        var rr = root.getBoundingClientRect();
+        if (!cr.width || !cr.height) return;
+        var bx = cr.left - rr.left, by = cr.top - rr.top, bw = cr.width, bh = cr.height;
+        var vw = w.innerWidth || d.documentElement.clientWidth;
+        if (vw <= 480) {
+          if (bw < 44) { bx -= (44 - bw) / 2; bw = 44; }
+          if (bh < 44) { by -= (44 - bh) / 2; bh = 44; }
+        }
+        btn.style.left = bx + 'px'; btn.style.top = by + 'px';
+        btn.style.width = bw + 'px'; btn.style.height = bh + 'px';
+      } catch (e) {}
+    }
+
     function placeInSlot() {
       if (docked) return;
       /* the root is a zero-size anchor: it marks the character's ground point,
@@ -424,6 +444,7 @@
       root.style.setProperty('right', 'auto', 'important');
       root.style.setProperty('bottom', 'auto', 'important');
       levelFeet();
+      sizeButton();
     }
     var resizeTimer = null;
     function onResize() {
@@ -564,6 +585,7 @@
       var fc = front.parentNode, bc = back.parentNode;
       fc.style.transitionDuration = '0ms';
       levelFeet();
+      sizeButton();
       bc.style.transitionDuration = '0ms';
       front.src = srcFor(name);
       fc.classList.add('is-on');
@@ -599,7 +621,7 @@
     var CAPTURE = null;
     function entry(force) {
       if (entryDone) return; entryDone = true;
-      if (!force && (!cfg.entry || prefersLess() || reduceMotion() || ss('oqm.entry') === '1')) {
+      if (!force && (!cfg.entry || motionOff() || ss('oqm.entry') === '1')) {
         pose('idle', 0); ss('oqm.entry', '1'); startIdle(); return;
       }
       ss('oqm.entry', '1');
@@ -669,7 +691,7 @@
     }
     function schedule(ms) {
       clearTimeout(idleTimer);
-      if (paused || destroyed || quiet || hiddenByPref() || prefersLess() || reduceMotion() || HELD) return;
+      if (paused || destroyed || quiet || hiddenByPref() || motionOff() || HELD) return;
       idleTimer = setTimeout(function () {
         if (paused || destroyed) return;
         var r = Math.random();
@@ -951,6 +973,19 @@
     });
 
     w.addEventListener('resize', onResize);
+    /* the appearance panel can flip Animation off and on without a reload */
+    try {
+      var mo = new MutationObserver(function () {
+        applyMotionPrefs();
+        if (siteMotionOff()) {
+          clearTimers(); clearTimeout(idleTimer);
+          root.classList.remove('is-breathing');
+          if (!quiet) pose(REST, 160);
+        } else if (!quiet && !HELD) { pose(REST, 160); startIdle(); }
+      });
+      mo.observe(d.documentElement, { attributes: true, attributeFilter: ['data-motion'] });
+      observers.push(mo);
+    } catch (e) {}
     placeInSlot();
     buildPanel();
     if (cfg.entry === false) {
