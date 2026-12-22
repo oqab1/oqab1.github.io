@@ -167,6 +167,17 @@
     return out;
   }
 
+  /* Review state of a public quiz. A body written before review existed carries
+     no status and was already in the library, so it counts as approved; only a
+     body that says pending or rejected is held back. The library shows approved
+     bodies only, which is what makes an approval mean something. */
+  function reviewState(o) {
+    var s = o && o.status;
+    if (s === 'approved' || s === 'pending' || s === 'rejected') return s;
+    if (s === 'private' || s === 'draft') return s;
+    return 'approved';
+  }
+
   function readQuizzes() {
     return load().then(function (a) {
       /* No orderBy: a body without approvedAt was invisible to an ordered
@@ -190,7 +201,27 @@
      a private body or a draft comes from quizPrivate, which only its owner may
      read. Nothing here is ever shown to another account. */
   function readMine() {
-    if (!cache.user) { cache.mine = []; return Promise.resolve([]); }
+    /* A page that asks for the list before the account layer has restored the
+       session used to get an empty list and keep it - My Quizzes then said "No
+       quizzes in your account yet" for a student who has three. Ask who is
+       signed in first, and only give up when there really is nobody. */
+    if (!cache.user) {
+      /* The account layer may not have restored the session yet, so ask again a
+         few times before deciding this account owns nothing: giving up on the
+         first look is how My Quizzes came up empty right after a page load. */
+      var tries = 0;
+      var waitUser = function () {
+        return whoami().then(function (u) {
+          if (u) return u;
+          if (++tries >= 6) return null;
+          return new Promise(function (r) { setTimeout(r, 400); }).then(waitUser);
+        });
+      };
+      return waitUser().then(function (u) {
+        if (!u) { cache.mine = []; return []; }
+        return readMine();
+      });
+    }
     return load().then(function (a) {
       var dbMod = a.dbMod, db = a.db;
       var q = dbMod.query(dbMod.collection(db, 'quizOwners'), dbMod.where('ownerUid', '==', cache.user.uid), dbMod.limit(200));
@@ -200,7 +231,15 @@
           var vis = o.visibility === 'public' ? 'public' : (o.visibility === 'draft' ? 'draft' : 'private');
           if (vis === 'public') {
             var pub = cache.quizzes.filter(function (x) { return x.id === o.id; })[0];
-            return Promise.resolve(Object.assign({}, pub || {}, { id: o.id, visibility: 'public' }));
+            /* The review state lives on the BODY's status, and a public quiz
+               waiting for review keeps its body in quizPrivate. So a public quiz
+               that is not in the library yet is read from there; without this it
+               came back with no status and showed as approved. */
+            if (pub) return Promise.resolve(Object.assign({}, pub, { id: o.id, visibility: 'public' }));
+            return dbMod.getDoc(dbMod.doc(db, 'quizPrivate', o.id)).then(function (s2) {
+              var body = s2.exists() ? s2.data() : {};
+              return Object.assign({}, body, { id: o.id, visibility: 'public' });
+            }).catch(function () { return { id: o.id, visibility: 'public' }; });
           }
           return dbMod.getDoc(dbMod.doc(db, 'quizPrivate', o.id)).then(function (s) {
             var body = s.exists() ? s.data() : {};
@@ -424,7 +463,12 @@
        can load before the account layer has signed in. */
     whoami: whoami,
     isTeacher: function () { return !!(cache.user && (cache.user.teacher === true || cache.user.role === 'teacher')); },
-    approved: function () { return cache.quizzes.slice(); },
+    /* The Community Quizzes list: approved bodies only. A body written before
+       review existed carries no status and stays, so the library keeps what it
+       already had and only new submissions wait. */
+    approved: function () {
+      return cache.quizzes.filter(function (q) { return reviewState(q) === 'approved'; });
+    },
     submissions: function () { return cache.subs.slice(); },
     pending: function () { return cache.subs.filter(function (s) { return s.status === 'pending'; }); },
     /* A private quiz is reachable by id for its owner only, because cache.mine
@@ -534,6 +578,63 @@
       }).then(refresh);
     },
 
+    /* The queue the admin panel reads: bodies waiting for review live in
+       quizPrivate, so this is a list of the owner's private documents with
+       status 'pending'. The rules let an admin list them and let an author read
+       only their own by id. */
+    pendingReview: function () {
+      return load().then(function (a) {
+        var dbMod = a.dbMod, db = a.db;
+        var q = dbMod.query(dbMod.collection(db, 'quizPrivate'), dbMod.limit(200));
+        return dbMod.getDocs(q).then(function (snap) {
+          return snap.docs.map(function (d) { var o = d.data() || {}; o.id = d.id; return o; })
+            .filter(function (o) { return o.status === 'pending'; });
+        });
+      });
+    },
+
+    reviewState: function (o) { return reviewState(o); },
+
+    /* The public library: approved bodies only. A body written before review
+       existed has no status and counts as approved, so the library keeps what it
+       already had and only new submissions wait. */
+    community: function () {
+      return (cache.quizzes || []).filter(function (q) { return reviewState(q) === 'approved'; });
+    },
+
+    /* ---------- review ----------
+       Approve or reject a public quiz. The rules, not this function, decide who
+       may call it: a normal account writing status 'approved' is refused there.
+       A rejection carries the reason the author will read. */
+    review: function (id, decision, reason) {
+      var d = decision === 'approve' ? 'approved' : (decision === 'reject' ? 'rejected' : '');
+      if (!d) return Promise.reject(fail('bad', 'Say approve or reject.'));
+      return whoami().then(function (me) {
+        if (!me) throw fail('auth', 'Sign in first.');
+        return load().then(function (a) {
+          var dbMod = a.dbMod, db = a.db;
+          var pubRef = dbMod.doc(db, 'quizzes', id);
+          var privRef = dbMod.doc(db, 'quizPrivate', id);
+          var now = new Date().toISOString();
+          var batch = dbMod.writeBatch(db);
+          if (d === 'approved') {
+            /* One batch: the body appears in the library and leaves the private
+               copy together, so it is never in neither place. */
+            return dbMod.getDoc(privRef).then(function (snap) {
+              if (!snap.exists()) throw fail('missing', 'That quiz body is not waiting for review any more.');
+              var body = snap.data() || {};
+              body.status = 'approved'; body.approvedAt = now; body.decidedAt = now; body.decidedBy = me.uid;
+              batch.set(pubRef, body);
+              batch.delete(privRef);
+              return batch.commit();
+            });
+          }
+          batch.set(privRef, { status: 'rejected', reason: String(reason || '').slice(0, 500), decidedAt: now, decidedBy: me.uid }, { merge: true });
+          return batch.commit();
+        });
+      }).then(function () { return refresh(); });
+    },
+
     /* ---------- the account's own quizzes ----------
        Every write here is one batch, so there is never an owner record without a
        body or a body without an owner. The owner record carries ownerUid from
@@ -543,7 +644,10 @@
         if (!me) throw fail('auth', 'Sign in first, then save the quiz to your account.');
         var vis = visibility === 'private' ? 'private' : (visibility === 'draft' ? 'draft' : 'public');
         var wanted = String((quiz && quiz.id) || '').replace(/[^A-Za-z0-9_-]/g, '');
-        var body = contentOnly(quiz, { approvedAt: new Date().toISOString(), contentVersion: 1 });
+        /* A public quiz goes up as PENDING and the app never writes approvedAt:
+           approval is the admin's, so a body the app wrote cannot claim it. A
+           private or draft body says so in its own status and is never listed. */
+        var body = contentOnly(quiz, { contentVersion: 1, visibility: vis, status: (vis === 'public' ? 'pending' : vis) });
         return load().then(function (a) {
           var dbMod = a.dbMod, db = a.db;
           var quizRef = dbMod.doc(db, 'quizzes', wanted || newId());
@@ -554,10 +658,13 @@
              whose owner record is written in the same commit (getAfter), and
              refuse an owner record whose body does not exist after that commit,
              so an ordered two-commit path would fail at its first write. */
+          /* A public quiz waits in the owner's own private document until an
+             admin approves it: nothing the app writes reaches the public
+             collection, so nothing can publish itself. Approval moves the body
+             across (see review()). */
           var batch = dbMod.writeBatch(db);
           batch.set(ownerRef, owner);
-          if (vis === 'public') batch.set(quizRef, body);
-          else batch.set(privRef, body);
+          batch.set(privRef, body);
           return batch.commit().then(function () { return quizRef.id; });
         });
       }).then(function (id) { return refresh().then(function () { return id; }); });
@@ -585,7 +692,10 @@
         var cur = find();
         if (!cur) throw fail('missing', 'That quiz is not in your account.');
         var vis = visibility || cur.visibility || 'private';
-        var body = contentOnly(quiz || cur, { approvedAt: (cur.approvedAt || new Date().toISOString()), contentVersion: 1 });
+        /* Any edit to a public quiz goes back to review: the approved text is
+           not what would then be published. The body is written whole, so the
+           old approvedAt does not survive an edit either. */
+        var body = contentOnly(quiz || cur, { contentVersion: 1, visibility: vis, status: (vis === 'public' ? 'pending' : vis) });
         return load().then(function (a) {
           var dbMod = a.dbMod, db = a.db;
           var quizRef = dbMod.doc(db, 'quizzes', id);
@@ -594,10 +704,12 @@
           var owner = { ownerUid: me.uid, visibility: vis, createdAt: cur.createdAt || new Date().toISOString(), updatedAt: new Date().toISOString() };
           /* One batch: the owner record and the body's new home move together,
              which is what the rules require of both, in either direction. */
+          /* An edit to a public quiz goes back for review: the body leaves the
+             public collection and waits in the owner's private copy again. */
           var batch = dbMod.writeBatch(db);
           batch.set(ownerRef, owner, { merge: true });
-          if (vis === 'public') { batch.set(quizRef, body); batch.delete(privRef); }
-          else { batch.set(privRef, body); batch.delete(quizRef); }
+          batch.set(privRef, body);
+          if (cur.visibility === 'public' || vis === 'public') batch.delete(quizRef);
           return batch.commit();
         });
         });
