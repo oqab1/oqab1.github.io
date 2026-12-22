@@ -21,6 +21,13 @@
   .pairs{display:grid;grid-template-columns:repeat(2,1fr);gap:.4rem 1.2rem;font-size:1.05rem}
   .pairs span{color:var(--muted);font-size:.8rem;font-family:var(--font-ui)}
   @media (max-width:860px){.cmp{grid-template-columns:1fr}}
+  /* The character belongs to the head, not the viewport: it stands in the head's
+     bottom-right corner and scrolls away with it, the same as the vocabulary page.
+     The design system pins .mascot-slot to the corner with !important; this page
+     rule wins on specificity so the bird is a place in the page, not a floating
+     companion over the cards. */
+  main > section:first-of-type{position:relative;padding-bottom:.5rem}
+  main > section:first-of-type .mascot-slot{position:absolute!important;left:auto!important;right:1.5rem!important;top:auto!important;bottom:0!important;width:1px!important;height:1px!important}
 </style>
 </head>
 <body>
