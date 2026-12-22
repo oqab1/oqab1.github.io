@@ -3,26 +3,28 @@
 <head>
 <script src="/shared/env-scope.js"></script>
 <meta charset="utf-8">
+<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.34">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Report a quiz | Oqab English</title>
 <meta name="robots" content="noindex">
 <style>
-:root{--navy:#0b2545;--green:#1F6B4F;--cream:#f6f2ea;--gold:#D9A441;--ink:#1d1d1d}
+:root{--navy:var(--oq-navy,#17324B);--green:var(--oq-green,#2F6B54);--cream:var(--oq-cream,#F8F5EC);--gold:var(--oq-gold,#BE9A55);--ink:var(--oq-ink,#1B2A34)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-.top{background:var(--navy);color:#fff;padding:.7rem 1rem}
-.top a{color:#fff;text-decoration:none;font-weight:600}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 var(--oq-font-ui,"Source Sans 3","Segoe UI",system-ui,sans-serif)}
+.top{background:var(--navy);color:#FFFDF8;padding:.7rem 1rem}
+.top a{color:#FFFDF8;text-decoration:none;font-weight:600}
 .wrap{max-width:44rem;margin:0 auto;padding:1.2rem 1rem 3rem}
 h1{font-size:1.6rem;margin:.4rem 0 .2rem}
-p.sub{margin:.2rem 0 1rem;color:#4a4a4a}
-form{background:#fffdf8;border:1px solid #e2d9c8;border-radius:.8rem;padding:1rem}
+p.sub{margin:.2rem 0 1rem;color:#5C6B76}
+form{background:#fffdf8;border:1px solid #E1DAC7;border-radius:.8rem;padding:1rem}
 label{display:block;font-weight:600;margin:.9rem 0 .3rem}
-input,select,textarea{width:100%;font:inherit;padding:.55rem .6rem;border:1px solid #c9c1b2;border-radius:.45rem;background:#fff}
+input,select,textarea{width:100%;font:inherit;padding:.55rem .6rem;border:1px solid #E1DAC7;border-radius:.45rem;background:#FFFDF8}
 textarea{min-height:7rem}
 .hp{position:absolute;left:-9999px}
-button{margin-top:1rem;background:var(--green);color:#fff;border:0;border-radius:.5rem;padding:.7rem 1.1rem;font:inherit;font-weight:600;min-height:2.75rem}
-.note{color:#4a4a4a;font-size:.92rem}
-.ok{background:#eaf6ef;border:1px solid #b9e0c8;color:#14512f;border-radius:.5rem;padding:.7rem .9rem;margin-top:1rem}
+button{margin-top:1rem;background:var(--green);color:#FFFDF8;border:0;border-radius:.5rem;padding:.7rem 1.1rem;font:inherit;font-weight:600;min-height:2.75rem}
+.note{color:#5C6B76;font-size:.92rem}
+.ok{background:#EAEEE8;border:1px solid #b9e0c8;color:#14512f;border-radius:.5rem;padding:.7rem .9rem;margin-top:1rem}
 </style>
 </head>
 <body>
