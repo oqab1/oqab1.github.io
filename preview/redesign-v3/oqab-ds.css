@@ -1500,3 +1500,10 @@ body.is-projector .game-bar__title small{color:var(--ink-soft)!important}
   --danger-soft:#331714;
   --ok-soft:#12301F;
 }
+
+/* Filled primary actions keep a deep green ground in dark mode: the mint
+   accent (#57BA8C) leaves white label text at 2.4:1. */
+[data-theme="dark"] .cta--primary{
+  background:#2F6B54;
+  color:#FFFFFF;
+}
