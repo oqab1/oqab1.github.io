@@ -112,7 +112,7 @@
       <p class="eyebrow">Oqab Vocabulary · Sadlier Workshop, Level B</p>
       <h1>Words that come back until they stay.</h1>
       <p class="lead" style="max-width:60ch">Cards flip, definitions and examples are the app's own, and the words you mark “again” return sooner. The full app still holds all 300 words in 15 units.</p>
-      <div class="mascot-slot" data-oqab-mascot-slot="corner" data-mascot-slot="corner"></div>
+      <div class="mascot-slot" data-oqab-mascot-slot="corner" data-oqab-dock="slot" data-mascot-slot="corner"></div>
       <div class="unit-chips">
         <button aria-pressed="true">All units</button>
         <button aria-pressed="false">Unit 4</button>
@@ -194,7 +194,7 @@
 <script src="content.js?v=12"></script>
 <script src="oqab-prefs.js?v=3"></script>
 <script src="ds.js?v=16"></script>
-  <script src="https://oqab1.github.io/preview/mascot/oqab-mascot.js?v=v1.38" defer></script>
+  <script src="https://oqab1.github.io/preview/mascot/oqab-mascot.js?v=1.1.0" defer></script>
   <script>
   /* Mount the mascot into the slot this page owns. The component does not self-mount
      on every page, and it is left untouched: this only asks it to dock. Guarded so a
@@ -205,7 +205,7 @@
     /* hero: body - the bird stays in this page's slot at every scroll position instead of
        flipping to the fixed corner once the head leaves the view (the component's
        default), which is what put him over the word-of-the-day card. */
-    try { window.oqabMascot = OqabMascot.mount(slot, { hero: document.body }); } catch (e) {}
+    try { window.oqabMascot = OqabMascot.mount(slot, { dock: false }); } catch (e) {}
   });
   </script>
 </body>
