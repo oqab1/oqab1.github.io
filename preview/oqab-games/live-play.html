@@ -919,7 +919,7 @@ button:disabled{opacity:.5}
     /* A refusal is not one event. A student already in the room whose reads stop
        is looking at a room that is gone; a student typing a code for the first
        time is looking at a code that does not work. Same status, three truths. */
-    var wasIn=!!joined;
+    var wasIn=everIn();
     if(wasIn&&roomGone()==='removed'){screenRemoved();return}
     app.innerHTML='<div class="panel wait"><div class="big">'+(wasIn?'This room has expired due to inactivity.':'Invalid room code. Please check and try again.')+'</div>'+
       '<p>'+(wasIn
@@ -1186,6 +1186,11 @@ button:disabled{opacity:.5}
      clock. lastActivityAt is the SERVER's stamp, taken from the last meta this
      page managed to read; the room expires exactly ROOM_MS after it. */
   var ROOM_MS=3*60*60*1000, lastActivityAt=0, lastOkAt=0, probeFails=0;
+  /* Has this page ever read this room successfully? "Invalid room code" is the
+     sentence for a code that was never valid, so it may only appear when this is
+     false. Once a student has been in the room, a refusal means the room is gone
+     or their token is dead - never that they typed the wrong six digits. */
+  function everIn(){ return !!(joined||lastOkAt||hadRoom); }
   function noteRead(r){
     if(!r)return;
     var m=getPath(r,'public/meta');
@@ -1197,6 +1202,10 @@ button:disabled{opacity:.5}
   }
   function ended(){
     dead=true;joined=false;
+    if(everIn()){
+      if(roomGone()==='removed'){screenRemoved();return}
+      screenFinished('expired');return;
+    }
     app.innerHTML='<div class="panel"><h1>Live quiz</h1><p><b>Invalid room code. Please check and try again.</b></p><p class="small">If your teacher gave you this code a while ago, the room may have expired.</p>'+
       '<button class="go" id="again">Join another quiz</button></div>';
     var b=document.getElementById('again');if(b)b.onclick=function(){try{localStorage.removeItem(LS_CODE)}catch(e){}code='';dead=false;screenCode();};
