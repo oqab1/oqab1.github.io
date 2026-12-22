@@ -340,8 +340,9 @@
            Without this, any slot with a real box silently shrank the bird. */
         var fitH = (host.hasAttribute && host.hasAttribute('data-oqab-fit') && hw > 2 && hh > 2)
           ? Math.min(hw / 2.468, hh / 2.229) : Infinity;
+        /* only write when fitting is asked for: removing the property here
+           wiped the phone height set just above */
         if (fitH !== Infinity && fitH > 8) root.style.setProperty('--oqm-h', Math.round(fitH) + 'px');
-        else root.style.removeProperty('--oqm-h');
         [layerA, layerB].forEach(function (im) { if (im.getAttribute('src')) fitLayer(im, current || 'idle'); });
       } catch (e) {}
       /* which way he faces follows the slot, not the width: left of the page
