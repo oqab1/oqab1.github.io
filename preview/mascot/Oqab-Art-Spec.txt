@@ -1,0 +1,86 @@
+OQAB MASCOT - ANIMATION FRAME SPEC
+Version 1, 22 December 2026
+For whoever draws the frames. One page.
+
+WHAT THIS IS
+The mascot is drawn at 106 px tall on the site. Today each pose is a single drawing and the
+component cross-fades between poses. To get real motion (a wing beat, a wave, a landing) we
+need short sequences of frames that are drawn on one registered body, so the frames line up
+exactly and the only thing that changes is the part that moves.
+
+CANVAS
+- One canvas for every frame: 1400 x 1400 px.
+- Transparent background, PNG RGBA, 8-bit, sRGB.
+- Standing frames: feet on the baseline at y = 1300, body centred on x = 700, top of the
+  head around y = 100. Match the reference frame.
+- Airborne frames: body centre at the canvas centre (700, 700). No baseline.
+- Every frame in a sequence uses the identical canvas size. Do not crop or auto-trim to the
+  artwork on export.
+
+REGISTRATION (the important part)
+- Same body, same head size, same feet baseline in every frame of a sequence.
+- The beak is the anchor: keep it the same size and in the same place as the reference
+  frame (centre x = 521, y = 337).
+- Wings rotate around the shoulder point marked on the reference frame (x = 860, y = 630).
+- Do not scale, rotate or nudge the whole character between frames. Only the moving part
+  changes.
+
+LOOK
+- Transparent background. No drop shadow, no ground shadow, no background colour, no glow.
+- Keep the approved character exactly: beak, eye, crest, scarf, plumage colours and
+  textures. No new outlines, no colour shifts, no re-styling.
+- Fine detail under about 10 px at display size disappears. The character is 106 px tall on
+  the page, so keep shapes readable at that size.
+
+FILES
+- PNG only. Not JPEG, not WebP: compression damages the soft transparent edges.
+- One folder per sequence, numbered in order, no gaps:
+    flap/flap-01.png ... flap-06.png
+    flap/body.png, flap/wing-01.png ... flap/wing-04.png   (preferred variant, below)
+    takeoff/takeoff-01.png, takeoff-02.png
+    landing/landing-01.png, landing-02.png
+    wave/wave-01.png, wave-02.png
+
+WHAT WE NEED, IN PRIORITY ORDER
+
+1. FLAP - preferred variant: separate wings
+   1 body + 4 wing images.
+   - flap/body.png: the flying body, head, tail and legs, with the wings removed, on the
+     standard canvas.
+   - flap/wing-01.png to flap/wing-04.png: the wing pair only, both wings in one image, in
+     four positions: up, mid-up, mid-down, down. Drawn in the same canvas as the body, so
+     they line up when stacked. The shoulder point is the pivot.
+   This gives any beat speed and lets the beat be eased, which is why it is preferred.
+
+   Alternative: 6 complete frames of the flap cycle (up, mid-up, level, mid-down, down,
+   mid-rise) with the body, head and legs identical in all six and only the wings changing.
+
+2. TAKEOFF - 2 frames
+   Between standing and airborne: feet leaving the ground, body starting to pitch.
+
+3. LANDING - 2 frames
+   Between airborne and standing: feet meeting the ground, body settling.
+
+4. WAVE - 2 frames
+   Between the idle pose and the wave pose, and the reverse. Same body, only the arm moves.
+
+OPTIONAL, IF HE WANTS MORE
+- 1 in-between for idle to celebrate.
+- 1 in-between for reading to thinking.
+- 1 eye layer (open, half, closed) aligned to the idle head, for clean blinks and gaze.
+- 3 head angles (left, front, right), if head turns are wanted. The head is currently part
+  of the body drawing, so turns need separate art.
+
+HOW TO USE THE REFERENCE FRAME
+Two files come with this spec:
+- Oqab-Reference-Frame.png: the body with the marks drawn on it, for reference.
+- Oqab-Reference-Marks.png: the marks alone, transparent, same canvas. Import it as its own
+  layer over your drawing and hide it before export. Nothing else is needed.
+The marks are: feet baseline (y = 1300), centre axis (x = 700), head top (y = 100), beak
+anchor (centre x = 521, y = 337) and the shoulder pivot (x = 860, y = 630).
+
+WHY IT MATTERS
+The current poses were drawn separately and their head size varies by up to 42% relative to
+body height. That is what makes a cross-fade look like the head swelling. Frames drawn on
+one registered body remove that problem completely, and they are the difference between a
+character that dissolves between poses and a character that moves.
