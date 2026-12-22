@@ -44,7 +44,11 @@
     .hero__portrait .mascot-slot{right:calc(-45px + (1200px - 100vw)*0.16)!important}
   }
   @media (max-width:600px){
-    .hero__portrait .mascot-slot{right:auto!important;left:35px!important;bottom:-125px!important}
+    .hero__portrait .mascot-slot{right:auto!important;left:35px!important;bottom:0!important}
+    /* The component docks itself from its own measurement of the slot and does not follow a
+       vertical move of it, so on a phone it lands beside the photo rather than at its foot.
+       This drops it onto the bottom-left corner without touching the component's motion. */
+    .hero__portrait .mascot-slot .oqm{margin-top:120px!important}
   }
 </style>
 </head>
