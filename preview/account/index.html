@@ -106,6 +106,9 @@ header.site-header .textsize button{padding:0}
 header.site-header .icon-btn{padding:0}
 header.site-header .icon-btn:hover{background:var(--paper-2);border-color:var(--line);color:var(--ink-soft)}
 header.site-header a{text-decoration:none}
+/* this page's own navy strip carries its title in a .brand div; the design
+   system's .brand (the header's lockup) must not repaint it */
+header.top .brand{display:block;color:inherit;font-family:inherit;font-size:1.12rem}
 </style>
 <header class="site-header">
   <div class="wrap hdr">
