@@ -3,63 +3,177 @@
 <head><script src="/preview/shared/env-scope.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Join a live quiz - Oqab English</title>
+<title>Join a Live Quiz - Oqab English</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.33">
-<link rel="icon" href="/preview/assets/logo/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.34">
+<link rel="icon" href="../assets/logo/favicon.ico" sizes="any">
 <style>
-  body{margin:0;background:var(--oq-cream);color:var(--oq-ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  main{max-width:460px;margin:0 auto;padding:1.2rem 1rem 3rem}
-  h1{font-size:1.6rem;margin:.4rem 0 .2rem}
-  p.lead{margin:.2rem 0 1.2rem;color:var(--oq-muted)}
-  label{display:block;font-weight:700;margin:.9rem 0 .3rem}
-  input{width:100%;box-sizing:border-box;padding:.9rem 1rem;font-size:1.4rem;letter-spacing:.28em;
-    border:2px solid var(--oq-line);border-radius:12px;background:var(--oq-paper);text-align:center}
-  input.name{font-size:1.1rem;letter-spacing:0;text-align:left}
-  button{width:100%;margin-top:1.1rem;padding:1rem;font-size:1.1rem;font-weight:800;border:0;border-radius:12px;
-    background:var(--oq-green);color:var(--oq-paper);cursor:pointer}
+  :root{
+    --j-hdr:56px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--oq-cream,#F8F5EC);
+    color:var(--oq-ink,#1B2A34);
+    font-family:var(--oq-font-ui,'Source Sans 3','Segoe UI',system-ui,-apple-system,sans-serif);
+    font-size:16px;line-height:1.5;
+    -webkit-text-size-adjust:100%;
+  }
+  /* ---- small header: logo and name only, plus a way back ---- */
+  .jhdr{
+    display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+    min-height:var(--j-hdr);padding:.35rem clamp(.7rem,3vw,1.2rem);
+    background:var(--oq-paper,#FFFDF8);
+    border-bottom:1px solid var(--oq-line,#E1DAC7);
+  }
+  .jbrand{display:inline-flex;align-items:center;gap:.55rem;text-decoration:none;color:var(--oq-ink,#1B2A34)}
+  .jbrand img{width:34px;height:34px;display:block;border-radius:50%}
+  .jbrand span{font-weight:600;font-size:1.02rem;letter-spacing:.1px}
+  .jback{
+    display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:0 .85rem;
+    border:1px solid var(--oq-line,#E1DAC7);border-radius:999px;background:var(--oq-paper,#FFFDF8);
+    color:var(--oq-ink,#1B2A34);font:inherit;font-weight:600;font-size:.95rem;text-decoration:none;
+  }
+  .jback:hover,.jback:focus-visible{background:var(--oq-cream,#F8F5EC);text-decoration:none}
+  /* ---- card ---- */
+  main{max-width:460px;margin:0 auto;padding:clamp(.7rem,3vw,1.4rem) 1rem 2rem}
+  .jcard{
+    background:var(--oq-paper,#FFFDF8);
+    border:1px solid var(--oq-line,#E1DAC7);
+    border-radius:16px;
+    padding:clamp(.9rem,3.5vw,1.35rem);
+  }
+  .jtitle{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.2rem}
+  h1{
+    font-family:var(--oq-font-ui,'Source Sans 3','Segoe UI',system-ui,sans-serif);
+    font-weight:700;font-size:clamp(1.45rem,1.1rem + 1.6vw,1.85rem);
+    line-height:1.2;margin:0;letter-spacing:-.1px;
+  }
+  .mascot-slot{flex:0 0 auto;height:64px;width:64px;display:flex;align-items:center;justify-content:center}
+  p.lead{margin:.35rem 0 .9rem;color:var(--oq-muted,#5C6B76);font-size:.97rem}
+  label{display:block;font-weight:600;margin:.75rem 0 .3rem;font-size:.97rem}
+  input{
+    width:100%;padding:.85rem 1rem;font-family:inherit;color:var(--oq-ink,#1B2A34);
+    border:2px solid var(--oq-line,#E1DAC7);border-radius:12px;background:#fff;
+  }
+  input:focus-visible{outline:3px solid var(--oq-green,#2F6B54);outline-offset:2px;border-color:var(--oq-green,#2F6B54)}
+  #c{
+    font-size:1.75rem;line-height:1.2;letter-spacing:.34em;text-align:center;
+    font-variant-numeric:tabular-nums;min-height:64px;padding-block:.7rem;
+  }
+  #c::placeholder{letter-spacing:.34em;color:#A8AFB6}
+  #n{font-size:1.05rem;min-height:52px}
+  button{
+    width:100%;margin-top:1.1rem;min-height:58px;padding:.9rem 1rem;
+    font-family:inherit;font-weight:700;font-size:1.12rem;letter-spacing:.2px;
+    border:0;border-radius:12px;background:var(--oq-green,#2F6B54);color:var(--oq-paper,#FFFDF8);
+    cursor:pointer;
+  }
+  button:hover{background:var(--oq-green-deep,#1F4B3C)}
   button:disabled{opacity:.6;cursor:default}
-  .err{color:var(--oq-danger);font-weight:700;margin-top:.8rem;min-height:1.2em}
-  .small{color:var(--oq-muted);font-size:.9rem}
+  .err{color:var(--oq-danger,#9C3B2E);font-weight:600;margin:.7rem 0 0;min-height:1.2em;font-size:.95rem}
+  .small{color:var(--oq-muted,#5C6B76);font-size:.88rem;margin:.9rem 0 0}
+  @media (max-width:420px){
+    .jbrand span{font-size:.98rem}
+    .jcard{padding:.85rem .85rem 1rem}
+    .mascot-slot{height:56px;width:56px}
+    main{padding-top:.6rem}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<header class="jhdr">
+  <a class="jbrand" href="../">
+    <img src="../assets/logo/header-56-3x.png" alt="" width="34" height="34">
+    <span>Oqab English</span>
+  </a>
+  <a class="jback" href="../"><span aria-hidden="true">&larr;</span> Back to home</a>
+</header>
+
 <main>
-  <h1>Join a live quiz</h1>
-  <p class="lead">Type the six-digit code from the board, then your name. No account needed.</p>
-  <form id="f" novalidate>
-    <label for="c">Room code</label>
-    <input id="c" name="c" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="000000" aria-describedby="ce">
-    <label for="n">Your name</label>
-    <input id="n" class="name" name="n" maxlength="20" autocomplete="nickname" placeholder="Your name">
-    <button id="go" type="submit">Join</button>
-    <p class="err" id="ce" role="status" aria-live="polite"></p>
-  </form>
-  <p class="small">A guest can join and play. Nothing is saved to an account.</p>
+  <div class="jcard">
+    <div class="jtitle">
+      <h1>Join a Live Quiz</h1>
+      <div class="mascot-slot" data-oqab-mascot-slot="join" data-mascot-height="64" data-mascot-greet="1" data-mascot-menu="0"></div>
+    </div>
+    <p class="lead">Type the six-digit code from the board, then your name. No account needed.</p>
+    <form id="f" novalidate>
+      <label for="c">Room code</label>
+      <input id="c" name="c" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" placeholder="000000" aria-describedby="ce">
+      <label for="n">Your name</label>
+      <input id="n" class="name" name="n" maxlength="20" autocomplete="nickname" placeholder="Your name" aria-describedby="ce">
+      <button id="go" type="submit">Join Game</button>
+      <p class="err" id="ce" role="status" aria-live="polite"></p>
+    </form>
+    <p class="small">A guest can join and play. Nothing is saved to an account.</p>
+  </div>
 </main>
+
 <script>
 (function () {
   'use strict';
   var LS_CODE = 'oqlive.code', LS_NAME = 'oqlive.name';
   var c = document.getElementById('c'), n = document.getElementById('n');
   var go = document.getElementById('go'), err = document.getElementById('ce');
+
+  function digits(v) { return String(v || '').replace(/[^0-9]/g, '').slice(0, 6); }
+
+  /* code from a QR link or a direct link */
   try {
-    var q = (location.search.match(/[?&]code=(\d{0,6})/) || [])[1] || '';
-    c.value = (q || localStorage.getItem(LS_CODE) || '').replace(/[^0-9]/g, '').slice(0, 6);
+    var q = (location.search.match(/[?&]code=([^&]*)/) || [])[1] || '';
+    q = digits(decodeURIComponent(q));
+    c.value = q || digits(localStorage.getItem(LS_CODE) || '');
   } catch (e) {}
-  try { n.value = localStorage.getItem(LS_NAME) || ''; } catch (e) {}
-  c.addEventListener('input', function () { c.value = c.value.replace(/[^0-9]/g, '').slice(0, 6); err.textContent = ''; });
+
+  /* name: a signed-in student first, then the name this device used last time */
+  try {
+    var signed = null;
+    try { signed = JSON.parse(localStorage.getItem('oqm-session') || 'null'); } catch (e2) {}
+    var signedName = signed && (signed.name || signed.displayName || signed.username) || '';
+    n.value = String(signedName || localStorage.getItem(LS_NAME) || '').slice(0, 20);
+  } catch (e) {}
+
+  c.addEventListener('input', function () {
+    var d = digits(c.value);
+    if (c.value !== d) c.value = d;
+    err.textContent = '';
+  });
+  c.addEventListener('paste', function (ev) {
+    var t = ev.clipboardData || window.clipboardData;
+    if (!t) return;
+    var d = digits(t.getData('text'));
+    if (!d) return;
+    ev.preventDefault();
+    c.value = d;
+    err.textContent = '';
+    if (d.length === 6) n.focus();
+  });
+  n.addEventListener('input', function () { err.textContent = ''; });
+
   document.getElementById('f').addEventListener('submit', function (ev) {
     ev.preventDefault();
-    var code = c.value.replace(/[^0-9]/g, '');
+    var code = digits(c.value);
     var name = String(n.value || '').trim().slice(0, 20);
     if (code.length !== 6) { err.textContent = 'The code is six digits.'; c.focus(); return; }
     if (!name) { err.textContent = 'Type your name so your teacher can see you.'; n.focus(); return; }
     try { localStorage.setItem(LS_CODE, code); localStorage.setItem(LS_NAME, name); } catch (e) {}
-    go.disabled = true; go.textContent = 'Joining…';
-    location.href = '/preview/oqab-games/live-play.html?code=' + encodeURIComponent(code);
+    go.disabled = true;
+    go.textContent = 'Joining…';
+    location.href = '../oqab-games/live-play.html?code=' + encodeURIComponent(code);
   });
 })();
+</script>
+<script src="https://oqab1.github.io/preview/mascot/oqab-mascot.js?v=v1.34" defer></script>
+<script>
+/* The mascot is mounted here with the join page's own settings: 64 px tall,
+   one welcome motion, no menu. Guarded so a self-mount cannot double up. */
+document.addEventListener('DOMContentLoaded', function () {
+  var slot = document.querySelector('[data-oqab-mascot-slot]');
+  if (!slot || !window.OqabMascot || !OqabMascot.mount) return;
+  try { window.oqabMascot = OqabMascot.mount(slot, { height: 64, greet: true, menu: false }); } catch (e) {}
+});
 </script>
 </body>
 </html>
