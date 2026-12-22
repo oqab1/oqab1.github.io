@@ -357,11 +357,13 @@
     function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
     function clearTimers() { timers.forEach(clearTimeout); timers = []; }
 
-    var INK = {idle:[-261,-1654,1070,2229],open:[-931,-1182,2468,1744],t01:[-640,-1542,1920,2119],t02:[-766,-1147,2130,1469],f01:[-669,-1737,1874,1391],f02:[-599,-1459,1839,1112],f03:[-762,-1057,1785,680],f04:[-699,-1057,1736,752],f05:[-601,-1057,1642,1300],f06:[-606,-1057,1651,1712],l01:[-714,-1655,1976,2084],l02:[-794,-1186,2253,1766]};
+    var INK = {idle:[-261,-1654,1070,2229],open:[-931,-1182,2468,1744],t01:[-640,-1542,1920,2119],t02:[-766,-1147,2130,1469],f01:[-669,-1737,1874,1391],f02:[-599,-1459,1839,1112],f03:[-762,-1057,1785,680],f04:[-699,-1057,1736,752],f05:[-601,-1057,1642,1300],f06:[-606,-1057,1651,1712],l01:[-714,-1655,1976,2084],l02:[-794,-1186,2253,1766],blink:[-331,-1152,669,1300],celebrate:[-591,-1145,1181,1300],encourage:[-369,-1145,735,1293],look:[-339,-1152,676,1300],point:[-591,-1152,1189,1300],reading:[-450,-1152,899,1300],sleep:[-354,-1145,698,1300],thinking:[-398,-1145,787,1300],wave:[-487,-1152,966,1300]};
     /* the drawing's real footprint, in the same units as the anchor: the canvas
        is 2600 wide but the character inside it is not, and sizing the box to the
        canvas is what hung the bird out of a narrow slot and widened the page */
-    var INK_DEFAULT = INK.open;
+    /* anything without a measured footprint falls back to the whole canvas:
+       a wide box is a blemish, an empty page is a bug */
+    var INK_DEFAULT = [-1000, -1843, 2600, 2400];
     function fitLayer(im, name) {
       var k = INK[name] || INK_DEFAULT;
       var u = charH() / 1000;
