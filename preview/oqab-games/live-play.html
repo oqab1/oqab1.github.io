@@ -157,7 +157,7 @@ button:disabled{opacity:.5}
   var code=(params.get('code')||localStorage.getItem(LS_CODE)||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
   var name=localStorage.getItem(LS_NAME)||'';
   var pid=null;   /* set from the silent sign-in: a student owns the entry carrying their id */
-  var room=null, relay=null, joined=false, tick=null, sentQ=-1, shownQid=null, repaired=0;
+  var room=null, relay=null, joined=false, tick=null, sentQ=-1, shownQid=null, repaired=0, answeredN=0;
   var DEBUG=/[?&]debug=1/.test(location.search);
   function noteRepair(){
     if(!DEBUG)return;
@@ -449,7 +449,8 @@ button:disabled{opacity:.5}
       /* several paths in one request, so a rule that depends on one of them
          being there sees them land together */
       multi:function(pairs){return fetch(base+'.json'+auth(),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(pairs)})},
-      remove:function(){return fetch(base+'.json'+auth(),{method:'DELETE'})}};
+      remove:function(){return fetch(base+'.json'+auth(),{method:'DELETE'})},
+      del:function(path){return fetch(base+'/'+path+'.json'+auth(),{method:'DELETE'})}};
   }
   function makeRelay(c,onRoom){ return liveDb() ? rtdbRelay(c,onRoom) : localRelay(c,onRoom); }
 
@@ -566,6 +567,15 @@ button:disabled{opacity:.5}
     connLost=false;
     var el=document.getElementById('connlost');
     if(el&&el.parentNode)el.parentNode.removeChild(el);
+  }
+  function screenOffline(m){
+    /* No timer on this screen, so the counter's timer slot is dropped with its
+       separator: a trailing "·" reads as a broken page to a child. */
+    var line=counter(m).replace(' · <span id="qsec"></span>','');
+    app.innerHTML='<div class="panel wait">'+bar(line)+
+      '<div class="big">The connection dropped</div>'+
+      '<p class="small">Getting you back into the room. What you answered is safe, and your score is kept.</p>'+
+      '<p class="small" style="margin-top:1rem">Room <b>'+esc(code)+'</b></p></div>';
   }
   function screenClosed(m){
     app.innerHTML='<div class="panel wait">'+bar(counter(m))+'<div class="big">Time is up</div>'+
@@ -1030,6 +1040,7 @@ button:disabled{opacity:.5}
     /* The rules want a plain number here, not a server timestamp, and the
        option id is capped at 8 characters: a longer id is written as its letter
        so the answer is never refused for its shape. */
+    answeredN++;
     var pr=relay.put(LR.path.answer(m.questionId,pid),LR.answer(oid,ms));
     if(pr&&pr.then){
       pr.then(function(res){
@@ -1194,7 +1205,13 @@ button:disabled{opacity:.5}
       var mine=getPath(room,'answers/'+m.questionId+'/'+pid);
       if(mine){screenAnswered(q,answerIndex(m,mine));return}
       var left=(m.limit||20)*1000-(Date.now()-m.qStart);
-      if(left<=0&&!(typeof m.pausedAt==='number'&&m.pausedAt>0)){screenClosed(m);return}
+      if(left<=0&&!(typeof m.pausedAt==='number'&&m.pausedAt>0)){
+        /* The page's own clock ran out. While the connection is down that clock
+           is the only thing talking, and it cannot know whether the room closed
+           the question - so it must not say so. Say what is true: the connection
+           dropped, it is being restored, and their answers are safe. */
+        if(connLost){screenOffline(m);return}
+        screenClosed(m);return}
       screenQuestion(m,q);return;
     }
     if(m.phase==='reveal'&&q){
@@ -1246,6 +1263,24 @@ button:disabled{opacity:.5}
       '<button class="go" id="again">Join another quiz</button></div>';
     var b=document.getElementById('again');if(b)b.onclick=function(){try{localStorage.removeItem(LS_CODE)}catch(e){}code='';dead=false;screenCode();};
   }
+  /* A player who leaves before the first question is a ghost: their record would
+     sit in the roster and could push the room to its start count with nobody
+     behind it. Removing it loses nothing, because they have answered nothing and
+     the room has not started. After the first question opens this never runs -
+     the record is their seat and their score, and a student who loses connection
+     must come back to both. There is no onDisconnect in this relay (it speaks
+     REST), so a closed page is the one disconnect we can see. */
+  function dropGhost(){
+    try{
+      if(!joined||!relay||!pid||!relay.del)return;
+      var m=getPath(room,'public/meta')||{};
+      if(m.phase&&m.phase!=='lobby')return;
+      if(answeredN>0)return;
+      var t=relay.del(LR.path.player(pid));
+      if(t&&t.catch)t.catch(function(){});
+    }catch(e){}
+  }
+  window.addEventListener('pagehide',dropGhost);
   function boot(){
     pid=oqAuth.uid();
     if(code&&name){relay=makeRelay(code,onRoom);join();}
