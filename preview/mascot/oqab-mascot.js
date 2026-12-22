@@ -284,13 +284,9 @@
       var hw = (hr && hr.width) || host.clientWidth || 0;
       var hh = (hr && hr.height) || host.clientHeight || 0;
       var left = hw / 2, top = hh;
-      var hostTop = 0;
-      try { hostTop = host.getBoundingClientRect().top - (host.clientTop || 0); } catch (e) {}
-      var vh = w.innerHeight || 0, hpx = charH();
-      if (vh) {
-        if (hostTop + top > vh - 8) top = (vh - 8) - hostTop;
-        if (hostTop + top - hpx < 8) top = hpx + 8 - hostTop;
-      }
+      /* no viewport clamp: the slot is a place in the page, not a corner. The
+         character goes where the slot is, every time, so moving the slot moves
+         the character by the same amount. */
       /* the anchor is the component's to own: a page rule that pins left,
          right, top or bottom would otherwise place the character against the
          wrong box, which is how it ends up over a photo instead of beside it */
