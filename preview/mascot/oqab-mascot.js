@@ -321,10 +321,12 @@
       try {
         /* a slot can carry a width, a height, or both; fit to whichever it
            actually has, so a 66x1 strip still constrains the drawing */
-        /* only a real box (both sides over 2px) constrains the drawing: a 1px
-           tall anchor point still carries the page's own width, and treating
-           that width as a box shrank the home page's bird to a stamp */
-        var fitH = (hw > 2 && hh > 2) ? Math.min(hw / 2.468, hh / 2.229) : Infinity;
+        /* fitting is opt-in: a page that wants the drawing scaled to its slot
+           marks the slot data-oqab-fit. Every other slot keeps the page's own
+           --oqm-h, which is what every page had before and what they expect.
+           Without this, any slot with a real box silently shrank the bird. */
+        var fitH = (host.hasAttribute && host.hasAttribute('data-oqab-fit') && hw > 2 && hh > 2)
+          ? Math.min(hw / 2.468, hh / 2.229) : Infinity;
         if (fitH !== Infinity && fitH > 8) root.style.setProperty('--oqm-h', Math.round(fitH) + 'px');
         else root.style.removeProperty('--oqm-h');
         [layerA, layerB].forEach(function (im) { if (im.getAttribute('src')) fitLayer(im, current || 'idle'); });
