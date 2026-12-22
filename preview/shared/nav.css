@@ -1,4 +1,14 @@
 @import url("https://fonts.googleapis.com/css2?family=Bree+Serif&display=swap");
+/* ---- Approved type: Source Sans 3 for interface, Atkinson Hyperlegible for teaching text.
+   Files are served from the redesign tree; declared here once so every page that loads
+   this stylesheet can use the two families through --oq-font-ui and --oq-font-teach. */
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:400;font-display:swap;src:url('/preview/redesign-v3/SourceSans3-400-normal-latin.woff2') format('woff2');}
+@font-face{font-family:'Source Sans 3';font-style:italic;font-weight:400;font-display:swap;src:url('/preview/redesign-v3/SourceSans3-400-italic-latin.woff2') format('woff2');}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:600;font-display:swap;src:url('/preview/redesign-v3/SourceSans3-600-normal-latin.woff2') format('woff2');}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:700;font-display:swap;src:url('/preview/redesign-v3/SourceSans3-700-normal-latin.woff2') format('woff2');}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url('/preview/redesign-v3/AtkinsonHyperlegible-400-normal-latin.woff2') format('woff2');}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:italic;font-weight:400;font-display:swap;src:url('/preview/redesign-v3/AtkinsonHyperlegible-400-italic-latin.woff2') format('woff2');}
+@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url('/preview/redesign-v3/AtkinsonHyperlegible-700-normal-latin.woff2') format('woff2');}
 /* Site navigation drawer: one component, every page. Green #1f6b4f identity. */
 .oqnav-btn{position:fixed;top:.55rem;inset-inline-start:.55rem;z-index:70;width:2.9rem;height:2.9rem;min-width:44px;min-height:44px;border-radius:.7rem;
   border:1px solid rgba(255,255,255,.45);background:var(--green,#1f6b4f);color:#fff;display:inline-flex;align-items:center;
