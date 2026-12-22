@@ -1460,3 +1460,7 @@ body.is-projector .game-bar__title small{color:var(--ink-soft)!important}
 .pop__row{flex-wrap:wrap}
 .pop__label{flex:1 1 132px;min-width:0}
 .pop__row .seg{flex:0 1 auto;max-width:100%;flex-wrap:wrap;justify-content:flex-start}
+
+/* The old character (Saqr the falcon) is retired. Nothing of it may render,
+   including a placeholder or a fallback that shows while a script loads. */
+.falcon,.hero__falcon,.saqr,.saqr__sparks,[data-falcon]{display:none!important}
