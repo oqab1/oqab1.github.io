@@ -22,7 +22,7 @@
   'use strict';
   if (w.OqabMascot) return;
 
-  var VERSION = '1.5.2';
+  var VERSION = '1.5.3';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -382,8 +382,13 @@
         var bx = cr.left - rr.left, by = cr.top - rr.top, bw = cr.width, bh = cr.height;
         var vw = w.innerWidth || d.documentElement.clientWidth;
         if (vw <= 480) {
-          if (bw < 44) { bx -= (44 - bw) / 2; bw = 44; }
-          if (bh < 44) { by -= (44 - bh) / 2; bh = 44; }
+          /* on a phone the drawing covers most of the width: a hit box that
+             big swallows the taps meant for whatever sits beside the bird, so
+             the target is a 44x44 square over the body instead - the floor the
+             guidelines ask for, not the whole drawing */
+          var cx2 = bx + bw / 2, cy2 = by + bh / 2;
+          bw = 44; bh = 44;
+          bx = cx2 - 22; by = cy2 - 22;
         }
         btn.style.left = bx + 'px'; btn.style.top = by + 'px';
         btn.style.width = bw + 'px'; btn.style.height = bh + 'px';
