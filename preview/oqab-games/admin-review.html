@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head><script src="/preview/shared/env-scope.js"></script><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<link rel="icon" href="../assets/logo/1-icon-512.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review public quizzes | Oqab English</title>
+<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.39">
+<style>
+  :root{--ink:#0a1725;--mut:#5b6b7c;--line:#dfe5ec;--green:#2fb36a;--red:#f5513e;--cream:#fbf7ef}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif}
+  .wrap{max-width:56rem;margin:0 auto;padding:1.2rem}
+  h1{font-size:1.35rem;margin:.2rem 0 1rem}
+  .card{background:#fff;border:1px solid var(--line);border-radius:.8rem;padding:1rem;margin:0 0 1rem}
+  .row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+  .btn{border:0;border-radius:.55rem;padding:.55rem .9rem;font-weight:700;cursor:pointer}
+  .go{background:var(--ink);color:#fff}.ok{background:var(--green);color:#fff}.no{background:var(--red);color:#fff}
+  .ghost{background:#fff;border:1px solid var(--line)}
+  .q{border-top:1px solid var(--line);padding:.5rem 0}
+  .small{font-size:.85rem;color:var(--mut)}
+  textarea{width:100%;min-height:4.2rem;border:1px solid var(--line);border-radius:.5rem;padding:.5rem;font:inherit}
+  .pill{display:inline-block;font-size:.75rem;font-weight:700;padding:.15rem .5rem;border-radius:999px;background:#eef3f8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Review public quizzes</h1>
+  <p class="small" id="state">Checking who you are...</p>
+  <div id="queue"></div>
+</div>
+<script src="/preview/shared/firebase-config.js?v=v1.39"></script>
+<script src="/preview/shared/account.js?v=v1.39"></script>
+<script src="/preview/shared/quizzes.js?v=v1.39"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); };
+  var queue = $('queue'), stateEl = $('state');
+
+  function say(t) { stateEl.textContent = t || ''; }
+
+  /* Only a teacher account may review. The rules enforce the same thing on the
+     database, so this is the courtesy screen, not the lock. */
+  function gate() {
+    return (window.OQZ && OQZ.ready) ? Promise.resolve(OQZ.ready).then(function () {
+      return (window.OQZ && OQZ.isTeacher && OQZ.isTeacher()) ? true : false;
+    }).catch(function () { return false; }) : Promise.resolve(false);
+  }
+
+  function pending() {
+    return OQZ.pendingReview ? OQZ.pendingReview() : Promise.resolve([]);
+  }
+
+  function questionsHtml(qs) {
+    return (qs || []).map(function (q, i) {
+      var opts = (q.opts || q.options || []).map(function (o, j) {
+        var right = (typeof q.ans === 'number' ? q.ans : (q.answer || 0)) === j;
+        return '<div class="small">' + 'ABCD'[j] + '. ' + esc(o) + (right ? ' <b>(correct)</b>' : '') + '</div>';
+      }).join('');
+      return '<div class="q"><b>' + (i + 1) + '. ' + esc(q.q || q.text || '') + '</b>' + opts +
+        (q.why ? '<div class="small">Why: ' + esc(q.why) + '</div>' : '') + '</div>';
+    }).join('');
+  }
+
+  function card(item) {
+    var box = document.createElement('div');
+    box.className = 'card';
+    box.setAttribute('data-testid', 'review-card');
+    box.innerHTML =
+      '<div class="row" style="justify-content:space-between">' +
+        '<div><b>' + esc(item.title || 'Untitled quiz') + '</b> <span class="pill">waiting for review</span>' +
+        '<div class="small">' + esc(item.subject || 'No subject') + ' · Grade ' + esc(item.grade || '-') +
+        ' · ' + (item.questions ? item.questions.length : 0) + ' questions</div></div>' +
+      '</div>' +
+      '<div class="row" style="margin:.6rem 0">' +
+        '<button class="btn ghost" data-act="preview">Preview</button>' +
+        '<button class="btn ok" data-act="approve">Approve</button>' +
+        '<button class="btn no" data-act="reject">Reject</button>' +
+      '</div>' +
+      '<div data-role="preview" hidden></div>' +
+      '<div data-role="reason" hidden><textarea placeholder="Why is this quiz being rejected? The author will read this." data-testid="reject-reason"></textarea>' +
+        '<div class="row" style="margin-top:.4rem"><button class="btn no" data-act="reject-send">Send the rejection</button>' +
+        '<button class="btn ghost" data-act="reject-cancel">Cancel</button></div></div>' +
+      '<p class="small" data-role="result"></p>';
+
+    var prev = box.querySelector('[data-role="preview"]');
+    var reason = box.querySelector('[data-role="reason"]');
+    var result = box.querySelector('[data-role="result"]');
+
+    box.addEventListener('click', function (e) {
+      var act = e.target && e.target.getAttribute && e.target.getAttribute('data-act');
+      if (!act) return;
+      if (act === 'preview') {
+        prev.hidden = !prev.hidden;
+        if (!prev.hidden && !prev.innerHTML) prev.innerHTML = questionsHtml(item.questions);
+        return;
+      }
+      if (act === 'approve') {
+        result.textContent = 'Approving...';
+        OQZ.review(item.id, 'approve').then(function () {
+          result.textContent = 'Approved. It is in the public library now.';
+          box.setAttribute('data-done', 'approved');
+          setTimeout(function () { box.remove(); }, 1200);
+        }, function (err) {
+          result.textContent = 'That did not go through: ' + ((err && (err.message || err.code)) || 'the account refused it') + '.';
+        });
+        return;
+      }
+      if (act === 'reject') { reason.hidden = false; return; }
+      if (act === 'reject-cancel') { reason.hidden = true; return; }
+      if (act === 'reject-send') {
+        var box2 = box.querySelector('[data-testid="reject-reason"]');
+        var why = box2 ? box2.value.trim() : '';
+        if (!why) { result.textContent = 'Write the reason first: the author will read it.'; return; }
+        result.textContent = 'Sending...';
+        OQZ.review(item.id, 'reject', why).then(function () {
+          result.textContent = 'Rejected, with the reason.';
+          box.setAttribute('data-done', 'rejected');
+          setTimeout(function () { box.remove(); }, 1200);
+        }, function (err) {
+          result.textContent = 'That did not go through: ' + ((err && (err.message || err.code)) || 'the account refused it') + '.';
+        });
+      }
+    });
+    return box;
+  }
+
+  function paint(list) {
+    queue.innerHTML = '';
+    if (!list.length) { say('Nothing is waiting for review.'); return; }
+    say(list.length + (list.length === 1 ? ' quiz is' : ' quizzes are') + ' waiting for review.');
+    list.forEach(function (item) { queue.appendChild(card(item)); });
+  }
+
+  gate().then(function (ok) {
+    if (!ok) { say('This page is for the teacher account. Sign in as the teacher to review quizzes.'); return; }
+    return pending().then(paint, function () { say('The review queue could not be read just now.'); });
+  });
+})();
+</script>
+</body>
+</html>
