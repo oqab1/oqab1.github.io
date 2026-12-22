@@ -459,6 +459,231 @@ html[data-theme=dark] #view-story,html[data-theme=dark] #view-story-results{
 }
 html[data-theme=dark] #view-story .sr-primary,html[data-theme=dark] #view-story-results .sr-primary{background:var(--sr-green);border-color:var(--sr-green);color:#0b1712}
 </style>
+<style id="study-design-css">
+/* Study: the design layer of the Vocabulary in Context round, carried across.
+   Palette, type, card and spacing come from the approved design tokens.
+   No teaching content is added here: no story, no inference step, no clue marking. */
+
+/* 1. the page's local color aliases resolve to the shared tokens */
+#view-study-deeply{
+  --oq-card:var(--surface,#FFFDF8);
+  --oq-line:var(--line,#E1DAC7);
+  --oq-ink:var(--ink,#1B2A34);
+  --oq-muted:var(--muted,#55636B);
+  --oq-navy:var(--navy,#17324B);
+  --oq-teal-band:var(--green,#2F6B54);
+  --oq-tint:var(--ok-tint,#E7EFE8);
+  --oq-note:var(--gold-tint,#FBF1DA);
+  --oq-note-ink:#4A3A00;
+  --oq-radius:var(--r-md,10px);
+  --oq-shadow:var(--sh-2,0 1px 3px rgba(23,50,75,.06));
+  --st-line-2:var(--line-2,#EDE7D8);
+  --st-green:var(--green,#2F6B54);
+  --st-gold:var(--gold,#BE9A55);
+  /* the filled primary ground the home page uses; the token set has no filled-primary
+     ground yet, so this is the one value here that is not from the tokens */
+  --st-primary:#195840;
+  font-family:var(--font-ui,'Source Sans 3',system-ui,sans-serif);
+  color:var(--oq-ink);
+}
+
+/* 2. type: interface face for the page and its controls, teaching face for what a student reads closely */
+#view-study-deeply button,
+#view-study-deeply input,
+#view-study-deeply select,
+#view-study-deeply textarea{font-family:var(--font-ui,'Source Sans 3',system-ui,sans-serif);font-size:1rem}
+#view-study-deeply .word-card .definition,
+#view-study-deeply .word-card .example,
+#view-study-deeply .word-card .phrase,
+#view-study-deeply .word-card .note,
+#view-study-deeply .word-card details p,
+#view-study-deeply .word-card details li{font-family:var(--font-teach,'Atkinson Hyperlegible',system-ui,sans-serif)}
+#view-study-deeply .word-card .definition{font-size:1.06rem;line-height:1.55;margin-top:var(--sp-3,.75rem)}
+#view-study-deeply .word-card .example{font-size:1rem;line-height:1.6}
+#view-study-deeply .word-card .phrase{font-size:.95rem;font-weight:600;color:var(--st-green)}
+#view-study-deeply .word-card .note{font-size:.92rem;line-height:1.5;border-radius:var(--r-sm,8px)}
+
+/* 3. the card and spacing system of the round: same surface, line, radius, shadow and header */
+#view-study-deeply .word-card{
+  background:var(--oq-card);
+  border:1px solid var(--st-line-2);
+  border-radius:var(--oq-radius);
+  box-shadow:var(--oq-shadow);
+  padding:var(--sp-4,1rem);
+  margin-bottom:var(--sp-4,1rem);
+  gap:var(--sp-4,1rem);
+}
+#view-study-deeply .word-card .word-number{
+  display:block;
+  font-family:var(--font-ui,'Source Sans 3',system-ui,sans-serif);
+  font-size:.76rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--oq-muted);
+}
+#view-study-deeply .word-card h2{line-height:1.08}
+
+/* 4. one primary action per card: the listen control is the quiet pill the round uses */
+#view-study-deeply .word-card button[data-action=audio]{
+  background:transparent!important;color:var(--oq-ink)!important;border:1px solid var(--oq-line)!important;
+  border-radius:999px;padding:.35rem .8rem!important;font-size:.85rem!important;font-weight:400;
+  min-height:34px;box-shadow:none!important;
+}
+#view-study-deeply .word-card button[data-action=audio]:hover{border-color:var(--oq-muted)!important}
+#view-study-deeply .word-card button[data-action=study-reviewed],
+#view-study-deeply #study-finish{
+  background:var(--st-primary,#195840)!important;border:1px solid var(--st-primary,#195840)!important;color:#fff!important;
+  border-radius:var(--r-sm,8px)!important;font-weight:600!important;
+  padding:.6rem 1rem!important;min-height:44px;box-shadow:none!important;
+}
+
+/* 5. the example panel takes the token tint and the round's edge */
+#view-study-deeply .word-card .example{
+  background:var(--oq-tint)!important;
+  border-left:3px solid var(--st-green);
+  border-radius:0 var(--r-sm,8px) var(--r-sm,8px) 0;
+  padding:var(--sp-3,.75rem) var(--sp-4,1rem);
+  margin:var(--sp-3,.75rem) 0;
+  color:var(--oq-ink);
+}
+
+/* 6. focus ring and the details control come from the palette, not the page's old accents */
+#view-study-deeply :focus-visible{outline:2px solid var(--st-green)!important;outline-offset:2px}
+#view-study-deeply .word-card summary{color:var(--st-green);font-weight:600;font-size:.9rem}
+
+/* 7. dark mode parity: the round's dark set, so the two activities read as one activity */
+html[data-theme=dark] #view-study-deeply{
+  --oq-card:#172736;--oq-line:#33465a;--oq-ink:#e6edf3;--oq-muted:#a9b8c6;
+  --oq-navy:#12233a;--oq-teal-band:#5fbf9a;--oq-tint:#1b3a30;
+  --oq-note:#3a3524;--oq-note-ink:#f3dc9a;
+  --st-line-2:#2c4256;--st-green:#5fbf9a;--st-gold:#d9b26a;
+}
+html[data-theme=dark] #view-study-deeply .word-card .phrase,
+html[data-theme=dark] #view-study-deeply .word-card .word-number,
+html[data-theme=dark] #view-study-deeply .word-card summary{color:#5fbf9a}
+html[data-theme=dark] #view-study-deeply .word-card button[data-action=study-reviewed],
+html[data-theme=dark] #view-study-deeply #study-finish{
+  background:var(--st-primary,#195840)!important;border-color:var(--st-primary,#195840)!important;color:#fff!important;
+}
+html[data-theme=dark] #view-study-deeply .word-card .example{
+  background:var(--oq-tint)!important;border-left-color:#5fbf9a;
+}
+</style>
+<style id="quiz-design-css">
+/* Quiz (Homework Quiz A, B, C and the other quiz runs): the design layer of the
+   Vocabulary in Context round, carried across.
+   Design only: no question, option, explanation or hint content is changed here.
+   The app styles bare buttons inside a panel as filled primaries with !important,
+   so the option rules below carry !important to hold their own surface. */
+
+#view-quiz{
+  --oq-card:var(--surface,#FFFDF8);
+  --oq-line:var(--line,#E1DAC7);
+  --oq-ink:var(--ink,#1B2A34);
+  --oq-muted:var(--muted,#55636B);
+  --oq-teal-band:var(--green,#2F6B54);
+  --oq-tint:var(--ok-tint,#E7EFE8);
+  --oq-radius:var(--r-md,10px);
+  --oq-shadow:var(--sh-2,0 1px 3px rgba(23,50,75,.06));
+  --qz-line-2:var(--line-2,#EDE7D8);
+  --qz-green:var(--green,#2F6B54);
+  --qz-ok-soft:var(--ok-tint,#E7EFE8);
+  --qz-bad:var(--danger,#9C3B2E);
+  --qz-bad-soft:var(--danger-soft,#F6E7E2);
+  /* the filled primary ground the home page uses; the token set has no filled-primary
+     ground yet, so this is the one value here that is not from the tokens */
+  --qz-primary:#195840;
+  font-family:var(--font-ui,'Source Sans 3',system-ui,sans-serif);
+  color:var(--oq-ink);
+}
+
+/* type: interface face for chrome, teaching face for the sentence, the options and the feedback */
+#view-quiz .eyebrow{color:var(--oq-muted);letter-spacing:.08em;font-size:.78rem;font-weight:600}
+#view-quiz #quiz-counter{font-family:var(--font-ui);font-size:.95rem;font-weight:600;color:var(--oq-muted)}
+#view-quiz #quiz-question,
+#view-quiz .options button,
+#view-quiz .feedback,
+#view-quiz .feedback p,
+#view-quiz .feedback strong{font-family:var(--font-teach,'Atkinson Hyperlegible',system-ui,sans-serif)}
+#view-quiz button,#view-quiz input,#view-quiz select{font-family:var(--font-ui,'Source Sans 3',system-ui,sans-serif)}
+
+/* the card and spacing system of the round */
+#view-quiz .panel.question{
+  background:var(--oq-card)!important;
+  border:1px solid var(--qz-line-2)!important;
+  border-radius:var(--oq-radius)!important;
+  box-shadow:var(--oq-shadow)!important;
+  padding:var(--sp-5,1.5rem);
+}
+@media (max-width:560px){#view-quiz .panel.question{padding:var(--sp-4,1rem)}}
+#view-quiz #quiz-question{
+  background:var(--oq-tint)!important;
+  border-left:3px solid var(--qz-green)!important;
+  border-radius:0 var(--r-sm,8px) var(--r-sm,8px) 0;
+  padding:var(--sp-4,1rem);
+  margin:var(--sp-3,.75rem) 0 var(--sp-4,1rem);
+  font-size:1.12rem;line-height:1.55;font-weight:400;color:var(--oq-ink)!important;
+}
+
+/* the options: quiet cards, one per line, each with its letter */
+#view-quiz .options{display:grid;grid-template-columns:1fr;gap:var(--sp-2,.5rem);counter-reset:qzopt}
+#view-quiz .options button{
+  counter-increment:qzopt;
+  display:flex;align-items:flex-start;gap:.6rem;
+  background:var(--oq-card)!important;color:var(--oq-ink)!important;
+  border:1px solid var(--qz-line-2)!important;border-radius:var(--r-sm,8px);
+  padding:.7rem .9rem;min-height:48px;
+  font-size:.98rem;font-weight:400;line-height:1.45;text-align:left;
+  box-shadow:none;
+}
+#view-quiz .options button::before{
+  content:counter(qzopt,upper-alpha);
+  flex:none;width:1.1rem;margin-top:.1rem;
+  font-family:var(--font-ui,'Source Sans 3',system-ui,sans-serif);
+  font-size:.8rem;font-weight:600;color:var(--oq-muted);
+  text-align:left;
+}
+#view-quiz .options button:hover:not(:disabled){border-color:var(--oq-muted)!important;background:var(--surface-2,#FBF7EE)!important}
+#view-quiz :focus-visible{outline:2px solid var(--qz-green)!important;outline-offset:2px}
+#view-quiz .options button.selected{background:var(--oq-tint)!important;border-color:var(--qz-green)!important}
+#view-quiz .options button.selected::before{color:var(--qz-green)}
+#view-quiz .options button.correct{background:var(--qz-ok-soft)!important;border-color:var(--qz-green)!important;color:var(--oq-ink)!important;opacity:1}
+#view-quiz .options button.correct::before{color:var(--qz-green)}
+#view-quiz .options button.incorrect{background:var(--qz-bad-soft)!important;border-color:var(--qz-bad)!important;color:var(--oq-ink)!important;opacity:1}
+#view-quiz .options button.incorrect::before{color:var(--qz-bad)}
+
+/* feedback: token colours, teaching face, and the explanation reads like the round's */
+#view-quiz .feedback{padding:var(--sp-3,.75rem) 0;font-size:.98rem;line-height:1.6}
+#view-quiz .feedback.good{color:var(--qz-green)}
+#view-quiz .feedback.bad{color:var(--qz-bad)}
+#view-quiz .feedback p{margin:.35rem 0 0}
+
+/* actions: one filled primary, deep green with a white label in both themes */
+#view-quiz #quiz-next-btn{
+  background:var(--qz-primary)!important;border:1px solid var(--qz-primary)!important;color:#fff!important;
+  border-radius:var(--r-sm,8px)!important;font-weight:600!important;min-height:44px;
+}
+#view-quiz #quiz-prev-btn{
+  background:transparent!important;color:var(--oq-ink)!important;border:1px solid var(--oq-line)!important;
+  border-radius:var(--r-sm,8px)!important;font-weight:400!important;min-height:44px;
+}
+#view-quiz progress{accent-color:var(--qz-green)}
+
+/* dark mode parity: the round's dark set */
+html[data-theme=dark] #view-quiz{
+  --oq-card:#172736;--oq-line:#33465a;--oq-ink:#e6edf3;--oq-muted:#a9b8c6;
+  --oq-teal-band:#5fbf9a;--oq-tint:#1b3a30;
+  --qz-line-2:#2c4256;--qz-green:#5fbf9a;
+  --qz-ok-soft:#1b3a30;--qz-bad:#e59a86;--qz-bad-soft:#3a2620;
+}
+html[data-theme=dark] #view-quiz .panel.question{background:var(--oq-card)!important;border-color:var(--qz-line-2)!important}
+html[data-theme=dark] #view-quiz #quiz-question{background:var(--oq-tint)!important;border-left-color:var(--qz-green)!important;color:var(--oq-ink)!important}
+html[data-theme=dark] #view-quiz .options button{background:var(--oq-card)!important;color:var(--oq-ink)!important;border-color:var(--qz-line-2)!important}
+html[data-theme=dark] #view-quiz .options button:hover:not(:disabled){background:#1d3042!important;border-color:var(--oq-muted)!important}
+html[data-theme=dark] #view-quiz .options button.selected{background:var(--oq-tint)!important;border-color:var(--qz-green)!important}
+html[data-theme=dark] #view-quiz .options button.correct{background:var(--qz-ok-soft)!important;border-color:var(--qz-green)!important}
+html[data-theme=dark] #view-quiz .options button.incorrect{background:var(--qz-bad-soft)!important;border-color:var(--qz-bad)!important}
+html[data-theme=dark] #view-quiz .feedback.good{color:#5fbf9a}
+html[data-theme=dark] #view-quiz .feedback.bad{color:#e59a86}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main-container">Skip to activity</a>
