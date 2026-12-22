@@ -273,6 +273,9 @@
       }
     }
     if (!host) host = d.body;
+    /* a page that auto-mounts cannot pass options, so the slot can say it
+       itself: data-oqab-dock="slot" keeps the character in its place */
+    if (host && host.getAttribute && host.getAttribute('data-oqab-dock') === 'slot') cfg.dock = false;
     if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
 
     var root = el('div', 'oqm');
