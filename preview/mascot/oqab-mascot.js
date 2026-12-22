@@ -22,27 +22,22 @@
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
      the feet line for a standing pose, the head line for an airborne one. */
-  var POSES = {
-    idle:      { w: 598,  h: 1020, ax: 299, ay: 1010, a: 'ground' },
-    wave:      { w: 843,  h: 1043, ax: 422, ay: 1034, a: 'ground' },
-    point:     { w: 1003, h: 1014, ax: 502, ay: 1003, a: 'ground' },
-    celebrate: { w: 1052, h: 1063, ax: 526, ay: 1053, a: 'ground' },
-    blink:     { w: 594,  h: 1052, ax: 297, ay: 1043, a: 'ground' },
-    look:      { w: 618,  h: 1082, ax: 309, ay: 1072, a: 'ground' },
-    encourage: { w: 688,  h: 1112, ax: 344, ay: 1100, a: 'ground' },
-    sleep:     { w: 624,  h: 1060, ax: 312, ay: 1051, a: 'ground' },
-    reading:   { w: 762,  h: 1018, ax: 382, ay: 1008, a: 'ground' },
-    thinking:  { w: 696,  h: 1054, ax: 348, ay: 1044, a: 'ground' },
-    takeoff:   { w: 1167, h: 1527, ax: 209, ay: 718,  a: 'air' },
-    flyup:     { w: 1350, h: 1131, ax: 350, ay: 727,  a: 'air' },
-    flydown:   { w: 1299, h: 918,  ax: 422, ay: 167,  a: 'air' },
-    landing:   { w: 1227, h: 1141, ax: 574, ay: 490,  a: 'air' }
-  };
-
+  /* V6 art: every frame is one 2600x2400 canvas with the same registration.
+     AX/AY is the character's ground point (under the eye, on the feet line), so
+     a single anchor places every frame, standing or airborne. */
+  var CW = 2600, CH = 2400, AX = 1000, AY = 1843;
+  var POSES = {};
+  function reg(names, file) {
+    names.forEach(function (n) { POSES[n] = { w: CW, h: CH, ax: AX, ay: AY, a: 'ground', file: file ? file(n) : n }; });
+  }
+  reg(['idle', 'open', 't01', 't02', 'f01', 'f02', 'f03', 'f04', 'f05', 'f06', 'l01', 'l02']);
+  reg(['wave', 'point', 'celebrate', 'blink', 'look', 'encourage', 'sleep', 'reading', 'thinking'],
+      function (n) { return 'v4-' + n; });
   /* Poses that are swapped in on top of the idle standing frame. Only these are
      fetched up front; the airborne set loads when the entry run needs it. */
-  var EAGER = ['idle', 'blink', 'look', 'wave'];
-  var LAZY = ['landing', 'flydown', 'celebrate', 'encourage', 'reading', 'thinking'];
+  var EAGER = ['idle', 'open', 'blink', 'look'];
+  var LAZY = ['reading', 'thinking', 'celebrate', 'encourage', 'sleep', 'wave', 'point',
+              't01', 't02', 'f01', 'f02', 'f03', 'f04', 'f05', 'f06', 'l01', 'l02'];
 
   var LINES = {
     correct: ['Nice work.', "That's right.", 'Yes - that is it.'],
@@ -55,17 +50,17 @@
   var ACTIVE = null;
   var STYLE_ID = 'oqm-style';
   var CSS = [
-    '.oqm{--oqm-h:132px;--oqm-u:calc(var(--oqm-h)/1000);position:absolute;left:0;top:0;width:calc(598*var(--oqm-u));height:calc(1020*var(--oqm-u));z-index:60;pointer-events:none;-webkit-tap-highlight-color:transparent}',
+    '.oqm{--oqm-h:132px;--oqm-u:calc(var(--oqm-h)/1200);position:absolute;left:0;top:0;width:0;height:0;z-index:60;pointer-events:none;-webkit-tap-highlight-color:transparent}',
     '.oqm *{box-sizing:border-box}',
-    '.oqm__btn{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;border-radius:14px;transform-origin:50% 92%}',
+    '.oqm__btn{position:absolute;left:calc(-62*var(--oqm-u));top:calc(-106*var(--oqm-u));width:calc(124*var(--oqm-u));height:calc(106*var(--oqm-u));padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;border-radius:14px;transform-origin:50% 92%}',
     '.oqm__btn:focus-visible{outline:3px solid #ba8033;outline-offset:4px}',
     '.oqm__stage{position:absolute;inset:0;transform-origin:50% 92%;will-change:transform}',
-    '.oqm__pose{position:absolute;left:0;top:0;opacity:0;transition:opacity .14s linear;pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 6px 5px rgba(30,48,40,.10))}',
+    '.oqm__pose{position:absolute;left:calc(-1000*var(--oqm-u));top:calc(-1843*var(--oqm-u));width:calc(2600*var(--oqm-u));height:calc(2400*var(--oqm-u));opacity:0;transition:opacity .14s linear;pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 6px 5px rgba(30,48,40,.10))}',
     '.oqm__pose.is-on{opacity:1}',
     '.oqm.is-breathing .oqm__stage{animation:oqm-breathe 5.2s ease-in-out infinite}',
     '@keyframes oqm-breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.006,1.014)}}',
-    '.oqm.is-corner{position:fixed;right:18px;bottom:16px;left:auto;top:auto;transform:none;width:calc(598*var(--oqm-u));height:calc(1020*var(--oqm-u))}',
-    '.oqm__bubble{position:absolute;left:50%;bottom:calc(100% - 8px);transform:translate(-50%,4px);max-width:230px;width:max-content;background:#fffdf6;color:#1b3b34;border:1px solid #dcd8c6;border-radius:14px;padding:9px 12px;font:500 14px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 6px 18px rgba(20,40,35,.10);opacity:0;transition:opacity .18s ease,transform .18s ease;pointer-events:none;z-index:2}',
+    '.oqm.is-corner{position:fixed;right:18px;bottom:16px;left:auto;top:auto;transform:none;width:0;height:0}',
+    '.oqm__bubble{position:absolute;left:0;bottom:calc(104*var(--oqm-u));transform:translate(-50%,4px);max-width:230px;width:max-content;background:#fffdf6;color:#1b3b34;border:1px solid #dcd8c6;border-radius:14px;padding:9px 12px;font:500 14px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 6px 18px rgba(20,40,35,.10);opacity:0;transition:opacity .18s ease,transform .18s ease;pointer-events:none;z-index:2}',
     '.oqm__bubble.is-on{opacity:1;transform:translate(-50%,0)}',
     '.oqm__bubble::after{content:"";position:absolute;left:50%;top:100%;width:10px;height:10px;margin-left:-5px;background:#fffdf6;border-right:1px solid #dcd8c6;border-bottom:1px solid #dcd8c6;transform:translateY(-5px) rotate(45deg)}',
     '.oqm-panel{border:0;padding:0;background:#fffdf6;color:#17313f;width:min(360px,92vw);border-radius:20px;box-shadow:0 24px 60px rgba(16,36,30,.28);font:400 15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}',
@@ -233,7 +228,9 @@
       corner: opts.corner || 'bottom-right',
       routes: opts.routes || {},
       onNavigate: opts.onNavigate || null,
-      entry: opts.entry !== false
+      entry: opts.entry !== false,
+      menu: opts.menu !== false,          /* false: no panel, no click target */
+      greet: opts.greet === true          /* one light welcome motion only */
     };
     var R = {};
     for (var k in ROUTES) R[k] = cfg.routes[k] || ROUTES[k];
@@ -280,18 +277,16 @@
        character is never left hanging below the fold. */
     function placeInSlot() {
       if (docked) return;
+      /* the root is a zero-size anchor: it marks the character's ground point,
+         so the slot's bottom centre is exactly where the feet go */
       var hw = host.clientWidth || 0, hh = host.clientHeight || 0;
-      var rw = root.offsetWidth || 0, rh = root.offsetHeight || 0;
-      if (!rw || !rh) return;
-      var left = (hw - rw) / 2;
-      var top = hh - rh;
+      var left = hw / 2, top = hh;
       var hostTop = 0;
       try { hostTop = host.getBoundingClientRect().top - (host.clientTop || 0); } catch (e) {}
-      var vh = w.innerHeight || 0;
+      var vh = w.innerHeight || 0, hpx = charH();
       if (vh) {
-        var bottomOnScreen = hostTop + top + rh;
-        if (bottomOnScreen > vh - 8) top -= (bottomOnScreen - (vh - 8));
-        if (hostTop + top < 8) top = 8 - hostTop;
+        if (hostTop + top > vh - 8) top = (vh - 8) - hostTop;
+        if (hostTop + top - hpx < 8) top = hpx + 8 - hostTop;
       }
       root.style.left = Math.round(left) + 'px';
       root.style.top = Math.round(top) + 'px';
@@ -312,17 +307,17 @@
     function clearTimers() { timers.forEach(clearTimeout); timers = []; }
 
     function place(im, name) {
-      var p = POSES[name], u = 1; /* sizes are percentages of the stage box */
-      var boxW = POSES.idle.w, boxH = POSES.idle.h;
-      im.style.width = (p.w / boxW * 100) + '%';
-      im.style.height = (p.h / boxH * 100) + '%';
-      var cx = 50, cy = (p.a === 'ground') ? 100 : 34;
-      im.style.left = (cx - p.ax / boxW * 100) + '%';
-      im.style.top = (cy - p.ay / boxH * 100) + '%';
+      /* every frame shares one canvas and one anchor point, so the layer
+         geometry lives in CSS and there is nothing per pose to compute */
       im.style.objectFit = 'contain';
     }
+    function charH() {
+      var v = 0;
+      try { v = parseFloat(getComputedStyle(root).getPropertyValue('--oqm-h')) || 0; } catch (e) {}
+      return v || 132;
+    }
 
-    function srcFor(name) { return url('mascot/' + name + '.webp'); }
+    function srcFor(name) { var p = POSES[name]; return url('mascot/' + ((p && p.file) || name) + '.webp'); }
 
     function preload(names, cb) {
       var left = names.length;
@@ -368,7 +363,44 @@
       bubble._t = setTimeout(function () { bubble.classList.remove('is-on'); }, ms || 4200);
     }
 
-    /* ---- entry ---- */
+    /* ---- flight: the V6 frames, cut not faded ---- */
+    var FLAP = ['f01', 'f01', 'f02', 'f03', 'f04', 'f05', 'f06', 'f06', 'f05', 'f04', 'f03', 'f02'];
+    var FLIGHT = ['t01', 't02'].concat(FLAP).concat(['l01', 'l02']);
+
+    /* a hard cut: the next drawing replaces the last one with no dissolve, so
+       the flap reads as a wing beat rather than two birds cross-fading */
+    function cut(name) {
+      if (destroyed || !POSES[name]) return;
+      front.style.transitionDuration = '0ms';
+      front.style.opacity = '';
+      front.src = srcFor(name);
+      front.classList.add('is-on');
+      back.classList.remove('is-on');
+      current = name;
+    }
+
+    function flight(step, done) {
+      step = step || 66;                 /* 15 drawings a second */
+      root.classList.remove('is-breathing');
+      try {
+        stage.animate([
+          { transform: 'translate(0,0)' },
+          { transform: 'translate(-3%,-16%)', offset: .18 },
+          { transform: 'translate(-5%,-22%)', offset: .55 },
+          { transform: 'translate(-2%,-9%)', offset: .84 },
+          { transform: 'translate(0,0)' }
+        ], { duration: Math.max(900, FLIGHT.length * step + 240), easing: 'cubic-bezier(.3,.7,.3,1)' });
+      } catch (e) {}
+      var i = 0;
+      (function tick() {
+        if (destroyed) return;
+        if (i >= FLIGHT.length) { if (done) done(); return; }
+        cut(FLIGHT[i++]);
+        later(tick, step);
+      })();
+    }
+
+    /* ---- entry: the flight, once per session ---- */
     var entryDone = false;
     function entry() {
       if (entryDone) return; entryDone = true;
@@ -376,29 +408,34 @@
         pose('idle', 0); ss('oqm.entry', '1'); startIdle(); return;
       }
       ss('oqm.entry', '1');
-      preload(['flydown', 'landing'], function () {
-        pose('flydown', 0);
-        var frames = [
-          { transform: 'translate(150%,-135%) rotate(-9deg) scale(.82)', opacity: 0, offset: 0 },
+      preload(FLIGHT.concat(['open']), function () {
+        pose('open', 0);
+        var a = stage.animate([
+          { transform: 'translate(140%,-120%) rotate(-8deg) scale(.84)', opacity: 0, offset: 0 },
           { opacity: 1, offset: .18 },
-          { transform: 'translate(60%,-52%) rotate(-4deg) scale(.9)', opacity: 1, offset: .55 },
-          { transform: 'translate(0,-6%) rotate(0deg) scale(1)', opacity: 1, offset: .82 },
+          { transform: 'translate(24%,-26%) rotate(-2deg) scale(.96)', opacity: 1, offset: .8 },
           { transform: 'translate(0,0) rotate(0deg) scale(1)', opacity: 1, offset: 1 }
-        ];
-        var a = stage.animate(frames, { duration: 1550, easing: 'cubic-bezier(.22,.86,.18,1)' });
+        ], { duration: 820, easing: 'cubic-bezier(.22,.86,.18,1)' });
         a.onfinish = function () {
-          pose('landing', 130);
-          stage.animate([
-            { transform: 'translateY(-3%) scale(1.02,.98)' },
-            { transform: 'translateY(0) scale(1,1)' }
-          ], { duration: 220, easing: 'cubic-bezier(.3,1.6,.5,1)' }).onfinish = function () {
-            pose('idle', 160);
-            later(function () {
-              pose('wave', 150);
-              later(function () { pose('idle', 220); startIdle(); }, 900);
-            }, 260);
-          };
+          flight(66, function () {
+            pose('open', 110);
+            later(function () { pose('idle', 240); startIdle(); }, 430);
+          });
         };
+      });
+    }
+
+    /* ---- greet: one light welcome motion, for a page with no menu ---- */
+    function greet() {
+      preload(['open'], function () {
+        pose('open', 0);
+        try {
+          stage.animate([
+            { transform: 'translateY(2%) scale(.96)' },
+            { transform: 'translateY(0) scale(1)' }
+          ], { duration: 460, easing: 'cubic-bezier(.3,1.35,.5,1)' });
+        } catch (e) {}
+        later(function () { pose('idle', 320); startIdle(); }, 950);
       });
     }
 
@@ -428,9 +465,10 @@
         d.querySelector('[data-oqab-hero]') || d.querySelector('header.hero') || d.querySelector('#hero') || host.parentElement || null;
     }
     function flip(toCorner) {
-      var before = root.getBoundingClientRect();
+      var before = stage.getBoundingClientRect();
       root.classList.toggle('is-corner', toCorner);
-      var after = root.getBoundingClientRect();
+      if (toCorner) { root.style.left = ''; root.style.top = ''; }
+      var after = stage.getBoundingClientRect();
       var dx = before.left - after.left, dy = before.top - after.top;
       var s = after.width ? before.width / after.width : 1;
       if (prefersLess() || reduceMotion()) return;
@@ -609,7 +647,14 @@
     }
     w.addEventListener('visibilitychange', onVis);
 
-    btn.addEventListener('click', function (e) { e.preventDefault(); openPanel(); });
+    if (cfg.menu) {
+      btn.addEventListener('click', function (e) { e.preventDefault(); openPanel(); });
+    } else {
+      btn.tabIndex = -1; btn.style.pointerEvents = 'none';
+      btn.setAttribute('aria-hidden', 'true');
+      btn.removeAttribute('aria-haspopup');
+      btn.removeAttribute('aria-label');
+    }
     d.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && panel.open) closePanel();
     });
@@ -620,7 +665,7 @@
     preload(EAGER, function () {
       pose('idle', 0);
       if (hiddenByPref()) { root.style.display = 'none'; return; }
-      entry();
+      if (cfg.greet) greet(); else entry();
     });
     preload(LAZY);
     watchHero();
