@@ -51,9 +51,15 @@
     font-weight:700;font-size:clamp(1.45rem,1.1rem + 1.6vw,1.85rem);
     line-height:1.2;margin:0;letter-spacing:-.1px;
   }
-  /* the mascot sits beside the title: a 74 px cell holding a 64 px bird */
+  /* the mascot sits beside the title: a 74 px cell holding a 64 px bird
+     (the component draws the bird at twice --oqm-h), anchored bottom-centre
+     so the character stands in the middle of its cell, not on its corner */
   .mascot-slot{position:absolute;right:6px;top:-10px;width:74px;height:74px;display:block}
-  .mascot-slot .oqm{--oqm-h:34px !important;left:auto !important;right:0 !important;top:auto !important;bottom:0 !important}
+  .mascot-slot .oqm{
+    --oqm-h:32px;
+    left:50% !important;right:auto !important;top:auto !important;bottom:0 !important;
+    transform:translateX(-50%);
+  }
   p.lead{margin:.35rem 0 .9rem;color:var(--oq-muted,#5C6B76);font-size:.97rem}
   label{display:block;font-weight:600;margin:.75rem 0 .3rem;font-size:.97rem}
   input{
@@ -81,8 +87,9 @@
     .jbrand span{font-size:.98rem}
     .jcard{padding:.85rem .85rem 1rem}
     .jtitle{padding-right:70px}
+    /* phone: a 66 px cell holding a 56 px bird */
     .mascot-slot{right:2px;top:-8px;width:66px;height:66px}
-    .mascot-slot .oqm{--oqm-h:30px !important;transform:translateX(-12px)}
+    .mascot-slot .oqm{--oqm-h:28px}
     main{padding-top:.6rem}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
