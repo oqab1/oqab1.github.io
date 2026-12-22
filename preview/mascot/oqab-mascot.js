@@ -60,13 +60,16 @@
     '.oqm__btn{position:absolute;left:calc(-62*var(--oqm-u));top:calc(-106*var(--oqm-u));width:calc(124*var(--oqm-u));height:calc(106*var(--oqm-u));padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;border-radius:14px;transform-origin:50% 92%}',
     '.oqm__btn:focus-visible{outline:3px solid #ba8033;outline-offset:4px}',
     '.oqm__stage{position:absolute;left:calc(62*var(--oqm-u));top:calc(106*var(--oqm-u));width:0;height:0;transform-origin:0 0;will-change:transform}',
-    '.oqm__pose{position:absolute;left:calc(-1000*var(--oqm-u));top:calc(-1843*var(--oqm-u));width:calc(2600*var(--oqm-u))!important;height:calc(2400*var(--oqm-u))!important;max-width:none!important;max-height:none!important;opacity:0;transition:opacity .14s linear;pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 6px 5px rgba(30,48,40,.10))}',
+    '.oqm__inner{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}',
+    '.oqm__clip{position:absolute;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .14s linear}',
+    '.oqm__clip.is-on{opacity:1}',
+    '.oqm__pose{position:absolute;left:0;top:0;width:calc(2600*var(--oqm-u))!important;height:calc(2400*var(--oqm-u))!important;max-width:none!important;max-height:none!important;pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 6px 5px rgba(30,48,40,.10))}',
     '.oqm__pose.is-on{opacity:1}',
     /* the character faces the way the slot needs it to: on the left of the page
        (the phone) he looks back into the photo and the text, on the right (the
        desktop) he already looks in. Mirrored about the anchor, so the feet stay
        on the same point. */
-    '.oqm.is-mirror .oqm__pose{transform:scaleX(-1);transform-origin:calc(1000*var(--oqm-u)) calc(1843*var(--oqm-u))}',
+    '.oqm.is-mirror .oqm__inner{transform:scaleX(-1)}',
     '.oqm.is-breathing .oqm__stage{animation:oqm-breathe 5.2s ease-in-out infinite}',
     '@keyframes oqm-breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.006,1.014)}}',
     '.oqm.is-corner{position:fixed;right:18px;bottom:16px;left:auto;top:auto;transform:none;width:0;height:0}',
@@ -270,12 +273,16 @@
     btn.setAttribute('aria-haspopup', 'dialog');
     btn.setAttribute('aria-label', 'Oqab, your learning companion. Open the help menu.');
     var stage = el('div', 'oqm__stage');
-    var layerA = el('img', 'oqm__pose is-on');
+    var inner = el('div', 'oqm__inner');
+    var clipA = el('div', 'oqm__clip is-on'), clipB = el('div', 'oqm__clip');
+    var layerA = el('img', 'oqm__pose');
     var layerB = el('img', 'oqm__pose');
     [layerA, layerB].forEach(function (im) {
       im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.decoding = 'async'; im.draggable = false;
     });
-    stage.appendChild(layerA); stage.appendChild(layerB);
+    clipA.appendChild(layerA); clipB.appendChild(layerB);
+    inner.appendChild(clipA); inner.appendChild(clipB);
+    stage.appendChild(inner);
     btn.appendChild(stage);
     var bubble = el('div', 'oqm__bubble'); bubble.setAttribute('role', 'status'); bubble.setAttribute('aria-live', 'polite');
     root.appendChild(btn); root.appendChild(bubble);
@@ -307,6 +314,19 @@
       /* the anchor is the component's to own: a page rule that pins left,
          right, top or bottom would otherwise place the character against the
          wrong box, which is how it ends up over a photo instead of beside it */
+      /* a slot with a real box sizes the character: the drawing has to fit
+         inside the box it was given, so a narrow slot makes a smaller bird
+         rather than one hanging out of the page. A point slot (the hero) keeps
+         the page's own --oqm-h. */
+      try {
+        if (hw > 2 && hh > 2) {
+          var fitH = Math.min(hw / 2.468, hh / 2.229);
+          if (fitH > 8) root.style.setProperty('--oqm-h', Math.round(fitH) + 'px');
+        } else {
+          root.style.removeProperty('--oqm-h');
+        }
+        [layerA, layerB].forEach(function (im) { if (im.getAttribute('src')) fitLayer(im, current || 'idle'); });
+      } catch (e) {}
       /* which way he faces follows the slot, not the width: left of the page
          means he turns to look into the content, right of it he already does */
       try {
@@ -336,10 +356,26 @@
     function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
     function clearTimers() { timers.forEach(clearTimeout); timers = []; }
 
+    var INK = {idle:[-261,-1654,1070,2229],open:[-931,-1182,2468,1744],t01:[-640,-1542,1920,2119],t02:[-766,-1147,2130,1469],f01:[-669,-1737,1874,1391],f02:[-599,-1459,1839,1112],f03:[-762,-1057,1785,680],f04:[-699,-1057,1736,752],f05:[-601,-1057,1642,1300],f06:[-606,-1057,1651,1712],l01:[-714,-1655,1976,2084],l02:[-794,-1186,2253,1766]};
+    /* the drawing's real footprint, in the same units as the anchor: the canvas
+       is 2600 wide but the character inside it is not, and sizing the box to the
+       canvas is what hung the bird out of a narrow slot and widened the page */
+    var INK_DEFAULT = INK.open;
+    function fitLayer(im, name) {
+      var k = INK[name] || INK_DEFAULT;
+      var u = charH() / 1000;
+      var c = im.parentNode;
+      if (!c) return;
+      c.style.left = (k[0] * u) + 'px';
+      c.style.top = (k[1] * u) + 'px';
+      c.style.width = (k[2] * u) + 'px';
+      c.style.height = (k[3] * u) + 'px';
+      im.style.left = (-k[0] * u) + 'px';
+      im.style.top = (-k[1] * u) + 'px';
+    }
     function place(im, name) {
-      /* every frame shares one canvas and one anchor point, so the layer
-         geometry lives in CSS and there is nothing per pose to compute */
       im.style.objectFit = 'contain';
+      fitLayer(im, name);
     }
     function charH() {
       var v = 0;
@@ -369,15 +405,12 @@
       if (prefersLess() || reduceMotion()) dur = 0;
       var next = back;
       place(next, name);
-      /* clear any inline opacity left by an earlier instant change: the class
-         decides what is visible, never a style left behind on the layer */
-      next.style.opacity = '';
-      front.style.opacity = '';
-      next.style.transitionDuration = dur + 'ms';
-      front.style.transitionDuration = dur + 'ms';
+      var nc = next.parentNode, fc = front.parentNode;
+      nc.style.transitionDuration = dur + 'ms';
+      fc.style.transitionDuration = dur + 'ms';
       next.src = srcFor(name);
-      next.classList.add('is-on');
-      front.classList.remove('is-on');
+      nc.classList.add('is-on');
+      fc.classList.remove('is-on');
       var old = front;
       front = next; back = old;
       current = name;
@@ -407,13 +440,13 @@
       /* both layers, not just the incoming one: .oqm__pose fades over 140ms, so
          leaving the outgoing layer's transition alone kept the previous drawing
          visible for two frames and put two birds on screen during the flight */
-      front.style.transitionDuration = '0ms';
-      back.style.transitionDuration = '0ms';
-      back.style.opacity = '';
-      front.style.opacity = '';
+      place(front, name);
+      var fc = front.parentNode, bc = back.parentNode;
+      fc.style.transitionDuration = '0ms';
+      bc.style.transitionDuration = '0ms';
       front.src = srcFor(name);
-      front.classList.add('is-on');
-      back.classList.remove('is-on');
+      fc.classList.add('is-on');
+      bc.classList.remove('is-on');
       current = name;
     }
 
