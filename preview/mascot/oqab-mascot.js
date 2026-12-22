@@ -62,6 +62,11 @@
     '.oqm__stage{position:absolute;left:calc(62*var(--oqm-u));top:calc(106*var(--oqm-u));width:0;height:0;transform-origin:0 0;will-change:transform}',
     '.oqm__pose{position:absolute;left:calc(-1000*var(--oqm-u));top:calc(-1843*var(--oqm-u));width:calc(2600*var(--oqm-u))!important;height:calc(2400*var(--oqm-u))!important;max-width:none!important;max-height:none!important;opacity:0;transition:opacity .14s linear;pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 6px 5px rgba(30,48,40,.10))}',
     '.oqm__pose.is-on{opacity:1}',
+    /* the character faces the way the slot needs it to: on the left of the page
+       (the phone) he looks back into the photo and the text, on the right (the
+       desktop) he already looks in. Mirrored about the anchor, so the feet stay
+       on the same point. */
+    '.oqm.is-mirror .oqm__pose{transform:scaleX(-1);transform-origin:calc(1000*var(--oqm-u)) calc(1843*var(--oqm-u))}',
     '.oqm.is-breathing .oqm__stage{animation:oqm-breathe 5.2s ease-in-out infinite}',
     '@keyframes oqm-breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.006,1.014)}}',
     '.oqm.is-corner{position:fixed;right:18px;bottom:16px;left:auto;top:auto;transform:none;width:0;height:0}',
@@ -302,6 +307,13 @@
       /* the anchor is the component's to own: a page rule that pins left,
          right, top or bottom would otherwise place the character against the
          wrong box, which is how it ends up over a photo instead of beside it */
+      /* which way he faces follows the slot, not the width: left of the page
+         means he turns to look into the content, right of it he already does */
+      try {
+        var sr = hr || { left: 0, width: 0 };
+        var cx = sr.left + (sr.width || 0) / 2;
+        root.classList.toggle('is-mirror', cx < (w.innerWidth || d.documentElement.clientWidth) / 2);
+      } catch (e) {}
       root.style.setProperty('left', Math.round(left) + 'px', 'important');
       root.style.setProperty('top', Math.round(top) + 'px', 'important');
       root.style.setProperty('right', 'auto', 'important');
@@ -383,13 +395,21 @@
 
     /* ---- flight: the V6 frames, cut not faded ---- */
     var FLAP = ['f01', 'f01', 'f02', 'f03', 'f04', 'f05', 'f06', 'f06', 'f05', 'f04', 'f03', 'f02'];
-    var FLIGHT = ['t01', 't02'].concat(FLAP).concat(['l01', 'l02']);
+    /* two steps on landing-01: the legs reach forward while the bird is still
+       airborne, so the extension reads as gradual instead of arriving with the
+       contact frame */
+    var FLIGHT = ['t01', 't02'].concat(FLAP).concat(['l01', 'l01', 'l02']);
 
     /* a hard cut: the next drawing replaces the last one with no dissolve, so
        the flap reads as a wing beat rather than two birds cross-fading */
     function cut(name) {
       if (destroyed || !POSES[name]) return;
+      /* both layers, not just the incoming one: .oqm__pose fades over 140ms, so
+         leaving the outgoing layer's transition alone kept the previous drawing
+         visible for two frames and put two birds on screen during the flight */
       front.style.transitionDuration = '0ms';
+      back.style.transitionDuration = '0ms';
+      back.style.opacity = '';
       front.style.opacity = '';
       front.src = srcFor(name);
       front.classList.add('is-on');
@@ -430,11 +450,14 @@
       preload(FLIGHT.concat(['open']), function () {
         pose('open', 0);
         var hh = charH();
+        /* no scale anywhere in the entry: the character keeps one size from
+           the first airborne frame to standing, and only the position and a
+           slight tilt change */
         var a = stage.animate([
-          { transform: 'translate(' + (2.0 * hh) + 'px,' + (-1.5 * hh) + 'px) rotate(-8deg) scale(.84)', opacity: 0, offset: 0 },
+          { transform: 'translate(' + (2.0 * hh) + 'px,' + (-1.5 * hh) + 'px) rotate(-7deg)', opacity: 0, offset: 0 },
           { opacity: 1, offset: .18 },
-          { transform: 'translate(' + (0.34 * hh) + 'px,' + (-0.34 * hh) + 'px) rotate(-2deg) scale(.96)', opacity: 1, offset: .8 },
-          { transform: 'translate(0,0) rotate(0deg) scale(1)', opacity: 1, offset: 1 }
+          { transform: 'translate(' + (0.34 * hh) + 'px,' + (-0.34 * hh) + 'px) rotate(-2deg)', opacity: 1, offset: .8 },
+          { transform: 'translate(0,0) rotate(0deg)', opacity: 1, offset: 1 }
         ], { duration: 820, easing: 'cubic-bezier(.22,.86,.18,1)' });
         a.onfinish = function () {
           flight(66, function () {
