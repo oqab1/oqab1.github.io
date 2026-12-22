@@ -22,7 +22,7 @@
   'use strict';
   if (w.OqabMascot) return;
 
-  var VERSION = '1.5.0';
+  var VERSION = '1.5.1';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -370,7 +370,7 @@
        phone at least 44x44 so a finger can hit it */
     function sizeButton() {
       try {
-        var clip = (layerA && layerA.parentNode) || null;
+        var clip = root.querySelector('.oqm__clip.is-on') || (layerA && layerA.parentNode) || null;
         if (!clip || !btn) return;
         var cr = clip.getBoundingClientRect();
         var rr = root.getBoundingClientRect();
@@ -384,6 +384,9 @@
         btn.style.left = bx + 'px'; btn.style.top = by + 'px';
         btn.style.width = bw + 'px'; btn.style.height = bh + 'px';
       } catch (e) {}
+      if (!btn || !btn.style.width) {
+        w.requestAnimationFrame(function () { try { sizeButton(); } catch (e) {} });
+      }
     }
 
     function placeInSlot() {
