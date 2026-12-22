@@ -97,6 +97,17 @@
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style>
+  /* phone: keep the mascot in the card's top-right corner, out of the text.
+     At this width the cell was falling back into the title's flow, so the
+     character landed on the heading and the lead. */
+  @media (max-width:520px){
+    .mascot-slot{position:absolute !important;right:4px !important;top:-8px !important;width:76px !important;height:76px !important}
+    .mascot-slot .oqm{--oqm-h:56px !important}
+    .jtitle{padding-right:84px !important}
+    p.lead{padding-right:84px !important}
+  }
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -147,7 +158,7 @@ header.site-header a{text-decoration:none}
   <div class="search__box">
     <div class="search__in">
       <svg style="width:18px;height:18px;color:var(--muted)"><use href="#i-search"/></svg>
-      <input type="search" placeholder="Search pages, sets, lessons…" aria-label="Search">
+      <input type="search" placeholder="Search pages, sets, lessonsâ¦" aria-label="Search">
       <button class="icon-btn" onclick="this.closest('.search').classList.remove('is-open');document.body.classList.remove('is-locked')" aria-label="Close search"><svg><use href="#i-close"/></svg></button>
     </div>
     <div class="search__res" data-search-results></div>
@@ -250,12 +261,12 @@ header.site-header a{text-decoration:none}
     if (!name) { err.textContent = 'Type your name so your teacher can see you.'; n.focus(); return; }
     try { localStorage.setItem(LS_CODE, code); localStorage.setItem(LS_NAME, name); } catch (e) {}
     go.disabled = true;
-    go.textContent = 'Joining…';
+    go.textContent = 'Joiningâ¦';
     location.href = '../oqab-games/live-play.html?code=' + encodeURIComponent(code);
   });
 })();
 </script>
-<script src="https://oqab1.github.io/preview/mascot/oqab-mascot.js?v=v1.38" defer></script>
+<script src="https://oqab1.github.io/preview/mascot/oqab-mascot.js?v=1.4.1" defer></script>
 <script>
 /* The mascot is mounted here with the join page's own settings: 64 px tall,
    one welcome motion, no menu. Guarded so a self-mount cannot double up. */
@@ -290,3 +301,4 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 </body>
 </html>
+
