@@ -12,6 +12,11 @@
    It never plays sound, never opens a panel on its own, never moves while the
    student is reading or answering, and never covers questions, options, the
    timer or the buttons.
+
+   Placement contract: the character docks to its slot's box, read fresh on
+   every placement, and there is no viewport clamp. A slot that moves takes the
+   character with it, even below the fold. Fix a bad placement by fixing the
+   slot, never by clamping here.
    v1.0.0 */
 (function (w, d) {
   'use strict';
@@ -273,8 +278,15 @@
 
     /* The slot's box is the contract: the character is centred across it and
        stands on its bottom edge. A slot that is a single point behaves the way
-       a point should - centred above it. And whatever the slot says, the
-       character is never left hanging below the fold. */
+       a point should - centred above it.
+
+       There is no viewport clamp, and there must not be one. The anchor is read
+       from the slot's getBoundingClientRect() every time the character is
+       placed, and the character goes exactly there, including when that point
+       is below the fold. A clamp that keeps the character "on screen" is what
+       once stopped a slot move from moving the character at all, and it forced
+       the page into margin overrides to compensate. If the character looks
+       wrong on a page, fix the slot, not this function. */
     function placeInSlot() {
       if (docked) return;
       /* the root is a zero-size anchor: it marks the character's ground point,
@@ -284,9 +296,9 @@
       var hw = (hr && hr.width) || host.clientWidth || 0;
       var hh = (hr && hr.height) || host.clientHeight || 0;
       var left = hw / 2, top = hh;
-      /* no viewport clamp: the slot is a place in the page, not a corner. The
-         character goes where the slot is, every time, so moving the slot moves
-         the character by the same amount. */
+      /* no viewport clamp here either: the slot is a place in the page, not a
+         corner. The character goes where the slot is, every time, so moving the
+         slot moves the character by the same amount. */
       /* the anchor is the component's to own: a page rule that pins left,
          right, top or bottom would otherwise place the character against the
          wrong box, which is how it ends up over a photo instead of beside it */
