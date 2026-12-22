@@ -157,7 +157,6 @@
         <figure class="hero__portrait">
           <img src="/preview/photo-192.webp" alt="Mr. Ahmed Oqab" width="340" height="340">
         </figure>
-        <div class="hero__falcon" data-falcon="welcome" data-size="64" data-falcon-home></div>
         <p class="hero__caption">Word of the day · <b data-wotd-word>grueling</b></p>
       </div>
     </div>
@@ -401,7 +400,6 @@
 </footer>
 
 <script src="content.js?v=12"></script>
-<script src="falcon.js?v=12"></script>
 <script src="oqab-prefs.js?v=3"></script>
 <script src="ds.js?v=13"></script>
 <script>
@@ -413,15 +411,6 @@
       document.querySelectorAll("[data-cat]").forEach(function (c) { c.hidden = !(f === "all" || c.dataset.cat === f); });
     });
   });
-  /* the falcon reacts to the page: hint on the question, cheer on a right answer */
-  var fal = document.querySelector("[data-falcon-home]");
-  if (fal) {
-    fal.addEventListener("click", function () {
-      var moods = ["hint", "think", "cheer", "welcome"];
-      var m = moods[Math.floor(Math.random() * moods.length)];
-      window.OqabFalcon.setMood(fal, m);
-      window.OqabDS.sound.blip(700);
-    });
   }
 </script>
 
