@@ -317,6 +317,33 @@ html[data-theme=dark] #oqnav .oqnav-wa { margin: 14.4px 16px 17.6px; border-radi
 html[data-theme=dark] #oqnav .oqnav-foot { padding: 12.8px 16px 19.2px; font-size: 12.48px; }
 </style>
 <script src="/preview/shared/count-guard.js?v=v1.33"></script>
+<style id="story-round-css">
+/* Vocabulary in Context: story rounds, inside the existing Context Clues activity */
+#view-story .story-text{font-size:1.06rem;line-height:1.85;color:var(--ink);margin:0 0 10px}
+#view-story .story-line{display:inline}
+#view-story .story-word{background:#fdf3d6;color:inherit;padding:0 .18em;border-radius:6px;font-weight:700;box-shadow:inset 0 -2px 0 #e6c96a}
+html[data-theme=dark] #view-story .story-word{background:#3a3416;box-shadow:inset 0 -2px 0 #8a7734}
+#view-story .story-hint{background:#f2f7fb;border-left:4px solid var(--blue);padding:10px 12px;border-radius:10px;margin:12px 0;color:var(--ink)}
+html[data-theme=dark] #view-story .story-hint{background:#1b2a36}
+#view-story .story-actions{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
+#view-story .story-hint-btn{border:1px dashed var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:10px 14px;font:inherit;cursor:pointer;min-height:44px}
+#view-story .story-hint-btn:hover{background:#eef4fa}
+#view-story .story-card{display:grid;gap:16px;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start;margin:6px 0 14px}
+@media (max-width:620px){#view-story .story-card{grid-template-columns:1fr}}
+#view-story .story-word-big{font-size:clamp(1.6rem,6vw,2.1rem);line-height:1.1;margin:0 0 6px}
+#view-story .story-ipa{color:var(--muted);margin:0 0 8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#view-story .story-audio{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;cursor:pointer;min-height:38px}
+#view-story .story-pos{font-weight:700;color:var(--blue);margin:0 0 4px}
+#view-story .feedback .story-clue{color:var(--ink);margin-top:6px}
+#view-story .story-blank{letter-spacing:.08em;font-weight:700;color:var(--blue)}
+#view-story .options button{text-align:left}
+.story-mascot{position:fixed;left:18px;bottom:10px;width:170px;height:130px;z-index:3;pointer-events:none}
+#story-mascot-holder{display:none}
+@media (max-width:700px){
+  #story-mascot-holder{display:flex;justify-content:center;margin:4px 0 10px}
+  .story-mascot{position:static;width:96px;height:96px;margin:0;pointer-events:none}
+}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main-container">Skip to activity</a>
@@ -349,6 +376,54 @@ html[data-theme=dark] #oqnav .oqnav-foot { padding: 12.8px 16px 19.2px; font-siz
     <section id="view-game-matching" class="view" hidden><div class="row heading"><div><h1>Word–Meaning Match</h1><p id="match-round"></p></div><strong id="match-score"></strong></div><p>Choose a word and its definition. All cards stay visible. Use Tab and Enter, or select the cards.</p><div id="match-grid" class="match-grid"></div><p id="match-feedback" class="feedback" role="status"></p><button id="match-next" class="primary" data-action="match-next" hidden>Next round</button></section>
     <section id="view-game-wordsearch" class="view" hidden><div class="row heading"><div><h1>Word Search</h1><p id="ws-section-badge"></p></div><label class="small" for="ws-level" style="display:flex;align-items:center;gap:.35rem;font-weight:600">Level<select id="ws-level" aria-label="Word search level"><option value="10">Easy · 10 × 10</option><option value="12">Medium · 12 × 12</option><option value="15">Hard · 15 × 15</option></select></label><button data-action="ws-menu">New puzzle</button></div><p class="small" id="ws-size-note">Size is not the difficulty: what changes between Easy, Medium and Hard is the directions the words run and how tightly they are packed. A long word can make any grid bigger.</p><p class="small">Drag in a straight line, or tap the first and last letters. Keyboard: arrows to move; Enter to start/end; Escape to cancel. Words may run backwards or diagonally. Accents are omitted in the grid.</p><label class="check"><input type="checkbox" id="ws-large"> Larger grid cells</label><div class="ws-layout"><div class="panel ws-wrap"><div id="ws-grid" class="ws-grid" role="grid" aria-label="Word-search letters"></div></div><div class="panel ws-clues-panel"><div class="row"><h2>Hints</h2><strong id="ws-count"></strong></div><div id="ws-word-list"></div><p class="small muted" id="ws-hint-cost">A hint reveals the word and its first square. Each hint reduces puzzle XP by 3.</p></div></div><p id="ws-feedback" class="feedback" role="status"></p><button id="ws-finish" class="primary" data-action="ws-finish" hidden>View puzzle results</button></section>
     <section id="view-quiz" class="view narrow-wide" hidden><div class="row heading"><div><p class="eyebrow" id="quiz-variant-label"></p><h1 id="quiz-title">Quiz</h1></div><strong id="quiz-counter"></strong></div><progress id="quiz-progress-bar" value="0" max="20" aria-label="Questions answered"></progress><div class="panel question"><p id="quiz-instruction" class="eyebrow"></p><h2 id="quiz-question"></h2><div id="quiz-options-container" class="options"></div><div id="quiz-feedback-area" class="feedback" role="status"></div><button id="quiz-prev-btn" data-action="question-prev" hidden>Previous question</button><button id="quiz-next-btn" class="primary full" data-action="question-next" hidden>Next question →</button></div><p class="small muted">Your answers are saved on this browser. You can return home and continue later.</p></section>
+    <section id="view-story" class="view narrow-wide" hidden>
+      <div class="row heading"><div><p class="eyebrow" id="story-kicker">Read and infer</p><h1>Vocabulary in Context</h1></div><strong id="story-counter"></strong></div>
+      <progress id="story-progress" value="0" max="1" aria-label="Words finished in this round"></progress>
+      <div id="story-mascot-holder"></div>
+
+      <div class="panel" id="story-step-read">
+        <p class="eyebrow">Read the story</p>
+        <p class="story-text" id="story-text"></p>
+        <p class="small muted">The highlighted word is the one you will work out. Read the whole story before you decide.</p>
+        <button class="primary full" data-action="story-read-done">I have read it</button>
+      </div>
+
+      <div class="panel" id="story-step-infer" hidden>
+        <p class="eyebrow">Infer the meaning</p>
+        <h2 id="story-infer-word"></h2>
+        <p class="small muted">Use the story, not the dictionary. What does the word mean here?</p>
+        <div class="options" id="story-infer-options"></div>
+        <div id="story-hint-box" class="story-hint" role="status" hidden></div>
+        <div class="story-actions"><button id="story-hint-btn" class="story-hint-btn" type="button" data-action="story-hint">Need a hint?</button></div>
+        <div class="feedback" id="story-infer-feedback" role="status"></div>
+        <button class="primary full" id="story-infer-next" data-action="story-infer-next" hidden>See the word</button>
+      </div>
+
+      <div class="panel" id="story-step-card" hidden>
+        <p class="eyebrow">The word</p>
+        <div class="story-card">
+          <div>
+            <h2 class="story-word-big" id="story-card-word"></h2>
+            <p class="story-ipa"><span id="story-card-ipa"></span><button class="story-audio" type="button" data-action="story-audio">🔊 Listen</button></p>
+          </div>
+          <div>
+            <p class="story-pos" id="story-card-pos"></p>
+            <p id="story-card-def"></p>
+            <p class="small muted" id="story-card-note"></p>
+          </div>
+        </div>
+        <button class="primary full" data-action="story-card-next">Use it in a new sentence</button>
+      </div>
+
+      <div class="panel" id="story-step-apply" hidden>
+        <p class="eyebrow">Apply it</p>
+        <h2 id="story-apply-sentence"></h2>
+        <p class="small muted">This is a different sentence. Choose the word that fits.</p>
+        <div class="options" id="story-apply-options"></div>
+        <div class="feedback" id="story-apply-feedback" role="status"></div>
+        <button class="primary full" id="story-apply-next" data-action="story-apply-next" hidden>Next word</button>
+      </div>
+    </section>
     <section id="view-results" class="view narrow-wide" hidden><div class="panel results"><span class="activity-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.4h8v4.2a4 4 0 0 1-8 0z"/><path d="M8 5.9H5.4v1.6A3 3 0 0 0 8.4 10.5"/><path d="M16 5.9h2.6v1.6a3 3 0 0 1-3 3"/><path d="M12 12.6v3.4"/><path d="M8.4 19.6h7.2"/></svg></span><p class="eyebrow" id="results-unit"></p><h1 id="results-title"></h1><p id="results-message"></p><div class="stats result-stats"><div><strong id="results-score"></strong><span>Result</span></div><div><strong id="results-xp"></strong><span>XP earned</span></div></div><div class="row controls"><button class="primary" data-action="home">Back to Dashboard</button><button id="results-review" data-action="result-review">Practice missed words</button><button data-action="result-copy">Copy result</button><button data-action="result-download">Download result</button></div><div id="result-copy-box" hidden><label for="result-copy-text">Select and copy this result</label><textarea id="result-copy-text" readonly rows="6"></textarea></div></div><div id="results-details"></div></section>
     <section id="view-progress" class="view" hidden><div class="row heading"><div><h1>Progress</h1><p>Progress is personal to your name on this browser.</p></div><div class="controls row"><button data-action="export-progress">Download progress CSV</button><button data-action="export-history">Download history CSV</button><button data-action="export-backup">Download backup</button><button data-action="import-backup">Restore backup</button><button data-action="print-progress">Print teacher summary / PDF</button></div></div><p class="notice">Secure: three correct answers across two skills and attempts. Mastered also requires a successful review after at least 24 hours. Learning means you have tried the word. Recognition practice and original writing are reported separately.</p><div id="progress-summary" class="stats"></div><h2>Across all 15 units</h2><div id="course-report" class="table-wrap"></div><h2>Skill accuracy</h2><div id="skill-report" class="table-wrap"></div><h2>Words in this unit</h2><div class="table-wrap"><table><thead><tr><th>Word</th><th>Status</th><th>Correct / answered</th><th>Next review</th></tr></thead><tbody id="progress-words"></tbody></table></div><h2>Recent results</h2><p class="small muted">Up to 200 results per student are kept here. Export your history to keep a longer record.</p><div id="progress-history"></div></section>
     <section id="view-help" class="view narrow-wide" hidden><div class="panel"><h1>Guide</h1><ol><li>Study five words, noticing meanings, examples, and phrases.</li><li>Recall before flipping a flashcard.</li><li>Practice with games and write original sentences.</li><li>Try quizzes A, B, and C on separate occasions.</li><li>Return to Today’s Review for due words across every unit.</li></ol><h2>Learning and scores</h2><p>Secure means three consecutive correct answers across two skills and two attempts. Mastered also requires a successful answer at least 24 hours after the first correct answer in that sequence. Old records without dates need a later review. Flashcard ratings show confidence; writing requires separate feedback.</p><p>XP rewards participation. Repeating the same activity on the same day earns no additional XP. First assessment scores are retained separately. Assessment feedback appears after submission; answers can be changed beforehand.</p><select hidden disabled id="attempt-limit"><option value="0">Unlimited</option></select><h2>Saving and profiles</h2><p>Each profile has a unique ID. Unfinished activities save separately. On shared devices, switch learners and leave Remember this learner unchecked. Download a backup before moving the file or clearing browser data. Restore creates a separate copy and does not replace another learner’s progress.</p><p>If another tab saves newer progress, saving here pauses. Back up this tab if needed, then load the latest saved version. If storage is unavailable or full, keep this page open and download a backup.</p><h2>Pronunciation</h2><p>Natural dictionary recordings need internet. Cambridge American audio is tried first, with a dictionary fallback and an accent label when known. IPA stays visible offline. No synthetic speech is used. Some words have different noun and verb stress; a single linked recording may cover only one form.</p><h2>Keyboard and display</h2><p>Use Tab, Enter, and Space. Word searches also support arrows, Home, End, and Escape. Large grids scroll sideways; on touchscreens, scroll from the padding around the letter grid. The phone's own zoom changes the text size.</p><h2>About this edition</h2><p>Oqab Vocabulary 5.0 · Revised September 20, 2026. All 300 original headwords and unit assignments are preserved. Source: the supplied Level B app; its exact textbook edition was not supplied. Assessment contexts were newly authored. Audio remains linked to external dictionaries; no offline audio rights are implied.</p><p id="local-open-count" class="small muted"></p><span id="public-total-visits" hidden></span><button class="primary" data-action="home">Return to Dashboard</button></div><h2>Spelling</h2><p>This app uses American English spelling throughout, for example <em>behavior</em>, <em>color</em>, <em>program</em> and <em>center</em>. A reading text reproduced from a book keeps the book&rsquo;s own spelling.</p></section>
@@ -2829,6 +2904,441 @@ button.primary:hover,.primary:hover,.panel .primary:hover,.quiz-games-entry .pri
   fix();
   addEventListener('load',fix);
   [400,1200,2400].forEach(function(ms){setTimeout(fix,ms)});
+})();
+</script>
+<script src="/preview/mascot/oqab-mascot.js"></script>
+<script id="story-round-js">
+/* ===== Vocabulary in Context: story rounds =====
+   Merged into the existing Context Clues activity: same card, same entry, same
+   unit words, same progress engine. PREVIEW BUILD.
+   Only the story sentences, the hint lines and the clue note below are new
+   content, and they are waiting for the owner's review. Every definition,
+   example sentence, fill-in sentence, distractor, part of speech, IPA and
+   recording this round uses comes from the approved content already in the app. */
+(function () {
+  'use strict';
+
+  var STORY_ITEMS = [
+    {
+      word: 'adjacent',
+      story: [
+        'The English room has one long wall in common with the library, and the two rooms are so close that you can hear a chair move in the other.',
+        'Our classroom and the [[adjacent]] reading room share a wall.',
+        'On exam days the librarian hangs a sign asking for quiet, because every sound crosses into the room next door.'
+      ],
+      hints: [
+        'Look at what the two rooms have in common.',
+        'The last sentence calls it “the room next door”.'
+      ],
+      explain: '“share a wall”, “so close that you can hear a chair move” and “the room next door” all point the same way.'
+    },
+    {
+      word: 'barren',
+      story: [
+        'The farmers of Wadi Numan had worked this land for years.',
+        'Then a river changed its course and left their fields dry, and now the soil is [[barren]]: no wheat, no barley, not even a weed pushes through it.',
+        'The valley on the other side of the hill, where water still runs, is green from edge to edge.'
+      ],
+      hints: [
+        'Read the list of things that do not grow in the field.',
+        'Compare the field with the valley on the other side.'
+      ],
+      explain: 'The field has “no wheat, no barley, not even a weed”, and the next sentence sets it against a valley that is “green from edge to edge”. That contrast is the clue.'
+    }
+  ];
+
+  var run = null;
+  var mascot = null;
+
+  function el(id) { return document.getElementById(id); }
+  function esc(v) { try { return escapeHTML(v); } catch (e) { return String(v == null ? '' : v); } }
+  function info(w) { try { return byWord.get(w); } catch (e) { return null; } }
+  function shuffle(list) {
+    var a = list.slice();
+    if (typeof shuffleArray === 'function') { try { return shuffleArray(a); } catch (e) {} }
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function itemsForUnit(unit) {
+    var words = [];
+    try { words = vocabData[unit] || []; } catch (e) { words = []; }
+    return words.map(function (w) {
+      for (var i = 0; i < STORY_ITEMS.length; i++) if (STORY_ITEMS[i].word === w.word) return STORY_ITEMS[i];
+      return null;
+    }).filter(Boolean);
+  }
+  function prepare(item) {
+    var w = info(item.word) || {};
+    var correct = { text: String(w.def || ''), word: item.word };
+    var wrong = (w.distractors || []).map(function (d) {
+      var o = info(d);
+      return { text: o ? String(o.def || '') : '', word: d };
+    }).filter(function (o) { return o.text; });
+    var contexts = w.contexts || [];
+    var applyWords = [item.word].concat((w.distractors || []).filter(function (d) { return !!info(d); }));
+    return {
+      word: item.word, story: item.story, hints: item.hints, explain: item.explain,
+      pos: w.pos || '', note: w.note || '',
+      correct: correct,
+      options: shuffle([correct].concat(wrong)),
+      apply: { sentence: contexts[1] || contexts[0] || '', options: shuffle(applyWords) }
+    };
+  }
+  function ipaFor(word) {
+    try { var r = dictionaryPronunciations.get(word); return r && r.ipa ? r.ipa : ''; } catch (e) { return ''; }
+  }
+
+  /* ---------- the mascot: reading, thinking, encouraging, celebrating ---------- */
+  var slot = null;
+  function ensureMascot() {
+    if (mascot) return mascot;
+    if (!window.OqabMascot || !window.OqabMascot.mount) return null;
+    if (!slot) {
+      slot = document.createElement('div');
+      slot.id = 'story-mascot-slot';
+      slot.className = 'story-mascot';
+      slot.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(slot);
+    }
+    placeSlot();
+    try { mascot = window.OqabMascot.mount({ slot: slot, menu: false, greet: false, entry: false, height: 104 }); }
+    catch (e) { mascot = null; }
+    window.addEventListener('resize', placeSlot);
+    return mascot;
+  }
+  /* Wide screens: the bird stands in the bottom-left corner of the window.
+     Narrow screens: it sits in the flow above the story, so it never covers
+     the text or a button. */
+  function placeSlot() {
+    if (!slot) return;
+    var holder = el('story-mascot-holder');
+    var narrow = window.innerWidth <= 700;
+    if (narrow && holder) { if (slot.parentElement !== holder) holder.appendChild(slot); }
+    else if (slot.parentElement !== document.body) document.body.appendChild(slot);
+  }
+  function showMascot(on) {
+    if (slot) slot.style.display = on ? '' : 'none';
+  }
+  /* The component runs its own idle cycle, which returns the bird to idle after
+     a blink. A page-driven pose therefore has to be held: quiet(true) freezes
+     the reading pose, and any other pose is re-asserted on a short interval. */
+  var holdTimer = null, holdPose = null, quietOn = false;
+  function pose(name) {
+    if (!mascot) return;
+    try {
+      if (name === 'reading' && mascot.quiet) {
+        quietOn = true; holdPose = 'reading';
+        mascot.quiet(true);
+        clearInterval(holdTimer);
+        holdTimer = setInterval(function () {
+          if (!mascot) return;
+          try { mascot.quiet(true); } catch (e) {}
+        }, 1200);
+        return;
+      }
+      if (quietOn && mascot.quiet) { mascot.quiet(false); quietOn = false; }
+      holdPose = name;
+      mascot.pose(name);
+      clearInterval(holdTimer);
+      holdTimer = setInterval(function () {
+        if (!mascot || !holdPose) return;
+        try { mascot.pose(holdPose); } catch (e) {}
+      }, 1200);
+    } catch (e) {}
+  }
+  function stopPose() { clearInterval(holdTimer); holdTimer = null; holdPose = null; }
+  function react(kind, text) {
+    if (!mascot) return;
+    stopPose();
+    try {
+      if (kind === 'right' && mascot.encourage) mascot.encourage();
+      else if (kind === 'wrong' && mascot.oops) mascot.oops();
+      else if (kind === 'hint' && mascot.hint) mascot.hint(text || '');
+      else if (kind === 'finish' && mascot.celebrate) mascot.celebrate();
+    } catch (e) {}
+  }
+
+  /* ---------- the round ---------- */
+  function startRound() {
+    var items = itemsForUnit(currentUnit);
+    if (!currentUser || !items.length) {
+      try { alertCustom('The story round is not ready for this unit yet.'); } catch (e) {}
+      return;
+    }
+    try { prepareActivity(); } catch (e) {}
+    try { stopAudio(); } catch (e) {}
+    run = {
+      id: 'story-' + Date.now().toString(36) + '-' + (currentUser.sequence++),
+      kind: 'story', label: 'Read and infer', unit: currentUnit,
+      items: items.map(prepare), index: 0, step: 'read',
+      answers: [], hintsUsed: 0, hintsThis: 0, completed: false
+    };
+    ensureMascot();
+    navigate('story');
+    render();
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+  }
+  function current() { return run ? run.items[run.index] : null; }
+
+  function render() {
+    if (!run) return;
+    var item = current();
+    showMascot(true);
+    el('story-kicker').textContent = 'Read and infer · Unit ' + run.unit;
+    el('story-counter').textContent = 'Word ' + (run.index + 1) + ' of ' + run.items.length;
+    el('story-progress').max = run.items.length;
+    el('story-progress').value = run.index;
+    ['read', 'infer', 'card', 'apply'].forEach(function (step) {
+      var box = el('story-step-' + step);
+      if (box) box.hidden = (run.step !== step);
+    });
+
+    if (run.step === 'read') {
+      el('story-text').innerHTML = item.story.map(function (line) {
+        return '<span class="story-line">' + esc(line).replace(/\[\[(.+?)\]\]/g, '<mark class="story-word">$1</mark>') + '</span>';
+      }).join(' ');
+      pose('reading');
+    }
+
+    if (run.step === 'infer') {
+      el('story-infer-word').textContent = 'What does “' + item.word + '” mean here?';
+      el('story-infer-options').innerHTML = item.options.map(function (o, i) {
+        return '<button type="button" data-action="story-meaning" data-index="' + i + '">' + esc(o.text) + '</button>';
+      }).join('');
+      var hintBox = el('story-hint-box');
+      hintBox.hidden = true;
+      hintBox.textContent = '';
+      var fb = el('story-infer-feedback');
+      fb.className = 'feedback';
+      fb.innerHTML = '';
+      el('story-infer-next').hidden = true;
+      run.hintsThis = 0;
+      var hintBtn = el('story-hint-btn');
+      hintBtn.hidden = !item.hints.length;
+      hintBtn.disabled = false;
+      hintBtn.textContent = 'Need a hint?';
+      pose('look');
+    }
+
+    if (run.step === 'card') {
+      el('story-card-word').textContent = item.word;
+      el('story-card-ipa').textContent = ipaFor(item.word);
+      el('story-card-pos').textContent = item.pos;
+      el('story-card-def').textContent = item.correct.text;
+      el('story-card-note').textContent = item.note || '';
+      pose('point');
+    }
+
+    if (run.step === 'apply') {
+      el('story-apply-sentence').innerHTML = esc(item.apply.sentence).replace(/_{3,}/g, '<span class="story-blank">______</span>');
+      el('story-apply-options').innerHTML = item.apply.options.map(function (w, i) {
+        return '<button type="button" data-action="story-apply" data-index="' + i + '">' + esc(w) + '</button>';
+      }).join('');
+      var afb = el('story-apply-feedback');
+      afb.className = 'feedback';
+      afb.innerHTML = '';
+      el('story-apply-next').hidden = true;
+      el('story-apply-next').textContent = (run.index === run.items.length - 1) ? 'Finish the round' : 'Next word';
+      pose('look');
+    }
+  }
+
+  function chooseMeaning(index) {
+    if (!run || run.step !== 'infer') return;
+    var item = current();
+    var chosen = item.options[index];
+    if (!chosen) return;
+    var buttons = el('story-infer-options').querySelectorAll('button');
+    if (!buttons.length || buttons[0].disabled) return;
+    var correct = chosen.text === item.correct.text;
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = true;
+      if (item.options[i].text === item.correct.text) buttons[i].className = 'correct';
+      else if (i === index) buttons[i].className = 'incorrect';
+    }
+    run.answers.push({
+      word: item.word,
+      prompt: 'What does “' + item.word + '” mean in the story?',
+      chosen: chosen.text,
+      correct: correct,
+      explanation: item.correct.text + ' ' + item.explain,
+      skill: 'infer'
+    });
+    try { recordLearning(item.word, 'infer', correct, run.id); } catch (e) {}
+    var fb = el('story-infer-feedback');
+    fb.className = 'feedback ' + (correct ? 'good' : 'bad');
+    if (correct) {
+      fb.innerHTML = '<strong>Correct.</strong><p><b>' + esc(item.word) + '</b> means ' + esc(item.correct.text) + '</p><p class="story-clue">' + esc(item.explain) + '</p>';
+    } else {
+      fb.innerHTML = '<strong>Not quite. ' + esc(item.word) + ' means ' + esc(item.correct.text) + '</strong>'
+        + '<p><b>You picked “' + esc(chosen.text) + '”.</b> That is what <b>' + esc(chosen.word) + '</b> means, so it does not fit this story.</p>'
+        + '<p class="story-clue">' + esc(item.explain) + '</p>';
+    }
+    el('story-hint-btn').hidden = true;
+    el('story-infer-next').hidden = false;
+    react(correct ? 'right' : 'wrong');
+  }
+
+  function showHint() {
+    if (!run || run.step !== 'infer') return;
+    var item = current();
+    var left = item.hints.length - run.hintsThis;
+    if (left <= 0) return;
+    var text = item.hints[run.hintsThis];
+    run.hintsThis++;
+    run.hintsUsed++;
+    var box = el('story-hint-box');
+    box.hidden = false;
+    box.textContent = box.textContent ? (box.textContent + ' ' + text) : text;
+    var btn = el('story-hint-btn');
+    btn.textContent = 'Need another hint?';
+    btn.hidden = (item.hints.length - run.hintsThis) <= 0;
+    /* Word Search already flags a word when a hint is used; the story round does the same. */
+    try { var p = progressFor(item.word); p.flagged = true; p.due = Date.now(); saveUser(); } catch (e) {}
+    react('hint', text);
+    pose('thinking');
+  }
+
+  function chooseApply(index) {
+    if (!run || run.step !== 'apply') return;
+    var item = current();
+    var chosen = item.apply.options[index];
+    if (!chosen) return;
+    var buttons = el('story-apply-options').querySelectorAll('button');
+    if (!buttons.length || buttons[0].disabled) return;
+    var correct = chosen === item.word;
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].disabled = true;
+      if (item.apply.options[i] === item.word) buttons[i].className = 'correct';
+      else if (i === index) buttons[i].className = 'incorrect';
+    }
+    run.answers.push({
+      word: item.word,
+      prompt: item.apply.sentence,
+      chosen: chosen,
+      correct: correct,
+      explanation: 'In a new sentence, ' + item.word + ' means ' + item.correct.text,
+      skill: 'apply'
+    });
+    try { recordLearning(item.word, 'apply', correct, run.id); } catch (e) {}
+    var fb = el('story-apply-feedback');
+    fb.className = 'feedback ' + (correct ? 'good' : 'bad');
+    fb.innerHTML = correct
+      ? '<strong>Correct.</strong><p><b>' + esc(item.word) + '</b> fits this sentence.</p>'
+      : '<strong>Not quite. The word is ' + esc(item.word) + '.</strong><p><b>You picked ' + esc(chosen) + '.</b> It does not fit this sentence.</p>';
+    el('story-apply-next').hidden = false;
+    react(correct ? 'right' : 'wrong');
+  }
+
+  function nextItem() {
+    if (!run) return;
+    if (run.index < run.items.length - 1) {
+      run.index++;
+      run.step = 'read';
+      render();
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+    } else {
+      finishRound();
+    }
+  }
+
+  function finishRound() {
+    if (!run || run.ending) return;
+    var answers = run.answers.slice();
+    var total = answers.length;
+    var correct = answers.filter(function (a) { return a.correct; }).length;
+    var pct = total ? correct / total : 0;
+    /* Same shape as the rest of the app: 2 XP per correct answer (the Context
+       Clues rate), the 60% gate, and Word Search's price of 3 XP per hint. */
+    var xp = pct >= 0.6 ? Math.max(5, correct * 2 - 3 * run.hintsUsed) : 0;
+    var detail = 'Two answers for each word: what it means, then using it in a new sentence. '
+      + (run.hintsUsed ? run.hintsUsed + ' hint' + (run.hintsUsed === 1 ? '' : 's') + ' used. ' : '')
+      + (pct >= 0.6 ? '' : 'Score 60% or more to earn XP. ')
+      + 'These words now count towards mastery and come back in Today’s review when they are due.';
+    run.ending = true;
+    react('finish');
+    var finished = run;
+    setTimeout(function () {
+      run = null;
+      try { finishRun(finished, { score: correct + ' / ' + total + ' (' + Math.round(pct * 100) + '%)', correct: correct, total: total, xp: xp, detail: detail }); }
+      catch (e) { try { navigate('results'); } catch (e2) {} }
+    }, 1200);
+  }
+
+  /* ---------- entry point: inside the existing Context Clues dialog ---------- */
+  function addStoryEntry(mode) {
+    if (mode !== 'context') return;
+    var host = el('variant-buttons');
+    if (!host) return;
+    var items = itemsForUnit(currentUnit);
+    if (!items.length) return;
+    if (host.querySelector('[data-action="story-start"]')) return;
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('data-action', 'story-start');
+    button.innerHTML = 'Read and infer<small>' + items.length + ' words · a short story for each · a hint if you need one</small>';
+    host.insertBefore(button, host.firstChild);
+    var note = el('variant-description');
+    if (note) note.textContent = 'Read a short story, work out what the word means, then use it in a new sentence. The sentence sets below are the same practice without the story.';
+  }
+
+  document.addEventListener('click', function (event) {
+    var button = event.target && event.target.closest ? event.target.closest('[data-action]') : null;
+    if (!button || button.disabled) return;
+    var action = button.dataset.action || '';
+    if (action.indexOf('story-') !== 0) return;
+    event.preventDefault();
+    if (action === 'story-start') {
+      try { document.querySelectorAll('dialog[open]').forEach(function (d) { d.close(); }); } catch (e) {}
+      startRound();
+    } else if (action === 'story-read-done') {
+      if (run) { run.step = 'infer'; render(); }
+    } else if (action === 'story-hint') {
+      showHint();
+    } else if (action === 'story-meaning') {
+      chooseMeaning(Number(button.dataset.index));
+    } else if (action === 'story-infer-next') {
+      if (run) { run.step = 'card'; render(); }
+    } else if (action === 'story-audio') {
+      var item = current();
+      if (item) { try { playAudio(item.word); } catch (e) {} }
+    } else if (action === 'story-card-next') {
+      if (run) { run.step = 'apply'; render(); }
+    } else if (action === 'story-apply') {
+      chooseApply(Number(button.dataset.index));
+    } else if (action === 'story-apply-next') {
+      nextItem();
+    }
+  });
+
+  /* Wrap the dialog opener so the story entry appears inside the same card. */
+  try {
+    var openOriginal = (typeof openVariantModal === 'function') ? openVariantModal : window.openVariantModal;
+    if (typeof openOriginal === 'function') {
+      var wrapped = function (mode) { openOriginal(mode); try { addStoryEntry(mode); } catch (e) {} };
+      try { openVariantModal = wrapped; } catch (e) {}
+      try { window.openVariantModal = wrapped; } catch (e) {}
+    }
+  } catch (e) {}
+
+  /* Leaving the story view stops any word audio that is still playing. */
+  try {
+    var navOriginal = navigate;
+    if (typeof navOriginal === 'function') {
+      var navWrapped = function (view, push) {
+        if (currentView === 'story' && view !== 'story') { try { stopAudio(); } catch (e) {} showMascot(false); }
+        return navOriginal(view, push);
+      };
+      try { navigate = navWrapped; } catch (e) {}
+      try { window.navigate = navWrapped; } catch (e) {}
+    }
+  } catch (e) {}
+
+  window.OqabStoryRound = {
+    start: startRound,
+    itemsForUnit: itemsForUnit,
+    hasContent: function (unit) { return itemsForUnit(unit).length > 0; }
+  };
 })();
 </script>
 </body>
