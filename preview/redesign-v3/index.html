@@ -28,10 +28,21 @@
      inset far enough that a wings-open bird (about 184 px) stays inside the
      photo and clear of the page edge. On a phone it moves to the bottom-left
      so the left-facing pose looks into the text column. */
-  .hero__portrait{position:relative}
+  /* The photo crops itself with its own 50% radius, so the figure never needed to clip
+     anything except the mascot that docks to its corner. */
+  .hero__portrait{position:relative;overflow:visible!important}
   .hero__portrait .mascot-slot{position:absolute!important;left:auto!important;top:auto!important;
-    right:80px!important;bottom:0!important;width:1px!important;height:1px!important;
+    right:-101px!important;bottom:0!important;width:1px!important;height:1px!important;
     display:block!important;margin:0!important;pointer-events:none}
+  /* Anchor 55px right of the photo edge at 1280. The bird is a fixed size while the photo
+     walks toward the page edge as the window narrows, so below 1280 the offset ramps in and
+     the wings-open ink always finishes inside the page edge. */
+  @media (min-width:1200px) and (max-width:1279px){
+    .hero__portrait .mascot-slot{right:calc(-101px + (1280px - 100vw)*0.7)!important}
+  }
+  @media (min-width:1001px) and (max-width:1199px){
+    .hero__portrait .mascot-slot{right:calc(-45px + (1200px - 100vw)*0.16)!important}
+  }
   @media (max-width:600px){
     .hero__portrait .mascot-slot{right:auto!important;left:-40px!important;bottom:0!important}
   }
