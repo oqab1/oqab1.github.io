@@ -444,7 +444,7 @@ html.oq-unified #nav.nav{display:none!important}
   --oq-navy:#17324B;  --oq-navy-2:#1F3F5C; --oq-navy-deep:#0B1D2B;
   --oq-gold:#BE9A55;  --oq-gold-soft:#E8D9B4;
   --oq-ink:#1B2A34;   --oq-ink-soft:#33434E; --oq-muted:#5C6B76;
-  --oq-paper:#FFFDF8; --oq-cream:#F8F5EC;  --oq-line:#E1DAC7;
+  --oq-paper:#FFFDF8; --oq-cream:#F8F5EC;  --oq-line:#E1DAC7;--oq-green-tint:#EAEEE8;--oq-gold-tint:#F3EBDB;--oq-danger-tint:#F5EAE4;--oq-neutral-tint:#F0ECE0;
   --oq-danger:#9C3B2E;
   --oq-pu-steal:#7C3B57; --oq-pu-swap:#2F6B54; --oq-pu-freeze:#245C77;
   --oq-pu-double:#8C5A1E; --oq-pu-fifty:#4A4E77; --oq-pu-shield:#5A6B3A;
