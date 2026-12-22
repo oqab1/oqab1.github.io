@@ -22,7 +22,7 @@
   'use strict';
   if (w.OqabMascot) return;
 
-  var VERSION = '1.1.3';
+  var VERSION = '1.2.0';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -312,6 +312,49 @@
        once stopped a slot move from moving the character at all, and it forced
        the page into margin overrides to compensate. If the character looks
        wrong on a page, fix the slot, not this function. */
+    /* ---- phone: the feet stand on the slot's bottom line ----
+       The drawings put the feet a little above the component's anchor, and how
+       far depends on the drawing. Rather than hard-code that per pose, read the
+       drawn ink's bottom edge once per pose and move the mount so the feet land
+       on the slot's bottom line. Desktop keeps the page's own placement. */
+    var inkFrac = {};
+    function inkBottomFrac(im, name, cb) {
+      if (Object.prototype.hasOwnProperty.call(inkFrac, name)) { cb(inkFrac[name]); return; }
+      var f = null;
+      try {
+        var c = d.createElement('canvas');
+        c.width = im.naturalWidth; c.height = im.naturalHeight;
+        var g = c.getContext('2d'); g.drawImage(im, 0, 0);
+        var px = g.getImageData(0, 0, c.width, c.height).data;
+        for (var y = c.height - 1; y >= 0 && f === null; y--) {
+          for (var x = 0; x < c.width; x++) {
+            if (px[(y * c.width + x) * 4 + 3] > 24) { f = (y + 1) / c.height; break; }
+          }
+        }
+      } catch (e) { f = null; }
+      inkFrac[name] = f;
+      cb(f);
+    }
+    function levelFeet() {
+      try {
+        var vw = w.innerWidth || d.documentElement.clientWidth;
+        if (vw > 480) return;
+        var im = (layerA.getAttribute('src') ? layerA : layerB);
+        if (!im || !im.naturalWidth || !im.getBoundingClientRect) return;
+        var name = current || 'idle';
+        var hr = host.getBoundingClientRect();
+        inkBottomFrac(im, name, function (f) {
+          if (f == null) return;
+          var r = im.getBoundingClientRect();
+          if (!r.height) return;
+          var dy = Math.round(hr.bottom - (r.top + f * r.height));
+          if (!dy) return;
+          var cur = parseFloat(root.style.top) || 0;
+          root.style.setProperty('top', (cur + dy) + 'px', 'important');
+        });
+      } catch (e) {}
+    }
+
     function placeInSlot() {
       if (docked) return;
       /* the root is a zero-size anchor: it marks the character's ground point,
@@ -369,6 +412,7 @@
       root.style.setProperty('top', Math.round(top) + 'px', 'important');
       root.style.setProperty('right', 'auto', 'important');
       root.style.setProperty('bottom', 'auto', 'important');
+      levelFeet();
     }
     var resizeTimer = null;
     function onResize() {
@@ -387,7 +431,7 @@
     function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
     function clearTimers() { timers.forEach(clearTimeout); timers = []; }
 
-    var INK = {idle:[-261,-1654,1070,2229],open:[-931,-1182,2468,1744],t01:[-640,-1542,1920,2119],t02:[-766,-1147,2130,1469],f01:[-669,-1737,1874,1391],f02:[-599,-1459,1839,1112],f03:[-762,-1057,1785,680],f04:[-699,-1057,1736,752],f05:[-601,-1057,1642,1300],f06:[-606,-1057,1651,1712],l01:[-714,-1655,1976,2084],l02:[-794,-1186,2253,1766],blink:[-331,-1152,669,1300],celebrate:[-591,-1145,1181,1300],encourage:[-369,-1145,735,1293],look:[-339,-1152,676,1300],point:[-591,-1152,1189,1300],reading:[-450,-1152,899,1300],sleep:[-354,-1145,698,1300],thinking:[-398,-1145,787,1300],wave:[-487,-1152,966,1300]};
+    var INK = {idle:[-842, -1622, 2186, 2197],open:[-931,-1182,2468,1744],t01:[-640,-1542,1920,2119],t02:[-766,-1147,2130,1469],f01:[-669,-1737,1874,1391],f02:[-599,-1459,1839,1112],f03:[-762,-1057,1785,680],f04:[-699,-1057,1736,752],f05:[-601,-1057,1642,1300],f06:[-606,-1057,1651,1712],l01:[-714,-1655,1976,2084],l02:[-794,-1186,2253,1766],blink:[-331,-1152,669,1300],celebrate:[-896, -1641, 2227, 2216],encourage:[-369,-1145,735,1293],look:[-339,-1152,676,1300],point:[-591,-1152,1189,1300],reading:[-939, -1697, 2285, 2272],sleep:[-354,-1145,698,1300],thinking:[-398,-1145,787,1300],wave:[-487,-1152,966,1300]};
     /* the drawing's real footprint, in the same units as the anchor: the canvas
        is 2600 wide but the character inside it is not, and sizing the box to the
        canvas is what hung the bird out of a narrow slot and widened the page */
@@ -438,7 +482,7 @@
     /* Only the V6 drawings exist on the server. A state that asks for a
        drawing we do not have falls back to the standing pose instead of
        swapping in an empty layer, which is what a 404 src does. */
-    var ART = {idle:1,open:1,t01:1,t02:1,f01:1,f02:1,f03:1,f04:1,f05:1,f06:1,l01:1,l02:1};
+    var ART = {idle:1,open:1,t01:1,t02:1,f01:1,f02:1,f03:1,f04:1,f05:1,f06:1,l01:1,l02:1,reading:1,celebrate:1};
     function hasArt(n){ return !!ART[n]; }
 
     /* Crossfade to a pose. The two layers swap, so a change is a dissolve of
@@ -489,6 +533,7 @@
       place(front, name);
       var fc = front.parentNode, bc = back.parentNode;
       fc.style.transitionDuration = '0ms';
+      levelFeet();
       bc.style.transitionDuration = '0ms';
       front.src = srcFor(name);
       fc.classList.add('is-on');
