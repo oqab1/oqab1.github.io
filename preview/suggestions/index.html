@@ -127,6 +127,7 @@ header.site-header a{text-decoration:none}
     <a href="/preview/diagnostic/">Diagnostic</a>
     <a href="/preview/join/">Join a live quiz</a>
     <a href="/preview/account/">Account</a>
+    <a href="/preview/teacher/" id="oq-teacher-link" hidden>Teacher console</a>
     <a href="/preview/about/">About</a>
     <a href="/preview/suggestions/">Suggestions</a>
     <a href="/preview/privacy/">Privacy</a>
@@ -206,5 +207,24 @@ header.site-header a{text-decoration:none}
 <script src="/preview/redesign-v3/content.js?v=12"></script>
 <script src="/preview/redesign-v3/oqab-prefs.js?v=3"></script>
 <script src="/preview/redesign-v3/ds.js?v=16"></script>
+<script>
+/* the Teacher console entry: shown to a signed-in teacher only, the same
+   condition shared/nav.js used for its chip */
+(function () {
+  function sync(st) {
+    var a = document.getElementById('oq-teacher-link');
+    if (!a) return;
+    var on = (st && typeof st.isTeacher === 'boolean') ? st.isTeacher
+      : !!(window.OQTeacher && window.OQTeacher.state && window.OQTeacher.state.isTeacher);
+    a.hidden = !on;
+  }
+  try {
+    if (window.OQTeacher && window.OQTeacher.onChange) window.OQTeacher.onChange(sync);
+    else sync();
+    document.addEventListener('oq-account-ready', function () { sync(); });
+    document.addEventListener('oq:identity', function () { sync(); });
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
