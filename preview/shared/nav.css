@@ -423,3 +423,24 @@ html.oq-unified #nav.nav{display:none!important}
 .oqhead .oqhead-acct:not(.on){width:auto;height:auto;border-radius:999px;padding:3px 12px!important}
 .oqhead-acct.on .oqhead-av{width:38px;height:38px}
 .oqnav-acct-av{aspect-ratio:1/1;overflow:hidden}
+
+/* ---------- shared token layer, one place for every page that loads this file ----
+   Names are prefixed --oq- so they cannot collide with the page's own --green,
+   --navy and so on, whichever order this stylesheet and the page's inline style
+   load in. Definitions only: no rule here paints anything, so adding this file
+   changes nothing visually until a page asks for a token by name. */
+:root{
+  --oq-green:#2F6B54; --oq-green-2:#3E7D64; --oq-green-deep:#1F4B3C;
+  --oq-navy:#17324B;  --oq-navy-2:#1F3F5C; --oq-navy-deep:#0B1D2B;
+  --oq-gold:#BE9A55;  --oq-gold-soft:#E8D9B4;
+  --oq-ink:#1B2A34;   --oq-ink-soft:#33434E; --oq-muted:#5C6B76;
+  --oq-paper:#FFFDF8; --oq-cream:#F8F5EC;  --oq-line:#E1DAC7;
+  --oq-danger:#9C3B2E;
+  --oq-pu-steal:#7C3B57; --oq-pu-swap:#2F6B54; --oq-pu-freeze:#245C77;
+  --oq-pu-double:#8C5A1E; --oq-pu-fifty:#4A4E77; --oq-pu-shield:#5A6B3A;
+  --oq-font-ui:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;
+  --oq-font-teach:"Atkinson Hyperlegible","Source Sans 3",system-ui,sans-serif;
+  --oq-font-ar:"Cairo","Segoe UI",system-ui,sans-serif;
+  --oq-r-sm:10px; --oq-r-md:14px; --oq-r-lg:20px; --oq-r-pill:999px;
+  --oq-sp-1:.35rem; --oq-sp-2:.6rem; --oq-sp-3:.9rem; --oq-sp-4:1.35rem; --oq-sp-5:2rem;
+}
