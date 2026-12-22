@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FAF7EF">
 <meta name="description" content="Second interactive design prototype of the Oqab English home page. Demo data only.">
 <link rel="icon" href="/preview/assets/logo/favicon.ico">
-<link rel="stylesheet" href="oqab-ds.css?v=17">
+<link rel="stylesheet" href="oqab-ds.css?v=18">
 <style>
   .proto-bar{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;background:var(--navy);color:var(--on-dark);font-size:.78rem;font-weight:650;padding:.42rem var(--gutter)}
   .proto-bar b{color:var(--gold);font-size:.8rem;font-weight:600}
@@ -84,23 +84,31 @@
   /* Anchor 55px right of the photo edge at 1280. The bird is a fixed size while the photo
      walks toward the page edge as the window narrows, so below 1280 the offset ramps in and
      the wings-open ink always finishes inside the page edge. */
-  @media (min-width:1200px) and (max-width:1279px){
-    .hero__portrait .mascot-slot{right:calc(-101px + (1280px - 100vw)*0.7)!important}
-  }
-  @media (min-width:1001px) and (max-width:1199px){
-    .hero__portrait .mascot-slot{right:calc(-45px + (1200px - 100vw)*0.16)!important}
-  }
+  /* One offset at every width. The old ramps pulled the bird back toward the
+     photo as the window narrowed, so at 1024 it stood inside the portrait
+     instead of on its outer edge. The anchor is the bird's ground point, so a
+     constant offset keeps the same relationship to the photo's rim at 1024,
+     1280 and 1440 alike, in both themes. */
   /* On a phone the header row cannot hold the inline reading-size group and the four
      tool buttons: the row measured 488px wide on a 360, 390 and 430 viewport and pushed
      the icons past the edge. Reading size lives in the display-settings panel, so the
      inline group goes and the three controls the user asked for stay. */
   @media (max-width:600px){
     .hero__portrait .mascot-slot{right:auto!important;left:86px!important;bottom:0!important}
+    /* One line: the logo, the name, search and the menu. Reading size, display
+       settings and the account link live in the drawer, where the menu already is. */
     .hdr__tools .textsize{display:none!important}
+    .hdr__tools [data-pop-toggle],
+    .hdr__tools a.icon-btn[aria-label="Your account"]{display:none!important}
     .hdr__tools{gap:.2rem!important}
-    .hdr__tools .icon-btn{width:36px!important;height:36px!important}
+    .hdr__tools .icon-btn{width:40px!important;height:40px!important}
     .brand__name{font-size:.95rem!important}
+    .drawer__panel .drawer__set{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+      width:100%;padding:.85rem .6rem;border:0;border-bottom:1px solid var(--line);background:none;
+      font:inherit;font-weight:650;color:var(--ink);text-align:start;cursor:pointer}
+    .drawer__panel .drawer__set:hover{background:var(--surface)}
   }
+  @media (min-width:601px){ .drawer__panel .drawer__set{display:none} }
 </style>
 </head>
 <body>
@@ -185,6 +193,8 @@
     <a href="dashboard.html">Student dashboard</a>
     <a href="lesson.html">Lesson prototype</a>
     <a href="game.html">Game prototype</a>
+    <button class="drawer__set" type="button" data-drawer-settings>Display settings<span aria-hidden="true">A</span></button>
+    <a href="/preview/account/">Your account</a>
   </div>
 </div>
 
@@ -664,5 +674,19 @@
     try { window.oqabMascot = OqabMascot.mount(slot, {}); } catch (e) {}
   });
   </script>
+<script>
+  /* Phone: display settings sit in the drawer. This row opens the same panel the
+     header button opens, and closes the drawer behind it. */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-drawer-settings]');
+    if (!b) return;
+    e.preventDefault();
+    var drawer = document.querySelector('.drawer');
+    if (drawer) drawer.classList.remove('is-open');
+    document.body.classList.remove('is-locked');
+    var t = document.querySelector('.hdr [data-pop-toggle]');
+    if (t) t.click();
+  });
+</script>
 </body>
 </html>
