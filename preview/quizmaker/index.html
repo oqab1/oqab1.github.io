@@ -21,7 +21,7 @@
 :root{--scale:1;--yellow:#D9A441;--gold:#fbb040;--teal:#1a9fb7;--red:#f5513e;--blue:#1F6B4F;--pink:#ee3a72;--purple:#7c3fc4;--green:#1F6B4F;--dark:#3d3d3d;--ink:#2b2b2b}
 *{box-sizing:border-box}
 html{font-size:calc(16px * var(--scale))}
-body{margin:0;font-family:"Bree Serif",Georgia,"Times New Roman",serif;color:var(--ink);background:#f6f2ea radial-gradient(circle at 20px 20px,#e7dfd0 2px,transparent 3px) 0 0/40px 40px;min-height:100vh}
+body{margin:0;font-family:var(--oq-font-ui,"Source Sans 3","Segoe UI",system-ui,sans-serif);color:var(--ink);background:#f6f2ea radial-gradient(circle at 20px 20px,#e7dfd0 2px,transparent 3px) 0 0/40px 40px;min-height:100vh}
 body.play,body.mode-bg{background:repeating-linear-gradient(135deg,#0b2545 0 90px,#123566 90px 180px)}body.play .topbar h2,body.play .topbar .pill{color:#fff}body.play .credit{color:#FAF7EF}body.play .credit a{color:#D9A441}
 button{font-family:inherit;font-size:1rem;cursor:pointer;border:0;color:#fff;border-radius:.4rem;padding:.6rem 1rem;min-height:2.75rem;line-height:1.1}
 button:disabled{opacity:.45;cursor:not-allowed}
@@ -293,7 +293,7 @@ html.dark .qbar{background:#232c3f;color:#f4f0e6;border-color:rgba(255,255,255,.
 html.dark .oqsearch-l{color:#e9e2d3}
 html.dark .oqsearch input{background:#1b2c46;color:#f6f2ea;border-color:#4d6a8f}
 html.dark .oqsearch-none{color:#ffb3a7}
-</style><link rel="stylesheet" href="/shared/nav.css?v=v1.30">
+</style><link rel="stylesheet" href="/preview/shared/nav.css?v=v1.34">
 <!-- oq:icons - one shared brand icon set for every section -->
 <link rel="icon" href="/assets/logo/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/logo/favicon-16.png">
