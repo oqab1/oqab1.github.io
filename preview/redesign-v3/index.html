@@ -1,31 +1,57 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-textsize="m" data-font="mixed">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Oqab English Â· Design prototype v2 â Lesson</title>
-<meta name="theme-color" content="#FAF7EF">
+<title>Oqab English Â· Typeface comparison â Source Sans 3 vs Atkinson Hyperlegible</title>
 <link rel="icon" href="/preview/assets/logo/favicon.ico">
 <link rel="stylesheet" href="oqab-ds.css?v=24">
 <style>
-  .proto-bar{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;background:var(--navy);color:var(--on-dark);font-size:.78rem;font-weight:650;padding:.42rem var(--gutter)}
-  .proto-bar b{color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+  .cmp>div{background:var(--paper);padding:clamp(1rem,2.2vw,1.8rem)}
+  .cmp h3{font-size:1rem;font-weight:600;color:var(--muted);margin-bottom:.9rem;font-family:var(--font-ui)}
+  .cmp .stem{font-size:1.35rem;line-height:1.5;margin-bottom:.9rem}
+  .cmp .opt{margin-bottom:.5rem}
+  .cmp p{font-size:1rem}
+  .sA{font-family:'Source Sans 3',sans-serif}
+  .sB{font-family:'Atkinson Hyperlegible',sans-serif}
+  .spec{font-size:2.1rem;letter-spacing:.02em;margin:.2rem 0 1rem}
+  .spec small{font-size:.8rem;display:block;color:var(--muted);letter-spacing:0;font-family:var(--font-ui)}
+  .pairs{display:grid;grid-template-columns:repeat(2,1fr);gap:.4rem 1.2rem;font-size:1.05rem}
+  .pairs span{color:var(--muted);font-size:.8rem;font-family:var(--font-ui)}
+  @media (max-width:860px){.cmp{grid-template-columns:1fr}}
+  /* The character belongs to the head, not the viewport: it stands in the head's
+     bottom-right corner and scrolls away with it, the same as the vocabulary page.
+     The design system pins .mascot-slot to the corner with !important; this page
+     rule wins on specificity so the bird is a place in the page, not a floating
+     companion over the cards. */
+  main > section:first-of-type{position:relative;padding-bottom:.5rem;overflow-x:clip}
+  main > section:first-of-type .mascot-slot{position:absolute!important;left:auto!important;right:1.5rem!important;top:auto!important;bottom:0!important;width:1px!important;height:1px!important}
 </style>
 </head>
 <body>
+<div class="proto-bar"><b>Prototype v3</b> typeface test Â· real page text, same size, same colour</div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m16 16 4 4"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m16 16 4 4"/></symbol>
   <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M4.8 20c.6-3.6 3.6-5.6 7.2-5.6s6.6 2 7.2 5.6"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="m5 13 4.5 4.5L19 7"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h13M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 10v4h3l4 3.5v-11L8 10zM16 9.5a4 4 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></symbol>
+  <symbol id="i-practice" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 6.5h7v13H4zM13 6.5h7v13h-7z"/></symbol>
+  <symbol id="i-vocab" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M8 8h6M8 12h6"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="m9 4 6 2 5-2v14l-5 2-6-2-5 2V6zM9 4v14M15 6v14"/></symbol>
+  <symbol id="i-grammar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 7h10M4 12h16M4 17h7"/><circle cx="18" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-skill" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-quiz" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 4h14v16H5zM8.5 9h7M8.5 13h7M8.5 17h4"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 13.7 9l5.5 1.7-5.5 1.7L12 18l-1.7-5.6L4.8 10.7 10.3 9z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8m-3.1 4c-.2 0-.5.1-.7.4-.3.3-.8.8-.8 1.9s.8 2.2 1 2.4c.1.2 1.6 2.6 4 3.5 1.9.8 2.3.6 2.7.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.3-1.7-.8c-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.6-.4z"/></symbol>
 </svg>
-
-<div class="proto-bar"><b>Prototype v3</b> lesson Â· content pulled verbatim from the live item bank Â· demo progress</div>
-<div class="progress-rail"><i></i></div>
 
 <header class="site-header">
   <div class="wrap hdr">
@@ -34,7 +60,7 @@
       <span class="brand__name">Oqab English<small>Mr. Ahmed Oqab</small></span>
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="/preview/oqab-games/" aria-current="page">Practice</a>
+      <a href="/preview/oqab-games/">Practice</a>
       <a href="vocabulary.html">Vocabulary</a>
       <a href="/preview/map-training/">MAP</a>
       <a href="/preview/grammar-grade-7/">Grammar</a>
@@ -87,172 +113,91 @@
   <div class="drawer__panel">
     <div class="drawer__head"><span class="brand__name">Oqab English<small>Menu</small></span>
       <button class="icon-btn" data-drawer-close aria-label="Close menu"><svg><use href="#i-close"/></svg></button></div>
-    <a href="/preview/grammar-grade-7/">All grammar lessons</a>
-    <a href="vocabulary.html">Vocabulary</a>
-    <a href="dashboard.html">Student dashboard</a>
-    <a href="game.html">Game prototype</a>
     <a href="index.html">Prototype home</a>
+    <a href="lesson.html">Lesson</a>
   </div>
 </div>
 
-<main data-lesson>
-  <section class="lesson-hero">
+<main>
+  <section class="section section--tight">
     <div class="wrap">
-      <nav class="crumbs" aria-label="Breadcrumb">
-        <a href="index.html">Home</a><span>âº</span><a href="/preview/grammar-grade-7/">Grammar Â· Grade 7</a><span>âº</span><span>Unit 1 Â· Lesson 1</span>
-      </nav>
-      <h1>Kinds of Sentences: Declarative and Interrogative</h1>
+      <p class="eyebrow">Typography test</p>
+      <h1>Source Sans 3 or Atkinson Hyperlegible</h1>
+      <p class="lead" style="max-width:62ch">The same real lesson text, the same size and colour, side by side. Nothing else on the page changes, so the choice is only about the letterforms.</p>
       <div class="mascot-slot" data-oqab-mascot-slot="corner" data-oqab-dock="slot" data-mascot-slot="corner"></div>
-      <div class="lesson-meta">
-        <span class="chip">Unit 1</span>
-        <span class="chip chip--gold">Lesson 1</span>
-        <span class="chip chip--line">5 minutes</span>
-        <span class="chip chip--line">30 questions</span>
-        <span class="chip chip--line">Book page 47</span>
-      </div>
-      <div class="lprog">
-        <span data-lprog-label>0 of 4 steps</span>
-        <span class="lprog__bar"><span class="lprog__fill"></span></span>
-        <span>Lesson progress</span>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="cmp">
+        <div class="sA">
+          <h3>Source Sans 3 â 400 / 600 / 700</h3>
+          <div class="spec">I l 1 &nbsp; Il1 &nbsp; 0 O &nbsp; 5 S<small>Capital i, lower-case L, figure one</small></div>
+          <p class="stem">Which sentence is interrogative?</p>
+          <div class="opt"><span class="opt__key">A</span> The library opens at eight in the morning.</div>
+          <div class="opt"><span class="opt__key">B</span> When does the library open?</div>
+          <p>A sentence is a group of words that expresses a complete thought. A declarative sentence makes a statement and ends with a period. An interrogative sentence asks a question and ends with a question mark.</p>
+          <p style="margin-top:.8rem"><b>Explanation.</b> âWhen does the library open?â asks something, so it is interrogative.</p>
+        </div>
+        <div class="sB">
+          <h3>Atkinson Hyperlegible â 400 / 700</h3>
+          <div class="spec">I l 1 &nbsp; Il1 &nbsp; 0 O &nbsp; 5 S<small>Capital i, lower-case L, figure one</small></div>
+          <p class="stem">Which sentence is interrogative?</p>
+          <div class="opt"><span class="opt__key">A</span> The library opens at eight in the morning.</div>
+          <div class="opt"><span class="opt__key">B</span> When does the library open?</div>
+          <p>A sentence is a group of words that expresses a complete thought. A declarative sentence makes a statement and ends with a period. An interrogative sentence asks a question and ends with a question mark.</p>
+          <p style="margin-top:.8rem"><b>Explanation.</b> âWhen does the library open?â asks something, so it is interrogative.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <div class="wrap lesson-body">
-    <div class="lesson-main">
-      <section class="card step-card reveal" data-step>
-        <span class="step-card__n">Your goal</span>
-        <p style="font-family:var(--font-display);font-size:1.24rem;margin:.4rem 0 0">I can tell declarative sentences from interrogative sentences and punctuate each one correctly.</p>
-      </section>
-
-      <section class="card step-card reveal" data-step>
-        <span class="step-card__n">The rule</span>
-        <h2>Purpose first, punctuation second.</h2>
-        <p>A sentence is a group of words that expresses a complete thought. A <b>declarative</b> sentence makes a statement, begins with a capital letter, and ends with a period. An <b>interrogative</b> sentence asks a question, begins with a capital letter, and ends with a question mark.</p>
-        <ol class="rule-steps">
-          <li>Ask what the sentence does: does it tell something, or ask something?</li>
-          <li>A statement is declarative: <i>The library opens at eight.</i></li>
-          <li>A question is interrogative: <i>When does the library open?</i></li>
-          <li>Check the end mark last: a period for a statement, a question mark for a question.</li>
-        </ol>
-        <p style="margin-top:var(--sp-4)"><button class="btn btn--sm" data-complete>Mark the rule as read</button></p>
-      </section>
-
-      <section class="reveal">
-        <div class="gm" data-gm>
-          <div class="gm__chips" data-gm-chips></div>
-          <div class="gm__stage" data-gm-stage></div>
-          <p class="gm__note" data-gm-note></p>
-          <div class="gm__tools">
-            <button class="btn btn--sm" data-gm-toggle>Show the question</button>
-            <button class="btn btn--sm btn--ghost" data-gm-replay>Replay the movement</button>
-            <label style="font-size:.78rem;color:var(--muted)">Speed
-              <select data-gm-speed><option value="0.5">0.5Ã</option><option value="1" selected>1Ã</option><option value="1.6">1.6Ã</option></select>
-            </label>
-          </div>
-          <div class="gm__legend" data-gm-legend></div>
-        </div>
-      </section>
-
-      <div data-lesson-questions></div>
-
-      <section class="card reveal">
-        <p class="eyebrow">Finished the rule?</p>
-        <h2 style="font-size:1.3rem">Play the same set as a team game.</h2>
-        <p style="color:var(--muted)">The same set as a team game: 15 questions, one tile each, five teams, the approved scoring. The redesign changes the skin, not a rule.</p>
-        <a class="btn" href="game.html">Open the game prototype <svg class="ico"><use href="#i-arrow"/></svg></a>
-      </section>
-    </div>
-
-    <aside class="side">
-      <div class="card mastery">
-        <p class="eyebrow" style="justify-content:center">Lesson mastery</p>
-        <div class="ring" data-mastery data-pct="0">
-          <svg viewBox="0 0 100 100"><circle class="ring__track" cx="50" cy="50" r="45"/><circle class="ring__bar" cx="50" cy="50" r="45"/></svg>
-          <span class="ring__n">0%</span>
-        </div>
-        <p style="font-size:.84rem;color:var(--muted);margin:var(--sp-3) 0 0">Answer the questions to fill this. On the real page it saves to the student's account.</p>
-      </div>
-      <div class="card">
-        <p class="eyebrow" style="margin-bottom:.4rem">Next in Unit 1</p>
-        <ul class="next-list">
-          <li><a href="/preview/grammar-grade-7/lesson/">Lesson 2 Â· Kinds of Sentences: Exclamatory and Imperative</a><span class="tick">5 min</span></li>
-          <li><a href="/preview/grammar-grade-7/lesson/">Lesson 3 Â· Subjects and Predicates</a><span class="tick">6 min</span></li>
-          <li><a href="/preview/grammar-grade-7/lesson/">Lesson 6 Â· Simple and Compound Sentences</a><span class="tick">6 min</span></li>
-          <li><a href="/preview/grammar-grade-7/">Unit 1 review</a><span class="tick">30 Qs</span></li>
-        </ul>
-        <hr class="rule" style="margin:var(--sp-3) 0">
-        <a class="btn btn--sm btn--ghost" href="/preview/grammar-grade-7/" style="width:100%;justify-content:center">All Grade 7 grammar</a>
-      </div>
-      <div class="card" style="background:var(--gold-tint);border-color:rgba(217,164,65,.35)">
-        <p style="font-size:.86rem;margin:0 0 .5rem"><b>Word of the day</b> â <span data-wotd-word></span>. Five minutes of cards before the lesson makes the reading easier.</p>
-        <a class="btn btn--sm btn--gold" href="vocabulary.html">Open the cards</a>
-      </div>
-    </aside>
-  </div>
-
-  <section class="section section--tight" id="curriculum">
+  <section class="section section--tight">
     <div class="wrap">
-      <p class="eyebrow">Content architecture</p>
-      <h2>Two trial levels, one template</h2>
-      <p class="lead" style="max-width:64ch">Every row below is data, not a page. Two trial levels share unit names on purpose: the key, not the name, keeps their lessons and progress apart. Adding a book or a level is a new data entry against these templates; the lesson and game engines do not change.</p>
-      <div class="cur" data-curriculum="trial"></div>
-      <h3 style="margin:1.8rem 0 .6rem">Collision check</h3>
-      <div class="cur" data-collision></div>
+      <h2>What separates them</h2>
+      <div class="cmp" style="grid-template-columns:1fr">
+        <div>
+          <div class="pairs">
+            <div><span>Weights available</span><br>Source Sans 3: 200â900, plus italics â room for quiet hierarchy without bold everywhere.</div>
+            <div><span>Weights available</span><br>Atkinson: 400 and 700 only â hierarchy has to come from size and colour, not weight.</div>
+            <div><span>I / l / 1</span><br>Source Sans 3: distinguishable, but at distance the figure one and the lower-case L rely on the flag and base.</div>
+            <div><span>I / l / 1</span><br>Atkinson: designed so these three never look alike; the capital I carries crossbars.</div>
+            <div><span>At 18â20px on screen</span><br>Source Sans 3 sets compact and even; long paragraphs read quickly.</div>
+            <div><span>At 18â20px on screen</span><br>Atkinson sets wider with a taller x-height; fewer words per line, easier for a struggling reader.</div>
+            <div><span>Classroom projector</span><br>Source Sans 3 stays crisp but letters close up at 24px and above.</div>
+            <div><span>Classroom projector</span><br>Atkinson holds its shapes at 24â32px; the intended use is exactly this.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="card" style="padding:clamp(1rem,2.5vw,1.8rem)">
+        <h2 style="margin-bottom:.5rem">Recommendation</h2>
+        <p><b>Source Sans 3 for the interface, Atkinson Hyperlegible for the teaching text.</b> The interface benefits from Source Sans 3's weight range and compact setting â navigation, labels and buttons stay quiet without turning bold. The words a student must actually read â questions, options, explanations, definitions and the grammar animation â go in Atkinson, because at classroom distance the difference between I, l and 1 decides whether a child answers correctly, and its wider setting slows reading in a useful way.</p>
+        <p style="margin-top:.6rem">This is the âMixedâ setting in the display menu, and it is what the five prototypes ship with. Two other settings are there for him to try: all Source Sans 3, and all Atkinson. If he prefers one face for everything, the switch is one click and every page follows.</p>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
-  <div class="wrap"><div class="foot__bottom" style="margin-top:0;border-top:0">
-    <span>Â© 2026 Oqab English</span>
-    <span class="ver">design prototype Â· v3.0</span>
-  </div></div>
+  <div class="wrap foot">
+    <div class="foot__bottom"><span>Â© 2026 Oqab English</span><span class="ver">design prototype Â· v3.0</span></div>
+  </div>
 </footer>
-
 <script src="content-data.js?v=12"></script>
 <script src="content.js?v=12"></script>
-<script>
-  /* lesson questions, built from the originals so nothing is re-typed */
-  (function () {
-    var host = document.querySelector("[data-lesson-questions]");
-    var C = window.OQAB_CONTENT;
-    if (!host || !C || !C.quiz) return;
-    C.quiz.questions.slice(0, 4).forEach(function (q, n) {
-      var card = document.createElement("section");
-      card.className = "card q-card reveal";
-      card.setAttribute("data-q", "");
-      if (n === 0) card.setAttribute("data-step", "");
-      var html = '<p class="eyebrow" style="margin-bottom:.5rem">' + (n < 2 ? "Worked example " + (n + 1) : "Practice Â· question " + n) + "</p>" +
-        '<p class="q-card__stem"></p><div class="q-opts"></div><div class="feedback"></div>' +
-        '<div class="explain" hidden><div class="explain__row"><span class="explain__k">Why</span><span class="q-why"></span></div>' +
-        '<div class="explain__row"><span class="explain__k">Item</span><span class="q-id"></span></div></div>';
-      card.innerHTML = html;
-      card.querySelector(".q-card__stem").textContent = q.q;
-      card.querySelector(".q-why").textContent = q.w;
-      card.querySelector(".q-id").textContent = q.id + " Â· from the live item bank";
-      var opts = card.querySelector(".q-opts");
-      q.o.forEach(function (o, i) {
-        var b = document.createElement("button");
-        b.type = "button"; b.className = "opt";
-        b.dataset.correct = i === q.a ? "1" : "0";
-        b.innerHTML = '<span class="opt__key">' + "ABCD"[i] + "</span><span></span>";
-        b.lastChild.textContent = o;
-        opts.appendChild(b);
-      });
-      host.appendChild(card);
-    });
-  })();
-</script>
 <script src="oqab-prefs.js?v=3"></script>
 <script src="ds.js?v=16"></script>
-<script src="curriculum.js?v=3"></script>
-<script>if (window.renderCurriculum) renderCurriculum();</script>
   <script src="https://oqab1.github.io/preview/mascot/oqab-mascot.js?v=1.4.1" defer></script>
   <script>
-  /* Mount the mascot into the slot this page owns. The component does not self-mount,
-     and it is left untouched: this only asks it to dock. Guarded so a future self-mount
-     in the component, or a missing script, cannot double-mount or throw. */
+  /* Mount the mascot into the slot this page owns. The component does not self-mount
+     on every page, and it is left untouched: this only asks it to dock. Guarded so a
+     self-mount inside the component, or a missing script, cannot double-mount or throw. */
   document.addEventListener('DOMContentLoaded', function () {
     var slot = document.querySelector('[data-oqab-mascot-slot]');
     if (!slot || !window.OqabMascot || !OqabMascot.mount) return;
