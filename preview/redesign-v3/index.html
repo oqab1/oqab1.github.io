@@ -23,6 +23,18 @@
   .sr-item:hover{background:var(--paper-2);text-decoration:none}
   .sr-item small{color:var(--muted);font-size:.74rem;font-family:ui-monospace,Menlo,monospace}
   .sr-empty{color:var(--muted);font-size:.9rem;padding:.8rem}
+
+  /* the mascot's landing point: a small anchor at the photo's bottom-right,
+     inset far enough that a wings-open bird (about 184 px) stays inside the
+     photo and clear of the page edge. On a phone it moves to the bottom-left
+     so the left-facing pose looks into the text column. */
+  .hero__portrait{position:relative}
+  .hero__portrait .mascot-slot{position:absolute!important;left:auto!important;top:auto!important;
+    right:100px!important;bottom:0!important;width:1px!important;height:1px!important;
+    display:block!important;margin:0!important;pointer-events:none}
+  @media (max-width:600px){
+    .hero__portrait .mascot-slot{right:auto!important;left:100px!important;bottom:0!important}
+  }
 </style>
 </head>
 <body>
@@ -123,7 +135,7 @@
 
 <main>
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero" data-oqab-hero>
     <div class="wrap hero__grid">
       <div class="hero__copy">
         <div class="hero__eyebrow-row">
@@ -132,7 +144,6 @@
         </div>
         <h1 class="hero__title">English that <em>moves</em> with you.</h1>
         <p class="hero__lead">Vocabulary, grammar, reading and MAP practice for middle school — one account, an explanation after every answer, and a team game for the classroom.</p>
-        <div class="mascot-slot" data-oqab-mascot-slot="corner" data-mascot-slot="corner"></div>
 
         <div class="hero__ctas">
           <a class="cta cta--primary" href="/preview/oqab-games/">
@@ -156,6 +167,7 @@
       <div class="hero__visual">
         <figure class="hero__portrait">
           <img src="/preview/photo-192.webp" alt="Mr. Ahmed Oqab" width="340" height="340">
+          <div class="mascot-slot" data-oqab-mascot-slot="hero" data-mascot-slot="hero"></div>
         </figure>
         <p class="hero__caption">Word of the day · <b data-wotd-word>grueling</b></p>
       </div>
