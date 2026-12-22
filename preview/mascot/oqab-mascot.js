@@ -22,7 +22,7 @@
   'use strict';
   if (w.OqabMascot) return;
 
-  var VERSION = '1.3.0';
+  var VERSION = '1.3.1';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -921,9 +921,19 @@
       /* no flight: the character is simply there, at its place, as soon as its
          own drawing decodes. Nothing else is waited for and nothing moves, so
          there is no gap where the animation used to be. */
+      /* nothing is shown until the drawing is decoded and the mount has taken
+         its final place, so the character never appears in the wrong spot and
+         then jumps; it fades in where it will stay */
+      root.style.opacity = '0';
       preload(['idle'], function () {
         if (hiddenByPref()) { root.style.display = 'none'; return; }
-        if (cfg.greet) greet(); else { pose('idle', 0); startIdle(); }
+        placeInSlot();
+        if (cfg.greet) { greet(); } else { pose('idle', 0); startIdle(); }
+        w.requestAnimationFrame(function () {
+          root.style.transition = 'opacity .18s linear';
+          root.style.opacity = '1';
+          later(function () { root.style.transition = ''; }, 260);
+        });
         preload(LAZY);
       });
     } else {
