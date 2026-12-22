@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-<head><script src="/preview/shared/env-scope.js?v=v1.31"></script>
+<head><script src="/preview/shared/env-scope.js?v=v1.32"></script>
 <meta charset="utf-8">
 <link rel="icon" href="../assets/logo/1-icon-512.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.31">
+<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.32">
 <style>
 :root{--navy:#0b2545;--navy2:#123566;--green:#1f6b4f;--red:#a63512;--ink:#12233b;--cream:#fbf7ee}
 *{box-sizing:border-box}
@@ -43,16 +43,16 @@ button:disabled{opacity:.5}
 .dots{display:inline-block;animation:pulse 1.4s infinite}
 @keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
 </style>
-<script src="/preview/shared/count-guard.js?v=v1.31"></script>
+<script src="/preview/shared/count-guard.js?v=v1.32"></script>
 </head>
 <body>
 <div class="nav" id="nav"></div>
 <div id="app"></div>
-<script src="/preview/shared/footer.js?v=v1.31"></script>
-<script src="/preview/shared/nav.js?v=v1.31"></script>
-<script src="/preview/shared/firebase-config.js?v=v1.31"></script>
-<script src="/preview/shared/live-contract.js?v=v1.31"></script>
-<script src="/preview/shared/live-room.js?v=v1.31"></script>
+<script src="/preview/shared/footer.js?v=v1.32"></script>
+<script src="/preview/shared/nav.js?v=v1.32"></script>
+<script src="/preview/shared/firebase-config.js?v=v1.32"></script>
+<script src="/preview/shared/live-contract.js?v=v1.32"></script>
+<script src="/preview/shared/live-room.js?v=v1.32"></script>
 
 <script>
 /* Live quiz - player page.
@@ -302,12 +302,12 @@ button:disabled{opacity:.5}
             roomFull();
             return;
           }
-          if(!rec.stop)setTimeout(function(){stream(sub)},2000);return;
+          if(!rec.stop){lostConn();setTimeout(function(){stream(sub)},2000)}return;
         }
         var rd=res.body.getReader(),dec=new TextDecoder(),buf='';
         (function pump(){
           rd.read().then(function(x){
-            if(x.done){if(!rec.stop)setTimeout(function(){stream(sub)},2000);return}
+            if(x.done){if(!rec.stop){lostConn();setTimeout(function(){stream(sub)},2000)}return}
             buf+=dec.decode(x.value,{stream:true});
             var i;
             while((i=buf.indexOf('\n\n'))>=0){
@@ -318,13 +318,13 @@ button:disabled{opacity:.5}
                 else if(l.indexOf('data:')===0)data=l.slice(5).trim();
               });
               /* A PUT arrives as "put", a multi-field PATCH as "patch"; both carry one changed path. */
-              if((ev==='put'||ev==='patch')&&data){try{apply(JSON.parse(data),ev==='patch',sub)}catch(e){}}
-              else if(ev==='cancel'||ev==='auth_revoked'){if(!rec.stop)setTimeout(function(){stream(sub)},2000);return}
+              if((ev==='put'||ev==='patch')&&data){try{lastFrame=Date.now();apply(JSON.parse(data),ev==='patch',sub);if(connLost){connLost=false;hideConn()}}catch(e){}}
+              else if(ev==='cancel'||ev==='auth_revoked'){if(!rec.stop){lostConn();setTimeout(function(){stream(sub)},2000)}return}
             }
             pump();
-          }).catch(function(){if(!rec.stop)setTimeout(function(){stream(sub)},2000)});
+          }).catch(function(){if(!rec.stop){lostConn();setTimeout(function(){stream(sub)},2000)}});
         })();
-      }).catch(function(){if(!rec.stop)setTimeout(function(){stream(sub)},2000)});
+      }).catch(function(){if(!rec.stop){lostConn();setTimeout(function(){stream(sub)},2000)}});
     }
     /* Subscribe per path. The room root is host-only now, so the player reads
        exactly what it needs and nothing else. */
@@ -513,6 +513,28 @@ button:disabled{opacity:.5}
     var my=myRow();
     return 'Question '+n+' of '+of+' · Score: '+(my?my.score:0)+' · <span id="qsec"></span>';
   }
+  /* A dropped connection is not the room ending. This banner says what happened,
+     the page keeps retrying, and the moment a frame arrives again it goes away.
+     Nothing here clears the room, the score or the answers already sent. */
+  function lostConn(){
+    if(dead||finishedShown)return;
+    var el=document.getElementById('connlost');
+    if(!el){
+      el=document.createElement('div');
+      el.id='connlost';
+      el.setAttribute('data-testid','conn-lost');
+      /* On the body, not inside #app: every render replaces #app's contents, and
+         a banner inside it would vanish on the next paint - which is exactly the
+         moment a student needs to see it. */
+      el.style.cssText='position:fixed;left:0;right:0;top:0;z-index:9999;background:#8a3b12;color:#fff;padding:.6rem 1rem;font-weight:700;text-align:center';
+      el.textContent='Connection lost. Reconnecting…';
+      document.body.appendChild(el);
+    }
+  }
+  function hideConn(){
+    var el=document.getElementById('connlost');
+    if(el&&el.parentNode)el.parentNode.removeChild(el);
+  }
   function screenClosed(m){
     app.innerHTML='<div class="panel wait">'+bar(counter(m))+'<div class="big">Time is up</div>'+
       '<p class="small">Question '+((m&&m.qIndex!=null?m.qIndex:0)+1)+' has closed. Stay on this page for the next one.</p>'+
@@ -590,9 +612,11 @@ button:disabled{opacity:.5}
     app.innerHTML=h;
   }
   function screenEnd(){
+    /* The game finished normally: the results stay, and the message says so. */
     var my=myRow();
     var shown=(my&&my.name)?my.name:name;
     app.innerHTML='<div class="panel wait">'+bar('Finished · '+(typeof (room&&room.public&&room.public.meta&&room.public.meta.total)==='number'?room.public.meta.total:'')+' questions')+'<div class="big">Finished</div>'+
+      '<div class="big">Game completed! Here are your results.</div>'+
       (my?'<p class="big" style="font-size:1.6rem">'+my.rank+(my.rank===1?'st':my.rank===2?'nd':my.rank===3?'rd':'th')+' place</p>'+
       '<p><b>'+my.correct+'</b> correct · <b>'+my.score+'</b> points</p>':'')+
       '<p class="small">Well done, '+esc(shown)+'. Nothing is saved about this game.</p>'+
@@ -749,7 +773,7 @@ button:disabled{opacity:.5}
            moment before it. Draw from an explicit read of the room the moment
            the rejoin is acknowledged, and keep drawing on every later snapshot:
            no timer is load-bearing, so a slow phone cannot miss the question. */
-        joined=true;watchRoom();
+        joined=true;startConnWatch();watchRoom();
         /* Join first, subscribe second: participation is proved by this roster
            node, so a stream opened before it would be refused and the player
            would sit on a blank room. */
@@ -768,7 +792,7 @@ button:disabled{opacity:.5}
         if(isRefusal(e)){screenRefused();return}
         screenJoinFailed('The room could not be reached. Check the connection and try again.');
       });
-    }else{joined=true;watchRoom();render()}
+    }else{joined=true;startConnWatch();watchRoom();render()}
   }
   function showAnswerFailed(why){
     var e=document.getElementById('anserr');
@@ -806,13 +830,20 @@ button:disabled{opacity:.5}
       '<p class="small">Your teacher cancelled this question. Nothing was scored for it: no points, no deduction, and it does not count towards your accuracy.</p>'+
       '<p class="small">Wait for the next question.</p></div>';
   }
-  function screenFinished(){
+  /* The room ended, and the cause decides the sentence. A room the host closed
+     says so; a room that simply stopped answering says it expired. The results
+     stay on screen in the normal ending, which is screenEnd(). */
+  function screenFinished(cause){
     if(finishedShown)return;
     finishedShown=true;
     try{clearInterval(tick)}catch(e){}
     try{if(relay&&relay.close)relay.close()}catch(e){}
-    app.innerHTML='<div class="panel wait"><div class="big">This room is closed</div>'+
-      '<p>The teacher has finished this room, so there is nothing more to answer here. Your answers up to that point were already sent.</p>'+
+    hideConn();
+    var hostEnded=(cause==='host');
+    app.innerHTML='<div class="panel wait"><div class="big">'+(hostEnded?'The host has ended the game.':'This room has expired due to inactivity.')+'</div>'+
+      '<p>'+(hostEnded
+        ? 'Your teacher ended the game. Your answers up to that point were already sent.'
+        : 'The room was left idle for too long, so it has closed. Nothing is lost from your side; ask your teacher for a new code.')+'</p>'+
       '<p class="small">Room <b>'+esc(code)+'</b></p>'+
       '<button class="ghost" id="another">Join another quiz</button></div>';
     var a=document.getElementById('another');
@@ -823,8 +854,14 @@ button:disabled{opacity:.5}
     refusedShown=true;
     try{clearInterval(tick)}catch(e){}
     try{if(relay&&relay.close)relay.close()}catch(e){}
-    app.innerHTML='<div class="panel wait"><div class="big">This room is closed to this device</div>'+
-      '<p>The room is there, but this page is not allowed to read it any more. That happens when a room is closed, or when the page was opened before the site was updated.</p>'+
+    /* A refusal is not one event. A student already in the room whose reads stop
+       is looking at an expired room; a student typing a code for the first time
+       is looking at a code that does not work. Same status, two different truths. */
+    var wasIn=!!joined;
+    app.innerHTML='<div class="panel wait"><div class="big">'+(wasIn?'This room has expired due to inactivity.':'Invalid room code. Please check and try again.')+'</div>'+
+      '<p>'+(wasIn
+        ? 'The room was left idle for too long, so it has closed. Ask your teacher for a new code.'
+        : 'If your teacher gave you this code a while ago, the room may have expired. Otherwise check the six digits and try again.')+'</p>'+
       '<p><b>Reload the page.</b> If it still says this, ask your teacher for a new room code.</p>'+
       '<button class="go" id="reload">Reload the page</button> '+
       '<button class="ghost" id="another">Join another quiz</button></div>';
@@ -858,8 +895,8 @@ button:disabled{opacity:.5}
     ensureFresh(function(){
       /* The page is current, so a refusal is the room's answer: it has been
          closed or it is gone. Say that, and do not invite a retry loop. */
-      app.innerHTML='<div class="panel wait"><div class="big">This room is closed</div>'+
-        '<p>The host has finished this room, so there is nothing to join. Ask for the new code, or open the link again.</p>'+
+      app.innerHTML='<div class="panel wait"><div class="big">Invalid room code. Please check and try again.</div>'+
+        '<p>If your teacher gave you this code a while ago, the room may have expired. Otherwise check the six digits and try again.</p>'+
         '<p class="small">Room <b>'+esc(code)+'</b></p>'+
         '<button class="ghost" id="joinreload">Reload the page</button></div>';
       var r=document.getElementById('joinreload');
@@ -920,6 +957,25 @@ button:disabled{opacity:.5}
      the page asks whether it still exists, slowly, and says so when it does
      not. Two misses in a row, so one slow answer is not an accusation. */
   var watchTimer=null, watchMisses=0;
+  /* A stream can go silent without ever erroring - the browser keeps the socket
+     open while nothing arrives. That is the connection a student actually loses,
+     so silence is checked: after 18 seconds with no frame the page asks the room
+     server one question. If the server does not answer, the banner goes up and
+     the page keeps trying; the moment it answers, the banner comes down. The
+     room is never treated as ended by this. */
+  function startConnWatch(){
+    if(connWatch)return;
+    connWatch=setInterval(function(){
+      if(dead||finishedShown)return;
+      if(Date.now()-lastFrame<10000)return;
+      var probe=(relay&&relay.node)?relay.node('public/meta'):null;
+      if(!probe||!probe.then)return;
+      probe.then(function(res){
+        if(res&&res.ok){lastFrame=Date.now();if(connLost){connLost=false;hideConn()}}
+        else {connLost=true;lostConn()}
+      },function(){connLost=true;lostConn()});
+    },5000);
+  }
   function watchRoom(){
     if(watchTimer)return;
     watchTimer=setInterval(function(){
@@ -929,7 +985,7 @@ button:disabled{opacity:.5}
         watchMisses++;
         if(watchMisses>=2){try{clearInterval(watchTimer)}catch(e){}watchTimer=null;screenFinished();}
       },function(){});
-    },8000);
+    },5000);
   }
   var hadRoom=false, goneCheck=false;
   function onRoom(r){
@@ -995,7 +1051,7 @@ button:disabled{opacity:.5}
     showInviteMismatch(room);
     /* The room record itself is gone (the teacher closed it and the node was
        removed). Two reads in a row with no meta is a closed room, not a blip. */
-    if(!m){ noRoomTries++; if(noRoomTries>=2){ screenFinished(); return; } } else { noRoomTries=0; }
+    if(!m){ noRoomTries++; if(noRoomTries>=2){ screenFinished('expired'); return; } } else { noRoomTries=0; }
     if(!m||!getPath(room,'public/players/'+pid)){
       if(!repaired){
         repaired=1;
@@ -1004,7 +1060,8 @@ button:disabled{opacity:.5}
       screenWait();return;
     }
     /* the teacher closed the room */
-    if(m.phase==='finished'||m.phase==='closed'){screenFinished();return}
+    if(m.phase==='closed'){screenFinished('host');return}
+    if(m.phase==='finished'){screenFinished('host');return}
     if(m.phase==='lobby'){screenWait();return}
     waitTries=0;
     var q=m.q;
@@ -1037,10 +1094,10 @@ button:disabled{opacity:.5}
   }
 
   /* ---- boot ---- */
-  var dead=false, refusedShown=false, finishedShown=false, noRoomTries=0, cancelledShown=null;
+  var dead=false, refusedShown=false, finishedShown=false, noRoomTries=0, cancelledShown=null, lastFrame=Date.now(), connWatch=null, connLost=false;
   function ended(){
     dead=true;joined=false;
-    app.innerHTML='<div class="panel"><h1>Live quiz</h1><p>There is no game with that code any more. Ask your teacher for the new code.</p>'+
+    app.innerHTML='<div class="panel"><h1>Live quiz</h1><p><b>Invalid room code. Please check and try again.</b></p><p class="small">If your teacher gave you this code a while ago, the room may have expired.</p>'+
       '<button class="go" id="again">Join another quiz</button></div>';
     var b=document.getElementById('again');if(b)b.onclick=function(){try{localStorage.removeItem(LS_CODE)}catch(e){}code='';dead=false;screenCode();};
   }

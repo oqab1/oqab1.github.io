@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-<head><script src="/preview/shared/env-scope.js?v=v1.31"></script>
+<head><script src="/preview/shared/env-scope.js?v=v1.32"></script>
 <meta charset="utf-8">
 <link rel="icon" href="../assets/logo/1-icon-512.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.31">
+<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.32">
 <style>
 :root{--navy:#0b2545;--navy2:#123566;--green:#1f6b4f;--red:#a63512;--ink:#12233b;--cream:#fbf7ee}
 *{box-sizing:border-box}
@@ -53,20 +53,20 @@ td.num,th.num{text-align:right}
 .big{font-family:'Bree Serif',Georgia,serif;font-size:1.5rem}
 .err{color:var(--red);font-weight:700;min-height:1.2rem}
 </style>
-<script src="/preview/shared/count-guard.js?v=v1.31"></script>
+<script src="/preview/shared/count-guard.js?v=v1.32"></script>
 </head>
 <body>
 <div class="nav" id="nav"></div>
 <div id="app"></div>
-<script src="qr.min.js?v=v1.31"></script>
-<script src="/preview/shared/footer.js?v=v1.31"></script>
-<script src="/preview/shared/nav.js?v=v1.31"></script>
-<script src="/preview/shared/firebase-config.js?v=v1.31"></script>
-<script src="/preview/shared/account.js?v=v1.31"></script>
-<script src="/preview/shared/quizzes.js?v=v1.31"></script>
-<script src="/preview/shared/quiz-validate.js?v=v1.31"></script>
-<script src="/preview/shared/live-room.js?v=v1.31"></script>
-<script src="/preview/shared/teacher.js?v=v1.31"></script>
+<script src="qr.min.js?v=v1.32"></script>
+<script src="/preview/shared/footer.js?v=v1.32"></script>
+<script src="/preview/shared/nav.js?v=v1.32"></script>
+<script src="/preview/shared/firebase-config.js?v=v1.32"></script>
+<script src="/preview/shared/account.js?v=v1.32"></script>
+<script src="/preview/shared/quizzes.js?v=v1.32"></script>
+<script src="/preview/shared/quiz-validate.js?v=v1.32"></script>
+<script src="/preview/shared/live-room.js?v=v1.32"></script>
+<script src="/preview/shared/teacher.js?v=v1.32"></script>
 
 <script>
 /* Live quiz - host page.
@@ -160,7 +160,7 @@ td.num,th.num{text-align:right}
   var app=document.getElementById('app');
   var P_DEFAULT=15, LIMIT_DEFAULT=20, BONUS_CAP_RATIO=0.9;
   var ALPHA='BCDFGHJKLMNPQRSTVWXYZ';
-  var state={quiz:null,code:null,relay:null,room:{},answersKey:[],qIndex:-1,questionId:null,tick:null,phase:'pick',busy:false,runId:null,rev:0,resuming:false,clockOffset:0,advanceMode:'manual',autoSeconds:8,autoTimer:null,autoLeft:0,limit:LIMIT_DEFAULT,points:P_DEFAULT,bonus:false,settingsNote:''};
+  var state={quiz:null,code:null,relay:null,room:{},answersKey:[],qIndex:-1,questionId:null,tick:null,phase:'pick',busy:false,runId:null,rev:0,resuming:false,clockOffset:0,advanceMode:'manual',autoSeconds:8,autoTimer:null,autoLeft:0,extrasEnabled:false,limit:LIMIT_DEFAULT,points:P_DEFAULT,bonus:false,settingsNote:''};
 
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function setPath(o,p,v){var k=p.split('/').filter(Boolean),t=o;for(var i=0;i<k.length-1;i++){t[k[i]]=t[k[i]]||{};t=t[k[i]]}t[k[k.length-1]]=v}
@@ -840,6 +840,12 @@ td.num,th.num{text-align:right}
         '<button class="ghost" id="mode-auto" data-testid="mode-auto" style="'+(state.advanceMode==='auto'?'background:#1a8fd6;color:#fff;border-color:#1a8fd6':'')+'">Auto</button>'+
         (state.advanceMode==='auto'?'<label class="small">Show results for <select id="autosecs" data-testid="autosecs">'+[5,8,10,15,20,30].map(function(n){return '<option value="'+n+'"'+(state.autoSeconds===n?' selected':'')+'>'+n+' s</option>'}).join('')+'</select></label>':'')+
       '</div>'+
+      '<div data-testid="extras-setting" style="margin-top:.8rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">'+
+        '<b>Power-ups, challenges and gifts</b>'+
+        '<button class="ghost" id="extras-off" data-testid="extras-off" style="'+(state.extrasEnabled?'':'background:#1a8fd6;color:#fff;border-color:#1a8fd6')+'">Off</button>'+
+        '<button class="ghost" id="extras-on" data-testid="extras-on" style="'+(state.extrasEnabled?'background:#1a8fd6;color:#fff;border-color:#1a8fd6':'')+'">On</button>'+
+      '</div>'+
+      (state.extrasEnabled?'<p class="small" data-testid="extras-note" style="margin:.3rem 0 0;color:#8a3b12"><b>Not in Live yet.</b> This room will play without power-ups, challenges and gifts; Team and Board have them. The setting is stored so a later build can turn them on here without changing the room.</p>':'')+
       '<p class="small" data-testid="advance-note" style="margin:.3rem 0 0">'+(state.advanceMode==='auto'?'Auto: the room moves to the next question by itself after the results have been shown. You can pause the countdown.':'Manual: the room waits for you to press Next question.')+'</p>'+
       '<div style="margin-top:1rem"><button class="go" id="start" '+(names.length?'':'disabled')+'>Start the game</button> '+
       '<button class="warn" id="lobbyclose" type="button">Close the room</button>'+
@@ -852,6 +858,9 @@ td.num,th.num{text-align:right}
     if(ma)ma.onclick=function(){setAdvance('auto')};
     var as=document.getElementById('autosecs');
     if(as)as.onchange=function(){setAdvance('auto',parseInt(as.value,10)||8)};
+    var xo=document.getElementById('extras-off'), xn=document.getElementById('extras-on');
+    if(xo)xo.onclick=function(){setExtras(false)};
+    if(xn)xn.onclick=function(){setExtras(true)};
     var lc=document.getElementById('lobbyclose');
     if(lc)lc.onclick=function(){closeRoom();};
     document.getElementById('cancel').onclick=function(){closeRoom();};
@@ -898,6 +907,19 @@ td.num,th.num{text-align:right}
     }
     screenLobby();
   }
+  /* Structure only, by the owner's decision: the switch and the room field
+     exist, and nothing reads them yet. Power-ups, challenges and gifts stay in
+     Team and Board until he says otherwise. */
+  function setExtras(on){
+    state.extrasEnabled=!!on;
+    var m=Object.assign({},getPath(state.room,'public/meta')||{});
+    if(m&&m.phase==='lobby'){
+      state.rev=(state.rev||0)+1;
+      m.extrasEnabled=state.extrasEnabled;m.revision=state.rev;
+      save(LR.path.meta,m);
+    }
+    screenLobby();
+  }
   function startGame(){
     state.qIndex=-1;nextQuestion();
   }
@@ -927,7 +949,7 @@ td.num,th.num{text-align:right}
          player page scores exactly the way the board does. */
       bonus:state.bonus?1:0,
       limit:state.limit,points:state.points,correct:null,why:null,
-      advanceMode:state.advanceMode||'manual',autoSeconds:state.autoSeconds||8,autoUntil:null,autoPaused:false,autoLeftOnPause:null};
+      advanceMode:state.advanceMode||'manual',autoSeconds:state.autoSeconds||8,autoUntil:null,autoPaused:false,autoLeftOnPause:null,extrasEnabled:!!state.extrasEnabled};
     save(LR.path.meta,meta);
     /* The key - the correct option and the explanation - lives in its own
        host-only node. The room can read neither until the reveal writes them,
@@ -1266,10 +1288,23 @@ td.num,th.num{text-align:right}
        here claimed the rules refused it, which was wrong and left every room
        behind. Deleting is what ends the students' streams too, so a finished
        class stops holding connections. Host-only, and only this room's code. */
+    /* Tell the class WHY the room ended before the room goes away. The marker
+       is one meta write; the delete follows a few seconds later, so a student
+       whose stream is open still receives it and reads "The host has ended the
+       game" instead of a room that simply vanished. */
     try{
-      if(state.relay&&state.relay.remove) state.relay.remove();
+      var m=getPath(state.room,'public/meta');
+      if(m&&state.relay&&state.relay.put){
+        state.rev=(state.rev||0)+1;
+        var closing=Object.assign({},m,{phase:'closed',endReason:'host',revision:state.rev});
+        state.relay.put(LR.path.meta,closing);
+      }
     }catch(e){}
-    try{if(state.relay&&state.relay.close)state.relay.close()}catch(e){}
+    var relayToClose=state.relay;
+    setTimeout(function(){
+      try{ if(relayToClose&&relayToClose.remove) relayToClose.remove(); }catch(e){}
+      try{ if(relayToClose&&relayToClose.close) relayToClose.close(); }catch(e){}
+    },8000);
     try{localStorage.removeItem('oqlive.host')}catch(e){}
     state.room={};state.code=null;state.relay=null;
     screenPick();
