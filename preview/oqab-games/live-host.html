@@ -11,47 +11,54 @@
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/preview/shared/nav.css?v=v1.33">
 <style>
-:root{--navy:#0b2545;--navy2:#123566;--green:#1f6b4f;--red:#a63512;--ink:#12233b;--cream:#fbf7ee}
+:root{--navy:#17324B;--navy2:#1F3F5C;--green:#2F6B54;--red:#9C3B2E;--ink:#1B2A34;--cream:#F8F5EC}
 *{box-sizing:border-box}
-body{margin:0;background:repeating-linear-gradient(135deg,#0b2545 0 90px,#123566 90px 180px);font-family:'Cairo',system-ui,sans-serif;color:var(--ink);min-height:100vh}
+body{margin:0;background:repeating-linear-gradient(135deg,#17324B 0 90px,#1F3F5C 90px 180px);font-family:'Cairo',system-ui,sans-serif;color:var(--ink);min-height:100vh}
 #app{max-width:64rem;margin:0 auto;padding:1rem .9rem 3rem}
-.qbar{margin:-.2rem 0 .7rem;padding-bottom:.45rem;border-bottom:1px solid #e3d8c2}
+.qbar{margin:-.2rem 0 .7rem;padding-bottom:.45rem;border-bottom:1px solid #E1DAC7}
 .qname{font-family:'Bree Serif',Georgia,serif;font-size:1rem;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
-.qmeta{font-size:.82rem;color:#5f5646;margin-top:.15rem}
+.qmeta{font-size:.82rem;color:#5C6B76;margin-top:.15rem}
 .panel{background:var(--cream);border-radius:.9rem;padding:1.1rem;box-shadow:0 8px 24px rgba(0,0,0,.25);margin-bottom:1rem}
 h1{font-family:'Bree Serif',Georgia,serif;font-size:1.7rem;margin:.1rem 0 .5rem}
 h2{font-family:'Bree Serif',Georgia,serif;font-size:1.2rem;margin:.9rem 0 .4rem}
 p{margin:.3rem 0;line-height:1.45}
-.small{font-size:.9rem;color:#5f5646}
-button{font:inherit;font-weight:700;border:0;border-radius:.6rem;padding:.7rem 1rem;min-height:2.9rem;cursor:pointer;color:#fff;background:var(--navy);margin:.3rem .3rem 0 0}
+.small{font-size:.9rem;color:#5C6B76}
+button{font:inherit;font-weight:700;border:0;border-radius:.6rem;padding:.7rem 1rem;min-height:2.9rem;cursor:pointer;color:#FFFDF8DF8;background:var(--navy);margin:.3rem .3rem 0 0}
 button.go{background:var(--green);font-size:1.1rem;min-height:3.2rem;padding:.8rem 1.3rem}
 button.warn{background:var(--red)}
 button:disabled{opacity:.5;cursor:default}
-button.ghost{background:#efe8d8;color:var(--ink)}
+button.ghost{background:#F1EBDD;color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.6rem;margin-top:.6rem}
-.card{border:2px solid #e0d7c4;border-radius:.7rem;padding:.7rem;background:#fff}
+.card{border:2px solid #E1DAC7;border-radius:.7rem;padding:.7rem;background:#FFFDF8DF8}
 .card b{display:block;line-height:1.25;margin-bottom:.25rem}
 .code{font-family:'Bree Serif',Georgia,serif;font-size:3.4rem;letter-spacing:.18em;text-align:center;margin:.2rem 0}
 .joinrow{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;justify-content:center}
-.qr{background:#fff;padding:.5rem;border-radius:.6rem;line-height:0}
+.qr{background:#FFFDF8DF8;padding:.5rem;border-radius:.6rem;line-height:0}
 .players{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
-.chip{background:#fff;border:2px solid #d8cdb8;border-radius:2rem;padding:.35rem .8rem;font-weight:700}
+.chip{background:#FFFDF8DF8;border:2px solid #DDD5C1;border-radius:2rem;padding:.35rem .8rem;font-weight:700}
 .chip button{all:unset;cursor:pointer;color:var(--red);font-weight:800;margin-left:.4rem}
 .q{font-family:'Bree Serif',Georgia,serif;font-size:1.6rem;line-height:1.3;margin:.4rem 0 .8rem}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
 @media(max-width:640px){.opts{grid-template-columns:1fr}}
-.opt{display:flex;align-items:center;gap:.6rem;background:#fff;border:3px solid #d8cdb8;border-radius:.7rem;padding:.6rem .8rem;font-size:1.15rem}
-.opt i{flex:0 0 auto;width:2rem;height:2rem;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800}
+.opt{display:flex;align-items:center;gap:.6rem;background:#FFFDF8DF8;border:3px solid #DDD5C1;border-radius:.7rem;padding:.6rem .8rem;font-size:1.15rem}
+.opt i{flex:0 0 auto;width:2rem;height:2rem;border-radius:50%;color:#FFFDF8DF8;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800}
 .opt.right{border-color:var(--green);background:#dff0e6}
 .opt .n{margin-left:auto;font-weight:800;font-size:1.25rem}
 .bar{height:.7rem;background:#e3dccd;border-radius:.4rem;overflow:hidden;margin:.5rem 0 .8rem}
 .bar>div{height:100%;background:var(--navy);width:100%}
 table{width:100%;border-collapse:collapse;margin-top:.6rem}
-th,td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid #e0d7c4}
-th{font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:#5f5646}
+th,td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid #E1DAC7}
+th{font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:#5C6B76}
 td.num,th.num{text-align:right}
 .big{font-family:'Bree Serif',Georgia,serif;font-size:1.5rem}
 .err{color:var(--red);font-weight:700;min-height:1.2rem}
+
+/* token pass, colour only. The page's own variables now point at the shared palette,
+   and the surfaces use the same values the design system uses. Type is deliberately
+   untouched: the display face is still Ahmed's open choice between Source Sans 3 and
+   Atkinson Hyperlegible, and I will not pick it for him here. */
+:root{--navy:#17324B;--navy2:#1F3F5C;--green:#2F6B54;--red:#9C3B2E;--ink:#1B2A34;--cream:#F8F5EC;
+      --oq-line:#E1DAC7;--oq-muted:#5C6B76;--oq-paper:#FFFDF8}
 </style>
 <script src="/preview/shared/count-guard.js?v=v1.33"></script>
 </head>
