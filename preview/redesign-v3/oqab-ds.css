@@ -1450,6 +1450,40 @@ body.is-projector .game-bar__title small{color:var(--ink-soft)!important}
    tools drop to a second line instead of running off the page. */
 .hdr{flex-wrap:wrap;row-gap:.35rem}
 
+
+/* ---- the component carries its own tokens and its own scale ----------------
+   A page converted onto the system may still carry an older palette that sets its
+   colour tokens on <body>, and may scale its root font size for reading. Neither may
+   reach the header, the search overlay, the drawer or the display panel: without this
+   scope a legacy palette turned the header's controls white on a cream bar, and a
+   19px root made the header 63.5px instead of 56. */
+.site-header,.search,.drawer,.pop{
+  --ink:#0A1725; --ink-soft:#2B3A4A; --muted:#5A6B7B;
+  --paper-1:#FAF7EF; --paper-2:#F3EEE2; --cream:#FAF7EF;
+  --navy:#12324F; --navy-2:#0E2740;
+  --gold:#B08A3E; --gold-2:#8A6A2A;
+  --green:#2F6B54; --green-2:#255A46; --green-strong:#1F4C3B;
+  --line:#E4DECB; --line-2:#D8D2BF;
+  color:var(--ink);
+}
+[data-theme="dark"] .site-header,[data-theme="dark"] .search,
+[data-theme="dark"] .drawer,[data-theme="dark"] .pop{
+  --ink:#EDE7DA; --ink-soft:#D3DCE4; --muted:#9FB0BE;
+  --paper-1:#0A1725; --paper-2:#0D1E2E; --cream:#0A1725;
+  --navy:#081726; --navy-2:#050F1A;
+  --gold:#E9BA62; --gold-2:#F3CD86;
+  --green:#57BA8C; --green-2:#6FCCA0; --green-strong:#6FCCA0;
+  --line:#22384A; --line-2:#2F4A5E;
+  color:var(--ink);
+}
+.site-header{font-size:16px}
+.site-header .hdr{height:56px;min-height:56px}
+.site-header .brand__name{font-size:17px}
+.site-header .brand__name small{font-size:10px}
+.site-header .nav a{font-size:15px}
+.site-header .icon-btn{width:38px;height:38px}
+.site-header .icon-btn svg{width:18px;height:18px}
+
 /* Dark palette overrides. This block MUST stay last in the build: the
    palette :root above is declared again in this layer, and an equal-specificity
    rule that comes later would win. Moving it earlier silently disables dark mode. */
