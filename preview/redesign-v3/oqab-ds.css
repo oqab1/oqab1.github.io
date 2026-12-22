@@ -1520,7 +1520,10 @@ body.is-projector .game-bar__title small{color:var(--ink-soft)!important}
 .nav a{padding:.4rem .56rem;font-size:.95rem}
 .hdr__tools{gap:.22rem}
 .icon-btn{width:38px;height:38px}
-@media (min-width:1200px){.hdr{flex-wrap:nowrap}}
+/* One row only when the content fits. Forcing nowrap made a page with an extra
+   control (the lesson's projector button) push its tools past the page edge
+   instead of wrapping: measured 1306 in a 1265 viewport. */
+@media (min-width:1200px){.hdr{flex-wrap:wrap}}
 
 /* ---------- breathing room, not emptiness ------------------------------ */
 .hero{padding-block:clamp(1.5rem,2.6vw,2.2rem) clamp(2rem,4vw,3rem)}
@@ -1538,3 +1541,15 @@ body.is-projector .game-bar__title small{color:var(--ink-soft)!important}
 [data-theme="dark"] .cta--live{background:#16324C;border-color:#3A5A76}
 [data-theme="dark"] .cta--live:hover{background:#1B3C5A;border-color:#4A6E8C}
 [data-theme="dark"] .cta--live small{color:#C9D3D8}
+
+/* ---------- phone: one line, and the settings live in the drawer ---------
+   These rules belong to the header, not to one page: with the header shared,
+   every page needs the same phone behaviour. */
+@media (max-width:600px){
+  .hdr__tools .textsize{display:none}
+  .hdr__tools [data-pop-toggle],
+  .hdr__tools a.icon-btn[aria-label="Your account"]{display:none}
+  .hdr__tools{gap:.2rem}
+  .hdr__tools .icon-btn{width:40px;height:40px}
+  .brand__name{font-size:.95rem}
+}
