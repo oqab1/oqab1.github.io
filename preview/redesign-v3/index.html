@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FAF7EF">
 <meta name="description" content="Second interactive design prototype of the Oqab English home page. Demo data only.">
 <link rel="icon" href="/preview/assets/logo/favicon.ico">
-<link rel="stylesheet" href="oqab-ds.css?v=19">
+<link rel="stylesheet" href="oqab-ds.css?v=20">
 <style>
   .proto-bar{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;background:var(--navy);color:var(--on-dark);font-size:.78rem;font-weight:650;padding:.42rem var(--gutter)}
   .proto-bar b{color:var(--gold);font-size:.8rem;font-weight:600}
@@ -94,7 +94,10 @@
      the icons past the edge. Reading size lives in the display-settings panel, so the
      inline group goes and the three controls the user asked for stay. */
   @media (max-width:600px){
-    .hero__portrait .mascot-slot{right:auto!important;left:86px!important;bottom:0!important}
+    /* Phone: the outer bottom-LEFT corner of the photo, feet on its bottom line.
+       left:-10px puts the anchor 10px outside the photo's left edge (x 28 at 390,
+       x 13 at 360), the same relationship desktop keeps on the right. */
+    .hero__portrait .mascot-slot{right:auto!important;left:-10px!important;bottom:0!important}
     /* One line: the logo, the name, search and the menu. Reading size, display
        settings and the account link live in the drawer, where the menu already is. */
     .hdr__tools .textsize{display:none!important}
