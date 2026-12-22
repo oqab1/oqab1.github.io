@@ -319,12 +319,13 @@
          rather than one hanging out of the page. A point slot (the hero) keeps
          the page's own --oqm-h. */
       try {
-        if (hw > 2 && hh > 2) {
-          var fitH = Math.min(hw / 2.468, hh / 2.229);
-          if (fitH > 8) root.style.setProperty('--oqm-h', Math.round(fitH) + 'px');
-        } else {
-          root.style.removeProperty('--oqm-h');
-        }
+        /* a slot can carry a width, a height, or both; fit to whichever it
+           actually has, so a 66x1 strip still constrains the drawing */
+        var byW = hw > 2 ? hw / 2.468 : Infinity;
+        var byH = hh > 2 ? hh / 2.229 : Infinity;
+        var fitH = Math.min(byW, byH);
+        if (fitH !== Infinity && fitH > 8) root.style.setProperty('--oqm-h', Math.round(fitH) + 'px');
+        else root.style.removeProperty('--oqm-h');
         [layerA, layerB].forEach(function (im) { if (im.getAttribute('src')) fitLayer(im, current || 'idle'); });
       } catch (e) {}
       /* which way he faces follows the slot, not the width: left of the page
@@ -370,8 +371,11 @@
       c.style.top = (k[1] * u) + 'px';
       c.style.width = (k[2] * u) + 'px';
       c.style.height = (k[3] * u) + 'px';
-      im.style.left = (-k[0] * u) + 'px';
-      im.style.top = (-k[1] * u) + 'px';
+      /* the canvas origin sits at minus the anchor, so within the clip the
+         drawing starts at -AX - inkLeft. Getting this sign wrong puts the bird
+         outside its own clip, which is a blank page, not a small bird. */
+      im.style.left = (-1000 - k[0]) * u + 'px';
+      im.style.top = (-1843 - k[1]) * u + 'px';
     }
     function place(im, name) {
       im.style.objectFit = 'contain';
