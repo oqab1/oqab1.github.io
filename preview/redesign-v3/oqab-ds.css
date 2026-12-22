@@ -1487,9 +1487,9 @@ body.is-projector .game-bar__title small{color:var(--ink-soft)!important}
 /* The section bar keeps one row on a phone: wrapping to a second row cost 49px
    of content on a 390 screen. It scrolls inside itself instead, never the page. */
 @media (max-width:600px){
-  .mt-sub{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .mt-sub{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:.15rem}
   .mt-sub::-webkit-scrollbar{display:none}
-  .mt-sub>a{white-space:nowrap;flex:0 0 auto}
+  .mt-sub>a{white-space:nowrap;flex:0 0 auto;font-size:.8rem;padding:.4rem .45rem}
 }
 
 /* Icon sizing everywhere, not only in the bar. A bare <svg><use> has no
