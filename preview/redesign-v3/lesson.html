@@ -29,15 +29,16 @@
 
 <header class="site-header">
   <div class="wrap hdr">
-    <a class="brand" href="index.html">
+    <a class="brand" href="/preview/">
       <img class="brand__mark" src="/preview/assets/logo/header-dark.png" alt="" width="40" height="40">
       <span class="brand__name">Oqab English<small>Mr. Ahmed Oqab</small></span>
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="/preview/oqab-games/">Practice</a>
+      <a href="/preview/oqab-games/" aria-current="page">Practice</a>
       <a href="vocabulary.html">Vocabulary</a>
       <a href="/preview/map-training/">MAP</a>
-      <a href="/preview/grammar-grade-7/" aria-current="page">Grammar</a>
+      <a href="/preview/grammar-grade-7/">Grammar</a>
+      <a href="/preview/skill-practice/">Skills</a>
       <a href="dashboard.html">Dashboard</a>
       <a href="index.html">Prototype home</a>
     </nav>
@@ -48,19 +49,18 @@
         <button data-ts="m" style="font-size:.95rem" aria-pressed="true" aria-label="Normal text">A</button>
         <button data-ts="l" style="font-size:1.12rem" aria-label="Larger text">A</button>
       </div>
+      <button class="icon-btn" data-pop-toggle aria-label="Display settings" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg></button>
+      <a class="icon-btn" href="/preview/account/" aria-label="Your account"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
       <button class="btn btn--sm btn--ghost" data-projector-toggle aria-pressed="false">Projector mode</button>
-      <button class="btn btn--sm btn--ghost" data-fullscreen aria-pressed="false">Full screen</button>
-      <button class="icon-btn" data-pop-toggle aria-label="Display settings" aria-expanded="false"><svg><use href="#i-settings"/></svg></button>
-      <a class="icon-btn" href="/preview/account/" aria-label="Your account"><svg><use href="#i-user"/></svg></a>
-      <button class="icon-btn burger" data-drawer-open aria-label="Open menu"><svg><use href="#i-menu"/></svg></button>
+      <button class="icon-btn burger" data-drawer-open aria-label="Open menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3.5 7h17M3.5 12h17M3.5 17h17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <div class="pop" role="dialog" aria-label="Display settings">
       <h4>Appearance</h4>
       <div class="pop__row"><span class="pop__label">Theme<span class="pop__hint">Light, dark, or follow the device</span></span>
         <div class="seg"><button data-set-theme="auto">Auto</button><button data-set-theme="light">Light</button><button data-set-theme="dark">Dark</button></div></div>
-      <div class="pop__row"><span class="pop__label">Animation<span class="pop__hint">Calm mode for focus</span></span>
+      <div class="pop__row"><span class="pop__label">Animation<span class="pop__hint">Turn motion off for a calm page</span></span>
         <div class="seg"><button data-set-motion="on">On</button><button data-set-motion="off">Off</button></div></div>
-      <div class="pop__row"><span class="pop__label">Sound<span class="pop__hint">Answer feedback</span></span>
+      <div class="pop__row"><span class="pop__label">Sound<span class="pop__hint">Feedback tones and game blips</span></span>
         <div class="seg"><button data-set-sound="on">On</button><button data-set-sound="off">Off</button></div></div>
       <div class="pop__row"><span class="pop__label">Reading size<span class="pop__hint">For long reading sessions</span></span>
         <div class="seg"><button data-set-textsize="s">Small</button><button data-set-textsize="m">Normal</button><button data-set-textsize="l">Large</button></div></div>
@@ -70,9 +70,19 @@
         <div class="seg"><button data-set-projector="off">Off</button><button data-set-projector="on">On</button></div></div>
       <div class="pop__row"><span class="pop__label">Mascot<span class="pop__hint">Hide the character in class</span></span>
         <div class="seg"><button data-set-mascot="on">On</button><button data-set-mascot="off">Off</button></div></div>
-    </div>
   </div>
 </header>
+
+<div class="search" data-search role="dialog" aria-label="Search">
+  <div class="search__box">
+    <div class="search__in">
+      <svg style="width:18px;height:18px;color:var(--muted)"><use href="#i-search"/></svg>
+      <input type="search" placeholder="Search pages, sets, lessons…" aria-label="Search">
+      <button class="icon-btn" onclick="this.closest('.search').classList.remove('is-open');document.body.classList.remove('is-locked')" aria-label="Close search"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="search__res" data-search-results></div>
+  </div>
+</div>
 
 <div class="drawer" aria-hidden="true">
   <div class="drawer__panel">
