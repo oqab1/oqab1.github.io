@@ -1581,3 +1581,9 @@ body.is-projector .game-bar__title small{color:var(--ink-soft)!important}
 .sr-item:hover{background:var(--paper-2);text-decoration:none}
 .sr-item small{color:var(--muted);font-size:.74rem;font-family:ui-monospace,Menlo,monospace}
 .sr-empty{color:var(--muted);font-size:.9rem;padding:.8rem}
+
+/* One close control, not two: the browser draws its own clear button inside a
+   search field, which sat right beside the panel's close. */
+.search__in input[type="search"]::-webkit-search-cancel-button,
+.search__in input[type="search"]::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.search__in .icon-btn{margin-inline-start:.35rem;flex:none}
