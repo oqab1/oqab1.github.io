@@ -547,7 +547,7 @@
   /* Word of the day: the hero caption opens the word itself, its sound, its meaning,
      the example from the site's own word list, and one short check built from that
      example. Nothing is re-typed: every field comes from OQAB_DATA.words. */
-  (function () {
+  function wotdInit() {
     var D = window.OQAB_DATA || { words: [] };
     var C = window.OQAB_CONTENT;
     var word = C && C.wordOfTheDay ? C.wordOfTheDay() : null;
@@ -613,7 +613,10 @@
         window.speechSynthesis.cancel(); window.speechSynthesis.speak(ut);
       }
     });
-  })();
+  }
+  /* the word list is a separate script: wait for it, then wire the caption */
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wotdInit);
+  else wotdInit();
   </script>
   <script>
   /* Mount the mascot into the slot this page owns. The component does not self-mount
