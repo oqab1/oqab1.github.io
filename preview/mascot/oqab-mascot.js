@@ -291,8 +291,13 @@
         if (hostTop + top > vh - 8) top = (vh - 8) - hostTop;
         if (hostTop + top - hpx < 8) top = hpx + 8 - hostTop;
       }
-      root.style.left = Math.round(left) + 'px';
-      root.style.top = Math.round(top) + 'px';
+      /* the anchor is the component's to own: a page rule that pins left,
+         right, top or bottom would otherwise place the character against the
+         wrong box, which is how it ends up over a photo instead of beside it */
+      root.style.setProperty('left', Math.round(left) + 'px', 'important');
+      root.style.setProperty('top', Math.round(top) + 'px', 'important');
+      root.style.setProperty('right', 'auto', 'important');
+      root.style.setProperty('bottom', 'auto', 'important');
     }
     var resizeTimer = null;
     function onResize() {
@@ -300,6 +305,7 @@
       resizeTimer = setTimeout(function () { try { placeInSlot(); } catch (e) {} }, 120);
     }
 
+    var REST = 'idle';
     var loaded = {};
     var front = layerA, back = layerB;
     var current = '';
@@ -421,8 +427,9 @@
         ], { duration: 820, easing: 'cubic-bezier(.22,.86,.18,1)' });
         a.onfinish = function () {
           flight(66, function () {
+            REST = 'open';                 /* lands with the wings visible and stays there */
             pose('open', 110);
-            later(function () { pose('idle', 240); startIdle(); }, 430);
+            later(function () { startIdle(); }, 620);
           });
         };
       });
@@ -455,9 +462,9 @@
       idleTimer = setTimeout(function () {
         if (paused || destroyed) return;
         var r = Math.random();
-        if (r < .55) { pose('blink', 90); later(function () { pose('idle', 120); }, 120); schedule(6500 + Math.random() * 6000); }
-        else if (r < .8) { pose('look', 260); later(function () { pose('idle', 260); }, 1500); schedule(12000 + Math.random() * 8000); }
-        else { pose('idle', 0); schedule(9000 + Math.random() * 7000); }
+        if (r < .55) { pose('blink', 90); later(function () { pose(REST, 120); }, 120); schedule(6500 + Math.random() * 6000); }
+        else if (r < .8) { pose('look', 260); later(function () { pose(REST, 260); }, 1500); schedule(12000 + Math.random() * 8000); }
+        else { pose(REST, 0); schedule(9000 + Math.random() * 7000); }
       }, ms);
     }
 
@@ -620,7 +627,7 @@
         quiet = !!on;
         clearTimers();
         if (quiet) { root.classList.remove('is-breathing'); if (current !== 'reading') pose('reading', 240); }
-        else { pose('idle', 240); startIdle(); }
+        else { pose(REST, 240); startIdle(); }
         return api;
       },
       hide: function (on) {
@@ -628,7 +635,7 @@
         root.style.display = on ? 'none' : '';
         var box = panel.querySelector('[data-oqm-pref="hide"]');
         if (box) box.checked = !!on;
-        if (!on) { pose('idle', 0); applyMotionPrefs(); }
+        if (!on) { pose(REST, 0); applyMotionPrefs(); }
         return api;
       },
       destroy: function () {
