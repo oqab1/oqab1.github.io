@@ -90,8 +90,16 @@
   @media (min-width:1001px) and (max-width:1199px){
     .hero__portrait .mascot-slot{right:calc(-45px + (1200px - 100vw)*0.16)!important}
   }
+  /* On a phone the header row cannot hold the inline reading-size group and the four
+     tool buttons: the row measured 488px wide on a 360, 390 and 430 viewport and pushed
+     the icons past the edge. Reading size lives in the display-settings panel, so the
+     inline group goes and the three controls the user asked for stay. */
   @media (max-width:600px){
     .hero__portrait .mascot-slot{right:auto!important;left:86px!important;bottom:0!important}
+    .hdr__tools .textsize{display:none!important}
+    .hdr__tools{gap:.2rem!important}
+    .hdr__tools .icon-btn{width:36px!important;height:36px!important}
+    .brand__name{font-size:.95rem!important}
   }
 </style>
 </head>
@@ -543,7 +551,34 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){m.classList.remove('is-open');document.body.classList.remove('is-locked');}});
 })();
 </script>
-  <script src="https://oqab1.github.io/preview/mascot/oqab-mascot.js?v=v1.37" defer></script>
+  <script src="https://oqab1.github.io/preview/mascot/oqab-mascot.js?v=v1.38" defer></script>
+  <script>
+  /* The five numbers come from stats.json, which tools/count-content.py generates by
+     scanning the real question banks. The markup keeps its last known values so the
+     page still reads correctly if the file is missing. */
+  (function () {
+    var LABELS = {
+      "vocabulary words": "vocabulary_words",
+      "map questions": "map_questions",
+      "skill questions": "skill_questions",
+      "grammar questions": "grammar_questions",
+      "grammar lessons": "grammar_lessons"
+    };
+    if (!window.fetch) return;
+    fetch("stats.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (s) {
+      if (!s) return;
+      Array.prototype.forEach.call(document.querySelectorAll(".stat"), function (stat) {
+        var lab = stat.querySelector(".stat__l"), num = stat.querySelector(".stat__n");
+        if (!lab || !num) return;
+        var key = LABELS[lab.textContent.trim().toLowerCase()];
+        if (!key || !s[key] || typeof s[key].count !== "number") return;
+        var n = s[key].count;
+        num.setAttribute("data-count", n);
+        if (!num.textContent.trim() || num.textContent.trim() === "0") num.textContent = n.toLocaleString("en-US");
+      });
+    }).catch(function () {});
+  })();
+  </script>
   <script>
   /* Word of the day: the hero caption opens the word itself, its sound, its meaning,
      the example from the site's own word list, and one short check built from that
