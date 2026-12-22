@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en">
-<head><script src="/preview/shared/env-scope.js"></script>
+<head><script src="/preview/shared/env-scope.js?v=v1.39"></script>
 <meta charset="utf-8"><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My quizzes | Oqab Practice</title>
 <meta name="description" content="The quizzes you made on this device: edit, delete, copy, share, or change who can see them.">
-<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.34">
+<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.39">
 <link rel="icon" href="../assets/logo/1-icon-512.png">
 <style>
   :root{--ink:var(--oq-ink,#1B2A34);--bg:var(--oq-cream,#F8F5EC);--card:var(--oq-paper,#FFFDF8);--line:var(--oq-line,#E1DAC7);--navy:var(--oq-navy,#17324B);--green:var(--oq-green,#2F6B54);--blue:#1a8fd6;--red:var(--oq-danger,#9C3B2E)}
@@ -24,7 +24,7 @@
   .empty{background:var(--card);border:2px dashed var(--line);border-radius:.7rem;padding:1.2rem;text-align:center}
   .note{margin-top:1rem;font-size:.9rem;color:#5b5347}
 </style>
-<script src="/preview/shared/count-guard.js?v=v1.35"></script>
+<script src="/preview/shared/count-guard.js?v=v1.39"></script>
 </head>
 <body>
 <div class="wrap">
@@ -37,9 +37,9 @@
   <p class="note" id="note"></p>
   <p><a class="btn b-green" href="create-quiz.html">Create another quiz</a></p>
 </div>
-<script src="/preview/shared/firebase-config.js?v=v1.35"></script>
-<script src="/preview/shared/quizzes.js?v=v1.35"></script>
-<script src="/preview/shared/account.js?v=v1.35"></script>
+<script src="/preview/shared/firebase-config.js?v=v1.39"></script>
+<script src="/preview/shared/quizzes.js?v=v1.39"></script>
+<script src="/preview/shared/account.js?v=v1.39"></script>
 <script>
 (function () {
   'use strict';
@@ -107,12 +107,19 @@
     if (!list.length) return '';
     return '<h2 style="font-size:1.1rem;margin:1rem 0 .5rem">In your account</h2>' + list.map(function (g, i) {
       var vis = g.visibility || 'private';
-      var label = vis === 'public' ? 'Public' : (vis === 'draft' ? 'Draft' : 'Private');
+      /* The review state, not the visibility, is what a public quiz is really in:
+         a public quiz waiting for approval is not in the library yet. */
+      var st = (window.OQZ && OQZ.reviewState) ? OQZ.reviewState(g) : (g.status || 'approved');
+      var label = st === 'pending' ? 'Waiting for review' : (st === 'rejected' ? 'Rejected'
+        : (vis === 'public' ? 'Public' : (vis === 'draft' ? 'Draft' : 'Private')));
       var qs = g.questions || g.qs || [];
       var n = (typeof g.count === 'number' && isFinite(g.count)) ? g.count : qs.length;
       return '<div class="row" data-testid="cloud-row-' + i + '">' +
         '<div class="meta"><b>' + esc(g.title || 'Untitled') + '<span class="pill" data-testid="cloud-vis-' + i + '">' + label + '</span></b>' +
-        '<span class="small">' + esc(g.subject || 'No subject') + ' · Grade ' + esc(g.grade || '-') + ' · ' + n + ' questions</span></div>' +
+        '<span class="small">' + esc(g.subject || 'No subject') + ' · Grade ' + esc(g.grade || '-') + ' · ' + n + ' questions</span>' +
+        (st === 'rejected' && g.reason ? '<span class="small" data-testid="cloud-reason-' + i + '" style="color:#b3261e">Why it was rejected: ' + esc(g.reason) + '</span>' : '') +
+        (st === 'pending' ? '<span class="small" data-testid="cloud-waiting-' + i + '">Waiting for the teacher to approve it before it appears in Community Quizzes.</span>' : '') +
+        '</div>' +
         '<a class="btn b-dark" data-testid="cloud-open-' + i + '" data-id="' + esc(g.id) + '" href="/preview/quizzes/play/?id=' + encodeURIComponent(g.id) + '">Play</a>' +
         hostBtn('cloud-host-' + i, g.id) +
         '<a class="btn b-blue" data-testid="cloud-edit-' + i + '" data-id="' + esc(g.id) + '" href="create-quiz.html?edit=' + encodeURIComponent(g.id) + '">Edit</a>' +
