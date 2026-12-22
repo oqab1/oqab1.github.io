@@ -1017,6 +1017,137 @@ html[data-theme=dark] #view-game-matching .match-card.selected{background:#1D334
 html[data-theme=dark] #view-game-matching .match-card.matched{background:#1B3A30;border-color:#5FBF9A;color:#D6EBDD}
 html[data-theme=dark] #view-game-matching .match-card.wrong{background:#3A1D22;border-color:#C97A72;color:#FFD9D9}
 </style>
+<style id="wordsearch-design-css">
+/* Word Search: the design layer of the Vocabulary in Context round, carried across.
+   Design only: the grid, the clues, the levels and the scoring are untouched. */
+
+#view-game-wordsearch{
+  --ws-card:var(--surface,#FFFDF8);
+  --ws-line:var(--line,#E1DAC7);
+  --ws-line-2:var(--line-2,#EDE7D8);
+  --ws-edge:#D8E0D6;
+  --ws-ink:var(--ink,#1B2A34);
+  --ws-muted:var(--muted,#55636B);
+  --ws-navy:var(--navy,#17324B);
+  --ws-primary:#195840;
+  --ws-sel-bg:#EDF1F6;--ws-sel-edge:#17324B;
+  --ws-ok-bg:#D8EADF;--ws-ok-edge:#2F6B54;--ws-ok-ink:#14392A;--ws-ok-muted:#3C6B52;
+  --ws-hint-bg:#FFF4DE;--ws-hint-edge:#B45309;--ws-hint-ink:#6B3A0F;
+  font-family:var(--font-ui,'Source Sans 3',system-ui,sans-serif);
+  color:var(--ws-ink);
+}
+
+/* chrome: the round's heading, kicker, level control and secondary button */
+#view-game-wordsearch .row.heading h1{font-family:"Bree Serif",Georgia,serif;font-weight:400;color:var(--ws-navy);letter-spacing:-.01em}
+#view-game-wordsearch #ws-section-badge{margin:2px 0 0;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ws-muted)}
+#view-game-wordsearch .heading label.small{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ws-muted);font-weight:600}
+#view-game-wordsearch #ws-level{
+  font-family:inherit;font-size:.95rem;font-weight:600;color:var(--ws-ink);
+  background:var(--ws-card);border:1px solid var(--ws-line);border-radius:8px;
+  padding:7px 10px;min-height:0;
+}
+#view-game-wordsearch .heading button{
+  background:var(--ws-card);border:1px solid var(--ws-line);color:var(--ws-navy);
+  font-weight:600;font-size:.92rem;border-radius:8px;padding:9px 14px;
+}
+#view-game-wordsearch .heading button:hover{border-color:var(--ws-navy)}
+#view-game-wordsearch > p.small{color:var(--ws-muted);font-size:.95rem;line-height:1.55;max-width:72ch}
+#view-game-wordsearch > label.check{color:var(--ws-ink);font-size:.95rem;font-weight:500}
+#view-game-wordsearch .ws-scroll-tip{color:var(--ws-muted);font-size:.85rem}
+
+/* the board: flat cells on a hairline frame, letters in the round's serif */
+/* The two wrappers are .panel elements. The app pins .panel's ground, radius and shadow
+   with !important in a later style block, so this pass sets only the frame: border and
+   padding are not pinned and do apply. The ground is the app's card color in both themes. */
+#view-game-wordsearch .ws-wrap{
+  border:1px solid var(--ws-line);padding:14px;
+}
+#view-game-wordsearch .ws-grid{gap:4px;max-width:632px}
+#view-game-wordsearch .ws-cell{
+  background:var(--ws-card);border:1px solid var(--ws-edge);border-radius:6px;
+  color:var(--ws-navy);font-family:"Bree Serif",Georgia,serif;font-weight:400;
+  box-shadow:none;transition:none;
+}
+#view-game-wordsearch .ws-cell:hover{border-color:var(--ws-navy)}
+#view-game-wordsearch .ws-cell:focus-visible{outline:3px solid var(--ws-navy);outline-offset:2px}
+
+/* states: one accent each, measured against the cell's own ground */
+#view-game-wordsearch .ws-cell[aria-selected=true]{
+  background:var(--ws-sel-bg);border:2px solid var(--ws-sel-edge);color:var(--ws-sel-edge);
+}
+#view-game-wordsearch .ws-cell.found{
+  background:var(--ws-ok-bg);border:1px solid var(--ws-ok-edge);color:var(--ws-ok-ink);
+}
+#view-game-wordsearch .ws-cell.hint{
+  background:var(--ws-hint-bg);border:2px solid var(--ws-hint-edge);color:var(--ws-hint-ink);box-shadow:none;
+}
+
+/* the clue panel: a quiet list, one count pill, a secondary hint button */
+#view-game-wordsearch .ws-clues-panel{
+  border:1px solid var(--ws-line);padding:16px 18px;
+}
+#view-game-wordsearch .ws-clues-panel h2{
+  font-family:"Bree Serif",Georgia,serif;font-weight:400;color:var(--ws-navy);font-size:1.1rem;margin:0;
+}
+#view-game-wordsearch #ws-count{
+  font-size:.9rem;font-weight:600;color:var(--ws-navy);background:var(--ws-card);
+  border:1px solid var(--ws-line);border-radius:999px;padding:4px 12px;white-space:nowrap;
+}
+#view-game-wordsearch .ws-clue{
+  padding:12px 0;border-bottom:1px solid var(--ws-line-2);
+  font-size:.95rem;line-height:1.5;color:var(--ws-ink);
+}
+#view-game-wordsearch .ws-clue:last-child{border-bottom:0}
+#view-game-wordsearch .ws-clue strong{color:var(--ws-navy);font-weight:600}
+#view-game-wordsearch .ws-clue small{color:var(--ws-muted);font-size:.85rem}
+#view-game-wordsearch .ws-clue.found{
+  background:var(--ws-ok-bg);border-bottom-color:transparent;border-radius:10px;
+  padding:10px 12px;margin:6px 0;color:var(--ws-ok-ink);
+}
+#view-game-wordsearch .ws-clue.found strong{color:var(--ws-ok-ink)}
+#view-game-wordsearch .ws-clue.found small{color:var(--ws-ok-muted)}
+/* The hint button's fill, text and border are pinned green by .panel button:not([class])
+   !important. This pass keeps that action color and sets what is not pinned: size,
+   weight and radius, so the button reads as one quiet action under its clue. */
+#view-game-wordsearch .ws-clue button{
+  display:block;margin-top:6px;min-height:0;padding:5px 10px;
+  font-size:.8rem;font-weight:600;font-family:inherit;border-radius:8px;
+}
+#view-game-wordsearch #ws-hint-cost{color:var(--ws-muted);font-size:.85rem;line-height:1.5}
+#view-game-wordsearch #ws-feedback{margin:12px 0 4px;font-size:.95rem;color:var(--ws-muted)}
+#view-game-wordsearch #ws-feedback:empty{margin:0;min-height:0}
+#view-game-wordsearch #ws-finish{
+  background:var(--ws-primary);border:1px solid var(--ws-primary);color:#fff;
+  font-weight:600;border-radius:10px;padding:12px 18px;
+}
+
+/* dark */
+html[data-theme=dark] #view-game-wordsearch{
+  --ws-card:#172736;--ws-line:#2C4256;--ws-line-2:#2C4256;--ws-edge:#33465A;
+  --ws-ink:#E6EDF3;--ws-muted:#A9B8C6;--ws-navy:#E6EDF3;
+  --ws-sel-bg:#1D3347;--ws-sel-edge:#7FB2D8;
+  --ws-ok-bg:#1B3A30;--ws-ok-edge:#5FBF9A;--ws-ok-ink:#D6EBDD;--ws-ok-muted:#A9C7B6;
+  --ws-hint-bg:#3A2A12;--ws-hint-edge:#E0A458;--ws-hint-ink:#F3D9B0;
+}
+html[data-theme=dark] #view-game-wordsearch .ws-wrap,
+html[data-theme=dark] #view-game-wordsearch .ws-clues-panel{border-color:#2C4256}
+html[data-theme=dark] #view-game-wordsearch .ws-cell{background:#172736;border-color:#33465A;color:#E6EDF3}
+html[data-theme=dark] #view-game-wordsearch .ws-cell:hover{border-color:#7FB2D8}
+html[data-theme=dark] #view-game-wordsearch .ws-cell[aria-selected=true]{background:#1D3347;border-color:#7FB2D8;color:#E6EDF3}
+html[data-theme=dark] #view-game-wordsearch .ws-cell.found{background:#1B3A30;border-color:#5FBF9A;color:#D6EBDD}
+html[data-theme=dark] #view-game-wordsearch .ws-cell.hint{background:#3A2A12;border-color:#E0A458;color:#F3D9B0}
+html[data-theme=dark] #view-game-wordsearch .row.heading h1,
+html[data-theme=dark] #view-game-wordsearch .ws-clues-panel h2,
+html[data-theme=dark] #view-game-wordsearch .ws-clue strong{color:#E6EDF3}
+html[data-theme=dark] #view-game-wordsearch #ws-count{background:#172736;border-color:#2C4256;color:#E6EDF3}
+html[data-theme=dark] #view-game-wordsearch .ws-clue{border-bottom-color:#2C4256;color:#E6EDF3}
+html[data-theme=dark] #view-game-wordsearch .ws-clue small{color:#A9B8C6}
+html[data-theme=dark] #view-game-wordsearch .ws-clue.found{background:#1B3A30;border-bottom-color:transparent;color:#D6EBDD}
+html[data-theme=dark] #view-game-wordsearch .ws-clue.found strong{color:#D6EBDD}
+html[data-theme=dark] #view-game-wordsearch .ws-clue.found small{color:#A9C7B6}
+html[data-theme=dark] #view-game-wordsearch .heading button,
+html[data-theme=dark] #view-game-wordsearch #ws-level{background:#172736;border-color:#2C4256;color:#E6EDF3}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main-container">Skip to activity</a>
