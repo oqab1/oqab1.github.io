@@ -354,7 +354,7 @@ body.sr-story-mode{background:#F8F5EC!important;background-image:none!important}
 #view-story .sr-card,#view-story-results .sr-card{background:var(--sr-surface);border:1px solid var(--sr-line-2);border-radius:10px;padding:15px 17px}
 #view-story .sr-card-head{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:0 0 10px;min-height:78px}
 /* the character stands on the slot line and rises above it: keep the whole body inside the card */
-#view-story .sr-mascot-home{position:absolute;right:4px;bottom:0;width:66px;height:1px;min-height:0;flex:none}
+#view-story .sr-mascot-home{position:absolute;right:4px;bottom:0;width:clamp(66px,22vw,163px);height:clamp(60px,20vw,147px);min-height:0;flex:none}
 #view-story .sr-card-title{margin:0;font-size:.76rem;font-weight:600;color:var(--sr-muted);letter-spacing:.06em;text-transform:uppercase}
 
 #view-story .sr-mascot-inline{width:64px;height:64px;flex:none;position:relative}
@@ -496,7 +496,7 @@ html[data-theme=dark] #view-story .sr-primary,html[data-theme=dark] #view-story-
         <article class="sr-card">
           <div class="sr-card-head">
             <h2 class="sr-card-title" id="story-card-title">Story</h2>
-            <div class="sr-mascot-home" id="story-mascot-home"></div>
+            <div class="sr-mascot-home" id="story-mascot-home" data-oqab-mascot-slot data-oqab-fit></div>
           </div>
           <div class="sr-story-text" id="story-text"></div>
           <p class="sr-clue-key" id="story-clue-key" hidden>Highlighted words are the clues that give the meaning.</p>
