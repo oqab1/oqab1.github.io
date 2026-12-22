@@ -322,6 +322,8 @@ html[data-theme=dark] #oqnav .oqnav-foot { padding: 12.8px 16px 19.2px; font-siz
 /* Vocabulary in Context: the story round inside Context Clues.
    Type and colour come from the approved design tokens: interface face for
    chrome, teaching face for the story, questions, options and explanations. */
+/* flat cream ground while the round is open: no dot pattern, no page decor */
+body.sr-story-mode{background:#F8F5EC!important;background-image:none!important}
 #view-story,#view-story-results{
   --sr-surface:var(--surface,#FFFDF8);
   --sr-line:var(--line,#E1DAC7);
@@ -342,20 +344,20 @@ html[data-theme=dark] #oqnav .oqnav-foot { padding: 12.8px 16px 19.2px; font-siz
 #view-story .sr-kicker,#view-story-results .sr-kicker{margin:0;font-size:.82rem;font-weight:600;color:var(--sr-muted)}
 #view-story .sr-count{margin:3px 0 0;font-size:.98rem;font-weight:600}
 #view-story .sr-steps{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
-#view-story .sr-steps li{font-size:.78rem;color:var(--sr-muted);border:1px solid var(--sr-line);border-radius:999px;padding:3px 9px}
+#view-story .sr-steps li{font-size:.75rem;color:var(--sr-muted);border:1px solid var(--sr-line-2);border-radius:999px;padding:2px 8px}
 @media (max-width:560px){#view-story .sr-steps li{display:none}#view-story .sr-steps li[data-on="1"]{display:inline-block}}
 #view-story .sr-steps li[data-on="1"]{border-color:var(--sr-green);color:var(--sr-green);font-weight:600}
 #view-story .sr-steps li[data-done="1"]{color:var(--sr-ink);background:var(--sr-paper);border-color:var(--sr-paper)}
 #view-story progress{display:block;width:100%;height:6px;margin:0 0 16px}
 #view-story .sr-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
 @media (max-width:880px){#view-story .sr-grid{grid-template-columns:1fr}}
-#view-story .sr-card,#view-story-results .sr-card{background:var(--sr-surface);border:1px solid var(--sr-line);border-radius:12px;padding:16px 18px}
+#view-story .sr-card,#view-story-results .sr-card{background:var(--sr-surface);border:1px solid var(--sr-line-2);border-radius:10px;padding:15px 17px}
 #view-story .sr-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
-#view-story .sr-card-title{margin:0;font-size:.92rem;font-weight:600;color:var(--sr-muted)}
+#view-story .sr-card-title{margin:0;font-size:.76rem;font-weight:600;color:var(--sr-muted);letter-spacing:.06em;text-transform:uppercase}
 #view-story .sr-mascot-home{width:66px;min-height:66px;flex:none;position:relative}
 #view-story .sr-mascot-inline{width:64px;height:64px;flex:none;position:relative}
 #view-story-results .sr-mascot-home{width:92px;height:92px;margin:0 auto 6px;position:relative}
-#view-story .sr-story-text{font-family:var(--font-teach,'Atkinson Hyperlegible',system-ui,sans-serif);font-size:1.1rem;line-height:1.72;margin:0}
+#view-story .sr-story-text{font-family:var(--font-teach,'Atkinson Hyperlegible',system-ui,sans-serif);font-size:1.02rem;line-height:1.7;margin:0}
 #view-story .sr-story-text p{margin:0 0 10px}
 #view-story .sr-story-text p:last-child{margin-bottom:0}
 #view-story .sr-word{background:var(--sr-gold-tint);border-radius:4px;padding:0 .14em;font-weight:700;box-shadow:inset 0 -2px 0 var(--sr-gold)}
@@ -363,24 +365,24 @@ html[data-theme=dark] #oqnav .oqnav-foot { padding: 12.8px 16px 19.2px; font-siz
 #view-story .sr-story-text.is-revealed .sr-clue{background:var(--sr-ok-soft);box-shadow:inset 0 -2px 0 var(--sr-green)}
 #view-story .sr-story-text p.is-pointed{background:var(--sr-gold-tint);box-shadow:0 0 0 4px var(--sr-gold-tint);border-radius:4px}
 #view-story .sr-clue-key{margin:10px 0 0;font-size:.8rem;color:var(--sr-muted)}
-#view-story .sr-q{font-family:var(--font-teach,'Atkinson Hyperlegible',system-ui,sans-serif);font-size:1.22rem;line-height:1.4;margin:0 0 12px;font-weight:700}
+#view-story .sr-q{font-family:var(--font-teach,'Atkinson Hyperlegible',system-ui,sans-serif);font-size:1.06rem;line-height:1.45;margin:0 0 10px;font-weight:600}
 #view-story .sr-sentence{font-family:var(--font-teach,'Atkinson Hyperlegible',system-ui,sans-serif);font-size:1.05rem;line-height:1.6;margin:0 0 12px}
 #view-story .sr-blank{font-weight:700;color:var(--sr-green);letter-spacing:.06em}
 #view-story .sr-choices{display:grid;gap:8px;margin:0 0 12px}
-#view-story .sr-choice{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:var(--sr-surface);border:1px solid var(--sr-line);border-radius:10px;padding:11px 13px;font-family:var(--font-teach,'Atkinson Hyperlegible',system-ui,sans-serif);font-size:1rem;line-height:1.45;color:var(--sr-ink);cursor:pointer;min-height:52px}
-#view-story .sr-choice:hover:not(:disabled){border-color:var(--sr-green);background:var(--sr-ok-soft)}
+#view-story .sr-choice{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left;background:var(--sr-surface);border:1px solid var(--sr-line-2);border-radius:9px;padding:10px 12px;font-family:var(--font-teach,'Atkinson Hyperlegible',system-ui,sans-serif);font-size:.97rem;font-weight:400;line-height:1.45;color:var(--sr-ink);cursor:pointer;min-height:50px}
+#view-story .sr-choice:hover:not(:disabled){border-color:var(--sr-muted);background:var(--sr-paper)}
 #view-story .sr-choice:focus-visible{outline:2px solid var(--sr-green);outline-offset:2px}
 #view-story .sr-choice:disabled{cursor:default;opacity:1}
-#view-story .sr-letter{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--sr-line);display:flex;align-items:center;justify-content:center;font-family:var(--font-ui);font-size:.76rem;font-weight:600;color:var(--sr-muted);margin-top:1px}
+#view-story .sr-letter{flex:none;width:16px;text-align:left;font-family:var(--font-ui);font-size:.78rem;font-weight:600;color:var(--sr-muted);margin-top:2px}
 #view-story .sr-choice.is-correct{border-color:var(--sr-green);background:var(--sr-ok-soft)}
-#view-story .sr-choice.is-correct .sr-letter{border-color:var(--sr-green);color:var(--sr-green)}
+#view-story .sr-choice.is-correct .sr-letter{color:var(--sr-green)}
 #view-story .sr-choice.is-wrong{border-color:var(--sr-bad);background:var(--sr-bad-soft)}
-#view-story .sr-choice.is-wrong .sr-letter{border-color:var(--sr-bad);color:var(--sr-bad)}
+#view-story .sr-choice.is-wrong .sr-letter{color:var(--sr-bad)}
 #view-story .sr-hintrow{margin:0 0 10px}
-#view-story .sr-hintbtn{background:transparent;border:1px dashed var(--sr-line);border-radius:999px;padding:7px 13px;font-family:var(--font-ui);font-size:.88rem;color:var(--sr-muted);cursor:pointer;min-height:38px}
+#view-story .sr-hintbtn{background:transparent;border:1px solid var(--sr-line-2);border-radius:999px;padding:6px 12px;font-family:var(--font-ui);font-size:.85rem;font-weight:400;color:var(--sr-muted);cursor:pointer;min-height:36px}
 #view-story .sr-hintbtn:hover{border-color:var(--sr-gold);color:var(--sr-ink)}
 #view-story .sr-hint{display:flex;gap:10px;align-items:center;background:var(--sr-paper);border-left:3px solid var(--sr-gold);border-radius:8px;padding:10px 12px;margin:0 0 12px;font-family:var(--font-teach,'Atkinson Hyperlegible',system-ui,sans-serif);font-size:.98rem;line-height:1.5}
-#view-story .sr-verdict{font-weight:700;margin:0 0 6px;font-size:1rem;scroll-margin-top:96px}
+#view-story .sr-verdict{font-weight:600;margin:0 0 6px;font-size:.98rem;scroll-margin-top:96px}
 #view-story-results .sr-score-unit{font-size:1rem;font-weight:400;color:var(--sr-muted)}
 #view-story .sr-verdict.is-ok{color:var(--sr-green)}
 #view-story .sr-verdict.is-bad{color:var(--sr-bad)}
@@ -390,7 +392,7 @@ html[data-theme=dark] #oqnav .oqnav-foot { padding: 12.8px 16px 19.2px; font-siz
 #view-story .sr-stage-title{font-size:.92rem;font-weight:600;color:var(--sr-muted);margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--sr-line-2)}
 #view-story .sr-stage-title .sr-optional{font-weight:400;color:var(--sr-muted);font-size:.82rem}
 #view-story .sr-wordcard{border:1px solid var(--sr-line-2);border-radius:10px;padding:12px 14px;background:var(--sr-surface)}
-#view-story .sr-word-big{font-family:var(--font-ui);font-size:1.5rem;font-weight:600;margin:0 0 2px}
+#view-story .sr-word-big{font-family:var(--font-ui);font-size:1.22rem;font-weight:600;margin:0 0 2px}
 #view-story .sr-ipa{font-family:var(--font-ui);font-size:.9rem;color:var(--sr-muted);margin:0 0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #view-story .sr-audio{border:1px solid var(--sr-line);background:transparent;color:var(--sr-ink);border-radius:999px;padding:4px 10px;font-family:var(--font-ui);font-size:.82rem;cursor:pointer;min-height:32px}
 #view-story .sr-pos{font-family:var(--font-ui);font-size:.85rem;color:var(--sr-muted);margin:0 0 4px}
@@ -400,10 +402,10 @@ html[data-theme=dark] #oqnav .oqnav-foot { padding: 12.8px 16px 19.2px; font-siz
 #view-story .sr-feedback.is-ok{color:var(--sr-green)}
 #view-story .sr-feedback.is-bad{color:var(--sr-bad)}
 #view-story .sr-actions,#view-story-results .sr-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-#view-story .sr-primary,#view-story-results .sr-primary{background:var(--sr-green);color:#fff;border:1px solid var(--sr-green);border-radius:10px;padding:11px 18px;font-family:var(--font-ui);font-size:.98rem;font-weight:600;cursor:pointer;min-height:46px}
-#view-story .sr-ghost,#view-story-results .sr-ghost{background:transparent;color:var(--sr-ink);border:1px solid var(--sr-line);border-radius:10px;padding:11px 18px;font-family:var(--font-ui);font-size:.98rem;cursor:pointer;min-height:46px}
+#view-story .sr-primary,#view-story-results .sr-primary{background:var(--sr-ink);color:#fff;border:1px solid var(--sr-ink);border-radius:9px;padding:10px 16px;font-family:var(--font-ui);font-size:.94rem;font-weight:600;cursor:pointer;min-height:44px}
+#view-story .sr-ghost,#view-story-results .sr-ghost{background:transparent;color:var(--sr-ink);border:1px solid var(--sr-line);border-radius:9px;padding:10px 16px;font-family:var(--font-ui);font-size:.94rem;font-weight:400;cursor:pointer;min-height:44px}
 #view-story-results .sr-card{max-width:780px;margin:0 auto;padding:22px 24px}
-#view-story-results h1{font-family:var(--font-ui);font-size:1.6rem;font-weight:600;margin:0 0 4px}
+#view-story-results h1{font-family:var(--font-ui);font-size:1.28rem;font-weight:600;margin:0 0 4px}
 #view-story-results .sr-pass{font-family:var(--font-ui);font-size:.98rem;color:var(--sr-muted);margin:0 0 4px}
 #view-story-results .sr-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
 #view-story-results .sr-stats div{border:1px solid var(--sr-line);border-radius:10px;padding:10px 12px}
@@ -412,7 +414,7 @@ html[data-theme=dark] #oqnav .oqnav-foot { padding: 12.8px 16px 19.2px; font-siz
 #view-story-results .sr-note{font-size:.9rem;color:var(--sr-muted);margin:10px 0 0}
 
 /* ---- one compact header band while the round is open ---- */
-body.sr-story-mode #main-header{padding:8px max(16px,calc((100vw - 1240px)/2));row-gap:6px;align-items:center}
+body.sr-story-mode #main-header{padding:8px max(16px,calc((100vw - 1240px)/2));row-gap:6px;align-items:center;background:#102235;background-image:none}
 body.sr-story-mode #main-header .brand{flex:0 1 auto;gap:8px;align-items:center}
 body.sr-story-mode #main-header .brand img{width:32px;height:32px;border-width:1px}
 body.sr-story-mode #main-header .brand strong{font-size:1rem;letter-spacing:-.02em;line-height:1.15}
@@ -2991,6 +2993,1528 @@ button.primary:hover,.primary:hover,.panel .primary:hover,.quiz-games-entry .pri
 </script>
 <script src="/preview/mascot/oqab-mascot.js"></script>
 <script id="story-round-js">
+var STORY_CONTENT = [
+ {
+  "word": "adjacent",
+  "clueType": "description",
+  "story": [
+   "The clinic moved into the old bank building.",
+   "The pharmacy took the [[adjacent]] room, and a single {{side door joins the two counters}}."
+  ],
+  "hints": [
+   {
+    "text": "Read the second half of the sentence: what connects the pharmacy to the clinic?",
+    "sentence": 1
+   },
+   {
+    "text": "One door joins the two counters. Does that put the rooms side by side, or apart from each other?",
+    "sentence": 1
+   }
+  ],
+  "options": [
+   {
+    "t": "past the main gate",
+    "why": "Past the gate puts the room further away, and one door could not join the counters."
+   },
+   {
+    "t": "joined to it directly",
+    "ok": true
+   },
+   {
+    "t": "across a wide yard",
+    "why": "Across a yard means facing from the other side. A door that joins two counters means they touch."
+   },
+   {
+    "t": "two floors below it",
+    "why": "A different floor needs stairs or a lift. Here one door joins the two counters."
+   }
+  ],
+  "explain": "The side door joins the two counters, so the rooms touch and you can walk from one into the other: adjacent means next to, sharing a boundary.",
+  "apply": {
+   "sentence": "To make it easier for patients to collect their medicine, the hospital built a pharmacy ______ the main entrance.",
+   "options": [
+    {
+     "t": "far from"
+    },
+    {
+     "t": "away from"
+    },
+    {
+     "t": "adjacent to",
+     "ok": true
+    },
+    {
+     "t": "across from"
+    }
+   ],
+   "why": "Only adjacent to means next to it. Across from would put the pharmacy on the other side of the entrance, and far from and away from describe a gap, which would not make collecting medicine easier."
+  },
+  "challenge": {
+   "kind": "situation",
+   "prompt": "Which situation best shows that two places are adjacent?",
+   "options": [
+    {
+     "t": "Two rooms are on floors apart."
+    },
+    {
+     "t": "Two rooms face across a yard."
+    },
+    {
+     "t": "Two rooms are at opposite ends."
+    },
+    {
+     "t": "Two rooms share the same wall.",
+     "ok": true
+    }
+   ],
+   "why": "A shared wall means the rooms touch. The others describe rooms separated by floors, a yard or a corridor."
+  }
+ },
+ {
+  "word": "alight",
+  "clueType": "action",
+  "story": [
+   "The coach stopped at the edge of the market and the driver opened the door.",
+   "The passengers began to [[alight]] one by one, {{stepping down onto the pavement}} with their bags."
+  ],
+  "hints": [
+   {
+    "text": "Read what the passengers do with their feet as they leave the coach.",
+    "sentence": 1
+   },
+   {
+    "text": "They move from the step to the pavement. What is that movement called?",
+    "sentence": 1
+   }
+  ],
+  "options": [
+   {
+    "t": "wait for the following coach",
+    "why": "They are leaving this coach, not waiting for another one."
+   },
+   {
+    "t": "carry the luggage for others",
+    "why": "They carry their own bags, but the word describes the movement out of the coach."
+   },
+   {
+    "t": "step down from the coach",
+    "ok": true
+   },
+   {
+    "t": "pay the driver before leaving",
+    "why": "Nothing in the story is about paying. It describes the movement from the coach to the pavement."
+   }
+  ],
+  "explain": "They go from the step of the coach down onto the pavement, so alight means to get down from a vehicle.",
+  "apply": {
+   "sentence": "When the coach finally reached the village, the passengers began to ______ one by one.",
+   "options": [
+    {
+     "t": "alight",
+     "ok": true
+    },
+    {
+     "t": "board"
+    },
+    {
+     "t": "remain"
+    },
+    {
+     "t": "return"
+    }
+   ],
+   "why": "Alight is to get down from the vehicle. Board is the opposite, and remain and return do not describe leaving the coach."
+  },
+  "challenge": {
+   "kind": "evidence",
+   "prompt": "Which detail best shows that the passengers alighted?",
+   "options": [
+    {
+     "t": "They asked about the next stop."
+    },
+    {
+     "t": "They stepped down onto the pavement.",
+     "ok": true
+    },
+    {
+     "t": "They bought tickets at the window."
+    },
+    {
+     "t": "They waited in a long queue."
+    }
+   ],
+   "why": "Stepping down onto the pavement is getting off the coach. Buying, waiting and asking are not."
+  }
+ },
+ {
+  "word": "barren",
+  "clueType": "contrast",
+  "story": [
+   "The farmers of Wadi Numan had worked this land for years.",
+   "Then the river changed its course and the fields dried out.",
+   "The soil is now [[barren]]: {{nothing comes up, not even a weed}}.",
+   "On the other side of the hill, where water still runs, the valley is green from edge to edge."
+  ],
+  "hints": [
+   {
+    "text": "Read what does not come up in the dried field.",
+    "sentence": 2
+   },
+   {
+    "text": "The dried field is set against a green valley. What does that difference tell you?",
+    "sentence": 3
+   }
+  ],
+  "options": [
+   {
+    "t": "dry only in the summer months",
+    "why": "The field is dry now and nothing comes up at all, not just in one season; the farmers may have to leave."
+   },
+   {
+    "t": "rich and good for growing crops",
+    "why": "That is the opposite of this field. The green valley is rich land; this one has nothing growing in it."
+   },
+   {
+    "t": "damaged by long spells of rain",
+    "why": "Long spells of rain would not stop every plant from coming up. The story says the river changed course and the fields dried out."
+   },
+   {
+    "t": "unable to produce anything at all",
+    "ok": true
+   }
+  ],
+  "explain": "Nothing comes up in the dried field, not even a weed, and it is set against a valley that is green from edge to edge. Land that produces nothing is barren.",
+  "apply": {
+   "sentence": "After years of severe drought, the once-fertile region became ______, forcing many farmers to leave.",
+   "options": [
+    {
+     "t": "fertile"
+    },
+    {
+     "t": "crowded"
+    },
+    {
+     "t": "humid"
+    },
+    {
+     "t": "barren",
+     "ok": true
+    }
+   ],
+   "why": "Only barren explains why farmers would leave. Fertile land would keep them, and humid or crowded do not describe land that cannot grow crops."
+  },
+  "challenge": {
+   "kind": "evidence",
+   "prompt": "Which piece of evidence best supports the idea that the land was barren?",
+   "options": [
+    {
+     "t": "Nothing grew there for three seasons.",
+     "ok": true
+    },
+    {
+     "t": "Farmers worked the land for years."
+    },
+    {
+     "t": "The region was far from town."
+    },
+    {
+     "t": "Farmers planted two different crops here."
+    }
+   ],
+   "why": "Nothing growing for three seasons is the evidence. Effort, distance and method are not."
+  }
+ },
+ {
+  "word": "disrupt",
+  "clueType": "result",
+  "story": [
+   "The speaker had just reached her main point.",
+   "Then a fire alarm sounded, and the noise seemed to [[disrupt]] the whole assembly: {{papers were collected early and the hall had to be cleared}} before she could finish."
+  ],
+  "hints": [
+   {
+    "text": "Read what happened to the assembly after the alarm sounded.",
+    "sentence": 1
+   },
+   {
+    "text": "Papers were collected and the hall cleared before the end. Was the assembly allowed to run its course?",
+    "sentence": 1
+   }
+  ],
+  "options": [
+   {
+    "t": "interrupt and stop it",
+    "ok": true
+   },
+   {
+    "t": "shorten it by agreement",
+    "why": "Shortening by agreement would need the speaker to choose it. Here an alarm forces the end."
+   },
+   {
+    "t": "repeat it from scratch",
+    "why": "Nothing was repeated. The assembly was cut off before the speaker finished."
+   },
+   {
+    "t": "record it for later",
+    "why": "Recording is not mentioned, and it would not explain why the hall was cleared."
+   }
+  ],
+  "explain": "The alarm ended the assembly early: papers collected, hall cleared, the speaker unable to finish. To disrupt is to break something up or disturb it.",
+  "apply": {
+   "sentence": "A burst water pipe ______ the concert just as the orchestra began to play.",
+   "options": [
+    {
+     "t": "improved"
+    },
+    {
+     "t": "disrupted",
+     "ok": true
+    },
+    {
+     "t": "rehearsed"
+    },
+    {
+     "t": "recorded"
+    }
+   ],
+   "why": "A burst pipe breaks the concert up. Rehearsed, recorded and improved do not describe something that stops a performance."
+  },
+  "challenge": {
+   "kind": "situation",
+   "prompt": "Which sentence shows someone disrupting a meeting?",
+   "options": [
+    {
+     "t": "She took notes throughout the whole meeting."
+    },
+    {
+     "t": "She asked one question at the end."
+    },
+    {
+     "t": "She interrupted until the meeting ended early.",
+     "ok": true
+    },
+    {
+     "t": "She arrived early and sat in front."
+    }
+   ],
+   "why": "Ending the meeting early through interruption is disruption. Arriving, taking notes and asking once are ordinary."
+  }
+ },
+ {
+  "word": "dynasty",
+  "clueType": "definition in use",
+  "story": [
+   "For almost four hundred years the same family ruled the country, father after son.",
+   "Historians call that long [[dynasty]] the longest in the region's history: {{one household held the throne for fourteen generations}}."
+  ],
+  "hints": [
+   {
+    "text": "Read who held the throne and for how long.",
+    "sentence": 1
+   },
+   {
+    "text": "One household, fourteen generations: what kind of rulers does that describe?",
+    "sentence": 1
+   }
+  ],
+  "options": [
+   {
+    "t": "a law limiting the ruler",
+    "why": "The story is about who ruled and for how long, not about a law."
+   },
+   {
+    "t": "one family ruling for years",
+    "ok": true
+   },
+   {
+    "t": "a country without a ruler",
+    "why": "The story describes rulers holding a throne, not a country without one."
+   },
+   {
+    "t": "a war between two families",
+    "why": "Nothing in the story is about fighting. It describes one family holding power."
+   }
+  ],
+  "explain": "One household held the throne for fourteen generations, so a dynasty is a family that rules a country for many years.",
+  "apply": {
+   "sentence": "When the last king died without an heir, the ______ that had ruled for three centuries came to an end.",
+   "options": [
+    {
+     "t": "factory"
+    },
+    {
+     "t": "festival"
+    },
+    {
+     "t": "dynasty",
+     "ok": true
+    },
+    {
+     "t": "journey"
+    }
+   ],
+   "why": "Only dynasty means a ruling family. The others name things that do not rule a country for centuries."
+  },
+  "challenge": {
+   "kind": "evidence",
+   "prompt": "Which detail best supports the idea that this was a dynasty?",
+   "options": [
+    {
+     "t": "The country was rich in copper then."
+    },
+    {
+     "t": "The capital stood by a wide river."
+    },
+    {
+     "t": "The army was large and well trained."
+    },
+    {
+     "t": "One family held the throne for centuries.",
+     "ok": true
+    }
+   ],
+   "why": "One family holding the throne for centuries is a dynasty. Wealth, a capital and an army say nothing about who ruled."
+  }
+ },
+ {
+  "word": "foretaste",
+  "clueType": "definition in use",
+  "story": [
+   "Before the interval the orchestra played one short movement.",
+   "For the audience it was a [[foretaste]] of the spring concert: {{a few minutes of the music they would hear in full three months later}}."
+  ],
+  "hints": [
+   {
+    "text": "Read what the audience heard in that short movement compared with the spring concert.",
+    "sentence": 1
+   },
+   {
+    "text": "A few minutes of a concert that comes later: what does that give the audience?",
+    "sentence": 1
+   }
+  ],
+  "options": [
+   {
+    "t": "a reason to cancel it",
+    "why": "The audience enjoyed it. Nothing suggests the concert would be cancelled."
+   },
+   {
+    "t": "a promise to repeat it",
+    "why": "A promise is spoken or written. Here they simply hear a little of what is coming."
+   },
+   {
+    "t": "a sample of what follows",
+    "ok": true
+   },
+   {
+    "t": "a copy of something past",
+    "why": "Nothing is being copied. The movement looks forward to a concert that has not happened yet."
+   }
+  ],
+  "explain": "The short movement is a few minutes of the music the audience will hear in full later, so a foretaste is a small sample of something that is coming.",
+  "apply": {
+   "sentence": "The first chapter was only a ______ of the story, but it was enough to make her buy the book.",
+   "options": [
+    {
+     "t": "foretaste",
+     "ok": true
+    },
+    {
+     "t": "forecast"
+    },
+    {
+     "t": "foreword"
+    },
+    {
+     "t": "forearm"
+    }
+   ],
+   "why": "Only foretaste means a small sample of what is coming. A forecast predicts weather, a foreword introduces a book, and a forearm is part of the body."
+  },
+  "challenge": {
+   "kind": "situation",
+   "prompt": "Which situation best shows a foretaste?",
+   "options": [
+    {
+     "t": "A cook serves the same soup daily."
+    },
+    {
+     "t": "A cook gives one spoonful before serving.",
+     "ok": true
+    },
+    {
+     "t": "A cook writes down the recipe first."
+    },
+    {
+     "t": "A cook washes every pot before cooking."
+    }
+   ],
+   "why": "One spoonful is a small sample of what is coming. A recipe, washing up and a repeated meal are not samples."
+  }
+ },
+ {
+  "word": "germinate",
+  "clueType": "result",
+  "story": [
+   "She planted the seeds in damp soil in March and left the trays on a warm windowsill.",
+   "Ten days later, {{small green shoots pushed up through the surface}}: the seeds had begun to [[germinate]]."
+  ],
+  "hints": [
+   {
+    "text": "Read what appeared above the soil after ten days.",
+    "sentence": 1
+   },
+   {
+    "text": "Green shoots pushing up from a seed: what has the seed started to do?",
+    "sentence": 1
+   }
+  ],
+  "options": [
+   {
+    "t": "dry out and die",
+    "why": "Green shoots are pushing up, so the seeds are alive and growing, not drying out."
+   },
+   {
+    "t": "stay asleep deep inside",
+    "why": "Staying asleep would leave the soil bare. Something has come up through it."
+   },
+   {
+    "t": "be eaten by birds",
+    "why": "Nothing is said about birds, and eaten seeds do not send up shoots."
+   },
+   {
+    "t": "start to grow shoots",
+    "ok": true
+   }
+  ],
+  "explain": "Green shoots pushed up through the soil ten days after planting, so the seeds had begun to grow: to germinate is to begin to grow.",
+  "apply": {
+   "sentence": "Keep the soil warm and slightly damp, and the beans will ______ within a week.",
+   "options": [
+    {
+     "t": "celebrate"
+    },
+    {
+     "t": "calculate"
+    },
+    {
+     "t": "decorate"
+    },
+    {
+     "t": "germinate",
+     "ok": true
+    }
+   ],
+   "why": "Only germinate means begin to grow. The others describe actions that seeds cannot perform."
+  },
+  "challenge": {
+   "kind": "evidence",
+   "prompt": "Which detail best shows that the seeds germinated?",
+   "options": [
+    {
+     "t": "Green shoots broke through the soil.",
+     "ok": true
+    },
+    {
+     "t": "The gardener watered the trays daily."
+    },
+    {
+     "t": "The packets stayed in a cupboard."
+    },
+    {
+     "t": "The soil looked darker than before."
+    }
+   ],
+   "why": "Shoots breaking the surface is the growth itself. Watering, storage and soil colour are conditions."
+  }
+ },
+ {
+  "word": "humdrum",
+  "clueType": "result",
+  "story": [
+   "Every morning he sorted the same letters into the same trays, and every afternoon he stamped them with the same date.",
+   "The work was so [[humdrum]] that {{he could do it while thinking about something else entirely}}."
+  ],
+  "hints": [
+   {
+    "text": "Read what the job allowed him to do at the same time.",
+    "sentence": 1
+   },
+   {
+    "text": "A job you can do without thinking: what does that say about the job?",
+    "sentence": 1
+   }
+  ],
+  "options": [
+   {
+    "t": "dull and never changing",
+    "ok": true
+   },
+   {
+    "t": "hard and badly paid",
+    "why": "Nothing is said about pay or difficulty. The point is that the work never varies."
+   },
+   {
+    "t": "new every single day",
+    "why": "The trays and the date are the same every day, so the work is not new."
+   },
+   {
+    "t": "dangerous for the staff",
+    "why": "No danger is described; the work is simply repetitive."
+   }
+  ],
+  "explain": "The same letters, the same trays, the same date, and he can do it while thinking of something else: humdrum means ordinary, dull and without variation.",
+  "apply": {
+   "sentence": "After years of the same ______ routine, she asked to be given a new project.",
+   "options": [
+    {
+     "t": "human"
+    },
+    {
+     "t": "humdrum",
+     "ok": true
+    },
+    {
+     "t": "humble"
+    },
+    {
+     "t": "humid"
+    }
+   ],
+   "why": "Only humdrum means dull and repetitive. Humble describes modesty, humid describes air, and human describes people."
+  },
+  "challenge": {
+   "kind": "situation",
+   "prompt": "Which situation best shows a humdrum job?",
+   "options": [
+    {
+     "t": "He travels to a new city weekly."
+    },
+    {
+     "t": "He decides which projects the team attempts."
+    },
+    {
+     "t": "He folds the same towels every shift.",
+     "ok": true
+    },
+    {
+     "t": "He trains new staff members each month."
+    }
+   ],
+   "why": "The same task every shift is routine and dull. Training, travel and deciding bring variety."
+  }
+ },
+ {
+  "word": "hurtle",
+  "clueType": "description",
+  "story": [
+   "The cyclist came over the top of the hill and began to [[hurtle]] down the slope, {{gathering speed with every metre, brakes squealing, shouting at people to get out of the way}}."
+  ],
+  "hints": [
+   {
+    "text": "Read how the bicycle moves once it starts down the slope.",
+    "sentence": 0
+   },
+   {
+    "text": "Gathering speed, brakes squealing, people jumping aside: is this a slow, controlled ride?",
+    "sentence": 0
+   }
+  ],
+  "options": [
+   {
+    "t": "turn back up again",
+    "why": "The bicycle keeps going down the slope; nothing turns it back."
+   },
+   {
+    "t": "race out of control",
+    "ok": true
+   },
+   {
+    "t": "roll along very slowly",
+    "why": "The bicycle is gathering speed, so it is not slow."
+   },
+   {
+    "t": "stop at the bottom",
+    "why": "Stopping is the end of the ride, not what the word describes."
+   }
+  ],
+  "explain": "It gathers speed with every metre, the brakes squeal and people are told to move, so to hurtle is to move very fast, often out of control.",
+  "apply": {
+   "sentence": "The loose cart began to ______ down the hill, faster and faster, until it hit the fence.",
+   "options": [
+    {
+     "t": "settle"
+    },
+    {
+     "t": "wander"
+    },
+    {
+     "t": "hurtle",
+     "ok": true
+    },
+    {
+     "t": "whisper"
+    }
+   ],
+   "why": "Only hurtle means move very fast and out of control. Whisper is sound, settle is stillness, and wander is slow and aimless."
+  },
+  "challenge": {
+   "kind": "evidence",
+   "prompt": "Which detail best shows that the cart hurtled down the hill?",
+   "options": [
+    {
+     "t": "It was painted green and had two wheels."
+    },
+    {
+     "t": "It had been left outside the barn overnight."
+    },
+    {
+     "t": "It was heavier than the cart beside it."
+    },
+    {
+     "t": "It gathered speed until it hit the fence.",
+     "ok": true
+    }
+   ],
+   "why": "Gathering speed into a crash is fast, uncontrolled movement. Colour, position and weight say nothing about speed."
+  }
+ },
+ {
+  "word": "insinuate",
+  "clueType": "contrast",
+  "story": [
+   "The lawyer never said that the witness was lying.",
+   "She only smiled and asked whether he had 'happened to forget' the meeting, and the jury understood what she meant to [[insinuate]]: {{the suggestion was there, but it was never said out loud}}."
+  ],
+  "hints": [
+   {
+    "text": "Read what the lawyer did and did not say about the witness.",
+    "sentence": 1
+   },
+   {
+    "text": "The suggestion was there but never spoken. How did the lawyer get it across?",
+    "sentence": 1
+   }
+  ],
+  "options": [
+   {
+    "t": "prove it with papers",
+    "why": "No papers are mentioned, and proof is not a hint."
+   },
+   {
+    "t": "repeat it to everyone",
+    "why": "She said it once, indirectly. Repetition is not what the word describes."
+   },
+   {
+    "t": "hint without saying it",
+    "ok": true
+   },
+   {
+    "t": "state the fact plainly",
+    "why": "She never said he was lying; that is the whole point of the sentence."
+   }
+  ],
+  "explain": "She never said the witness was lying, yet the jury understood her: to insinuate is to hint at something bad without saying it directly.",
+  "apply": {
+   "sentence": "Instead of accusing him outright, she ______ that the money had not come from his salary.",
+   "options": [
+    {
+     "t": "insinuated",
+     "ok": true
+    },
+    {
+     "t": "announced"
+    },
+    {
+     "t": "insulated"
+    },
+    {
+     "t": "insisted"
+    }
+   ],
+   "why": "Only insinuated means hinted without saying it outright. Announced and insisted are direct, and insulated means protected."
+  },
+  "challenge": {
+   "kind": "situation",
+   "prompt": "Which sentence shows someone insinuating something?",
+   "options": [
+    {
+     "t": "'Please sign the list before you leave today.'"
+    },
+    {
+     "t": "'Your name is on the list,' she smiled.",
+     "ok": true
+    },
+    {
+     "t": "'You signed the list,' she said, showing proof."
+    },
+    {
+     "t": "'I have no idea who signed this list.'"
+    }
+   ],
+   "why": "A pointed remark with a smile suggests wrongdoing without stating it. The others state facts, deny knowledge or give an instruction."
+  }
+ },
+ {
+  "word": "interminable",
+  "clueType": "result",
+  "story": [
+   "The train stood still in the heat, hour after hour, with no announcement and no sign of movement.",
+   "It was an [[interminable]] wait: {{by the end, passengers had read every page they had brought with them}}."
+  ],
+  "hints": [
+   {
+    "text": "Read how long the train stood still and what the passengers had done by the end.",
+    "sentence": 1
+   },
+   {
+    "text": "They finished every page they had. What does that tell you about the length of the wait?",
+    "sentence": 1
+   }
+  ],
+  "options": [
+   {
+    "t": "short and quite pleasant",
+    "why": "Hour after hour in the heat, with passengers finishing their books, is not short or pleasant."
+   },
+   {
+    "t": "noisy and badly organised",
+    "why": "The story says there was no announcement, not that the wait was noisy."
+   },
+   {
+    "t": "planned with great care",
+    "why": "Nothing was planned; the train simply stood still."
+   },
+   {
+    "t": "seemingly without any end",
+    "ok": true
+   }
+  ],
+  "explain": "The train stood still for hour after hour until passengers had read every page they brought: interminable means so long that it seems never to end.",
+  "apply": {
+   "sentence": "The lecture felt ______: the clock hardly seemed to move and nobody could stay awake.",
+   "options": [
+    {
+     "t": "intermittent"
+    },
+    {
+     "t": "international"
+    },
+    {
+     "t": "interior"
+    },
+    {
+     "t": "interminable",
+     "ok": true
+    }
+   ],
+   "why": "Only interminable means endless. Intermittent means stopping and starting, international means between nations, and interior means inside."
+  },
+  "challenge": {
+   "kind": "evidence",
+   "prompt": "Which detail best shows that the meeting was interminable?",
+   "options": [
+    {
+     "t": "Three hours in, they were on item two.",
+     "ok": true
+    },
+    {
+     "t": "The meeting room was on the top floor."
+    },
+    {
+     "t": "Eleven people had signed the sheet that morning."
+    },
+    {
+     "t": "The chair had prepared a printed agenda first."
+    }
+   ],
+   "why": "Still on the second item after three hours is endless length. Room, attendance and agenda say nothing about duration."
+  }
+ },
+ {
+  "word": "interrogate",
+  "clueType": "description",
+  "story": [
+   "Two detectives took the driver into a small room and [[interrogated]] him for three hours, {{going back over the same night again and again until his account matched the evidence}}."
+  ],
+  "hints": [
+   {
+    "text": "Read what the detectives did with the driver for three hours.",
+    "sentence": 0
+   },
+   {
+    "text": "They went over the same night again and again. What were they doing to him?",
+    "sentence": 0
+   }
+  ],
+  "options": [
+   {
+    "t": "question him at length",
+    "ok": true
+   },
+   {
+    "t": "release him without charge",
+    "why": "They keep him for three hours of questioning; releasing him is the opposite."
+   },
+   {
+    "t": "drive him home afterwards",
+    "why": "No journey is mentioned, and driving him home would not match the evidence."
+   },
+   {
+    "t": "believe him straight away",
+    "why": "They go over the night again and again, which means they are testing his account."
+   }
+  ],
+  "explain": "They keep him for three hours and go over the same night until his account matches the evidence: to interrogate is to ask someone many questions to get information.",
+  "apply": {
+   "sentence": "Detectives may ______ a suspect for hours, going over the same night until the story matches the evidence.",
+   "options": [
+    {
+     "t": "thank politely"
+    },
+    {
+     "t": "question closely",
+     "ok": true
+    },
+    {
+     "t": "greet warmly"
+    },
+    {
+     "t": "warn quietly"
+    }
+   ],
+   "why": "Only question closely fits hours of testing a story. Greeting, warning and thanking are single exchanges, not long questioning."
+  },
+  "challenge": {
+   "kind": "situation",
+   "prompt": "Which situation best shows someone being interrogated?",
+   "options": [
+    {
+     "t": "He is offered a seat and some tea."
+    },
+    {
+     "t": "He is told the time of his train."
+    },
+    {
+     "t": "He is questioned for hours about that night.",
+     "ok": true
+    },
+    {
+     "t": "He is handed a form at the desk."
+    }
+   ],
+   "why": "Hours of questioning about one night is interrogation. A form, a seat and travel information are ordinary service."
+  }
+ },
+ {
+  "word": "recompense",
+  "clueType": "definition in use",
+  "story": [
+   "The builder worked four extra weekends to finish the roof before the rains.",
+   "In return the owner agreed to [[recompense]] him, {{paying him for every one of those extra days}}."
+  ],
+  "hints": [
+   {
+    "text": "Read what the owner agreed to do about the extra weekends.",
+    "sentence": 1
+   },
+   {
+    "text": "He is paid for the extra days. What is the owner doing for the work he received?",
+    "sentence": 1
+   }
+  ],
+  "options": [
+   {
+    "t": "replace him next year",
+    "why": "Nothing is said about replacing him, and that would not pay for the extra days."
+   },
+   {
+    "t": "pay him for it",
+    "ok": true
+   },
+   {
+    "t": "thank him in public",
+    "why": "Thanks are words. The sentence says he is paid for each extra day."
+   },
+   {
+    "t": "blame him for it",
+    "why": "The builder finished the roof early; there is nothing to blame."
+   }
+  ],
+  "explain": "The owner pays him for every extra day he worked, so to recompense is to pay someone back for work or for a loss.",
+  "apply": {
+   "sentence": "The airline agreed to ______ the passengers for the luggage it had lost.",
+   "options": [
+    {
+     "t": "recognise"
+    },
+    {
+     "t": "reconsider"
+    },
+    {
+     "t": "recompense",
+     "ok": true
+    },
+    {
+     "t": "recommend"
+    }
+   ],
+   "why": "Only recompense means pay back for a loss. Recommend is to suggest, recognise is to acknowledge, and reconsider is to think again."
+  },
+  "challenge": {
+   "kind": "situation",
+   "prompt": "Which situation best shows recompense?",
+   "options": [
+    {
+     "t": "The company sends the farmer a long written apology."
+    },
+    {
+     "t": "The company invites the farmer to a yearly dinner."
+    },
+    {
+     "t": "The company adds the farmer's name to the website."
+    },
+    {
+     "t": "The company pays a farmer for the ruined crop.",
+     "ok": true
+    }
+   ],
+   "why": "Paying for the ruined crop is paying back a loss. An apology, a dinner and a mention are gestures, not payment."
+  }
+ },
+ {
+  "word": "renovate",
+  "clueType": "result",
+  "story": [
+   "The house had stood empty for ten years: broken windows, a leaking roof, walls that had lost their plaster.",
+   "The young couple bought it and began to [[renovate]] it, {{repairing the roof and restoring every room to how it looked in 1930}}."
+  ],
+  "hints": [
+   {
+    "text": "Read what the couple did to the roof and the rooms.",
+    "sentence": 1
+   },
+   {
+    "text": "Repairing and restoring a ruined house: what is the couple doing to it?",
+    "sentence": 1
+   }
+  ],
+  "options": [
+   {
+    "t": "pull it down completely",
+    "why": "They are restoring the rooms, not demolishing them."
+   },
+   {
+    "t": "rent it out unfurnished",
+    "why": "Renting may come later, but the work described is repair and restoration."
+   },
+   {
+    "t": "repair and restore it",
+    "ok": true
+   },
+   {
+    "t": "sell it very quickly",
+    "why": "They have just bought it and are working on it, not selling it."
+   }
+  ],
+  "explain": "They repair the roof and restore every room to its 1930 appearance: to renovate is to repair and bring something back to good condition.",
+  "apply": {
+   "sentence": "They plan to ______ the old cinema and reopen it as a library next year.",
+   "options": [
+    {
+     "t": "renovate",
+     "ok": true
+    },
+    {
+     "t": "demolish"
+    },
+    {
+     "t": "ignore"
+    },
+    {
+     "t": "occupy"
+    }
+   ],
+   "why": "Only renovate fits a building that is reopened for a new use. Demolish would leave nothing to reopen, and ignore and occupy do not involve repair."
+  },
+  "challenge": {
+   "kind": "evidence",
+   "prompt": "Which detail best shows that the building was renovated?",
+   "options": [
+    {
+     "t": "The building stood empty for ten whole years."
+    },
+    {
+     "t": "The windows were replaced and the walls plastered.",
+     "ok": true
+    },
+    {
+     "t": "The building was sold to a city family."
+    },
+    {
+     "t": "The building appeared in a very old photograph."
+    }
+   ],
+   "why": "Replacing windows and replastering walls is repair work. Selling, standing empty and appearing in a photo are not."
+  }
+ },
+ {
+  "word": "résumé",
+  "clueType": "definition in use",
+  "story": [
+   "Before the interview she printed a single page listing her school, her degree and the two restaurants where she had worked.",
+   "She handed the [[résumé]] to the manager, {{who read the list of her studies and jobs before asking his first question}}."
+  ],
+  "hints": [
+   {
+    "text": "Read what was printed on the page she handed over.",
+    "sentence": 1
+   },
+   {
+    "text": "A page listing studies and jobs, given before an interview: what is it?",
+    "sentence": 1
+   }
+  ],
+  "options": [
+   {
+    "t": "her pay and hours",
+    "why": "Nothing about pay or hours is on the page; it lists school, degree and workplaces."
+   },
+   {
+    "t": "her home and family",
+    "why": "The page is about her education and work, not her home life."
+   },
+   {
+    "t": "her health and habits",
+    "why": "Health and habits are not mentioned, and they are not what an interview page lists."
+   },
+   {
+    "t": "her studies and jobs",
+    "ok": true
+   }
+  ],
+  "explain": "The page lists her school, her degree and the restaurants she worked in, so a résumé is a short paper listing your education and work experience.",
+  "apply": {
+   "sentence": "Before applying for the job, he updated his ______ with his latest two positions.",
+   "options": [
+    {
+     "t": "reference"
+    },
+    {
+     "t": "contract"
+    },
+    {
+     "t": "schedule"
+    },
+    {
+     "t": "résumé",
+     "ok": true
+    }
+   ],
+   "why": "Only a résumé lists your positions for an employer. A reference comes from someone else, a contract follows the offer, and a schedule lists times."
+  },
+  "challenge": {
+   "kind": "situation",
+   "prompt": "Which situation best shows someone using a résumé?",
+   "options": [
+    {
+     "t": "She hands a page of her jobs to the interviewer.",
+     "ok": true
+    },
+    {
+     "t": "She shows the interviewer a photo of the whole family."
+    },
+    {
+     "t": "She asks the interviewer how much the job pays her."
+    },
+    {
+     "t": "She writes her address on a form at the desk."
+    }
+   ],
+   "why": "A page of education and jobs is what a résumé is. A photo, a question and an address are not."
+  }
+ },
+ {
+  "word": "sullen",
+  "clueType": "description",
+  "story": [
+   "He answered every question with a single word and would not look up from his plate.",
+   "When his sister made a joke, he pushed his chair back and left the room, and a [[sullen]] silence followed him: {{no smile and no word for the rest of the evening}}."
+  ],
+  "hints": [
+   {
+    "text": "Read what his face and his answers were like all evening.",
+    "sentence": 1
+   },
+   {
+    "text": "No smile and no word, after leaving the table: what mood does that show?",
+    "sentence": 1
+   }
+  ],
+  "options": [
+   {
+    "t": "quiet and clearly unhappy",
+    "ok": true
+   },
+   {
+    "t": "loud and very cheerful",
+    "why": "Cheerful people do not leave the table at a joke or stay silent all evening."
+   },
+   {
+    "t": "polite and rather shy",
+    "why": "Shyness would not explain pushing his chair back and refusing to speak."
+   },
+   {
+    "t": "tired but quite calm",
+    "why": "Calm does not fit the pushed chair and the silence that follows."
+   }
+  ],
+  "explain": "One-word answers, no smile and no word for the rest of the evening: sullen means quiet and unhappy in a bad mood.",
+  "apply": {
+   "sentence": "After losing the match, he sat ______ in the corner and refused to speak to anyone.",
+   "options": [
+    {
+     "t": "sincere"
+    },
+    {
+     "t": "sullen",
+     "ok": true
+    },
+    {
+     "t": "sudden"
+    },
+    {
+     "t": "solid"
+    }
+   ],
+   "why": "Only sullen means silent and bad-tempered. Sudden is about timing, solid about hardness, and sincere about honesty."
+  },
+  "challenge": {
+   "kind": "situation",
+   "prompt": "Which situation best shows someone who is sullen?",
+   "options": [
+    {
+     "t": "He tells jokes until the whole room laughs."
+    },
+    {
+     "t": "He argues loudly with everyone in the room."
+    },
+    {
+     "t": "He answers in one word and turns away.",
+     "ok": true
+    },
+    {
+     "t": "He asks the teacher for more homework today."
+    }
+   ],
+   "why": "Silence and a turned face are a bad mood held quietly. Arguing is loud, and jokes and extra work are not withdrawal."
+  }
+ },
+ {
+  "word": "trickle",
+  "clueType": "description",
+  "story": [
+   "The pipe under the sink had cracked in the frost.",
+   "All morning water [[trickled]] from it, {{a thin line of drops that took an hour to fill a single cup}}."
+  ],
+  "hints": [
+   {
+    "text": "Read how much water came out and how long it took to fill a cup.",
+    "sentence": 1
+   },
+   {
+    "text": "A thin line of drops, an hour for one cup: how is the water flowing?",
+    "sentence": 1
+   }
+  ],
+  "options": [
+   {
+    "t": "freeze inside the pipe",
+    "why": "The frost has already cracked the pipe; what is described is water coming out."
+   },
+   {
+    "t": "flow in thin drops",
+    "ok": true
+   },
+   {
+    "t": "burst out under pressure",
+    "why": "A burst pipe would fill a cup in seconds, not an hour."
+   },
+   {
+    "t": "stop completely at once",
+    "why": "Water is still coming out all morning, so it has not stopped."
+   }
+  ],
+  "explain": "A thin line of drops that takes an hour to fill one cup: to trickle is to flow slowly in a thin stream.",
+  "apply": {
+   "sentence": "The tap had not been closed properly, and water began to ______ onto the floor.",
+   "options": [
+    {
+     "t": "tremble"
+    },
+    {
+     "t": "travel"
+    },
+    {
+     "t": "trickle",
+     "ok": true
+    },
+    {
+     "t": "thunder"
+    }
+   ],
+   "why": "Only trickle describes water flowing slowly. Thunder is sound, tremble is shaking, and travel is movement from place to place."
+  },
+  "challenge": {
+   "kind": "evidence",
+   "prompt": "Which detail best shows that the water trickled?",
+   "options": [
+    {
+     "t": "The pipe was made of old copper."
+    },
+    {
+     "t": "The sink stood under a small window."
+    },
+    {
+     "t": "The water in the cup was cold."
+    },
+    {
+     "t": "A cup took an hour to fill.",
+     "ok": true
+    }
+   ],
+   "why": "An hour for one cup is a slow, thin flow. Material, position and temperature say nothing about the flow."
+  }
+ },
+ {
+  "word": "trivial",
+  "clueType": "definition in use",
+  "story": [
+   "The general left the choice of paper and the spelling of the report to his officers.",
+   "He had time only for decisions that changed the outcome, and he called these [[trivial]] details {{too small to spend a whole morning on}}."
+  ],
+  "hints": [
+   {
+    "text": "Read which details the general kept for himself and which he passed on.",
+    "sentence": 1
+   },
+   {
+    "text": "Paper and spelling, too small for a morning: how important are they?",
+    "sentence": 1
+   }
+  ],
+  "options": [
+   {
+    "t": "too secret to share",
+    "why": "He gives them to his officers, so they are not secret."
+   },
+   {
+    "t": "too costly to repeat",
+    "why": "Cost is not mentioned; the point is their size and importance."
+   },
+   {
+    "t": "too small to matter",
+    "ok": true
+   },
+   {
+    "t": "too hard to explain",
+    "why": "Nothing suggests the details are difficult, only that they are unimportant."
+   }
+  ],
+  "explain": "He keeps only decisions that change the outcome and leaves paper and spelling behind as too small to spend a morning on: trivial means not important.",
+  "apply": {
+   "sentence": "Do not waste the meeting on ______ matters; we have two real decisions to make.",
+   "options": [
+    {
+     "t": "trivial",
+     "ok": true
+    },
+    {
+     "t": "tropical"
+    },
+    {
+     "t": "tremendous"
+    },
+    {
+     "t": "triangular"
+    }
+   ],
+   "why": "Only trivial means unimportant. Tropical is climate, tremendous is huge, and triangular is a shape."
+  },
+  "challenge": {
+   "kind": "situation",
+   "prompt": "Which situation best shows a trivial problem?",
+   "options": [
+    {
+     "t": "The fire alarm does not work at all."
+    },
+    {
+     "t": "The printer is slightly crooked on the desk.",
+     "ok": true
+    },
+    {
+     "t": "The main pipe has burst under the floor."
+    },
+    {
+     "t": "Half the staff were not paid this month."
+    }
+   ],
+   "why": "A crooked printer changes nothing. A burst pipe, unpaid staff and a broken alarm all matter."
+  }
+ },
+ {
+  "word": "truce",
+  "clueType": "result",
+  "story": [
+   "After three weeks of shelling, both sides agreed to stop firing at dawn on Friday.",
+   "The [[truce]] held long enough for {{the wounded to be carried out and the kitchens to be restocked}}."
+  ],
+  "hints": [
+   {
+    "text": "Read what both sides agreed to do at dawn on Friday.",
+    "sentence": 1
+   },
+   {
+    "text": "They stop firing for a while, then the wounded are moved: what is that pause?",
+    "sentence": 1
+   }
+  ],
+  "options": [
+   {
+    "t": "the end of the war",
+    "why": "A truce is temporary. Nothing says the war itself is over."
+   },
+   {
+    "t": "a new plan for attack",
+    "why": "They stop firing and let the wounded be carried out; that is not an attack."
+   },
+   {
+    "t": "a new rule about weapons",
+    "why": "No rule about weapons is mentioned, only a halt to the firing."
+   },
+   {
+    "t": "a pause in the fighting",
+    "ok": true
+   }
+  ],
+  "explain": "Both sides stop firing long enough to carry out the wounded and restock the kitchens, so a truce is a pause in fighting, a temporary peace.",
+  "apply": {
+   "sentence": "The two gangs agreed to a ______ until the festival was over, then went back to their quarrel.",
+   "options": [
+    {
+     "t": "truck"
+    },
+    {
+     "t": "trust"
+    },
+    {
+     "t": "trace"
+    },
+    {
+     "t": "truce",
+     "ok": true
+    }
+   ],
+   "why": "Only truce is a pause in fighting. A truck is a vehicle, trust is belief in someone, and a trace is a small mark."
+  },
+  "challenge": {
+   "kind": "evidence",
+   "prompt": "Which detail best shows that a truce was in force?",
+   "options": [
+    {
+     "t": "No shots were fired while the wounded moved.",
+     "ok": true
+    },
+    {
+     "t": "Both sides had many soldiers in the valley."
+    },
+    {
+     "t": "The valley had been quiet for many years."
+    },
+    {
+     "t": "Both sides badly wanted the same water supply."
+    }
+   ],
+   "why": "No firing while the wounded are moved is the pause itself. Numbers, quiet seasons and shared goals are not a truce."
+  }
+ },
+ {
+  "word": "vicious",
+  "clueType": "description",
+  "story": [
+   "The storm {{tore the roof off the barn and lifted a cart into the field}}.",
+   "Farmers on the coast called it the most [[vicious]] storm they had seen in thirty years."
+  ],
+  "hints": [
+   {
+    "text": "Read what the storm did to the barn and the cart.",
+    "sentence": 0
+   },
+   {
+    "text": "A roof torn off and a cart thrown into a field: what kind of storm is that?",
+    "sentence": 1
+   }
+  ],
+  "options": [
+   {
+    "t": "violent and very destructive",
+    "ok": true
+   },
+   {
+    "t": "short and fairly gentle",
+    "why": "A gentle storm does not tear off roofs or lift carts."
+   },
+   {
+    "t": "noisy but quite harmless",
+    "why": "The storm has already destroyed a roof, so it is not harmless."
+   },
+   {
+    "t": "common on that coast",
+    "why": "The farmers call it the worst in thirty years, so it is not common."
+   }
+  ],
+  "explain": "It tears off a roof and lifts a cart into a field, and the farmers call it the worst in thirty years: vicious means very cruel or violent.",
+  "apply": {
+   "sentence": "The dog gave a ______ growl and showed its teeth as we came near the gate.",
+   "options": [
+    {
+     "t": "visible"
+    },
+    {
+     "t": "vicious",
+     "ok": true
+    },
+    {
+     "t": "various"
+    },
+    {
+     "t": "victorious"
+    }
+   ],
+   "why": "Only vicious means violent and cruel. Various means several, victorious means winning, and visible means able to be seen."
+  },
+  "challenge": {
+   "kind": "situation",
+   "prompt": "Which situation best shows a vicious attack?",
+   "options": [
+    {
+     "t": "The dog slept in the shade beside the door."
+    },
+    {
+     "t": "The dog carried a red ball across the garden."
+    },
+    {
+     "t": "The dog bit a child and would not stop.",
+     "ok": true
+    },
+    {
+     "t": "The dog barked once and ran to its owner."
+    }
+   ],
+   "why": "Biting and not letting go is cruel and violent. Barking once, sleeping and carrying a ball are not attacks."
+  }
+ }
+];
 /* ===== Vocabulary in Context: the story round inside Context Clues =====
    Read and discover, infer, hints, check and explain, explore the word, apply,
    an optional advanced challenge, then a review that feeds Today's review.
@@ -3002,80 +4526,7 @@ button.primary:hover,.primary:hover,.panel .primary:hover,.quiz-games-entry .pri
   'use strict';
 
   /* ---------- content under review (two sample words) ---------- */
-  var CONTENT = [
-    {
-      word: 'adjacent',
-      clueType: 'description',
-      story: [
-        'The clinic moved into the old bank building, and the pharmacy took the [[adjacent]] room, the one that {{shares the clinic\u2019s back wall}}.',
-        'A single {{side door joins the two counters}}.'
-      ],
-      hints: [
-        { text: 'Read what the pharmacy\u2019s room shares with the clinic.', sentence: 0 },
-        { text: 'A shared wall and one door between the two counters: does that put the rooms side by side, or facing each other across a space?', sentence: 0 }
-      ],
-      options: [
-        { t: 'located right across the hall', why: 'Across the hall means facing from the other side. Two rooms that share a back wall are not facing each other across a space.' },
-        { t: 'located next to the clinic', ok: true },
-        { t: 'located two floors above it', why: 'A different floor would need stairs or a lift. The story gives one side door between the two counters.' },
-        { t: 'located at the far end', why: 'A room at the far end would not share a wall, and one door could not join the two counters.' }
-      ],
-      explain: 'The room \u201cshares the clinic\u2019s back wall\u201d, and \u201ca single side door joins the two counters\u201d. A shared wall and one door between them put the rooms side by side, so adjacent means near, next to, adjoining.',
-      apply: {
-        sentence: 'To make it easier for patients to collect their medicine, the hospital built a pharmacy ______ the main entrance.',
-        options: [{ t: 'adjacent to', ok: true }, { t: 'across from' }, { t: 'far from' }, { t: 'away from' }],
-        why: 'Only adjacent to means next to it. Across from would put the pharmacy on the other side of the entrance, and far from and away from describe a gap, which would not make collecting medicine easier.'
-      },
-      challenge: {
-        kind: 'situation',
-        prompt: 'Which situation best shows that two places are adjacent?',
-        options: [
-          { t: 'Two classrooms sit on different floors of the school.' },
-          { t: 'Two classrooms face each other across the open courtyard.' },
-          { t: 'Two classrooms share a door that joins them together.', ok: true },
-          { t: 'Two classrooms are at opposite ends of the corridor.' }
-        ],
-        why: 'A shared door joins the two rooms directly. The others describe rooms separated by a floor, a courtyard or a corridor.'
-      }
-    },
-    {
-      word: 'barren',
-      clueType: 'contrast and example',
-      story: [
-        'The farmers of Wadi Numan had worked this land for years.',
-        'Then the river changed its course and the fields dried out.',
-        'The soil is now [[barren]]: {{nothing comes up, not even a weed}}.',
-        'On the other side of the hill, where water still runs, the valley is {{green from edge to edge}}.'
-      ],
-      hints: [
-        { text: 'Read what does not grow in the dried field.', sentence: 2 },
-        { text: 'The dried field is set against a green valley. What does the story want you to see in that difference?', sentence: 3 }
-      ],
-      options: [
-        { t: 'rich and good for growing crops', why: 'That is the opposite of this field. The green valley is rich land; this one has nothing growing in it.' },
-        { t: 'damaged by long spells of rain', why: 'Long spells of rain would not stop every plant from coming up. The story says the river changed course and the fields dried out.' },
-        { t: 'unable to produce anything at all', ok: true },
-        { t: 'dry only in the summer months', why: 'The field is dry now and nothing comes up at all, not just in one season; the farmers may have to leave.' }
-      ],
-      explain: '\u201cNothing comes up, not even a weed\u201d in the dried field, and the story sets it against a valley that is \u201cgreen from edge to edge\u201d. Land that produces nothing at all is barren: not productive, bare.',
-      apply: {
-        sentence: 'After years of severe drought, the once-fertile region became ______, forcing many farmers to leave.',
-        options: [{ t: 'fertile' }, { t: 'crowded' }, { t: 'humid' }, { t: 'barren', ok: true }],
-        why: 'Only barren explains why farmers would leave. Fertile land would keep them, and humid or crowded do not describe land that cannot grow crops.'
-      },
-      challenge: {
-        kind: 'evidence',
-        prompt: 'Which piece of evidence best supports the idea that the land was barren?',
-        options: [
-          { t: 'The farmers had worked the land for many years.' },
-          { t: 'Nothing grew there for three whole seasons of planting.', ok: true },
-          { t: 'The region was far from the nearest large city.' },
-          { t: 'The farmers had planted two different kinds of crops.' }
-        ],
-        why: 'Repeated planting with nothing growing is direct evidence. The others describe effort, distance or method, not the result.'
-      }
-    }
-  ];
+  var CONTENT = (typeof STORY_CONTENT !== 'undefined' && STORY_CONTENT.length) ? STORY_CONTENT : [];
 
   var STEPS = ['Read', 'Infer', 'Explain', 'Explore', 'Apply', 'Challenge'];
   var run = null, mascot = null, slot = null, storyOpen = true;
@@ -3562,6 +5013,7 @@ button.primary:hover,.primary:hover,.panel .primary:hover,.quiz-games-entry .pri
   window.OqabStoryRound = {
     start: startRound,
     itemsForUnit: itemsForUnit,
+    setMode: setStoryMode,
     hasContent: function (unit) { return itemsForUnit(unit).length > 0; }
   };
 })();
