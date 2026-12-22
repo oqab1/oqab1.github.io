@@ -22,7 +22,7 @@
   'use strict';
   if (w.OqabMascot) return;
 
-  var VERSION = '1.1.2';
+  var VERSION = '1.1.3';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -779,6 +779,9 @@
         quiet = true; HELD = null;
         clearTimers(); clearTimeout(idleTimer);
         root.classList.remove('is-breathing');
+        /* a line left over from the last answer must not sit over a question
+           the student is now reading */
+        try { say('', 0); } catch (e) {}
         pose(REST, 220);
         return api;
       },
