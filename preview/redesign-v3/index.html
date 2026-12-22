@@ -28,6 +28,53 @@
      inset far enough that a wings-open bird (about 184 px) stays inside the
      photo and clear of the page edge. On a phone it moves to the bottom-left
      so the left-facing pose looks into the text column. */
+  /* ---------- word of the day: the caption opens the word --------------- */
+  .hero__caption .wotd-open{
+    font:inherit;color:var(--muted);background:none;border:1px solid transparent;
+    border-radius:var(--r-pill);padding:.3rem .7rem;cursor:pointer;
+    display:inline-flex;align-items:center;gap:.35rem;
+    transition:background var(--t-1) var(--ease),color var(--t-1) var(--ease),border-color var(--t-1) var(--ease)
+  }
+  .hero__caption .wotd-open b{color:var(--green);font-weight:700}
+  .hero__caption .wotd-open:hover,.hero__caption .wotd-open:focus-visible{
+    background:var(--green-tint);color:var(--ink);border-color:var(--line)
+  }
+  .wotd-open__go{font-size:1.15em;line-height:1}
+  .wotd-panel{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:1rem}
+  .wotd-panel[hidden]{display:none}
+  .wotd-panel__scrim{position:absolute;inset:0;background:rgba(11,37,69,.55)}
+  .wotd-panel__box{
+    position:relative;background:var(--paper);color:var(--ink);border:1px solid var(--line);
+    border-radius:1.2rem;padding:1.6rem 1.6rem 1.4rem;width:min(34rem,100%);
+    max-height:90vh;overflow:auto;box-shadow:0 20px 60px rgba(11,37,69,.28)
+  }
+  .wotd-panel__x{
+    position:absolute;inset-block-start:.7rem;inset-inline-end:.7rem;width:2.2rem;height:2.2rem;
+    border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);
+    font-size:1.2rem;line-height:1;cursor:pointer
+  }
+  .wotd-panel__kicker{margin:0 0 .2rem;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .wotd-panel__word{margin:.1rem 0 .4rem;font-size:clamp(1.7rem,1.3rem+1.4vw,2.2rem);color:var(--navy)}
+  .wotd-panel__say{display:flex;align-items:center;gap:.5rem;margin:0 0 .8rem;color:var(--ink-soft);font-size:.95rem}
+  .wotd-panel__speak{
+    width:2.1rem;height:2.1rem;border-radius:50%;border:1px solid var(--line);background:var(--paper);
+    color:var(--green);display:grid;place-items:center;cursor:pointer
+  }
+  .wotd-panel__pos{font-style:italic;color:var(--muted)}
+  .wotd-panel__def{margin:0 0 .6rem;font-size:1.02rem;line-height:1.55}
+  .wotd-panel__ex{margin:0 0 1.1rem;padding-inline-start:.8rem;border-inline-start:3px solid var(--green-tint);color:var(--ink-soft);font-style:italic}
+  .wotd-panel__prac{border-top:1px solid var(--line);padding-top:1rem}
+  .wotd-panel__q{margin:0 0 .35rem;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .wotd-panel__cloze{margin:0 0 .8rem;font-size:1.02rem}
+  .wotd-panel__opts{display:flex;flex-wrap:wrap;gap:.5rem}
+  .wotd-panel__opts button{
+    font:inherit;font-weight:600;padding:.55rem 1rem;border-radius:var(--r-pill);
+    border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer
+  }
+  .wotd-panel__opts button:hover:not(:disabled){border-color:var(--green);color:var(--green)}
+  .wotd-panel__opts button[data-state="right"]{background:var(--green);border-color:var(--green);color:#fff}
+  .wotd-panel__opts button[data-state="wrong"]{background:#D04535;border-color:#D04535;color:#fff}
+  .wotd-panel__fb{margin:.7rem 0 0;font-size:.95rem;color:var(--ink-soft);min-height:1.2em}
   /* The photo crops itself with its own 50% radius, so the figure never needed to clip
      anything except the mascot that docks to its corner. */
   .hero__portrait{position:relative;overflow:visible!important}
@@ -180,10 +227,37 @@
           <img src="/preview/photo-192.webp" alt="Mr. Ahmed Oqab" width="340" height="340">
           <div class="mascot-slot" data-oqab-mascot-slot="hero" data-mascot-slot="hero"></div>
         </figure>
-        <p class="hero__caption">Word of the day · <b data-wotd-word>grueling</b></p>
+        <p class="hero__caption">
+          <button class="wotd-open" type="button" data-wotd-open aria-expanded="false" aria-controls="wotdPanel">
+            Word of the day · <b data-wotd-word>grueling</b><span class="wotd-open__go" aria-hidden="true">›</span>
+          </button>
+        </p>
       </div>
     </div>
   </section>
+
+
+  <!-- WORD OF THE DAY -->
+  <div class="wotd-panel" id="wotdPanel" hidden>
+    <div class="wotd-panel__scrim" data-wotd-close></div>
+    <div class="wotd-panel__box" role="dialog" aria-modal="true" aria-labelledby="wotdTitle">
+      <button class="wotd-panel__x" type="button" data-wotd-close aria-label="Close">×</button>
+      <p class="wotd-panel__kicker">Word of the day</p>
+      <h2 class="wotd-panel__word" id="wotdTitle" data-w>grueling</h2>
+      <p class="wotd-panel__say">
+        <button class="wotd-panel__speak" type="button" data-speak aria-label="Hear the word"><svg style="width:16px;height:16px"><use href="#i-sound"/></svg></button>
+        <span data-say></span><span class="wotd-panel__pos" data-pos></span>
+      </p>
+      <p class="wotd-panel__def" data-def></p>
+      <p class="wotd-panel__ex" data-ex></p>
+      <div class="wotd-panel__prac">
+        <p class="wotd-panel__q">Quick check — which word fits here?</p>
+        <p class="wotd-panel__cloze" data-cloze></p>
+        <div class="wotd-panel__opts" data-opts></div>
+        <p class="wotd-panel__fb" data-fb role="status"></p>
+      </div>
+    </div>
+  </div>
 
   <!-- NUMBERS -->
   <section class="impact" aria-label="The site in numbers">
@@ -469,6 +543,78 @@
 })();
 </script>
   <script src="https://oqab1.github.io/preview/mascot/oqab-mascot.js?v=v1.36" defer></script>
+  <script>
+  /* Word of the day: the hero caption opens the word itself, its sound, its meaning,
+     the example from the site's own word list, and one short check built from that
+     example. Nothing is re-typed: every field comes from OQAB_DATA.words. */
+  (function () {
+    var D = window.OQAB_DATA || { words: [] };
+    var C = window.OQAB_CONTENT;
+    var word = C && C.wordOfTheDay ? C.wordOfTheDay() : null;
+    if (!word) return;
+    var btn = document.querySelector("[data-wotd-open]");
+    var panel = document.getElementById("wotdPanel");
+    if (!btn || !panel) return;
+    function set(sel, val) { var e = panel.querySelector(sel); if (e) e.textContent = val; }
+    var POS = { adj: "adjective", v: "verb", n: "noun", adv: "adverb" };
+    set("[data-w]", word.w);
+    set("[data-say]", word.say ? "/" + word.say + "/" : "");
+    set("[data-pos]", POS[word.pos] || word.pos || "");
+    set("[data-def]", word.def || "");
+    set("[data-ex]", word.ex ? "\u201C" + word.ex + "\u201D" : "");
+    var safe = word.w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    var re = new RegExp("\\b" + safe + "\\w*\\b", "i");
+    set("[data-cloze]", (word.ex || "").replace(re, "_____"));
+    var others = D.words.filter(function (x) { return x.w !== word.w && x.pos === word.pos; }).slice(0, 2);
+    if (others.length < 2) others = D.words.filter(function (x) { return x.w !== word.w; }).slice(0, 2);
+    var opts = [word.w].concat(others.map(function (x) { return x.w; }));
+    var seed = 0, i; for (i = 0; i < word.w.length; i++) seed += word.w.charCodeAt(i);
+    var shift = seed % opts.length;
+    opts = opts.slice(shift).concat(opts.slice(0, shift));
+    var box = panel.querySelector("[data-opts]");
+    var fb = panel.querySelector("[data-fb]");
+    var answered = false;
+    opts.forEach(function (w) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = w;
+      b.addEventListener("click", function () {
+        if (answered) return;
+        answered = true;
+        Array.prototype.forEach.call(box.querySelectorAll("button"), function (x) {
+          x.disabled = true;
+          if (x.textContent === word.w) x.setAttribute("data-state", "right");
+        });
+        if (w === word.w) { fb.textContent = "Right. " + word.w + " is the word that fits."; }
+        else { b.setAttribute("data-state", "wrong"); fb.textContent = "Not quite. The word that fits is " + word.w + "."; }
+      });
+      box.appendChild(b);
+    });
+    var lastFocus = null;
+    function open() {
+      lastFocus = document.activeElement;
+      panel.hidden = false;
+      btn.setAttribute("aria-expanded", "true");
+      var x = panel.querySelector(".wotd-panel__x"); if (x) x.focus();
+    }
+    function close() {
+      panel.hidden = true;
+      btn.setAttribute("aria-expanded", "false");
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    btn.addEventListener("click", open);
+    Array.prototype.forEach.call(panel.querySelectorAll("[data-wotd-close]"), function (el) {
+      el.addEventListener("click", close);
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) close(); });
+    var sp = panel.querySelector("[data-speak]");
+    if (sp) sp.addEventListener("click", function () {
+      if ("speechSynthesis" in window) {
+        var ut = new SpeechSynthesisUtterance(word.w); ut.lang = "en-US"; ut.rate = 0.92;
+        window.speechSynthesis.cancel(); window.speechSynthesis.speak(ut);
+      }
+    });
+  })();
+  </script>
   <script>
   /* Mount the mascot into the slot this page owns. The component does not self-mount
      on every page, and it is left untouched: this only asks it to dock. Guarded so a
