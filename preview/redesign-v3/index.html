@@ -1,57 +1,43 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-textsize="m" data-font="mixed">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Oqab English Â· Typeface comparison â Source Sans 3 vs Atkinson Hyperlegible</title>
+<title>Oqab English Â· Design prototype v2 â Vocabulary</title>
+<meta name="theme-color" content="#FAF7EF">
 <link rel="icon" href="/preview/assets/logo/favicon.ico">
 <link rel="stylesheet" href="oqab-ds.css?v=24">
 <style>
-  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
-  .cmp>div{background:var(--paper);padding:clamp(1rem,2.2vw,1.8rem)}
-  .cmp h3{font-size:1rem;font-weight:600;color:var(--muted);margin-bottom:.9rem;font-family:var(--font-ui)}
-  .cmp .stem{font-size:1.35rem;line-height:1.5;margin-bottom:.9rem}
-  .cmp .opt{margin-bottom:.5rem}
-  .cmp p{font-size:1rem}
-  .sA{font-family:'Source Sans 3',sans-serif}
-  .sB{font-family:'Atkinson Hyperlegible',sans-serif}
-  .spec{font-size:2.1rem;letter-spacing:.02em;margin:.2rem 0 1rem}
-  .spec small{font-size:.8rem;display:block;color:var(--muted);letter-spacing:0;font-family:var(--font-ui)}
-  .pairs{display:grid;grid-template-columns:repeat(2,1fr);gap:.4rem 1.2rem;font-size:1.05rem}
-  .pairs span{color:var(--muted);font-size:.8rem;font-family:var(--font-ui)}
-  @media (max-width:860px){.cmp{grid-template-columns:1fr}}
-  /* The character belongs to the head, not the viewport: it stands in the head's
-     bottom-right corner and scrolls away with it, the same as the vocabulary page.
-     The design system pins .mascot-slot to the corner with !important; this page
-     rule wins on specificity so the bird is a place in the page, not a floating
-     companion over the cards. */
-  main > section:first-of-type{position:relative;padding-bottom:.5rem;overflow-x:clip}
-  main > section:first-of-type .mascot-slot{position:absolute!important;left:auto!important;right:1.5rem!important;top:auto!important;bottom:0!important;width:1px!important;height:1px!important}
+  .proto-bar{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;background:var(--navy);color:var(--on-dark);font-size:.78rem;font-weight:650;padding:.42rem var(--gutter)}
+  .proto-bar b{color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
+</style>
+<style>
+  /* Word-of-the-day card: the falcon docks to the page-head slot and hangs over
+     this card's text column. A right gutter keeps the definition and the example
+     whole at every width, and the bird stands in the clear. */
+  /* The falcon docks to the page head, so it must live inside that head own height: anchored at its top-right, standing below the anchor, it stays clear of the side column at every scroll position. */
+  .page-head{position:relative;padding-bottom:.5rem;overflow-x:clip}
+  .page-head .mascot-slot{position:absolute!important;left:auto!important;right:1.5rem!important;top:auto!important;bottom:0!important;width:1px!important;height:1px!important}
+  .card[data-wotd] [data-def],.card[data-wotd] .wotd__ex{padding-right:3.6rem}
+  @media (max-width:600px){.card[data-wotd] [data-def],.card[data-wotd] .wotd__ex{padding-right:2.6rem}}
 </style>
 </head>
 <body>
-<div class="proto-bar"><b>Prototype v3</b> typeface test Â· real page text, same size, same colour</div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m16 16 4 4"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m16 16 4 4"/></symbol>
   <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M4.8 20c.6-3.6 3.6-5.6 7.2-5.6s6.6 2 7.2 5.6"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="m5 13 4.5 4.5L19 7"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h13M13 6l6 6-6 6"/></symbol>
   <symbol id="i-sound" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 10v4h3l4 3.5v-11L8 10zM16 9.5a4 4 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></symbol>
-  <symbol id="i-practice" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 6.5h7v13H4zM13 6.5h7v13h-7z"/></symbol>
-  <symbol id="i-vocab" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M8 8h6M8 12h6"/></symbol>
-  <symbol id="i-map" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="m9 4 6 2 5-2v14l-5 2-6-2-5 2V6zM9 4v14M15 6v14"/></symbol>
-  <symbol id="i-grammar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 7h10M4 12h16M4 17h7"/><circle cx="18" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
-  <symbol id="i-skill" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
-  <symbol id="i-quiz" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 4h14v16H5zM8.5 9h7M8.5 13h7M8.5 17h4"/></symbol>
-  <symbol id="i-spark" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5 13.7 9l5.5 1.7-5.5 1.7L12 18l-1.7-5.6L4.8 10.7 10.3 9z"/></symbol>
-  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8m-3.1 4c-.2 0-.5.1-.7.4-.3.3-.8.8-.8 1.9s.8 2.2 1 2.4c.1.2 1.6 2.6 4 3.5 1.9.8 2.3.6 2.7.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.3-1.7-.8c-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.6-.4z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h13M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="m5 13 4.5 4.5L19 7"/></symbol>
 </svg>
+
+<div class="proto-bar"><b>Prototype v3</b> vocabulary Â· words and definitions from the live vocabulary app, verbatim</div>
+<div class="progress-rail"><i></i></div>
 
 <header class="site-header">
   <div class="wrap hdr">
@@ -61,7 +47,7 @@
     </a>
     <nav class="nav" aria-label="Main">
       <a href="/preview/oqab-games/">Practice</a>
-      <a href="vocabulary.html">Vocabulary</a>
+      <a href="vocabulary.html" aria-current="page">Vocabulary</a>
       <a href="/preview/map-training/">MAP</a>
       <a href="/preview/grammar-grade-7/">Grammar</a>
       <a href="/preview/skill-practice/">Skills</a>
@@ -113,82 +99,97 @@
   <div class="drawer__panel">
     <div class="drawer__head"><span class="brand__name">Oqab English<small>Menu</small></span>
       <button class="icon-btn" data-drawer-close aria-label="Close menu"><svg><use href="#i-close"/></svg></button></div>
+    <a href="/preview/english-vocabulary/">Full vocabulary app</a>
+    <a href="/preview/grammar-grade-7/">Grammar</a>
+    <a href="dashboard.html">Student dashboard</a>
     <a href="index.html">Prototype home</a>
-    <a href="lesson.html">Lesson</a>
   </div>
 </div>
 
 <main>
-  <section class="section section--tight">
+  <section class="page-head">
     <div class="wrap">
-      <p class="eyebrow">Typography test</p>
-      <h1>Source Sans 3 or Atkinson Hyperlegible</h1>
-      <p class="lead" style="max-width:62ch">The same real lesson text, the same size and colour, side by side. Nothing else on the page changes, so the choice is only about the letterforms.</p>
+      <p class="eyebrow">Oqab Vocabulary Â· Sadlier Workshop, Level B</p>
+      <h1>Words that come back until they stay.</h1>
+      <p class="lead" style="max-width:60ch">Cards flip, definitions and examples are the app's own, and the words you mark âagainâ return sooner. The full app still holds all 300 words in 15 units.</p>
       <div class="mascot-slot" data-oqab-mascot-slot="corner" data-oqab-dock="slot" data-mascot-slot="corner"></div>
-    </div>
-  </section>
-
-  <section class="section section--tight">
-    <div class="wrap">
-      <div class="cmp">
-        <div class="sA">
-          <h3>Source Sans 3 â 400 / 600 / 700</h3>
-          <div class="spec">I l 1 &nbsp; Il1 &nbsp; 0 O &nbsp; 5 S<small>Capital i, lower-case L, figure one</small></div>
-          <p class="stem">Which sentence is interrogative?</p>
-          <div class="opt"><span class="opt__key">A</span> The library opens at eight in the morning.</div>
-          <div class="opt"><span class="opt__key">B</span> When does the library open?</div>
-          <p>A sentence is a group of words that expresses a complete thought. A declarative sentence makes a statement and ends with a period. An interrogative sentence asks a question and ends with a question mark.</p>
-          <p style="margin-top:.8rem"><b>Explanation.</b> âWhen does the library open?â asks something, so it is interrogative.</p>
-        </div>
-        <div class="sB">
-          <h3>Atkinson Hyperlegible â 400 / 700</h3>
-          <div class="spec">I l 1 &nbsp; Il1 &nbsp; 0 O &nbsp; 5 S<small>Capital i, lower-case L, figure one</small></div>
-          <p class="stem">Which sentence is interrogative?</p>
-          <div class="opt"><span class="opt__key">A</span> The library opens at eight in the morning.</div>
-          <div class="opt"><span class="opt__key">B</span> When does the library open?</div>
-          <p>A sentence is a group of words that expresses a complete thought. A declarative sentence makes a statement and ends with a period. An interrogative sentence asks a question and ends with a question mark.</p>
-          <p style="margin-top:.8rem"><b>Explanation.</b> âWhen does the library open?â asks something, so it is interrogative.</p>
-        </div>
+      <div class="unit-chips">
+        <button aria-pressed="true">All units</button>
+        <button aria-pressed="false">Unit 4</button>
+        <button aria-pressed="false">Unit 6</button>
+        <button aria-pressed="false">Unit 8</button>
+        <button aria-pressed="false">Unit 9</button>
+        <button aria-pressed="false">Unit 10</button>
       </div>
     </div>
   </section>
 
-  <section class="section section--tight">
-    <div class="wrap">
-      <h2>What separates them</h2>
-      <div class="cmp" style="grid-template-columns:1fr">
-        <div>
-          <div class="pairs">
-            <div><span>Weights available</span><br>Source Sans 3: 200â900, plus italics â room for quiet hierarchy without bold everywhere.</div>
-            <div><span>Weights available</span><br>Atkinson: 400 and 700 only â hierarchy has to come from size and colour, not weight.</div>
-            <div><span>I / l / 1</span><br>Source Sans 3: distinguishable, but at distance the figure one and the lower-case L rely on the flag and base.</div>
-            <div><span>I / l / 1</span><br>Atkinson: designed so these three never look alike; the capital I carries crossbars.</div>
-            <div><span>At 18â20px on screen</span><br>Source Sans 3 sets compact and even; long paragraphs read quickly.</div>
-            <div><span>At 18â20px on screen</span><br>Atkinson sets wider with a taller x-height; fewer words per line, easier for a struggling reader.</div>
-            <div><span>Classroom projector</span><br>Source Sans 3 stays crisp but letters close up at 24px and above.</div>
-            <div><span>Classroom projector</span><br>Atkinson holds its shapes at 24â32px; the intended use is exactly this.</div>
-          </div>
+  <div class="wrap split">
+    <div class="flash" data-flash>
+      <div style="display:flex;justify-content:space-between;width:min(460px,100%);font-size:.8rem;color:var(--muted);font-weight:700">
+        <span>Card <b data-cardcount>1 / 6</b></span>
+        <span><b data-known>0</b> marked known</span>
+      </div>
+      <div class="flash__bar"><i data-vbar></i></div>
+
+      <button class="flash__card" data-card aria-label="Flip the card">
+        <span class="flash__inner">
+          <span class="face face--front">
+            <span class="face__pos" data-pos>adj</span>
+            <span class="face__word" data-word>grueling</span>
+            <span class="face__say" data-say></span>
+            <span style="font-size:.8rem;color:var(--muted)">Tap the card to turn it over</span>
+          </span>
+          <span class="face face--back">
+            <span class="face__def" data-def></span>
+            <span class="face__ex" data-ex></span>
+            <span style="font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)">Example</span>
+          </span>
+        </span>
+      </button>
+
+      <div class="flash__row">
+        <button class="btn btn--sm btn--ghost" data-prev>Back</button>
+        <button class="btn btn--sm" data-rate="again" data-again>Again</button>
+        <button class="btn btn--sm btn--gold" data-rate="got">Got it</button>
+        <button class="btn btn--sm btn--ghost" data-next-card>Next card</button>
+      </div>
+      <p style="font-size:.8rem;color:var(--muted);text-align:center;max-width:46ch">âAgainâ brings the word back sooner; âGot itâ moves it further away. Nothing is stored on a shared laptop.</p>
+    </div>
+
+    <aside class="side">
+      <div class="card" data-wotd>
+        <p class="eyebrow" style="margin-bottom:.3rem">Word of the day Â· <span data-unit></span></p>
+        <h3 class="wotd__word" data-w style="font-size:1.7rem">grueling</h3>
+        <p class="wotd__pos" data-pos></p>
+        <p class="wotd__say"><button data-speak aria-label="Hear the word"><svg style="width:15px;height:15px"><use href="#i-sound"/></svg></button><span data-say></span></p>
+        <p data-def style="font-size:.9rem"></p>
+        <p class="wotd__ex" data-ex style="font-size:.88rem"></p>
+        <p style="margin:var(--sp-3) 0 0;font-size:.78rem;color:var(--muted)">Same word, same day, on every page â one source for all of them.</p>
+      </div>
+      <div class="card">
+        <p class="eyebrow" style="margin-bottom:.4rem">This week</p>
+        <div class="kpi">
+          <div><div class="kpi__n">42</div><div class="kpi__l">Cards</div></div>
+          <div><div class="kpi__n">18</div><div class="kpi__l">Known</div></div>
+          <div><div class="kpi__n">4</div><div class="kpi__l">Days</div></div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="section section--tight">
-    <div class="wrap">
-      <div class="card" style="padding:clamp(1rem,2.5vw,1.8rem)">
-        <h2 style="margin-bottom:.5rem">Recommendation</h2>
-        <p><b>Source Sans 3 for the interface, Atkinson Hyperlegible for the teaching text.</b> The interface benefits from Source Sans 3's weight range and compact setting â navigation, labels and buttons stay quiet without turning bold. The words a student must actually read â questions, options, explanations, definitions and the grammar animation â go in Atkinson, because at classroom distance the difference between I, l and 1 decides whether a child answers correctly, and its wider setting slows reading in a useful way.</p>
-        <p style="margin-top:.6rem">This is the âMixedâ setting in the display menu, and it is what the five prototypes ship with. Two other settings are there for him to try: all Source Sans 3, and all Atkinson. If he prefers one face for everything, the switch is one click and every page follows.</p>
+      <div class="card" style="background:var(--gold-tint);border-color:rgba(217,164,65,.35)">
+        <p style="font-size:.86rem;margin:0 0 .5rem"><b>All 300 words</b> live in the app itself â units, quizzes, word games and certificates.</p>
+        <a class="btn btn--sm btn--gold" href="/preview/english-vocabulary/">Open the full app</a>
       </div>
-    </div>
-  </section>
+    </aside>
+  </div>
 </main>
 
 <footer class="site-footer">
-  <div class="wrap foot">
-    <div class="foot__bottom"><span>Â© 2026 Oqab English</span><span class="ver">design prototype Â· v3.0</span></div>
-  </div>
+  <div class="wrap"><div class="foot__bottom" style="margin-top:0;border-top:0">
+    <span>Â© 2026 Oqab English</span>
+    <span class="ver">design prototype Â· v3.0</span>
+  </div></div>
 </footer>
+
 <script src="content-data.js?v=12"></script>
 <script src="content.js?v=12"></script>
 <script src="oqab-prefs.js?v=3"></script>
@@ -201,6 +202,9 @@
   document.addEventListener('DOMContentLoaded', function () {
     var slot = document.querySelector('[data-oqab-mascot-slot]');
     if (!slot || !window.OqabMascot || !OqabMascot.mount) return;
+    /* hero: body - the bird stays in this page's slot at every scroll position instead of
+       flipping to the fixed corner once the head leaves the view (the component's
+       default), which is what put him over the word-of-the-day card. */
     try { window.oqabMascot = OqabMascot.mount(slot, { dock: false }); } catch (e) {}
   });
   </script>
