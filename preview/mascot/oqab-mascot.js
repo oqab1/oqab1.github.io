@@ -22,7 +22,7 @@
   'use strict';
   if (w.OqabMascot) return;
 
-  var VERSION = '1.1.1';
+  var VERSION = '1.1.2';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -435,10 +435,17 @@
       });
     }
 
+    /* Only the V6 drawings exist on the server. A state that asks for a
+       drawing we do not have falls back to the standing pose instead of
+       swapping in an empty layer, which is what a 404 src does. */
+    var ART = {idle:1,open:1,t01:1,t02:1,f01:1,f02:1,f03:1,f04:1,f05:1,f06:1,l01:1,l02:1};
+    function hasArt(n){ return !!ART[n]; }
+
     /* Crossfade to a pose. The two layers swap, so a change is a dissolve of
        the real artwork rather than a jump. */
     function pose(name, ms) {
       if (destroyed || !POSES[name]) return;
+      if (!hasArt(name)) name = 'idle';
       if (name === current) return;
       var dur = (ms == null) ? 140 : ms;
       if (prefersLess() || reduceMotion()) dur = 0;
@@ -708,6 +715,16 @@
     }
 
     /* ---- public controls ---- */
+    /* one beat of a state: pose, line, back to standing */
+    function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+    function beat(name, holdMs, text, bubbleMs) {
+      quiet = false; HELD = null;
+      clearTimers(); clearTimeout(idleTimer);
+      root.classList.remove('is-breathing');
+      if (name) pose(name, 160);
+      if (text) say(text, bubbleMs || 2600);
+      later(function () { if (!quiet) { pose(REST, 240); startIdle(); } }, holdMs || 900);
+    }
     var quiet = false;
     var api = {
       version: VERSION,
@@ -717,45 +734,60 @@
       replay: function () { entryDone = false; entry(true); return api; },
       close: closePanel,
       pose: function (n, ms) { quiet = false; pose(n, ms); return api; },
-      /* short encouragement after a right answer */
+      /* One beat: a pose, a line, and back to standing. Every state is built
+         from this so the timing lives in one place. Nothing loops. */
       encourage: function () {
         if (hiddenByPref()) return api;
-        pose('wave', 140);
-        say(LINES.correct[Math.floor(Math.random() * LINES.correct.length)]);
-        later(function () { if (!quiet) pose('idle', 220); }, 1100);
+        beat('open', 1000, pick(LINES.correct), 1800);
         return api;
       },
       /* a friendly face on a wrong answer - never a hint, never an answer */
       oops: function () {
         if (hiddenByPref()) return api;
-        pose('encourage', 160);
-        say(LINES.wrong[Math.floor(Math.random() * LINES.wrong.length)]);
-        later(function () { if (!quiet) pose('idle', 240); }, 1400);
+        beat('t02', 800, pick(LINES.wrong), 2200);
         return api;
       },
-      /* finishing a lesson or winning */
+      /* finishing a set: the flap cycle once, then the wings-out beat */
       celebrate: function () {
         if (hiddenByPref()) return api;
-        pose('celebrate', 160);
-        say(LINES.win[Math.floor(Math.random() * LINES.win.length)], 5200);
-        later(function () { if (!quiet) pose('idle', 300); }, 2200);
+        var seq = ['f01','f02','f03','f04','f05','f06','f06','f05','f04','f03','f02','f01'];
+        quiet = false; clearTimers(); clearTimeout(idleTimer);
+        root.classList.remove('is-breathing');
+        seq.forEach(function (n, i) { later(function () { pose(n, 0); }, i * 66); });
+        later(function () { pose('l01', 0); }, seq.length * 66);
+        later(function () { pose('l02', 0); }, seq.length * 66 + 70);
+        later(function () { pose('open', 160); say(pick(LINES.win), 3400); }, seq.length * 66 + 160);
+        later(function () { if (!quiet) { pose(REST, 300); startIdle(); } }, seq.length * 66 + 1600);
         return api;
       },
-      /* a hint only when the page asks for one, with text the page supplies */
+      /* a hint is text, not motion: the page supplies the words */
       hint: function (text) {
         if (hiddenByPref()) return false;
-        pose('thinking', 180);
-        say(text || LINES.hint[Math.floor(Math.random() * LINES.hint.length)], 7000);
-        later(function () { if (!quiet) pose('idle', 260); }, 2000);
+        say(text || pick(LINES.hint), 6000);
         return true;
+      },
+      /* a short lean while the page says it is working on something */
+      thinking: function (text) {
+        if (hiddenByPref()) return api;
+        beat('t02', 1100, text || null, 2600);
+        return api;
+      },
+      /* a question is on screen: hold the standing pose, no breathing, no
+         blinks, no comment. Nothing moves while a student is reading or
+         choosing. */
+      still: function () {
+        quiet = true; HELD = null;
+        clearTimers(); clearTimeout(idleTimer);
+        root.classList.remove('is-breathing');
+        pose(REST, 220);
+        return api;
       },
       /* reading, answering, or a formal test: no motion, no comment */
       quiet: function (on) {
-        quiet = !!on;
-        if (quiet) HELD = null;
+        if (on) return api.still();
+        quiet = false; HELD = null;
         clearTimers();
-        if (quiet) { root.classList.remove('is-breathing'); if (current !== 'reading') pose('reading', 240); }
-        else { pose(REST, 240); startIdle(); }
+        pose(REST, 240); startIdle();
         return api;
       },
       /* hold a pose until it is released: the idle cycle will not take it back */
