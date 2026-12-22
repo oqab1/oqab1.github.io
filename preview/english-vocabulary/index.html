@@ -3627,6 +3627,22 @@ button.primary:hover,.primary:hover,.panel .primary:hover,.quiz-games-entry .pri
 .eyebrow{color:#1F6B4F!important}
 /* card titles line up left, like every other card in the grid */
 .panel.activity > h1,.panel.activity > h2,.panel.activity .panel-head h2{text-align:left!important}
+
+  /* long hints must not reach the answer choices on a phone */
+  #view-story .oqm__bubble{max-height:132px;overflow:auto}
+  #view-story .oqm__bubble.is-on{opacity:1!important;transition:none!important}
+  @media (max-width:520px){
+    /* the bird stands at the card's right edge on a phone, so a wide bubble runs
+       off the screen: keep it inside the viewport, above the answer choices */
+    #view-story .oqm__bubble{max-width:150px}
+  }
+  /* the round card leaves the viewport when the results open, so the component
+     never places the bird again: stand it in the results slot, bubble above it */
+  #view-story-results .sr-mascot-home{height:132px}
+  #story-mascot-results .oqm{position:absolute!important;left:50%!important;top:100%!important;right:auto!important;bottom:auto!important}
+  #story-mascot-results .oqm__clip{left:-48px!important;top:-75px!important;width:96px!important;height:75px!important}
+  #story-mascot-results .oqm__pose{left:0!important;top:0!important;width:96px!important;height:75px!important;object-fit:contain}
+  #story-mascot-results .oqm__bubble{bottom:78px!important;opacity:1!important;transition:none!important;z-index:80!important}
 </style>
 
 <script>
@@ -5253,8 +5269,17 @@ var STORY_CONTENT = [
   function mascotTo(hostId) {
     if (!slot) return;
     var host = el(hostId);
-    if (!host || slot.parentElement === host) return;
-    host.appendChild(slot);
+    if (!host) return;
+    if (slot.parentElement !== host) host.appendChild(slot);
+    /* the bird is auto-mounted into the round slot, not into this wrapper: it
+       has to travel with the slot into the results card, and come back out of
+       it when a new round starts, or the view it lands in shows an empty box */
+    var bird = document.querySelector('.oqm');
+    if (bird && hostId === 'story-mascot-results' && bird.parentElement !== slot) slot.appendChild(bird);
+    if (bird && hostId === 'story-mascot-home') {
+      var roundHome = el('story-mascot-home');
+      if (roundHome && bird.parentElement !== roundHome) roundHome.appendChild(bird);
+    }
     try { window.dispatchEvent(new Event('resize')); } catch (e) {}
   }
   function mascotHold(name) { if (!mascot) return; try { mascot.hold(name); } catch (e) {} }
@@ -5698,7 +5723,36 @@ var STORY_CONTENT = [
   };
 })();
 </script>
-</body>
+<script id="oq-deep-link">
+/* Deep link: ?unit=<n>&activity=<action> opens that unit and that activity.
+   Actions are the page's own data-action names: quiz-menu, context-menu, games, match,
+   wordsearch, flashcards, study, writing. */
+(function(){
+  var q=new URLSearchParams(location.search);
+  var unit=parseInt(q.get('unit')||'',10), act=q.get('activity');
+  if(!unit&&!act)return;
+  function ready(){ try{ return !!currentUser; }catch(e){ return false; } }
+  function go(){
+    if(unit){
+      var sel=document.getElementById('dash-unit-select');
+      if(sel){ sel.value=String(unit); sel.dispatchEvent(new Event('change')); }
+      else { try{ currentUnit=unit; if(typeof syncUnitLabels==='function') syncUnitLabels(); }catch(e){} }
+    }
+    if(act){
+      var b=document.querySelector('[data-action="'+act+'"]');
+      if(b){ b.click(); return; }
+      var map={matching:'match',wordsearch:'wordsearch',flashcards:'flashcards',study:'study',writing:'writing'};
+      var alt=map[act]&&document.querySelector('[data-action="'+map[act]+'"]');
+      if(alt)alt.click();
+    }
+  }
+  var tries=0;
+  var iv=setInterval(function(){
+    if(ready()){ clearInterval(iv); setTimeout(go,700); }
+    else if(++tries>40){ clearInterval(iv); }
+  },250);
+})();
+</script></body>
 </html>
 
 
