@@ -26,7 +26,7 @@
      The design system pins .mascot-slot to the corner with !important; this page
      rule wins on specificity so the bird is a place in the page, not a floating
      companion over the cards. */
-  main > section:first-of-type{position:relative;padding-bottom:.5rem}
+  main > section:first-of-type{position:relative;padding-bottom:.5rem;overflow-x:clip}
   main > section:first-of-type .mascot-slot{position:absolute!important;left:auto!important;right:1.5rem!important;top:auto!important;bottom:0!important;width:1px!important;height:1px!important}
 </style>
 </head>
