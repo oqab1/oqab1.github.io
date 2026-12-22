@@ -1464,3 +1464,14 @@ body.is-projector .game-bar__title small{color:var(--ink-soft)!important}
 /* The old character (Saqr the falcon) is retired. Nothing of it may render,
    including a placeholder or a fallback that shows while a script loads. */
 .falcon,.hero__falcon,.saqr,.saqr__sparks,[data-falcon]{display:none!important}
+
+/* ---------- the header row between a phone and a wide desktop --------------
+   The inline nav, the brand and the tool buttons cannot share one row below
+   about 1130px. What happened was the tools being pushed past the right edge
+   and clipped, so search, display settings and the account link vanished at
+   1024 while the nav links stayed. Below 1130 the links move into the drawer
+   and every tool control stays on the row. */
+@media (max-width:1130px){
+  .nav{display:none}
+  .burger{display:grid}
+}
