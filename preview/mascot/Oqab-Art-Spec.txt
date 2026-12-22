@@ -72,10 +72,11 @@ OPTIONAL, IF HE WANTS MORE
   of the body drawing, so turns need separate art.
 
 HOW TO USE THE REFERENCE FRAME
-Two files come with this spec:
-- Oqab-Reference-Frame.png: the body with the marks drawn on it, for reference.
-- Oqab-Reference-Marks.png: the marks alone, transparent, same canvas. Import it as its own
-  layer over your drawing and hide it before export. Nothing else is needed.
+Three files come with this spec, all 1400 x 1400:
+- Oqab-Reference-Body.png: the idle body alone, transparent. This is the plate to draw on.
+- Oqab-Reference-Frame.png: the body with the marks drawn on it, flat, for reference.
+- Oqab-Reference-Marks.png: the marks alone, transparent. Import it as its own layer over
+  your drawing and hide it before export. Nothing else is needed.
 The marks are: feet baseline (y = 1300), centre axis (x = 700), head top (y = 100), beak
 anchor (centre x = 521, y = 337) and the shoulder pivot (x = 860, y = 630).
 
