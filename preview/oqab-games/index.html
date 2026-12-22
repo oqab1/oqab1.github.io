@@ -161,6 +161,27 @@ html.dark .ch{border-color:#555}html.dark .hero{background-color:#071a33}html.da
 html.dark select,html.dark input,html.dark textarea{border-color:#555}
 html.dark .turn{background:#262a3d;color:#eee}html.dark pre{background:#1b1d2a!important;color:#eee}
 html.dark .sp-card{background:#1e1e28;color:#eee}
+
+/* power-up colour identity: one calm tone per power-up on the modal, its icon disc,
+   its heading and its earned chip. Names, icons and rules are unchanged. */
+.sp-card{--pu:#4A4E77;--pu-text:#4A4E77;--pu-ink:#FFFDF8}
+.sp-card.sp-steal{--pu:#7C3B57;--pu-text:#7C3B57}
+.sp-card.sp-swap{--pu:#2F6B54;--pu-text:#2F6B54}
+.sp-card.sp-freeze{--pu:#245C77;--pu-text:#245C77}
+.sp-card.sp-double{--pu:#8C5A1E;--pu-text:#8C5A1E}
+.sp-card.sp-fifty{--pu:#4A4E77;--pu-text:#4A4E77}
+.sp-card.sp-shield{--pu:#5A6B3A;--pu-text:#5A6B3A}
+.sp-card .sp-ico{display:flex;align-items:center;justify-content:center;width:7.6rem;height:7.6rem;margin:0 auto .2rem;border-radius:999px;background:color-mix(in srgb,var(--pu) 14%,#fffdf7);box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--pu) 38%,transparent)}
+.sp-card h2{color:var(--pu-text)}
+.sp-card .sp-earn{background:var(--pu);color:var(--pu-ink)}
+html.dark .sp-card.sp-steal{--pu:#3C2A3B;--pu-text:#DAC8D0;--pu-ink:#DAC8D0}
+html.dark .sp-card.sp-swap{--pu:#1E3C3A;--pu-text:#C5D6CF;--pu-ink:#C5D6CF}
+html.dark .sp-card.sp-freeze{--pu:#1A3747;--pu-text:#C2D1D9;--pu-ink:#C2D1D9}
+html.dark .sp-card.sp-double{--pu:#423625;--pu-text:#DFD1C0;--pu-ink:#DFD1C0}
+html.dark .sp-card.sp-fifty{--pu:#293147;--pu-text:#CCCDD9;--pu-ink:#CCCDD9}
+html.dark .sp-card.sp-shield{--pu:#2F3C30;--pu-text:#D1D6C8;--pu-ink:#D1D6C8}
+html.dark .sp-card .sp-ico{background:color-mix(in srgb,var(--pu) 45%,#1e1e28);box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--pu) 70%,transparent)}
+html.dark .sp-card .sp-earn{background:var(--pu);color:var(--pu-ink)}
 html.dark .toast{background:#eee;color:#222}
 @media(max-width:719px){.teams{position:static;margin:1rem 0 1rem;padding:.4rem;gap:.35rem;border-radius:.5rem}
 .team{flex:1 1 4.6rem;max-width:none;border-width:3px;padding:.15rem .25rem}.team .sc{font-size:1.4rem}.team .tn{font-size:.8rem;min-height:1.2rem}.team .adj button{min-height:1.6rem;width:1.9rem}.team.turn-on{transform:none}}
@@ -1093,7 +1114,7 @@ function spModal(){
     inner='<p>'+esc(cur.spMsg)+'</p><div class="actions"><button class="b-green big" data-act="sp-ok">Continue</button></div>';
   }
   if(sp==='steal')setTimeout(armSp,0);
-  return '<div class="sp-overlay"><div class="sp-card" data-testid="spmodal"><div class="sp-ico">'+mm[0]+'</div><h2>'+mm[1]+'</h2>'+earn+inner+'</div></div>';
+  return '<div class="sp-overlay"><div class="sp-card sp-'+sp+'" data-testid="spmodal"><div class="sp-ico">'+mm[0]+'</div><h2>'+mm[1]+'</h2>'+earn+inner+'</div></div>';
 }
 function endGame(){
   clearInterval(timerId);cur=null;
