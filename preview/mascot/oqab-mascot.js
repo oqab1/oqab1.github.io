@@ -22,7 +22,7 @@
   'use strict';
   if (w.OqabMascot) return;
 
-  var VERSION = '1.3.4';
+  var VERSION = '1.4.0';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -67,6 +67,7 @@
     '.oqm__inner{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}',
     '.oqm__clip{position:absolute;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .14s linear}',
     '.oqm__clip.is-on{opacity:1}',
+    '.oqm.is-capture .oqm__clip,.oqm.is-capture .oqm__pose{transition:none!important}',
     '.oqm__pose{position:absolute;left:0;top:0;width:calc(2600*var(--oqm-u))!important;height:calc(2400*var(--oqm-u))!important;max-width:none!important;max-height:none!important;pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 6px 5px rgba(30,48,40,.10))}',
     '.oqm__pose.is-on{opacity:1}',
     /* the character faces the way the slot needs it to: on the left of the page
@@ -594,6 +595,8 @@
 
     /* ---- entry: the flight, once per session ---- */
     var entryDone = false;
+    /* set while the entry runs so a capture can freeze the timeline */
+    var CAPTURE = null;
     function entry(force) {
       if (entryDone) return; entryDone = true;
       if (!force && (!cfg.entry || prefersLess() || reduceMotion() || ss('oqm.entry') === '1')) {
@@ -626,6 +629,10 @@
           { transform: 'translate(' + (dir * 0.05 * hh) + 'px,' + (-0.05 * hh) + 'px) rotate(0deg)', opacity: 1, offset: .94 },
           { transform: 'translate(0,0) rotate(0deg)', opacity: 1, offset: 1 }
         ], { duration: D, easing: 'cubic-bezier(.32,.62,.28,1)' });
+        /* the capture hook reads this: the path, the frame clock and the
+           settle all live on one timeline, so freezing the animation and
+           cutting the matching frame gives the exact state at any time */
+        CAPTURE = { anim: a, D: D, start: 500, step: 66, frames: FLIGHT, landAt: 500 + FLIGHT.length * 66 };
         /* the frames ride the same clock as the path: the first drawing lands
            just after the character appears, the last one at the settle */
         later(function () {
@@ -865,6 +872,28 @@
         quiet = false; HELD = null;
         clearTimers();
         pose(REST, 240); startIdle();
+        return api;
+      },
+      /* ---- capture: freeze the entry at a chosen time ----
+         Used to film the character: the page is driven to time t, paused
+         there, photographed, then moved on. Nothing on a normal page calls
+         this, and it changes nothing unless it is called. */
+      capture: function (on) {
+        root.classList.toggle('is-capture', !!on);
+        if (!on && CAPTURE && CAPTURE.anim) { try { CAPTURE.anim.play(); } catch (e) {} }
+        return api;
+      },
+      seek: function (t) {
+        if (!CAPTURE || !CAPTURE.anim) return api;
+        var a = CAPTURE.anim;
+        try { a.pause(); a.currentTime = Math.max(0, Math.min(t, CAPTURE.D)); } catch (e) {}
+        if (t < CAPTURE.start) { cut('open'); }
+        else if (t < CAPTURE.landAt) {
+          var i = Math.floor((t - CAPTURE.start) / CAPTURE.step);
+          if (i < 0) i = 0;
+          if (i > CAPTURE.frames.length - 1) i = CAPTURE.frames.length - 1;
+          cut(CAPTURE.frames[i]);
+        } else { cut('open'); }
         return api;
       },
       /* hold a pose until it is released: the idle cycle will not take it back */
