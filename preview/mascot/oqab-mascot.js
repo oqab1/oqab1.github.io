@@ -306,6 +306,7 @@
     }
 
     var REST = 'idle';
+    var HELD = null;
     var loaded = {};
     var front = layerA, back = layerB;
     var current = '';
@@ -391,12 +392,13 @@
     function flight(step, done) {
       step = step || 66;                 /* 15 drawings a second */
       root.classList.remove('is-breathing');
+      var hh = charH();
       try {
         stage.animate([
           { transform: 'translate(0,0)' },
-          { transform: 'translate(-3%,-16%)', offset: .18 },
-          { transform: 'translate(-5%,-22%)', offset: .55 },
-          { transform: 'translate(-2%,-9%)', offset: .84 },
+          { transform: 'translate(' + (-0.10 * hh) + 'px,' + (-0.22 * hh) + 'px)', offset: .18 },
+          { transform: 'translate(' + (-0.16 * hh) + 'px,' + (-0.30 * hh) + 'px)', offset: .55 },
+          { transform: 'translate(' + (-0.06 * hh) + 'px,' + (-0.12 * hh) + 'px)', offset: .84 },
           { transform: 'translate(0,0)' }
         ], { duration: Math.max(900, FLIGHT.length * step + 240), easing: 'cubic-bezier(.3,.7,.3,1)' });
       } catch (e) {}
@@ -419,10 +421,11 @@
       ss('oqm.entry', '1');
       preload(FLIGHT.concat(['open']), function () {
         pose('open', 0);
+        var hh = charH();
         var a = stage.animate([
-          { transform: 'translate(140%,-120%) rotate(-8deg) scale(.84)', opacity: 0, offset: 0 },
+          { transform: 'translate(' + (2.0 * hh) + 'px,' + (-1.5 * hh) + 'px) rotate(-8deg) scale(.84)', opacity: 0, offset: 0 },
           { opacity: 1, offset: .18 },
-          { transform: 'translate(24%,-26%) rotate(-2deg) scale(.96)', opacity: 1, offset: .8 },
+          { transform: 'translate(' + (0.34 * hh) + 'px,' + (-0.34 * hh) + 'px) rotate(-2deg) scale(.96)', opacity: 1, offset: .8 },
           { transform: 'translate(0,0) rotate(0deg) scale(1)', opacity: 1, offset: 1 }
         ], { duration: 820, easing: 'cubic-bezier(.22,.86,.18,1)' });
         a.onfinish = function () {
@@ -440,8 +443,9 @@
       preload(['open'], function () {
         pose('open', 0);
         try {
+          var hh = charH();
           stage.animate([
-            { transform: 'translateY(2%) scale(.96)' },
+            { transform: 'translateY(' + (0.03 * hh) + 'px) scale(.96)' },
             { transform: 'translateY(0) scale(1)' }
           ], { duration: 460, easing: 'cubic-bezier(.3,1.35,.5,1)' });
         } catch (e) {}
@@ -458,7 +462,7 @@
     }
     function schedule(ms) {
       clearTimeout(idleTimer);
-      if (paused || destroyed || quiet || hiddenByPref() || prefersLess() || reduceMotion()) return;
+      if (paused || destroyed || quiet || hiddenByPref() || prefersLess() || reduceMotion() || HELD) return;
       idleTimer = setTimeout(function () {
         if (paused || destroyed) return;
         var r = Math.random();
@@ -625,9 +629,25 @@
       /* reading, answering, or a formal test: no motion, no comment */
       quiet: function (on) {
         quiet = !!on;
+        if (quiet) HELD = null;
         clearTimers();
         if (quiet) { root.classList.remove('is-breathing'); if (current !== 'reading') pose('reading', 240); }
         else { pose(REST, 240); startIdle(); }
+        return api;
+      },
+      /* hold a pose until it is released: the idle cycle will not take it back */
+      hold: function (name) {
+        if (!POSES[name]) return api;
+        HELD = name;
+        clearTimers(); clearTimeout(idleTimer);
+        root.classList.remove('is-breathing');
+        pose(name, 180);
+        return api;
+      },
+      release: function (ms) {
+        HELD = null;
+        pose(REST, (ms == null) ? 240 : ms);
+        startIdle();
         return api;
       },
       hide: function (on) {
