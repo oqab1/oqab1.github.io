@@ -4,226 +4,145 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Oqab English Â· Design prototype v2 â Student dashboard</title>
-<meta name="theme-color" content="#FAF7EF">
+<title>Oqab English Â· Design prototype v2 â Game</title>
+<meta name="theme-color" content="#0A1A2A">
 <link rel="icon" href="/preview/assets/logo/favicon.ico">
-<link rel="stylesheet" href="oqab-ds.css?v=24">
+<link rel="stylesheet" href="oqab-ds.css?v=13">
 <style>
-  .proto-bar{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;background:var(--navy);color:var(--on-dark);font-size:.78rem;font-weight:650;padding:.42rem var(--gutter)}
+  .proto-bar{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;background:#050F1A;color:var(--on-dark);font-size:.78rem;font-weight:650;padding:.42rem var(--gutter);border-bottom:1px solid rgba(247,243,232,.08)}
   .proto-bar b{color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
-  .kpi-card{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-3);text-align:center}
-  @media(max-width:720px){.kpi-card{grid-template-columns:repeat(2,1fr)}}
-  /* The character belongs to the head, not the viewport: it stands in the head's
-     bottom-right corner and scrolls away with it, the same as the vocabulary page.
-     The design system pins .mascot-slot to the corner with !important; this page
-     rule wins on specificity so the bird is a place in the page, not a floating
-     companion over the cards. */
-  .page-head{position:relative;padding-bottom:.5rem;overflow-x:clip}
-  .page-head .mascot-slot{position:absolute!important;left:auto!important;right:1.5rem!important;top:auto!important;bottom:0!important;width:1px!important;height:1px!important}
 </style>
 </head>
-<body>
+<body class="game-page">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m16 16 4 4"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 10v4h3l4 3.5v-11L8 10zM16 9.5a4 4 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></symbol>
   <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></symbol>
-  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M4.8 20c.6-3.6 3.6-5.6 7.2-5.6s6.6 2 7.2 5.6"/></symbol>
-  <symbol id="i-menu" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h13M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M8 4h8v5a4 4 0 0 1-8 0zM8 5H5v2a3 3 0 0 0 3 3M16 5h3v2a3 3 0 0 1-3 3M10 13h4v4h-4zM8 20h8"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/></symbol>
 </svg>
 
-<div class="proto-bar"><b>Prototype v3</b> student dashboard Â· demo data Â· nothing saved</div>
+<div class="proto-bar"><b>Prototype v3</b> game Â· the v1.30 rules, unchanged Â· demo session</div>
 <div class="progress-rail"><i></i></div>
 
-<header class="site-header">
-  <div class="wrap hdr">
-    <a class="brand" href="/preview/">
+<div class="wrap">
+  <div class="game-top">
+    <a class="brand" href="index.html">
       <img class="brand__mark" src="/preview/assets/logo/header-dark.png" alt="" width="40" height="40">
-      <span class="brand__name">Oqab English<small>Mr. Ahmed Oqab</small></span>
+      <span class="brand__name" style="color:var(--on-dark)">Oqab Practice<small>Team game Â· demo session</small></span>
     </a>
-    <nav class="nav" aria-label="Main">
-      <a href="/preview/oqab-games/">Practice</a>
-      <a href="vocabulary.html">Vocabulary</a>
-      <a href="/preview/map-training/">MAP</a>
-      <a href="/preview/grammar-grade-7/">Grammar</a>
-      <a href="/preview/skill-practice/">Skills</a>
-      <a href="dashboard.html" aria-current="page">Dashboard</a>
-    </nav>
-    <div class="hdr__tools">
-      <div class="textsize" role="group" aria-label="Reading size">
-        <span>Text</span>
-        <button data-ts="s" style="font-size:.78rem" aria-label="Smaller text">A</button>
-        <button data-ts="m" style="font-size:.95rem" aria-pressed="true" aria-label="Normal text">A</button>
-        <button data-ts="l" style="font-size:1.12rem" aria-label="Larger text">A</button>
-      </div>
-      <button class="icon-btn" data-search-open aria-label="Search the site"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m16 16 4 4"/></svg></button>
-      <button class="icon-btn" data-pop-toggle aria-label="Display settings" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg></button>
-      <a class="icon-btn" href="/preview/account/" aria-label="Your account"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
-      <button class="icon-btn burger" data-drawer-open aria-label="Open menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3.5 7h17M3.5 12h17M3.5 17h17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <div class="game-top__right">
+      <button class="btn btn--onDark btn--sm" data-set-sound="on"><svg class="ico"><use href="#i-sound"/></svg> <span data-sound-label>Sound: off</span></button>
+      <button class="btn btn--onDark btn--sm" data-projector-toggle aria-pressed="false">Projector mode</button>
+      <button class="btn btn--onDark btn--sm" data-fullscreen><svg class="ico"><use href="#i-expand"/></svg> Full screen</button>
+      <button class="btn btn--onDark btn--sm" data-podium><svg class="ico"><use href="#i-trophy"/></svg> Finish</button>
+      <button class="btn btn--onDark btn--sm" data-pop-toggle aria-label="Display settings"><svg class="ico"><use href="#i-settings"/></svg></button>
     </div>
-    <div class="pop" role="dialog" aria-label="Display settings">
-      <h4>Appearance</h4>
-      <div class="pop__row"><span class="pop__label">Projector mode (bigger text for the back row)</span>
-        <div class="seg"><button data-set-projector="off">Off</button><button data-set-projector="on">On</button></div></div>
-      <div class="pop__row"><span class="pop__label">Theme<span class="pop__hint">Light, dark, or follow the device</span></span>
-        <div class="seg"><button data-set-theme="auto">Auto</button><button data-set-theme="light">Light</button><button data-set-theme="dark">Dark</button></div></div>
-      <div class="pop__row"><span class="pop__label">Animation<span class="pop__hint">Turn motion off for a calm page</span></span>
+    <div class="pop" role="dialog" aria-label="Display settings" style="inset-inline-end:var(--gutter)">
+      <h4>Display</h4>
+      <div class="pop__row"><span class="pop__label">Animation<span class="pop__hint">Calm mode for the classroom</span></span>
         <div class="seg"><button data-set-motion="on">On</button><button data-set-motion="off">Off</button></div></div>
-      <div class="pop__row"><span class="pop__label">Sound<span class="pop__hint">Feedback tones and game blips</span></span>
+      <div class="pop__row"><span class="pop__label">Sound<span class="pop__hint">Score blips and fanfare</span></span>
         <div class="seg"><button data-set-sound="on">On</button><button data-set-sound="off">Off</button></div></div>
       <div class="pop__row"><span class="pop__label">Reading size<span class="pop__hint">For long reading sessions</span></span>
         <div class="seg"><button data-set-textsize="s">Small</button><button data-set-textsize="m">Normal</button><button data-set-textsize="l">Large</button></div></div>
       <div class="pop__row"><span class="pop__label">Teaching font<span class="pop__hint">Questions, options and explanations</span></span>
         <div class="seg"><button data-set-font="source">Source Sans 3</button><button data-set-font="atkinson">Atkinson</button><button data-set-font="mixed">Mixed</button></div></div>
+      <div class="pop__row"><span class="pop__label">Projector mode<span class="pop__hint">Bigger questions for the back row</span></span>
+        <div class="seg"><button data-set-projector="off">Off</button><button data-set-projector="on">On</button></div></div>
       <div class="pop__row"><span class="pop__label">Mascot<span class="pop__hint">Hide the character in class</span></span>
         <div class="seg"><button data-set-mascot="on">On</button><button data-set-mascot="off">Off</button></div></div>
-  </div>
-</header>
-
-<div class="search" data-search role="dialog" aria-label="Search">
-  <div class="search__box">
-    <div class="search__in">
-      <svg style="width:18px;height:18px;color:var(--muted)"><use href="#i-search"/></svg>
-      <input type="search" placeholder="Search pages, sets, lessonsâ¦" aria-label="Search">
-      <button class="icon-btn" onclick="this.closest('.search').classList.remove('is-open');document.body.classList.remove('is-locked')" aria-label="Close search"><svg><use href="#i-close"/></svg></button>
+      <div class="pop__row"><span class="pop__label">Theme<span class="pop__hint">The game is dark by design</span></span>
+        <div class="seg"><button data-set-theme="dark">Dark</button><button data-set-theme="light">Light</button></div></div>
     </div>
-    <div class="search__res" data-search-results></div>
   </div>
 </div>
 
-<div class="drawer" aria-hidden="true">
-  <div class="drawer__panel">
-    <div class="drawer__head"><span class="brand__name">Oqab English<small>Menu</small></span>
-      <button class="icon-btn" data-drawer-close aria-label="Close menu"><svg><use href="#i-close"/></svg></button></div>
-    <a href="/preview/account/">Account settings</a>
-    <a href="/preview/grammar-grade-7/">Grammar</a>
-    <a href="vocabulary.html">Vocabulary</a>
-    <a href="index.html">Prototype home</a>
-  </div>
-</div>
-
-<main>
-  <section class="page-head">
-    <div class="wrap">
-      <p class="eyebrow">Student dashboard Â· demo data</p>
-      <h1>Where you are, and what to do next.</h1>
-      <p class="lead" style="max-width:58ch">Not a wall of numbers. Three measures of mastery, a short review list built from the questions you actually missed, and the badges you have earned.</p>
-      <div class="mascot-slot" data-oqab-mascot-slot="corner" data-oqab-dock="slot" data-mascot-slot="corner"></div>
+<main class="wrap game-shell" data-game>
+  <section>
+    <div class="game-bar">
+      <div class="game-bar__title" data-quizname>Grade 7 Â· Unit 1 â Kinds of Sentences<small>Quiz name stays on screen for the whole game</small></div>
+      <div class="game-bar__spacer"></div>
+      <div class="chip chip--onDark">Turn: <b data-turn-name style="margin-inline-start:.3rem">Team A</b></div>
+      <div class="chip chip--onDark">+15 correct Â· â5 wrong</div>
     </div>
+
+    <div class="board" data-board role="grid" aria-label="Game board"></div>
+
+    <p style="font-size:.78rem;color:var(--on-dark-muted);margin-top:var(--sp-3)">
+      One tile per question, exactly as the engine builds it. A power-up is never shown on the board: it is drawn after a correct answer, at the engine's 20% chance, from the six approved kinds.
+    </p>
+
+    <div class="teams" data-teams></div>
+    <div class="powercard" data-powercard hidden></div>
+    <div class="podium-wrap" data-podium-box hidden style="margin-top:var(--sp-5)"></div>
   </section>
 
-  <div class="wrap split">
-    <div style="display:grid;gap:var(--sp-4)">
-
-      <div class="card reveal">
-        <div class="kpi-card">
-          <div><div class="kpi__n" data-count="128">0</div><div class="kpi__l">Questions this week</div></div>
-          <div><div class="kpi__n" data-count="76">0</div><div class="kpi__l">Correct</div></div>
-          <div><div class="kpi__n" data-count="12">0</div><div class="kpi__l">Day streak</div></div>
-          <div><div class="kpi__n" data-count="4">0</div><div class="kpi__l">Badges</div></div>
+  <aside>
+    <div class="panel">
+      <h3>Timer</h3>
+      <div class="timer">
+        <div class="timer__ring">
+          <svg width="64" height="64" viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="26" stroke="rgba(247,243,232,.16)" stroke-width="6" fill="none"></circle>
+            <circle data-timer-bar cx="32" cy="32" r="26" stroke="#E9BA62" stroke-width="6" fill="none" stroke-linecap="round"></circle>
+          </svg>
+          <span class="timer__t" data-timer-text>30</span>
         </div>
+        <button class="btn btn--onDark btn--sm" data-timer-toggle>Start timer</button>
       </div>
-
-      <div class="card reveal">
-        <p class="eyebrow">Mastery</p>
-        <div class="rings">
-          <div><div class="ring" data-pct="78"><svg viewBox="0 0 100 100"><circle class="ring__track" cx="50" cy="50" r="45"/><circle class="ring__bar" cx="50" cy="50" r="45"/></svg><span class="ring__n">78%</span></div><div class="ring__l">Grammar</div></div>
-          <div><div class="ring" data-pct="64"><svg viewBox="0 0 100 100"><circle class="ring__track" cx="50" cy="50" r="45"/><circle class="ring__bar" cx="50" cy="50" r="45" style="stroke:#D9A441"/></svg><span class="ring__n">64%</span></div><div class="ring__l">Vocabulary</div></div>
-          <div><div class="ring" data-pct="41"><svg viewBox="0 0 100 100"><circle class="ring__track" cx="50" cy="50" r="45"/><circle class="ring__bar" cx="50" cy="50" r="45" style="stroke:#7FB6E8"/></svg><span class="ring__n">41%</span></div><div class="ring__l">MAP reading</div></div>
-        </div>
-        <p style="font-size:.82rem;color:var(--muted);margin:var(--sp-3) 0 0">On the real page these come from the student's own answers and never leave the account.</p>
-      </div>
-
-      <div class="card reveal">
-        <p class="eyebrow">Review built from your mistakes</p>
-        <div class="reco"><span class="reco__dot" style="background:#E8927C"></span><div><p class="reco__t">Interrogative end marks</p><p class="reco__s">4 of the last 6 mistakes came from this Â· 6-minute lesson</p></div><a class="btn btn--sm" href="lesson.html" style="margin-inline-start:auto">Review</a></div>
-        <div class="reco"><span class="reco__dot" style="background:#E9BA62"></span><div><p class="reco__t">Unit 6 vocabulary: reluctant, inimitable</p><p class="reco__s">Cards marked âagainâ twice Â· 12 words due</p></div><a class="btn btn--sm btn--ghost" href="vocabulary.html" style="margin-inline-start:auto">Cards</a></div>
-        <div class="reco"><span class="reco__dot" style="background:#57BA8C"></span><div><p class="reco__t">Reading: author's purpose</p><p class="reco__s">Skill at 41% Â· one 10-question set</p></div><a class="btn btn--sm btn--ghost" href="/preview/map-training/" style="margin-inline-start:auto">Practise</a></div>
-      </div>
-
-      <div class="card reveal">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap">
-          <p class="eyebrow" style="margin:0">Class leaderboard</p>
-          <span style="font-size:.76rem;color:var(--muted)">This week Â· demo names</span>
-        </div>
-        <div class="lb" data-leaderboard style="margin-top:var(--sp-3)">
-          <div class="lb__row" data-lb-row data-score="780" data-pct="78">
-            <span class="lb__rank" data-rank>1</span>
-            <div><div class="lb__name">Student 7E Â· 12</div><div class="lb__track"><i class="lb__bar" data-lb-bar></i></div></div>
-            <span class="lb__score">780</span>
-          </div>
-          <div class="lb__row" data-lb-row data-score="640" data-pct="64">
-            <span class="lb__rank" data-rank>2</span>
-            <div><div class="lb__name">Student 7D Â· 04</div><div class="lb__track"><i class="lb__bar" data-lb-bar></i></div></div>
-            <span class="lb__score">640</span>
-          </div>
-          <div class="lb__row" data-lb-row data-score="520" data-pct="52">
-            <span class="lb__rank" data-rank>3</span>
-            <div><div class="lb__name">Student 7H Â· 21</div><div class="lb__track"><i class="lb__bar" data-lb-bar></i></div></div>
-            <span class="lb__score">520</span>
-          </div>
-          <div class="lb__row" data-lb-row data-score="410" data-pct="41">
-            <span class="lb__rank" data-rank>4</span>
-            <div><div class="lb__name">You</div><div class="lb__track"><i class="lb__bar" data-lb-bar></i></div></div>
-            <span class="lb__score">410</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="card reveal">
-        <p class="eyebrow">Badges</p>
-        <div class="badges">
-          <button class="badge-btn is-on" data-badge><span class="bi">ð¯</span><span>First quiz</span></button>
-          <button class="badge-btn is-on" data-badge><span class="bi">ð¥</span><span>7-day streak</span></button>
-          <button class="badge-btn is-on" data-badge><span class="bi">ð</span><span>50 cards</span></button>
-          <button class="badge-btn is-on" data-badge><span class="bi">â¡</span><span>Perfect set</span></button>
-          <button class="badge-btn" data-badge><span class="bi">ð</span><span>Unit master</span></button>
-          <button class="badge-btn" data-badge><span class="bi">ð¦</span><span>100 questions</span></button>
-        </div>
-        <p style="font-size:.8rem;color:var(--muted);margin:var(--sp-3) 0 0">Tap a badge to see the animation. Achievements are drawn from real results on the live page.</p>
-      </div>
+      <p style="font-size:.78rem;color:var(--on-dark-muted);margin:.7rem 0 0">30 seconds a question. A frozen team plays its next turn on half the timer, exactly as the engine does it.</p>
     </div>
 
-    <aside class="side">
-      <div class="card">
-        <p class="eyebrow" style="margin-bottom:.4rem">Next up</p>
-        <ul class="next-list">
-          <li><a href="lesson.html">Lesson 1 Â· Kinds of sentences</a><span class="tick">5 min</span></li>
-          <li><a href="game.html">Team game Â· Unit 1</a><span class="tick">15 Qs</span></li>
-          <li><a href="vocabulary.html">Vocabulary cards</a><span class="tick">12 due</span></li>
-        </ul>
-      </div>
-      <div class="card" style="background:var(--green-tint);border-color:rgba(31,107,79,.28)">
-        <p style="font-size:.86rem;margin:0 0 .5rem"><b>For parents:</b> this dashboard is what a progress report is built from â skills mastered, skills needing practice, and the work behind each number.</p>
-        <a class="btn btn--sm" href="/preview/diagnostic/">Open the diagnostic</a>
-      </div>
-    </aside>
-  </div>
-
-  <section class="section section--tight">
-    <div class="wrap">
-      <p class="eyebrow">Progress per book and level</p>
-      <h2>Same unit name, separate record</h2>
-      <p class="lead" style="max-width:64ch">A student's work is stored against the full key, so Unit 1 in Grade 7 and Unit 1 in Grade 8 never share a number.</p>
-      <div class="cur" data-levelprogress></div>
+    <div class="panel" style="margin-top:var(--sp-3)">
+      <h3>The six power-ups</h3>
+      <ul style="font-size:.8rem;color:var(--on-dark-muted);padding-inline-start:1rem;margin:0;display:grid;gap:.45rem">
+        <li><b>Steal</b> â take up to 15 from a team not on zero.</li>
+        <li><b>Power Shift</b> â move up to 30 from a team ahead; +15 if nobody is.</li>
+        <li><b>Freeze</b> â a chosen team plays its next turn on half the timer.</li>
+        <li><b>Double or Nothing</b> â safe (+15 / â5) or risk (+30 / â10).</li>
+        <li><b>50:50</b> â two wrong options removed.</li>
+        <li><b>Shield</b> â blocks the next Steal, Freeze or Shift.</li>
+      </ul>
+      <p style="font-size:.74rem;color:var(--on-dark-muted);margin:.7rem 0 0">Draws at 20% after a correct answer. The gift card is separate: 10%, steal up to 15, at most three a game.</p>
     </div>
-  </section>
+
+    <div class="panel" style="margin-top:var(--sp-3)">
+      <h3>What this skin adds</h3>
+      <ul style="font-size:.82rem;color:var(--on-dark-muted);padding-inline-start:1rem;margin:0;display:grid;gap:.4rem">
+        <li>Tiles open and questions reveal with motion.</li>
+        <li>Each power-up has its own animation and its own card.</li>
+        <li>Scores move between teams visibly, never below zero.</li>
+        <li>Podium builds after the last tile.</li>
+        <li>Projector mode enlarges tiles, scores and answers.</li>
+        <li>Motion can be switched off; the timer and scoring never depend on it.</li>
+      </ul>
+    </div>
+  </aside>
+  <div class="mascot-slot" data-oqab-mascot-slot="corner" data-mascot-slot="corner"></div>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap"><div class="foot__bottom" style="margin-top:0;border-top:0">
-    <span>Â© 2026 Oqab English</span>
-    <span class="ver">design prototype Â· v3.0</span>
-  </div></div>
-</footer>
+<div class="modal" data-qmodal role="dialog" aria-label="Question">
+  <div class="modal__box">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:.8rem;margin-bottom:var(--sp-3);flex-wrap:wrap">
+      <span class="chip" data-qteam>Team A answering</span>
+      <span class="chip chip--line" data-quizname>Grade 7 Â· Unit 1</span>
+      <button class="icon-btn" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <p class="modal__stem" data-qstem></p>
+    <div class="modal__opts" data-qopts></div>
+    <div class="feedback" data-qwhy hidden style="margin-top:var(--sp-3)"></div>
+    <div class="modal__foot">
+      <span style="font-size:.8rem;color:var(--on-dark-muted)">Answer, read the reason, then the next team is up.</span>
+    </div>
+  </div>
+</div>
 
 <script src="content-data.js?v=12"></script>
 <script src="content.js?v=12"></script>
 <script src="oqab-prefs.js?v=3"></script>
-<script src="ds.js?v=16"></script>
-<script src="curriculum.js?v=3"></script>
-<script>if (window.renderCurriculum) renderCurriculum();</script>
+<script src="ds.js?v=13"></script>
   <script src="https://oqab1.github.io/preview/mascot/oqab-mascot.js?v=1.4.1" defer></script>
   <script>
   /* Mount the mascot into the slot this page owns. The component does not self-mount
@@ -232,7 +151,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     var slot = document.querySelector('[data-oqab-mascot-slot]');
     if (!slot || !window.OqabMascot || !OqabMascot.mount) return;
-    try { window.oqabMascot = OqabMascot.mount(slot, { dock: false }); } catch (e) {}
+    try { window.oqabMascot = OqabMascot.mount(slot, {}); } catch (e) {}
   });
   </script>
 </body>
