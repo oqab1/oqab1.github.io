@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
-<head><script src="/preview/shared/env-scope.js?v=v1.33"></script>
+<head><script src="/preview/shared/env-scope.js?v=v1.35"></script>
 <meta charset="utf-8">
 <link rel="icon" href="../assets/logo/1-icon-512.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.33">
+<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.35">
 <style>
 :root{--navy:#17324B;--navy2:#1F3F5C;--green:#2F6B54;--red:#9C3B2E;--ink:#1B2A34;--cream:#F8F5EC}
 *{box-sizing:border-box}
@@ -48,16 +48,16 @@ button:disabled{opacity:.5}
 :root{--navy:#17324B;--navy2:#1F3F5C;--green:#2F6B54;--red:#9C3B2E;--ink:#1B2A34;--cream:#F8F5EC;
       --oq-line:#E1DAC7;--oq-muted:#5C6B76;--oq-paper:#FFFDF8}
 </style>
-<script src="/preview/shared/count-guard.js?v=v1.33"></script>
+<script src="/preview/shared/count-guard.js?v=v1.35"></script>
 </head>
 <body>
 <div class="nav" id="nav"></div>
 <div id="app"></div>
-<script src="/preview/shared/footer.js?v=v1.33"></script>
-<script src="/preview/shared/nav.js?v=v1.33"></script>
-<script src="/preview/shared/firebase-config.js?v=v1.33"></script>
-<script src="/preview/shared/live-contract.js?v=v1.33"></script>
-<script src="/preview/shared/live-room.js?v=v1.33"></script>
+<script src="/preview/shared/footer.js?v=v1.35"></script>
+<script src="/preview/shared/nav.js?v=v1.35"></script>
+<script src="/preview/shared/firebase-config.js?v=v1.35"></script>
+<script src="/preview/shared/live-contract.js?v=v1.35"></script>
+<script src="/preview/shared/live-room.js?v=v1.35"></script>
 
 <script>
 /* Live quiz - player page.
@@ -141,7 +141,14 @@ button:disabled{opacity:.5}
     },60000);
     return {ready:ready,uid:function(){return st.uid},token:function(){return st.token},
       /* the page asks for one more go after the student taps Retry */
-      retry:function(){ready=startWithRetry(0);ready.catch(function(){});return ready}};
+      retry:function(){ready=startWithRetry(0);ready.catch(function(){});return ready},
+      /* Force a fresh token now. A 401 from an expired token looks exactly like a
+         room refusing a player, and a student sitting in a long lobby must not be
+         told the room ended because their hour ran out. */
+      refreshNow:function(){
+        var p=(st.refresh?post('token',{grant_type:'refresh_token',refreshToken:st.refresh}):Promise.reject(new Error('no refresh token')));
+        return p.then(take).catch(function(){return post('accounts:signUp',{returnSecureToken:true}).then(take)});
+      }};
   })();
 
   var params=new URLSearchParams(location.search);
@@ -235,7 +242,7 @@ button:disabled{opacity:.5}
     /* One record per open stream, so a question's subscriptions can be closed
        when the player has moved past it. Spark plans cap concurrent connections,
        so a 30-question game must not hold 60 streams per player for the round. */
-    var subs={},authFails=0;
+    var subs={},authFails=0,tokenRetried=false;
     function unsub(p){
       var rec=subs[p];
       if(!rec)return;
@@ -296,7 +303,21 @@ button:disabled{opacity:.5}
               fallback.forEach(function(pth){ if(live.indexOf(pth)<0){ live.push(pth); stream(pth); } });
               return;
             }
-            if(!rec.stop){screenRefused();}
+            if(!rec.stop){
+              /* Before any end screen: one forced token refresh and one more go.
+                 The token lives an hour; a page whose refresh timer was throttled
+                 in a background tab is refused exactly like a room that is gone,
+                 and the student would be told the room expired while it is fine. */
+              if(joined&&!tokenRetried){
+                tokenRetried=true;
+                try{
+                  oqAuth.refreshNow().then(function(){ if(!rec.stop){ try{delete subs[sub]}catch(e){} stream(sub); } },
+                    function(){ screenRefused(); });
+                  return;
+                }catch(e){}
+              }
+              screenRefused();
+            }
             return;
           }
           /* 402 is the room server's own answer: no more concurrent streams.
@@ -844,8 +865,37 @@ button:disabled{opacity:.5}
   /* The room ended, and the cause decides the sentence. A room the host closed
      says so; a room that simply stopped answering says it expired. The results
      stay on screen in the normal ending, which is screenEnd(). */
+  /* Is a room that stopped answering one that was taken down, or one that timed
+     out? The page cannot be told directly: the rules refuse a player the same way
+     for both. It judges by the last activity the SERVER stamped on the room,
+     which it read on its last good read. The room expires exactly ROOM_MS after
+     that stamp, so a fresh stamp means the room was removed while it was still
+     live, and an old one means it ran out of time. Heuristic, not a certainty:
+     a wrong device clock is the one way it reads wrong. Exact would need a
+     tombstone written at expiry - which no host can write, because no host is
+     there - or a rules change that answers a player differently for the two. */
+  function roomGone(){
+    var stamp=lastActivityAt||0;
+    return (stamp>0&&(Date.now()-stamp)<ROOM_MS)?'removed':'expired';
+  }
+  function screenRemoved(){
+    if(finishedShown||refusedShown)return;
+    finishedShown=true;refusedShown=true;
+    try{clearInterval(tick)}catch(e){}
+    try{if(relay&&relay.close)relay.close()}catch(e){}
+    hideConn();
+    app.innerHTML='<div class="panel wait"><div class="big">This room is no longer available. Please ask your host for a new game code.</div>'+
+      '<p>The room was closed and taken down, so it cannot answer any more. Nothing you answered is lost.</p>'+
+      '<p class="small">Room <b>'+esc(code)+'</b></p>'+
+      '<button class="ghost" id="another">Join another quiz</button></div>';
+    var a=document.getElementById('another');
+    if(a)a.onclick=function(){try{localStorage.removeItem(LS_CODE)}catch(e){}location.href='live-play.html'};
+  }
   function screenFinished(cause){
     if(finishedShown)return;
+    /* No cause means the room's data simply stopped arriving. That is either a
+       room taken down or one that timed out, and only the clock can tell. */
+    if(!cause&&roomGone()==='removed'){screenRemoved();return}
     finishedShown=true;
     try{clearInterval(tick)}catch(e){}
     try{if(relay&&relay.close)relay.close()}catch(e){}
@@ -864,11 +914,13 @@ button:disabled{opacity:.5}
     if(refusedShown)return;
     refusedShown=true;
     try{clearInterval(tick)}catch(e){}
-    try{if(relay&&relay.close)relay.close()}catch(e){}
+    try{if(relay&&relay.close)relay.close()}
+    catch(e){}
     /* A refusal is not one event. A student already in the room whose reads stop
-       is looking at an expired room; a student typing a code for the first time
-       is looking at a code that does not work. Same status, two different truths. */
+       is looking at a room that is gone; a student typing a code for the first
+       time is looking at a code that does not work. Same status, three truths. */
     var wasIn=!!joined;
+    if(wasIn&&roomGone()==='removed'){screenRemoved();return}
     app.innerHTML='<div class="panel wait"><div class="big">'+(wasIn?'This room has expired due to inactivity.':'Invalid room code. Please check and try again.')+'</div>'+
       '<p>'+(wasIn
         ? 'The room was left idle for too long, so it has closed. Ask your teacher for a new code.'
@@ -883,14 +935,24 @@ button:disabled{opacity:.5}
   }
   /* The room server has no room left for this device. One plain sentence, no
      retry loop, and nothing pretended: the answer did not go. */
+  /* 402 is the SERVICE saying it has no room for one more open connection - the
+     plan's ceiling on simultaneous connections, which every player in every
+     room shares. It is not the room being full of players, and telling a
+     student the room is full sends them to retry a door that is not shut. The
+     sentence therefore follows the evidence: only a room whose own data says it
+     is at its player cap says "full"; anything else says the service is busy. */
   var fullShown=false;
   function roomFull(){
     if(fullShown)return;
     fullShown=true;
     try{clearInterval(tick)}catch(e){}
     try{if(relay&&relay.close)relay.close()}catch(e){}
-    app.innerHTML='<div class="panel wait"><div class="big">The quiz server is full</div>'+
-      '<p>Your answer was not sent. Tell your teacher: the room has reached its limit of players right now.</p>'+
+    var m=getPath(room,'public/meta')||{};
+    var cap=Number(m.maxPlayers||0)||0, atCap=cap>0&&Number(m.count||0)>=cap;
+    app.innerHTML='<div class="panel wait"><div class="big">'+(atCap?'This room is full':'The quiz service is busy right now')+'</div>'+
+      '<p>'+(atCap
+        ? 'Your answer was not sent. The room has reached the number of players it can hold. Tell your teacher.'
+        : 'Your answer was not sent. The game service has no room for another connection at this moment. Wait a moment and tap Try again; if it keeps happening, tell your teacher.')+'</p>'+
       '<p class="small">Room <b>'+esc(code)+'</b></p>'+
       '<button class="go" id="retryfull">Try again</button></div>';
     var r=document.getElementById('retryfull');
@@ -981,21 +1043,31 @@ button:disabled{opacity:.5}
       /* With the banner up, ask every time: in a quiet lobby no frames arrive at
          all, so "no traffic" is not evidence either way and the probe is the
          only thing that can tell a live connection from a dead one. */
-      if(!connLost&&Date.now()-lastFrame<10000)return;
+      /* Four seconds of silence is already too long in a classroom: a question
+         can open and close inside ten, and a student whose socket is down has to
+         see it before the next one starts. The probe is cheap and answers from
+         the same node the game reads, so silence is checked quickly and often. */
+      if(!connLost&&Date.now()-lastFrame<4000)return;
       var probe=(relay&&relay.node)?relay.node('public/meta'):null;
       if(!probe||!probe.then)return;
+      /* One failed probe is not a lost connection. A full class writes hard, and
+         a single read can fail or be throttled while the socket is fine; raising
+         the banner on that tells a teacher they are offline when they are not.
+         Two in a row is a different claim, and it still lands inside a few
+         seconds because the probe runs every three. */
       probe.then(function(res){
-        if(res&&res.ok){lastFrame=Date.now();hideConn()}
-        else lostConn()
-      },function(){connLost=true;lostConn()});
-    },5000);
+        if(res&&res.ok){probeFails=0;lastFrame=Date.now();hideConn();return}
+        probeFails++;
+        if(probeFails>=2)lostConn();
+      },function(){probeFails++;if(probeFails>=2){connLost=true;lostConn()}});
+    },3000);
   }
   function watchRoom(){
     if(watchTimer)return;
     watchTimer=setInterval(function(){
       if(!joined){return}
       metaNow().then(function(mm){
-        if(mm){watchMisses=0;return}
+        if(mm){watchMisses=0;noteRead({public:{meta:mm}});return}
         watchMisses++;
         if(watchMisses>=2){try{clearInterval(watchTimer)}catch(e){}watchTimer=null;screenFinished();}
       },function(){});
@@ -1004,6 +1076,7 @@ button:disabled{opacity:.5}
   var hadRoom=false, goneCheck=false;
   function onRoom(r){
     room=r||{};
+    noteRead(room);
     if(!joined){return}
     if(getPath(room,'public/meta')){hadRoom=true;render();return}
     if(!hadRoom||goneCheck){render();return}
@@ -1109,6 +1182,19 @@ button:disabled{opacity:.5}
 
   /* ---- boot ---- */
   var dead=false, refusedShown=false, finishedShown=false, noRoomTries=0, cancelledShown=null, lastFrame=Date.now(), connWatch=null, connLost=false;
+  /* The three-hour idle window, and what the page knows about the room's own
+     clock. lastActivityAt is the SERVER's stamp, taken from the last meta this
+     page managed to read; the room expires exactly ROOM_MS after it. */
+  var ROOM_MS=3*60*60*1000, lastActivityAt=0, lastOkAt=0, probeFails=0;
+  function noteRead(r){
+    if(!r)return;
+    var m=getPath(r,'public/meta');
+    /* The latest stamp the server gave us, not the largest: the room's clock
+       only moves forward in real use, and taking the frame's own value keeps a
+       page honest if the stamp is ever reset. */
+    if(m&&m.activityAt){var a=Number(m.activityAt)||0;if(a>0)lastActivityAt=a;}
+    lastOkAt=Date.now();
+  }
   function ended(){
     dead=true;joined=false;
     app.innerHTML='<div class="panel"><h1>Live quiz</h1><p><b>Invalid room code. Please check and try again.</b></p><p class="small">If your teacher gave you this code a while ago, the room may have expired.</p>'+
