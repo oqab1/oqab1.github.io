@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en">
-<head><script src="/preview/shared/env-scope.js"></script>
+<head><script src="/preview/shared/env-scope.js?v=v1.39"></script>
 <meta charset="utf-8"><meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Create your quiz | Oqab Practice</title>
 <meta name="description" content="Create your own quiz in one screen: paste your questions, mark the right answer with (correct), and play it Solo, Team or Live.">
-<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.34">
+<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.39">
 <link rel="icon" href="../assets/logo/1-icon-512.png">
 <style>
   :root{--ink:var(--oq-ink,#1B2A34);--bg:var(--oq-cream,#F8F5EC);--card:var(--oq-paper,#FFFDF8);--line:var(--oq-line,#E1DAC7);--navy:var(--oq-navy,#17324B);--green:var(--oq-green,#2F6B54);--blue:#1a8fd6;--red:var(--oq-danger,#9C3B2E)}
@@ -41,7 +41,7 @@
   #qr{display:none;margin:.8rem 0 0;text-align:center}
   #qr img{width:180px;height:180px;image-rendering:pixelated}
 </style>
-<script src="/preview/shared/count-guard.js?v=v1.33"></script>
+<script src="/preview/shared/count-guard.js?v=v1.39"></script>
 </head>
 <body>
 <div class="wrap">
@@ -136,10 +136,10 @@ D. playing</pre>
   <p class="hint">Need help? <a href="how-to-make-a-quiz.html" style="color:var(--navy)">How to make a quiz</a> explains the format, with an example you can copy.</p>
 </div>
 
-<script src="/preview/shared/firebase-config.js?v=v1.33"></script>
-<script src="/preview/shared/quiz-validate.js?v=v1.33"></script>
-<script src="/preview/shared/quizzes.js?v=v1.33"></script>
-<script src="/preview/shared/account.js?v=v1.33"></script>
+<script src="/preview/shared/firebase-config.js?v=v1.39"></script>
+<script src="/preview/shared/quiz-validate.js?v=v1.39"></script>
+<script src="/preview/shared/quizzes.js?v=v1.39"></script>
+<script src="/preview/shared/account.js?v=v1.39"></script>
 <script>
 (function () {
   'use strict';
@@ -264,7 +264,7 @@ D. playing</pre>
         questions: game.qs.map(function (q) { return { q: q.q, opts: q.c, ans: q.a, why: q.w }; })
       }, vis === 'private' ? 'private' : 'public').then(function (acctId) {
         busy = false; $('create').disabled = false; status('');
-        ready(game, payload, { account: 'saved', id: acctId });
+        ready(game, payload, { account: 'saved', id: acctId, vis: (vis === 'private' ? 'private' : 'public') });
       }, function (e) {
         var why = (e && (e.message || e.code)) ? String(e.message || e.code) : 'the account refused the save';
         busy = false; $('create').disabled = false; status('');
@@ -360,6 +360,14 @@ D. playing</pre>
     saveDevice();
   }
 
+  /* The system's own words, made safe to sit inside a sentence: no trailing full
+     stop of its own (the message would otherwise end in two), never empty, and
+     never used to assert a cause the page cannot see. */
+  function plainWhy(s) {
+    var t = String(s == null ? '' : s).replace(/\s+/g, ' ').trim().replace(/[.]+$/, '');
+    return t || 'the save did not go through';
+  }
+
   function ready(game, payload, acct) {
     acct = acct || {};
     clearDraft();
@@ -374,10 +382,12 @@ D. playing</pre>
       ' &middot; ' + game.qs.length + ' questions</div>' +
       /* Nothing is published yet: this quiz is a link and a draft on this device.
          Saying "Public" here would claim something the page has not done. */
-      (acct.account === 'saved'
+      (acct.account === 'saved' && acct.vis === 'public'
+        ? '<p class="hint" data-testid="account-state" data-testid="waiting-review" style="margin:.5rem 0 0"><b>Waiting for review.</b> Your quiz is saved to your account. It appears in Community Quizzes once the teacher approves it, and the link below works for you now.</p>'
+        : acct.account === 'saved'
         ? '<p class="hint" data-testid="account-state" style="margin:.5rem 0 0"><b>Saved to your account.</b> It opens on any device you sign in on.</p>'
         : acct.account === 'failed'
-          ? '<p class="err" data-testid="account-state" style="margin:.5rem 0 0"><b>Not saved to your account:</b> ' + esc(acct.why) + '. It is still on this device - press Save to my account to try again.</p>'
+          ? '<p class="err" data-testid="account-state" style="margin:.5rem 0 0"><b>Your quiz is still only on this device.</b> The save did not go through (' + esc(plainWhy(acct.why)) + '). Press Save to my account to try again.</p>'
           : acct.account === 'signedout'
             ? '<p class="hint" data-testid="account-state" style="margin:.5rem 0 0">It is on this device only. <a href="/preview/account/">Sign in or create a free account</a> to open it anywhere and to host it live.</p>'
             : '<p class="hint" data-testid="where" style="margin:.5rem 0 0">It stays on this device, so it cannot be shared yet. Save it to your account to share it and open it anywhere.</p>') +
@@ -440,7 +450,7 @@ D. playing</pre>
              and what happens next. Silence here reads as a lost quiz. */
           if (typeof navigator !== 'undefined' && navigator.onLine === false) {
             st.setAttribute('data-testid','publish-offline');
-            st.innerHTML = '<b>Saved on this device, not yet in your account.</b> The connection is down. Your quiz is a draft here; press Save to my account again when you are back online and it will go up.';
+            st.innerHTML = '<b>Saved on this device, not yet in your account.</b> It has not reached your account yet, so it is a draft here; press Save to my account again in a moment and it will go up.';
             saveBtn.disabled = false;
             return;
           }
@@ -449,7 +459,7 @@ D. playing</pre>
              away believing their quiz was saved. */
           var why = (e && (e.code ? e.code + ': ' : '') + (e.message || '')) || 'the account did not answer';
           st.setAttribute('data-testid','publish-refusal');
-          st.innerHTML = '<b>That did not save.</b> ' + esc(why) + '. Nothing was changed.';
+          st.innerHTML = '<b>That did not save.</b> ' + esc(plainWhy(why)) + '. Nothing was changed.';
           saveBtn.disabled = false;
         });
     };
