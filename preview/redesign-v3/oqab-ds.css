@@ -1484,6 +1484,14 @@ body.is-projector .game-bar__title small{color:var(--ink-soft)!important}
 .site-header .icon-btn{width:38px;height:38px}
 .site-header .icon-btn svg{width:18px;height:18px}
 
+/* The section bar keeps one row on a phone: wrapping to a second row cost 49px
+   of content on a 390 screen. It scrolls inside itself instead, never the page. */
+@media (max-width:600px){
+  .mt-sub{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .mt-sub::-webkit-scrollbar{display:none}
+  .mt-sub>a{white-space:nowrap;flex:0 0 auto}
+}
+
 /* Icon sizing everywhere, not only in the bar. A bare <svg><use> has no
    intrinsic width, and a flex row shrinks it to zero: the drawer's close
    button rendered as an empty box. */
