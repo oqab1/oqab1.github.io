@@ -511,10 +511,10 @@
         } catch (e) {}
         var D = 500 + FLIGHT.length * 66 + 120;
         var a = stage.animate([
-          { transform: 'translate(' + (dir * 2.0 * hh) + 'px,' + (-0.55 * hh) + 'px) rotate(' + (dir * -6) + 'deg)', opacity: 0, offset: 0 },
-          { transform: 'translate(' + (dir * 1.35 * hh) + 'px,' + (-0.60 * hh) + 'px) rotate(' + (dir * -5) + 'deg)', opacity: 1, offset: .16 },
-          { transform: 'translate(' + (dir * 0.78 * hh) + 'px,' + (-0.52 * hh) + 'px) rotate(' + (dir * -3) + 'deg)', opacity: 1, offset: .45 },
-          { transform: 'translate(' + (dir * 0.30 * hh) + 'px,' + (-0.30 * hh) + 'px) rotate(' + (dir * -1.2) + 'deg)', opacity: 1, offset: .76 },
+          { transform: 'translate(' + (dir * 2.0 * hh) + 'px,' + (-0.18 * hh) + 'px) rotate(' + (dir * -6) + 'deg)', opacity: 0, offset: 0 },
+          { transform: 'translate(' + (dir * 1.35 * hh) + 'px,' + (-0.40 * hh) + 'px) rotate(' + (dir * -5) + 'deg)', opacity: 1, offset: .16 },
+          { transform: 'translate(' + (dir * 0.78 * hh) + 'px,' + (-0.45 * hh) + 'px) rotate(' + (dir * -3) + 'deg)', opacity: 1, offset: .45 },
+          { transform: 'translate(' + (dir * 0.30 * hh) + 'px,' + (-0.25 * hh) + 'px) rotate(' + (dir * -1.2) + 'deg)', opacity: 1, offset: .76 },
           { transform: 'translate(' + (dir * 0.05 * hh) + 'px,' + (-0.05 * hh) + 'px) rotate(0deg)', opacity: 1, offset: .94 },
           { transform: 'translate(0,0) rotate(0deg)', opacity: 1, offset: 1 }
         ], { duration: D, easing: 'cubic-bezier(.32,.62,.28,1)' });
