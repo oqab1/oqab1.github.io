@@ -245,7 +245,7 @@
       <div class="hero__visual">
         <figure class="hero__portrait">
           <img src="/preview/photo-192.webp" alt="Mr. Ahmed Oqab" width="340" height="340">
-          <div class="mascot-slot" data-oqab-mascot-slot="hero" data-mascot-slot="hero"></div>
+          <div class="mascot-slot" data-oqab-mascot-slot="hero" data-oqab-dock="slot" data-mascot-slot="hero"></div>
         </figure>
         <p class="hero__caption">
           <button class="wotd-open" type="button" data-wotd-open aria-expanded="false" aria-controls="wotdPanel">
@@ -563,7 +563,7 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){m.classList.remove('is-open');document.body.classList.remove('is-locked');}});
 })();
 </script>
-  <script src="https://oqab1.github.io/preview/mascot/oqab-mascot.js?v=v1.38" defer></script>
+  <script src="https://oqab1.github.io/preview/mascot/oqab-mascot.js?v=1.1.0" defer></script>
   <script>
   /* The five numbers come from stats.json, which tools/count-content.py generates by
      scanning the real question banks. The markup keeps its last known values so the
@@ -673,7 +673,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     var slot = document.querySelector('[data-oqab-mascot-slot]');
     if (!slot || !window.OqabMascot || !OqabMascot.mount) return;
-    try { window.oqabMascot = OqabMascot.mount(slot, {}); } catch (e) {}
+    try { window.oqabMascot = OqabMascot.mount(slot, { dock: false }); } catch (e) {}
   });
   </script>
 <script>
