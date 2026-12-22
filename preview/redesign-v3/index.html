@@ -94,10 +94,11 @@
      the icons past the edge. Reading size lives in the display-settings panel, so the
      inline group goes and the three controls the user asked for stay. */
   @media (max-width:600px){
-    /* Phone: the outer bottom-LEFT corner of the photo, feet on its bottom line.
-       left:-10px puts the anchor 10px outside the photo's left edge (x 28 at 390,
-       x 13 at 360), the same relationship desktop keeps on the right. */
-    .hero__portrait .mascot-slot{right:auto!important;left:-10px!important;bottom:0!important}
+    /* Phone: the photo is 285 wide inside 390, so the bird cannot stand beside it
+       without hanging off the left edge. The anchor goes below the photo, near its
+       centre, and the caption is pushed down to clear the bird. */
+    .hero__portrait .mascot-slot{right:auto!important;left:160px!important;bottom:-110px!important}
+    .hero__caption{margin-top:140px!important}
     /* One line: the logo, the name, search and the menu. Reading size, display
        settings and the account link live in the drawer, where the menu already is. */
     .hdr__tools .textsize{display:none!important}
