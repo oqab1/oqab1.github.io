@@ -5,17 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Create your quiz | Oqab Practice</title>
 <meta name="description" content="Create your own quiz in one screen: paste your questions, mark the right answer with (correct), and play it Solo, Team or Live.">
+<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.34">
 <link rel="icon" href="../assets/logo/1-icon-512.png">
 <style>
-  :root{--ink:#1d1b16;--bg:#fbf7ee;--card:#fffdf7;--line:#d9d1c0;--navy:#123566;--green:#1c7d49;--blue:#1a8fd6;--red:#a63512}
+  :root{--ink:var(--oq-ink,#1B2A34);--bg:var(--oq-cream,#F8F5EC);--card:var(--oq-paper,#FFFDF8);--line:var(--oq-line,#E1DAC7);--navy:var(--oq-navy,#17324B);--green:var(--oq-green,#2F6B54);--blue:#1a8fd6;--red:var(--oq-danger,#9C3B2E)}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--oq-font-ui,"Source Sans 3","Segoe UI",system-ui,sans-serif);line-height:1.55}
   .wrap{max-width:46rem;margin:0 auto;padding:1rem}
   h1{font-size:1.5rem;margin:.4rem 0 .3rem}
   .sub{color:#5b5347;margin:0 0 1rem}
   .card{background:var(--card);border:2px solid var(--line);border-radius:.7rem;padding:1rem;margin:0 0 1rem}
   label{display:block;font-weight:700;margin:.7rem 0 .2rem}
   input[type=text],select,textarea{width:100%;font:inherit;padding:.55rem .6rem;border:2px solid var(--line);border-radius:.5rem;background:#fff;color:var(--ink)}
+  /* the questions a student will read: teaching face, comfortable leading */
+  #box{font-family:var(--oq-font-teach,"Atkinson Hyperlegible","Source Sans 3",system-ui,sans-serif);line-height:1.65}
   textarea{min-height:16rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.95rem;line-height:1.5}
   .row{display:flex;gap:.7rem;flex-wrap:wrap}
   .row>div{flex:1 1 10rem}
@@ -25,10 +28,10 @@
   .btn-blue{background:var(--blue);color:#fff}
   .btn-dark{background:var(--navy);color:#fff}
   .btn[disabled]{opacity:.55;cursor:progress}
-  .err{background:#fdeceb;border:1px solid #f3c3bd;color:var(--red);border-radius:.5rem;padding:.6rem .8rem;margin:.6rem 0 0}
+  .err{background:var(--oq-danger-tint,#F5EAE4);border:1px solid #f3c3bd;color:var(--red);border-radius:.5rem;padding:.6rem .8rem;margin:.6rem 0 0}
   .err b{display:block;margin-bottom:.2rem}
   .err ul{margin:.2rem 0 0;padding-left:1.1rem}
-  .ok{background:#eaf6ef;border:1px solid #b9e0c8;color:#14512f;border-radius:.5rem;padding:.8rem;margin:.6rem 0 0}
+  .ok{background:var(--oq-green-tint,#EAEEE8);border:1px solid #b9e0c8;color:#14512f;border-radius:.5rem;padding:.8rem;margin:.6rem 0 0}
   .modes{display:flex;gap:.5rem;flex-wrap:wrap;margin:.7rem 0 0}
   .modes a{text-decoration:none;color:#fff;border-radius:.5rem;padding:.7rem 1rem;font-weight:700}
   .privacy{display:flex;gap:1rem;flex-wrap:wrap;margin:.4rem 0 0}
@@ -46,7 +49,7 @@
   <h1>Create your quiz</h1>
   <p class="sub">One screen. Paste your questions, mark the right answer, press Create Quiz.</p>
 
-  <div class="card" id="signin-notice" data-testid="signin-notice" style="border-color:#d9a441;background:#fff8e8">
+  <div class="card" id="signin-notice" data-testid="signin-notice" style="border-color:#d9a441;background:var(--oq-gold-tint,#F3EBDB)">
     <b style="font-size:1.1rem">Save Your Quiz and Access It Anywhere</b>
     <p style="margin:.4rem 0 .5rem">You must sign in or create a free account to save your quiz on the website, access it from any device, share it, and host a Live Quiz.</p>
     <p style="margin:.2rem 0 .6rem"><b>If you are not signed in, your quiz will only be saved on this device.</b></p>
@@ -116,7 +119,7 @@ D. playing</pre>
     <p class="hint" id="visnote">Public is the default. Leave names, emails and personal details out of your questions.</p>
 
     <div class="bar">
-      <div class="card" id="signin-notice-2" data-testid="signin-notice-2" style="border-color:#d9a441;background:#fff8e8;margin:.7rem 0 0;padding:.8rem">
+      <div class="card" id="signin-notice-2" data-testid="signin-notice-2" style="border-color:#d9a441;background:var(--oq-gold-tint,#F3EBDB);margin:.7rem 0 0;padding:.8rem">
       <b>Save Your Quiz and Access It Anywhere</b>
       <p class="hint" style="margin:.3rem 0 .5rem">You must sign in or create a free account to save your quiz on the website, access it from any device, share it, and host a Live Quiz. If you are not signed in, your quiz will only be saved on this device.</p>
       <a class="btn btn-green" href="/preview/account/" target="_blank" rel="noopener" data-testid="notice2-signin" style="text-decoration:none">Sign In</a>
@@ -601,7 +604,7 @@ D. playing</pre>
       return;
     }
     if (v.r.ok) {
-      $('problems').innerHTML = '<div class="ok" data-testid="valid-all" style="background:#eaf6ef;border:1px solid #b9e0c8;color:#14512f;border-radius:.5rem;padding:.6rem .8rem;margin:.6rem 0 0">'
+      $('problems').innerHTML = '<div class="ok" data-testid="valid-all" style="background:var(--oq-green-tint,#EAEEE8);border:1px solid #b9e0c8;color:#14512f;border-radius:.5rem;padding:.6rem .8rem;margin:.6rem 0 0">'
         + 'All ' + v.qs.length + ' question' + (v.qs.length === 1 ? ' is' : 's are') + ' valid. Your quiz is ready to create!</div>';
       if (btn) btn.disabled = false;
     } else {

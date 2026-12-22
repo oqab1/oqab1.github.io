@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My quizzes | Oqab Practice</title>
 <meta name="description" content="The quizzes you made on this device: edit, delete, copy, share, or change who can see them.">
+<link rel="stylesheet" href="/preview/shared/nav.css?v=v1.34">
 <link rel="icon" href="../assets/logo/1-icon-512.png">
 <style>
-  :root{--ink:#1d1b16;--bg:#fbf7ee;--card:#fffdf7;--line:#d9d1c0;--navy:#123566;--green:#1c7d49;--blue:#1a8fd6;--red:#a63512}
+  :root{--ink:var(--oq-ink,#1B2A34);--bg:var(--oq-cream,#F8F5EC);--card:var(--oq-paper,#FFFDF8);--line:var(--oq-line,#E1DAC7);--navy:var(--oq-navy,#17324B);--green:var(--oq-green,#2F6B54);--blue:#1a8fd6;--red:var(--oq-danger,#9C3B2E)}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--oq-font-ui,"Source Sans 3","Segoe UI",system-ui,sans-serif);line-height:1.55}
   .wrap{max-width:52rem;margin:0 auto;padding:1rem}
   h1{font-size:1.5rem;margin:.4rem 0 .3rem}
   .sub{color:#5b5347;margin:0 0 1rem}
@@ -19,7 +20,7 @@
   .small{font-size:.9rem;color:#5b5347}
   .btn{font:inherit;font-weight:700;border:0;border-radius:.5rem;padding:.55rem .9rem;min-height:2.6rem;cursor:pointer;text-decoration:none;color:#fff;display:inline-block}
   .b-dark{background:var(--navy)}.b-blue{background:var(--blue)}.b-green{background:var(--green)}.b-red{background:var(--red)}
-  .pill{display:inline-block;font-size:.78rem;font-weight:700;padding:.15rem .5rem;border-radius:1rem;background:#e8e2d2;color:#4a4437;margin-left:.4rem}
+  .pill{display:inline-block;font-size:.78rem;font-weight:700;padding:.15rem .5rem;border-radius:1rem;background:var(--oq-neutral-tint,#F0ECE0);color:#4a4437;margin-left:.4rem}
   .empty{background:var(--card);border:2px dashed var(--line);border-radius:.7rem;padding:1.2rem;text-align:center}
   .note{margin-top:1rem;font-size:.9rem;color:#5b5347}
 </style>
