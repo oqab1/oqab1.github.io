@@ -189,11 +189,14 @@ header.site-header .nav a{color:var(--ink-soft)}
     if (!list.length) return '';
     return '<h2 style="font-size:1.1rem;margin:1rem 0 .5rem">In your account</h2>' + list.map(function (g, i) {
       var vis = g.visibility || 'private';
-      /* The review state, not the visibility, is what a public quiz is really in:
-         a public quiz waiting for approval is not in the library yet. */
-      var st = (window.OQZ && OQZ.reviewState) ? OQZ.reviewState(g) : (g.status || 'approved');
-      var label = st === 'rejected' ? 'Rejected'
-        : (vis === 'public' ? 'Public' : (vis === 'draft' ? 'Draft' : 'Private'));
+      /* Direct publish: a public quiz is in the library as soon as it is saved, so
+         there is no review state to show. A private quiz says Private and nothing
+         else - it was never waiting for anybody. */
+      /* The module still writes status:'rejected' on a teacher rejection, so the
+         state exists even though this page no longer shows a review label. Read
+         it from the record itself; reviewState() is not exported by the module. */
+      var st = g.status || 'approved';
+      var label = (vis === 'public' ? 'Public' : (vis === 'draft' ? 'Draft' : 'Private'));
       var qs = g.questions || g.qs || [];
       var n = (typeof g.count === 'number' && isFinite(g.count)) ? g.count : qs.length;
       return '<div class="row" data-testid="cloud-row-' + i + '">' +
@@ -215,11 +218,15 @@ header.site-header .nav a{color:var(--ink-soft)}
     }).join('');
   }
 
-      /* A draft that is already in the account is listed above, in the account
-       section. Showing it here as well is the same quiz twice in one list. */
+function localRows() {
+    /* A draft that is already in the account is listed above, in the account
+       section. Showing it here as well is the same quiz twice in one list.
+       This map is built HERE, at draw time, not once when the script loads: the
+       quizzes module fills its account list asynchronously (seconds later), so a
+       map captured at load is empty and matches nothing - which is exactly how
+       the same quiz ended up listed twice on the served page. */
     var inAccount = {};
     try{ (window.OQZ && OQZ.mine ? OQZ.mine() : []).forEach(function(c){ if(c&&c.id) inAccount[c.id]=1; }); }catch(e){}
-function localRows() {
     /* A draft that is already in an account is not a draft any more, and a
        draft another account took belongs to that account: on a shared laptop
        the next student must not see it, let alone be offered "Save to my
