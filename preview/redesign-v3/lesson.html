@@ -12,6 +12,12 @@
   .proto-bar{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;background:var(--navy);color:var(--on-dark);font-size:.78rem;font-weight:650;padding:.42rem var(--gutter)}
   .proto-bar b{color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
 </style>
+<style>
+/* The character is part of the lesson, not an overlay. The slot is its own
+   full-width row at the top of the lesson body, so it has real space in the
+   grid and the content below it cannot be covered by construction. */
+.lesson-body>.mascot-slot{display:block!important;position:relative!important;float:none!important;grid-column:1/-1!important;grid-row:1!important;width:100%!important;height:190px!important;margin:0 0 8px!important;inset:auto!important;max-width:none!important}@media (max-width:600px){.lesson-body>.mascot-slot{height:120px!important}}
+</style>
 </head>
 <body>
 
@@ -102,7 +108,6 @@
         <a href="index.html">Home</a><span>›</span><a href="/preview/grammar-grade-7/">Grammar · Grade 7</a><span>›</span><span>Unit 1 · Lesson 1</span>
       </nav>
       <h1>Kinds of Sentences: Declarative and Interrogative</h1>
-      <div class="mascot-slot" data-oqab-mascot-slot="corner" data-oqab-dock="slot" data-mascot-slot="corner" data-oqab-on="1" data-oqab-greet="1"></div>
       <div class="lesson-meta">
         <span class="chip">Unit 1</span>
         <span class="chip chip--gold">Lesson 1</span>
@@ -119,6 +124,7 @@
   </section>
 
   <div class="wrap lesson-body">
+      <div class="mascot-slot" data-oqab-mascot-slot="corner" data-oqab-dock="slot" data-mascot-slot="corner" data-oqab-on="1" data-oqab-greet="1"></div>
     <div class="lesson-main">
       <section class="card step-card reveal" data-step>
         <span class="step-card__n">Your goal</span>
@@ -248,7 +254,7 @@
 <script src="ds.js?v=16"></script>
 <script src="curriculum.js?v=3"></script>
 <script>if (window.renderCurriculum) renderCurriculum();</script>
-  <script src="https://oqab1.github.io/preview/mascot/oqab-mascot.js?v=1.8.0" defer></script>
+  <script src="https://oqab1.github.io/preview/mascot/oqab-mascot.js?v=1.9.1" defer></script>
   <script>
   /* Mount the mascot into the slot this page owns. The component does not self-mount,
      and it is left untouched: this only asks it to dock. Guarded so a future self-mount
