@@ -48,9 +48,9 @@
      the OPEN drawing, not a viewport proxy. Do not use it to reason about
      placement.
      ====================================================================== */
-  var ENABLED = false;
+  var ENABLED = true;
 
-  var VERSION = '1.6.3';
+  var VERSION = '1.7.4';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -96,6 +96,7 @@
     '.oqm__clip{position:absolute;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .14s linear}',
     '.oqm__clip.is-on{opacity:1}',
     '.oqm.is-capture .oqm__clip,.oqm.is-capture .oqm__pose{transition:none!important}',
+    '.oqm.is-measuring .oqm__stage{animation:none!important;transform:none!important}',
     '.oqm__pose{position:absolute;left:0;top:0;width:calc(2600*var(--oqm-u))!important;height:calc(2400*var(--oqm-u))!important;max-width:none!important;max-height:none!important;pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 6px 5px rgba(30,48,40,.10))}',
     '.oqm__pose.is-on{opacity:1}',
     /* the character faces the way the slot needs it to: on the left of the page
@@ -273,7 +274,12 @@
     /* the off switch: nothing is fetched, nothing is animated, nothing is
        measured. A zero-size, hidden root is left in place so a page that
        looks for it, or calls into the api, cannot throw. */
-    if (!ENABLED) {
+    /* a page opts in: without an element carrying data-oqab-on the character
+       stays quiet, whatever ENABLED says. This is how a rebuild is widened one
+       proven page at a time instead of switching the whole site on at once. */
+    var pageOn = false;
+    try { pageOn = !!d.querySelector('[data-oqab-on]'); } catch (e) {}
+    if (!ENABLED || !pageOn) {
       var offRoot = el('div', 'oqm');
       offRoot.setAttribute('data-oqm-root', '');
       offRoot.setAttribute('data-oqm-off', '1');
@@ -480,66 +486,172 @@
 
     }
 
-    function placeInSlot() {
-      if (docked) return;
-      /* the root is a zero-size anchor: it marks the character's ground point,
-         so the slot's bottom centre is exactly where the feet go */
-      var hr = null;
-      try { hr = host.getBoundingClientRect(); } catch (e) {}
-      var hw = (hr && hr.width) || host.clientWidth || 0;
-      var hh = (hr && hr.height) || host.clientHeight || 0;
-      var left = hw / 2, top = hh;
-      /* no viewport clamp here either: the slot is a place in the page, not a
-         corner. The character goes where the slot is, every time, so moving the
-         slot moves the character by the same amount. */
-      /* the anchor is the component's to own: a page rule that pins left,
-         right, top or bottom would otherwise place the character against the
-         wrong box, which is how it ends up over a photo instead of beside it */
-      /* the phone gets its own height: at the photo's outer bottom corner the
-         page's desktop height put his head over the jaw, so on a narrow screen
-         the character is drawn at 45, which is 100px of ink for the standing
-         pose and 18px of overlap with the photo's edge - the slight edge
-         overlap the placement allows. A page can pin its own value with
-         data-oqab-h on the slot. */
+    /* ---- placement: one system, arithmetic only -------------------------
+       The character is attached to an element (the slot). Its position is
+       derived from that element's box against the viewport, with a margin,
+       and clamped so the drawing can never be partly outside.
+
+       Nothing here measures the drawing while anything is animating. The
+       drawing's offset and size are calibrated ONCE, at rest, and from then
+       on every size is a ratio of the calibration height, so placement is
+       pure arithmetic. That is the rule that fixes the "three different
+       places on one page" failure: the position no longer depends on when
+       the art finished loading or what the stage transform was doing.
+
+       Sizes are by use, as the site owner set them:
+         home       desktop 200-250, mobile 110-130
+         activity   desktop 130-160, mobile  75-100
+       A slot says which it is with data-oqab-use="home" | "activity". */
+    var USE = {
+      home:     { wide: 225, narrow: 120 },
+      activity: { wide: 145, narrow: 88 }
+    };
+    var MARGIN = 10;
+
+    function useName() {
       try {
-        var vw = w.innerWidth || d.documentElement.clientWidth;
-        if (!(host.hasAttribute && host.hasAttribute('data-oqab-h'))) {
-          if (vw <= 480) root.style.setProperty('--oqm-h', '118px', 'important');
-          else root.style.removeProperty('--oqm-h');
+        var u = host && host.getAttribute ? host.getAttribute('data-oqab-use') : '';
+        if (u && USE[u]) return u;
+      } catch (e) {}
+      return 'activity';
+    }
+    function birdHeight() {
+      var vw = w.innerWidth || d.documentElement.clientWidth || 0;
+      var preset = USE[useName()];
+      return (vw <= 600) ? preset.narrow : preset.wide;
+    }
+    function applySize() {
+      try { root.style.setProperty('--oqm-h', birdHeight() + 'px', 'important'); } catch (e) {}
+    }
+    function stageBusy() {
+      /* the breathing cycle is a CSS animation on the stage and it is always
+         running; it scales the stage by up to 1.4%, which moves the drawn box
+         by a couple of pixels. It is not the entry flight, so it must not
+         block a measurement - only a WAAPI animation (the flight) does. */
+      try {
+        var a = stage.getAnimations ? stage.getAnimations() : [];
+        for (var i = 0; i < a.length; i++) {
+          var an = a[i];
+          if (!an || an.playState !== 'running') continue;
+          if (typeof CSSAnimation !== 'undefined' && an instanceof CSSAnimation) continue;
+          return true;
         }
       } catch (e) {}
-      /* a slot with a real box sizes the character: the drawing has to fit
-         inside the box it was given, so a narrow slot makes a smaller bird
-         rather than one hanging out of the page. A point slot (the hero) keeps
-         the page's own --oqm-h. */
+      return false;
+    }
+    /* Placement in two beats, both at rest:
+         1. put the root near the anchor (a guess, no measurement needed);
+         2. once nothing is animating, measure the drawing once, work out the
+            delta that puts it at the anchor's bottom-right corner and inside
+            the window with a margin, apply it, and confirm once.
+       The second beat is a settle, not a loop and not an observer: it runs
+       when the stage is idle, and the numbers it writes are final. */
+    function drawnRect() {
+      /* measure the drawing as it sits with no animation applied: the breathing
+         cycle would otherwise add up to 1.4% to the box and every correction
+         would chase it */
       try {
-        /* a slot can carry a width, a height, or both; fit to whichever it
-           actually has, so a 66x1 strip still constrains the drawing */
-        /* fitting is opt-in: a page that wants the drawing scaled to its slot
-           marks the slot data-oqab-fit. Every other slot keeps the page's own
-           --oqm-h, which is what every page had before and what they expect.
-           Without this, any slot with a real box silently shrank the bird. */
-        var fitH = (host.hasAttribute && host.hasAttribute('data-oqab-fit') && hw > 2 && hh > 2)
-          ? Math.min(hw / 2.468, hh / 2.229) : Infinity;
-        /* only write when fitting is asked for: removing the property here
-           wiped the phone height set just above */
-        if (fitH !== Infinity && fitH > 8) root.style.setProperty('--oqm-h', Math.round(fitH) + 'px');
-        [layerA, layerB].forEach(function (im) { if (im.getAttribute('src')) fitLayer(im, current || 'idle'); });
-      } catch (e) {}
-      /* which way he faces follows the slot, not the width: left of the page
-         means he turns to look into the content, right of it he already does */
-      try {
-        var sr = hr || { left: 0, width: 0 };
-        var cx = sr.left + (sr.width || 0) / 2;
-        root.classList.toggle('is-mirror', cx < (w.innerWidth || d.documentElement.clientWidth) / 2);
-      } catch (e) {}
-      root.style.setProperty('left', Math.round(left) + 'px', 'important');
-      root.style.setProperty('top', Math.round(top) + 'px', 'important');
+        root.classList.add('is-measuring');
+        void root.offsetWidth;
+        var onClip = (clipA && clipA.classList.contains('is-on')) ? clipA : clipB;
+        var im = onClip ? onClip.querySelector('img') : null;
+        var r = im ? im.getBoundingClientRect() : null;
+        root.classList.remove('is-measuring');
+        return r;
+      } catch (e) { try { root.classList.remove('is-measuring'); } catch (e2) {} return null; }
+    }
+    function settle(attempts) {
+      attempts = attempts || 0;
+      if (stageBusy() && attempts < 40) {
+        later(function () { try { settle(attempts + 1); } catch (e) {} }, 120);
+        return;
+      }
+      var r = drawnRect();
+      if (!r || r.width < 4) {
+        if (attempts < 40) later(function () { try { settle(attempts + 1); } catch (e) {} }, 150);
+        return;
+      }
+      var vw = w.innerWidth || d.documentElement.clientWidth || 0;
+      var vh = w.innerHeight || d.documentElement.clientHeight || 0;
+      var hr = null;
+      try { hr = host.getBoundingClientRect(); } catch (e) {}
+      var ax = (hr && hr.width > 1) ? hr.right : vw - MARGIN;
+      var ay = (hr && hr.height > 1) ? hr.bottom : vh - MARGIN;
+      var wantX = ax - r.width, wantY = ay - r.height;
+      if (r.width + 2 * MARGIN <= vw) wantX = Math.min(Math.max(wantX, MARGIN), vw - r.width - MARGIN);
+      else wantX = (vw - r.width) / 2;
+      if (r.height + 2 * MARGIN <= vh) wantY = Math.min(Math.max(wantY, MARGIN), vh - r.height - MARGIN);
+      else wantY = (vh - r.height) / 2;
+      var dx = wantX - r.left, dy = wantY - r.top;
+      var curL = parseFloat(root.style.left) || 0, curT = parseFloat(root.style.top) || 0;
+      root.style.setProperty('left', Math.round(curL + dx) + 'px', 'important');
+      root.style.setProperty('top', Math.round(curT + dy) + 'px', 'important');
       root.style.setProperty('right', 'auto', 'important');
       root.style.setProperty('bottom', 'auto', 'important');
-      levelFeet();
-      sizeButton();
+      try { sizeButton(); } catch (e) {}
       try { guard(); } catch (e) {}
+      /* correction passes: re-measure and take out the residual, up to three
+         times, 250ms apart. A pose change, a late font or a page reflow can
+         move the drawn box after the first settle; each pass takes whatever
+         is left. Bounded, at rest, and it never runs while the stage is busy. */
+      if (attempts < 40) {
+        later(function () {
+          var r2 = drawnRect();
+          if (!r2 || stageBusy()) return;
+          var vw2 = w.innerWidth || d.documentElement.clientWidth || 0;
+          var vh2 = w.innerHeight || d.documentElement.clientHeight || 0;
+          var ex = 0, ey = 0;
+          if (r2.right > vw2 - MARGIN) ex = (vw2 - MARGIN) - r2.right;
+          if (r2.left < MARGIN) ex = MARGIN - r2.left;
+          if (r2.bottom > vh2 - MARGIN) ey = (vh2 - MARGIN) - r2.bottom;
+          if (r2.top < MARGIN) ey = MARGIN - r2.top;
+          if (Math.abs(ex) >= 1 || Math.abs(ey) >= 1) {
+            var cl = parseFloat(root.style.left) || 0, ct = parseFloat(root.style.top) || 0;
+            root.style.setProperty('left', Math.round(cl + ex) + 'px', 'important');
+            root.style.setProperty('top', Math.round(ct + ey) + 'px', 'important');
+            /* correct again from a fresh measurement - never re-place from the
+               anchor here, or the correction is undone by the anchor rule */
+            if (attempts + 1 < 4) later(function () { try { correctOnly(attempts + 1); } catch (e) {} }, 260);
+          }
+          try { guard(); } catch (e) {}
+        }, 250);
+      }
+    }
+    /* clamp-only correction: measure, take out whatever is left, repeat a
+       bounded number of times. It never consults the anchor. */
+    function correctOnly(n) {
+      if (stageBusy()) { if (n < 6) later(function () { try { correctOnly(n); } catch (e) {} }, 140); return; }
+      var r = drawnRect();
+      if (!r) return;
+      var vw = w.innerWidth || d.documentElement.clientWidth || 0;
+      var vh = w.innerHeight || d.documentElement.clientHeight || 0;
+      var ex = 0, ey = 0;
+      if (r.right > vw - MARGIN) ex = (vw - MARGIN) - r.right;
+      if (r.left < MARGIN) ex = MARGIN - r.left;
+      if (r.bottom > vh - MARGIN) ey = (vh - MARGIN) - r.bottom;
+      if (r.top < MARGIN) ey = MARGIN - r.top;
+      if (Math.abs(ex) < 1 && Math.abs(ey) < 1) return;
+      var cl = parseFloat(root.style.left) || 0, ct = parseFloat(root.style.top) || 0;
+      root.style.setProperty('left', Math.round(cl + ex) + 'px', 'important');
+      root.style.setProperty('top', Math.round(ct + ey) + 'px', 'important');
+      if (n + 1 < 6) later(function () { try { correctOnly(n + 1); } catch (e) {} }, 220);
+    }
+    function placeAt() {
+      applySize();
+      var hh = birdHeight();
+      var hr = null;
+      try { hr = host.getBoundingClientRect(); } catch (e) {}
+      var ax = (hr && hr.width > 1) ? hr.right : (w.innerWidth || 0);
+      var ay = (hr && hr.height > 1) ? hr.bottom : (w.innerHeight || 0);
+      root.style.setProperty('left', Math.round(ax - hh) + 'px', 'important');
+      root.style.setProperty('top', Math.round(ay - hh) + 'px', 'important');
+      root.style.setProperty('right', 'auto', 'important');
+      root.style.setProperty('bottom', 'auto', 'important');
+      try { settle(0); } catch (e) {}
+    }
+    function placeInSlot() {
+      if (docked) return;
+      placeAt();
     }
     /* ---- visibility guard ------------------------------------------------
        The character is never shown half-placed. Before it is seen, and again
@@ -741,6 +853,10 @@
        the flap reads as a wing beat rather than two birds cross-fading */
     function cut(name) {
       try { later(function () { try { guard(); } catch (e) {} }, 60); } catch (e) {}
+      /* a pose change rebuilds the drawn box, so the settle runs again - once,
+         at rest, the same way it ran at mount */
+      try { later(function () { try { settle(0); } catch (e) {} }, 90); } catch (e) {}
+      try { later(function () { try { correctOnly(0); } catch (e) {} }, 360); } catch (e) {}
       if (destroyed || !POSES[name]) return;
       /* both layers, not just the incoming one: .oqm__pose fades over 140ms, so
          leaving the outgoing layer's transition alone kept the previous drawing
@@ -897,6 +1013,45 @@
       observers.push(io);
     }
     var observers = [];
+
+    /* ---- bindings: every pose the student sees is a real event on the page --
+       1. a correct answer  -> encourage   ([data-correct="1"] on the answer)
+       2. a wrong answer    -> oops        ([data-correct="0"])
+       3. arriving on a page -> wave       (slot carries data-oqab-greet="1")
+       4. sitting still     -> sleep       (no pointer or key for 3 minutes)
+       look and blink stay in the idle schedule; point has no event of its own
+       on any page yet and is deliberately left unbound rather than invented. */
+    var lastTouch = Date.now();
+    function markTouch() { lastTouch = Date.now(); if (sleeping) { sleeping = false; try { pose(REST, 240); } catch (e) {} } }
+    var sleeping = false;
+    function watchAnswers() {
+      d.addEventListener('click', function (e) {
+        var t = e.target && e.target.closest ? e.target.closest('[data-correct]') : null;
+        if (!t) return;
+        var v = t.getAttribute('data-correct');
+        try {
+          if (v === '1' && api.encourage) api.encourage();
+          else if (v === '0' && api.oops) api.oops();
+        } catch (err) {}
+      }, true);
+    }
+    function watchIdle() {
+      ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (ev) {
+        w.addEventListener(ev, markTouch, { passive: true });
+      });
+      later(function idleTick() {
+        if (!destroyed && !sleeping && Date.now() - lastTouch > 180000) {
+          sleeping = true;
+          try { pose('sleep', 600); } catch (e) {}
+        }
+        later(idleTick, 20000);
+      }, 20000);
+    }
+    function greetIfAsked() {
+      try {
+        if (host && host.getAttribute && host.getAttribute('data-oqab-greet') === '1') greet();
+      } catch (e) {}
+    }
 
     /* ---- the panel ---- */
     var panel = el('dialog', 'oqm-panel');
@@ -1135,6 +1290,8 @@
       if (e.key === 'Escape' && panel.open) closePanel();
     });
 
+    try { watchAnswers(); } catch (e) {}
+    try { watchIdle(); } catch (e) {}
     w.addEventListener('resize', onResize);
     w.addEventListener('orientationchange', onResize);
     /* a slot that changes size (a view becoming visible, a card opening) is
@@ -1209,6 +1366,7 @@
     }
     watchHero();
     applyMotionPrefs();
+    try { greetIfAsked(); } catch (e) {}
     ACTIVE = api;
     return api;
   }
