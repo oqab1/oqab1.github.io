@@ -277,5 +277,36 @@ document.addEventListener('DOMContentLoaded', function () {
 <script src="/preview/redesign-v3/content.js?v=12"></script>
 <script src="/preview/redesign-v3/oqab-prefs.js?v=3"></script>
 <script src="/preview/redesign-v3/ds.js?v=16"></script>
+<script>
+/* ---- The character reacts to the student -------------------------------
+   Only the component's own controls are called: oops when the form is sent
+   with something missing, thinking while the join is under way. The component,
+   the layout and every style stay exactly as they are, and each call replaces
+   the state before it, so a fast second press cannot stack. */
+(function () {
+  'use strict';
+  function fire(name, arg) {
+    var m = window.oqabMascot || null;
+    if (!m || typeof m[name] !== 'function') return;
+    try { m[name](arg); } catch (e) {}
+  }
+  function ready(fn) {
+    if (window.oqabMascot) { fn(); return; }
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(fn, 0); });
+  }
+  ready(function () {
+    var f = document.getElementById('f');
+    var err = document.getElementById('ce');
+    var go = document.getElementById('go');
+    if (!f) return;
+    f.addEventListener('submit', function () {
+      /* the page's own handler has already run: it either wrote the error or
+         disabled the button and started joining */
+      if (err && err.textContent) { fire('oops'); return; }
+      if (go && go.disabled) fire('thinking');
+    });
+  });
+})();
+</script>
 </body>
 </html>
