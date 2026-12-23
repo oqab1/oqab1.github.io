@@ -22,7 +22,7 @@
   'use strict';
   if (w.OqabMascot) return;
 
-  var VERSION = '1.5.6';
+  var VERSION = '1.5.7';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -683,8 +683,17 @@
     var CAPTURE = null;
     function entry(force) {
       if (entryDone) return; entryDone = true;
+      /* THE COMMON PATH IS THE NO-ENTRY ONE. The flight runs once per session
+         and most visits are returning visits, so anything that only happens at
+         the end of the entry happens once and then never again - which is how
+         a button that landed on the drawing in a test missed it in the wild. */
       if (!force && (!cfg.entry || motionOff() || ss('oqm.entry') === '1')) {
-        pose('idle', 0); ss('oqm.entry', '1'); startIdle(); return;
+        pose('idle', 0); ss('oqm.entry', '1');
+        /* no flight this session, so nothing else ever settles the button:
+           without this a returning visitor keeps the pre-entry box and a press
+           on the bird misses it */
+        try { settleButton(); } catch (e) {}
+        startIdle(); return;
       }
       ss('oqm.entry', '1');
       preload(FLIGHT.concat(['open']), function () {
