@@ -22,7 +22,7 @@
   'use strict';
   if (w.OqabMascot) return;
 
-  var VERSION = '1.5.3';
+  var VERSION = '1.5.6';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -368,6 +368,45 @@
 
     /* the menu button must be as big as the drawing a student can see, and on a
        phone at least 44x44 so a finger can hit it */
+    /* One measurement, two writes, at the end of the entry: the button is the
+       clip's containing block, so its position IS the drawing's anchor and the
+       clip hung up-left of it by the layer offset. Measuring the two against
+       each other is what compounded during the flight, so this reads the
+       drawing's final rect once and writes the button and the clip from that
+       single read. Never called from cut(). */
+    function settleButton() {
+      try {
+        var im = (front && front.getBoundingClientRect) ? front : null;
+        if (!im) return;
+        var r = im.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        var rr = root.getBoundingClientRect();
+        var c = im.parentNode;
+        if (!c) return;
+        var oldL = parseFloat(btn.style.left) || 0, oldT = parseFloat(btn.style.top) || 0;
+        var newL = r.left - rr.left, newT = r.top - rr.top;
+        var bw = btn.offsetWidth || 0, bh = btn.offsetHeight || 0;
+        /* the phone target is a 44x44 square over the body, not the drawn box:
+           centre it on the drawing instead of hanging it off the corner */
+        if (bw && bw <= 60 && r.width > bw + 20) {
+          newL += (r.width - bw) / 2;
+          newT += (r.height - bh) / 2;
+        }
+        /* the button is the clip's containing block, so moving it moves the
+           drawing with it. The clip takes the opposite delta in the same pass,
+           which leaves the art exactly where the flight landed it and puts the
+           button on the drawing - one measurement, two writes, no second read. */
+        var cl = parseFloat(c.style.left) || 0, ct = parseFloat(c.style.top) || 0;
+        btn.style.left = Math.round(newL) + 'px';
+        btn.style.top = Math.round(newT) + 'px';
+        /* mirrored on the phone: the drawing is flipped about the anchor, so
+           the same button delta moves it the other way */
+        var mir = root.classList.contains('is-mirror');
+        c.style.left = Math.round(cl + (mir ? 1 : -1) * (newL - oldL)) + 'px';
+        c.style.top = Math.round(ct - (newT - oldT)) + 'px';
+      } catch (e) {}
+    }
+
     function sizeButton() {
       try {
         var clip = root.querySelector('.oqm__clip.is-on') || (layerA && layerA.parentNode) || null;
@@ -550,6 +589,13 @@
 
     function reduceMotion() { return ls('oqm.reduce') === '1'; }
     function hiddenByPref() { return ls('oqm.hide') === '1'; }
+    /* the site's own Animation switch writes data-motion on <html>; the OS
+       preference and the panel's Reduce switch are the other two ways motion
+       goes off. One reader, because entry() and schedule() ask one question. */
+    function siteMotionOff() {
+      try { return (d.documentElement.getAttribute('data-motion') || '').toLowerCase() === 'off'; } catch (e) { return false; }
+    }
+    function motionOff() { return prefersLess() || reduceMotion() || siteMotionOff(); }
 
     function say(text, ms) {
       bubble.textContent = text;
@@ -584,6 +630,14 @@
        contact frame */
     var FLIGHT = ['t01', 't02'].concat(FLAP).concat(['l01', 'l01', 'l02']);
 
+    /* NOTHING IN HERE MAY WRITE THE GEOMETRY OF AN ANCESTOR. cut() runs once
+       per flight frame, and two functions called from it used to write the
+       button's box and the root's top: the button is the clip's containing
+       block, so each write moved the drawing, which the next frame measured and
+       wrote again - gain 1, compounding to thousands of pixels, and the bird
+       landed off screen. sizeButton() and levelFeet() are now called once after
+       the entry settles, never from here. If you add a third call from this
+       function, it must not touch left, top, inset, width or height. */
     /* a hard cut: the next drawing replaces the last one with no dissolve, so
        the flap reads as a wing beat rather than two birds cross-fading */
     function cut(name) {
@@ -594,8 +648,6 @@
       place(front, name);
       var fc = front.parentNode, bc = back.parentNode;
       fc.style.transitionDuration = '0ms';
-      levelFeet();
-      sizeButton();
       bc.style.transitionDuration = '0ms';
       front.src = srcFor(name);
       fc.classList.add('is-on');
@@ -671,6 +723,7 @@
           flight(66, function () {
             REST = 'open';                 /* lands with the wings visible and stays there */
             cut('open');                   /* a cut, not a dissolve: no second bird at the settle */
+            later(function () { try { settleButton(); levelFeet(); } catch (e) {} }, 80);
             later(function () { startIdle(); }, 620);
           }, true);
         }, 500);
