@@ -11,6 +11,13 @@
 <style>
   .proto-bar{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;background:#050F1A;color:var(--on-dark);font-size:.78rem;font-weight:650;padding:.42rem var(--gutter);border-bottom:1px solid rgba(247,243,232,.08)}
   .proto-bar b{color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
+  /* The mascot's size is the page's to set: with data-oqab-h on the slot the
+     component leaves --oqm-h alone, so the drawing is 132 on a desktop and 84
+     on a phone. At 84 the canvas is 182 wide, which fits inside the phone's
+     390 with room to spare; at the component's phone default of 118 it was
+     259 wide and pushed the page 1px past the screen. */
+  .mascot-slot .oqm{--oqm-h:132px}
+  @media (max-width:720px){.mascot-slot .oqm{--oqm-h:84px}}
 </style>
 </head>
 <body class="game-page" data-game>
@@ -120,7 +127,7 @@
       </ul>
     </div>
   </aside>
-  <div class="mascot-slot" data-oqab-mascot-slot="corner" data-mascot-slot="corner" style="position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;display:block!important;width:100%!important;height:300px!important;margin:20px 0 4px!important"></div>
+  <div class="mascot-slot" data-oqab-mascot-slot="corner" data-oqab-h="84" data-mascot-slot="corner" style="position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;display:block!important;width:100%!important;height:300px!important;margin:20px 0 4px!important"></div>
 </main>
 
 <div class="modal" data-qmodal role="dialog" aria-label="Question">
