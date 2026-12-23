@@ -65,12 +65,12 @@ const LEVELS = [
   {id:'advanced',   name:'Advanced',   blurb:'Close words apart'},
   {id:'challenge',  name:'Challenge',  blurb:'Deeper application'}
 ];
-const S = { level:null, i:0, chosen:null, hints:0, answered:false, score:{foundation:0,practice:0,advanced:0,challenge:0}, done:{}, total:{foundation:0,practice:0,advanced:0,challenge:0} };
+const S = { level:null, i:0, chosen:null, hints:0, answered:false, score:{foundation:0,practice:0,advanced:0,challenge:0}, done:{}, total:{foundation:0,practice:0,advanced:0,challenge:0}, opts:{foundation:0,practice:0,advanced:0,challenge:0} };
 const app = document.getElementById('app');
 const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 function levelIndex(id){ return LEVELS.findIndex(l => l.id === id); }
-function counts(){ DATA.forEach(it => LEVELS.forEach(l => { if (it.levels[l.id] && it.levels[l.id].prompt) S.total[l.id]++; })); }
+function counts(){ DATA.forEach(it => LEVELS.forEach(l => { const L = it.levels[l.id]; if (L && L.prompt) S.total[l.id]++; if (L && (L.options||[]).length) S.opts[l.id]++; })); }
 
 function home(){
   const started = Object.keys(S.done).length;
@@ -102,7 +102,8 @@ function question(){
   const it = DATA[S.i];
   const L = it.levels[S.level];
   const lname = LEVELS[levelIndex(S.level)].name;
-  const opts = L.options.map((o, k) => {
+  const hasOpts = (L.options || []).length > 0;
+  const opts = (L.options || []).map((o, k) => {
     let cls = 'opt';
     if (S.answered) {
       if (o.id === L.correct) cls += ' correct';
@@ -130,7 +131,7 @@ function question(){
        ${S.hints>=2?`<p class="small muted" style="margin:4px 0 0"><b>Hint 2:</b> ${esc(it.hints[1]||'')}</p>`:''}`
     : '';
 
-  const fb = S.answered ? `
+  const fb = S.answered ? (hasOpts ? `
     <div class="fb ${S.chosen === L.correct ? 'ok' : 'bad'}">
       <b>${S.chosen === L.correct ? 'Correct.' : 'Not quite. The answer is ' + esc((L.options.find(o=>o.id===L.correct)||{}).text) + '.'}</b>
       <div style="margin-top:6px">${esc(L.why)}</div>
@@ -140,7 +141,15 @@ function question(){
     ${L.open && L.open.length ? `<div class="panel" style="margin:12px 0 0"><p class="eyebrow">Think it through</p><ol class="small" style="margin:0;padding-left:20px">${L.open.map(q=>`<li>${esc(q)}</li>`).join('')}</ol></div>` : ''}
     <div class="row" style="margin-top:14px">
       <button class="primary" data-next="1">${S.i + 1 < DATA.length ? 'Next word' : 'See this level\'s results'}</button>
-    </div>` : '';
+    </div>` : `
+    <div class="fb ok">
+      <b>What a strong answer covers.</b>
+      <div style="margin-top:6px">${esc(L.why)}</div>
+    </div>
+    ${L.open && L.open.length ? `<ul class="why">${L.open.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>` : ''}
+    <div class="row" style="margin-top:14px">
+      <button class="primary" data-next="1">${S.i + 1 < DATA.length ? 'Next word' : 'See this level\'s results'}</button>
+    </div>`) : '';
 
   app.innerHTML = `
     ${levelBar()}
@@ -151,7 +160,15 @@ function question(){
       <p class="small muted" style="margin:0 0 10px">Clue type: ${esc(it.clueType)}</p>
       <p class="story">${esc(it.story)}</p>
       <p style="font-weight:700;margin:14px 0 0">${esc(L.prompt)}</p>
-      <div class="options">${opts}</div>
+      ${hasOpts ? `<div class="options">${opts}</div>` : `
+        <div class="panel" style="margin:12px 0 0;background:#f7f4ea">
+          <p class="eyebrow">Write your answer</p>
+          <ol class="small" style="margin:0 0 10px;padding-left:20px">${(L.open||[]).map(q=>`<li>${esc(q)}</li>`).join('')}</ol>
+          <textarea rows="4" style="width:100%;font:inherit;padding:10px;border:1px solid #b9c8d7;border-radius:10px" placeholder="Write in full sentences."></textarea>
+          <div class="row" style="margin-top:10px">
+            <button class="primary" data-reveal="1" ${S.answered?'disabled':''}>Show what a strong answer covers</button>
+          </div>
+        </div>`}
       ${hintBox}
       ${fb}
     </div>
@@ -167,8 +184,11 @@ function results(){
     ${levelBar()}
     <div class="panel">
       <p class="eyebrow">${esc(lname)} complete</p>
-      <p class="score">${sc} / ${tot}</p>
-      <p class="muted">${pct}% correct on ${esc(lname.toLowerCase())} across the twenty words.</p>
+      ${S.opts[S.level] === 0
+        ? `<p class="score">${tot} words</p><p class="muted">written responses, each one revealed against what a strong answer covers.</p>`
+        : (S.opts[S.level] < tot
+          ? `<p class="score">${sc} / ${S.opts[S.level]}</p><p class="muted">correct on ${S.opts[S.level] === 1 ? 'the one question' : 'the ' + S.opts[S.level] + ' questions'} at this level with choices; the other ${tot - S.opts[S.level]} ${tot - S.opts[S.level] === 1 ? 'is a written response' : 'are written responses'}.</p>`
+          : `<p class="score">${sc} / ${tot}</p><p class="muted">${pct}% correct on ${esc(lname.toLowerCase())} across the twenty words.</p>`)}
       <div class="row" style="margin-top:14px">
         ${nextLevel() ? `<button class="primary" data-start="${nextLevel()}">Go to ${esc(LEVELS[levelIndex(nextLevel())].name)}</button>` : ''}
         <button data-home="1">All levels</button>
@@ -196,6 +216,7 @@ app.addEventListener('click', e => {
     question(); return;
   }
   if (t.dataset.hint) { S.hints = Math.max(S.hints, Number(t.dataset.hint)); question(); return; }
+  if (t.dataset.reveal && !S.answered) { S.answered = true; question(); return; }
   if (t.dataset.next) {
     if (S.i + 1 < DATA.length) { S.i++; S.chosen = null; S.answered = false; S.hints = 0; question(); window.scrollTo(0,0); }
     else { S.done[S.level] = true; results(); window.scrollTo(0,0); }
