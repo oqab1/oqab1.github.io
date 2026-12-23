@@ -696,5 +696,72 @@
     if (t) t.click();
   });
 </script>
+<script>
+/* ---- The character reacts to the student -------------------------------
+   Only the component's own controls are called: thinking when the try-a-
+   question card comes on screen or the sentence demo is asked to show its
+   question, encourage for a right answer, oops for a wrong one - on the home
+   question and on the word-of-the-day quick check. The component, the layout
+   and every style stay exactly as they are.
+   Fast students are safe: the page shell clears the character on every click,
+   so each reaction is queued behind that on document and lands after it; an
+   answer is read once; every beat ends standing again. */
+(function () {
+  'use strict';
+  function fire(name, arg) {
+    var m = window.oqabMascot || null;
+    if (!m || typeof m[name] !== 'function') return;
+    try { m[name](arg); } catch (e) {}
+  }
+  function ready(fn) {
+    if (window.oqabMascot) { fn(); return; }
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(fn, 0); });
+  }
+  /* a line from the last answer must not sit over the new question */
+  function think() { fire('still'); fire('thinking'); }
+  ready(function () {
+    var card = document.querySelector('[data-question]');
+
+    /* the try-a-question card coming on screen is one short thinking beat */
+    if (card && 'IntersectionObserver' in window) {
+      var seen = false;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting || seen) return;
+          seen = true;
+          think();
+          io.disconnect();
+        });
+      }, { rootMargin: '-20% 0px -20% 0px', threshold: 0 });
+      io.observe(card);
+    }
+
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t.closest) return;
+
+      /* the try-a-question card: its own handler has already marked the
+         options, so the verdict is read from the class */
+      var opt = t.closest('[data-question] .opt');
+      if (opt && card) {
+        if (card.dataset.oqabAns) return;
+        card.dataset.oqabAns = '1';
+        fire(opt.classList.contains('is-wrong') ? 'oops' : 'encourage');
+        return;
+      }
+
+      /* the word-of-the-day quick check */
+      var wb = t.closest('#wotdPanel [data-opts] button');
+      if (wb) {
+        fire(wb.getAttribute('data-state') === 'wrong' ? 'oops' : 'encourage');
+        return;
+      }
+
+      /* the sentence demo asked to show its question */
+      if (t.closest('[data-gm-toggle]')) think();
+    });
+  });
+})();
+</script>
 </body>
 </html>
