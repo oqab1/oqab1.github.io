@@ -22,7 +22,7 @@
   'use strict';
   if (w.OqabMascot) return;
 
-  var VERSION = '1.5.3';
+  var VERSION = '1.5.4';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -550,6 +550,16 @@
 
     function reduceMotion() { return ls('oqm.reduce') === '1'; }
     function hiddenByPref() { return ls('oqm.hide') === '1'; }
+    /* The site's own Animation switch writes data-motion on <html>; the OS
+       preference and the panel's Reduce switch are the other two ways motion
+       goes off. All three have to be read in one place, because entry() and
+       schedule() ask one question: may I move? */
+    function siteMotionOff() {
+      try { return (d.documentElement.getAttribute('data-motion') || '').toLowerCase() === 'off'; } catch (e) { return false; }
+    }
+    function motionOff() {
+      return prefersLess() || reduceMotion() || siteMotionOff();
+    }
 
     function say(text, ms) {
       bubble.textContent = text;
