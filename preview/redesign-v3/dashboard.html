@@ -20,6 +20,12 @@
      companion over the cards. */
   .page-head{position:relative;padding-bottom:.5rem;overflow-x:clip}
   .page-head .mascot-slot{position:absolute!important;left:auto!important;right:1.5rem!important;top:auto!important;bottom:0!important;width:1px!important;height:1px!important}
+
+@media (max-width:600px){/* phone: a 256-wide drawing needs a box it can sit in. The corner slot was
+   1px wide and 24px from the edge, so the bird hung 118px off the right.
+   Give it a real box, 256 wide, 60px in from the edge: the anchor lands at
+   x 184 and the drawing spans 89 to 345 on a 390 screen. */
+.mascot-slot{right:60px!important;width:256px!important;height:236px!important}}
 </style>
 </head>
 <body>
