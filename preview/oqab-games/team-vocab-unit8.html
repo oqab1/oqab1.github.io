@@ -1461,17 +1461,23 @@ render = function () {
 <script>
 /* shared/legacy-modes.js inserts its "also play in the new engine" banner before
    the first .wrap in the page, which is now the header's own wrapper. Put it back
-   directly under the header, where it sat before the component header existed. */
+   directly under the header, where it sat before the component header existed.
+   A MutationObserver on the header catches the banner however late it arrives. */
 (function () {
-  function place() {
+  function fix() {
     var b = document.getElementById('oq-legacy-modes');
     var h = document.querySelector('header.site-header');
     if (b && h && b.closest('header.site-header')) h.after(b);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place);
-  else place();
-  setTimeout(place, 1400);
-  setTimeout(place, 2500);
+  fix();
+  document.addEventListener('DOMContentLoaded', fix);
+  window.addEventListener('load', fix);
+  try {
+    var hd = document.querySelector('header.site-header');
+    if (hd) new MutationObserver(fix).observe(hd, { childList: true });
+  } catch (e) {}
+  setTimeout(fix, 1200);
+  setTimeout(fix, 3000);
 })();
 </script>
 </body>
