@@ -707,6 +707,26 @@
       });
     }
 
+    /* The room code is six DIGITS. Letters used to reach the room lookup and
+       come back "Room not found", which reads like a wrong code rather than a
+       wrong character, so they are refused at entry now - on typing and on a
+       paste - while the field itself keeps its id, inputmode, maxlength and
+       placeholder. The Join path is untouched: it still strips, checks for six
+       and sends the digits through to live-play.html?code=. */
+    var codeInput = root.querySelector('#oqe-code');
+    if (codeInput) {
+      var onlyDigits = function () {
+        var v = String(codeInput.value || '').replace(/\D/g, '').slice(0, 6);
+        if (v !== codeInput.value) codeInput.value = v;
+      };
+      codeInput.addEventListener('keydown', function (e) {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key && e.key.length === 1 && !/[0-9]/.test(e.key)) e.preventDefault();
+      });
+      codeInput.addEventListener('input', onlyDigits);
+      codeInput.addEventListener('paste', function () { setTimeout(onlyDigits, 0); });
+    }
+
     /* The invite is built from the room this page is in, never from typing. */
     var inviteBtn = root.querySelector('[data-testid="live-invite"]');
     if (inviteBtn) {
