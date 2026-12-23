@@ -458,8 +458,17 @@
 
   function saveHostHandoff(quiz) {
     var h = hostHandoff(quiz);
-    try { localStorage.setItem('oqe.host.v1', JSON.stringify(h)); } catch (e) {}
-    return h;
+    /* A refused write used to be swallowed here, and the page navigated anyway -
+       so the host landed on "no frozen handoff was found in this browser" with no
+       idea why. Say it, and let the caller see that it failed. */
+    var ok = false;
+    try { localStorage.setItem('oqe.host.v1', JSON.stringify(h)); ok = true; }
+    catch (e) {
+      ok = false;
+      try { window.OQE_HANDOFF_WRITE_FAILED = String((e && e.name) || 'storage'); } catch (e2) {}
+      try { console.error('OQE: could not save the host handoff to this browser storage.', e); } catch (e3) {}
+    }
+    return { handoff: h, ok: ok };
   }
 
   function hostURL(quiz) {
