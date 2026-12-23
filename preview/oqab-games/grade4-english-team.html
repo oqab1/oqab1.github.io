@@ -1267,5 +1267,19 @@ render = function () {
 </script>
 <script>window.OQ_LEGACY_QUIZ='g4en1';</script>
 <script src="/preview/shared/legacy-modes.js?v=v1.33"></script>
+<style id="oq-team-names">
+/* Phone: a team name is never cut to "Tea...". The card keeps its colour, its score
+   and its +-5 buttons; the name gets the room it needs, and a board with more than
+   six teams scrolls sideways instead of squeezing every name into a sliver.
+   !important because the engine sets these on #teamrow with its own rules and this
+   block has to win without editing that CSS. */
+@media (max-width:719px){
+  #teamrow{gap:.3rem!important}
+  #teamrow .team{padding:.1rem .15rem!important;border-width:3px!important}
+  #teamrow .team .tn{font-size:.875rem!important;min-height:1.2rem!important;letter-spacing:0!important}
+  #teamrow.compact{flex-wrap:nowrap!important;overflow-x:auto!important;justify-content:flex-start!important}
+  #teamrow.compact .team{flex:0 0 4.9rem!important}
+}
+</style>
 </body>
                                                                                                                                                                                                                                                                                                                                                                                                                                                                              </html>
