@@ -55,7 +55,10 @@
   /* the mascot sits beside the title: --oqm-h is the bird's own height, so
      64 px here, anchored bottom-centre in its cell. The title and the lead
      both carry a right inset so no text ever runs under the character. */
-  .mascot-slot{position:absolute;right:2px;top:-8px;width:84px;height:84px;display:block}
+  /* fixed to the bottom-right corner of the window: fully on screen, clear of
+     the header and of the card. The box is the character's own footprint so
+     nothing it draws escapes the viewport and widens the page. */
+  .mascot-slot{position:fixed;right:12px;bottom:12px;top:auto;left:auto;width:258px;height:240px;display:block;z-index:70}
   .mascot-slot .oqm{
     --oqm-h:64px;
     left:50% !important;right:auto !important;top:auto !important;bottom:0 !important;
@@ -91,20 +94,13 @@
     /* phone: a 76 px cell holding a 56 px bird */
     .jtitle{padding-right:80px}
     p.lead{padding-right:80px}
-    .mascot-slot{right:0;top:-6px;width:76px;height:76px}
+    .mascot-slot{right:8px;bottom:8px}
     .mascot-slot .oqm{--oqm-h:56px}
     main{padding-top:.6rem}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <style>
-  /* phone: keep the mascot in the card's top-right corner, out of the text. */
-  @media (max-width:520px){
-    .mascot-slot{position:absolute !important;right:4px !important;top:-8px !important;width:76px !important;height:76px !important}
-    .mascot-slot .oqm{--oqm-h:56px !important}
-    .jtitle{padding-right:84px !important}
-    p.lead{padding-right:84px !important}
-  }
 </style>
 </head>
 <body>
