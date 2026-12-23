@@ -50,7 +50,7 @@
      ====================================================================== */
   var ENABLED = true;
 
-  var VERSION = '1.9.16';
+  var VERSION = '1.9.19';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -1081,6 +1081,33 @@
       current = name;
     }
 
+    /* ---- who owns the bird right now -----------------------------------
+       Three things can want the character at the same moment: the entry
+       flight, the greeting, and a page's own passive hold ("reading" while a
+       reading card is in view). On the lesson page the hold won, so a student
+       arriving saw a flight frame dissolve into a reading pose and never saw
+       the wave at all.
+
+       One order, applied everywhere:  a reaction to the student's own action
+       (4) > the entry flight (3) > the greeting (2) > a page's passive hold
+       (1) > the idle schedule (0). A request below whoever is currently
+       holding the bird is DROPPED, not queued - a queue would make the bird
+       lag behind the student. An owner's claim expires on its own, so nothing
+       can wedge the character. */
+    var OWNER = { rank: 0, until: 0, name: '' };
+    function owned(rank) { return OWNER.rank > rank && Date.now() < OWNER.until; }
+    function claim(rank, ms, name) {
+      /* equal rank INTERRUPTS: two reactions of the same rank are both the
+         student's own doing, and the later one is the more current signal of
+         what they just did. Dropping it would make the bird ignore a fast
+         student on the second question of a timed set. Only a strictly lower
+         request is dropped. */
+      if (owned(rank)) return false;
+      OWNER = { rank: rank, until: Date.now() + (ms || 800), name: name || '' };
+      return true;
+    }
+    function releaseClaim() { OWNER = { rank: 0, until: 0, name: '' }; }
+
     function reduceMotion() { return ls('oqm.reduce') === '1'; }
     function hiddenByPref() { return ls('oqm.hide') === '1'; }
     /* the site's own Animation switch writes data-motion on <html>; the OS
@@ -1210,6 +1237,7 @@
         return;
       }
       preload(FLIGHT.concat(['open']), function () {
+        if (!claim(3, 4000, 'flight')) return;
         pose('open', 0);
         var hh = charH();
         /* one path for the whole entry, from off the edge to the slot, instead
@@ -1254,21 +1282,14 @@
 
     /* ---- greet: one light welcome motion, for a page with no menu ---- */
     function greet() {
+      if (!claim(2, 1400, 'greet')) return;
       /* the greeting is the WAVE drawing he made, not the wings-out resting
          drawing: two beats with a hold between them, so it reads as a wave
          rather than a twitch */
       preload(['wave'], function () {
         pose('wave', 0);
-        try {
-          var hh = charH();
-          stage.animate([
-            { transform: 'translateY(' + (0.02 * hh) + 'px) rotate(-2.2deg)' },
-            { transform: 'translateY(0) rotate(0deg)', offset: 0.45 },
-            { transform: 'translateY(' + (0.02 * hh) + 'px) rotate(-2.2deg)', offset: 0.72 },
-            { transform: 'translateY(0) rotate(0deg)' }
-          ], { duration: 1100, easing: 'ease-in-out' });
-        } catch (e) {}
-        later(function () { pose('idle', 320); startIdle(); }, 1250);
+        react('greet');
+        later(function () { releaseClaim(); pose('idle', 320); startIdle(); }, 1250);
       });
     }
 
@@ -1286,6 +1307,7 @@
     function schedule(ms) {
       clearTimeout(idleTimer);
       if (paused || destroyed || quiet || hiddenByPref() || motionOff() || HELD) return;
+      if (owned(0)) return;   /* someone higher in the order has the bird */
       idleTimer = setTimeout(function () {
         if (paused || destroyed) return;
         var r = Math.random();
@@ -1453,13 +1475,54 @@
     /* ---- public controls ---- */
     /* one beat of a state: pose, line, back to standing */
     function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
-    function beat(name, holdMs, text, bubbleMs) {
+    /* ---- the shape of each reaction ------------------------------------
+       A pose swap on its own is a slideshow: the drawing changes and nothing
+       moves. These are the shapes, each with anticipation before and
+       follow-through after, so a wave is a wave and not a picture of one.
+       All of it is skipped when motion is off. */
+    function react(kind) {
+      if (motionOff() || !stage || !stage.animate) return;
+      var hh = charH ? charH() : 200;
+      try {
+        if (kind === 'greet') {
+          /* anticipation: a small dip before the wing comes up, then two
+             beats with a hold between them, then a settle */
+          stage.animate([
+            { transform: 'translateY(0) scale(1)' },
+            { transform: 'translateY(' + (0.018 * hh) + 'px) scale(.985)', offset: 0.12 },
+            { transform: 'translateY(' + (-0.028 * hh) + 'px) scale(1.02)', offset: 0.34 },
+            { transform: 'translateY(0) scale(1)', offset: 0.55 },
+            { transform: 'translateY(' + (-0.028 * hh) + 'px) scale(1.02)', offset: 0.74 },
+            { transform: 'translateY(0) scale(1)' }
+          ], { duration: 1150, easing: 'cubic-bezier(.3,.7,.3,1)' });
+        } else if (kind === 'encourage') {
+          /* a quick pop with a small overshoot, then a settle */
+          stage.animate([
+            { transform: 'translateY(0) scale(1)' },
+            { transform: 'translateY(' + (-0.04 * hh) + 'px) scale(1.055)', offset: 0.34 },
+            { transform: 'translateY(0) scale(.985)', offset: 0.72 },
+            { transform: 'translateY(0) scale(1)' }
+          ], { duration: 460, easing: 'cubic-bezier(.22,.9,.28,1)' });
+        } else if (kind === 'oops') {
+          /* a small drop, then a slower recovery - a reaction, not a flinch */
+          stage.animate([
+            { transform: 'translateY(0) scale(1)' },
+            { transform: 'translateY(' + (0.032 * hh) + 'px) scale(.975)', offset: 0.32 },
+            { transform: 'translateY(' + (0.008 * hh) + 'px) scale(.995)', offset: 0.62 },
+            { transform: 'translateY(0) scale(1)' }
+          ], { duration: 700, easing: 'cubic-bezier(.3,.6,.3,1)' });
+        }
+      } catch (e) {}
+    }
+
+    function beat(name, holdMs, text, bubbleMs, kind) {
       quiet = false; HELD = null;
       clearTimers(); clearTimeout(idleTimer);
       root.classList.remove('is-breathing');
       if (name) pose(name, 160);
+      if (kind) react(kind);
       if (text) say(text, bubbleMs || 2600);
-      later(function () { if (!quiet) { pose(REST, 240); startIdle(); } }, holdMs || 900);
+      later(function () { releaseClaim(); if (!quiet) { pose(REST, 240); startIdle(); } }, holdMs || 900);
     }
     var quiet = false;
     var api = {
@@ -1474,20 +1537,23 @@
          from this so the timing lives in one place. Nothing loops. */
       encourage: function () {
         if (hiddenByPref()) return api;
+        claim(4, 1300, 'encourage');
         /* his encourage drawing, not the resting wings-out pose: a quick pop
            with a small overshoot, then a settle back to standing */
-        beat('encourage', 1000, pick(LINES.correct), 1800);
+        beat('encourage', 1000, pick(LINES.correct), 1800, 'encourage');
         return api;
       },
       /* a friendly face on a wrong answer - never a hint, never an answer */
       oops: function () {
         if (hiddenByPref()) return api;
-        beat('t02', 800, pick(LINES.wrong), 2200);
+        claim(4, 1150, 'oops');
+        beat('t02', 800, pick(LINES.wrong), 2200, 'oops');
         return api;
       },
       /* finishing a set: the flap cycle once, then the wings-out beat */
       celebrate: function () {
         if (hiddenByPref()) return api;
+        claim(4, 3000, 'celebrate');
         var seq = ['f01','f02','f03','f04','f05','f06','f06','f05','f04','f03','f02','f01'];
         quiet = false; clearTimers(); clearTimeout(idleTimer);
         root.classList.remove('is-breathing');
@@ -1556,6 +1622,9 @@
       /* hold a pose until it is released: the idle cycle will not take it back */
       hold: function (name) {
         if (!POSES[name]) return api;
+        /* a passive hold: outranked by the flight, the greeting and any
+           reaction, and it never displaces one */
+        if (!claim(1, 600000, 'hold:' + name)) return api;
         HELD = name;
         clearTimers(); clearTimeout(idleTimer);
         root.classList.remove('is-breathing');
