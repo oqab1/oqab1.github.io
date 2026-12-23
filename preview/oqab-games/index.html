@@ -627,7 +627,7 @@ let games=store.get('oqg.games.v1',null);
 if(!Array.isArray(games)||!games.length){games=JSON.parse(JSON.stringify(SEED));store.set('oqg.games.v1',games)}
 // retired on the owner's order: the Grade 3 private lesson is no longer offered here
 if(Array.isArray(games)&&games.some(g=>g&&g.id==='5154104')){games=games.filter(g=>!g||g.id!=='5154104');store.set('oqg.games.v1',games)}
-const SEEDV='2026-12-14e';
+const SEEDV='2026-12-23a';
 const rotr=(x,n)=>((x>>>n)|(x<<(32-n)));
 function sha256hex(msg){
   const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
