@@ -156,7 +156,22 @@ header.site-header .nav a{color:var(--ink-soft)}
      call, so a test rig can point the page at an emulator without having to
      win a race with this line. */
   function liveDb(){
-    try{var q=new URLSearchParams(location.search).get('db');if(q)window.OQ_LIVE_DB=q}catch(e){}
+    /* A ?db= in the address bar chooses which database the room lives in - for
+       this page only. The join link drops the query string, so a host opened with
+       a foreign database builds a room that no student joining from its own link
+       can ever find. Accept it only where it is legitimate: on a local origin
+       (emulator and harness work) or when it names the configured database.
+       Anything else is refused out loud, because a teacher who opens an old link
+       deserves to be told why nothing works. */
+    try{
+      var q=new URLSearchParams(location.search).get('db');
+      if(q){
+        var local=(location.hostname==='localhost'||location.hostname==='127.0.0.1'||location.hostname===''||location.protocol==='file:');
+        var cfgDb=((window.OQ_FIREBASE_CONFIG&&window.OQ_FIREBASE_CONFIG.databaseURL)||'');
+        if(local||String(q).replace(/\/+$/,'')===String(cfgDb).replace(/\/+$/,'')){window.OQ_LIVE_DB=q}
+        else{window.OQ_LIVE_DB_REFUSED=q}
+      }
+    }catch(e){}
     /* the database comes from the config script and from nowhere else: read it
        here, so a config that lands a moment late still counts */
     if(!window.OQ_LIVE_DB){
@@ -169,6 +184,13 @@ header.site-header .nav a{color:var(--ink-soft)}
      staging database, so a page that ran before firebase-config.js wrote a real
      class into staging. The config is the only source now: no fallback URL. */
   if(!liveDb())window.OQ_LIVE_DB='';
+  if(window.OQ_LIVE_DB_REFUSED){
+    var _ap=document.getElementById('app');
+    if(_ap)_ap.innerHTML='<div class="panel" data-testid="db-refused"><h1>This link points at a different quiz database</h1>'+
+      '<p class="err">The address you opened carries a database that is not this site\'s, so the room cannot be found.</p>'+
+      '<p class="small">Ask your teacher for the normal join link, or open <b>live-play.html</b> and type the code.</p></div>';
+    throw new Error('oq-db-refused');
+  }
   var oqAuth=(function(){
     var base=window.OQ_LIVE_AUTH_BASE||'https://identitytoolkit.googleapis.com';
     var key=window.OQ_LIVE_KEY||((window.OQ_FIREBASE_CONFIG&&window.OQ_FIREBASE_CONFIG.apiKey)||'');
