@@ -22,7 +22,7 @@
   'use strict';
   if (w.OqabMascot) return;
 
-  var VERSION = '1.6.1';
+  var VERSION = '1.6.2';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -512,8 +512,16 @@
           if (anims[i] && anims[i].playState === 'running') return;
         }
       } catch (e) {}
+      /* judge the element that actually draws the character: the pose image
+         of the layer that is on. The clip is a larger box that hangs outside
+         its anchor, and the root is a zero-size anchor, so neither is the
+         thing that must be on screen. */
       var r = null;
-      try { r = front ? front.getBoundingClientRect() : null; } catch (e) {}
+      try {
+        var onClip = (clipA && clipA.classList.contains('is-on')) ? clipA : clipB;
+        var vis = onClip ? onClip.querySelector('img') : null;
+        r = (vis || front) ? (vis || front).getBoundingClientRect() : null;
+      } catch (e) {}
       /* A rect with no size means the drawing is not there yet - the art is
          still loading, or the slot is inside a view that is display:none.
          That is not a verdict, and hiding on it would latch: a hidden root
@@ -526,9 +534,17 @@
       var vw = w.innerWidth || d.documentElement.clientWidth || 0;
       var vh = w.innerHeight || d.documentElement.clientHeight || 0;
       var ok = r.left >= -2 && r.top >= -2 && r.right <= vw + 2 && r.bottom <= vh + 2;
+      /* visibility, not display: a display:none root has no box, so the guard
+         could never measure its way back out of its own verdict. Hiding this
+         way keeps the geometry readable, so the next check can say "in". */
       try {
-        if (ok) root.style.removeProperty('display');
-        else root.style.setProperty('display', 'none', 'important');
+        if (ok) {
+          root.style.removeProperty('visibility');
+          root.style.removeProperty('pointer-events');
+        } else {
+          root.style.setProperty('visibility', 'hidden', 'important');
+          root.style.setProperty('pointer-events', 'none', 'important');
+        }
       } catch (e) {}
       root.setAttribute('data-oqm-fit', ok ? 'in' : 'out');
     }
