@@ -86,22 +86,7 @@ td.num,th.num{text-align:right}
      call, so a test rig can point the page at an emulator without having to
      win a race with this line. */
   function liveDb(){
-    /* A ?db= in the address bar chooses which database the room lives in - for
-       this page only. The join link drops the query string, so a host opened with
-       a foreign database builds a room that no student joining from its own link
-       can ever find. Accept it only where it is legitimate: on a local origin
-       (emulator and harness work) or when it names the configured database.
-       Anything else is refused out loud, because a teacher who opens an old link
-       deserves to be told why nothing works. */
-    try{
-      var q=new URLSearchParams(location.search).get('db');
-      if(q){
-        var local=(location.hostname==='localhost'||location.hostname==='127.0.0.1'||location.hostname===''||location.protocol==='file:');
-        var cfgDb=((window.OQ_FIREBASE_CONFIG&&window.OQ_FIREBASE_CONFIG.databaseURL)||'');
-        if(local||String(q).replace(/\/+$/,'')===String(cfgDb).replace(/\/+$/,'')){window.OQ_LIVE_DB=q}
-        else{window.OQ_LIVE_DB_REFUSED=q}
-      }
-    }catch(e){}
+    try{var q=new URLSearchParams(location.search).get('db');if(q)window.OQ_LIVE_DB=q}catch(e){}
     /* the database comes from the config script and from nowhere else: read it
        here, so a config that lands a moment late still counts */
     if(!window.OQ_LIVE_DB){
@@ -114,13 +99,6 @@ td.num,th.num{text-align:right}
      staging database, so a page that ran before firebase-config.js wrote a real
      class into staging. The config is the only source now: no fallback URL. */
   if(!liveDb())window.OQ_LIVE_DB='';
-  if(window.OQ_LIVE_DB_REFUSED){
-    var _ap=document.getElementById('app');
-    if(_ap)_ap.innerHTML='<div class="panel" data-testid="db-refused"><h1>This link points at a different quiz database</h1>'+
-      '<p class="err">The address you opened carries a database that is not this site\'s. A room opened here would not be one your students could join, so nothing was opened.</p>'+
-      '<p class="small">Open <b>live-host.html</b> with no extra parameters and pick your quiz from the list.</p></div>';
-    throw new Error('oq-db-refused');
-  }
   var oqAuth=(function(){
     var base=window.OQ_LIVE_AUTH_BASE||'https://identitytoolkit.googleapis.com';
     var key=window.OQ_LIVE_KEY||((window.OQ_FIREBASE_CONFIG&&window.OQ_FIREBASE_CONFIG.apiKey)||'');
@@ -234,8 +212,8 @@ td.num,th.num{text-align:right}
     /* A "patch" event carries only the fields a PATCH touched, so those fields
        are merged rather than replacing the node. */
     function apply(d,merge){
-      /* note: no bare root-string literal here - a build-time rewrite of that
-         string would leave the branch unable to match */
+      /* note: no bare "/" literal here - the preview build rewrites that string
+         to "/preview/" and the branch would never match */
       if(d.path==='/'||d.path===''||d.path==null){s=d.data||{}}
       else if(merge&&d.data&&typeof d.data==='object'&&!Array.isArray(d.data)){
         var cur=getPath(s,d.path);
@@ -741,43 +719,10 @@ td.num,th.num{text-align:right}
   function handoffRefuse(reason){
     app.innerHTML='<div class="panel"><h1>Imported quiz</h1>'+
       '<p class="err">This quiz handoff is not valid: '+esc(reason)+'. Nothing was opened.</p>'+
-      '<p class="small">No room was created and no student can join. Open <b>import-quiz.html</b> in this same browser, pick the quiz you imported, and press <b>Host a room</b> there - that writes the handoff and opens the room for you. The ordinary picker is still at <b>live-host.html</b> with no parameters.</p></div>';
-  }
-  /* A teacher who imported a quiz on this device already has the quiz itself in
-     oqe.imports.v1. The frozen handoff is a convenience copy of it, and it can be
-     missing for reasons that are nobody's fault: a storage write the browser
-     refused, a different profile, a link opened on another device. Rebuilding it
-     from the import the teacher actually made is the difference between "this
-     link is broken" and "the room opens". Same shape uqe.js writes. */
-  function handoffFromImport(id){
-    try{
-      var all=JSON.parse(localStorage.getItem('oqe.imports.v1')||'{}')||{};
-      var q=all[id]||all[String(id)]||null;
-      if(!q)return null;
-      var src=q.questions||q.qs||[];
-      if(!src.length)return null;
-      var qs=src.map(function(x,i){
-        var opts=x.options||x.opts||x.c||[];
-        var raw=x.correctIndex;
-        if(raw==null)raw=x.a;
-        if(raw==null)raw=x.ans;
-        var idx=Number(raw);
-        return {id:'q'+(i+1),prompt:String(x.prompt||x.stem||x.q||''),
-          options:opts.map(function(t,j){return {id:'o'+(j+1),text:String(t)};}),
-          correctOptionId:'o'+(idx+1),
-          explanation:String(x.explanation||x.why||x.w||'')};
-      });
-      var live=(q.settings&&q.settings.live)||null;
-      return JSON.stringify({v:1,quizId:String(q.id||id),contentVersion:1,
-        title:q.title||'Imported quiz',
-        rulesVersion:(q.rulesVersion==null?1:q.rulesVersion),
-        settings:{live:{seconds:(live&&live.seconds)||LIMIT_DEFAULT,correct:(live&&live.correct)||P_DEFAULT,speedBonus:!!(live&&live.speedBonus)}},
-        questions:qs});
-    }catch(e){return null}
+      '<p class="small">No room was created and no student can join. The ordinary picker is still at <b>live-host.html</b> with no parameters.</p></div>';
   }
   function loadHandoff(id){
     var raw=null;try{raw=localStorage.getItem('oqe.host.v1')}catch(e){}
-    if(!raw&&id){raw=handoffFromImport(id)}
     if(!raw)return handoffRefuse('no frozen handoff was found in this browser');
     var entry=null;try{entry=JSON.parse(raw)}catch(e){return handoffRefuse('the frozen handoff is not readable')}
     if(entry&&typeof entry==='object'&&!Array.isArray(entry.questions)&&!entry.questions){
