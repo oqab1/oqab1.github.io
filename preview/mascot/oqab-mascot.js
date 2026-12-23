@@ -50,7 +50,7 @@
      ====================================================================== */
   var ENABLED = true;
 
-  var VERSION = '1.8.0';
+  var VERSION = '1.9.1';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -63,13 +63,15 @@
   function reg(names, file) {
     names.forEach(function (n) { POSES[n] = { w: CW, h: CH, ax: AX, ay: AY, a: 'ground', file: file ? file(n) : n }; });
   }
-  reg(['idle', 'open', 't01', 't02', 'f01', 'f02', 'f03', 'f04', 'f05', 'f06', 'l01', 'l02']);
-  reg(['wave', 'point', 'look', 'encourage', 'sleep', 'thinking'],
+  reg(['open', 't01', 't02', 'f01', 'f02', 'f03', 'f04', 'f05', 'f06', 'l01', 'l02']);
+  /* every standing pose comes from the owner's own drawings, which live under
+     the v4- names: idle from stand.png, and blink, reading and celebrate from
+     blink.png, read.png and celebrate.png. The plain idle.webp / blink.webp /
+     reading.webp / celebrate.webp files are the older generation and are no
+     longer requested. */
+  reg(['idle', 'wave', 'point', 'look', 'encourage', 'sleep', 'thinking',
+       'blink', 'reading', 'celebrate'],
       function (n) { return 'v4-' + n; });
-  /* these three are drawn in the current style and live under their own names;
-     the v4 files of the same names are the old lesson artwork and must not be
-     used for them any more */
-  reg(['blink', 'reading', 'celebrate']);
   /* Poses that are swapped in on top of the idle standing frame. Only these are
      fetched up front; the airborne set loads when the entry run needs it. */
   var EAGER = ['idle', 'open', 'blink', 'look'];
@@ -370,7 +372,12 @@
     btn.appendChild(stage);
     var bubble = el('div', 'oqm__bubble'); bubble.setAttribute('role', 'status'); bubble.setAttribute('aria-live', 'polite');
     root.appendChild(btn); root.appendChild(bubble);
-    host.appendChild(root);
+    /* the root goes on the body, not inside the slot: a slot with a transform,
+       a filter or its own positioning becomes the containing block for a fixed
+       element, and then every viewport coordinate is resolved against the slot
+       (the lesson page put the bird at 2552 that way, and index put it 2375 down
+       the page). The slot is only an anchor now, never a parent. */
+    (d.body || d.documentElement).appendChild(root);
 
     /* The slot's box is the contract: the character is centred across it and
        stands on its bottom edge. A slot that is a single point behaves the way
@@ -588,20 +595,53 @@
       }
       var vw = w.innerWidth || d.documentElement.clientWidth || 0;
       var vh = w.innerHeight || d.documentElement.clientHeight || 0;
-      var hr = null;
-      try { hr = host.getBoundingClientRect(); } catch (e) {}
-      var ax = (hr && hr.width > 1) ? hr.right : vw - MARGIN;
-      var ay = (hr && hr.height > 1) ? hr.bottom : vh - MARGIN;
+      var an = anchorBox(vw, vh);
+      var ax = an.right, ay = an.bottom;
+      /* A slot that occupies real space in the layout is a home: the page has
+         already made room for the character, so there is nothing to search for
+         and nothing to avoid. Place it inside that box and stop. */
+      var flow = flowSlot();
+      if (flow) {
+        /* the bird is sized to fit the box the page made for it: the drawn
+           height is twice --oqm-h, so a 190px band means a 95px character */
+        var needH = Math.floor(flow.height / 2) - 2;
+        var presetNow = USE[useName()];
+        var cap = (w.innerWidth || 0) <= 600 ? presetNow.narrow : presetNow.wide;
+        if (needH > 40 && needH < cap) {
+          var curH = parseFloat(getComputedStyle(root).getPropertyValue('--oqm-h')) || cap;
+          if (Math.abs(curH - needH) > 3) {
+            root.style.setProperty('--oqm-h', needH + 'px', 'important');
+            later(function () { try { settle(attempts + 1); } catch (e) {} }, 200);
+            return;
+          }
+        }
+        var fx = flow.left + (flow.width - r.width) / 2;
+        var fy = flow.top + (flow.height - r.height);
+        root.style.setProperty('left', Math.round(parseFloat(root.style.left || 0) + (fx - r.left)) + 'px', 'important');
+        root.style.setProperty('top', Math.round(parseFloat(root.style.top || 0) + (fy - r.top)) + 'px', 'important');
+        root.removeAttribute('data-oqm-overlap');
+        try { sizeButton(); } catch (e) {}
+        try { guard(); } catch (e) {}
+        return;
+      }
       var spot = chooseSpot(r.width, r.height, vw, vh, ax, ay);
       if (spot && spot.c.area > 0) {
-        /* one step down the size range before giving up */
-        var hhNow = birdHeight();
-        if (hhNow > 64) {
-          root.style.setProperty('--oqm-h', Math.round(hhNow * 0.82) + 'px', 'important');
+        /* walk down the size range until the drawing fits somewhere legal.
+           The current height is read from the element, not from the preset -
+           reading the preset re-applied the same step forever and the floor
+           was never reached. */
+        var hhNow = parseFloat(getComputedStyle(root).getPropertyValue('--oqm-h')) || 0;
+        var floor = Math.round(USE[useName()].narrow * 0.7);
+        if (hhNow > floor) {
+          root.style.setProperty('--oqm-h', Math.max(floor, Math.round(hhNow * 0.85)) + 'px', 'important');
           later(function () { try { settle(attempts + 1); } catch (e) {} }, 220);
           return;
         }
+        /* nothing legal even at the floor: stay hidden and say why */
         root.setAttribute('data-oqm-overlap', spot.c.worst || 'yes');
+        root.setAttribute('data-oqm-fit', 'overlap');
+        try { root.style.setProperty('visibility', 'hidden', 'important'); } catch (e) {}
+        return;
       } else {
         root.removeAttribute('data-oqm-overlap');
       }
@@ -668,7 +708,12 @@
       'a[href]', 'button', 'input', 'select', 'textarea', 'summary',
       '[role="button"]', '[role="link"]', '[role="tab"]', '[data-correct]',
       '[data-badge]', '[data-q]', '.cta', '.btn', '.card', 'h1', 'h2', 'h3',
-      'p', 'li', 'img', 'video', 'table', 'form'
+      'p', 'li', 'img', 'video', 'table', 'form',
+      '[class*="card"]', '[class*="panel"]', '[class*="goal"]', '[class*="tile"]'
+      /* structural containers are deliberately NOT in this list: a <section>
+         or a row covers the whole column, so counting it as an obstacle makes
+         every position illegal and the bird hides on every page. What must not
+         be covered is content a student reads or taps, not the box around it. */
     ].join(',');
     function obstacles(excludeRoot) {
       var out = [];
@@ -714,6 +759,37 @@
     /* try the anchor corner first, then a ring of alternatives; keep the
        cheapest. If even the cheapest overlaps, step the size down and try
        again, and if the smallest size still overlaps, do not show at all. */
+    /* The anchor is a real element, not a layout artefact. In order:
+         1. an element the page marked data-oqab-anchor (the photo, the column),
+         2. the slot itself,
+         3. the bottom-left of the window.
+       An anchor that is not on screen is not usable: the bird does not place
+       itself against something the student cannot see. */
+    /* the slot as a real home: in the layout flow, with a box big enough to
+       hold the character. Absolutely positioned 1px slots are not homes. */
+    function flowSlot() {
+      if (!host) return null;
+      var cs = null, r = null;
+      try { cs = getComputedStyle(host); r = host.getBoundingClientRect(); } catch (e) { return null; }
+      if (!cs || !r) return null;
+      if (cs.position === 'absolute' || cs.position === 'fixed') return null;
+      if (r.width < 60 || r.height < 60) return null;
+      if (r.bottom < 0 || r.top > (w.innerHeight || 0)) return null;
+      return r;
+    }
+    function anchorBox(vw, vh) {
+      var cands = [];
+      try { if (d.querySelector('[data-oqab-anchor]')) cands.push(d.querySelector('[data-oqab-anchor]')); } catch (e) {}
+      if (host) cands.push(host);
+      for (var i = 0; i < cands.length; i++) {
+        var r = null;
+        try { r = cands[i].getBoundingClientRect(); } catch (e) { continue; }
+        if (!r || r.width < 2 || r.height < 2) continue;
+        if (r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw) continue;  /* off screen */
+        return r;
+      }
+      return { left: MARGIN, top: vh - MARGIN, right: MARGIN, bottom: vh - MARGIN, width: 0, height: 0 };
+    }
     function chooseSpot(bw, bh, vw, vh, ax, ay) {
       var M = MARGIN;
       var xs = [ax - bw, vw - bw - M, M, (vw - bw) / 2];
@@ -991,11 +1067,34 @@
     /* set while the entry runs so a capture can freeze the timeline */
     var CAPTURE = null;
     function entry(force) {
+      /* reduced motion: the character simply is where it is. No flight, no
+         arc, no frame sequence - one static pose and no breathing. */
+      if (prefersLess() || reduceMotion()) {
+        entryDone = true;
+        cut(REST);
+        try { root.classList.remove('is-breathing'); } catch (e) {}
+        try { placeInSlot(); } catch (e) {}
+        return;
+      }
       if (entryDone) return; entryDone = true;
       if (!force && (!cfg.entry || motionOff() || ss('oqm.entry') === '1')) {
         pose('idle', 0); ss('oqm.entry', '1'); startIdle(); return;
       }
       ss('oqm.entry', '1');
+      /* a weak device does not download the flight set: the bird appears
+         without the arc rather than arriving late */
+      var weak = false;
+      try {
+        weak = !!(navigator.connection && navigator.connection.saveData) ||
+               (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
+               (navigator.deviceMemory && navigator.deviceMemory <= 2);
+      } catch (e) {}
+      if (weak) {
+        entryDone = true;
+        cut(REST);
+        try { placeInSlot(); } catch (e) {}
+        return;
+      }
       preload(FLIGHT.concat(['open']), function () {
         pose('open', 0);
         var hh = charH();
