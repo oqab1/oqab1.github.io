@@ -50,7 +50,7 @@
      ====================================================================== */
   var ENABLED = true;
 
-  var VERSION = '1.9.15';
+  var VERSION = '1.9.16';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -1254,16 +1254,21 @@
 
     /* ---- greet: one light welcome motion, for a page with no menu ---- */
     function greet() {
-      preload(['open'], function () {
-        pose('open', 0);
+      /* the greeting is the WAVE drawing he made, not the wings-out resting
+         drawing: two beats with a hold between them, so it reads as a wave
+         rather than a twitch */
+      preload(['wave'], function () {
+        pose('wave', 0);
         try {
           var hh = charH();
           stage.animate([
-            { transform: 'translateY(' + (0.03 * hh) + 'px) scale(.96)' },
-            { transform: 'translateY(0) scale(1)' }
-          ], { duration: 460, easing: 'cubic-bezier(.3,1.35,.5,1)' });
+            { transform: 'translateY(' + (0.02 * hh) + 'px) rotate(-2.2deg)' },
+            { transform: 'translateY(0) rotate(0deg)', offset: 0.45 },
+            { transform: 'translateY(' + (0.02 * hh) + 'px) rotate(-2.2deg)', offset: 0.72 },
+            { transform: 'translateY(0) rotate(0deg)' }
+          ], { duration: 1100, easing: 'ease-in-out' });
         } catch (e) {}
-        later(function () { pose('idle', 320); startIdle(); }, 950);
+        later(function () { pose('idle', 320); startIdle(); }, 1250);
       });
     }
 
@@ -1469,7 +1474,9 @@
          from this so the timing lives in one place. Nothing loops. */
       encourage: function () {
         if (hiddenByPref()) return api;
-        beat('open', 1000, pick(LINES.correct), 1800);
+        /* his encourage drawing, not the resting wings-out pose: a quick pop
+           with a small overshoot, then a settle back to standing */
+        beat('encourage', 1000, pick(LINES.correct), 1800);
         return api;
       },
       /* a friendly face on a wrong answer - never a hint, never an answer */
