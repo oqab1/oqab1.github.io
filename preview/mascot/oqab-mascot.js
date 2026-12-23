@@ -50,7 +50,7 @@
      ====================================================================== */
   var ENABLED = true;
 
-  var VERSION = '1.9.10';
+  var VERSION = '1.9.13';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -625,7 +625,12 @@
            the box is smaller than the frame needs, the bird shrinks only as
            far as the box forces it - never below the bottom of his range. */
         var wantFrame = frameForInk(birdHeight());
-        var fitsFrame = Math.floor(flow.height / 2) - 2;
+        /* the drawn bird is --oqm-h tall and the pose element is twice that,
+           with the character centred in it. The transparent half above and
+           below the bird does not need to fit the box - only the bird does -
+           so the cap is the box height itself, not half of it. Halving it is
+           what held the home bird at 110 when his number was 225. */
+        var fitsFrame = Math.floor(flow.height) - 2;
         if (fitsFrame > 40 && fitsFrame < wantFrame) {
           var curH = parseFloat(getComputedStyle(root).getPropertyValue('--oqm-h')) || wantFrame;
           if (Math.abs(curH - fitsFrame) > 3) {
@@ -798,7 +803,13 @@
       if (!cs || !r) return null;
       if (cs.position === 'absolute' || cs.position === 'fixed') return null;
       if (r.width < 60 || r.height < 60) return null;
-      if (r.bottom < 0 || r.top > (w.innerHeight || 0)) return null;
+      /* a home below the fold is still a home: the placement math is in
+         viewport coordinates, so the character can be put in the right place
+         before the student scrolls to it, and the visibility guard keeps it
+         hidden until that box is actually on screen. Rejecting an off-screen
+         slot is what sent the phone's bird through the overlap search, where
+         it shrank to the floor and stayed hidden even after the photo was
+         scrolled into view. */
       return r;
     }
     function anchorBox(vw, vh) {
@@ -863,9 +874,18 @@
     function guard() {
       if (!root || destroyed) return;
       try {
+        /* only a WAAPI animation (the entry flight, the dock flip) means the
+           drawing is in the air. The breathing cycle is a CSS animation and it
+           is always running once the bird is visible - bailing out on it left
+           the guard's verdict frozen at whatever it was when the bird was still
+           below the fold, so a character that had arrived on screen stayed
+           hidden. */
         var anims = stage.getAnimations ? stage.getAnimations() : [];
         for (var i = 0; i < anims.length; i++) {
-          if (anims[i] && anims[i].playState === 'running') return;
+          var an0 = anims[i];
+          if (!an0 || an0.playState !== 'running') continue;
+          if (typeof CSSAnimation !== 'undefined' && an0 instanceof CSSAnimation) continue;
+          return;
         }
       } catch (e) {}
       /* judge the element that actually draws the character: the pose image
@@ -905,6 +925,19 @@
       root.setAttribute('data-oqm-fit', ok ? 'in' : 'out');
     }
 
+    /* the slot can come into view without the window changing size (a phone
+       scrolls a page and a half to reach the photo), so scroll re-places too.
+       The flow branch is arithmetic against the slot's own box, so this costs
+       one measurement and never searches. */
+    var scrollTimer = null;
+    function onScroll() {
+      if (scrollTimer) return;
+      scrollTimer = w.setTimeout(function () {
+        scrollTimer = null;
+        try { if (!docked) { placeInSlot(); } } catch (e) {}
+        try { guard(); } catch (e) {}
+      }, 120);
+    }
     var resizeTimer = null;
     function onResize() {
       clearTimeout(resizeTimer);
@@ -1519,6 +1552,7 @@
     try { watchAnswers(); } catch (e) {}
     try { watchIdle(); } catch (e) {}
     w.addEventListener('resize', onResize);
+    w.addEventListener('scroll', onScroll, { passive: true });
     w.addEventListener('orientationchange', onResize);
     /* a slot that changes size (a view becoming visible, a card opening) is
        re-measured, and the guard decides whether the character may be seen.
