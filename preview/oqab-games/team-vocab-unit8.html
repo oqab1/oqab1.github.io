@@ -454,6 +454,7 @@ html.dark .qbar{background:#232c3f;color:#f4f0e6;border-color:rgba(255,255,255,.
 <style>
 /* the header's own wrapper: a page's legacy .wrap must not shrink it */
 header.site-header .wrap{display:flex;width:min(100% - 2*var(--gutter),var(--wrap));max-width:none;margin-inline:auto;padding:0}
+header.site-header .hdr{display:flex;align-items:center;width:min(100% - 2*var(--gutter),var(--wrap));max-width:none;margin-inline:auto;padding:0}
 /* a page's bare element rules (button{...}, a{...}) must not reshape the header */
 header.site-header button{min-height:0;margin:0;flex:none}
 header.site-header .textsize button{padding:0}
@@ -462,7 +463,7 @@ header.site-header .icon-btn:hover{background:var(--paper-2);border-color:var(--
 header.site-header a{text-decoration:none}
 </style>
 <header class="site-header">
-  <div class="wrap hdr">
+  <div class="hdr">
     <a class="brand" href="/preview/">
       <img class="brand__mark" src="/preview/assets/logo/header-dark.png" alt="" width="40" height="40">
       <span class="brand__name">Oqab English<small>Mr. Ahmed Oqab</small></span>
