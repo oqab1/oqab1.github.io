@@ -204,5 +204,48 @@
     try { window.oqabMascot = OqabMascot.mount(slot, { dock: false }); } catch (e) {}
   });
   </script>
+<script>
+/* ---- The character reacts to the student -------------------------------
+   This page is reading: the character holds the reading pose while a
+   comparison block is in the band the eye is on, and lets go the moment it
+   leaves, so scrolling fast cannot leave it stuck. Only the component's own
+   controls are used (hold + release). No component, layout or style change. */
+(function () {
+  'use strict';
+  function fire(name, arg) {
+    var m = window.oqabMascot || null;
+    if (!m || typeof m[name] !== 'function') return;
+    try { m[name](arg); } catch (e) {}
+  }
+  function ready(fn) {
+    if (window.oqabMascot) { fn(); return; }
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(fn, 0); });
+  }
+  var reading = false, readTimer = null;
+  function applyReading() {
+    if (reading) fire('hold', 'reading'); else fire('release', 240);
+  }
+  function setReading(on) {
+    if (on === reading) return;
+    reading = on;
+    clearTimeout(readTimer);
+    readTimer = setTimeout(applyReading, 180);
+  }
+  ready(function () {
+    var els = [].slice.call(document.querySelectorAll('.cmp'));
+    if (!els.length || !('IntersectionObserver' in window)) return;
+    var live = 0, seen = [];
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var at = seen.indexOf(en.target);
+        if (en.isIntersecting && at < 0) { seen.push(en.target); live++; }
+        else if (!en.isIntersecting && at > -1) { seen.splice(at, 1); live--; }
+      });
+      setReading(live > 0);
+    }, { rootMargin: '-28% 0px -28% 0px', threshold: 0 });
+    els.forEach(function (el) { io.observe(el); });
+  });
+})();
+</script>
 </body>
 </html>
