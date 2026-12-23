@@ -501,7 +501,6 @@
       activity: { wide: 145, narrow: 88 }
     };
     var MARGIN = 8;
-    var CAL = null;   /* {rx, ry, rw, rh} as ratios of the calibration height */
 
     function useName() {
       try {
@@ -525,51 +524,72 @@
       } catch (e) {}
       return false;
     }
-    function calibrate() {
-      if (CAL || stageBusy()) return !!CAL;
-      var im = null;
+    /* Placement in two beats, both at rest:
+         1. put the root near the anchor (a guess, no measurement needed);
+         2. once nothing is animating, measure the drawing once, work out the
+            delta that puts it at the anchor's bottom-right corner and inside
+            the window with a margin, apply it, and confirm once.
+       The second beat is a settle, not a loop and not an observer: it runs
+       when the stage is idle, and the numbers it writes are final. */
+    function drawnRect() {
       try {
         var onClip = (clipA && clipA.classList.contains('is-on')) ? clipA : clipB;
-        im = onClip ? onClip.querySelector('img') : null;
-      } catch (e) {}
-      if (!im) return false;
-      var ir = null, rr = null;
-      try { ir = im.getBoundingClientRect(); rr = root.getBoundingClientRect(); } catch (e) {}
-      if (!ir || !rr || ir.width < 4 || ir.height < 4) return false;
-      var hh = parseFloat(getComputedStyle(root).getPropertyValue('--oqm-h')) || 132;
-      CAL = {
-        rx: (ir.left - rr.left) / hh,
-        ry: (ir.top - rr.top) / hh,
-        rw: ir.width / hh,
-        rh: ir.height / hh
-      };
-      return true;
+        var im = onClip ? onClip.querySelector('img') : null;
+        return im ? im.getBoundingClientRect() : null;
+      } catch (e) { return null; }
     }
-    function placeAt() {
-      applySize();
-      if (!calibrate()) { later(function () { try { placeAt(); } catch (e) {} }, 240); return; }
-      var hh = birdHeight();
-      var bw = CAL.rw * hh, bh = CAL.rh * hh;
+    function settle(attempts) {
+      attempts = attempts || 0;
+      if (stageBusy() && attempts < 40) {
+        later(function () { try { settle(attempts + 1); } catch (e) {} }, 120);
+        return;
+      }
+      var r = drawnRect();
+      if (!r || r.width < 4) {
+        if (attempts < 40) later(function () { try { settle(attempts + 1); } catch (e) {} }, 150);
+        return;
+      }
       var vw = w.innerWidth || d.documentElement.clientWidth || 0;
       var vh = w.innerHeight || d.documentElement.clientHeight || 0;
       var hr = null;
       try { hr = host.getBoundingClientRect(); } catch (e) {}
-      /* the anchor's bottom-right corner is where the bird belongs; if the
-         slot is a point or missing, the bottom-right of the window is */
-      var ax = (hr && hr.width > 1) ? hr.right : vw;
-      var ay = (hr && hr.height > 1) ? hr.bottom : vh;
-      var x = ax - bw, y = ay - bh;
-      /* clamp: the drawing stays wholly inside, margin included */
-      if (bw + 2 * MARGIN <= vw) x = Math.min(Math.max(x, MARGIN), vw - bw - MARGIN);
-      else x = (vw - bw) / 2;
-      if (bh + 2 * MARGIN <= vh) y = Math.min(Math.max(y, MARGIN), vh - bh - MARGIN);
-      else y = (vh - bh) / 2;
-      root.style.setProperty('left', Math.round(x - CAL.rx * hh) + 'px', 'important');
-      root.style.setProperty('top', Math.round(y - CAL.ry * hh) + 'px', 'important');
+      var ax = (hr && hr.width > 1) ? hr.right : vw - MARGIN;
+      var ay = (hr && hr.height > 1) ? hr.bottom : vh - MARGIN;
+      var wantX = ax - r.width, wantY = ay - r.height;
+      if (r.width + 2 * MARGIN <= vw) wantX = Math.min(Math.max(wantX, MARGIN), vw - r.width - MARGIN);
+      else wantX = (vw - r.width) / 2;
+      if (r.height + 2 * MARGIN <= vh) wantY = Math.min(Math.max(wantY, MARGIN), vh - r.height - MARGIN);
+      else wantY = (vh - r.height) / 2;
+      var dx = wantX - r.left, dy = wantY - r.top;
+      var curL = parseFloat(root.style.left) || 0, curT = parseFloat(root.style.top) || 0;
+      root.style.setProperty('left', Math.round(curL + dx) + 'px', 'important');
+      root.style.setProperty('top', Math.round(curT + dy) + 'px', 'important');
       root.style.setProperty('right', 'auto', 'important');
       root.style.setProperty('bottom', 'auto', 'important');
       try { sizeButton(); } catch (e) {}
       try { guard(); } catch (e) {}
+      /* one confirmation pass, only if the first did not land */
+      if ((Math.abs(dx) > 1 || Math.abs(dy) > 1) && attempts < 40) {
+        later(function () {
+          var r2 = drawnRect();
+          if (!r2) return;
+          var ox = (r2.left >= MARGIN - 1 && r2.top >= MARGIN - 1 && r2.right <= vw - MARGIN + 1 && r2.bottom <= vh - MARGIN + 1);
+          if (!ox) { try { settle(attempts + 1); } catch (e) {} }
+        }, 120);
+      }
+    }
+    function placeAt() {
+      applySize();
+      var hh = birdHeight();
+      var hr = null;
+      try { hr = host.getBoundingClientRect(); } catch (e) {}
+      var ax = (hr && hr.width > 1) ? hr.right : (w.innerWidth || 0);
+      var ay = (hr && hr.height > 1) ? hr.bottom : (w.innerHeight || 0);
+      root.style.setProperty('left', Math.round(ax - hh) + 'px', 'important');
+      root.style.setProperty('top', Math.round(ay - hh) + 'px', 'important');
+      root.style.setProperty('right', 'auto', 'important');
+      root.style.setProperty('bottom', 'auto', 'important');
+      try { settle(0); } catch (e) {}
     }
     function placeInSlot() {
       if (docked) return;
