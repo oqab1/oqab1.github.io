@@ -544,7 +544,7 @@ header.site-header .nav a{color:var(--ink-soft)}
       var end=Date.now()+(ms||5000);
       (function poll(){
         var t=null;
-        try{ t=(window.oqAuth&&oqAuth.token)?oqAuth.token():null; }catch(e){}
+        try{ t=(oqAuth.token)?oqAuth.token():null; }catch(e){}
         if(t)return res(t);
         if(Date.now()>end)return res('');
         setTimeout(poll,150);
@@ -1666,7 +1666,7 @@ header.site-header .nav a{color:var(--ink-soft)}
        created with - more reliable here than the page's auth handle, which can be a
        moment behind. RTDB drops nulls, so a null hostUid would silently vanish and
        the archive rule would then deny every read. */
-    var hostUid=(m.hostUid||((window.oqAuth&&oqAuth.uid&&oqAuth.uid())||null));
+    var hostUid=(m.hostUid||((oqAuth.uid&&oqAuth.uid())||null));
     return {code:String(state.code||''),hostUid:hostUid,
             quiz:{id:m.quizId||null,title:m.title||'',total:(typeof m.total==='number'?m.total:null)},
             endedAt:Date.now(),reason:reason||'finished',students:students,
@@ -1688,7 +1688,7 @@ header.site-header .nav a{color:var(--ink-soft)}
     }catch(e){}
     /* Then the durable node. One write per room end. */
     try{
-      var t=(window.oqAuth&&oqAuth.token)?oqAuth.token():null;
+      var t=(oqAuth.token)?oqAuth.token():null;
       var u=String(liveDb()).replace(/\/+$/,'')+'/liveQuizArchive/'+rec.code+'.json'+(t?('?auth='+encodeURIComponent(t)):'');
       fetch(u,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)}).catch(function(){});
     }catch(e){}
