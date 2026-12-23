@@ -56,7 +56,92 @@
     h1{font-size:1.25rem}
     table.key{font-size:.82rem}
   }
-</style></head>
+</style><style>
+#review{--navy:#0b2545;--green:#1F6B4F;--gold:#D9A441;--paper:#FAF7EF;--card:#FFFDF8;--line:#E5E1D8;--ink:#24364B;--muted:#5a6472}
+#review *{box-sizing:border-box}
+#review{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Calibri,Arial,system-ui,sans-serif}
+#review .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 20px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:19;margin-inline:-20px}
+#review .controls button{font:inherit;font-size:.85rem;padding:8px 12px;min-height:40px;border-radius:10px;border:1px solid #b9c8d7;background:#fff;cursor:pointer}
+#review .controls button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+#review .controls input{font:inherit;font-size:.9rem;padding:9px 11px;border:1px solid #b9c8d7;border-radius:10px;min-height:40px;flex:1 1 180px}
+#review .levels{display:contents}
+#review .jumpbtn{display:none}
+#review .chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+#review .chip{font-size:.8rem;text-decoration:none;color:var(--green);border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 10px}
+#review .chip:hover{border-color:var(--green)}
+#review article.word{scroll-margin-top:84px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px;box-shadow:0 4px 14px #243b5310}
+#review article.word h2{font-size:1.3rem;margin:0 0 4px;color:var(--navy)}
+#review .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#eef3ec;color:var(--green);font-size:.9rem;margin-right:6px}
+#review .meta-inline{font-size:.8rem;color:var(--muted);font-weight:400}
+#review .meta{font-size:.88rem;color:var(--muted);margin:0 0 10px}
+#review .story{background:#FAF7EF;border-left:3px solid var(--gold);padding:10px 14px;margin:0 0 12px;border-radius:0 8px 8px 0}
+#review h4{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin:18px 0 6px}
+#review .q{font-weight:700;margin:6px 0 8px}
+#review .opts{list-style:none;padding:0;margin:0 0 10px}
+#review .opts li{margin:0 0 6px;padding:8px 12px;border:1px solid #e2ddd0;border-radius:10px}
+#review .opts li.ok{border-color:var(--green);background:#eef6f1}
+#review .opts .k{color:var(--green);font-weight:700;margin-right:6px}
+#review .written{background:#f7f4ea;border:1px dashed #d9cfb6;border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:.92rem;color:#5a4f3a}
+#review .ex{margin:8px 0 10px}
+#review .teach{background:#f2f6fb;border:1px solid #d6e2ee;border-radius:10px;padding:10px 12px;margin:8px 0 10px}
+#review .wl{margin:10px 0 4px;font-size:.92rem}
+#review .why{list-style:none;padding:0;margin:0 0 10px;font-size:.92rem}
+#review .why li{margin:0 0 6px;padding-left:10px;border-left:2px solid #e8ded0}
+#review .hints{font-size:.9rem;color:#3f4d5c;margin:0 0 8px}
+#review .more{font-size:.92rem}
+#review .open{font-size:.92rem;margin:6px 0 0;padding-left:20px}
+#review .rev{font-size:.88rem;color:var(--muted);margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+body.hide-answers #review .opts li.ok{border-color:#e2ddd0;background:transparent}
+body.hide-answers #review .opts .k{color:var(--muted)}
+body.hide-answers #review .ex, body.hide-answers #review .why, body.hide-answers #review .teach, body.hide-answers #review .wl, body.hide-answers #review .more{display:none}
+body.hide-answers #review .opts li.ok::after{content:" (answer hidden)";color:var(--muted);font-size:.8rem}
+body[data-levels="foundation"] #review .lvlblk:not([data-level="foundation"]){display:none}
+body[data-levels="practice"] #review .lvlblk:not([data-level="practice"]){display:none}
+body[data-levels="advanced"] #review .lvlblk:not([data-level="advanced"]){display:none}
+body[data-levels="challenge"] #review .lvlblk:not([data-level="challenge"]){display:none}
+#review article.word[hidden]{display:none}
+#review footer.foot{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:.85rem}
+@media(max-width:520px){
+#review .controls{top:0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"levels levels" "find answers" "jump jump";gap:6px 8px;padding:7px 10px}
+#review .levels{grid-area:levels;display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:1px}
+#review .levels::-webkit-scrollbar{display:none}
+#review .levels{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 16px),transparent)}
+#review .controls button{font-size:.78rem;padding:7px 10px;min-height:36px;white-space:nowrap}
+#review .controls button.on{box-shadow:none}
+#review #q{grid-area:find;min-width:0;width:100%;min-height:36px;font-size:.85rem;padding:7px 10px;flex:none}
+#review #answers{grid-area:answers}
+#review .jumpbtn{grid-area:jump;display:inline-flex;justify-self:start;align-items:center;gap:4px;min-height:32px;padding:4px 11px;border-radius:99px;border:1px solid var(--line);color:var(--navy);background:#fff;font-size:.78rem}
+#review .chips{display:none;scroll-margin-top:120px}
+body.chips-open #review .chips{display:flex;max-height:46vh;overflow:auto;padding:4px 0 10px;margin:0 0 10px}
+#review .chips .chip{font-size:.76rem;padding:5px 9px}
+#review article.word{padding:14px;scroll-margin-top:104px}
+}
+/* ---- shell integration: full-bleed controls, site type, print ---- */
+#review{font:16px/1.6 var(--ui,"Source Sans 3","Segoe UI",system-ui,sans-serif)}
+#review .controls{top:var(--oq-hdr,0px);box-shadow:0 1px 0 #0000000d}
+#review article.word{scroll-margin-top:calc(var(--oq-hdr,0px) + 84px)}
+#review footer.foot{margin-top:8px}
+@media(max-width:600px){
+  #review .controls{margin-inline:-12px;padding-inline:12px}
+}
+@media(max-width:520px){
+  #review article.word{scroll-margin-top:calc(var(--oq-hdr,0px) + 104px)}
+  header.top .kicker{font-size:.72rem;letter-spacing:.06em}
+  header.top h1{font-size:1.3rem;margin:4px 0 6px}
+  header.top .lede{font-size:.93rem;line-height:1.5}
+  header.top .meta{font-size:.8rem;margin-top:10px}
+}
+@media print{
+  header.site-header,.search,.drawer,#review .controls,#review .chips,#review .jumpbtn,body.chips-open #review .chips,header.top .meta{display:none!important}
+  body{background:#fff}
+  #review article.word{box-shadow:none;border:0;border-top:1px solid #ddd6c6;border-radius:0;padding:10px 0;page-break-inside:auto}
+  #review article.word h2,#review article.word h4{page-break-after:avoid}
+  #review .opts li,#review .why li,#review .open li{page-break-inside:avoid}
+  body.hide-answers #review .ex,body.hide-answers #review .why,body.hide-answers #review .teach,body.hide-answers #review .wl,body.hide-answers #review .more{display:block}
+}
+
+</style>
+</head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m16 16 4 4"/></symbol>
@@ -135,879 +220,254 @@ header.site-header a{text-decoration:none}
 </div><div class="wrap">
 <header class="top">
   <p class="kicker">Vocabulary in Context · Unit 1 · review draft</p>
-  <h1>Twenty words, ready for your review</h1>
-  <p class="lede">Everything a student meets for each word: the story and the clue it carries, the question and its four options, the two hints, the explanation, the apply sentence and the optional challenge. Definitions, examples, parts of speech and IPA are the approved ones already in the app and are unchanged. Nothing here is approved or live yet.</p>
-  <p class="meta">Correct answers are marked <b>correct</b> in each set, and the answer key at the end lists them by letter.</p>
+  <h1>Unit 1 review: twenty words, four levels</h1>
+  <p class="lede">All twenty Unit 1 words, each at four levels: Foundation, Practice, Advanced and Challenge. Approved definitions and examples are unchanged. Nothing here is approved or live yet.</p>
+  <p class="meta"><b>Hide answers</b> turns this into a worksheet. The level buttons show one level across all twenty words.</p>
 </header>
-
-<section class="word">
-  <div class="whead">
-    <div class="wnum">1</div>
-    <div>
-      <h2>adjacent <span class="pos">adj.</span> <span class="ipa">əˈdʒeɪ.sənt</span></h2>
-      <p class="def"><b>Approved definition:</b> near, next to, adjoining.</p>
-      <p class="def"><b>Approved example:</b> <i>Our classroom and the adjacent reading room share a wall.</i></p>
-    </div>
+<div id="review">
+<div class="controls">
+  <div class="levels">
+    <button id="all" class="on" data-level="all">All levels</button>
+    <button data-level="foundation">Foundation</button>
+    <button data-level="practice">Practice</button>
+    <button data-level="advanced">Advanced</button>
+    <button data-level="challenge">Challenge</button>
   </div>
-
-  <h3>Story <span class="tag">clue type: description</span></h3>
-  <div class="story"><p>The clinic moved into the old bank building.</p>
-<p>The pharmacy took the <mark class="tgt">adjacent</mark> room, and a single <span class="clue">side door joins the two counters</span>.</p></div>
-
-  <h3>Question</h3>
-  <p class="q">What does “adjacent” mean here?</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">past the main gate</div><div class="why">Past the gate puts the room further away, and one door could not join the counters.</div></div></div>
-<div class="opt ok"><span class="ltr">B</span><div class="obody"><div class="otxt">joined to it directly<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">across a wide yard</div><div class="why">Across a yard means facing from the other side. A door that joins two counters means they touch.</div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">two floors below it</div><div class="why">A different floor needs stairs or a lift. Here one door joins the two counters.</div></div></div>
-
-  <h3>Hints <span class="tag">on request only</span></h3>
-  <ol class="hints"><li>Read the second half of the sentence: what connects the pharmacy to the clinic?</li><li>One door joins the two counters. Does that put the rooms side by side, or apart from each other?</li></ol>
-
-  <h3>Explanation after answering</h3>
-  <p class="explain">The side door joins the two counters, so the rooms touch and you can walk from one into the other: adjacent means next to, sharing a boundary.</p>
-
-  <h3>Apply in a new sentence</h3>
-  <p class="sentence">To make it easier for patients to collect their medicine, the hospital built a pharmacy <span class="blank">______</span> the main entrance.</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">far from</div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">away from</div></div></div>
-<div class="opt ok"><span class="ltr">C</span><div class="obody"><div class="otxt">adjacent to<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">across from</div></div></div>
-  <p class="whyline">Only adjacent to means next to it. Across from would put the pharmacy on the other side of the entrance, and far from and away from describe a gap, which would not make collecting medicine easier.</p>
-
-  <h3>Advanced challenge <span class="tag">optional · situation</span></h3>
-  <p class="sentence">Which situation best shows that two places are adjacent?</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">Two rooms are on floors apart.</div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">Two rooms face across a yard.</div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">Two rooms are at opposite ends.</div></div></div>
-<div class="opt ok"><span class="ltr">D</span><div class="obody"><div class="otxt">Two rooms share the same wall.<span class="tick">correct</span></div></div></div>
-  <p class="whyline">A shared wall means the rooms touch. The others describe rooms separated by floors, a yard or a corridor.</p>
-</section>
-<section class="word">
-  <div class="whead">
-    <div class="wnum">2</div>
-    <div>
-      <h2>alight <span class="pos">v., adj.</span> <span class="ipa">əˈlaɪt</span></h2>
-      <p class="def"><b>Approved definition:</b> (v.) to get down from, step down from; (adj.) lighted up.</p>
-      <p class="def"><b>Approved example:</b> <i>Passengers alight from the bus when it stops. At night, the courtyard is alight with lanterns.</i></p>
-    </div>
-  </div>
-
-  <h3>Story <span class="tag">clue type: action</span></h3>
-  <div class="story"><p>The coach stopped at the edge of the market and the driver opened the door.</p>
-<p>The passengers began to <mark class="tgt">alight</mark> one by one, <span class="clue">stepping down onto the pavement</span> with their bags.</p></div>
-
-  <h3>Question</h3>
-  <p class="q">What does “alight” mean here?</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">wait for the following coach</div><div class="why">They are leaving this coach, not waiting for another one.</div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">carry the luggage for others</div><div class="why">They carry their own bags, but the word describes the movement out of the coach.</div></div></div>
-<div class="opt ok"><span class="ltr">C</span><div class="obody"><div class="otxt">step down from the coach<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">pay the driver before leaving</div><div class="why">Nothing in the story is about paying. It describes the movement from the coach to the pavement.</div></div></div>
-
-  <h3>Hints <span class="tag">on request only</span></h3>
-  <ol class="hints"><li>Read what the passengers do with their feet as they leave the coach.</li><li>They move from the step to the pavement. What is that movement called?</li></ol>
-
-  <h3>Explanation after answering</h3>
-  <p class="explain">They go from the step of the coach down onto the pavement, so alight means to get down from a vehicle.</p>
-
-  <h3>Apply in a new sentence</h3>
-  <p class="sentence">When the coach finally reached the village, the passengers began to <span class="blank">______</span> one by one.</p>
-  <div class="opt ok"><span class="ltr">A</span><div class="obody"><div class="otxt">alight<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">board</div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">remain</div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">return</div></div></div>
-  <p class="whyline">Alight is to get down from the vehicle. Board is the opposite, and remain and return do not describe leaving the coach.</p>
-
-  <h3>Advanced challenge <span class="tag">optional · evidence</span></h3>
-  <p class="sentence">Which detail best shows that the passengers alighted?</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">They asked about the next stop.</div></div></div>
-<div class="opt ok"><span class="ltr">B</span><div class="obody"><div class="otxt">They stepped down onto the pavement.<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">They bought tickets at the window.</div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">They waited in a long queue.</div></div></div>
-  <p class="whyline">Stepping down onto the pavement is getting off the coach. Buying, waiting and asking are not.</p>
-</section>
-<section class="word">
-  <div class="whead">
-    <div class="wnum">3</div>
-    <div>
-      <h2>barren <span class="pos">adj.</span> <span class="ipa">ˈber.ən</span></h2>
-      <p class="def"><b>Approved definition:</b> not productive, bare.</p>
-      <p class="def"><b>Approved example:</b> <i>In contrast to the rich land, the desert is barren.</i></p>
-    </div>
-  </div>
-
-  <h3>Story <span class="tag">clue type: contrast</span></h3>
-  <div class="story"><p>The farmers of Wadi Numan had worked this land for years.</p>
-<p>Then the river changed its course and the fields dried out.</p>
-<p>The soil is now <mark class="tgt">barren</mark>: <span class="clue">nothing comes up, not even a weed</span>.</p>
-<p>On the other side of the hill, where water still runs, the valley is green from edge to edge.</p></div>
-
-  <h3>Question</h3>
-  <p class="q">What does “barren” mean here?</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">dry only in the summer months</div><div class="why">The field is dry now and nothing comes up at all, not just in one season; the farmers may have to leave.</div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">rich and good for growing crops</div><div class="why">That is the opposite of this field. The green valley is rich land; this one has nothing growing in it.</div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">damaged by long spells of rain</div><div class="why">Long spells of rain would not stop every plant from coming up. The story says the river changed course and the fields dried out.</div></div></div>
-<div class="opt ok"><span class="ltr">D</span><div class="obody"><div class="otxt">unable to produce anything at all<span class="tick">correct</span></div></div></div>
-
-  <h3>Hints <span class="tag">on request only</span></h3>
-  <ol class="hints"><li>Read what does not come up in the dried field.</li><li>The dried field is set against a green valley. What does that difference tell you?</li></ol>
-
-  <h3>Explanation after answering</h3>
-  <p class="explain">Nothing comes up in the dried field, not even a weed, and it is set against a valley that is green from edge to edge. Land that produces nothing is barren.</p>
-
-  <h3>Apply in a new sentence</h3>
-  <p class="sentence">After years of severe drought, the once-fertile region became <span class="blank">______</span>, forcing many farmers to leave.</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">fertile</div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">crowded</div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">humid</div></div></div>
-<div class="opt ok"><span class="ltr">D</span><div class="obody"><div class="otxt">barren<span class="tick">correct</span></div></div></div>
-  <p class="whyline">Only barren explains why farmers would leave. Fertile land would keep them, and humid or crowded do not describe land that cannot grow crops.</p>
-
-  <h3>Advanced challenge <span class="tag">optional · evidence</span></h3>
-  <p class="sentence">Which piece of evidence best supports the idea that the land was barren?</p>
-  <div class="opt ok"><span class="ltr">A</span><div class="obody"><div class="otxt">Nothing grew there for three seasons.<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">Farmers worked the land for years.</div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">The region was far from town.</div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">Farmers planted two different crops here.</div></div></div>
-  <p class="whyline">Nothing growing for three seasons is the evidence. Effort, distance and method are not.</p>
-</section>
-<section class="word">
-  <div class="whead">
-    <div class="wnum">4</div>
-    <div>
-      <h2>disrupt <span class="pos">v.</span> <span class="ipa">dɪsˈrʌpt</span></h2>
-      <p class="def"><b>Approved definition:</b> to break up, disturb.</p>
-      <p class="def"><b>Approved example:</b> <i>Even the loud demonstration did not disrupt the meeting.</i></p>
-    </div>
-  </div>
-
-  <h3>Story <span class="tag">clue type: result</span></h3>
-  <div class="story"><p>The speaker had just reached her main point.</p>
-<p>Then a fire alarm sounded, and the noise seemed to <mark class="tgt">disrupt</mark> the whole assembly: <span class="clue">papers were collected early and the hall had to be cleared</span> before she could finish.</p></div>
-
-  <h3>Question</h3>
-  <p class="q">What does “disrupt” mean here?</p>
-  <div class="opt ok"><span class="ltr">A</span><div class="obody"><div class="otxt">interrupt and stop it<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">shorten it by agreement</div><div class="why">Shortening by agreement would need the speaker to choose it. Here an alarm forces the end.</div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">repeat it from scratch</div><div class="why">Nothing was repeated. The assembly was cut off before the speaker finished.</div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">record it for later</div><div class="why">Recording is not mentioned, and it would not explain why the hall was cleared.</div></div></div>
-
-  <h3>Hints <span class="tag">on request only</span></h3>
-  <ol class="hints"><li>Read what happened to the assembly after the alarm sounded.</li><li>Papers were collected and the hall cleared before the end. Was the assembly allowed to run its course?</li></ol>
-
-  <h3>Explanation after answering</h3>
-  <p class="explain">The alarm ended the assembly early: papers collected, hall cleared, the speaker unable to finish. To disrupt is to break something up or disturb it.</p>
-
-  <h3>Apply in a new sentence</h3>
-  <p class="sentence">A burst water pipe <span class="blank">______</span> the concert just as the orchestra began to play.</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">improved</div></div></div>
-<div class="opt ok"><span class="ltr">B</span><div class="obody"><div class="otxt">disrupted<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">rehearsed</div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">recorded</div></div></div>
-  <p class="whyline">A burst pipe breaks the concert up. Rehearsed, recorded and improved do not describe something that stops a performance.</p>
-
-  <h3>Advanced challenge <span class="tag">optional · situation</span></h3>
-  <p class="sentence">Which sentence shows someone disrupting a meeting?</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">She took notes throughout the whole meeting.</div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">She asked one question at the end.</div></div></div>
-<div class="opt ok"><span class="ltr">C</span><div class="obody"><div class="otxt">She interrupted until the meeting ended early.<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">She arrived early and sat in front.</div></div></div>
-  <p class="whyline">Ending the meeting early through interruption is disruption. Arriving, taking notes and asking once are ordinary.</p>
-</section>
-<section class="word">
-  <div class="whead">
-    <div class="wnum">5</div>
-    <div>
-      <h2>dynasty <span class="pos">n.</span> <span class="ipa">ˈdaɪ.nə.sti</span></h2>
-      <p class="def"><b>Approved definition:</b> a family that rules a country for many years.</p>
-      <p class="def"><b>Approved example:</b> <i>The Han dynasty of China was in power for about 400 years.</i></p>
-    </div>
-  </div>
-
-  <h3>Story <span class="tag">clue type: definition in use</span></h3>
-  <div class="story"><p>For almost four hundred years the same family ruled the country, father after son.</p>
-<p>Historians call that long <mark class="tgt">dynasty</mark> the longest in the region's history: <span class="clue">one household held the throne for fourteen generations</span>.</p></div>
-
-  <h3>Question</h3>
-  <p class="q">What does “dynasty” mean here?</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">a law limiting the ruler</div><div class="why">The story is about who ruled and for how long, not about a law.</div></div></div>
-<div class="opt ok"><span class="ltr">B</span><div class="obody"><div class="otxt">one family ruling for years<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">a country without a ruler</div><div class="why">The story describes rulers holding a throne, not a country without one.</div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">a war between two families</div><div class="why">Nothing in the story is about fighting. It describes one family holding power.</div></div></div>
-
-  <h3>Hints <span class="tag">on request only</span></h3>
-  <ol class="hints"><li>Read who held the throne and for how long.</li><li>One household, fourteen generations: what kind of rulers does that describe?</li></ol>
-
-  <h3>Explanation after answering</h3>
-  <p class="explain">One household held the throne for fourteen generations, so a dynasty is a family that rules a country for many years.</p>
-
-  <h3>Apply in a new sentence</h3>
-  <p class="sentence">When the last king died without an heir, the <span class="blank">______</span> that had ruled for three centuries came to an end.</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">factory</div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">festival</div></div></div>
-<div class="opt ok"><span class="ltr">C</span><div class="obody"><div class="otxt">dynasty<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">journey</div></div></div>
-  <p class="whyline">Only dynasty means a ruling family. The others name things that do not rule a country for centuries.</p>
-
-  <h3>Advanced challenge <span class="tag">optional · evidence</span></h3>
-  <p class="sentence">Which detail best supports the idea that this was a dynasty?</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">The country was rich in copper then.</div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">The capital stood by a wide river.</div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">The army was large and well trained.</div></div></div>
-<div class="opt ok"><span class="ltr">D</span><div class="obody"><div class="otxt">One family held the throne for centuries.<span class="tick">correct</span></div></div></div>
-  <p class="whyline">One family holding the throne for centuries is a dynasty. Wealth, a capital and an army say nothing about who ruled.</p>
-</section>
-<section class="word">
-  <div class="whead">
-    <div class="wnum">6</div>
-    <div>
-      <h2>foretaste <span class="pos">n.</span> <span class="ipa">ˈfɔːr.teɪst</span></h2>
-      <p class="def"><b>Approved definition:</b> a small sample of something that is coming later.</p>
-      <p class="def"><b>Approved example:</b> <i>The eye-opening first scene gave the audience a foretaste of what was to come.</i></p>
-    </div>
-  </div>
-
-  <h3>Story <span class="tag">clue type: definition in use</span></h3>
-  <div class="story"><p>Before the interval the orchestra played one short movement.</p>
-<p>For the audience it was a <mark class="tgt">foretaste</mark> of the spring concert: <span class="clue">a few minutes of the music they would hear in full three months later</span>.</p></div>
-
-  <h3>Question</h3>
-  <p class="q">What does “foretaste” mean here?</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">a reason to cancel it</div><div class="why">The audience enjoyed it. Nothing suggests the concert would be canceled.</div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">a promise to repeat it</div><div class="why">A promise is spoken or written. Here they simply hear a little of what is coming.</div></div></div>
-<div class="opt ok"><span class="ltr">C</span><div class="obody"><div class="otxt">a sample of what follows<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">a copy of something past</div><div class="why">Nothing is being copied. The movement looks forward to a concert that has not happened yet.</div></div></div>
-
-  <h3>Hints <span class="tag">on request only</span></h3>
-  <ol class="hints"><li>Read what the audience heard in that short movement compared with the spring concert.</li><li>A few minutes of a concert that comes later: what does that give the audience?</li></ol>
-
-  <h3>Explanation after answering</h3>
-  <p class="explain">The short movement is a few minutes of the music the audience will hear in full later, so a foretaste is a small sample of something that is coming.</p>
-
-  <h3>Apply in a new sentence</h3>
-  <p class="sentence">The first chapter was only a <span class="blank">______</span> of the story, but it was enough to make her buy the book.</p>
-  <div class="opt ok"><span class="ltr">A</span><div class="obody"><div class="otxt">foretaste<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">forecast</div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">foreword</div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">forearm</div></div></div>
-  <p class="whyline">Only foretaste means a small sample of what is coming. A forecast predicts weather, a foreword introduces a book, and a forearm is part of the body.</p>
-
-  <h3>Advanced challenge <span class="tag">optional · situation</span></h3>
-  <p class="sentence">Which situation best shows a foretaste?</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">A cook serves the same soup daily.</div></div></div>
-<div class="opt ok"><span class="ltr">B</span><div class="obody"><div class="otxt">A cook gives one spoonful before serving.<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">A cook writes down the recipe first.</div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">A cook washes every pot before cooking.</div></div></div>
-  <p class="whyline">One spoonful is a small sample of what is coming. A recipe, washing up and a repeated meal are not samples.</p>
-</section>
-<section class="word">
-  <div class="whead">
-    <div class="wnum">7</div>
-    <div>
-      <h2>germinate <span class="pos">v.</span> <span class="ipa">ˈdʒɝː.mə.neɪt</span></h2>
-      <p class="def"><b>Approved definition:</b> to begin to grow, come into being.</p>
-      <p class="def"><b>Approved example:</b> <i>With warmth and water, the seeds began to germinate after five days.</i></p>
-    </div>
-  </div>
-
-  <h3>Story <span class="tag">clue type: result</span></h3>
-  <div class="story"><p>She planted the seeds in damp soil in March and left the trays on a warm windowsill.</p>
-<p>Ten days later, <span class="clue">small green shoots pushed up through the surface</span>: the seeds had begun to <mark class="tgt">germinate</mark>.</p></div>
-
-  <h3>Question</h3>
-  <p class="q">What does “germinate” mean here?</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">dry out and die</div><div class="why">Green shoots are pushing up, so the seeds are alive and growing, not drying out.</div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">stay asleep deep inside</div><div class="why">Staying asleep would leave the soil bare. Something has come up through it.</div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">be eaten by birds</div><div class="why">Nothing is said about birds, and eaten seeds do not send up shoots.</div></div></div>
-<div class="opt ok"><span class="ltr">D</span><div class="obody"><div class="otxt">start to grow shoots<span class="tick">correct</span></div></div></div>
-
-  <h3>Hints <span class="tag">on request only</span></h3>
-  <ol class="hints"><li>Read what appeared above the soil after ten days.</li><li>Green shoots pushing up from a seed: what has the seed started to do?</li></ol>
-
-  <h3>Explanation after answering</h3>
-  <p class="explain">Green shoots pushed up through the soil ten days after planting, so the seeds had begun to grow: to germinate is to begin to grow.</p>
-
-  <h3>Apply in a new sentence</h3>
-  <p class="sentence">Keep the soil warm and slightly damp, and the beans will <span class="blank">______</span> within a week.</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">celebrate</div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">calculate</div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">decorate</div></div></div>
-<div class="opt ok"><span class="ltr">D</span><div class="obody"><div class="otxt">germinate<span class="tick">correct</span></div></div></div>
-  <p class="whyline">Only germinate means begin to grow. The others describe actions that seeds cannot perform.</p>
-
-  <h3>Advanced challenge <span class="tag">optional · evidence</span></h3>
-  <p class="sentence">Which detail best shows that the seeds germinated?</p>
-  <div class="opt ok"><span class="ltr">A</span><div class="obody"><div class="otxt">Green shoots broke through the soil.<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">The gardener watered the trays daily.</div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">The packets stayed in a cupboard.</div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">The soil looked darker than before.</div></div></div>
-  <p class="whyline">Shoots breaking the surface is the growth itself. Watering, storage and soil color are conditions.</p>
-</section>
-<section class="word">
-  <div class="whead">
-    <div class="wnum">8</div>
-    <div>
-      <h2>humdrum <span class="pos">adj.</span> <span class="ipa">ˈhʌm.drʌm</span></h2>
-      <p class="def"><b>Approved definition:</b> ordinary, dull, routine, without variation.</p>
-      <p class="def"><b>Approved example:</b> <i>Doing the same task every day can become humdrum.</i></p>
-    </div>
-  </div>
-
-  <h3>Story <span class="tag">clue type: result</span></h3>
-  <div class="story"><p>Every morning he sorted the same letters into the same trays, and every afternoon he stamped them with the same date.</p>
-<p>The work was so <mark class="tgt">humdrum</mark> that <span class="clue">he could do it while thinking about something else entirely</span>.</p></div>
-
-  <h3>Question</h3>
-  <p class="q">What does “humdrum” mean here?</p>
-  <div class="opt ok"><span class="ltr">A</span><div class="obody"><div class="otxt">dull and never changing<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">hard and badly paid</div><div class="why">Nothing is said about pay or difficulty. The point is that the work never varies.</div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">new every single day</div><div class="why">The trays and the date are the same every day, so the work is not new.</div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">dangerous for the staff</div><div class="why">No danger is described; the work is simply repetitive.</div></div></div>
-
-  <h3>Hints <span class="tag">on request only</span></h3>
-  <ol class="hints"><li>Read what the job allowed him to do at the same time.</li><li>A job you can do without thinking: what does that say about the job?</li></ol>
-
-  <h3>Explanation after answering</h3>
-  <p class="explain">The same letters, the same trays, the same date, and he can do it while thinking of something else: humdrum means ordinary, dull and without variation.</p>
-
-  <h3>Apply in a new sentence</h3>
-  <p class="sentence">After years of the same <span class="blank">______</span> routine, she asked to be given a new project.</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">human</div></div></div>
-<div class="opt ok"><span class="ltr">B</span><div class="obody"><div class="otxt">humdrum<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">humble</div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">humid</div></div></div>
-  <p class="whyline">Only humdrum means dull and repetitive. Humble describes modesty, humid describes air, and human describes people.</p>
-
-  <h3>Advanced challenge <span class="tag">optional · situation</span></h3>
-  <p class="sentence">Which situation best shows a humdrum job?</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">He travels to a new city weekly.</div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">He decides which projects the team attempts.</div></div></div>
-<div class="opt ok"><span class="ltr">C</span><div class="obody"><div class="otxt">He folds the same towels every shift.<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">He trains new staff members each month.</div></div></div>
-  <p class="whyline">The same task every shift is routine and dull. Training, travel and deciding bring variety.</p>
-</section>
-<section class="word">
-  <div class="whead">
-    <div class="wnum">9</div>
-    <div>
-      <h2>hurtle <span class="pos">v.</span> <span class="ipa">ˈhɝː.t̬əl</span></h2>
-      <p class="def"><b>Approved definition:</b> to move very fast, often out of control.</p>
-      <p class="def"><b>Approved example:</b> <i>After separating from its booster rocket, the capsule began to hurtle through space.</i></p>
-    </div>
-  </div>
-
-  <h3>Story <span class="tag">clue type: description</span></h3>
-  <div class="story"><p>The cyclist came over the top of the hill and began to <mark class="tgt">hurtle</mark> down the slope, <span class="clue">gathering speed with every meter, brakes squealing, shouting at people to get out of the way</span>.</p></div>
-
-  <h3>Question</h3>
-  <p class="q">What does “hurtle” mean here?</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">turn back up again</div><div class="why">The bicycle keeps going down the slope; nothing turns it back.</div></div></div>
-<div class="opt ok"><span class="ltr">B</span><div class="obody"><div class="otxt">race out of control<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">roll along very slowly</div><div class="why">The bicycle is gathering speed, so it is not slow.</div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">stop at the bottom</div><div class="why">Stopping is the end of the ride, not what the word describes.</div></div></div>
-
-  <h3>Hints <span class="tag">on request only</span></h3>
-  <ol class="hints"><li>Read how the bicycle moves once it starts down the slope.</li><li>Gathering speed, brakes squealing, people jumping aside: is this a slow, controlled ride?</li></ol>
-
-  <h3>Explanation after answering</h3>
-  <p class="explain">It gathers speed with every meter, the brakes squeal and people are told to move, so to hurtle is to move very fast, often out of control.</p>
-
-  <h3>Apply in a new sentence</h3>
-  <p class="sentence">The loose cart began to <span class="blank">______</span> down the hill, faster and faster, until it hit the fence.</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">settle</div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">wander</div></div></div>
-<div class="opt ok"><span class="ltr">C</span><div class="obody"><div class="otxt">hurtle<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">whisper</div></div></div>
-  <p class="whyline">Only hurtle means move very fast and out of control. Whisper is sound, settle is stillness, and wander is slow and aimless.</p>
-
-  <h3>Advanced challenge <span class="tag">optional · evidence</span></h3>
-  <p class="sentence">Which detail best shows that the cart hurtled down the hill?</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">It was painted green and had two wheels.</div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">It had been left outside the barn overnight.</div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">It was heavier than the cart beside it.</div></div></div>
-<div class="opt ok"><span class="ltr">D</span><div class="obody"><div class="otxt">It gathered speed until it hit the fence.<span class="tick">correct</span></div></div></div>
-  <p class="whyline">Gathering speed into a crash is fast, uncontrolled movement. Color, position and weight say nothing about speed.</p>
-</section>
-<section class="word">
-  <div class="whead">
-    <div class="wnum">10</div>
-    <div>
-      <h2>insinuate <span class="pos">v.</span> <span class="ipa">ɪnˈsɪn.ju.eɪt</span></h2>
-      <p class="def"><b>Approved definition:</b> to hint at something bad without saying it directly.</p>
-      <p class="def"><b>Approved example:</b> <i>The attorney attempted to insinuate that the witness's testimony was false.</i></p>
-    </div>
-  </div>
-
-  <h3>Story <span class="tag">clue type: contrast</span></h3>
-  <div class="story"><p>The lawyer never said that the witness was lying.</p>
-<p>She only smiled and asked whether he had 'happened to forget' the meeting, and the jury understood what she meant to <mark class="tgt">insinuate</mark>: <span class="clue">the suggestion was there, but it was never said out loud</span>.</p></div>
-
-  <h3>Question</h3>
-  <p class="q">What does “insinuate” mean here?</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">prove it with papers</div><div class="why">No papers are mentioned, and proof is not a hint.</div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">repeat it to everyone</div><div class="why">She said it once, indirectly. Repetition is not what the word describes.</div></div></div>
-<div class="opt ok"><span class="ltr">C</span><div class="obody"><div class="otxt">hint without saying it<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">state the fact plainly</div><div class="why">She never said he was lying; that is the whole point of the sentence.</div></div></div>
-
-  <h3>Hints <span class="tag">on request only</span></h3>
-  <ol class="hints"><li>Read what the lawyer did and did not say about the witness.</li><li>The suggestion was there but never spoken. How did the lawyer get it across?</li></ol>
-
-  <h3>Explanation after answering</h3>
-  <p class="explain">She never said the witness was lying, yet the jury understood her: to insinuate is to hint at something bad without saying it directly.</p>
-
-  <h3>Apply in a new sentence</h3>
-  <p class="sentence">Instead of accusing him outright, she <span class="blank">______</span> that the money had not come from his salary.</p>
-  <div class="opt ok"><span class="ltr">A</span><div class="obody"><div class="otxt">insinuated<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">announced</div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">insulated</div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">insisted</div></div></div>
-  <p class="whyline">Only insinuated means hinted without saying it outright. Announced and insisted are direct, and insulated means protected.</p>
-
-  <h3>Advanced challenge <span class="tag">optional · situation</span></h3>
-  <p class="sentence">Which sentence shows someone insinuating something?</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">'Please sign the list before you leave today.'</div></div></div>
-<div class="opt ok"><span class="ltr">B</span><div class="obody"><div class="otxt">'Your name is on the list,' she smiled.<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">'You signed the list,' she said, showing proof.</div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">'I have no idea who signed this list.'</div></div></div>
-  <p class="whyline">A pointed remark with a smile suggests wrongdoing without stating it. The others state facts, deny knowledge or give an instruction.</p>
-</section>
-<section class="word">
-  <div class="whead">
-    <div class="wnum">11</div>
-    <div>
-      <h2>interminable <span class="pos">adj.</span> <span class="ipa">ɪnˈtɝː.mɪ.nə.bəl</span></h2>
-      <p class="def"><b>Approved definition:</b> so long that it seems to never end.</p>
-      <p class="def"><b>Approved example:</b> <i>We had an interminable wait in the hot, crowded train station.</i></p>
-    </div>
-  </div>
-
-  <h3>Story <span class="tag">clue type: result</span></h3>
-  <div class="story"><p>The train stood still in the heat, hour after hour, with no announcement and no sign of movement.</p>
-<p>It was an <mark class="tgt">interminable</mark> wait: <span class="clue">by the end, passengers had read every page they had brought with them</span>.</p></div>
-
-  <h3>Question</h3>
-  <p class="q">What does “interminable” mean here?</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">short and quite pleasant</div><div class="why">Hour after hour in the heat, with passengers finishing their books, is not short or pleasant.</div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">noisy and badly organized</div><div class="why">The story says there was no announcement, not that the wait was noisy.</div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">planned with great care</div><div class="why">Nothing was planned; the train simply stood still.</div></div></div>
-<div class="opt ok"><span class="ltr">D</span><div class="obody"><div class="otxt">seemingly without any end<span class="tick">correct</span></div></div></div>
-
-  <h3>Hints <span class="tag">on request only</span></h3>
-  <ol class="hints"><li>Read how long the train stood still and what the passengers had done by the end.</li><li>They finished every page they had. What does that tell you about the length of the wait?</li></ol>
-
-  <h3>Explanation after answering</h3>
-  <p class="explain">The train stood still for hour after hour until passengers had read every page they brought: interminable means so long that it seems never to end.</p>
-
-  <h3>Apply in a new sentence</h3>
-  <p class="sentence">The lecture felt <span class="blank">______</span>: the clock hardly seemed to move and nobody could stay awake.</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">intermittent</div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">international</div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">interior</div></div></div>
-<div class="opt ok"><span class="ltr">D</span><div class="obody"><div class="otxt">interminable<span class="tick">correct</span></div></div></div>
-  <p class="whyline">Only interminable means endless. Intermittent means stopping and starting, international means between nations, and interior means inside.</p>
-
-  <h3>Advanced challenge <span class="tag">optional · evidence</span></h3>
-  <p class="sentence">Which detail best shows that the meeting was interminable?</p>
-  <div class="opt ok"><span class="ltr">A</span><div class="obody"><div class="otxt">Three hours in, they were on item two.<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">The meeting room was on the top floor.</div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">Eleven people had signed the sheet that morning.</div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">The chair had prepared a printed agenda first.</div></div></div>
-  <p class="whyline">Still on the second item after three hours is endless length. Room, attendance and agenda say nothing about duration.</p>
-</section>
-<section class="word">
-  <div class="whead">
-    <div class="wnum">12</div>
-    <div>
-      <h2>interrogate <span class="pos">v.</span> <span class="ipa">ɪnˈter.ə.ɡeɪt</span></h2>
-      <p class="def"><b>Approved definition:</b> to ask someone many questions to get information.</p>
-      <p class="def"><b>Approved example:</b> <i>Two detectives helped the young, inexperienced officer to interrogate the suspect.</i></p>
-    </div>
-  </div>
-
-  <h3>Story <span class="tag">clue type: description</span></h3>
-  <div class="story"><p>Two detectives took the driver into a small room and <mark class="tgt">interrogated</mark> him for three hours, <span class="clue">going back over the same night again and again until his account matched the evidence</span>.</p></div>
-
-  <h3>Question</h3>
-  <p class="q">What does “interrogate” mean here?</p>
-  <div class="opt ok"><span class="ltr">A</span><div class="obody"><div class="otxt">question him at length<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">release him without charge</div><div class="why">They keep him for three hours of questioning; releasing him is the opposite.</div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">drive him home afterwards</div><div class="why">No journey is mentioned, and driving him home would not match the evidence.</div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">believe him straight away</div><div class="why">They go over the night again and again, which means they are testing his account.</div></div></div>
-
-  <h3>Hints <span class="tag">on request only</span></h3>
-  <ol class="hints"><li>Read what the detectives did with the driver for three hours.</li><li>They went over the same night again and again. What were they doing to him?</li></ol>
-
-  <h3>Explanation after answering</h3>
-  <p class="explain">They keep him for three hours and go over the same night until his account matches the evidence: to interrogate is to ask someone many questions to get information.</p>
-
-  <h3>Apply in a new sentence</h3>
-  <p class="sentence">Detectives may <span class="blank">______</span> a suspect for hours, going over the same night until the story matches the evidence.</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">thank politely</div></div></div>
-<div class="opt ok"><span class="ltr">B</span><div class="obody"><div class="otxt">question closely<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">greet warmly</div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">warn quietly</div></div></div>
-  <p class="whyline">Only question closely fits hours of testing a story. Greeting, warning and thanking are single exchanges, not long questioning.</p>
-
-  <h3>Advanced challenge <span class="tag">optional · situation</span></h3>
-  <p class="sentence">Which situation best shows someone being interrogated?</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">He is offered a seat and some tea.</div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">He is told the time of his train.</div></div></div>
-<div class="opt ok"><span class="ltr">C</span><div class="obody"><div class="otxt">He is questioned for hours about that night.<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">He is handed a form at the desk.</div></div></div>
-  <p class="whyline">Hours of questioning about one night is interrogation. A form, a seat and travel information are ordinary service.</p>
-</section>
-<section class="word">
-  <div class="whead">
-    <div class="wnum">13</div>
-    <div>
-      <h2>recompense <span class="pos">v., n.</span> <span class="ipa">ˈrek.əm.pens</span></h2>
-      <p class="def"><b>Approved definition:</b> (v.) to pay someone back for work or loss; (n.) payment for work, loss, or harm.</p>
-      <p class="def"><b>Approved example:</b> <i>The company agreed to recompense the worker for his extra hours.</i></p>
-    </div>
-  </div>
-
-  <h3>Story <span class="tag">clue type: definition in use</span></h3>
-  <div class="story"><p>The builder worked four extra weekends to finish the roof before the rains.</p>
-<p>In return the owner agreed to <mark class="tgt">recompense</mark> him, <span class="clue">paying him for every one of those extra days</span>.</p></div>
-
-  <h3>Question</h3>
-  <p class="q">What does “recompense” mean here?</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">replace him next year</div><div class="why">Nothing is said about replacing him, and that would not pay for the extra days.</div></div></div>
-<div class="opt ok"><span class="ltr">B</span><div class="obody"><div class="otxt">pay him for it<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">thank him in public</div><div class="why">Thanks are words. The sentence says he is paid for each extra day.</div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">blame him for it</div><div class="why">The builder finished the roof early; there is nothing to blame.</div></div></div>
-
-  <h3>Hints <span class="tag">on request only</span></h3>
-  <ol class="hints"><li>Read what the owner agreed to do about the extra weekends.</li><li>He is paid for the extra days. What is the owner doing for the work he received?</li></ol>
-
-  <h3>Explanation after answering</h3>
-  <p class="explain">The owner pays him for every extra day he worked, so to recompense is to pay someone back for work or for a loss.</p>
-
-  <h3>Apply in a new sentence</h3>
-  <p class="sentence">The airline agreed to <span class="blank">______</span> the passengers for the luggage it had lost.</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">recognize</div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">reconsider</div></div></div>
-<div class="opt ok"><span class="ltr">C</span><div class="obody"><div class="otxt">recompense<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">recommend</div></div></div>
-  <p class="whyline">Only recompense means pay back for a loss. Recommend is to suggest, recognize is to acknowledge, and reconsider is to think again.</p>
-
-  <h3>Advanced challenge <span class="tag">optional · situation</span></h3>
-  <p class="sentence">Which situation best shows recompense?</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">The company sends the farmer a long written apology.</div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">The company invites the farmer to a yearly dinner.</div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">The company adds the farmer's name to the website.</div></div></div>
-<div class="opt ok"><span class="ltr">D</span><div class="obody"><div class="otxt">The company pays a farmer for the ruined crop.<span class="tick">correct</span></div></div></div>
-  <p class="whyline">Paying for the ruined crop is paying back a loss. An apology, a dinner and a mention are gestures, not payment.</p>
-</section>
-<section class="word">
-  <div class="whead">
-    <div class="wnum">14</div>
-    <div>
-      <h2>renovate <span class="pos">v.</span> <span class="ipa">ˈren.ə.veɪt</span></h2>
-      <p class="def"><b>Approved definition:</b> to repair, restore to good condition, make new again.</p>
-      <p class="def"><b>Approved example:</b> <i>The young couple brought in an architect and a contractor to help them renovate the old house.</i></p>
-    </div>
-  </div>
-
-  <h3>Story <span class="tag">clue type: result</span></h3>
-  <div class="story"><p>The house had stood empty for ten years: broken windows, a leaking roof, walls that had lost their plaster.</p>
-<p>The young couple bought it and began to <mark class="tgt">renovate</mark> it, <span class="clue">repairing the roof and restoring every room to how it looked in 1930</span>.</p></div>
-
-  <h3>Question</h3>
-  <p class="q">What does “renovate” mean here?</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">pull it down completely</div><div class="why">They are restoring the rooms, not demolishing them.</div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">rent it out unfurnished</div><div class="why">Renting may come later, but the work described is repair and restoration.</div></div></div>
-<div class="opt ok"><span class="ltr">C</span><div class="obody"><div class="otxt">repair and restore it<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">sell it very quickly</div><div class="why">They have just bought it and are working on it, not selling it.</div></div></div>
-
-  <h3>Hints <span class="tag">on request only</span></h3>
-  <ol class="hints"><li>Read what the couple did to the roof and the rooms.</li><li>Repairing and restoring a ruined house: what is the couple doing to it?</li></ol>
-
-  <h3>Explanation after answering</h3>
-  <p class="explain">They repair the roof and restore every room to its 1930 appearance: to renovate is to repair and bring something back to good condition.</p>
-
-  <h3>Apply in a new sentence</h3>
-  <p class="sentence">They plan to <span class="blank">______</span> the old cinema and reopen it as a library next year.</p>
-  <div class="opt ok"><span class="ltr">A</span><div class="obody"><div class="otxt">renovate<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">demolish</div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">ignore</div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">occupy</div></div></div>
-  <p class="whyline">Only renovate fits a building that is reopened for a new use. Demolish would leave nothing to reopen, and ignore and occupy do not involve repair.</p>
-
-  <h3>Advanced challenge <span class="tag">optional · evidence</span></h3>
-  <p class="sentence">Which detail best shows that the building was renovated?</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">The building stood empty for ten whole years.</div></div></div>
-<div class="opt ok"><span class="ltr">B</span><div class="obody"><div class="otxt">The windows were replaced and the walls plastered.<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">The building was sold to a city family.</div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">The building appeared in a very old photograph.</div></div></div>
-  <p class="whyline">Replacing windows and replastering walls is repair work. Selling, standing empty and appearing in a photo are not.</p>
-</section>
-<section class="word">
-  <div class="whead">
-    <div class="wnum">15</div>
-    <div>
-      <h2>résumé <span class="pos">n.</span> <span class="ipa">ˈrez.ə.meɪ</span></h2>
-      <p class="def"><b>Approved definition:</b> a short paper listing your education and work experience.</p>
-      <p class="def"><b>Approved example:</b> <i>The job applicant attached his résumé to the application.</i></p>
-    </div>
-  </div>
-
-  <h3>Story <span class="tag">clue type: definition in use</span></h3>
-  <div class="story"><p>Before the interview she printed a single page listing her school, her degree and the two restaurants where she had worked.</p>
-<p>She handed the <mark class="tgt">résumé</mark> to the manager, <span class="clue">who read the list of her studies and jobs before asking his first question</span>.</p></div>
-
-  <h3>Question</h3>
-  <p class="q">What does “résumé” mean here?</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">her pay and hours</div><div class="why">Nothing about pay or hours is on the page; it lists school, degree and workplaces.</div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">her home and family</div><div class="why">The page is about her education and work, not her home life.</div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">her health and habits</div><div class="why">Health and habits are not mentioned, and they are not what an interview page lists.</div></div></div>
-<div class="opt ok"><span class="ltr">D</span><div class="obody"><div class="otxt">her studies and jobs<span class="tick">correct</span></div></div></div>
-
-  <h3>Hints <span class="tag">on request only</span></h3>
-  <ol class="hints"><li>Read what was printed on the page she handed over.</li><li>A page listing studies and jobs, given before an interview: what is it?</li></ol>
-
-  <h3>Explanation after answering</h3>
-  <p class="explain">The page lists her school, her degree and the restaurants she worked in, so a résumé is a short paper listing your education and work experience.</p>
-
-  <h3>Apply in a new sentence</h3>
-  <p class="sentence">Before applying for the job, he updated his <span class="blank">______</span> with his latest two positions.</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">reference</div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">contract</div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">schedule</div></div></div>
-<div class="opt ok"><span class="ltr">D</span><div class="obody"><div class="otxt">résumé<span class="tick">correct</span></div></div></div>
-  <p class="whyline">Only a résumé lists your positions for an employer. A reference comes from someone else, a contract follows the offer, and a schedule lists times.</p>
-
-  <h3>Advanced challenge <span class="tag">optional · situation</span></h3>
-  <p class="sentence">Which situation best shows someone using a résumé?</p>
-  <div class="opt ok"><span class="ltr">A</span><div class="obody"><div class="otxt">She hands a page of her jobs to the interviewer.<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">She shows the interviewer a photo of the whole family.</div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">She asks the interviewer how much the job pays her.</div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">She writes her address on a form at the desk.</div></div></div>
-  <p class="whyline">A page of education and jobs is what a résumé is. A photo, a question and an address are not.</p>
-</section>
-<section class="word">
-  <div class="whead">
-    <div class="wnum">16</div>
-    <div>
-      <h2>sullen <span class="pos">adj.</span> <span class="ipa">ˈsʌl.ən</span></h2>
-      <p class="def"><b>Approved definition:</b> quiet and unhappy in a bad mood.</p>
-      <p class="def"><b>Approved example:</b> <i>The sullen student sat down in the back of the classroom.</i></p>
-    </div>
-  </div>
-
-  <h3>Story <span class="tag">clue type: description</span></h3>
-  <div class="story"><p>He answered every question with a single word and would not look up from his plate.</p>
-<p>When his sister made a joke, he pushed his chair back and left the room, and a <mark class="tgt">sullen</mark> silence followed him: <span class="clue">no smile and no word for the rest of the evening</span>.</p></div>
-
-  <h3>Question</h3>
-  <p class="q">What does “sullen” mean here?</p>
-  <div class="opt ok"><span class="ltr">A</span><div class="obody"><div class="otxt">quiet and clearly unhappy<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">loud and very cheerful</div><div class="why">Cheerful people do not leave the table at a joke or stay silent all evening.</div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">polite and rather shy</div><div class="why">Shyness would not explain pushing his chair back and refusing to speak.</div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">tired but quite calm</div><div class="why">Calm does not fit the pushed chair and the silence that follows.</div></div></div>
-
-  <h3>Hints <span class="tag">on request only</span></h3>
-  <ol class="hints"><li>Read what his face and his answers were like all evening.</li><li>No smile and no word, after leaving the table: what mood does that show?</li></ol>
-
-  <h3>Explanation after answering</h3>
-  <p class="explain">One-word answers, no smile and no word for the rest of the evening: sullen means quiet and unhappy in a bad mood.</p>
-
-  <h3>Apply in a new sentence</h3>
-  <p class="sentence">After losing the match, he sat <span class="blank">______</span> in the corner and refused to speak to anyone.</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">sincere</div></div></div>
-<div class="opt ok"><span class="ltr">B</span><div class="obody"><div class="otxt">sullen<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">sudden</div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">solid</div></div></div>
-  <p class="whyline">Only sullen means silent and bad-tempered. Sudden is about timing, solid about hardness, and sincere about honesty.</p>
-
-  <h3>Advanced challenge <span class="tag">optional · situation</span></h3>
-  <p class="sentence">Which situation best shows someone who is sullen?</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">He tells jokes until the whole room laughs.</div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">He argues loudly with everyone in the room.</div></div></div>
-<div class="opt ok"><span class="ltr">C</span><div class="obody"><div class="otxt">He answers in one word and turns away.<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">He asks the teacher for more homework today.</div></div></div>
-  <p class="whyline">Silence and a turned face are a bad mood held quietly. Arguing is loud, and jokes and extra work are not withdrawal.</p>
-</section>
-<section class="word">
-  <div class="whead">
-    <div class="wnum">17</div>
-    <div>
-      <h2>trickle <span class="pos">v., n.</span> <span class="ipa">ˈtrɪk.əl</span></h2>
-      <p class="def"><b>Approved definition:</b> (v.) to flow slowly in a thin stream; (n.) a slow, thin flow of liquid.</p>
-      <p class="def"><b>Approved example:</b> <i>The water began to trickle from the rusty old pipe.</i></p>
-    </div>
-  </div>
-
-  <h3>Story <span class="tag">clue type: description</span></h3>
-  <div class="story"><p>The pipe under the sink had cracked in the frost.</p>
-<p>All morning water <mark class="tgt">trickled</mark> from it, <span class="clue">a thin line of drops that took an hour to fill a single cup</span>.</p></div>
-
-  <h3>Question</h3>
-  <p class="q">What does “trickle” mean here?</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">freeze inside the pipe</div><div class="why">The frost has already cracked the pipe; what is described is water coming out.</div></div></div>
-<div class="opt ok"><span class="ltr">B</span><div class="obody"><div class="otxt">flow in thin drops<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">burst out under pressure</div><div class="why">A burst pipe would fill a cup in seconds, not an hour.</div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">stop completely at once</div><div class="why">Water is still coming out all morning, so it has not stopped.</div></div></div>
-
-  <h3>Hints <span class="tag">on request only</span></h3>
-  <ol class="hints"><li>Read how much water came out and how long it took to fill a cup.</li><li>A thin line of drops, an hour for one cup: how is the water flowing?</li></ol>
-
-  <h3>Explanation after answering</h3>
-  <p class="explain">A thin line of drops that takes an hour to fill one cup: to trickle is to flow slowly in a thin stream.</p>
-
-  <h3>Apply in a new sentence</h3>
-  <p class="sentence">The tap had not been closed properly, and water began to <span class="blank">______</span> onto the floor.</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">tremble</div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">travel</div></div></div>
-<div class="opt ok"><span class="ltr">C</span><div class="obody"><div class="otxt">trickle<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">thunder</div></div></div>
-  <p class="whyline">Only trickle describes water flowing slowly. Thunder is sound, tremble is shaking, and travel is movement from place to place.</p>
-
-  <h3>Advanced challenge <span class="tag">optional · evidence</span></h3>
-  <p class="sentence">Which detail best shows that the water trickled?</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">The pipe was made of old copper.</div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">The sink stood under a small window.</div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">The water in the cup was cold.</div></div></div>
-<div class="opt ok"><span class="ltr">D</span><div class="obody"><div class="otxt">A cup took an hour to fill.<span class="tick">correct</span></div></div></div>
-  <p class="whyline">An hour for one cup is a slow, thin flow. Material, position and temperature say nothing about the flow.</p>
-</section>
-<section class="word">
-  <div class="whead">
-    <div class="wnum">18</div>
-    <div>
-      <h2>trivial <span class="pos">adj.</span> <span class="ipa">ˈtrɪv.i.əl</span></h2>
-      <p class="def"><b>Approved definition:</b> not important; very small in value.</p>
-      <p class="def"><b>Approved example:</b> <i>The general left all trivial details to subordinate officers.</i></p>
-    </div>
-  </div>
-
-  <h3>Story <span class="tag">clue type: definition in use</span></h3>
-  <div class="story"><p>The general left the choice of paper and the spelling of the report to his officers.</p>
-<p>He had time only for decisions that changed the outcome, and he called these <mark class="tgt">trivial</mark> details <span class="clue">too small to spend a whole morning on</span>.</p></div>
-
-  <h3>Question</h3>
-  <p class="q">What does “trivial” mean here?</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">too secret to share</div><div class="why">He gives them to his officers, so they are not secret.</div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">too costly to repeat</div><div class="why">Cost is not mentioned; the point is their size and importance.</div></div></div>
-<div class="opt ok"><span class="ltr">C</span><div class="obody"><div class="otxt">too small to matter<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">too hard to explain</div><div class="why">Nothing suggests the details are difficult, only that they are unimportant.</div></div></div>
-
-  <h3>Hints <span class="tag">on request only</span></h3>
-  <ol class="hints"><li>Read which details the general kept for himself and which he passed on.</li><li>Paper and spelling, too small for a morning: how important are they?</li></ol>
-
-  <h3>Explanation after answering</h3>
-  <p class="explain">He keeps only decisions that change the outcome and leaves paper and spelling behind as too small to spend a morning on: trivial means not important.</p>
-
-  <h3>Apply in a new sentence</h3>
-  <p class="sentence">Do not waste the meeting on <span class="blank">______</span> matters; we have two real decisions to make.</p>
-  <div class="opt ok"><span class="ltr">A</span><div class="obody"><div class="otxt">trivial<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">tropical</div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">tremendous</div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">triangular</div></div></div>
-  <p class="whyline">Only trivial means unimportant. Tropical is climate, tremendous is huge, and triangular is a shape.</p>
-
-  <h3>Advanced challenge <span class="tag">optional · situation</span></h3>
-  <p class="sentence">Which situation best shows a trivial problem?</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">The fire alarm does not work at all.</div></div></div>
-<div class="opt ok"><span class="ltr">B</span><div class="obody"><div class="otxt">The printer is slightly crooked on the desk.<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">The main pipe has burst under the floor.</div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">Half the staff were not paid this month.</div></div></div>
-  <p class="whyline">A crooked printer changes nothing. A burst pipe, unpaid staff and a broken alarm all matter.</p>
-</section>
-<section class="word">
-  <div class="whead">
-    <div class="wnum">19</div>
-    <div>
-      <h2>truce <span class="pos">n.</span> <span class="ipa">truːs</span></h2>
-      <p class="def"><b>Approved definition:</b> a pause in fighting, temporary peace.</p>
-      <p class="def"><b>Approved example:</b> <i>After tense negotiations, the warring nations reluctantly agreed to a five-day truce.</i></p>
-    </div>
-  </div>
-
-  <h3>Story <span class="tag">clue type: result</span></h3>
-  <div class="story"><p>After three weeks of shelling, both sides agreed to stop firing at dawn on Friday.</p>
-<p>The <mark class="tgt">truce</mark> held long enough for <span class="clue">the wounded to be carried out and the kitchens to be restocked</span>.</p></div>
-
-  <h3>Question</h3>
-  <p class="q">What does “truce” mean here?</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">the end of the war</div><div class="why">A truce is temporary. Nothing says the war itself is over.</div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">a new plan for attack</div><div class="why">They stop firing and let the wounded be carried out; that is not an attack.</div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">a new rule about weapons</div><div class="why">No rule about weapons is mentioned, only a halt to the firing.</div></div></div>
-<div class="opt ok"><span class="ltr">D</span><div class="obody"><div class="otxt">a pause in the fighting<span class="tick">correct</span></div></div></div>
-
-  <h3>Hints <span class="tag">on request only</span></h3>
-  <ol class="hints"><li>Read what both sides agreed to do at dawn on Friday.</li><li>They stop firing for a while, then the wounded are moved: what is that pause?</li></ol>
-
-  <h3>Explanation after answering</h3>
-  <p class="explain">Both sides stop firing long enough to carry out the wounded and restock the kitchens, so a truce is a pause in fighting, a temporary peace.</p>
-
-  <h3>Apply in a new sentence</h3>
-  <p class="sentence">The two gangs agreed to a <span class="blank">______</span> until the festival was over, then went back to their quarrel.</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">truck</div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">trust</div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">trace</div></div></div>
-<div class="opt ok"><span class="ltr">D</span><div class="obody"><div class="otxt">truce<span class="tick">correct</span></div></div></div>
-  <p class="whyline">Only truce is a pause in fighting. A truck is a vehicle, trust is belief in someone, and a trace is a small mark.</p>
-
-  <h3>Advanced challenge <span class="tag">optional · evidence</span></h3>
-  <p class="sentence">Which detail best shows that a truce was in force?</p>
-  <div class="opt ok"><span class="ltr">A</span><div class="obody"><div class="otxt">No shots were fired while the wounded moved.<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">Both sides had many soldiers in the valley.</div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">The valley had been quiet for many years.</div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">Both sides badly wanted the same water supply.</div></div></div>
-  <p class="whyline">No firing while the wounded are moved is the pause itself. Numbers, quiet seasons and shared goals are not a truce.</p>
-</section>
-<section class="word">
-  <div class="whead">
-    <div class="wnum">20</div>
-    <div>
-      <h2>vicious <span class="pos">adj.</span> <span class="ipa">ˈvɪʃ.əs</span></h2>
-      <p class="def"><b>Approved definition:</b> very cruel or violent.</p>
-      <p class="def"><b>Approved example:</b> <i>A vicious storm tore branches off the trees.</i></p>
-    </div>
-  </div>
-
-  <h3>Story <span class="tag">clue type: description</span></h3>
-  <div class="story"><p>The storm <span class="clue">tore the roof off the barn and lifted a cart into the field</span>.</p>
-<p>Farmers on the coast called it the most <mark class="tgt">vicious</mark> storm they had seen in thirty years.</p></div>
-
-  <h3>Question</h3>
-  <p class="q">What does “vicious” mean here?</p>
-  <div class="opt ok"><span class="ltr">A</span><div class="obody"><div class="otxt">violent and very destructive<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">short and fairly gentle</div><div class="why">A gentle storm does not tear off roofs or lift carts.</div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">noisy but quite harmless</div><div class="why">The storm has already destroyed a roof, so it is not harmless.</div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">common on that coast</div><div class="why">The farmers call it the worst in thirty years, so it is not common.</div></div></div>
-
-  <h3>Hints <span class="tag">on request only</span></h3>
-  <ol class="hints"><li>Read what the storm did to the barn and the cart.</li><li>A roof torn off and a cart thrown into a field: what kind of storm is that?</li></ol>
-
-  <h3>Explanation after answering</h3>
-  <p class="explain">It tears off a roof and lifts a cart into a field, and the farmers call it the worst in thirty years: vicious means very cruel or violent.</p>
-
-  <h3>Apply in a new sentence</h3>
-  <p class="sentence">The dog gave a <span class="blank">______</span> growl and showed its teeth as we came near the gate.</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">visible</div></div></div>
-<div class="opt ok"><span class="ltr">B</span><div class="obody"><div class="otxt">vicious<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">C</span><div class="obody"><div class="otxt">various</div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">victorious</div></div></div>
-  <p class="whyline">Only vicious means violent and cruel. Various means several, victorious means winning, and visible means able to be seen.</p>
-
-  <h3>Advanced challenge <span class="tag">optional · situation</span></h3>
-  <p class="sentence">Which situation best shows a vicious attack?</p>
-  <div class="opt"><span class="ltr">A</span><div class="obody"><div class="otxt">The dog slept in the shade beside the door.</div></div></div>
-<div class="opt"><span class="ltr">B</span><div class="obody"><div class="otxt">The dog carried a red ball across the garden.</div></div></div>
-<div class="opt ok"><span class="ltr">C</span><div class="obody"><div class="otxt">The dog bit a child and would not stop.<span class="tick">correct</span></div></div></div>
-<div class="opt"><span class="ltr">D</span><div class="obody"><div class="otxt">The dog barked once and ran to its owner.</div></div></div>
-  <p class="whyline">Biting and not letting go is cruel and violent. Barking once, sleeping and carrying a ball are not attacks.</p>
-</section>
-<section class="word">
-  <h3 style="border-top:0;padding-top:0">Answer key</h3>
-  <table class="key">
-    <thead><tr><th>#</th><th>Word</th><th>Infer</th><th>Apply</th><th>Challenge</th></tr></thead>
-    <tbody><tr><td>1</td><td>adjacent</td><td>B</td><td>C</td><td>D</td></tr><tr><td>2</td><td>alight</td><td>C</td><td>A</td><td>B</td></tr><tr><td>3</td><td>barren</td><td>D</td><td>D</td><td>A</td></tr><tr><td>4</td><td>disrupt</td><td>A</td><td>B</td><td>C</td></tr><tr><td>5</td><td>dynasty</td><td>B</td><td>C</td><td>D</td></tr><tr><td>6</td><td>foretaste</td><td>C</td><td>A</td><td>B</td></tr><tr><td>7</td><td>germinate</td><td>D</td><td>D</td><td>A</td></tr><tr><td>8</td><td>humdrum</td><td>A</td><td>B</td><td>C</td></tr><tr><td>9</td><td>hurtle</td><td>B</td><td>C</td><td>D</td></tr><tr><td>10</td><td>insinuate</td><td>C</td><td>A</td><td>B</td></tr><tr><td>11</td><td>interminable</td><td>D</td><td>D</td><td>A</td></tr><tr><td>12</td><td>interrogate</td><td>A</td><td>B</td><td>C</td></tr><tr><td>13</td><td>recompense</td><td>B</td><td>C</td><td>D</td></tr><tr><td>14</td><td>renovate</td><td>C</td><td>A</td><td>B</td></tr><tr><td>15</td><td>résumé</td><td>D</td><td>D</td><td>A</td></tr><tr><td>16</td><td>sullen</td><td>A</td><td>B</td><td>C</td></tr><tr><td>17</td><td>trickle</td><td>B</td><td>C</td><td>D</td></tr><tr><td>18</td><td>trivial</td><td>C</td><td>A</td><td>B</td></tr><tr><td>19</td><td>truce</td><td>D</td><td>D</td><td>A</td></tr><tr><td>20</td><td>vicious</td><td>A</td><td>B</td><td>C</td></tr></tbody>
-  </table>
-  <footer class="end">Every infer set has four options of the same part of speech and the same word count, one of them correct, and the correct letter is spread evenly across A–D. Apply and challenge follow the same rule.</footer>
-</section>
+  <button id="jump" class="jumpbtn" aria-expanded="false" aria-controls="chips">Jump to a word ▾</button>
+  <button id="answers">Hide answers</button>
+  <input id="q" type="search" placeholder="Find a word">
+</div>
+  <div class="chips" id="chips"><a class="chip" href="#w-adjacent">1. adjacent</a><a class="chip" href="#w-alight">2. alight</a><a class="chip" href="#w-barren">3. barren</a><a class="chip" href="#w-disrupt">4. disrupt</a><a class="chip" href="#w-dynasty">5. dynasty</a><a class="chip" href="#w-foretaste">6. foretaste</a><a class="chip" href="#w-germinate">7. germinate</a><a class="chip" href="#w-humdrum">8. humdrum</a><a class="chip" href="#w-hurtle">9. hurtle</a><a class="chip" href="#w-insinuate">10. insinuate</a><a class="chip" href="#w-interminable">11. interminable</a><a class="chip" href="#w-interrogate">12. interrogate</a><a class="chip" href="#w-recompense">13. recompense</a><a class="chip" href="#w-renovate">14. renovate</a><a class="chip" href="#w-résumé">15. résumé</a><a class="chip" href="#w-sullen">16. sullen</a><a class="chip" href="#w-trickle">17. trickle</a><a class="chip" href="#w-trivial">18. trivial</a><a class="chip" href="#w-truce">19. truce</a><a class="chip" href="#w-vicious">20. vicious</a></div>
+  <article class="word" id="w-adjacent" data-word="adjacent">
+  <h2><span class="num">1</span> adjacent <span class="meta-inline">adj. · /əˈdʒeɪ.sənt/ · description</span></h2>
+  <p class="meta"><b>Meaning.</b> near, next to, adjoining. &nbsp; <b>Forms.</b> adjacently; noun adjacency &nbsp; <b>Synonyms.</b> neighboring, adjoining</p>
+  <p class="story">The bakery and the flower shop share a wall. A connecting door allowed customers to walk directly from one room into the other, and the owners left it open all day, so the smell of bread drifted through the buckets of roses.</p>
+  <section class="lvlblk" data-level="foundation"><h4>Foundation: meaning from the story</h4><p class="hints"><b>Hints.</b> Pay attention to how customers move between the two rooms. · What does the connecting door suggest about where each shop is?</p><p class="q">The bakery and the flower shop are ______, so customers can walk from one into the other without going outside.</p><ul class="opts"><li class=""><span class="k">•</span> separate</li><li class="ok"><span class="k">✓</span> adjacent</li><li class=""><span class="k">•</span> distant</li><li class=""><span class="k">•</span> vacant</li></ul><p class="ex">Adjacent means near, next to, adjoining. The shared wall and the connecting door show the two shops sit side by side.</p><p class="wl"><b>Why each other choice fails</b></p><ul class="why"><li>Separate shops would not share a wall or a door, and customers would have to step outside to move between them.</li><li>Distant contradicts the shared wall: the two rooms touch.</li><li>Vacant is about a building with nobody in it, and both shops are open all day with customers walking through.</li></ul><p class="more"><b>Explore more.</b> The story never uses the word next to. It shows the relationship instead: one wall, one door, one shared smell. A description clue works that way, by giving you the arrangement rather than its name.</p></section>
+  <section class="lvlblk" data-level="practice"><h4>Practice: a new situation</h4><p class="q">In the school library, the reference desk sits ______ to the computer room, so a student can ask a question and be at a screen in three steps.</p><ul class="opts"><li class="ok"><span class="k">✓</span> adjacent</li><li class=""><span class="k">•</span> unrelated</li><li class=""><span class="k">•</span> remote</li><li class=""><span class="k">•</span> crowded</li></ul><p class="ex">Three steps between the two places is what adjacent describes.</p></section>
+  <section class="lvlblk" data-level="advanced"><h4>Advanced: telling close words apart</h4><p class="q">Which sentence uses adjacent correctly, with the most precise meaning?</p><ul class="opts"><li class=""><span class="k">•</span> The two houses are adjacent, with a garden between them.</li><li class="ok"><span class="k">✓</span> The two houses are adjacent, sharing one wall.</li><li class=""><span class="k">•</span> The two houses are adjacent, one in this town and one in the next.</li><li class=""><span class="k">•</span> The two houses are adjacent, and both are empty.</li></ul><p class="ex">Adjacent means next to, touching or sharing a boundary. A garden between them is near, not adjacent; separate towns are neither; being empty says nothing about position.</p><p class="teach"><b>The distinction.</b> Near and adjacent are not the same. Adjacent carries contact: a shared wall, a shared boundary, a shared edge.</p></section>
+  <section class="lvlblk" data-level="challenge"><h4>Challenge: deeper application</h4><p class="q">A seating chart places three students in adjacent desks. Two of them keep talking, and the teacher moves one to a desk across the room. What problem did the teacher solve, and what does the word adjacent explain about why the talking happened?</p><p class="written">Written response. Answer in full sentences, then check what a strong answer covers.</p><ol class="open"><li>Rewrite the seating sentence using near instead of adjacent, and say what the rewrite loses.</li><li>Name one place in this school where two areas are adjacent, and describe the boundary between them.</li></ol></section>
+  <p class="rev"><b>Spaced review.</b> Day 3: Choose the better word and say why: the two classrooms are adjacent / nearby, with a shared door. · Day 10: Describe your seat in this room using adjacent, naming exactly what it touches. · Day 21: A shop advertises a room &quot;adjacent to the main hall&quot;. Write what a customer should expect about the wall between them.</p>
+</article><article class="word" id="w-alight" data-word="alight">
+  <h2><span class="num">2</span> alight <span class="meta-inline">v., adj. · /əˈlaɪt/ · example</span></h2>
+  <p class="meta"><b>Meaning.</b> (v.) to get down from, step down from; (adj.) lighted up. &nbsp; <b>Forms.</b> alights, alighted, alighting &nbsp; <b>Synonyms.</b> descend, disembark</p>
+  <p class="story">The bus stopped at the edge of the square and the doors folded open. Passengers stepped down one by one onto the pavement, stretching and looking for their luggage. Behind them, the windows of the shops along the street were still glowing, and the square was bright enough to read a newspaper.</p>
+  <section class="lvlblk" data-level="foundation"><h4>Foundation: meaning from the story</h4><p class="hints"><b>Hints.</b> Look at what the passengers do with their feet when the doors open. · Which of these words describes getting off a vehicle rather than getting on one?</p><p class="q">The passengers ______ from the bus and looked for their luggage.</p><ul class="opts"><li class="ok"><span class="k">✓</span> alighted</li><li class=""><span class="k">•</span> boarded</li><li class=""><span class="k">•</span> departed</li><li class=""><span class="k">•</span> returned</li></ul><p class="ex">Alight means to get down from or step down from a vehicle. The passengers stepping down onto the pavement are alighting.</p><p class="wl"><b>Why each other choice fails</b></p><ul class="why"><li><b>boarded</b> Boarding is the opposite direction: getting on the bus, not stepping down from it.</li><li><b>departed</b> Departing means leaving a place, and the bus is the thing that departs, not the passengers stepping onto the pavement.</li><li><b>returned</b> Returning says nothing about the movement from the bus to the street.</li></ul><p class="more"><b>Explore more.</b> The story uses the word twice, in two senses. Passengers alight from a bus, and the shop windows are alight, meaning lit up. One word, two jobs: an action and a description.</p></section>
+  <section class="lvlblk" data-level="practice"><h4>Practice: a new situation</h4><p class="q">Second sense. By seven in the evening the whole street was ______ with shop lights and strings of bulbs.</p><ul class="opts"><li class="ok"><span class="k">✓</span> alight</li><li class=""><span class="k">•</span> empty</li><li class=""><span class="k">•</span> crowded</li><li class=""><span class="k">•</span> closed</li></ul><p class="ex">Here alight is the adjective: lit up. Lights and bulbs are what make a street alight.</p></section>
+  <section class="lvlblk" data-level="advanced"><h4>Advanced: telling close words apart</h4><p class="q">Which sentence uses alight in the sense of being lit up?</p><ul class="opts"><li class=""><span class="k">•</span> The passengers alighted at the last stop.</li><li class="ok"><span class="k">✓</span> The hall was alight with candles.</li><li class=""><span class="k">•</span> She alighted from the train with her bag.</li><li class=""><span class="k">•</span> We alighted carefully on the wet step.</li></ul><p class="ex">Only the candles describe a state of being lit. The other three describe the action of getting down.</p><p class="teach"><b>The distinction.</b> The same word can be a verb and an adjective. The grammar tells you which sense is at work: a form of be plus alight is the adjective.</p></section>
+  <section class="lvlblk" data-level="challenge"><h4>Challenge: deeper application</h4><p class="q">A station announcement says: &quot;Passengers alighting at the next stop should have their tickets ready.&quot; A notice on the platform reads: &quot;The waiting room is alight until midnight.&quot; Explain why the same word appears twice and what each one tells a traveler to do.</p><p class="written">Written response. Answer in full sentences, then check what a strong answer covers.</p><ol class="open"><li>Write one sentence using alight as a verb and one using it as an adjective.</li><li>Why would a sign writer avoid the adjective sense near a bus door?</li></ol></section>
+  <p class="rev"><b>Spaced review.</b> Day 3: Fill in: passengers ______ from the train; the windows were ______ with candles. · Day 10: Write a two-line notice for a station that uses alight in both senses correctly. · Day 21: Explain to a younger student why &quot;the bus alighted&quot; is wrong but &quot;the passengers alighted&quot; is right.</p>
+</article><article class="word" id="w-barren" data-word="barren">
+  <h2><span class="num">3</span> barren <span class="meta-inline">adj. · /ˈbær.ən/ · contrast</span></h2>
+  <p class="meta"><b>Meaning.</b> not productive, bare. &nbsp; <b>Forms.</b> barrenness; barrens &nbsp; <b>Synonyms.</b> unproductive, bare</p>
+  <p class="story">The field on the left of the road had been worked for a hundred years and still carried rows of wheat to the fence line. The field on the right had been cleared and planted twice, and both times the soil gave nothing back: no shoots, no weeds, not even moss between the stones.</p>
+  <section class="lvlblk" data-level="foundation"><h4>Foundation: meaning from the story</h4><p class="hints"><b>Hints.</b> Compare the two fields. Which one is doing the work the other cannot? · The list of things that do not grow tells you what the field lacks.</p><p class="q">Unlike the field that still grew wheat, the field on the right was ______.</p><ul class="opts"><li class=""><span class="k">•</span> fertile</li><li class="ok"><span class="k">✓</span> barren</li><li class=""><span class="k">•</span> crowded</li><li class=""><span class="k">•</span> sheltered</li></ul><p class="ex">Barren means not productive, bare. The field that gives nothing back is barren, and the field of wheat beside it shows the difference.</p><p class="wl"><b>Why each other choice fails</b></p><ul class="why"><li>Fertile is the opposite: the field of wheat is fertile, and the right-hand field is the one with nothing in it.</li><li>Crowded describes too much growing, and the problem here is nothing growing at all.</li><li>Sheltered is about protection from weather, which the story never mentions.</li></ul><p class="more"><b>Explore more.</b> The clue is contrast: the story builds a working field first, then shows the empty one, so the meaning arrives from the comparison rather than from a definition.</p></section>
+  <section class="lvlblk" data-level="practice"><h4>Practice: a new situation</h4><p class="q">After the volcano, the slopes were ______ for years: farmers could not grow a single crop on the ash.</p><ul class="opts"><li class="ok"><span class="k">✓</span> barren</li><li class=""><span class="k">•</span> fertile</li><li class=""><span class="k">•</span> profitable</li><li class=""><span class="k">•</span> sheltered</li></ul><p class="ex">No crop can be grown, which is exactly what barren describes.</p></section>
+  <section class="lvlblk" data-level="advanced"><h4>Advanced: telling close words apart</h4><p class="q">Which sentence uses barren in a way that fits its meaning best?</p><ul class="opts"><li class="ok"><span class="k">✓</span> The meeting was barren of new ideas.</li><li class=""><span class="k">•</span> The meeting was barren of people.</li><li class=""><span class="k">•</span> The meeting was barren and lasted two hours.</li><li class=""><span class="k">•</span> The meeting was barren, so it ended early.</li></ul><p class="ex">Barren of ideas is the figurative use: producing nothing of value. &quot;Barren of people&quot; confuses it with empty of people, and the other two say nothing about productivity.</p><p class="teach"><b>The distinction.</b> Barren moves easily from land to effort. A barren field grows nothing; a barren discussion produces nothing.</p></section>
+  <section class="lvlblk" data-level="challenge"><h4>Challenge: deeper application</h4><p class="q">A report calls a stretch of land &quot;barren&quot; while a local farmer calls the same land &quot;resting&quot;. Both are describing the same field. What does each word claim, and which one is a judgment rather than a description?</p><p class="written">Written response. Answer in full sentences, then check what a strong answer covers.</p><ol class="open"><li>Rewrite the farmer&#x27;s sentence so it stays accurate without contradicting the report.</li><li>Name one other word in this unit that changes meaning depending on who is speaking.</li></ol></section>
+  <p class="rev"><b>Spaced review.</b> Day 3: Choose the word that fits: after two failed harvests the soil was ______ (barren / crowded). · Day 10: Describe a place you know that is barren, and say what makes it unproductive. · Day 21: Use barren in a figurative sentence about a conversation, then explain the comparison.</p>
+</article><article class="word" id="w-disrupt" data-word="disrupt">
+  <h2><span class="num">4</span> disrupt <span class="meta-inline">v. · /dɪsˈrʌpt/ · cause-effect</span></h2>
+  <p class="meta"><b>Meaning.</b> to break up, disturb. &nbsp; <b>Forms.</b> disrupts, disrupted, disrupting; noun disruption; adjective disruptive &nbsp; <b>Synonyms.</b> interrupt, disturb</p>
+  <p class="story">The fire alarm rang for eleven seconds and stopped. Nobody left the building, and no smoke was found, but the lesson never recovered: the teacher lost the thread of the explanation, three students never got their questions answered, and the class spent the last ten minutes working out what had happened.</p>
+  <section class="lvlblk" data-level="foundation"><h4>Foundation: meaning from the story</h4><p class="hints"><b>Hints.</b> Look at what happened to the lesson after the alarm, not at what happened to the building. · The word you need describes breaking the flow of something, not ending it.</p><p class="q">The false alarm ______ the lesson, even though nobody left the room.</p><ul class="opts"><li class="ok"><span class="k">✓</span> disrupted</li><li class=""><span class="k">•</span> completed</li><li class=""><span class="k">•</span> attended</li><li class=""><span class="k">•</span> scheduled</li></ul><p class="ex">Disrupt means to break up or disturb. The alarm broke the lesson up, and the effects are listed for you.</p><p class="wl"><b>Why each other choice fails</b></p><ul class="why"><li>Completed is the opposite: the lesson did not finish the way it was meant to.</li><li>Attended describes being present, and the class was present before the alarm as well.</li><li>Scheduled is about planning a time, and the alarm was not part of any plan.</li></ul><p class="more"><b>Explore more.</b> Note what the story does not say. Nothing was canceled and nobody was sent out. A disruption does not have to stop something completely; it is enough that the flow is broken and the work has to be rebuilt.</p></section>
+  <section class="lvlblk" data-level="practice"><h4>Practice: a new situation</h4><p class="q">A road repair closed one lane for a week. Traffic still moved, but every journey took twenty minutes longer. The repair ______ the morning commute.</p><ul class="opts"><li class="ok"><span class="k">✓</span> disrupted</li><li class=""><span class="k">•</span> replaced</li><li class=""><span class="k">•</span> recorded</li><li class=""><span class="k">•</span> approved</li></ul><p class="ex">The commute still happened but was broken up and slowed, which is what disrupting looks like in practice.</p></section>
+  <section class="lvlblk" data-level="advanced"><h4>Advanced: telling close words apart</h4><p class="q">Which pair shows the difference between disrupting something and destroying it?</p><ul class="opts"><li class="ok"><span class="k">✓</span> The storm disrupted the match; the storm destroyed the stadium.</li><li class=""><span class="k">•</span> The storm disrupted the match; the storm delayed the match.</li><li class=""><span class="k">•</span> The storm disrupted the match; the storm interrupted the match.</li><li class=""><span class="k">•</span> The storm disrupted the match; the storm ruined the match.</li></ul><p class="ex">Disruption breaks the normal course and leaves something to return to; destruction removes it. The other pairs are near-synonyms that do not mark the difference.</p><p class="teach"><b>The distinction.</b> A disruption is usually temporary and often partial. That is why a school can be disrupted for an hour and still finish the day.</p></section>
+  <section class="lvlblk" data-level="challenge"><h4>Challenge: deeper application</h4><p class="q">A student says the fire alarm &quot;destroyed the lesson&quot;. The teacher says it &quot;disrupted the lesson&quot;. Both saw the same eleven seconds. Which word would you use in a report to the principal, and what does your choice claim about the lesson?</p><p class="written">Written response. Answer in full sentences, then check what a strong answer covers.</p><ol class="open"><li>Describe one disruption this week that did not stop anything completely.</li><li>Rewrite the alarm sentence so it describes a disruption that was repaired by the end of the lesson.</li></ol></section>
+  <p class="rev"><b>Spaced review.</b> Day 3: Which is a disruption rather than an ending: a delayed bus or a canceled bus? Explain. · Day 10: Write a sentence about a disrupted plan that still finished. · Day 21: Explain why newspapers use disrupt for technology and destroy for buildings.</p>
+</article><article class="word" id="w-dynasty" data-word="dynasty">
+  <h2><span class="num">5</span> dynasty <span class="meta-inline">n. · /ˈdɪn.ə.sti/ · definition</span></h2>
+  <p class="meta"><b>Meaning.</b> a family that rules a country for many years. &nbsp; <b>Forms.</b> dynasties; adjective dynastic &nbsp; <b>Synonyms.</b> house, line</p>
+  <p class="story">For nearly three hundred years the same family held the throne. Power passed from father to son, and when there was no son it passed to a brother or a nephew, always within the same house. Fourteen rulers came and went, and every one of them carried the same family name.</p>
+  <section class="lvlblk" data-level="foundation"><h4>Foundation: meaning from the story</h4><p class="hints"><b>Hints.</b> Follow the throne: who hands it to whom? · The answer is about a family, not about a single ruler.</p><p class="q">The country was ruled for three centuries by a single ______.</p><ul class="opts"><li class="ok"><span class="k">✓</span> dynasty</li><li class=""><span class="k">•</span> republic</li><li class=""><span class="k">•</span> council</li><li class=""><span class="k">•</span> treaty</li></ul><p class="ex">A dynasty is a family that rules a country for many years. Fourteen rulers from one family, over three centuries, is a dynasty.</p><p class="wl"><b>Why each other choice fails</b></p><ul class="why"><li><b>republic</b> A republic is a state without a monarch, and this country has a throne and fourteen rulers in one line.</li><li><b>council</b> A council is a group that decides together, and the story shows one family handing power down.</li><li><b>treaty</b> A treaty is an agreement between states, and it does not rule anything.</li></ul><p class="more"><b>Explore more.</b> The clue is definition in context: the story spells out the meaning without using a dictionary sentence. Rule passing inside one family is the defining detail.</p></section>
+  <section class="lvlblk" data-level="practice"><h4>Practice: a new situation</h4><p class="q">Historians date the end of the ______ to the year the last ruler died without an heir, after which the country became a republic.</p><ul class="opts"><li class="ok"><span class="k">✓</span> dynasty</li><li class=""><span class="k">•</span> election</li><li class=""><span class="k">•</span> constitution</li><li class=""><span class="k">•</span> alliance</li></ul><p class="ex">An heir is what a ruling family needs, so the thing that ends when the heirs run out is the dynasty.</p></section>
+  <section class="lvlblk" data-level="advanced"><h4>Advanced: telling close words apart</h4><p class="q">Which sentence uses dynasty most precisely?</p><ul class="opts"><li class="ok"><span class="k">✓</span> The Ming dynasty ruled China for almost three hundred years.</li><li class=""><span class="k">•</span> The Ming dynasty ruled for one generation.</li><li class=""><span class="k">•</span> The Ming dynasty was elected by the people.</li><li class=""><span class="k">•</span> The Ming dynasty met every Thursday.</li></ul><p class="ex">A dynasty spans generations over a long period. One generation is too short to be the defining case, election contradicts inheritance, and a weekly meeting is a committee.</p><p class="teach"><b>The distinction.</b> Keep the time scale. A dynasty is measured in generations and centuries, not in years or in one reign.</p></section>
+  <section class="lvlblk" data-level="challenge"><h4>Challenge: deeper application</h4><p class="q">A sports writer says a club has become &quot;a dynasty&quot;. Nothing about a throne or a country is involved. What is the writer borrowing from the word, and what would have to be true of the club for the word to be fair?</p><p class="written">Written response. Answer in full sentences, then check what a strong answer covers.</p><ol class="open"><li>Name a family or a team whose success passed from one generation to the next, and say what passed.</li><li>Write one sentence using dynasty literally and one figuratively.</li></ol></section>
+  <p class="rev"><b>Spaced review.</b> Day 3: Choose: a line of rulers from one family is a ______ (dynasty / council). · Day 10: Explain in one sentence what ends a dynasty. · Day 21: Use dynasty about a team or a business, then explain what makes the comparison work.</p>
+</article><article class="word" id="w-foretaste" data-word="foretaste">
+  <h2><span class="num">6</span> foretaste <span class="meta-inline">n. · /ˈfɔː.teɪst/ · inference</span></h2>
+  <p class="meta"><b>Meaning.</b> a small sample of something that is coming later. &nbsp; <b>Forms.</b> foretastes &nbsp; <b>Synonyms.</b> preview, sample</p>
+  <p class="story">The team played the first ten minutes of the season&#x27;s opening match in a closed practice hall, with no crowd and no cameras. Coaches who watched it said the second half of the season would be decided by the same two players. Nothing had been won or lost yet, and everyone left talking about what was still to come.</p>
+  <section class="lvlblk" data-level="foundation"><h4>Foundation: meaning from the story</h4><p class="hints"><b>Hints.</b> Notice the order: the ten minutes came before the season, not after it. · The word you need describes a small piece of something larger that has not arrived yet.</p><p class="q">Ten closed minutes of practice gave the coaches a ______ of the season ahead.</p><ul class="opts"><li class=""><span class="k">•</span> memory</li><li class="ok"><span class="k">✓</span> foretaste</li><li class=""><span class="k">•</span> record</li><li class=""><span class="k">•</span> summary</li></ul><p class="ex">A foretaste is a small sample of something still to come. Ten minutes showed the shape of a season that has not started.</p><p class="wl"><b>Why each other choice fails</b></p><ul class="why"><li><b>memory</b> A memory looks backward at something finished, and the season has not begun.</li><li><b>record</b> A record is a full account of what happened, and ten minutes is neither full nor final.</li><li><b>summary</b> A summary condenses something that already exists, and here nothing has been played yet.</li></ul><p class="more"><b>Explore more.</b> The clue is inference: nothing is defined. The phrase what was still to come, set against what had already happened, tells you the sample came first and the rest is ahead.</p></section>
+  <section class="lvlblk" data-level="practice"><h4>Practice: a new situation</h4><p class="q">The first chapter was published online a year before the novel appeared. Readers called it a ______ of the book to come.</p><ul class="opts"><li class="ok"><span class="k">✓</span> foretaste</li><li class=""><span class="k">•</span> reprint</li><li class=""><span class="k">•</span> review</li><li class=""><span class="k">•</span> index</li></ul><p class="ex">One chapter, published early, giving a sense of the whole: that is a foretaste.</p></section>
+  <section class="lvlblk" data-level="advanced"><h4>Advanced: telling close words apart</h4><p class="q">Which sentence uses foretaste correctly?</p><ul class="opts"><li class="ok"><span class="k">✓</span> The cold morning was a foretaste of winter.</li><li class=""><span class="k">•</span> The cold morning was a foretaste of yesterday.</li><li class=""><span class="k">•</span> The cold morning was a foretaste of the cold morning.</li><li class=""><span class="k">•</span> The cold morning was a foretaste that had already ended.</li></ul><p class="ex">A foretaste points forward. Yesterday and itself are not ahead, and something already ended cannot be sampled in advance.</p><p class="teach"><b>The distinction.</b> Direction matters: a foretaste always points at what is coming, never at what has gone.</p></section>
+  <section class="lvlblk" data-level="challenge"><h4>Challenge: deeper application</h4><p class="q">A school runs one trial day of a new timetable in June, before adopting it in September. A parent calls the trial day &quot;a foretaste&quot;. What does the parent expect the trial to show, and what could the trial fail to show about September?</p><p class="written">Written response. Answer in full sentences, then check what a strong answer covers.</p><ol class="open"><li>Name one thing you have had a foretaste of this year, and say what it predicted.</li><li>Write a sentence using foretaste about a food, then explain the comparison.</li></ol></section>
+  <p class="rev"><b>Spaced review.</b> Day 3: Fill in: the first rehearsal gave us a ______ of the concert. · Day 10: Describe a foretaste you experienced, using the word itself. · Day 21: Explain why a foretaste can mislead, using an example.</p>
+</article><article class="word" id="w-germinate" data-word="germinate">
+  <h2><span class="num">7</span> germinate <span class="meta-inline">v. · /ˈdʒɜː.mɪ.neɪt/ · cause-effect</span></h2>
+  <p class="meta"><b>Meaning.</b> to begin to grow, come into being. &nbsp; <b>Forms.</b> germinates, germinated, germinating; noun germination &nbsp; <b>Synonyms.</b> sprout, bud</p>
+  <p class="story">The seeds had absorbed enough water, and tiny roots were beginning to emerge. Record the day each root first breaks through its seed coat, the teacher said, and by Friday the trays on the windowsill had turned from bare soil into rows of small green shoots.</p>
+  <section class="lvlblk" data-level="foundation"><h4>Foundation: meaning from the story</h4><p class="hints"><b>Hints.</b> Follow the water: what does it set off inside the seed? · Which word describes the very beginning of growth rather than its later stages?</p><p class="q">The seeds had absorbed enough water, and tiny roots were beginning to emerge. They had started to ______.</p><ul class="opts"><li class=""><span class="k">•</span> mature</li><li class=""><span class="k">•</span> decay</li><li class="ok"><span class="k">✓</span> germinate</li><li class=""><span class="k">•</span> reproduce</li></ul><p class="ex">Germinate means to begin to grow. Water, then a root breaking the seed coat, is the start of growth.</p><p class="wl"><b>Why each other choice fails</b></p><ul class="why"><li>Mature means fully grown, and these seeds have only just broken open.</li><li>Decay is breaking down, and the story describes roots appearing, which is growth.</li><li><b>reproduce</b> Reproducing is making new plants, which comes long after a seed starts growing.</li></ul><p class="more"><b>Explore more.</b> The story gives the cause (enough water) and the effect (roots emerging), which is how a cause-and-effect clue works. Mature and reproduce come later in a plant&#x27;s life; germinate is the first step.</p></section>
+  <section class="lvlblk" data-level="practice"><h4>Practice: a new situation</h4><p class="q">Keep the tray warm and damp, and most of the seeds will ______ within ten days.</p><ul class="opts"><li class="ok"><span class="k">✓</span> germinate</li><li class=""><span class="k">•</span> harvest</li><li class=""><span class="k">•</span> wilt</li><li class=""><span class="k">•</span> dry</li></ul><p class="ex">Warmth and moisture are what start growth, so the seeds germinate.</p></section>
+  <section class="lvlblk" data-level="advanced"><h4>Advanced: telling close words apart</h4><p class="q">Which sentence uses germinate figuratively but correctly?</p><ul class="opts"><li class="ok"><span class="k">✓</span> The idea germinated over the summer and became a club in September.</li><li class=""><span class="k">•</span> The idea germinated and was forgotten the same day.</li><li class=""><span class="k">•</span> The idea germinated because it was already finished.</li><li class=""><span class="k">•</span> The idea germinated, so nobody spoke of it again.</li></ul><p class="ex">Figurative germination is an idea starting to grow into something. Forgetting it, finishing it first, or silence afterwards all contradict growth.</p><p class="teach"><b>The distinction.</b> The figurative use keeps the plant logic: something small, then conditions, then growth into something visible.</p></section>
+  <section class="lvlblk" data-level="challenge"><h4>Challenge: deeper application</h4><p class="q">A teacher says an idea &quot;germinated&quot; in a class discussion. A second teacher says the idea &quot;was planted&quot; in that discussion. What is the difference between planting and germinating, and which one claims the students did something?</p><p class="written">Written response. Answer in full sentences, then check what a strong answer covers.</p><ol class="open"><li>Describe a plan of yours that germinated slowly, and name what watered it.</li><li>Write one sentence with germinate about a rumour, then say what makes the comparison work.</li></ol></section>
+  <p class="rev"><b>Spaced review.</b> Day 3: Choose: seeds begin to grow when they ______ (germinate / mature). · Day 10: Use germinate about a plant and about an idea, in two sentences. · Day 21: Explain what conditions a seed needs before it can germinate.</p>
+</article><article class="word" id="w-humdrum" data-word="humdrum">
+  <h2><span class="num">8</span> humdrum <span class="meta-inline">adj. · /ˈhʌm.drʌm/ · description</span></h2>
+  <p class="meta"><b>Meaning.</b> ordinary, dull, routine, without variation. &nbsp; <b>Forms.</b> humdrum (no comparative in common use) &nbsp; <b>Synonyms.</b> monotonous, uneventful</p>
+  <p class="story">Every morning for six months, Omar entered the same figures into the same spreadsheet, in the same order, at the same desk. The numbers changed; nothing else did. He could have done the first hour of the day with his eyes closed, and by March he had started to.</p>
+  <section class="lvlblk" data-level="foundation"><h4>Foundation: meaning from the story</h4><p class="hints"><b>Hints.</b> Count how many things in the story stay the same. · The word you need is about routine, not about difficulty.</p><p class="q">After months of entering the same figures into the same spreadsheet every morning, Omar found his work increasingly ______.</p><ul class="opts"><li class=""><span class="k">•</span> demanding</li><li class="ok"><span class="k">✓</span> humdrum</li><li class=""><span class="k">•</span> unpredictable</li><li class=""><span class="k">•</span> rewarding</li></ul><p class="ex">Humdrum means ordinary, dull and routine. The repetition in the story, and the line that nothing else changed, describe exactly that.</p><p class="wl"><b>Why each other choice fails</b></p><ul class="why"><li>Demanding means hard work that takes effort, and the story says he could do it with his eyes closed.</li><li>Unpredictable means it changes without warning, and the point is that nothing changes.</li><li>Rewarding means satisfying, and the story shows the opposite feeling.</li></ul><p class="more"><b>Explore more.</b> The clue is description: the story never uses the word dull. It stacks the details that add up to dullness, then lets the reader feel the six months.</p></section>
+  <section class="lvlblk" data-level="practice"><h4>Practice: a new situation</h4><p class="q">The job paid well, but the work was ______: the same three forms, the same eight hours, the same silence.</p><ul class="opts"><li class="ok"><span class="k">✓</span> humdrum</li><li class=""><span class="k">•</span> risky</li><li class=""><span class="k">•</span> urgent</li><li class=""><span class="k">•</span> creative</li></ul><p class="ex">Sameness over and over is humdrum, whatever the pay.</p></section>
+  <section class="lvlblk" data-level="advanced"><h4>Advanced: telling close words apart</h4><p class="q">Which pair makes the clearest difference between humdrum and easy?</p><ul class="opts"><li class="ok"><span class="k">✓</span> The task was humdrum but difficult; the task was easy but varied.</li><li class=""><span class="k">•</span> The task was humdrum and easy; the task was dull and simple.</li><li class=""><span class="k">•</span> The task was humdrum; the task was humdrum too.</li><li class=""><span class="k">•</span> The task was easy; the task was easy as well.</li></ul><p class="ex">Humdrum is about repetition and dullness, not about effort. Only the first pair separates the two ideas.</p><p class="teach"><b>The distinction.</b> Something can be hard and humdrum, or easy and exciting. The word marks sameness, not difficulty.</p></section>
+  <section class="lvlblk" data-level="challenge"><h4>Challenge: deeper application</h4><p class="q">A worker says the job is humdrum. The manager says the job is consistent. Both describe the same routine. What does each word emphasise, and which would you put in a job advertisement?</p><p class="written">Written response. Answer in full sentences, then check what a strong answer covers.</p><ol class="open"><li>Rewrite the manager&#x27;s sentence so it is honest without using humdrum.</li><li>Describe one humdrum task in your week and one way to make it less so.</li></ol></section>
+  <p class="rev"><b>Spaced review.</b> Day 3: Choose: the same routine every day is ______ (humdrum / urgent). · Day 10: Write a sentence about a humdrum journey. · Day 21: Explain why humdrum is about repetition rather than difficulty.</p>
+</article><article class="word" id="w-hurtle" data-word="hurtle">
+  <h2><span class="num">9</span> hurtle <span class="meta-inline">v. · /ˈhɜː.təl/ · example</span></h2>
+  <p class="meta"><b>Meaning.</b> to move very fast, often out of control. &nbsp; <b>Forms.</b> hurtles, hurtled, hurtling &nbsp; <b>Synonyms.</b> speed, race, catapult</p>
+  <p class="story">After separating from its booster rocket, the capsule began to fall back through the atmosphere at nineteen thousand miles an hour. The crew had no control over the speed, only over the angle, and for four minutes the windows glowed orange as the air itself burned around them.</p>
+  <section class="lvlblk" data-level="foundation"><h4>Foundation: meaning from the story</h4><p class="hints"><b>Hints.</b> Look at how fast it is moving, and at who is in control of that. · Three of these words describe slow or gentle movement.</p><p class="q">After separating from its booster rocket, the capsule began to ______ through the atmosphere.</p><ul class="opts"><li class=""><span class="k">•</span> drift</li><li class="ok"><span class="k">✓</span> hurtle</li><li class=""><span class="k">•</span> settle</li><li class=""><span class="k">•</span> crawl</li></ul><p class="ex">Hurtle means to move very fast, often out of control. Nineteen thousand miles an hour with no control of the speed is exactly that.</p><p class="wl"><b>Why each other choice fails</b></p><ul class="why"><li>Drifting is slow, unpowered movement, and the capsule is crossing the sky at nineteen thousand miles an hour.</li><li><b>settle</b> Settling is coming gently to rest, which is the end of the journey, not this part of it.</li><li>Crawling is the slowest movement in the set, and the story&#x27;s number rules it out.</li></ul><p class="more"><b>Explore more.</b> The clue is a worked example: the story gives one concrete case and lets the speed do the teaching. Drift, settle and crawl all describe the opposite kind of movement.</p></section>
+  <section class="lvlblk" data-level="practice"><h4>Practice: a new situation</h4><p class="q">The bicycle came off the ramp and ______ down the hill, the rider&#x27;s hands tight on the bars.</p><ul class="opts"><li class="ok"><span class="k">✓</span> hurtled</li><li class=""><span class="k">•</span> parked</li><li class=""><span class="k">•</span> waited</li><li class=""><span class="k">•</span> wandered</li></ul><p class="ex">Fast, downhill, barely controlled: hurtled.</p></section>
+  <section class="lvlblk" data-level="advanced"><h4>Advanced: telling close words apart</h4><p class="q">Which sentence best shows that hurtling implies a loss of control?</p><ul class="opts"><li class="ok"><span class="k">✓</span> The cart hurtled down the slope, and the driver could only steer.</li><li class=""><span class="k">•</span> The cart hurtled down the slope at a sensible speed.</li><li class=""><span class="k">•</span> The cart hurtled slowly to a stop.</li><li class=""><span class="k">•</span> The cart hurtled, then reversed.</li></ul><p class="ex">Speed plus limited control is the heart of the word. A sensible speed, a slow stop and a reversal all fight it.</p><p class="teach"><b>The distinction.</b> Hurtle carries force and speed, and usually the sense that stopping is not up to you.</p></section>
+  <section class="lvlblk" data-level="challenge"><h4>Challenge: deeper application</h4><p class="q">A report says prices &quot;hurtled upward&quot; in a single week. No vehicle is involved. What does the metaphor add that rose does not, and what would make it misleading?</p><p class="written">Written response. Answer in full sentences, then check what a strong answer covers.</p><ol class="open"><li>Write one sentence with hurtle about traffic and one about time.</li><li>Explain why hurtle would be wrong for a leaf falling from a tree.</li></ol></section>
+  <p class="rev"><b>Spaced review.</b> Day 3: Choose: the stone ______ down the cliff (hurtled / drifted). · Day 10: Describe a fast, uncontrolled movement you have seen, using hurtle. · Day 21: Explain the difference between hurtling and traveling quickly on purpose.</p>
+</article><article class="word" id="w-insinuate" data-word="insinuate">
+  <h2><span class="num">10</span> insinuate <span class="meta-inline">v. · /ɪnˈsɪn.ju.eɪt/ · inference</span></h2>
+  <p class="meta"><b>Meaning.</b> to hint at something bad without saying it directly. &nbsp; <b>Forms.</b> insinuates, insinuated, insinuating; noun insinuation; adjective insinuating &nbsp; <b>Synonyms.</b> imply, intimate</p>
+  <p class="story">During the school club meeting, the treasurer announced that $50 was missing from the cash box. Nadia waited until everyone was quiet. &quot;I noticed Marcus leaving the office rather late on Thursday,&quot; she said. &quot;He was the last person to have the key, and the lock hasn&#x27;t been damaged.&quot; She paused, smiled, and quickly changed the subject.</p>
+  <section class="lvlblk" data-level="foundation"><h4>Foundation: meaning from the story</h4><p class="hints"><b>Hints.</b> Which three details does Nadia mention about Marcus? · What conclusion might the listeners reach when they connect these details?</p><p class="q">Without directly accusing Marcus, Nadia ______ that he might have taken the missing money.</p><ul class="opts"><li class=""><span class="k">•</span> confirmed</li><li class=""><span class="k">•</span> denied</li><li class="ok"><span class="k">✓</span> insinuated</li><li class=""><span class="k">•</span> announced</li></ul><p class="ex">Insinuate means to suggest something unpleasant indirectly. Nadia mentions Marcus, the key, and the undamaged lock, allowing the listeners to draw their own conclusion.</p><p class="wl"><b>Why each other choice fails</b></p><ul class="why"><li><b>confirmed</b> Nadia confirmed nothing. A confirmation would settle the question of who took the money, and the meeting ends with the question still open.</li><li><b>denied</b> Nadia denied nothing. A denial would clear Marcus by contradicting the charge, and she never mentions the charge at all.</li><li><b>announced</b> Nadia announced no fact about the theft. She announced a meeting, then described a time, a key and a lock, which is not the same as making the theft public as a statement.</li></ul><p class="more"><b>Explore more.</b> She never states the accusation. She places three true facts in a row and stops, so the charge arrives in the listeners&#x27; minds without her having to make it. That is also why she can safely change the subject: if anyone objects, she only mentioned a time and a key.</p></section>
+  <section class="lvlblk" data-level="practice"><h4>Practice: a new situation</h4><p class="q">A coach tells a reporter: &quot;Some players have been at every optional practice. Others have not. I will let people draw their own conclusions about who is ready to start.&quot; What is the coach doing?</p><ul class="opts"><li class=""><span class="k">•</span> announcing</li><li class="ok"><span class="k">✓</span> insinuating</li><li class=""><span class="k">•</span> denying</li><li class=""><span class="k">•</span> confirming</li></ul><p class="ex">He hints at which players are not ready without naming them or making a statement anyone could quote as an accusation.</p></section>
+  <section class="lvlblk" data-level="advanced"><h4>Advanced: telling close words apart</h4><p class="q">&quot;I never said that Daniel copied the answers,&quot; said the teacher. &quot;I simply mentioned that his mistakes were identical to those of the student sitting beside him.&quot; Which verb most accurately describes what the teacher did?</p><ul class="opts"><li class=""><span class="k">•</span> alleged</li><li class="ok"><span class="k">✓</span> insinuated</li><li class=""><span class="k">•</span> confirmed</li><li class=""><span class="k">•</span> denied</li></ul><p class="ex">The teacher suggests copying without claiming it: the mistakes are placed beside the other student&#x27;s and the conclusion is left to the listener.</p><p class="teach"><b>The distinction.</b> Direct accusation versus indirect hint. &quot;Daniel copied the answers&quot; is an allegation, a claim of wrongdoing. &quot;His mistakes were identical&quot; is a fact that invites the same conclusion without making the claim.</p></section>
+  <section class="lvlblk" data-level="challenge"><h4>Challenge: deeper application</h4><p class="q">During fifth period, Omar notices the substitute&#x27;s answer key face up on the desk. After school, in front of Dev, he tells the teacher, &quot;I could not help noticing the key was out during fifth period. Dev&#x27;s score went up a lot this time. I am sure it is a coincidence.&quot; What is Omar insinuating?</p><ul class="opts"><li class=""><span class="k">•</span> Dev should have told the teacher the key was visible.</li><li class="ok"><span class="k">✓</span> Dev may have used the answer key during the test.</li><li class=""><span class="k">•</span> Dev is careless about where he puts his papers.</li><li class=""><span class="k">•</span> Dev&#x27;s score improved because the test was easy.</li></ul><p class="ex">The key, the higher score and the word coincidence point at cheating, and none of the three sentences says it.</p><ol class="open"><li>Why does Omar add &quot;I am sure it is a coincidence&quot;?</li><li>What would Omar have to say to be alleging instead? Write that sentence.</li><li>What does Omar gain by never saying it?</li></ol></section>
+  <p class="rev"><b>Spaced review.</b> Day 3: In a new context: which sentence insinuates rather than states? (a) &quot;He took the money.&quot; (b) &quot;He was the last one with the key, and the lock was not forced.&quot; · Day 10: Write two sentences that insinuate a classmate copied your idea, without ever saying it, then underline the words that carry the charge. · Day 21: A manager writes, &quot;I have noticed some people leave early on Fridays.&quot; Is this insinuating, alleging or asserting, and what would have to change to make it one of the other two?</p>
+</article><article class="word" id="w-interminable" data-word="interminable">
+  <h2><span class="num">11</span> interminable <span class="meta-inline">adj. · /ɪnˈtɜː.mɪ.nə.bəl/ · description</span></h2>
+  <p class="meta"><b>Meaning.</b> so long that it seems to never end. &nbsp; <b>Forms.</b> interminably; interminableness &nbsp; <b>Synonyms.</b> endless, unending</p>
+  <p class="story">The meeting began at four and the clock on the wall was the only thing anyone watched. Speakers repeated points that had already been settled, papers were shuffled and put down again, and at half past five someone asked whether they were nearly finished. Nobody could say. It ended at seven, and the last hour had produced one decision.</p>
+  <section class="lvlblk" data-level="foundation"><h4>Foundation: meaning from the story</h4><p class="hints"><b>Hints.</b> Notice what everyone is watching instead of the meeting. · The word describes how the length felt, not how long it actually was.</p><p class="q">By half past five, the meeting felt ______ to everyone in the room.</p><ul class="opts"><li class=""><span class="k">•</span> brief</li><li class="ok"><span class="k">✓</span> interminable</li><li class=""><span class="k">•</span> productive</li><li class=""><span class="k">•</span> canceled</li></ul><p class="ex">Interminable means so long that it seems to never end. Watching the clock and not knowing when it would finish is that feeling exactly.</p><p class="wl"><b>Why each other choice fails</b></p><ul class="why"><li>Brief is the opposite, and three hours with the clock watched is not brief.</li><li>Productive is about results, and the story says the last hour produced one decision.</li><li>Canceled never happened; the meeting ran to seven.</li></ul><p class="more"><b>Explore more.</b> The word is about how long something seems, not only how long it lasts. The meeting lasted three hours, and the point of the story is that those three hours felt as if they might not stop.</p></section>
+  <section class="lvlblk" data-level="practice"><h4>Practice: a new situation</h4><p class="q">The flight was delayed on the runway with no announcement, and the minutes became ______.</p><ul class="opts"><li class="ok"><span class="k">✓</span> interminable</li><li class=""><span class="k">•</span> cheerful</li><li class=""><span class="k">•</span> scheduled</li><li class=""><span class="k">•</span> short</li></ul><p class="ex">Waiting with no information stretches time, which is what the word describes.</p></section>
+  <section class="lvlblk" data-level="advanced"><h4>Advanced: telling close words apart</h4><p class="q">Which sentence uses interminable most precisely?</p><ul class="opts"><li class="ok"><span class="k">✓</span> The speech was interminable, and the audience began checking their watches.</li><li class=""><span class="k">•</span> The speech was interminable, and it lasted two minutes.</li><li class=""><span class="k">•</span> The speech was interminable, so everyone applauded at the end.</li><li class=""><span class="k">•</span> The speech was interminable and well organized.</li></ul><p class="ex">The watch-checking shows the felt length. Two minutes contradicts the word, applause says nothing about length, and organization is a different quality.</p><p class="teach"><b>The distinction.</b> Pair the word with evidence of how the time felt, not with a number.</p></section>
+  <section class="lvlblk" data-level="challenge"><h4>Challenge: deeper application</h4><p class="q">A student calls a forty-minute lesson interminable; the teacher calls the same lesson thorough. Both describe the same forty minutes. Which word is about the lesson and which is about the student&#x27;s experience of it?</p><p class="written">Written response. Answer in full sentences, then check what a strong answer covers.</p><ol class="open"><li>Name something you have found interminable and say what made it feel that way.</li><li>Rewrite the teacher&#x27;s sentence so it acknowledges the student&#x27;s experience without using interminable.</li></ol></section>
+  <p class="rev"><b>Spaced review.</b> Day 3: Choose: a wait with no information feels ______ (interminable / brief). · Day 10: Write a sentence about an interminable queue. · Day 21: Explain why interminable is about seeming rather than measuring.</p>
+</article><article class="word" id="w-interrogate" data-word="interrogate">
+  <h2><span class="num">12</span> interrogate <span class="meta-inline">v. · /ɪnˈter.ə.ɡeɪt/ · definition</span></h2>
+  <p class="meta"><b>Meaning.</b> to ask someone many questions to get information. &nbsp; <b>Forms.</b> interrogates, interrogated, interrogating; noun interrogation; noun interrogator &nbsp; <b>Synonyms.</b> question, examine</p>
+  <p class="story">The panel sat on one side of the table and the student on the other. For forty minutes they asked about dates, sources, methods and the order of events, one question after another, writing down each answer before asking the next. When she left, she had answered thirty-one questions and had been asked only one about her conclusion.</p>
+  <section class="lvlblk" data-level="foundation"><h4>Foundation: meaning from the story</h4><p class="hints"><b>Hints.</b> Count what the panel does for forty minutes and what it writes down. · The word is about a long, organized session, not a single request for information.</p><p class="q">For forty minutes, the panel ______ the student about her research.</p><ul class="opts"><li class="ok"><span class="k">✓</span> interrogated</li><li class=""><span class="k">•</span> greeted</li><li class=""><span class="k">•</span> praised</li><li class=""><span class="k">•</span> dismissed</li></ul><p class="ex">Interrogate means to ask someone many questions to get information. Thirty-one questions in forty minutes is that.</p><p class="wl"><b>Why each other choice fails</b></p><ul class="why"><li><b>greeted</b> Greeting is a first welcome, and the panel spent forty minutes asking.</li><li><b>praised</b> Praise would be compliments, and the panel was collecting answers and writing them down.</li><li><b>dismissed</b> Dismissing is sending someone away, which happens after the questioning, not during it.</li></ul><p class="more"><b>Explore more.</b> The story supplies the two parts of the definition: many questions, and the purpose of getting information. It also shows the tone, formal and recorded, which the word usually carries.</p></section>
+  <section class="lvlblk" data-level="practice"><h4>Practice: a new situation</h4><p class="q">The officer ______ the witness for two hours, returning again and again to the same three minutes of the evening.</p><ul class="opts"><li class="ok"><span class="k">✓</span> interrogated</li><li class=""><span class="k">•</span> entertained</li><li class=""><span class="k">•</span> photographed</li><li class=""><span class="k">•</span> released</li></ul><p class="ex">Repeated, focused questioning to get information is interrogation.</p></section>
+  <section class="lvlblk" data-level="advanced"><h4>Advanced: telling close words apart</h4><p class="q">Which sentence shows the difference between interrogating someone and interviewing them?</p><ul class="opts"><li class="ok"><span class="k">✓</span> The reporter interviewed the coach about the season; the officer interrogated the witness about the timeline.</li><li class=""><span class="k">•</span> The reporter interviewed the coach; the officer interviewed the witness.</li><li class=""><span class="k">•</span> The reporter interrogated the coach; the officer interrogated the witness.</li><li class=""><span class="k">•</span> The reporter asked the coach; the officer asked the witness.</li></ul><p class="ex">Interviewing is gathering information for a story; interrogating is a formal, pressing series of questions, often about wrongdoing. Only the first pair marks that difference.</p><p class="teach"><b>The distinction.</b> Both involve questions. The difference is purpose and pressure, not the number of questions alone.</p></section>
+  <section class="lvlblk" data-level="challenge"><h4>Challenge: deeper application</h4><p class="q">A headline says a player was &quot;interrogated by reporters&quot;. A second headline says she was &quot;interviewed&quot;. The same press conference produced both. What does each headline make the reader expect, and why does the choice matter?</p><p class="written">Written response. Answer in full sentences, then check what a strong answer covers.</p><ol class="open"><li>Rewrite the headline using interrogate so it is fair to the reporters.</li><li>Describe a situation where questioning someone at length would be wrong even with good intentions.</li></ol></section>
+  <p class="rev"><b>Spaced review.</b> Day 3: Choose: police ______ a suspect; a journalist ______ a coach (interrogate / interview). · Day 10: Write one sentence with interrogate and one with ask. · Day 21: Explain the difference in purpose between an interrogation and an interview.</p>
+</article><article class="word" id="w-recompense" data-word="recompense">
+  <h2><span class="num">13</span> recompense <span class="meta-inline">v., n. · /ˈrek.əm.pens/ · cause-effect</span></h2>
+  <p class="meta"><b>Meaning.</b> (v.) to pay someone back for work or loss; (n.) payment for work, loss, or harm. &nbsp; <b>Forms.</b> recompenses, recompensed, recompensing &nbsp; <b>Synonyms.</b> compensate, repay</p>
+  <p class="story">The delivery driver&#x27;s van was struck while it was parked, and he lost two days of work waiting for repairs. The company paid for the repairs, then added the two days&#x27; earnings to his next wages, without being asked and without a deduction anywhere else.</p>
+  <section class="lvlblk" data-level="foundation"><h4>Foundation: meaning from the story</h4><p class="hints"><b>Hints.</b> Look at what the company put back into the driver&#x27;s wages. · The word works as a verb here, and as a noun when it names the payment itself.</p><p class="q">The company ______ the driver for the two days of work he lost.</p><ul class="opts"><li class="ok"><span class="k">✓</span> recompensed</li><li class=""><span class="k">•</span> blamed</li><li class=""><span class="k">•</span> ignored</li><li class=""><span class="k">•</span> employed</li></ul><p class="ex">Recompense means to pay someone back for work or loss. The company paid the lost earnings, which is exactly that.</p><p class="wl"><b>Why each other choice fails</b></p><ul class="why"><li><b>blamed</b> Blaming is the opposite of paying someone back for a loss.</li><li><b>ignored</b> Ignoring would leave the two days unpaid, and the wages show the opposite.</li><li><b>employed</b> Employing him was already true before the crash and says nothing about the payment.</li></ul><p class="more"><b>Explore more.</b> Recompense is both a verb and a noun. Here it is the verb; the money itself is the recompense, the noun, in the sentence the driver received no recompense for the days he lost.</p></section>
+  <section class="lvlblk" data-level="practice"><h4>Practice: a new situation</h4><p class="q">Noun use. After the flood closed the shop for a week, the insurer sent a ______ that covered the lost takings.</p><ul class="opts"><li class="ok"><span class="k">✓</span> recompense</li><li class=""><span class="k">•</span> receipt</li><li class=""><span class="k">•</span> refusal</li><li class=""><span class="k">•</span> warning</li></ul><p class="ex">The payment that covers a loss is the recompense, used here as a noun.</p></section>
+  <section class="lvlblk" data-level="advanced"><h4>Advanced: telling close words apart</h4><p class="q">Which sentence uses recompense as a noun?</p><ul class="opts"><li class="ok"><span class="k">✓</span> The volunteers asked for no recompense.</li><li class=""><span class="k">•</span> The company will recompense the volunteers.</li><li class=""><span class="k">•</span> They were recompensed for their time.</li><li class=""><span class="k">•</span> We must recompense them fairly.</li></ul><p class="ex">Only the first names the payment itself. The other three use the verb form.</p><p class="teach"><b>The distinction.</b> The grammar tells you the job: a determiner such as no or the before recompense marks the noun.</p></section>
+  <section class="lvlblk" data-level="challenge"><h4>Challenge: deeper application</h4><p class="q">A worker is offered a voucher instead of the overtime pay she is owed. Her manager calls the voucher &quot;recompense&quot;. Is it? Explain what recompense requires that a voucher may fail to provide.</p><p class="written">Written response. Answer in full sentences, then check what a strong answer covers.</p><ol class="open"><li>Write one sentence using recompense as a verb and one as a noun.</li><li>Explain why recompense is not the same as a reward.</li></ol></section>
+  <p class="rev"><b>Spaced review.</b> Day 3: Choose: the firm paid to ______ the family for the damage (recompense / blame). · Day 10: Use recompense as a noun in a sentence about a lost item. · Day 21: Explain the difference between a reward and recompense.</p>
+</article><article class="word" id="w-renovate" data-word="renovate">
+  <h2><span class="num">14</span> renovate <span class="meta-inline">v. · /ˈren.ə.veɪt/ · contrast</span></h2>
+  <p class="meta"><b>Meaning.</b> to repair, restore to good condition, make new again. &nbsp; <b>Forms.</b> renovates, renovated, renovating; noun renovation &nbsp; <b>Synonyms.</b> restore, refurbish</p>
+  <p class="story">The building had stood empty for nine years. The roof leaked into the upstairs rooms, the windows were boarded, and the stairs had been declared unsafe. This year the same building has a new roof, glass in every frame, a repaired staircase and a sign by the door naming the three families who now live there.</p>
+  <section class="lvlblk" data-level="foundation"><h4>Foundation: meaning from the story</h4><p class="hints"><b>Hints.</b> Compare the building at the start of the story with the building at the end. · The word describes repairing what is there, not replacing it.</p><p class="q">This year the owners ______ the empty building and moved three families in.</p><ul class="opts"><li class="ok"><span class="k">✓</span> renovated</li><li class=""><span class="k">•</span> demolished</li><li class=""><span class="k">•</span> abandoned</li><li class=""><span class="k">•</span> measured</li></ul><p class="ex">Renovate means to repair and restore to good condition. The new roof, the glass and the repaired stairs are that work done.</p><p class="wl"><b>Why each other choice fails</b></p><ul class="why"><li><b>demolished</b> Demolishing is knocking the building down, and the same building is standing with the same stairs.</li><li><b>abandoned</b> Abandoning is leaving it, and the families have moved in.</li><li><b>measured</b> Measuring is checking size, which does not put glass in a window.</li></ul><p class="more"><b>Explore more.</b> The clue is contrast: the story shows the building at its worst, then at its best, and the repairs in between are the meaning. Nothing was knocked down, which separates renovating from rebuilding.</p></section>
+  <section class="lvlblk" data-level="practice"><h4>Practice: a new situation</h4><p class="q">The old station was ______ rather than replaced: the same stone walls, the same clock, new wiring and a repaired platform.</p><ul class="opts"><li class="ok"><span class="k">✓</span> renovated</li><li class=""><span class="k">•</span> invented</li><li class=""><span class="k">•</span> auctioned</li><li class=""><span class="k">•</span> shortened</li></ul><p class="ex">Same structure, repaired and brought back into use: renovated.</p></section>
+  <section class="lvlblk" data-level="advanced"><h4>Advanced: telling close words apart</h4><p class="q">Which sentence shows the difference between renovating a house and rebuilding it?</p><ul class="opts"><li class="ok"><span class="k">✓</span> They renovated the house, keeping the walls and the staircase; later they rebuilt it after the fire.</li><li class=""><span class="k">•</span> They renovated the house; later they renovated it again.</li><li class=""><span class="k">•</span> They rebuilt the house; later they rebuilt the house again.</li><li class=""><span class="k">•</span> They renovated the house and repainted it.</li></ul><p class="ex">Renovation restores what stands; rebuilding replaces it. Only the first pair shows both.</p><p class="teach"><b>The distinction.</b> Renovate keeps the bones. The walls, the stairs and the stone stay; the condition changes.</p></section>
+  <section class="lvlblk" data-level="challenge"><h4>Challenge: deeper application</h4><p class="q">A city calls a project a &quot;renovation&quot; of a market, but the traders&#x27; stalls, the roof and the front wall are all removed and replaced. What does the word promise that the project may not deliver, and why does the choice of word matter to the traders?</p><p class="written">Written response. Answer in full sentences, then check what a strong answer covers.</p><ol class="open"><li>Describe a place you know that has been renovated, and say what was kept.</li><li>Write one sentence using renovate and one using repair, and explain the difference.</li></ol></section>
+  <p class="rev"><b>Spaced review.</b> Day 3: Choose: workers ______ the old hall and it opened again (renovated / demolished). · Day 10: Write a sentence about a renovated room, naming two things that were repaired. · Day 21: Explain why renovating is not the same as rebuilding.</p>
+</article><article class="word" id="w-résumé" data-word="résumé">
+  <h2><span class="num">15</span> résumé <span class="meta-inline">n. · /ˈrez.ə.meɪ/ · definition</span></h2>
+  <p class="meta"><b>Meaning.</b> a short paper listing your education and work experience. &nbsp; <b>Forms.</b> résumés &nbsp; <b>Synonyms.</b> CV, summary</p>
+  <p class="story">The application asked for one page and no more. On it, the applicant listed the school she had finished, the two certificates she had earned, and the three summers she had worked at the pool, with dates beside each. The manager read it in ninety seconds and knew what she could do before the interview began.</p>
+  <section class="lvlblk" data-level="foundation"><h4>Foundation: meaning from the story</h4><p class="hints"><b>Hints.</b> What kind of paper lists schools, certificates and past jobs on one page? · The word names the document, not the job.</p><p class="q">The applicant sent a one-page ______ listing her education and work experience.</p><ul class="opts"><li class="ok"><span class="k">✓</span> résumé</li><li class=""><span class="k">•</span> receipt</li><li class=""><span class="k">•</span> report</li><li class=""><span class="k">•</span> contract</li></ul><p class="ex">A résumé is a short paper listing your education and work experience. One page, schools, certificates and jobs is exactly that.</p><p class="wl"><b>Why each other choice fails</b></p><ul class="why"><li><b>receipt</b> A receipt proves a payment, and no money is being recorded here.</li><li><b>report</b> A report describes findings on a topic, and this page describes the applicant.</li><li><b>contract</b> A contract is an agreement to be signed, and this was read before any interview.</li></ul><p class="more"><b>Explore more.</b> The clue is definition in context: the story lists the contents a résumé carries, and adds the purpose, which is to tell an employer what the applicant can do before an interview.</p></section>
+  <section class="lvlblk" data-level="practice"><h4>Practice: a new situation</h4><p class="q">Before applying for the apprenticeship, he updated his ______ to include the two new certificates.</p><ul class="opts"><li class="ok"><span class="k">✓</span> résumé</li><li class=""><span class="k">•</span> passport</li><li class=""><span class="k">•</span> timetable</li><li class=""><span class="k">•</span> invoice</li></ul><p class="ex">Certificates and qualifications belong on a résumé.</p></section>
+  <section class="lvlblk" data-level="advanced"><h4>Advanced: telling close words apart</h4><p class="q">Which sentence uses résumé correctly?</p><ul class="opts"><li class="ok"><span class="k">✓</span> She sent her résumé to four employers and was called for two interviews.</li><li class=""><span class="k">•</span> She sent her résumé to the bank to pay the bill.</li><li class=""><span class="k">•</span> She signed her résumé to rent the flat.</li><li class=""><span class="k">•</span> She read the résumé to find the closing time of the shop.</li></ul><p class="ex">A résumé goes to employers and leads to interviews. It does not pay bills, rent flats or list shop hours.</p><p class="teach"><b>The distinction.</b> Do not confuse résumé with summary in the general sense. The accented word is the document an applicant sends.</p></section>
+  <section class="lvlblk" data-level="challenge"><h4>Challenge: deeper application</h4><p class="q">An employer says she spends seven seconds on each résumé before deciding whether to read further. What does that change about how a résumé should be written, and what would you put in the top third of the page?</p><p class="written">Written response. Answer in full sentences, then check what a strong answer covers.</p><ol class="open"><li>List three things that belong on a résumé and one that does not.</li><li>Explain why a résumé should be short rather than complete.</li></ol></section>
+  <p class="rev"><b>Spaced review.</b> Day 3: Choose: a one-page list of education and jobs is a ______ (résumé / receipt). · Day 10: Write the first line of a résumé for a job you would like. · Day 21: Explain the difference between a résumé and a covering letter.</p>
+</article><article class="word" id="w-sullen" data-word="sullen">
+  <h2><span class="num">16</span> sullen <span class="meta-inline">adj. · /ˈsʌl.ən/ · antonym</span></h2>
+  <p class="meta"><b>Meaning.</b> quiet and unhappy in a bad mood. &nbsp; <b>Forms.</b> sullenly; sullenness &nbsp; <b>Synonyms.</b> grumpy, morose</p>
+  <p class="story">Usually he came into the classroom talking. On Monday he walked to the back, sat down without a word, and answered the register with a nod. When the teacher asked whether he was all right, he said he was fine, and then spent the whole lesson looking at the same page without turning it.</p>
+  <section class="lvlblk" data-level="foundation"><h4>Foundation: meaning from the story</h4><p class="hints"><b>Hints.</b> The story begins by telling you what he is usually like. · Three words look similar here. Which one includes the bad mood?</p><p class="q">Unlike his usual talkative self, he sat at the back all lesson, quiet and ______.</p><ul class="opts"><li class=""><span class="k">•</span> cheerful</li><li class="ok"><span class="k">✓</span> sullen</li><li class=""><span class="k">•</span> curious</li><li class=""><span class="k">•</span> helpful</li></ul><p class="ex">Sullen means quiet and unhappy in a bad mood. The story shows the quiet and the mood, and the contrast with his usual self makes the change clear.</p><p class="wl"><b>Why each other choice fails</b></p><ul class="why"><li>Cheerful is the opposite of the mood in the story.</li><li>Curious would mean asking questions, and he asks none.</li><li>Helpful would mean offering something, and he offers nothing all lesson.</li></ul><p class="more"><b>Explore more.</b> The clue is antonym: the story starts from what he is normally like and shows the opposite. Sullen is not shy and not simply quiet. Shy is uncomfortable with people; quiet is low volume; sullen adds the bad mood and the refusal to engage.</p></section>
+  <section class="lvlblk" data-level="practice"><h4>Practice: a new situation</h4><p class="q">After losing the final, the goalkeeper gave ______ answers to the reporter&#x27;s questions and would not look up.</p><ul class="opts"><li class="ok"><span class="k">✓</span> sullen</li><li class=""><span class="k">•</span> excited</li><li class=""><span class="k">•</span> polite</li><li class=""><span class="k">•</span> loud</li></ul><p class="ex">Short answers, no eye contact and a bad mood: sullen.</p></section>
+  <section class="lvlblk" data-level="advanced"><h4>Advanced: telling close words apart</h4><p class="q">Which sentence uses sullen rather than shy or quiet?</p><ul class="opts"><li class="ok"><span class="k">✓</span> He gave a sullen shrug and turned back to the window.</li><li class=""><span class="k">•</span> He was sullen at his first party because he knew nobody.</li><li class=""><span class="k">•</span> The library was sullen all afternoon.</li><li class=""><span class="k">•</span> She spoke in a sullen whisper so as not to wake the baby.</li></ul><p class="ex">The shrug and the turning away show a bad mood. Not knowing anyone is shyness; a library cannot be sullen; a whisper to protect a baby is consideration, not mood.</p><p class="teach"><b>The distinction.</b> Sullen needs a person and a mood. If the reason is unfamiliarity, the word is shy. If the reason is volume, the word is quiet.</p></section>
+  <section class="lvlblk" data-level="challenge"><h4>Challenge: deeper application</h4><p class="q">A teacher describes a silent student as sullen. The student says he was quiet because he had not done the homework. What does sullen claim that quiet does not, and why should the teacher be careful with the stronger word?</p><p class="written">Written response. Answer in full sentences, then check what a strong answer covers.</p><ol class="open"><li>Rewrite the teacher&#x27;s sentence using quiet, and say what is lost and gained.</li><li>Describe a time you were quiet for a reason that was not a bad mood.</li></ol></section>
+  <p class="rev"><b>Spaced review.</b> Day 3: Choose: he answered in a ______ voice and would not look up (sullen / cheerful). · Day 10: Write a sentence showing someone sullen without using the word mood. · Day 21: Explain the difference between sullen, shy and quiet.</p>
+</article><article class="word" id="w-trickle" data-word="trickle">
+  <h2><span class="num">17</span> trickle <span class="meta-inline">v., n. · /ˈtrɪk.əl/ · description</span></h2>
+  <p class="meta"><b>Meaning.</b> (v.) to flow slowly in a thin stream; (n.) a slow, thin flow of liquid. &nbsp; <b>Forms.</b> trickles, trickled, trickling &nbsp; <b>Synonyms.</b> seep, dribble</p>
+  <p class="story">After the long drought, the tap in the yard gave water for the first time in weeks. It did not run. A thin line of water came out, slower than a walk, and it took four minutes to fill a cup.</p>
+  <section class="lvlblk" data-level="foundation"><h4>Foundation: meaning from the story</h4><p class="hints"><b>Hints.</b> Look at how much water comes out and how long a cup takes to fill. · Three of these words describe large or fast water.</p><p class="q">After the long drought, only a thin ______ of water ran through the stream.</p><ul class="opts"><li class=""><span class="k">•</span> flood</li><li class=""><span class="k">•</span> torrent</li><li class="ok"><span class="k">✓</span> trickle</li><li class=""><span class="k">•</span> reservoir</li></ul><p class="ex">A trickle is a slow, thin flow of liquid. A thin line of water that takes four minutes to fill a cup is a trickle.</p><p class="wl"><b>Why each other choice fails</b></p><ul class="why"><li><b>flood</b> A flood is a large overflow of water, the opposite of a thin line.</li><li><b>torrent</b> A torrent is a fast, violent stream, and this water is slower than a walk.</li><li><b>reservoir</b> A reservoir is a store of water, a place, not a flow.</li></ul><p class="more"><b>Explore more.</b> The clue is description: the story measures the flow instead of naming it. Thin, slow, four minutes for a cup. The same word works as a verb: the water trickled from the tap.</p></section>
+  <section class="lvlblk" data-level="practice"><h4>Practice: a new situation</h4><p class="q">Verb use. Melted snow ______ down the gutter all afternoon, one drop at a time.</p><ul class="opts"><li class="ok"><span class="k">✓</span> trickled</li><li class=""><span class="k">•</span> roared</li><li class=""><span class="k">•</span> flooded</li><li class=""><span class="k">•</span> evaporated</li></ul><p class="ex">One drop at a time is the slow thin flow of trickling.</p></section>
+  <section class="lvlblk" data-level="advanced"><h4>Advanced: telling close words apart</h4><p class="q">Which sentence uses trickle as a verb?</p><ul class="opts"><li class="ok"><span class="k">✓</span> Water trickled from the cracked pipe.</li><li class=""><span class="k">•</span> A trickle came from the cracked pipe.</li><li class=""><span class="k">•</span> The trickle was cold.</li><li class=""><span class="k">•</span> We watched the trickle for an hour.</li></ul><p class="ex">Only the first uses it as an action. The others use it as a noun, the thing itself.</p><p class="teach"><b>The distinction.</b> The grammar tells you the job: after a subject, trickled is the verb; after a or the, it is the noun.</p></section>
+  <section class="lvlblk" data-level="challenge"><h4>Challenge: deeper application</h4><p class="q">A news report says applications &quot;trickled in&quot; for a new course, then &quot;flooded in&quot; after the fee was cut. Nothing liquid is involved. What does each verb claim about the numbers, and what would a graph of the two weeks look like?</p><p class="written">Written response. Answer in full sentences, then check what a strong answer covers.</p><ol class="open"><li>Write one sentence using trickle as a verb and one as a noun.</li><li>Explain why trickle suggests a small number rather than a slow speed alone.</li></ol></section>
+  <p class="rev"><b>Spaced review.</b> Day 3: Choose: a thin slow flow is a ______ (trickle / torrent). · Day 10: Describe a tap that trickles, in one sentence. · Day 21: Use trickle about people arriving, then explain the comparison.</p>
+</article><article class="word" id="w-trivial" data-word="trivial">
+  <h2><span class="num">18</span> trivial <span class="meta-inline">adj. · /ˈtrɪv.i.əl/ · synonym</span></h2>
+  <p class="meta"><b>Meaning.</b> not important; very small in value. &nbsp; <b>Forms.</b> trivially; triviality &nbsp; <b>Synonyms.</b> insignificant, minor</p>
+  <p class="story">With ten minutes left to discuss the school&#x27;s safety plan, the principal asked the committee to choose the color of the folders for the new policy. Two members pointed out that the exits still had no signs. The principal said the folder question was a small, unimportant detail and moved to the next item on the list.</p>
+  <section class="lvlblk" data-level="foundation"><h4>Foundation: meaning from the story</h4><p class="hints"><b>Hints.</b> Look at what the principal calls the folder question. · Compare the folders with the missing exit signs.</p><p class="q">With only ten minutes left to discuss the school&#x27;s safety plan, the principal decided that choosing the color of the folders was a ______ matter.</p><ul class="opts"><li class=""><span class="k">•</span> sensitive</li><li class=""><span class="k">•</span> complicated</li><li class=""><span class="k">•</span> urgent</li><li class="ok"><span class="k">✓</span> trivial</li></ul><p class="ex">Trivial means not important, very small in value. Folder colors, set against unsigned exits, are trivial.</p><p class="wl"><b>Why each other choice fails</b></p><ul class="why"><li>Sensitive means it needs careful handling, and folder colors do not.</li><li>Complicated means it has many parts, and choosing a color has one.</li><li>Urgent means it must be done now, and the story shows the urgent item was the exits.</li></ul><p class="more"><b>Explore more.</b> The clue is a synonym inside the sentence: the principal calls it small and unimportant. The story also shows why the judgment matters, because the ten minutes were needed for something that was not trivial.</p></section>
+  <section class="lvlblk" data-level="practice"><h4>Practice: a new situation</h4><p class="q">The coach spent the whole training session on the ______ detail of sock colors while the team had not practiced a single free kick.</p><ul class="opts"><li class="ok"><span class="k">✓</span> trivial</li><li class=""><span class="k">•</span> essential</li><li class=""><span class="k">•</span> dangerous</li><li class=""><span class="k">•</span> expensive</li></ul><p class="ex">Sock colors, set against free kicks, are of small importance.</p></section>
+  <section class="lvlblk" data-level="advanced"><h4>Advanced: telling close words apart</h4><p class="q">Which sentence uses trivial most precisely?</p><ul class="opts"><li class="ok"><span class="k">✓</span> The mistake was trivial, a missing comma that changed nothing.</li><li class=""><span class="k">•</span> The mistake was trivial, and the bridge collapsed.</li><li class=""><span class="k">•</span> The mistake was trivial, so the project failed.</li><li class=""><span class="k">•</span> The mistake was trivial and hard to find.</li></ul><p class="ex">Trivial means small in importance, and a comma that changed nothing shows it. A collapse or a failure shows the mistake was not trivial, and being hard to find says nothing about importance.</p><p class="teach"><b>The distinction.</b> Trivial is about value, not about size or difficulty. A small mistake can be serious; a large document can be trivial.</p></section>
+  <section class="lvlblk" data-level="challenge"><h4>Challenge: deeper application</h4><p class="q">A student calls a rule about phone cases trivial; the principal calls the same rule essential. What does each word claim, and what evidence would settle which one is right?</p><p class="written">Written response. Answer in full sentences, then check what a strong answer covers.</p><ol class="open"><li>Name something people call trivial that you think matters, and give one reason.</li><li>Rewrite the principal&#x27;s sentence so it acknowledges the student&#x27;s view without using trivial.</li></ol></section>
+  <p class="rev"><b>Spaced review.</b> Day 3: Choose: a detail of no importance is ______ (trivial / urgent). · Day 10: Write a sentence contrasting a trivial task with an important one. · Day 21: Explain why calling someone&#x27;s concern trivial can be unkind even when the fact is small.</p>
+</article><article class="word" id="w-truce" data-word="truce">
+  <h2><span class="num">19</span> truce <span class="meta-inline">n. · /truːs/ · definition</span></h2>
+  <p class="meta"><b>Meaning.</b> a pause in fighting, temporary peace. &nbsp; <b>Forms.</b> truces &nbsp; <b>Synonyms.</b> ceasefire, armistice</p>
+  <p class="story">The two captains agreed to stop shouting at each other until the end of the tournament. Nothing was settled: the argument about the pitch was still open, and both sides said they would take it up again afterwards. For nine days, though, nobody raised their voice and the matches were played.</p>
+  <section class="lvlblk" data-level="foundation"><h4>Foundation: meaning from the story</h4><p class="hints"><b>Hints.</b> Look at what was agreed and at when it would end. · The word describes a pause, not a settlement.</p><p class="q">The two captains agreed to a ______ until the end of the tournament.</p><ul class="opts"><li class="ok"><span class="k">✓</span> truce</li><li class=""><span class="k">•</span> alliance</li><li class=""><span class="k">•</span> victory</li><li class=""><span class="k">•</span> penalty</li></ul><p class="ex">A truce is a pause in fighting, a temporary peace. Nine days without shouting, with the argument still open, is exactly that.</p><p class="wl"><b>Why each other choice fails</b></p><ul class="why"><li><b>alliance</b> An alliance is an agreement to work together, and these two sides agreed only to stop shouting, not to help each other.</li><li><b>victory</b> A victory means one side has won, and the argument is still open.</li><li><b>penalty</b> A penalty is a punishment in the rules of the game, not an agreement between the captains.</li></ul><p class="more"><b>Explore more.</b> The word is defined by two details in the story: the pause, and its end date. A truce does not settle anything. That is what separates it from a peace agreement, and why both sides can go back to the argument afterwards.</p></section>
+  <section class="lvlblk" data-level="practice"><h4>Practice: a new situation</h4><p class="q">The two neighbours agreed to a ______ over the fence: no complaints to the council for one month while they talked.</p><ul class="opts"><li class="ok"><span class="k">✓</span> truce</li><li class=""><span class="k">•</span> celebration</li><li class=""><span class="k">•</span> contract</li><li class=""><span class="k">•</span> warning</li></ul><p class="ex">A pause in a dispute, with an end date, is a truce.</p></section>
+  <section class="lvlblk" data-level="advanced"><h4>Advanced: telling close words apart</h4><p class="q">Which sentence shows that a truce is temporary?</p><ul class="opts"><li class="ok"><span class="k">✓</span> The truce held for a week, and then the shelling resumed.</li><li class=""><span class="k">•</span> The truce was signed and the war ended for good.</li><li class=""><span class="k">•</span> The truce was ignored by both sides from the start.</li><li class=""><span class="k">•</span> The truce was popular with everyone.</li></ul><p class="ex">Holding for a week and then breaking is what makes it a truce rather than a peace. An agreement that ends the war for good is a peace treaty.</p><p class="teach"><b>The distinction.</b> Keep the clock. A truce has an end; a peace is meant not to.</p></section>
+  <section class="lvlblk" data-level="challenge"><h4>Challenge: deeper application</h4><p class="q">A headline says two countries signed &quot;a truce&quot;; a second says they signed &quot;a peace agreement&quot;. Both describe the same document. What does each word promise about the future, and which would you choose if the fighting might restart?</p><p class="written">Written response. Answer in full sentences, then check what a strong answer covers.</p><ol class="open"><li>Describe a truce in your own life, at home or in a team.</li><li>Explain why a truce can be useful even when neither side gives anything up.</li></ol></section>
+  <p class="rev"><b>Spaced review.</b> Day 3: Choose: a pause in fighting is a ______ (truce / victory). · Day 10: Write a sentence about a truce that lasted three days. · Day 21: Explain the difference between a truce and a peace agreement.</p>
+</article><article class="word" id="w-vicious" data-word="vicious">
+  <h2><span class="num">20</span> vicious <span class="meta-inline">adj. · /ˈvɪʃ.əs/ · inference</span></h2>
+  <p class="meta"><b>Meaning.</b> very cruel or violent. &nbsp; <b>Forms.</b> viciously; viciousness &nbsp; <b>Synonyms.</b> brutal, savage</p>
+  <p class="story">The dog had been gentle with the children for six years. Then a boy reached through the fence to take its ball, and the animal went for his arm without warning, held on, and would not let go until two adults pulled them apart. The boy needed eleven stitches.</p>
+  <section class="lvlblk" data-level="foundation"><h4>Foundation: meaning from the story</h4><p class="hints"><b>Hints.</b> Notice the contrast between the six gentle years and the attack itself. · The word you need describes the severity of the attack, not its cause.</p><p class="q">The attack was ______: the dog held on and would not let go until two adults pulled them apart.</p><ul class="opts"><li class=""><span class="k">•</span> playful</li><li class="ok"><span class="k">✓</span> vicious</li><li class=""><span class="k">•</span> accidental</li><li class=""><span class="k">•</span> gentle</li></ul><p class="ex">Vicious means very cruel or violent. Holding on until adults pulled them apart, and eleven stitches, is violence at its worst.</p><p class="wl"><b>Why each other choice fails</b></p><ul class="why"><li>Playful would mean the boy was not hurt, and he needed eleven stitches.</li><li>Accidental would mean nobody intended harm, and the dog held on until it was pulled off.</li><li>Gentle describes the six years before, which the attack contradicts.</li></ul><p class="more"><b>Explore more.</b> The clue is inference: the story never calls the dog cruel. It gives the six gentle years, the sudden attack, the refusal to let go and the stitches, and the reader supplies the judgment.</p></section>
+  <section class="lvlblk" data-level="practice"><h4>Practice: a new situation</h4><p class="q">The ______ rumour spread through the school in a day, naming a student who had done nothing.</p><ul class="opts"><li class="ok"><span class="k">✓</span> vicious</li><li class=""><span class="k">•</span> helpful</li><li class=""><span class="k">•</span> cheerful</li><li class=""><span class="k">•</span> accurate</li></ul><p class="ex">A rumour that harms an innocent person is vicious in the figurative sense: cruel without a physical blow.</p></section>
+  <section class="lvlblk" data-level="advanced"><h4>Advanced: telling close words apart</h4><p class="q">Which sentence uses vicious figuratively but correctly?</p><ul class="opts"><li class="ok"><span class="k">✓</span> The critic wrote a vicious review that mocked the actor&#x27;s voice.</li><li class=""><span class="k">•</span> The critic wrote a vicious review that praised the actor warmly.</li><li class=""><span class="k">•</span> The critic wrote a vicious review in four paragraphs.</li><li class=""><span class="k">•</span> The critic wrote a vicious review and then went home.</li></ul><p class="ex">Figurative vicious keeps the cruelty and loses only the physical violence. Praise, length and going home say nothing about cruelty.</p><p class="teach"><b>The distinction.</b> The word follows the harm, not the weapon. A rumour, a review and a joke can all be vicious.</p></section>
+  <section class="lvlblk" data-level="challenge"><h4>Challenge: deeper application</h4><p class="q">A player is called vicious for a hard tackle; another is called vicious for what he says to an opponent. Which use is literal and which is figurative, and which one would a referee act on?</p><p class="written">Written response. Answer in full sentences, then check what a strong answer covers.</p><ol class="open"><li>Write one sentence using vicious literally and one figuratively.</li><li>Explain why a vicious rumour can do more lasting harm than a vicious tackle.</li></ol></section>
+  <p class="rev"><b>Spaced review.</b> Day 3: Choose: an attack that will not stop is ______ (vicious / playful). · Day 10: Describe a vicious remark without using the word cruel. · Day 21: Explain what vicious keeps when it is used about words rather than animals.</p>
+</article>
+<footer class="foot">Definitions and examples are the approved ones from the unit file. Stories, questions, options, hints and explanations are new and await review. Nothing here is published to the live site.</footer>
+<script>
+const body=document.body;
+document.querySelector('.controls').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.id==='answers'){
+    body.classList.toggle('hide-answers');
+    b.textContent=body.classList.contains('hide-answers')?'Show answers':'Hide answers';
+    return;
+  }
+  if(b.dataset.level){
+    document.querySelectorAll('.controls button[data-level]').forEach(x=>x.classList.toggle('on',x===b));
+    body.dataset.levels=b.dataset.level;
+  }
+});
+const jump=document.getElementById('jump');
+jump.addEventListener('click',()=>{
+  const open=body.classList.toggle('chips-open');
+  jump.setAttribute('aria-expanded',open?'true':'false');
+  jump.textContent=open?'Close word list ▴':'Jump to a word ▾';
+  if(open) document.getElementById('chips').scrollIntoView({block:'start',behavior:'smooth'});
+});
+document.getElementById('chips').addEventListener('click',e=>{
+  if(!e.target.closest('.chip')) return;
+  body.classList.remove('chips-open');
+  jump.setAttribute('aria-expanded','false');
+  jump.textContent='Jump to a word ▾';
+});
+document.getElementById('q').addEventListener('input',e=>{
+  const v=e.target.value.trim().toLowerCase();
+  document.querySelectorAll('article.word').forEach(a=>{
+    a.hidden = v.length>0 && a.dataset.word.toLowerCase().indexOf(v)===-1;
+  });
+});
+
+/* the site header is sticky: keep the review's own bar directly under it */
+(function(){
+  var hdr=document.querySelector('header.site-header');
+  function sync(){
+    var top=0;
+    if(hdr){var cs=getComputedStyle(hdr);if(cs.position==='sticky'||cs.position==='fixed')top=Math.round(hdr.getBoundingClientRect().height);}
+    document.documentElement.style.setProperty('--oq-hdr',top+'px');
+  }
+  sync();
+  addEventListener('resize',sync);
+  addEventListener('load',sync);
+})();
+</script>
+</div>
 </div><script src="/preview/redesign-v3/content-data.js?v=12"></script>
 <script src="/preview/redesign-v3/content.js?v=12"></script>
 <script src="/preview/redesign-v3/oqab-prefs.js?v=3"></script>
