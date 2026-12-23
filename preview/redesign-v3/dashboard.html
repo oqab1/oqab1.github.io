@@ -235,5 +235,31 @@
     try { window.oqabMascot = OqabMascot.mount(slot, { dock: false }); } catch (e) {}
   });
   </script>
+<script>
+/* ---- The character reacts to the student -------------------------------
+   Only the component's own control is called (celebrate for an achievement).
+   The component, the layout and every style stay exactly as they are.
+   The page shell clears the character on every click, so the reaction is
+   queued behind it on document and lands after it, never before. */
+(function () {
+  'use strict';
+  function fire(name, arg) {
+    var m = window.oqabMascot || null;
+    if (!m || typeof m[name] !== 'function') return;
+    try { m[name](arg); } catch (e) {}
+  }
+  function ready(fn) {
+    if (window.oqabMascot) { fn(); return; }
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(fn, 0); });
+  }
+  ready(function () {
+    /* a badge is an achievement: tap one and the character celebrates it */
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-badge]') : null;
+      if (b) fire('celebrate');
+    });
+  });
+})();
+</script>
 </body>
 </html>
