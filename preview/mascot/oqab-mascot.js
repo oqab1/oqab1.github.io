@@ -50,7 +50,7 @@
      ====================================================================== */
   var ENABLED = true;
 
-  var VERSION = '1.9.21';
+  var VERSION = '1.9.23';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -683,9 +683,27 @@
         var inkr = inkRect() || r;
         var fx = flow.left + (flow.width - inkr.width) / 2;
         var fy = flow.top + (flow.height - inkr.height) / 2;
+        /* a slot low on the page can put the drawn bird below the fold, where
+           the guard would hide it - a 1366x768 classroom laptop is exactly
+           that case. Lift it inside its own box, never above the box's top,
+           so the page still owns where the character lives. */
+        var vhFlow = w.innerHeight || d.documentElement.clientHeight || 0;
+        var over = inkr.bottom - (vhFlow - MARGIN);
+        if (over > 0) fy -= Math.min(over, Math.max(0, inkr.top - flow.top));
         moveDrawing(fx - inkr.left, fy - inkr.top);
         root.removeAttribute('data-oqm-overlap');
         try { sizeButton(); } catch (e) {}
+        /* close the loop on a fresh measurement: the first pass can run before
+           the pose image has decoded, when the ink box is not yet known, and
+           then the lift is computed from the frame and comes out wrong */
+        try {
+          var ink2 = inkRect();
+          if (ink2) {
+            var vh2f = w.innerHeight || d.documentElement.clientHeight || 0;
+            var over2 = ink2.bottom - (vh2f - MARGIN);
+            if (over2 > 0.5) moveDrawing(0, -Math.min(over2, Math.max(0, ink2.top - flow.top)));
+          }
+        } catch (e) {}
         try { guard(); } catch (e) {}
         return;
       }
@@ -931,12 +949,19 @@
          of the layer that is on. The clip is a larger box that hangs outside
          its anchor, and the root is a zero-size anchor, so neither is the
          thing that must be on screen. */
+      /* the INK, not the frame: the pose element is 2.17x the drawn bird and
+         mostly transparent, so judging the frame hid a character that was
+         fully on screen - and, at 1440x813, hid one whose drawn box fitted
+         while its empty padding did not. */
       var r = null;
-      try {
-        var onClip = (clipA && clipA.classList.contains('is-on')) ? clipA : clipB;
-        var vis = onClip ? onClip.querySelector('img') : null;
-        r = (vis || front) ? (vis || front).getBoundingClientRect() : null;
-      } catch (e) {}
+      try { r = inkRect(); } catch (e) {}
+      if (!r) {
+        try {
+          var onClip0 = (clipA && clipA.classList.contains('is-on')) ? clipA : clipB;
+          var vis0 = onClip0 ? onClip0.querySelector('img') : null;
+          r = (vis0 || front) ? (vis0 || front).getBoundingClientRect() : null;
+        } catch (e) {}
+      }
       /* A rect with no size means the drawing is not there yet - the art is
          still loading, or the slot is inside a view that is display:none.
          That is not a verdict, and hiding on it would latch: a hidden root
