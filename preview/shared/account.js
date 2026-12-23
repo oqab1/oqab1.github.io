@@ -304,7 +304,7 @@
       badPin: 'الرقم السري لازم يكون 6 أرقام.', pinMismatch: 'الرقمين مش متطابقين.', needConsent: 'لازم توافق على إشعار الخصوصية.',
       wrong: 'الإيميل أو كلمة السر غير صحيح.', exists: 'الحساب موجود بالفعل، سجّل الدخول.', taken: 'الكود مستخدم بالفعل.',
       noConfig: 'الحسابات غير مفعّلة على هذا الموقع بعد.', netErr: 'تعذّر الاتصال. جرّب تاني.',
-      saved: 'محفوظ في حسابك', pending: 'هيتزامن لما يرجع الاتصال', syncing: 'جاري الحفظ…',
+      saved: 'محفوظ في حسابك', pending: 'هيتزامن لما يرجع الاتصال', notSaved: 'لم يُحفظ بعد', syncing: 'جاري الحفظ…',
       pinChanged: 'تم تغيير الرقم السري.', pinWrong: 'كلمة السر الحالية غير صحيحة.',
       changePinHint: 'اختر كلمة سر من 6 حروف على الأقل.', signOutDone: 'تم تسجيل الخروج.', cleared: 'تم مسح هذا الجهاز.',
       note: 'التسجيل اختياري. التقدم بيتحفظ على جهازك، والحساب بيخليه يتزامن على أجهزة تانية.',
@@ -337,7 +337,7 @@
       badPin: 'The PIN must be 6 digits.', pinMismatch: 'The two PINs do not match.', needConsent: 'Please agree to the privacy notice.',
       wrong: 'That email or password is not right.', exists: 'That account already exists. Sign in instead.', taken: 'That code is already taken.',
       noConfig: 'Accounts are not switched on for this site yet.', netErr: 'Could not connect. Try again.',
-      saved: 'Saved to your account', pending: 'Will sync when you are back online', syncing: 'Saving...',
+      saved: 'Saved to your account', pending: 'Will sync when you are back online', notSaved: 'Not saved yet', syncing: 'Saving...',
       pinChanged: 'PIN changed.', pinWrong: 'The current password is not right.',
       changePinHint: 'Choose a password of at least 6 characters.', signOutDone: 'Signed out.', cleared: 'This device was cleared.',
       note: 'Signing in is optional. Progress stays on this device, and an account syncs it to other devices.',
@@ -606,6 +606,19 @@
     }).catch(function () { state.lastResult = 'pending'; return false; });
   }
 
+  /* Is the connection actually down? The page's own stream answers this when it
+     publishes __oqStreamDown (the live room pages do), otherwise the browser's
+     own link state does. A failed write is NOT evidence: a write can be refused
+     by the rules while the connection is perfectly healthy, and saying "will
+     sync when you are back online" then tells a teacher something false. */
+  function streamDown() {
+    try { if (typeof window.__oqStreamDown === 'boolean') return window.__oqStreamDown; } catch (e) {}
+    try { if (navigator.onLine === false) return true; } catch (e) {}
+    return false;
+  }
+  window.addEventListener('online', function () { renderStrip(); });
+  window.addEventListener('offline', function () { renderStrip(); });
+
   /* ---------------- strip UI ---------------- */
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function renderStrip() {
@@ -629,7 +642,7 @@
       left.appendChild(code);
       var tag = el('span', 'oq-as-tag', M.t('signedInAs'));
       left.appendChild(tag);
-      if (state.lastResult === 'pending') left.appendChild(el('span', 'oq-as-state', M.t('pending')));
+      if (state.lastResult === 'pending') left.appendChild(el('span', 'oq-as-state', M.t(streamDown() ? 'pending' : 'notSaved')));
       else if (state.lastResult === 'saved') left.appendChild(el('span', 'oq-as-state', M.t('saved')));
     } else {
       left.appendChild(el('span', 'oq-as-tag', M.t('notSignedIn')));
@@ -787,9 +800,15 @@
       changePin: function (uid, cur, next) { return call('/__mock/pin', { uid: uid, current: cur, next: next }); },
       signOut: function () { try { localStorage.removeItem('oqm-session'); } catch (e) {} window.__OQ_MOCK_USER = null; return Promise.resolve(); },
       currentUser: function () {
-        if (window.__OQ_MOCK_USER) return Promise.resolve(window.__OQ_MOCK_USER);
-        try { var s = localStorage.getItem('oqm-session'); if (s) return Promise.resolve(JSON.parse(s)); } catch (e) {}
-        return Promise.resolve(null);
+        return load().then(function (a) {
+          return new Promise(function (resolve) {
+            var stop = a.authMod.onAuthStateChanged(a.auth, function (u) {
+              stop();
+              if (!u) return resolve(null);
+              loadUser(u.uid).then(resolve);
+            }, function () { resolve(null); });
+          });
+        });
       },
       getSections: function (uid) { return call('/__mock/sections/' + uid); },
       setSection: function (uid, section, doc) { return call('/__mock/sections/' + uid + '/' + section, doc); },
@@ -819,6 +838,15 @@
         var app = def || appMod.initializeApp(cfg);
         api = { appMod: appMod, authMod: authMod, dbMod: dbMod, app: app,
                 auth: authMod.getAuth(app), db: dbMod.getFirestore(app) };
+        /* Local testing only: ?emu=1 on localhost points this account layer at the
+           Firebase emulators, in the same shape the teacher console uses. On any
+           other host, or without the parameter, none of this runs. */
+        if (/[?&]emu=1/.test(location.search) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+          try {
+            authMod.connectAuthEmulator(api.auth, 'http://127.0.0.1:9095', { disableWarnings: true });
+            dbMod.connectFirestoreEmulator(api.db, '127.0.0.1', 8085);
+          } catch (e) {}
+        }
         return api;
       });
     }
@@ -949,11 +977,23 @@
       currentUser: function () {
         return load().then(function (a) {
           return new Promise(function (resolve) {
-            var stop = a.authMod.onAuthStateChanged(a.auth, function (u) {
-              stop();
-              if (!u) return resolve(null);
-              loadUser(u.uid).then(resolve);
-            }, function () { resolve(null); });
+            /* A null first callback is not an answer: when the page loads while
+               the network is down, the SDK reports no user and restores the saved
+               session later, once it can. Stopping at the first null is how a
+               teacher's page reloaded during an outage never got its session
+               back. So keep listening, answer null only after a grace period, and
+               announce a user that arrives after that. */
+            var done = false, stop = null;
+            var finish = function (u) { if (done) return; done = true; resolve(u); };
+            stop = a.authMod.onAuthStateChanged(a.auth, function (u) {
+              if (!u) return;
+              if (stop) stop();
+              loadUser(u.uid).then(function (full) {
+                try { document.dispatchEvent(new CustomEvent('oq-account-restored', { detail: full })); } catch (e) {}
+                finish(full);
+              }, function () { finish(null); });
+            }, function () {});
+            setTimeout(function () { if (!done) finish(null); }, 8000);
           });
         });
       },
