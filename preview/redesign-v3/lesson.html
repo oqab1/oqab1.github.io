@@ -259,5 +259,118 @@
     try { window.oqabMascot = OqabMascot.mount(slot, { dock: false }); } catch (e) {}
   });
   </script>
+<script>
+/* ---- The character reacts to the student -------------------------------
+   Only the component's own controls are called: hold + release for the
+   reading pose, thinking when a question comes on screen, encourage for a
+   right answer, oops for a wrong one, celebrate for finishing. The component,
+   the layout and every style stay exactly as they are.
+   Fast students are safe by construction: each call replaces the state before
+   it, a beat always ends standing again, a beat is never cut into by the
+   reading pose, and the reading pose is re-checked against what is actually
+   on screen, so nothing stacks, sticks or jumps. */
+(function () {
+  'use strict';
+  function M() { return window.oqabMascot || null; }
+  function fire(name, arg) {
+    var m = M();
+    if (!m || typeof m[name] !== 'function') return;
+    try { m[name](arg); } catch (e) {}
+  }
+  function ready(fn) {
+    if (window.oqabMascot) { fn(); return; }
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(fn, 0); });
+  }
+  /* the page shell clears the character on every click, so the reaction is
+     queued behind it on document and lands after it, never before */
+  function onClick(fn) {
+    document.addEventListener('click', function (e) { fn(e); });
+  }
+
+  var reading = false, readTimer = null, resumeTimer = null, busyUntil = 0;
+  function applyReading() {
+    clearTimeout(resumeTimer);
+    var wait = busyUntil - Date.now();
+    if (wait > 0) { resumeTimer = setTimeout(applyReading, wait + 40); return; }
+    if (reading) fire('hold', 'reading'); else fire('release', 240);
+  }
+  function setReading(on) {
+    if (on === reading) return;
+    reading = on;
+    clearTimeout(readTimer); clearTimeout(resumeTimer);
+    readTimer = setTimeout(applyReading, 180);
+  }
+  function watchReading(sel) {
+    var els = [].slice.call(document.querySelectorAll(sel));
+    if (!els.length || !('IntersectionObserver' in window)) return;
+    var live = 0, seen = [];
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var at = seen.indexOf(en.target);
+        if (en.isIntersecting && at < 0) { seen.push(en.target); live++; }
+        else if (!en.isIntersecting && at > -1) { seen.splice(at, 1); live--; }
+      });
+      setReading(live > 0);
+    }, { rootMargin: '-28% 0px -28% 0px', threshold: 0 });
+    els.forEach(function (el) { io.observe(el); });
+    var scrollTimer = null;
+    window.addEventListener('scroll', function () {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(applyReading, 220);
+    }, { passive: true });
+  }
+  function beat(name, arg, holdMs) {
+    clearTimeout(resumeTimer);
+    busyUntil = Date.now() + (holdMs || 1100);
+    fire(name, arg);
+    resumeTimer = setTimeout(applyReading, (holdMs || 1100) + 40);
+  }
+
+  ready(function () {
+    var cards = [].slice.call(document.querySelectorAll('[data-q]'));
+    var answered = 0;
+
+    /* the rule and the goal cards are the reading: the pose holds while one
+       of them is in the band the eye is on */
+    watchReading('.step-card');
+
+    /* a question coming on screen is one short thinking beat, once per card */
+    if ('IntersectionObserver' in window) {
+      var qio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting || en.target.dataset.oqabSeen) return;
+          en.target.dataset.oqabSeen = '1';
+          beat('thinking', null, 1100);
+          qio.unobserve(en.target);
+        });
+      }, { rootMargin: '-20% 0px -20% 0px', threshold: 0 });
+      cards.forEach(function (el) { qio.observe(el); });
+    }
+
+    onClick(function (e) {
+      var t = e.target;
+      if (!t.closest) return;
+
+      /* an answer: the card's own handler has already run, so the verdict is
+         on the option's class - the click is only read, never re-run */
+      var opt = t.closest('[data-q] .opt');
+      if (opt) {
+        var card = opt.closest('[data-q]');
+        if (card.dataset.oqabAns) return;
+        card.dataset.oqabAns = '1';
+        answered++;
+        beat(opt.classList.contains('is-wrong') ? 'oops' : 'encourage', null, 1000);
+        if (answered >= cards.length && cards.length) {
+          setTimeout(function () { beat('celebrate', null, 2200); }, 1500);
+        }
+        return;
+      }
+
+      /* the rule is marked as read: an activity completed */
+      if (t.closest('[data-complete]')) beat('celebrate', null, 2200);
+    });
+  });
+})();
+</script>
 </body>
 </html>
