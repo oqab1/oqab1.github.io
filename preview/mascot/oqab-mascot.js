@@ -50,7 +50,7 @@
      ====================================================================== */
   var ENABLED = true;
 
-  var VERSION = '1.9.13';
+  var VERSION = '1.9.15';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -599,6 +599,44 @@
       inner.style.left = Math.round(il + dx) + 'px';
       inner.style.top = Math.round(it + dy) + 'px';
     }
+    /* Where the character is actually DRAWN inside its pose frame. The frame is
+       2.17x the ink's width and the ink is not centred in it, so centring the
+       frame in a slot throws the bird off the slot by up to 70px - which is how
+       its wing ended up over the home page photo. Measured once per pose from
+       the image's own alpha, cached, and used for every placement. */
+    var inkFrac = {};
+    function inkFracFor(name, im) {
+      var key = (name || 'idle') + '|' + (im.naturalWidth || 0);
+      if (inkFrac[key]) return inkFrac[key];
+      try {
+        var NW = 260, NH = Math.max(1, Math.round(NW * im.naturalHeight / im.naturalWidth));
+        var cv = d.createElement('canvas'); cv.width = NW; cv.height = NH;
+        var cx = cv.getContext('2d'); cx.drawImage(im, 0, 0, NW, NH);
+        var px = cx.getImageData(0, 0, NW, NH).data;
+        var x0 = NW, y0 = NH, x1 = -1, y1 = -1;
+        for (var y = 0; y < NH; y++) for (var x = 0; x < NW; x++) {
+          if (px[(y * NW + x) * 4 + 3] > 64) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+        }
+        if (x1 < 0) return null;
+        inkFrac[key] = { l: x0 / NW, t: y0 / NH, r: (x1 + 1) / NW, b: (y1 + 1) / NH };
+        return inkFrac[key];
+      } catch (e) { return null; }
+    }
+    /* the drawn box in viewport coordinates: the ink, not the frame */
+    function inkRect() {
+      var onClip = (clipA && clipA.classList.contains('is-on')) ? clipA : clipB;
+      var im = onClip ? onClip.querySelector('img') : null;
+      if (!im) return null;
+      var r = im.getBoundingClientRect();
+      if (!r.width || !r.height) return null;
+      var f = inkFracFor(current, im);
+      if (!f) return r;
+      return {
+        left: r.left + f.l * r.width, top: r.top + f.t * r.height,
+        right: r.left + f.r * r.width, bottom: r.top + f.b * r.height,
+        width: (f.r - f.l) * r.width, height: (f.b - f.t) * r.height
+      };
+    }
     function settle(attempts) {
       attempts = attempts || 0;
       if (stageBusy() && attempts < 40) {
@@ -642,9 +680,10 @@
         /* centred across the box AND down it: a column beside the text is a
            home, not a ledge, and bottom-aligning a 290px drawing in a 350px
            box pushed its feet past the fold, where the guard then hid it. */
-        var fx = flow.left + (flow.width - r.width) / 2;
-        var fy = flow.top + (flow.height - r.height) / 2;
-        moveDrawing(fx - r.left, fy - r.top);
+        var inkr = inkRect() || r;
+        var fx = flow.left + (flow.width - inkr.width) / 2;
+        var fy = flow.top + (flow.height - inkr.height) / 2;
+        moveDrawing(fx - inkr.left, fy - inkr.top);
         root.removeAttribute('data-oqm-overlap');
         try { sizeButton(); } catch (e) {}
         try { guard(); } catch (e) {}
@@ -1006,14 +1045,26 @@
     /* Only the V6 drawings exist on the server. A state that asks for a
        drawing we do not have falls back to the standing pose instead of
        swapping in an empty layer, which is what a 404 src does. */
-    var ART = {idle:1,open:1,t01:1,t02:1,f01:1,f02:1,f03:1,f04:1,f05:1,f06:1,l01:1,l02:1,reading:1,celebrate:1,blink:1};
+    /* Every pose that has a shipped drawing. wave, point, look, encourage, sleep
+     and thinking were registered and preloaded but missing from this map, so
+     pose('wave') and every reaction fell silently back to idle while the page
+     happily fetched the drawings - a correct file that looked like a missing
+     one. Keep this in step with the files under /preview/mascot/. */
+  var ART = {idle:1,open:1,t01:1,t02:1,f01:1,f02:1,f03:1,f04:1,f05:1,f06:1,l01:1,l02:1,
+             reading:1,celebrate:1,blink:1,wave:1,point:1,look:1,encourage:1,sleep:1,thinking:1};
+    var ART_WARNED = {};
     function hasArt(n){ return !!ART[n]; }
 
     /* Crossfade to a pose. The two layers swap, so a change is a dissolve of
        the real artwork rather than a jump. */
     function pose(name, ms) {
       if (destroyed || !POSES[name]) return;
-      if (!hasArt(name)) name = 'idle';
+      if (!hasArt(name)) {
+        /* loud, once per name: a missing drawing must say so, not quietly show
+           the wrong bird */
+        if (!ART_WARNED[name]) { ART_WARNED[name] = 1; try { console.warn('[oqab-mascot] no drawing for pose "' + name + '" - showing idle'); } catch (e) {} }
+        name = 'idle';
+      }
       if (name === current) return;
       var dur = (ms == null) ? 140 : ms;
       if (prefersLess() || reduceMotion()) dur = 0;
