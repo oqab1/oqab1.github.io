@@ -94,9 +94,15 @@
     /* phone: a 76 px cell holding a 56 px bird */
     .jtitle{padding-right:80px}
     p.lead{padding-right:80px}
-    .mascot-slot{right:8px;bottom:8px}
     .mascot-slot .oqm{--oqm-h:56px}
     main{padding-top:.6rem}
+  }
+  /* phone: the slot becomes its own block inside the card, so the character
+     sits in space kept for it instead of over the title, the lead or the code
+     field. The box is tall enough for the bird's own drawing, so nothing it
+     draws leaves the card or the screen. */
+  @media (max-width:720px){
+    .mascot-slot{position:relative;right:auto;bottom:auto;top:auto;left:auto;width:100%;height:150px;margin:.5rem 0 .1rem;display:block;z-index:1}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -190,8 +196,8 @@ header.site-header a{text-decoration:none}
   <div class="jcard">
     <div class="jtitle">
       <h1>Join a Live Quiz</h1>
-      <div class="mascot-slot" data-oqab-mascot-slot="join" data-mascot-height="64" data-mascot-greet="1" data-mascot-menu="0"></div>
     </div>
+    <div class="mascot-slot" data-oqab-mascot-slot="join" data-oqab-h="64" data-mascot-height="64" data-mascot-greet="1" data-mascot-menu="0"></div>
     <p class="lead">Type the six-digit code from the board, then your name. No account needed.</p>
     <form id="f" novalidate>
       <label for="c">Room code</label>
