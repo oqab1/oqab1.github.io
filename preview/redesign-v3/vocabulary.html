@@ -208,5 +208,87 @@
     try { window.oqabMascot = OqabMascot.mount(slot, { dock: false }); } catch (e) {}
   });
   </script>
+<script>
+/* ---- The character reacts to the student -------------------------------
+   Only the component's own controls are called: the reading pose while a card
+   is turned over (the definition and the example are on screen), thinking when
+   a new card comes up, encourage for "Got it", oops for "Again", celebrate when
+   every card in the deck is known. The component, the layout and every style
+   stay exactly as they are.
+   Fast students are safe: each call replaces the state before it, a beat is
+   never cut into by the reading pose, and the reading pose is dropped as soon
+   as the card turns back, so nothing stacks, sticks or jumps. */
+(function () {
+  'use strict';
+  function M() { return window.oqabMascot || null; }
+  function fire(name, arg) {
+    var m = M();
+    if (!m || typeof m[name] !== 'function') return;
+    try { m[name](arg); } catch (e) {}
+  }
+  function ready(fn) {
+    if (window.oqabMascot) { fn(); return; }
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(fn, 0); });
+  }
+  /* the page shell clears the character on every click, so the reaction is
+     queued behind it on document and lands after it, never before */
+  function onClick(fn) { document.addEventListener('click', function (e) { fn(e); }); }
+
+  var reading = false, readTimer = null, resumeTimer = null, busyUntil = 0;
+  function applyReading() {
+    clearTimeout(resumeTimer);
+    var wait = busyUntil - Date.now();
+    if (wait > 0) { resumeTimer = setTimeout(applyReading, wait + 40); return; }
+    if (reading) fire('hold', 'reading'); else fire('release', 240);
+  }
+  function setReading(on) {
+    if (on === reading) return;
+    reading = on;
+    clearTimeout(readTimer); clearTimeout(resumeTimer);
+    readTimer = setTimeout(applyReading, 180);
+  }
+  function beat(name, arg, holdMs) {
+    clearTimeout(resumeTimer);
+    busyUntil = Date.now() + (holdMs || 1100);
+    fire(name, arg);
+    resumeTimer = setTimeout(applyReading, (holdMs || 1100) + 40);
+  }
+
+  ready(function () {
+    var vf = document.querySelector('[data-flash]');
+    if (!vf) return;
+    var card = vf.querySelector('[data-card]');
+
+    /* the back of the card is a definition and an example: that is reading */
+    if (card && window.MutationObserver) {
+      new MutationObserver(function () { setReading(card.classList.contains('is-flipped')); })
+        .observe(card, { attributes: true, attributeFilter: ['class'] });
+    }
+
+    onClick(function (e) {
+      var t = e.target;
+      if (!t.closest || !vf.contains(t)) return;
+
+      var rate = t.closest('[data-rate]');
+      if (rate) {
+        var got = rate.dataset.rate === 'got';
+        beat(got ? 'encourage' : 'oops', null, 1000);
+        /* the deck is done when every word is marked known - read after the
+           card's own handler has written the new count */
+        var known = vf.querySelector('[data-known]'), count = vf.querySelector('[data-cardcount]');
+        if (known && count) {
+          var total = parseInt(String(count.textContent).split('/')[1], 10) || 0;
+          var done = parseInt(known.textContent, 10) || 0;
+          if (total && done >= total) setTimeout(function () { beat('celebrate', null, 2200); }, 1500);
+        }
+        return;
+      }
+
+      /* a new card is a new question */
+      if (t.closest('[data-next-card]') || t.closest('[data-prev]')) beat('thinking', null, 1100);
+    });
+  });
+})();
+</script>
 </body>
 </html>
