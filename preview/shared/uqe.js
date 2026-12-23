@@ -506,7 +506,7 @@
     '.oqe-check{display:flex;align-items:center;gap:.4rem}' +
     '.oqe-warn{color:#a63512;font-weight:700}' +
     '.oqe-no-motion *{animation:none!important;transition:none!important}' +
-    '.oqe-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}';
+    '.oqe-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}' +
     '.oqe-say{margin:.5rem 0 0;font-size:.92rem;color:#8a2b1e;min-height:1.2em}';
 
   function ensureStyles() {
