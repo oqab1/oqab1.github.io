@@ -50,7 +50,7 @@
      ====================================================================== */
   var ENABLED = true;
 
-  var VERSION = '1.9.1';
+  var VERSION = '1.9.10';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -369,7 +369,13 @@
     clipA.appendChild(layerA); clipB.appendChild(layerB);
     inner.appendChild(clipA); inner.appendChild(clipB);
     stage.appendChild(inner);
-    btn.appendChild(stage);
+    /* the stage is a SIBLING of the button, not its child. The button is the
+       drawing's hit target and has to be moved onto the drawing; while it was
+       also the drawing's containing block, every move of one moved the other,
+       the two cancelled, and the bird never left its first guess. */
+    stage.style.left = '0px';
+    stage.style.top = '0px';
+    root.appendChild(stage);
     var bubble = el('div', 'oqm__bubble'); bubble.setAttribute('role', 'status'); bubble.setAttribute('aria-live', 'polite');
     root.appendChild(btn); root.appendChild(bubble);
     /* the root goes on the body, not inside the slot: a slot with a transform,
@@ -465,18 +471,11 @@
           newL += (r.width - bw) / 2;
           newT += (r.height - bh) / 2;
         }
-        /* the button is the clip's containing block, so moving it moves the
-           drawing with it. The clip takes the opposite delta in the same pass,
-           which leaves the art exactly where the flight landed it and puts the
-           button on the drawing - one measurement, two writes, no second read. */
-        var cl = parseFloat(c.style.left) || 0, ct = parseFloat(c.style.top) || 0;
+        /* the button is a sibling of the drawing now, so putting it over the
+           character no longer drags the character with it: one write, and the
+           art stays exactly where the placement put it. */
         btn.style.left = Math.round(newL) + 'px';
         btn.style.top = Math.round(newT) + 'px';
-        /* mirrored on the phone: the drawing is flipped about the anchor, so
-           the same button delta moves it the other way */
-        var mir = root.classList.contains('is-mirror');
-        c.style.left = Math.round(cl + (mir ? 1 : -1) * (newL - oldL)) + 'px';
-        c.style.top = Math.round(ct - (newT - oldT)) + 'px';
       } catch (e) {}
     }
 
@@ -542,8 +541,14 @@
       var preset = USE[useName()];
       return (vw <= 600) ? preset.narrow : preset.wide;
     }
+    /* his numbers are the height of the drawn bird. Measured on the v4 art
+       (canvas alpha above 64, mapped back through the element box): the drawn
+       bird is exactly --oqm-h tall - the pose element is 2x --oqm-h and the
+       character fills half of it. So --oqm-h is the drawn height, no ratio. */
+    var INK_FRAME = 1;
+    function frameForInk(ink) { return Math.round(ink / INK_FRAME); }
     function applySize() {
-      try { root.style.setProperty('--oqm-h', birdHeight() + 'px', 'important'); } catch (e) {}
+      try { root.style.setProperty('--oqm-h', frameForInk(birdHeight()) + 'px', 'important'); } catch (e) {}
     }
     function stageBusy() {
       /* the breathing cycle is a CSS animation on the stage and it is always
@@ -582,15 +587,27 @@
         return r;
       } catch (e) { try { root.classList.remove('is-measuring'); } catch (e2) {} return null; }
     }
+    /* Moving the drawing means moving the button, not the root: the button is
+       the drawing's containing block, so its left/top IS the character's
+       position. Moving the root instead looked right and did nothing - the
+       sizeButton() call that follows every settle re-derives the button from
+       the drawing's own rect, which pinned the bird back where it started and
+       sent the (zero-size) root off toward the corner. */
+    function moveDrawing(dx, dy) {
+      if (!inner || (!dx && !dy)) return;
+      var il = parseFloat(inner.style.left) || 0, it = parseFloat(inner.style.top) || 0;
+      inner.style.left = Math.round(il + dx) + 'px';
+      inner.style.top = Math.round(it + dy) + 'px';
+    }
     function settle(attempts) {
       attempts = attempts || 0;
       if (stageBusy() && attempts < 40) {
-        later(function () { try { settle(attempts + 1); } catch (e) {} }, 120);
+        w.setTimeout(function () { try { settle(attempts + 1); } catch (e) {} }, 120);
         return;
       }
       var r = drawnRect();
       if (!r || r.width < 4) {
-        if (attempts < 40) later(function () { try { settle(attempts + 1); } catch (e) {} }, 150);
+        if (attempts < 40) w.setTimeout(function () { try { settle(attempts + 1); } catch (e) {} }, 150);
         return;
       }
       var vw = w.innerWidth || d.documentElement.clientWidth || 0;
@@ -604,21 +621,25 @@
       if (flow) {
         /* the bird is sized to fit the box the page made for it: the drawn
            height is twice --oqm-h, so a 190px band means a 95px character */
-        var needH = Math.floor(flow.height / 2) - 2;
-        var presetNow = USE[useName()];
-        var cap = (w.innerWidth || 0) <= 600 ? presetNow.narrow : presetNow.wide;
-        if (needH > 40 && needH < cap) {
-          var curH = parseFloat(getComputedStyle(root).getPropertyValue('--oqm-h')) || cap;
-          if (Math.abs(curH - needH) > 3) {
-            root.style.setProperty('--oqm-h', needH + 'px', 'important');
-            later(function () { try { settle(attempts + 1); } catch (e) {} }, 200);
+        /* the bird keeps his size; the box is expected to be big enough. If
+           the box is smaller than the frame needs, the bird shrinks only as
+           far as the box forces it - never below the bottom of his range. */
+        var wantFrame = frameForInk(birdHeight());
+        var fitsFrame = Math.floor(flow.height / 2) - 2;
+        if (fitsFrame > 40 && fitsFrame < wantFrame) {
+          var curH = parseFloat(getComputedStyle(root).getPropertyValue('--oqm-h')) || wantFrame;
+          if (Math.abs(curH - fitsFrame) > 3) {
+            root.style.setProperty('--oqm-h', fitsFrame + 'px', 'important');
+            w.setTimeout(function () { try { settle(attempts + 1); } catch (e) {} }, 200);
             return;
           }
         }
+        /* centred across the box AND down it: a column beside the text is a
+           home, not a ledge, and bottom-aligning a 290px drawing in a 350px
+           box pushed its feet past the fold, where the guard then hid it. */
         var fx = flow.left + (flow.width - r.width) / 2;
-        var fy = flow.top + (flow.height - r.height);
-        root.style.setProperty('left', Math.round(parseFloat(root.style.left || 0) + (fx - r.left)) + 'px', 'important');
-        root.style.setProperty('top', Math.round(parseFloat(root.style.top || 0) + (fy - r.top)) + 'px', 'important');
+        var fy = flow.top + (flow.height - r.height) / 2;
+        moveDrawing(fx - r.left, fy - r.top);
         root.removeAttribute('data-oqm-overlap');
         try { sizeButton(); } catch (e) {}
         try { guard(); } catch (e) {}
@@ -634,7 +655,7 @@
         var floor = Math.round(USE[useName()].narrow * 0.7);
         if (hhNow > floor) {
           root.style.setProperty('--oqm-h', Math.max(floor, Math.round(hhNow * 0.85)) + 'px', 'important');
-          later(function () { try { settle(attempts + 1); } catch (e) {} }, 220);
+          w.setTimeout(function () { try { settle(attempts + 1); } catch (e) {} }, 220);
           return;
         }
         /* nothing legal even at the floor: stay hidden and say why */
@@ -647,11 +668,7 @@
       }
       var wantX = spot ? spot.x : r.left, wantY = spot ? spot.y : r.top;
       var dx = wantX - r.left, dy = wantY - r.top;
-      var curL = parseFloat(root.style.left) || 0, curT = parseFloat(root.style.top) || 0;
-      root.style.setProperty('left', Math.round(curL + dx) + 'px', 'important');
-      root.style.setProperty('top', Math.round(curT + dy) + 'px', 'important');
-      root.style.setProperty('right', 'auto', 'important');
-      root.style.setProperty('bottom', 'auto', 'important');
+      moveDrawing(dx, dy);
       try { sizeButton(); } catch (e) {}
       try { guard(); } catch (e) {}
       /* correction passes: re-measure and take out the residual, up to three
@@ -670,9 +687,7 @@
           if (r2.bottom > vh2 - MARGIN) ey = (vh2 - MARGIN) - r2.bottom;
           if (r2.top < MARGIN) ey = MARGIN - r2.top;
           if (Math.abs(ex) >= 1 || Math.abs(ey) >= 1) {
-            var cl = parseFloat(root.style.left) || 0, ct = parseFloat(root.style.top) || 0;
-            root.style.setProperty('left', Math.round(cl + ex) + 'px', 'important');
-            root.style.setProperty('top', Math.round(ct + ey) + 'px', 'important');
+            moveDrawing(ex, ey);
             /* correct again from a fresh measurement - never re-place from the
                anchor here, or the correction is undone by the anchor rule */
             if (attempts + 1 < 4) later(function () { try { correctOnly(attempts + 1); } catch (e) {} }, 260);
@@ -684,7 +699,7 @@
     /* clamp-only correction: measure, take out whatever is left, repeat a
        bounded number of times. It never consults the anchor. */
     function correctOnly(n) {
-      if (stageBusy()) { if (n < 6) later(function () { try { correctOnly(n); } catch (e) {} }, 140); return; }
+      if (stageBusy()) { if (n < 6) w.setTimeout(function () { try { correctOnly(n); } catch (e) {} }, 140); return; }
       var r = drawnRect();
       if (!r) return;
       var vw = w.innerWidth || d.documentElement.clientWidth || 0;
@@ -695,10 +710,8 @@
       if (r.bottom > vh - MARGIN) ey = (vh - MARGIN) - r.bottom;
       if (r.top < MARGIN) ey = MARGIN - r.top;
       if (Math.abs(ex) < 1 && Math.abs(ey) < 1) return;
-      var cl = parseFloat(root.style.left) || 0, ct = parseFloat(root.style.top) || 0;
-      root.style.setProperty('left', Math.round(cl + ex) + 'px', 'important');
-      root.style.setProperty('top', Math.round(ct + ey) + 'px', 'important');
-      if (n + 1 < 6) later(function () { try { correctOnly(n + 1); } catch (e) {} }, 220);
+      moveDrawing(ex, ey);
+      if (n + 1 < 6) w.setTimeout(function () { try { correctOnly(n + 1); } catch (e) {} }, 220);
     }
     /* ---- what the bird must not cover --------------------------------
        The test is not "inside the window". It is: does the drawing's box
@@ -731,6 +744,17 @@
         var cs = null;
         try { cs = getComputedStyle(n); } catch (e) {}
         if (cs && (cs.visibility === 'hidden' || cs.display === 'none')) continue;
+        /* content that is not on screen for the student is not an obstacle:
+           a closed dialog, a collapsed drawer, a hidden search overlay. Its
+           elements still have boxes, so counting them made clean rows look
+           dirty and pushed the bird away from spots that were actually free. */
+        if (n.closest) {
+          var hidden = n.closest('[hidden],[aria-hidden="true"],dialog:not([open]),details:not([open])');
+          if (hidden) continue;
+          var dlg = n.closest('dialog');
+          if (dlg && !dlg.hasAttribute('open')) continue;
+        }
+        if (cs && (parseFloat(cs.opacity) === 0)) continue;
         out.push({
           el: n,
           name: (n.tagName.toLowerCase() + (n.className && typeof n.className === 'string' ? '.' + n.className.split(' ').slice(0, 2).join('.') : '')),
@@ -812,10 +836,16 @@
       try { hr = host.getBoundingClientRect(); } catch (e) {}
       var ax = (hr && hr.width > 1) ? hr.right : (w.innerWidth || 0);
       var ay = (hr && hr.height > 1) ? hr.bottom : (w.innerHeight || 0);
-      root.style.setProperty('left', Math.round(ax) + 'px', 'important');
-      root.style.setProperty('top', Math.round(ay) + 'px', 'important');
-      root.style.setProperty('right', 'auto', 'important');
-      root.style.setProperty('bottom', 'auto', 'important');
+      /* the guess is written once. A slot observer or a pose change calls this
+         again, and rewriting the guess each time undid every correction the
+         settle had just made - the bird snapped back to the raw anchor corner
+         and stayed there. */
+      if (!root.style.left || root.style.left === 'auto') {
+        root.style.setProperty('left', Math.round(ax) + 'px', 'important');
+        root.style.setProperty('top', Math.round(ay) + 'px', 'important');
+        root.style.setProperty('right', 'auto', 'important');
+        root.style.setProperty('bottom', 'auto', 'important');
+      }
       try { settle(0); } catch (e) {}
     }
     function placeInSlot() {
@@ -1157,7 +1187,11 @@
     var idleTimer = null, paused = false;
     function startIdle() {
       if (destroyed) return;
-      root.classList.add('is-breathing');
+      /* reduced motion means the character does not breathe either: it is a
+         still drawing, not a slow animation. Without this the class was added
+         back on every idle start and the breathing ran again. */
+      if (!motionOff()) root.classList.add('is-breathing');
+      else root.classList.remove('is-breathing');
       schedule(6000 + Math.random() * 5000);
     }
     function schedule(ms) {
