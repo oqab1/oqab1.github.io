@@ -218,7 +218,7 @@ D. playing</pre>
 
 <script src="/preview/shared/firebase-config.js?v=v1.39"></script>
 <script src="/preview/shared/quiz-validate.js?v=v1.39"></script>
-<script src="/preview/quizmaker/quizzes.js?v=v1.39"></script>
+<script src="/preview/shared/quizzes.js?v=v1.39"></script>
 <script src="/preview/shared/account.js?v=v1.39"></script>
 <script src="/preview/shared/teacher.js?v=v1.39"></script>
 <script>
@@ -472,7 +472,7 @@ D. playing</pre>
       /* Nothing is published yet: this quiz is a link and a draft on this device.
          Saying "Public" here would claim something the page has not done. */
       (acct.account === 'saved' && acct.vis === 'public'
-        ? '<p class="hint" data-testid="account-state" data-testid="published" style="margin:.5rem 0 0"><b>Published.</b> Your quiz is saved to your account and is in Community Quizzes now, for anyone to play.</p>'
+        ? '<p class="hint" data-testid="account-state" data-testid="waiting-review" style="margin:.5rem 0 0"><b>Waiting for review.</b> Your quiz is saved to your account. It appears in Community Quizzes once the teacher approves it, and the link below works for you now.</p>'
         : acct.account === 'saved'
         ? '<p class="hint" data-testid="account-state" style="margin:.5rem 0 0"><b>Saved to your account.</b> It opens on any device you sign in on.</p>'
         : acct.account === 'failed'

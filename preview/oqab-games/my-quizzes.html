@@ -118,7 +118,7 @@ header.site-header .nav a{color:var(--ink-soft)}
   <p><a class="btn b-green" href="create-quiz.html">Create another quiz</a></p>
 </div>
 <script src="/preview/shared/firebase-config.js?v=v1.39"></script>
-<script src="/preview/quizmaker/quizzes.js?v=v1.39"></script>
+<script src="/preview/shared/quizzes.js?v=v1.39"></script>
 <script src="/preview/shared/account.js?v=v1.39"></script>
 <script src="/preview/shared/teacher.js?v=v1.39"></script>
 <script>
@@ -140,7 +140,6 @@ header.site-header .nav a{color:var(--ink-soft)}
 
   /* Saving, Saved, Offline, Sync failed - said plainly, with a retry. */
   var retry = null, adoptedNote = 0, signedIn = false, drawTries = 0;
-  document.addEventListener('oq-quizzes-loaded', function () { drawTries = 0; draw(); });
   function say(state, what) {
     if (state === 'saving') status('Saving...');
     else if (state === 'saved') { status('Saved to your account.'); retry = null; }
@@ -189,21 +188,18 @@ header.site-header .nav a{color:var(--ink-soft)}
     if (!list.length) return '';
     return '<h2 style="font-size:1.1rem;margin:1rem 0 .5rem">In your account</h2>' + list.map(function (g, i) {
       var vis = g.visibility || 'private';
-      /* Direct publish: a public quiz is in the library as soon as it is saved, so
-         there is no review state to show. A private quiz says Private and nothing
-         else - it was never waiting for anybody. */
-      /* The module still writes status:'rejected' on a teacher rejection, so the
-         state exists even though this page no longer shows a review label. Read
-         it from the record itself; reviewState() is not exported by the module. */
-      var st = g.status || 'approved';
-      var label = (vis === 'public' ? 'Public' : (vis === 'draft' ? 'Draft' : 'Private'));
+      /* The review state, not the visibility, is what a public quiz is really in:
+         a public quiz waiting for approval is not in the library yet. */
+      var st = (window.OQZ && OQZ.reviewState) ? OQZ.reviewState(g) : (g.status || 'approved');
+      var label = st === 'pending' ? 'Waiting for review' : (st === 'rejected' ? 'Rejected'
+        : (vis === 'public' ? 'Public' : (vis === 'draft' ? 'Draft' : 'Private')));
       var qs = g.questions || g.qs || [];
       var n = (typeof g.count === 'number' && isFinite(g.count)) ? g.count : qs.length;
       return '<div class="row" data-testid="cloud-row-' + i + '">' +
         '<div class="meta"><b>' + esc(g.title || 'Untitled') + '<span class="pill" data-testid="cloud-vis-' + i + '">' + label + '</span></b>' +
         '<span class="small">' + esc(g.subject || 'No subject') + ' · Grade ' + esc(g.grade || '-') + ' · ' + n + ' questions</span>' +
         (st === 'rejected' && g.reason ? '<span class="small" data-testid="cloud-reason-' + i + '" style="color:#b3261e">Why it was rejected: ' + esc(g.reason) + '</span>' : '') +
-        (vis === 'public' ? '<span class="small" data-testid="cloud-public-' + i + '">It is in Community Quizzes now, and anyone can play it.</span>' : '') +
+        (st === 'pending' ? '<span class="small" data-testid="cloud-waiting-' + i + '">Waiting for the teacher to approve it before it appears in Community Quizzes.</span>' : '') +
         '</div>' +
         '<a class="btn b-dark" data-testid="cloud-open-' + i + '" data-id="' + esc(g.id) + '" href="/preview/quizzes/play/?id=' + encodeURIComponent(g.id) + '">Play</a>' +
         hostBtn('cloud-host-' + i, g.id) +
@@ -218,13 +214,12 @@ header.site-header .nav a{color:var(--ink-soft)}
     }).join('');
   }
 
-function localRows() {
+  function localRows() {
     /* A draft that is already in the account is listed above, in the account
-       section. Showing it here as well is the same quiz twice in one list.
-       This map is built HERE, at draw time, not once when the script loads: the
-       quizzes module fills its account list asynchronously (seconds later), so a
-       map captured at load is empty and matches nothing - which is exactly how
-       the same quiz ended up listed twice on the served page. */
+       section. Showing it here as well is the same quiz twice in one list. The
+       map is built HERE at draw time: the quizzes module fills its account list
+       asynchronously, so a map captured when the script loaded is empty and
+       matches nothing - which is how the same quiz was listed twice. */
     var inAccount = {};
     try{ (window.OQZ && OQZ.mine ? OQZ.mine() : []).forEach(function(c){ if(c&&c.id) inAccount[c.id]=1; }); }catch(e){}
     /* A draft that is already in an account is not a draft any more, and a
@@ -265,9 +260,8 @@ function localRows() {
     var user = (window.OQZ && OQZ.user) ? OQZ.user() : null;
     if (!user && window.OQZ && OQZ.whoami) {
       OQZ.whoami().then(function (me) {
-        signedIn = !!me;
-        draw();
-      }, function () { signedIn = false; });
+        if (me) { signedIn = true; draw(); }
+      }, function () {});
     }
     var known = user || signedIn;
     $('list').innerHTML = known ? cloudRows() : '<div class="empty"><b>Sign in to see the quizzes saved to your account.</b><p class="small">Your drafts on this device are below.</p></div>';
