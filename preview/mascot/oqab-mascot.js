@@ -22,7 +22,7 @@
   'use strict';
   if (w.OqabMascot) return;
 
-  var VERSION = '1.5.4';
+  var VERSION = '1.5.5';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -571,14 +571,76 @@
       var placeBubble = function () {
         try {
           bubble.style.marginLeft = '0px';
-          var br = bubble.getBoundingClientRect();
+          bubble.style.transform = 'none';
+          var bw = bubble.offsetWidth, bh = bubble.offsetHeight;
+          if (!bw || !bh) return;
           var vw = w.innerWidth || d.documentElement.clientWidth;
-          var dx = 0;
-          /* under the bird and pushed out towards the page edge, so it clears
-             the line that sits under the photo - but never off the page */
-          if (br.left < 8) dx = 8 - br.left;
-          else if (br.right > vw - 8) dx = (vw - 8) - br.right;
-          if (dx) bubble.style.marginLeft = Math.round(dx) + 'px';
+          var vh = w.innerHeight || d.documentElement.clientHeight;
+          var rr0 = root.getBoundingClientRect();
+          var ax = rr0.left, ay = rr0.top;      /* the anchor: root is a 0x0 box on it */
+          /* the card the character lives in: the nearest positioned ancestor.
+             A bubble clamped only to the viewport still lands on whatever sits
+             beside the bird, so the card is the real boundary. */
+          var box = { l: 8, t: 8, r: vw - 8, b: vh - 8 };
+          var a = root.parentElement, guard = 0;
+          while (a && guard++ < 8) {
+            var cs2 = w.getComputedStyle(a);
+            if (cs2 && cs2.position && cs2.position !== 'static') {
+              var ar = a.getBoundingClientRect();
+              if (ar.width > 40 && ar.height > 40) {
+                box = { l: Math.max(8, ar.left + 6), t: Math.max(8, ar.top + 6),
+                        r: Math.min(vw - 8, ar.right - 6), b: Math.min(vh - 8, ar.bottom - 6) };
+                break;
+              }
+            }
+            a = a.parentElement;
+          }
+          /* what the bubble must not sit on: anything a student can press or read as a choice */
+          var targets = [];
+          try {
+            var sel = 'a,button,input,select,textarea,[role="button"],[class*="choice"],[class*="option"],[class*="answer"]';
+            var all = d.querySelectorAll(sel);
+            for (var i = 0; i < all.length && i < 200; i++) {
+              var e = all[i];
+              if (root.contains(e)) continue;
+              var er = e.getBoundingClientRect();
+              if (er.width < 12 || er.height < 12) continue;
+              targets.push(er);
+            }
+          } catch (e) {}
+          var hits = function (l, t) {
+            var n = 0;
+            for (var i = 0; i < targets.length; i++) {
+              var er = targets[i];
+              var ox = Math.min(l + bw, er.right) - Math.max(l, er.left);
+              var oy = Math.min(t + bh, er.bottom) - Math.max(t, er.top);
+              if (ox > 2 && oy > 2) n++;
+            }
+            return n;
+          };
+          var clamp = function (l, t) {
+            l = Math.max(box.l, Math.min(l, box.r - bw));
+            t = Math.max(box.t, Math.min(t, box.b - bh));
+            return [l, t];
+          };
+          var m = 8;
+          var cand = [
+            [ax + 10, ay + m],          /* below the feet, to the right */
+            [ax - bw - 10, ay + m],     /* below the feet, to the left */
+            [ax + 10, ay - bh - 6],     /* above, to the right */
+            [ax - bw - 10, ay - bh - 6],/* above, to the left */
+            [ax + 24, ay - bh / 2],     /* beside, right */
+            [ax - bw - 24, ay - bh / 2] /* beside, left */
+          ];
+          var best = null, bestN = 1e9;
+          for (var i = 0; i < cand.length; i++) {
+            var p = clamp(cand[i][0], cand[i][1]);
+            var n = hits(p[0], p[1]);
+            if (n < bestN) { bestN = n; best = p; }
+            if (n === 0) break;
+          }
+          bubble.style.left = Math.round(best[0] - ax) + 'px';
+          bubble.style.top = Math.round(best[1] - ay) + 'px';
         } catch (e) {}
       };
       placeBubble();
