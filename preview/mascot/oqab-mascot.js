@@ -22,7 +22,7 @@
   'use strict';
   if (w.OqabMascot) return;
 
-  var VERSION = '1.6.0';
+  var VERSION = '1.6.1';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -514,10 +514,18 @@
       } catch (e) {}
       var r = null;
       try { r = front ? front.getBoundingClientRect() : null; } catch (e) {}
+      /* A rect with no size means the drawing is not there yet - the art is
+         still loading, or the slot is inside a view that is display:none.
+         That is not a verdict, and hiding on it would latch: a hidden root
+         never gets a box, so every later check would read 0x0 and agree with
+         itself. Only a real rect can be judged. */
+      if (!r || r.width <= 1 || r.height <= 1) {
+        root.setAttribute('data-oqm-fit', 'nosize');
+        return;
+      }
       var vw = w.innerWidth || d.documentElement.clientWidth || 0;
       var vh = w.innerHeight || d.documentElement.clientHeight || 0;
-      var ok = !!(r && r.width > 1 && r.height > 1 &&
-        r.left >= -2 && r.top >= -2 && r.right <= vw + 2 && r.bottom <= vh + 2);
+      var ok = r.left >= -2 && r.top >= -2 && r.right <= vw + 2 && r.bottom <= vh + 2;
       try {
         if (ok) root.style.removeProperty('display');
         else root.style.setProperty('display', 'none', 'important');
@@ -671,6 +679,7 @@
     /* a hard cut: the next drawing replaces the last one with no dissolve, so
        the flap reads as a wing beat rather than two birds cross-fading */
     function cut(name) {
+      try { later(function () { try { guard(); } catch (e) {} }, 60); } catch (e) {}
       if (destroyed || !POSES[name]) return;
       /* both layers, not just the incoming one: .oqm__pose fades over 140ms, so
          leaving the outgoing layer's transition alone kept the previous drawing
@@ -1072,9 +1081,27 @@
        This watches, it never repositions. */
     try {
       if (w.ResizeObserver) {
-        var ro = new w.ResizeObserver(function () { try { guard(); } catch (e) {} });
+        /* The slot changing size is the one moment the character may need to
+           settle again - a story view becoming visible is exactly that. It is
+           debounced to a single settle, and it only fires when the slot's own
+           box actually changed, so writing the anchor cannot call it back. */
+        var lastHostBox = '';
+        var ro = new w.ResizeObserver(function () {
+          var hr = null;
+          try { hr = host ? host.getBoundingClientRect() : null; } catch (e) {}
+          var key = hr ? [Math.round(hr.left), Math.round(hr.top), Math.round(hr.width), Math.round(hr.height)].join(',') : '';
+          if (key && key !== lastHostBox) {
+            lastHostBox = key;
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(function () {
+              try { placeInSlot(); } catch (e) {}
+              try { guard(); } catch (e) {}
+            }, 120);
+          } else {
+            try { guard(); } catch (e) {}
+          }
+        });
         if (host) ro.observe(host);
-        ro.observe(root);
       }
     } catch (e) {}
     /* the appearance panel can flip Animation off and on without a reload */
