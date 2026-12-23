@@ -93,12 +93,15 @@
      tool buttons: the row measured 488px wide on a 360, 390 and 430 viewport and pushed
      the icons past the edge. Reading size lives in the display-settings panel, so the
      inline group goes and the three controls the user asked for stay. */
+  /* Desktop: the character keeps a 320px column on the right, so the content
+   column narrows to 1000 and the drawing hangs over the photo and the margin. */
+  .wrap{max-width:1000px!important}
   @media (max-width:600px){
-    /* Phone: the photo is 285 wide inside 390, so the bird cannot stand beside it
-       without hanging off the left edge. The anchor goes below the photo, near its
-       centre, and the caption is pushed down to clear the bird. */
-    .hero__portrait .mascot-slot{right:auto!important;left:160px!important;bottom:-110px!important}
-    .hero__caption{margin-top:140px!important}
+    /* Phone: the bird gets its own reserved band under the caption, 250px tall,
+       with its feet on the band's bottom line and its body centred. Nothing else
+       is in the band, so it can never sit on text, a question or a button. */
+    .hero__portrait .mascot-slot{right:auto!important;left:127px!important;bottom:-395px!important}
+    .hero__visual{padding-bottom:250px!important}
     /* One line: the logo, the name, search and the menu. Reading size, display
        settings and the account link live in the drawer, where the menu already is. */
     .hdr__tools .textsize{display:none!important}
