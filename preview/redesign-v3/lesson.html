@@ -281,6 +281,8 @@
     if (window.oqabMascot) { fn(); return; }
     document.addEventListener('DOMContentLoaded', function () { setTimeout(fn, 0); });
   }
+  /* a line from the last answer must not sit over the new question */
+  function think() { fire('still'); fire('thinking'); }
   /* the page shell clears the character on every click, so the reaction is
      queued behind it on document and lands after it, never before */
   function onClick(fn) {
@@ -340,7 +342,7 @@
         entries.forEach(function (en) {
           if (!en.isIntersecting || en.target.dataset.oqabSeen) return;
           en.target.dataset.oqabSeen = '1';
-          beat('thinking', null, 1100);
+          think();
           qio.unobserve(en.target);
         });
       }, { rootMargin: '-20% 0px -20% 0px', threshold: 0 });
