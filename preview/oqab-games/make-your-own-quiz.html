@@ -361,7 +361,7 @@ var PTS=15, WRONG=15, MAXQ=100, MAXTXT=600;
 /* Unified flag: a frozen session overrides the page constants; flag off keeps them. */
 function ptsNow(){return (S&&S.run&&S.run.settings)?S.run.settings.solo.correct:PTS}
 function wrongNow(){return (S&&S.run&&S.run.settings)?(-S.run.settings.solo.wrong):WRONG}
-var FB_KEY='AIzaSyD5W-faAaLUt4Y1ZcRBNBEp--IemmTcGzc';  /* cloud save is off until the Firebase key is restricted; quizzes save to this device and to the Quiz Games library */
+var FB_KEY='';  /* cloud save is off: the key is removed so nothing can be written to the legacy project, and the page's own off-switch (the FB_KEY check in cloudToken) keeps the code path inert. Quizzes save to this device and to the Quiz Games library. To turn it back on, restore a key restricted to this site after he has decided what to do with that project. */
 var FB_PROJ='english-vocabulary-53522';
 var FB_COL='quiz_saves';
 var GAMES_KEY='oqg.games.v1';
