@@ -50,7 +50,7 @@
      ====================================================================== */
   var ENABLED = true;
 
-  var VERSION = '1.9.20';
+  var VERSION = '1.9.21';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -663,39 +663,26 @@
            the box is smaller than the frame needs, the bird shrinks only as
            far as the box forces it - never below the bottom of his range. */
         var wantFrame = frameForInk(birdHeight());
-        var floorFrame = Math.round(USE[useName()].narrow * 0.7);
-        /* The drawn ink is not the frame. Measured on the v4 art the ink comes
-           out at about twice --oqm-h - a 145 frame draws a 294 bird - so a
-           350px box beside the text has only about 200px of room under it
-           before the fold. The old cap compared the box to the FRAME and so
-           never saw that, and a 294px bird hung past a 768px screen until the
-           guard hid it outright. The room is the smaller of the box and the
-           viewport below the box's own top, and the cap is that room over the
-           measured ink-to-frame ratio. Bounded and synchronous - three passes
-           at most, no timer - so nothing flashes between the size the page
-           asked for and the size that fits. */
-        var inkr = inkRect() || r;
-        for (var pass = 0; pass < 3; pass++) {
+        /* the drawn bird is --oqm-h tall and the pose element is twice that,
+           with the character centred in it. The transparent half above and
+           below the bird does not need to fit the box - only the bird does -
+           so the cap is the box height itself, not half of it. Halving it is
+           what held the home bird at 110 when his number was 225. */
+        var fitsFrame = Math.floor(flow.height) - 2;
+        if (fitsFrame > 40 && fitsFrame < wantFrame) {
           var curH = parseFloat(getComputedStyle(root).getPropertyValue('--oqm-h')) || wantFrame;
-          var ratio = (inkr && inkr.height > 4 && curH > 4) ? (inkr.height / curH) : 1;
-          var room = Math.min(flow.height, (vh - MARGIN) - flow.top);
-          var fitsFrame = Math.floor(room / (ratio || 1)) - 2;
-          if (fitsFrame < floorFrame) fitsFrame = floorFrame;
-          if (fitsFrame >= wantFrame || Math.abs(curH - fitsFrame) <= 3) break;
-          root.style.setProperty('--oqm-h', fitsFrame + 'px', 'important');
-          inkr = inkRect() || inkr;
+          if (Math.abs(curH - fitsFrame) > 3) {
+            root.style.setProperty('--oqm-h', fitsFrame + 'px', 'important');
+            w.setTimeout(function () { try { settle(attempts + 1); } catch (e) {} }, 200);
+            return;
+          }
         }
-        /* centred across the box: a column beside the text is a home, not a
-           ledge. Down the box it is centred only while the drawing fits the
-           box; a box taller than the room under it gets the drawing at its
-           top instead, so the feet stay on a line and above the fold rather
-           than centred and cut. Never above the box, never past the fold. */
+        /* centred across the box AND down it: a column beside the text is a
+           home, not a ledge, and bottom-aligning a 290px drawing in a 350px
+           box pushed its feet past the fold, where the guard then hid it. */
+        var inkr = inkRect() || r;
         var fx = flow.left + (flow.width - inkr.width) / 2;
         var fy = flow.top + (flow.height - inkr.height) / 2;
-        var maxFy = (vh - MARGIN) - inkr.height;
-        if (fy > maxFy) fy = maxFy;
-        if (fy < flow.top) fy = flow.top;
-        if (fy < MARGIN) fy = MARGIN;
         moveDrawing(fx - inkr.left, fy - inkr.top);
         root.removeAttribute('data-oqm-overlap');
         try { sizeButton(); } catch (e) {}
@@ -1323,6 +1310,7 @@
       if (owned(0)) return;   /* someone higher in the order has the bird */
       idleTimer = setTimeout(function () {
         if (paused || destroyed) return;
+        if (HELD) return;               /* asleep, or held by a page or a reaction */
         var r = Math.random();
         if (r < .55) { pose('blink', 90); later(function () { pose(REST, 120); }, 120); schedule(6500 + Math.random() * 6000); }
         else if (r < .8) { pose('look', 260); later(function () { pose(REST, 260); }, 1500); schedule(12000 + Math.random() * 8000); }
@@ -1372,7 +1360,7 @@
        look and blink stay in the idle schedule; point has no event of its own
        on any page yet and is deliberately left unbound rather than invented. */
     var lastTouch = Date.now();
-    function markTouch() { lastTouch = Date.now(); if (sleeping) { sleeping = false; try { pose(REST, 240); } catch (e) {} } }
+    function markTouch() { lastTouch = Date.now(); if (sleeping) { sleeping = false; HELD = null; try { pose(REST, 400); } catch (e) {} } }
     var sleeping = false;
     function watchAnswers() {
       d.addEventListener('click', function (e) {
@@ -1392,6 +1380,14 @@
       later(function idleTick() {
         if (!destroyed && !sleeping && Date.now() - lastTouch > 180000) {
           sleeping = true;
+          /* hold it: the idle schedule would otherwise blink the bird awake
+             eight seconds later, which reads as nodding off and waking up for
+             no reason. Only a real pointer or key wakes it. */
+          HELD = 'sleep';
+          /* a tick already scheduled before the bird fell asleep would fire
+             straight after it and blink it awake; clear it, and every future
+             tick checks HELD before it poses anything */
+          try { clearTimeout(idleTimer); } catch (e) {}
           try { pose('sleep', 600); } catch (e) {}
         }
         later(idleTick, 20000);
