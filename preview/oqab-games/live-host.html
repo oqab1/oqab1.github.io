@@ -1856,9 +1856,6 @@ header.site-header .nav a{color:var(--ink-soft)}
      every player and the host already read. Nothing here sets a cap: maxPlayers
      stays whatever the room was created with, so no room that never asked for a
      limit can refuse a student. */
-    syncCount(m);
-    pruneGhosts(m);
-    try{noteActivity(r)}catch(e){}
   function syncCount(m){
     if(!LR||!LR.path||!m||!state.relay)return;
     if(state.countBusy)return;
