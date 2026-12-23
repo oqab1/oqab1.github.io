@@ -13,10 +13,24 @@
   .proto-bar b{color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
 </style>
 <style>
-/* The character is part of the lesson, not an overlay. The slot is its own
-   full-width row at the top of the lesson body, so it has real space in the
-   grid and the content below it cannot be covered by construction. */
-.lesson-body>.mascot-slot{display:block!important;position:relative!important;float:none!important;grid-column:1/-1!important;grid-row:1!important;width:100%!important;height:190px!important;margin:0 0 8px!important;inset:auto!important;max-width:none!important}@media (max-width:600px){.lesson-body>.mascot-slot{height:120px!important}}
+/* the character is part of the lesson: a column beside the text, in the flow,
+   starting below the sticky header, sized to the owner's numbers (ink 145 on
+   desktop, 88 on a phone). */
+/* the character is part of the lesson: a column beside the text, in the grid,
+   sized to the owner's numbers (drawn ink 145 on desktop, 88 on a phone).
+   A float was the wrong shape here: a block beside a float is not narrowed by
+   it, so the first card's own background sat under the bird. Two grid tracks
+   cannot overlap, so the column is genuinely reserved. */
+@media (min-width:601px){
+.lesson-main{display:grid!important;grid-template-columns:minmax(0,1fr) 240px!important;column-gap:22px!important;align-items:start!important}
+.lesson-main>*{min-width:0!important}
+.lesson-main>:not(.mascot-slot){grid-column:1!important}
+.lesson-main>.mascot-slot{grid-column:2!important;grid-row:1!important;display:block!important;position:relative!important;float:none!important;width:240px!important;height:350px!important;margin:0!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;max-width:none!important}
+}
+@media (max-width:600px){
+.lesson-main{display:block!important}
+.lesson-main>.mascot-slot{display:block!important;position:relative!important;float:none!important;width:100%!important;height:215px!important;margin:0 0 14px!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;max-width:none!important}
+}
 </style>
 </head>
 <body>
@@ -124,8 +138,8 @@
   </section>
 
   <div class="wrap lesson-body">
-      <div class="mascot-slot" data-oqab-mascot-slot="corner" data-oqab-dock="slot" data-mascot-slot="corner" data-oqab-on="1" data-oqab-greet="1"></div>
     <div class="lesson-main">
+      <div class="mascot-slot" data-oqab-mascot-slot="corner" data-oqab-dock="slot" data-mascot-slot="corner" data-oqab-on="1" data-oqab-greet="1"></div>
       <section class="card step-card reveal" data-step>
         <span class="step-card__n">Your goal</span>
         <p style="font-family:var(--font-display);font-size:1.24rem;margin:.4rem 0 0">I can tell declarative sentences from interrogative sentences and punctuate each one correctly.</p>
@@ -254,7 +268,7 @@
 <script src="ds.js?v=16"></script>
 <script src="curriculum.js?v=3"></script>
 <script>if (window.renderCurriculum) renderCurriculum();</script>
-  <script src="https://oqab1.github.io/preview/mascot/oqab-mascot.js?v=1.9.1" defer></script>
+  <script src="https://oqab1.github.io/preview/mascot/oqab-mascot.js?v=1.9.10" defer></script>
   <script>
   /* Mount the mascot into the slot this page owns. The component does not self-mount,
      and it is left untouched: this only asks it to dock. Guarded so a future self-mount
