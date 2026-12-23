@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Oqab English · Design prototype v2 — Lesson</title>
+<meta name="theme-color" content="#FAF7EF">
+<link rel="icon" href="/preview/assets/logo/favicon.ico">
+<link rel="stylesheet" href="oqab-ds.css?v=28">
+<style>
+  .proto-bar{display:flex;align-items:center;justify-content:center;gap:.6rem;flex-wrap:wrap;background:var(--navy);color:var(--on-dark);font-size:.78rem;font-weight:650;padding:.42rem var(--gutter)}
+  .proto-bar b{color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m16 16 4 4"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M4.8 20c.6-3.6 3.6-5.6 7.2-5.6s6.6 2 7.2 5.6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h13M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<div class="proto-bar"><b>Prototype v3</b> lesson · content pulled verbatim from the live item bank · demo progress</div>
+<div class="progress-rail"><i></i></div>
+
+<header class="site-header">
+  <div class="wrap hdr">
+    <a class="brand" href="/preview/">
+      <img class="brand__mark" src="/preview/assets/logo/header-dark.png" alt="" width="40" height="40">
+      <span class="brand__name">Oqab English<small>Mr. Ahmed Oqab</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/preview/oqab-games/" aria-current="page">Practice</a>
+      <a href="vocabulary.html">Vocabulary</a>
+      <a href="/preview/map-training/">MAP</a>
+      <a href="/preview/grammar-grade-7/">Grammar</a>
+      <a href="/preview/skill-practice/">Skills</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+    <div class="hdr__tools">
+      <div class="textsize" role="group" aria-label="Reading size">
+        <span>Text</span>
+        <button data-ts="s" style="font-size:.78rem" aria-label="Smaller text">A</button>
+        <button data-ts="m" style="font-size:.95rem" aria-pressed="true" aria-label="Normal text">A</button>
+        <button data-ts="l" style="font-size:1.12rem" aria-label="Larger text">A</button>
+      </div>
+      <button class="icon-btn" data-search-open aria-label="Search the site"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m16 16 4 4"/></svg></button>
+      <button class="icon-btn" data-pop-toggle aria-label="Display settings" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg></button>
+      <a class="icon-btn" href="/preview/account/" aria-label="Your account"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+      <button class="icon-btn burger" data-drawer-open aria-label="Open menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3.5 7h17M3.5 12h17M3.5 17h17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="pop" role="dialog" aria-label="Display settings">
+      <h4>Appearance</h4>
+      <div class="pop__row"><span class="pop__label">Projector mode (bigger text for the back row)</span>
+        <div class="seg"><button data-set-projector="off">Off</button><button data-set-projector="on">On</button></div></div>
+      <div class="pop__row"><span class="pop__label">Theme<span class="pop__hint">Light, dark, or follow the device</span></span>
+        <div class="seg"><button data-set-theme="auto">Auto</button><button data-set-theme="light">Light</button><button data-set-theme="dark">Dark</button></div></div>
+      <div class="pop__row"><span class="pop__label">Animation<span class="pop__hint">Turn motion off for a calm page</span></span>
+        <div class="seg"><button data-set-motion="on">On</button><button data-set-motion="off">Off</button></div></div>
+      <div class="pop__row"><span class="pop__label">Sound<span class="pop__hint">Feedback tones and game blips</span></span>
+        <div class="seg"><button data-set-sound="on">On</button><button data-set-sound="off">Off</button></div></div>
+      <div class="pop__row"><span class="pop__label">Reading size<span class="pop__hint">For long reading sessions</span></span>
+        <div class="seg"><button data-set-textsize="s">Small</button><button data-set-textsize="m">Normal</button><button data-set-textsize="l">Large</button></div></div>
+      <div class="pop__row"><span class="pop__label">Teaching font<span class="pop__hint">Questions, options and explanations</span></span>
+        <div class="seg"><button data-set-font="source">Source Sans 3</button><button data-set-font="atkinson">Atkinson</button><button data-set-font="mixed">Mixed</button></div></div>
+      <div class="pop__row"><span class="pop__label">Mascot<span class="pop__hint">Hide the character in class</span></span>
+        <div class="seg"><button data-set-mascot="on">On</button><button data-set-mascot="off">Off</button></div></div>
+  </div>
+</header>
+
+<div class="search" data-search role="dialog" aria-label="Search">
+  <div class="search__box">
+    <div class="search__in">
+      <svg style="width:18px;height:18px;color:var(--muted)"><use href="#i-search"/></svg>
+      <input type="search" placeholder="Search pages, sets, lessons…" aria-label="Search">
+      <button class="icon-btn" onclick="this.closest('.search').classList.remove('is-open');document.body.classList.remove('is-locked')" aria-label="Close search"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="search__res" data-search-results></div>
+  </div>
+</div>
+
+<div class="drawer" aria-hidden="true">
+  <div class="drawer__panel">
+    <div class="drawer__head"><span class="brand__name">Oqab English<small>Menu</small></span>
+      <button class="icon-btn" data-drawer-close aria-label="Close menu"><svg><use href="#i-close"/></svg></button></div>
+    <a href="/preview/grammar-grade-7/">All grammar lessons</a>
+    <a href="vocabulary.html">Vocabulary</a>
+    <a href="dashboard.html">Student dashboard</a>
+    <a href="game.html">Game prototype</a>
+    <a href="index.html">Prototype home</a>
+  </div>
+</div>
+
+<main data-lesson>
+  <section class="lesson-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="index.html">Home</a><span>›</span><a href="/preview/grammar-grade-7/">Grammar · Grade 7</a><span>›</span><span>Unit 1 · Lesson 1</span>
+      </nav>
+      <h1>Kinds of Sentences: Declarative and Interrogative</h1>
+      <div class="mascot-slot" data-oqab-mascot-slot="corner" data-oqab-dock="slot" data-mascot-slot="corner" style="transform:translateX(240px)!important"></div>
+      <div class="lesson-meta">
+        <span class="chip">Unit 1</span>
+        <span class="chip chip--gold">Lesson 1</span>
+        <span class="chip chip--line">5 minutes</span>
+        <span class="chip chip--line">30 questions</span>
+        <span class="chip chip--line">Book page 47</span>
+      </div>
+      <div class="lprog">
+        <span data-lprog-label>0 of 4 steps</span>
+        <span class="lprog__bar"><span class="lprog__fill"></span></span>
+        <span>Lesson progress</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap lesson-body">
+    <div class="lesson-main">
+      <section class="card step-card reveal" data-step>
+        <span class="step-card__n">Your goal</span>
+        <p style="font-family:var(--font-display);font-size:1.24rem;margin:.4rem 0 0">I can tell declarative sentences from interrogative sentences and punctuate each one correctly.</p>
+      </section>
+
+      <section class="card step-card reveal" data-step>
+        <span class="step-card__n">The rule</span>
+        <h2>Purpose first, punctuation second.</h2>
+        <p>A sentence is a group of words that expresses a complete thought. A <b>declarative</b> sentence makes a statement, begins with a capital letter, and ends with a period. An <b>interrogative</b> sentence asks a question, begins with a capital letter, and ends with a question mark.</p>
+        <ol class="rule-steps">
+          <li>Ask what the sentence does: does it tell something, or ask something?</li>
+          <li>A statement is declarative: <i>The library opens at eight.</i></li>
+          <li>A question is interrogative: <i>When does the library open?</i></li>
+          <li>Check the end mark last: a period for a statement, a question mark for a question.</li>
+        </ol>
+        <p style="margin-top:var(--sp-4)"><button class="btn btn--sm" data-complete>Mark the rule as read</button></p>
+      </section>
+
+      <section class="reveal">
+        <div class="gm" data-gm>
+          <div class="gm__chips" data-gm-chips></div>
+          <div class="gm__stage" data-gm-stage></div>
+          <p class="gm__note" data-gm-note></p>
+          <div class="gm__tools">
+            <button class="btn btn--sm" data-gm-toggle>Show the question</button>
+            <button class="btn btn--sm btn--ghost" data-gm-replay>Replay the movement</button>
+            <label style="font-size:.78rem;color:var(--muted)">Speed
+              <select data-gm-speed><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.6">1.6×</option></select>
+            </label>
+          </div>
+          <div class="gm__legend" data-gm-legend></div>
+        </div>
+      </section>
+
+      <div data-lesson-questions></div>
+
+      <section class="card reveal">
+        <p class="eyebrow">Finished the rule?</p>
+        <h2 style="font-size:1.3rem">Play the same set as a team game.</h2>
+        <p style="color:var(--muted)">The same set as a team game: 15 questions, one tile each, five teams, the approved scoring. The redesign changes the skin, not a rule.</p>
+        <a class="btn" href="game.html">Open the game prototype <svg class="ico"><use href="#i-arrow"/></svg></a>
+      </section>
+    </div>
+
+    <aside class="side">
+      <div class="card mastery">
+        <p class="eyebrow" style="justify-content:center">Lesson mastery</p>
+        <div class="ring" data-mastery data-pct="0">
+          <svg viewBox="0 0 100 100"><circle class="ring__track" cx="50" cy="50" r="45"/><circle class="ring__bar" cx="50" cy="50" r="45"/></svg>
+          <span class="ring__n">0%</span>
+        </div>
+        <p style="font-size:.84rem;color:var(--muted);margin:var(--sp-3) 0 0">Answer the questions to fill this. On the real page it saves to the student's account.</p>
+      </div>
+      <div class="card">
+        <p class="eyebrow" style="margin-bottom:.4rem">Next in Unit 1</p>
+        <ul class="next-list">
+          <li><a href="/preview/grammar-grade-7/lesson/">Lesson 2 · Kinds of Sentences: Exclamatory and Imperative</a><span class="tick">5 min</span></li>
+          <li><a href="/preview/grammar-grade-7/lesson/">Lesson 3 · Subjects and Predicates</a><span class="tick">6 min</span></li>
+          <li><a href="/preview/grammar-grade-7/lesson/">Lesson 6 · Simple and Compound Sentences</a><span class="tick">6 min</span></li>
+          <li><a href="/preview/grammar-grade-7/">Unit 1 review</a><span class="tick">30 Qs</span></li>
+        </ul>
+        <hr class="rule" style="margin:var(--sp-3) 0">
+        <a class="btn btn--sm btn--ghost" href="/preview/grammar-grade-7/" style="width:100%;justify-content:center">All Grade 7 grammar</a>
+      </div>
+      <div class="card" style="background:var(--gold-tint);border-color:rgba(217,164,65,.35)">
+        <p style="font-size:.86rem;margin:0 0 .5rem"><b>Word of the day</b> — <span data-wotd-word></span>. Five minutes of cards before the lesson makes the reading easier.</p>
+        <a class="btn btn--sm btn--gold" href="vocabulary.html">Open the cards</a>
+      </div>
+    </aside>
+  </div>
+
+  <section class="section section--tight" id="curriculum">
+    <div class="wrap">
+      <p class="eyebrow">Content architecture</p>
+      <h2>Two trial levels, one template</h2>
+      <p class="lead" style="max-width:64ch">Every row below is data, not a page. Two trial levels share unit names on purpose: the key, not the name, keeps their lessons and progress apart. Adding a book or a level is a new data entry against these templates; the lesson and game engines do not change.</p>
+      <div class="cur" data-curriculum="trial"></div>
+      <h3 style="margin:1.8rem 0 .6rem">Collision check</h3>
+      <div class="cur" data-collision></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><div class="foot__bottom" style="margin-top:0;border-top:0">
+    <span>© 2026 Oqab English</span>
+    <span class="ver">design prototype · v3.0</span>
+  </div></div>
+</footer>
+
+<script src="content-data.js?v=12"></script>
+<script src="content.js?v=12"></script>
+<script>
+  /* lesson questions, built from the originals so nothing is re-typed */
+  (function () {
+    var host = document.querySelector("[data-lesson-questions]");
+    var C = window.OQAB_CONTENT;
+    if (!host || !C || !C.quiz) return;
+    C.quiz.questions.slice(0, 4).forEach(function (q, n) {
+      var card = document.createElement("section");
+      card.className = "card q-card reveal";
+      card.setAttribute("data-q", "");
+      if (n === 0) card.setAttribute("data-step", "");
+      var html = '<p class="eyebrow" style="margin-bottom:.5rem">' + (n < 2 ? "Worked example " + (n + 1) : "Practice · question " + n) + "</p>" +
+        '<p class="q-card__stem"></p><div class="q-opts"></div><div class="feedback"></div>' +
+        '<div class="explain" hidden><div class="explain__row"><span class="explain__k">Why</span><span class="q-why"></span></div>' +
+        '<div class="explain__row"><span class="explain__k">Item</span><span class="q-id"></span></div></div>';
+      card.innerHTML = html;
+      card.querySelector(".q-card__stem").textContent = q.q;
+      card.querySelector(".q-why").textContent = q.w;
+      card.querySelector(".q-id").textContent = q.id + " · from the live item bank";
+      var opts = card.querySelector(".q-opts");
+      q.o.forEach(function (o, i) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "opt";
+        b.dataset.correct = i === q.a ? "1" : "0";
+        b.innerHTML = '<span class="opt__key">' + "ABCD"[i] + "</span><span></span>";
+        b.lastChild.textContent = o;
+        opts.appendChild(b);
+      });
+      host.appendChild(card);
+    });
+  })();
+</script>
+<script src="oqab-prefs.js?v=3"></script>
+<script src="ds.js?v=16"></script>
+<script src="curriculum.js?v=3"></script>
+<script>if (window.renderCurriculum) renderCurriculum();</script>
+  <script src="https://oqab1.github.io/preview/mascot/oqab-mascot.js?v=1.6.2" defer></script>
+  <script>
+  /* Mount the mascot into the slot this page owns. The component does not self-mount,
+     and it is left untouched: this only asks it to dock. Guarded so a future self-mount
+     in the component, or a missing script, cannot double-mount or throw. */
+  document.addEventListener('DOMContentLoaded', function () {
+    var slot = document.querySelector('[data-oqab-mascot-slot]');
+    if (!slot || !window.OqabMascot || !OqabMascot.mount) return;
+    try { window.oqabMascot = OqabMascot.mount(slot, { dock: false }); } catch (e) {}
+  });
+  </script>
+<script>
+/* ---- The character reacts to the student -------------------------------
+   Only the component's own controls are called: hold + release for the
+   reading pose, thinking when a question comes on screen, encourage for a
+   right answer, oops for a wrong one, celebrate for finishing. The component,
+   the layout and every style stay exactly as they are.
+   Fast students are safe by construction: each call replaces the state before
+   it, a beat always ends standing again, a beat is never cut into by the
+   reading pose, and the reading pose is re-checked against what is actually
+   on screen, so nothing stacks, sticks or jumps. */
+(function () {
+  'use strict';
+  function M() { return window.oqabMascot || null; }
+  function fire(name, arg) {
+    var m = M();
+    if (!m || typeof m[name] !== 'function') return;
+    try { m[name](arg); } catch (e) {}
+  }
+  function ready(fn) {
+    if (window.oqabMascot) { fn(); return; }
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(fn, 0); });
+  }
+  /* a line from the last answer must not sit over the new question */
+  function think() { fire('still'); fire('thinking'); }
+  /* the page shell clears the character on every click, so the reaction is
+     queued behind it on document and lands after it, never before */
+  function onClick(fn) {
+    document.addEventListener('click', function (e) { fn(e); });
+  }
+
+  var reading = false, readTimer = null, resumeTimer = null, busyUntil = 0;
+  function applyReading() {
+    clearTimeout(resumeTimer);
+    var wait = busyUntil - Date.now();
+    if (wait > 0) { resumeTimer = setTimeout(applyReading, wait + 40); return; }
+    if (reading) fire('hold', 'reading'); else fire('release', 240);
+  }
+  function setReading(on) {
+    if (on === reading) return;
+    reading = on;
+    clearTimeout(readTimer); clearTimeout(resumeTimer);
+    readTimer = setTimeout(applyReading, 180);
+  }
+  function watchReading(sel) {
+    var els = [].slice.call(document.querySelectorAll(sel));
+    if (!els.length || !('IntersectionObserver' in window)) return;
+    var live = 0, seen = [];
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var at = seen.indexOf(en.target);
+        if (en.isIntersecting && at < 0) { seen.push(en.target); live++; }
+        else if (!en.isIntersecting && at > -1) { seen.splice(at, 1); live--; }
+      });
+      setReading(live > 0);
+    }, { rootMargin: '-28% 0px -28% 0px', threshold: 0 });
+    els.forEach(function (el) { io.observe(el); });
+    var scrollTimer = null;
+    window.addEventListener('scroll', function () {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(applyReading, 220);
+    }, { passive: true });
+  }
+  function beat(name, arg, holdMs) {
+    clearTimeout(resumeTimer);
+    busyUntil = Date.now() + (holdMs || 1100);
+    fire(name, arg);
+    resumeTimer = setTimeout(applyReading, (holdMs || 1100) + 40);
+  }
+
+  ready(function () {
+    var cards = [].slice.call(document.querySelectorAll('[data-q]'));
+    var answered = 0;
+
+    /* the rule and the goal cards are the reading: the pose holds while one
+       of them is in the band the eye is on */
+    watchReading('.step-card');
+
+    /* a question coming on screen is one short thinking beat, once per card */
+    if ('IntersectionObserver' in window) {
+      var qio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting || en.target.dataset.oqabSeen) return;
+          en.target.dataset.oqabSeen = '1';
+          think();
+          qio.unobserve(en.target);
+        });
+      }, { rootMargin: '-20% 0px -20% 0px', threshold: 0 });
+      cards.forEach(function (el) { qio.observe(el); });
+    }
+
+    onClick(function (e) {
+      var t = e.target;
+      if (!t.closest) return;
+
+      /* an answer: the card's own handler has already run, so the verdict is
+         on the option's class - the click is only read, never re-run */
+      var opt = t.closest('[data-q] .opt');
+      if (opt) {
+        var card = opt.closest('[data-q]');
+        if (card.dataset.oqabAns) return;
+        card.dataset.oqabAns = '1';
+        answered++;
+        beat(opt.classList.contains('is-wrong') ? 'oops' : 'encourage', null, 1000);
+        if (answered >= cards.length && cards.length) {
+          setTimeout(function () { beat('celebrate', null, 2200); }, 1500);
+        }
+        return;
+      }
+
+      /* the rule is marked as read: an activity completed */
+      if (t.closest('[data-complete]')) beat('celebrate', null, 2200);
+    });
+  });
+})();
+</script>
+</body>
+</html>
