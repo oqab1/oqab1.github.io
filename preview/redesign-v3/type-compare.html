@@ -253,5 +253,9 @@
   });
 })();
 </script>
+<style>@media (max-width:600px){/* phone: the mascot slot sits on the window edge and is 1px wide, so a
+   256-wide drawing hung 118px off the right. Give it a real box 60px in from
+   the edge; the anchor lands at x 184 and the drawing spans 89 to 345. */
+.mascot-slot,[data-oqab-mascot-slot]{right:60px!important;inset-inline-end:60px!important;width:256px!important;height:236px!important;left:auto!important;inset-inline-start:auto!important}}</style>
 </body>
 </html>
