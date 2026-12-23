@@ -22,7 +22,7 @@
   'use strict';
   if (w.OqabMascot) return;
 
-  var VERSION = '1.5.9';
+  var VERSION = '1.6.0';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -494,11 +494,41 @@
       root.style.setProperty('bottom', 'auto', 'important');
       levelFeet();
       sizeButton();
+      try { guard(); } catch (e) {}
     }
+    /* ---- visibility guard ------------------------------------------------
+       The character is never shown half-placed. Before it is seen, and again
+       whenever the window or the slot changes, its drawn rect is measured: if
+       any of it falls outside the viewport the whole root is hidden outright
+       (display:none), and it comes back the moment the placement is valid.
+       This guard never moves anything - placement stays the slot's business -
+       and it stands down while the entry flight is in the air, because a bird
+       mid-arc is meant to be outside its resting box. */
+    function guard() {
+      if (!root || destroyed) return;
+      try {
+        var anims = stage.getAnimations ? stage.getAnimations() : [];
+        for (var i = 0; i < anims.length; i++) {
+          if (anims[i] && anims[i].playState === 'running') return;
+        }
+      } catch (e) {}
+      var r = null;
+      try { r = front ? front.getBoundingClientRect() : null; } catch (e) {}
+      var vw = w.innerWidth || d.documentElement.clientWidth || 0;
+      var vh = w.innerHeight || d.documentElement.clientHeight || 0;
+      var ok = !!(r && r.width > 1 && r.height > 1 &&
+        r.left >= -2 && r.top >= -2 && r.right <= vw + 2 && r.bottom <= vh + 2);
+      try {
+        if (ok) root.style.removeProperty('display');
+        else root.style.setProperty('display', 'none', 'important');
+      } catch (e) {}
+      root.setAttribute('data-oqm-fit', ok ? 'in' : 'out');
+    }
+
     var resizeTimer = null;
     function onResize() {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(function () { try { placeInSlot(); } catch (e) {} }, 120);
+      resizeTimer = setTimeout(function () { try { placeInSlot(); } catch (e) {} try { guard(); } catch (e) {} }, 120);
     }
 
     var REST = 'idle';
@@ -1036,6 +1066,17 @@
     });
 
     w.addEventListener('resize', onResize);
+    w.addEventListener('orientationchange', onResize);
+    /* a slot that changes size (a view becoming visible, a card opening) is
+       re-measured, and the guard decides whether the character may be seen.
+       This watches, it never repositions. */
+    try {
+      if (w.ResizeObserver) {
+        var ro = new w.ResizeObserver(function () { try { guard(); } catch (e) {} });
+        if (host) ro.observe(host);
+        ro.observe(root);
+      }
+    } catch (e) {}
     /* the appearance panel can flip Animation off and on without a reload */
     try {
       var mo = new MutationObserver(function () {
