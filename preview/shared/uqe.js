@@ -209,7 +209,7 @@
   function inviteURL(code, quizId) {
     var c = contract();
     if (c) return c.inviteURL(code, quizId);
-    var x = String(code || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 6);
+    var x = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
     if (!x) return '';
     return location.origin + '/preview/oqab-games/live-play.html?code=' + encodeURIComponent(x) +
       (quizId ? '&quiz=' + encodeURIComponent(String(quizId)) : '');
@@ -221,17 +221,17 @@
   function roomCode() {
     try {
       var p = new URLSearchParams(location.search);
-      var c = String(p.get('code') || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 6);
+      var c = String(p.get('code') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
       if (c.length === 6) return c;
     } catch (e) {}
     try {
-      var s = String(sessionStorage.getItem(ROOM_KEY) || '').toUpperCase().replace(/[^A-Z]/g, '');
+      var s = String(sessionStorage.getItem(ROOM_KEY) || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
       if (s.length === 6) return s;
     } catch (e) {}
     return '';
   }
   function setRoom(code) {
-    var c = String(code || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 6);
+    var c = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
     try { if (c.length === 6) sessionStorage.setItem(ROOM_KEY, c); } catch (e) {}
     return c;
   }
@@ -507,6 +507,7 @@
     '.oqe-warn{color:#a63512;font-weight:700}' +
     '.oqe-no-motion *{animation:none!important;transition:none!important}' +
     '.oqe-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}';
+    '.oqe-say{margin:.5rem 0 0;font-size:.92rem;color:#8a2b1e;min-height:1.2em}';
 
   function ensureStyles() {
     try {
@@ -625,9 +626,9 @@
         '</div>' +
         '<div class="oqe-live" id="oqe-live" data-testid="live-panel" hidden>' +
           '<div data-testid="host-slot">' + hostSlotHTML() + '</div>' +
-          '<label class="oqe-field">Room code<input id="oqe-code" data-testid="live-code" maxlength="6" inputmode="latin" autocapitalize="characters" autocomplete="off" placeholder="ABCDEF"></label>' +
+          '<label class="oqe-field">Room code<input id="oqe-code" data-testid="live-code" maxlength="6" inputmode="numeric" autocapitalize="characters" autocomplete="off" placeholder="000000"></label>' +
           '<div class="oqe-row"><button data-testid="live-join">Join the room</button></div>' +
-          '<p class="oqe-sr" id="oqe-live-say" role="status" aria-live="polite" data-testid="live-say"></p>' +
+          '<p class="oqe-say" id="oqe-live-say" role="status" aria-live="polite" data-testid="live-say"></p>' +
           '<div class="oqe-room" id="oqe-room" data-testid="live-room"' + (room ? '' : ' hidden') + '>' +
             '<p class="oqe-note">Room <b data-testid="live-roomcode">' + esc(room) + '</b>. Send this link to the players.</p>' +
             '<div class="oqe-row"><button class="oqe-ghost" data-testid="live-invite">Copy the invite link</button></div>' +
@@ -667,7 +668,7 @@
       if (!a) {
         a = document.createElement('p');
         a.id = 'oqe-live-say';
-        a.className = 'oqe-sr';
+        a.className = 'oqe-say';
         a.setAttribute('role', 'status');
         a.setAttribute('aria-live', 'polite');
         a.setAttribute('data-testid', 'live-say');
@@ -689,8 +690,8 @@
     if (join) {
       join.addEventListener('click', function () {
         var i = root.querySelector('#oqe-code');
-        var c = i ? String(i.value || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 6) : '';
-        if (c.length !== 6) { announce('Type the six letters of the room code.'); return; }
+        var c = i ? String(i.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) : '';
+        if (c.length !== 6) { announce('Type the six-digit room code.'); return; }
         setRoom(c);
         announce('Joining room ' + c + '.');
         location.href = inviteURL(c);
