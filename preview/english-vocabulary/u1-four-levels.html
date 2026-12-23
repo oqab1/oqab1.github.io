@@ -48,6 +48,8 @@ button:disabled{opacity:.55;cursor:default}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .right{margin-left:auto}
 .score{font-size:2rem;font-weight:800;color:var(--navy)}
+.choiceline{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:.95rem;color:var(--ink)}
+.choiceline b{color:var(--navy)}
 a{color:var(--green)}
 @media(max-width:520px){main{padding:14px 12px 50px}h1{font-size:1.35rem}.panel{padding:14px}}
 </style>
@@ -178,6 +180,7 @@ function question(){
 
 function results(){
   const sc = S.score[S.level], tot = DATA.length;
+  const written = tot - S.opts[S.level];
   const lname = LEVELS[levelIndex(S.level)].name;
   const pct = Math.round(sc / tot * 100);
   app.innerHTML = `
@@ -187,7 +190,7 @@ function results(){
       ${S.opts[S.level] === 0
         ? `<p class="score">${tot} words</p><p class="muted">written responses, each one revealed against what a strong answer covers.</p>`
         : (S.opts[S.level] < tot
-          ? `<p class="score">${sc} / ${S.opts[S.level]}</p><p class="muted">correct on ${S.opts[S.level] === 1 ? 'the one question' : 'the ' + S.opts[S.level] + ' questions'} at this level with choices; the other ${tot - S.opts[S.level]} ${tot - S.opts[S.level] === 1 ? 'is a written response' : 'are written responses'}.</p>`
+          ? `<p class="score">${written} written ${written === 1 ? 'answer' : 'answers'}</p><p class="muted">Each one revealed against what a strong answer covers.</p><p class="choiceline"><b>${sc} of ${S.opts[S.level]}</b> correct on ${S.opts[S.level] === 1 ? 'the one question' : 'the ' + S.opts[S.level] + ' questions'} at this level with choices.</p>`
           : `<p class="score">${sc} / ${tot}</p><p class="muted">${pct}% correct on ${esc(lname.toLowerCase())} across the twenty words.</p>`)}
       <div class="row" style="margin-top:14px">
         ${nextLevel() ? `<button class="primary" data-start="${nextLevel()}">Go to ${esc(LEVELS[levelIndex(nextLevel())].name)}</button>` : ''}
