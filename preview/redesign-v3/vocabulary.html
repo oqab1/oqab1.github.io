@@ -230,6 +230,8 @@
     if (window.oqabMascot) { fn(); return; }
     document.addEventListener('DOMContentLoaded', function () { setTimeout(fn, 0); });
   }
+  /* a line from the last answer must not sit over the new question */
+  function think() { fire('still'); fire('thinking'); }
   /* the page shell clears the character on every click, so the reaction is
      queued behind it on document and lands after it, never before */
   function onClick(fn) { document.addEventListener('click', function (e) { fn(e); }); }
@@ -285,7 +287,7 @@
       }
 
       /* a new card is a new question */
-      if (t.closest('[data-next-card]') || t.closest('[data-prev]')) beat('thinking', null, 1100);
+      if (t.closest('[data-next-card]') || t.closest('[data-prev]')) think();
     });
   });
 })();
