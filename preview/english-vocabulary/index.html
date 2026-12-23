@@ -5367,7 +5367,7 @@ var STORY_CONTENT = [
       if (kind === 'right' && mascot.encourage) mascot.encourage();
       else if (kind === 'wrong' && mascot.oops) mascot.oops();
       else if (kind === 'hint' && mascot.hint) mascot.hint(text || '');
-      else if (kind === 'finish' && mascot.celebrate) mascot.celebrate();
+      else if (kind === 'finish' && mascot.celebrate) { try { mascotTo('story-mascot-results'); } catch (e) {} mascot.celebrate(); }
     } catch (e) {}
   }
 
