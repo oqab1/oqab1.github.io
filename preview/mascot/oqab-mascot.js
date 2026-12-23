@@ -22,7 +22,7 @@
   'use strict';
   if (w.OqabMascot) return;
 
-  var VERSION = '1.5.8';
+  var VERSION = '1.5.9';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -374,12 +374,6 @@
        each other is what compounded during the flight, so this reads the
        drawing's final rect once and writes the button and the clip from that
        single read. Never called from cut(). */
-    var settlePasses = 0, boxWatch = null;
-    /* THE PHONE SLOT IS NOT A COMPONENT PROBLEM. Six of the seven pages put a
-       256-wide drawing on a slot that is either 1px wide or sitting on the
-       window edge; no amount of settling makes that land on screen. If the bird
-       is off screen on a phone, read the slot's rect before you touch anything
-       in this file. */
     function settleButton() {
       try {
         var im = (front && front.getBoundingClientRect) ? front : null;
@@ -391,10 +385,6 @@
         if (!c) return;
         var oldL = parseFloat(btn.style.left) || 0, oldT = parseFloat(btn.style.top) || 0;
         var newL = r.left - rr.left, newT = r.top - rr.top;
-        /* already on the drawing: writing again would move the art for nothing
-           and, if this is ever called from an observer, would oscillate */
-        var curBtn = btn.getBoundingClientRect();
-        if (Math.abs(curBtn.left - r.left) < 1 && Math.abs(curBtn.top - r.top) < 1) return;
         var bw = btn.offsetWidth || 0, bh = btn.offsetHeight || 0;
         /* the phone target is a 44x44 square over the body, not the drawn box:
            centre it on the drawing instead of hanging it off the corner */
@@ -407,7 +397,6 @@
            which leaves the art exactly where the flight landed it and puts the
            button on the drawing - one measurement, two writes, no second read. */
         var cl = parseFloat(c.style.left) || 0, ct = parseFloat(c.style.top) || 0;
-        settlePasses++;
         btn.style.left = Math.round(newL) + 'px';
         btn.style.top = Math.round(newT) + 'px';
         /* mirrored on the phone: the drawing is flipped about the anchor, so
@@ -694,32 +683,8 @@
     var CAPTURE = null;
     function entry(force) {
       if (entryDone) return; entryDone = true;
-      /* THE COMMON PATH IS THE NO-ENTRY ONE. The flight runs once per session
-         and most visits are returning visits, so anything that only happens at
-         the end of the entry happens once and then never again - which is how
-         a button that landed on the drawing in a test missed it in the wild. */
-      /* settle the hit box on every path that can change the drawing's box:
-         the layout arrives at different times on different pages, so one call
-         timed off one event loses the race on the pages that arrive last */
-      [0, 120, 400, 1000].forEach(function (ms) { later(function () { try { settleButton(); } catch (e) {} }, ms); });
-      /* an observer instead of one call per event: the drawing's box also moves
-         when the page's own layout settles (fonts, images, a band appearing
-         above it), and those are not our writes. settleButton() is guarded, so
-         a fire that has nothing to do writes nothing and cannot oscillate. */
-      try {
-        if (w.ResizeObserver && !boxWatch) {
-          boxWatch = new w.ResizeObserver(function () { try { settleButton(); } catch (e) {} });
-          boxWatch.observe(front);
-          if (host) boxWatch.observe(host);
-        }
-      } catch (e) {}
       if (!force && (!cfg.entry || motionOff() || ss('oqm.entry') === '1')) {
-        pose('idle', 0); ss('oqm.entry', '1');
-        /* no flight this session, so nothing else ever settles the button:
-           without this a returning visitor keeps the pre-entry box and a press
-           on the bird misses it */
-        try { settleButton(); } catch (e) {}
-        startIdle(); return;
+        pose('idle', 0); ss('oqm.entry', '1'); startIdle(); return;
       }
       ss('oqm.entry', '1');
       preload(FLIGHT.concat(['open']), function () {
@@ -998,7 +963,6 @@
          Used to film the character: the page is driven to time t, paused
          there, photographed, then moved on. Nothing on a normal page calls
          this, and it changes nothing unless it is called. */
-      passes: function () { return settlePasses; },
       capture: function (on) {
         root.classList.toggle('is-capture', !!on);
         if (!on && CAPTURE && CAPTURE.anim) { try { CAPTURE.anim.play(); } catch (e) {} }
