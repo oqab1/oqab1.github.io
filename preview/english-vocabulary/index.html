@@ -3687,12 +3687,16 @@ try{
 /* one green button style for primary actions, wherever the button sits */
 button.primary,.primary,.panel .primary,.quiz-games-entry .primary,.dashboard-lead .primary,.quiz-games-entry button.primary,.dashboard-lead button.primary{background:#1F6B4F!important;color:#fff!important;border-color:#1F6B4F!important}
 button.primary:hover,.primary:hover,.panel .primary:hover,.quiz-games-entry .primary:hover{background:#195840!important}
+.panel.quiz-games-entry button.primary:hover,.panel.quiz-games-entry .primary:hover{color:#0b2545!important}
 /* the activity cards' own buttons carried the app's old blue; palette green instead */
 .panel button[class=""],.panel button:not([class]),.dashboard-lead button[class=""],.view button[class=""]{background:#1F6B4F!important;color:#fff!important;border-color:#1F6B4F!important}
 .panel button[class=""]:hover,.panel button:not([class]):hover,.dashboard-lead button[class=""]:hover,.view button[class=""]:hover{background:#195840!important}
 /* calm cards: the card title is a navy heading on the card, not a coloured block
    that only covers part of the card and stretches to a neighbour's height */
 .panel > h1:first-child,.panel > h2:first-child,.panel > h1:first-of-type,.panel > h2:first-of-type{background:none!important;color:#102944!important;margin:0 0 .7rem!important;padding:0!important;border-radius:0!important;min-height:0!important;height:auto!important;align-self:start}
+html[data-theme=dark] .panel > h1:first-child,html[data-theme=dark] .panel > h2:first-child,html[data-theme=dark] .panel > h1:first-of-type,html[data-theme=dark] .panel > h2:first-of-type{color:var(--oq-ink)!important}
+html[data-theme=dark] .panel.activity.advanced-card h2{color:#f6f3df!important}
+html[data-theme=dark] .panel.quiz-games-entry > h2{color:#fff!important}
 /* the two cards that are deliberately dark keep their own treatment */
 .panel.quiz-games-entry > h2{background:none!important;color:#fff!important;margin:0 0 .35rem!important;padding:0!important}
 .panel.activity.advanced-card{background:linear-gradient(130deg,#173F31,#1F6B4F)!important;color:#f6f3df!important}
@@ -3700,6 +3704,21 @@ button.primary:hover,.primary:hover,.panel .primary:hover,.quiz-games-entry .pri
 .panel.activity.advanced-card .game-badge{background:#ede7c9!important;color:#102944!important}
 /* small print and the locked state, measured to stay above 4.5:1 */
 .cert-tile-tag.locked{color:#5A6472!important}
+html[data-theme=dark] .cert-tile-tag.locked{color:#e6d8ae!important}
+/* dark mode, and what this block is (audited 23 December 2026):
+   the !important rules in this block set most colours through the tokens (--oq-card,
+   --oq-ink, --oq-tint, --oq-note, --oq-shadow, --oq-paper), and the dark token block flips
+   those, so those rules are correct in both themes - that is why eleven of the fourteen
+   suspects were harmless. A fixed light colour with !important is different: it always needs
+   its own html[data-theme=dark] rule, and the light rule must never be changed.
+   The shape of the finding is worth keeping. Of the fourteen suspects one was real (the
+   primary button's hover text) and one had already been patched on 22 December (the eyebrow).
+   Three more of the same kind were not on the suspect list at all - the card titles, the
+   locked certificate tag and the .feedback panel - and were only found by sweeping every view
+   in both themes. The dashboard had 26 headings at 1.04:1, navy on a dark card: no list of
+   suspicions would have caught that, because nobody suspected the headings. Sweep the
+   states, not a list of guesses. */
+html[data-theme=dark]{--ok-soft:#12301F}
 .eyebrow{color:#1F6B4F!important}
 html[data-theme=dark] .eyebrow{color:#8FD3B0!important}
 /* card titles line up left, like every other card in the grid */
