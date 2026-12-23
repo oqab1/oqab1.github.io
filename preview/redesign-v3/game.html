@@ -154,5 +154,67 @@
     try { window.oqabMascot = OqabMascot.mount(slot, {}); } catch (e) {}
   });
   </script>
+<script>
+/* ---- The character reacts to the student -------------------------------
+   Only the component's own controls are called: thinking when a question
+   opens, encourage for a right answer, oops for a wrong one, hint when the
+   50:50 power-up is drawn, celebrate at the podium. The component, the layout
+   and every style stay exactly as they are.
+   Fast students are safe: the page shell clears the character on every click,
+   so each reaction is queued behind that on document and lands after it; an
+   answer is read once per question; every beat ends standing again. */
+(function () {
+  'use strict';
+  function fire(name, arg) {
+    var m = window.oqabMascot || null;
+    if (!m || typeof m[name] !== 'function') return;
+    try { m[name](arg); } catch (e) {}
+  }
+  function ready(fn) {
+    if (window.oqabMascot) { fn(); return; }
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(fn, 0); });
+  }
+  function watch(el, attrs, fn) {
+    if (!el || !window.MutationObserver) return;
+    new MutationObserver(fn).observe(el, { attributes: true, attributeFilter: attrs });
+  }
+
+  ready(function () {
+    var modal = document.querySelector('[data-qmodal]');
+    var power = document.querySelector('[data-powercard]');
+    var podium = document.querySelector('[data-podium-box]');
+    var answered = false;
+
+    /* a question opens: the character leans in and thinks, once */
+    if (modal) {
+      var wasOpen = modal.classList.contains('is-open');
+      watch(modal, ['class'], function () {
+        var open = modal.classList.contains('is-open');
+        if (open && !wasOpen) { answered = false; fire('thinking'); }
+        wasOpen = open;
+      });
+    }
+
+    /* an answer: the modal's own handler has already marked the options, so
+       the verdict is read from the class - nothing is re-run */
+    document.addEventListener('click', function (e) {
+      var b = (modal && e.target.closest) ? e.target.closest('.opt') : null;
+      if (!b || !modal.contains(b) || answered) return;
+      answered = true;
+      fire(b.classList.contains('is-wrong') ? 'oops' : 'encourage');
+    });
+
+    /* the 50:50 card takes two wrong options away: that is the hint */
+    watch(power, ['class', 'hidden'], function () {
+      if (power && !power.hidden && power.classList.contains('powercard--fifty')) fire('hint');
+    });
+
+    /* the podium is the end of the game */
+    watch(podium, ['hidden'], function () {
+      if (podium && !podium.hidden) fire('celebrate');
+    });
+  });
+})();
+</script>
 </body>
 </html>
