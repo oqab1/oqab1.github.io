@@ -118,8 +118,9 @@ header.site-header .nav a{color:var(--ink-soft)}
   <p><a class="btn b-green" href="create-quiz.html">Create another quiz</a></p>
 </div>
 <script src="/preview/shared/firebase-config.js?v=v1.39"></script>
-<script src="/preview/shared/quizzes.js?v=v1.39"></script>
+<script src="/preview/quizmaker/quizzes.js?v=v1.39"></script>
 <script src="/preview/shared/account.js?v=v1.39"></script>
+<script src="/preview/shared/teacher.js?v=v1.39"></script>
 <script>
 (function () {
   'use strict';
@@ -139,6 +140,7 @@ header.site-header .nav a{color:var(--ink-soft)}
 
   /* Saving, Saved, Offline, Sync failed - said plainly, with a retry. */
   var retry = null, adoptedNote = 0, signedIn = false, drawTries = 0;
+  document.addEventListener('oq-quizzes-loaded', function () { drawTries = 0; draw(); });
   function say(state, what) {
     if (state === 'saving') status('Saving...');
     else if (state === 'saved') { status('Saved to your account.'); retry = null; }
@@ -190,15 +192,15 @@ header.site-header .nav a{color:var(--ink-soft)}
       /* The review state, not the visibility, is what a public quiz is really in:
          a public quiz waiting for approval is not in the library yet. */
       var st = (window.OQZ && OQZ.reviewState) ? OQZ.reviewState(g) : (g.status || 'approved');
-      var label = st === 'pending' ? 'Waiting for review' : (st === 'rejected' ? 'Rejected'
-        : (vis === 'public' ? 'Public' : (vis === 'draft' ? 'Draft' : 'Private')));
+      var label = st === 'rejected' ? 'Rejected'
+        : (vis === 'public' ? 'Public' : (vis === 'draft' ? 'Draft' : 'Private'));
       var qs = g.questions || g.qs || [];
       var n = (typeof g.count === 'number' && isFinite(g.count)) ? g.count : qs.length;
       return '<div class="row" data-testid="cloud-row-' + i + '">' +
         '<div class="meta"><b>' + esc(g.title || 'Untitled') + '<span class="pill" data-testid="cloud-vis-' + i + '">' + label + '</span></b>' +
         '<span class="small">' + esc(g.subject || 'No subject') + ' · Grade ' + esc(g.grade || '-') + ' · ' + n + ' questions</span>' +
         (st === 'rejected' && g.reason ? '<span class="small" data-testid="cloud-reason-' + i + '" style="color:#b3261e">Why it was rejected: ' + esc(g.reason) + '</span>' : '') +
-        (st === 'pending' ? '<span class="small" data-testid="cloud-waiting-' + i + '">Waiting for the teacher to approve it before it appears in Community Quizzes.</span>' : '') +
+        (vis === 'public' ? '<span class="small" data-testid="cloud-public-' + i + '">It is in Community Quizzes now, and anyone can play it.</span>' : '') +
         '</div>' +
         '<a class="btn b-dark" data-testid="cloud-open-' + i + '" data-id="' + esc(g.id) + '" href="/preview/quizzes/play/?id=' + encodeURIComponent(g.id) + '">Play</a>' +
         hostBtn('cloud-host-' + i, g.id) +
@@ -213,13 +215,19 @@ header.site-header .nav a{color:var(--ink-soft)}
     }).join('');
   }
 
-  function localRows() {
+      /* A draft that is already in the account is listed above, in the account
+       section. Showing it here as well is the same quiz twice in one list. */
+    var inAccount = {};
+    try{ (window.OQZ && OQZ.mine ? OQZ.mine() : []).forEach(function(c){ if(c&&c.id) inAccount[c.id]=1; }); }catch(e){}
+function localRows() {
     /* A draft that is already in an account is not a draft any more, and a
        draft another account took belongs to that account: on a shared laptop
        the next student must not see it, let alone be offered "Save to my
        account" for it. */
     var user = (window.OQZ && OQZ.user) ? OQZ.user() : null;
     var all = mine().filter(function (g) {
+      if (g.adoptedId && inAccount[g.adoptedId]) return false;
+      if (g.id && inAccount[g.id]) return false;
       if (!g.adoptedBy) return true;
       return !!(user && g.adoptedBy === user.uid);
     });
@@ -250,8 +258,9 @@ header.site-header .nav a{color:var(--ink-soft)}
     var user = (window.OQZ && OQZ.user) ? OQZ.user() : null;
     if (!user && window.OQZ && OQZ.whoami) {
       OQZ.whoami().then(function (me) {
-        if (me) { signedIn = true; draw(); }
-      }, function () {});
+        signedIn = !!me;
+        draw();
+      }, function () { signedIn = false; });
     }
     var known = user || signedIn;
     $('list').innerHTML = known ? cloudRows() : '<div class="empty"><b>Sign in to see the quizzes saved to your account.</b><p class="small">Your drafts on this device are below.</p></div>';
@@ -448,6 +457,5 @@ header.site-header .nav a{color:var(--ink-soft)}
   } catch (e) {}
 })();
 </script>
-<script src="/preview/shared/teacher.js?v=v1.39"></script>
 </body>
 </html>

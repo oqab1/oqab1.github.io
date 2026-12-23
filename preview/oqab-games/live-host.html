@@ -84,6 +84,44 @@ header.site-header .hdr{display:flex;align-items:center;width:min(100% - 2*var(-
 header.site-header .nav{background:none;box-shadow:none}
 header.site-header .nav a{color:var(--ink-soft)}
 @media (max-width:720px){header.site-header .nav{display:none}}
+  /* Projector mode: the host page sized for a room. It changes only size, colour
+     and layout - no data, no order, no timing. The question and its options take
+     the width, the seconds left and the answered count sit in the top line, the
+     room code stays in a corner so a late student can still join, and the host's
+     controls stay pinned along the bottom where they are reachable. */
+  .qclock{display:none}
+  body.projector{background:#0b1622;color:#eaf1f7}
+  body.projector header.oqhead{display:none}
+  body.projector #app{max-width:none;padding:.9rem 1.8rem 4.9rem}
+  body.projector .panel{background:transparent;border-radius:0;box-shadow:none;max-width:none;margin:0}
+  body.projector .qpanel{display:flex;flex-direction:column;min-height:calc(100vh - 5.8rem)}
+  body.projector h1,body.projector h2,body.projector h3{color:#f4f8fc}
+  body.projector b{color:#f4f8fc}
+  body.projector p,body.projector .small{color:#c9d6e2}
+  /* the player chips keep the colours they have on the ordinary page: cream pill,
+     dark name, green dot. Only the surrounding text turns light. */
+  body.projector .chip{color:#1B2A34}
+  body.projector .qbar{margin:0 0 1rem;padding-bottom:.6rem;border-bottom:2px solid #2c3d4f}
+  body.projector .qname{font-size:1.5rem;color:#eaf1f7;max-width:64vw}
+  body.projector .qmeta{font-size:1.6rem;color:#c9d6e2;margin-top:.25rem}
+  body.projector .qclock{display:inline-block;margin-left:1rem;font-weight:800;color:#ffe08a}
+  body.projector .q{font-size:clamp(2.2rem,min(4.4vw,8.4vh),5.2rem);line-height:1.1;margin:.2rem 0 .8rem;color:#f4f8fc}
+  body.projector .bar{height:1.1rem;background:#22364a;margin:.3rem 0 1rem}
+  body.projector .bar>div{background:#7fd3a6}
+  body.projector .opts{grid-template-columns:1fr 1fr;gap:.8rem}
+  body.projector .qpanel .opts{flex:1 1 auto;grid-auto-rows:minmax(0,1fr);align-content:stretch}
+  body.projector .opt{font-size:clamp(1.25rem,min(2.4vw,4.1vh),2.9rem);padding:.7rem 1rem;border-width:4px;color:#1B2A34}
+  body.projector .opt i{width:3.2rem;height:3.2rem;font-size:1.5rem}
+  body.projector .code{color:#ffe08a;font-size:clamp(2rem,3.4vw,3.6rem)}
+  body.projector table{color:#eaf1f7;border-color:#2c3d4f}
+  body.projector th,body.projector td{border-color:#2c3d4f}
+  body.projector #hostctl{position:fixed;left:0;right:0;bottom:0;margin:0!important;padding:.7rem 1.2rem;
+    background:#0f1d2b;border-top:1px solid #24384c;z-index:9996;display:flex;gap:.6rem;align-items:center}
+  body.projector #hostctl button{font-size:1.05rem}
+  body.projector p.small[style*="margin-top:.4rem"]{display:none}
+  body.projector #projcode{display:block}
+  #projcode{display:none;position:fixed;right:1.1rem;top:.9rem;background:#17324B;color:#fff;padding:.5rem 1rem;
+    border-radius:.6rem;font-size:1.7rem;font-weight:800;letter-spacing:.14em;z-index:9997;border:2px solid #2f4f70}
 </style>
 <header class="site-header">
   <div class="hdr">
@@ -220,6 +258,18 @@ header.site-header .nav a{color:var(--ink-soft)}
           return {idToken:t,localId:u.uid,refreshToken:'',expiresIn:'3300'};
         });
       }).catch(function(){return null});
+      /* A removed child arrives as a put whose data is null. Leaving the key in
+         place with a null value kept it in Object.keys(), so a player who left
+         the lobby stayed in the roster and the count never came down. A bare "/"
+         literal is avoided on purpose: the preview build rewrites it. */
+      if(d.data===null||typeof d.data==='undefined'){
+        var segs=String(d.path||'').split(String.fromCharCode(47)).filter(Boolean);
+        var node=s;
+        for(var i=0;i<segs.length-1&&node;i++){node=node[segs[i]];}
+        if(node&&segs.length){try{delete node[segs[segs.length-1]]}catch(e){}}
+        onRoom(s);
+        return;
+      }
     }
     /* One identity per device, kept so a student who drops out and comes back
        is the same student, not a second entry on the board. */
@@ -333,6 +383,8 @@ header.site-header .nav a{color:var(--ink-soft)}
         lastStatus=res.status;note({t:Date.now(),status:res.status});
         if(!res.ok){
           streamState=(res.status===401||res.status===403)?'refused':'failed';markBad();
+          /* The account strip reads this instead of guessing from a failed write. */
+          if(res.status!==401&&res.status!==403){window.__oqStreamDown=true;connDown();}
           /* A refusal is an answer, not a hiccup. 402 means the room server is
              full: retrying every two seconds is what leaves a class staring at
              a frozen board, so the host is told instead. */
@@ -348,10 +400,13 @@ header.site-header .nav a{color:var(--ink-soft)}
           if(!dead)setTimeout(stream,2000);return;
         }
         streamState='open';
+        /* A refused 401/403 is an answer, not a connection state, so the strip is
+           left alone for those; anything else here means the stream is up. */
+        window.__oqStreamDown=false;connUp();
         var rd=res.body.getReader(),dec=new TextDecoder(),buf='';
         (function pump(){
           rd.read().then(function(x){
-            if(x.done){if(!dead){streamState='ended';markBad();setTimeout(stream,2000)}return}
+            if(x.done){if(!dead){streamState='ended';markBad();window.__oqStreamDown=true;connDown();setTimeout(stream,2000)}return}
             buf+=dec.decode(x.value,{stream:true});
             var i;
             while((i=buf.indexOf('\n\n'))>=0){
@@ -541,6 +596,19 @@ header.site-header .nav a{color:var(--ink-soft)}
     };
   }
   function offerExistingRoom(quiz,ex){ offerChoice(ex,function(){ startRoom(quiz); }); }
+  /* The check failed, so the page does not know whether this laptop already has
+     a room. It must not guess: a fresh code here splits the class in half, with
+     the students left in a room that has no host. Nothing is created until the
+     check itself answers. */
+  function refuseUnknownRoom(code,quiz){
+    app.innerHTML='<div class="panel" data-testid="room-unknown"><h1>Could not check your room</h1>'+
+      '<p class="err">This laptop may already be running room '+esc(code)+', but the room server did not answer, so I could not find out. Nothing was created and no new code was handed out.</p>'+
+      '<p class="small">If your class is in room '+esc(code)+', it is still there and still works. Try again when the connection is back.</p>'+
+      '<div style="margin-top:.8rem"><button class="go" id="recheck">Try again</button> '+
+      '<button id="backpick">Back to the quiz list</button></div></div>';
+    var rc=document.getElementById('recheck'); if(rc)rc.onclick=function(){rc.disabled=true;rc.textContent='Checking ...';openRoom(quiz);};
+    var bp=document.getElementById('backpick'); if(bp)bp.onclick=function(){screenPick();};
+  }
   function openRoom(quiz){
     state.quiz=quiz;state.answersKey=quiz.qs.map(function(q){return q.a});
     app.innerHTML='<div class="panel"><h1>'+esc(quiz.title)+'</h1><p class="small">Opening a room ...</p></div>';
@@ -549,6 +617,7 @@ header.site-header .nav a{color:var(--ink-soft)}
         if(!ok){refuseHost();return null}
         return useSiteSession().then(function(){
           return liveRoomHere().then(function(ex){
+            if(ex&&ex.unknown){refuseUnknownRoom(ex.code,quiz);return}
             if(ex){offerExistingRoom(quiz,ex);return}
             return startRoom(quiz);
           });
@@ -680,18 +749,34 @@ header.site-header .nav a{color:var(--ink-soft)}
     });
   }
   function startRoom(quiz){
+    /* A reload, a second tab, or a stray link must come back to the room this
+       laptop is already hosting. Creating a second room here is the failure QA
+       found: the class stays in the old room with no host while the teacher sees
+       a new, empty one. The stored code is cleared only by a read that proves the
+       room has ended, or by the teacher choosing a new room deliberately. */
+    var heldRoom=null;try{heldRoom=localStorage.getItem('oqlive.host')}catch(e){}
+    if(heldRoom&&!state.forceNewRoom){resumeRoom(heldRoom);return}
     /* the lobby is where a stale host page refreshes itself, before the room
        exists; a game already in play never reaches this point */
     hostEnsureFresh(function(){ startRoomNow(quiz); });
   }
   function startRoomNow(quiz){
+      /* Opportunistic cleanup, second occasion: opening a room is the other moment
+       a host is certainly here. There is no server-side sweep - that needs a paid
+       plan or a scheduled job - so this and the host page are the two chances. */
+      try{cleanOldRooms()}catch(e){}
       state.streamNote='';
       state.pendingQuiz=quiz||state.pendingQuiz;
       quiz=state.pendingQuiz;
       if(!quiz)return;
       freeCode(8,function(code){
       state.code=code;
+      var prevHeld=null;try{prevHeld=localStorage.getItem('oqlive.host')}catch(e){}
       try{localStorage.setItem('oqlive.host',code)}catch(e){}
+      /* Keep the quiz beside the code: a room opened from the built-in catalog
+         has nothing else on this laptop to restore it from, and a reload used to
+         leave the host on "Reading the room ..." with no questions. */
+      try{localStorage.setItem('oqlive.quiz.'+code,JSON.stringify({title:quiz.title,id:quiz.id||null,qs:quiz.qs}))}catch(e){}
       rememberRoom(code);
       state.runId='r'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6);
       state.rev=0;
@@ -707,6 +792,11 @@ header.site-header .nav a{color:var(--ink-soft)}
           '<p class="err">The room could not be created on the server, so it would not have been real. Nothing was started.</p>'+
           '<div style="margin-top:.8rem"><button class="go" id="createretry">Try again</button> '+
           '<button class="warn" id="createback">Back to the quizzes</button></div></div>';
+        /* A create that did not land must not leave this laptop remembering a
+           room that does not exist: that would forget the class's real room. */
+        try{ if(prevHeld)localStorage.setItem('oqlive.host',prevHeld); else localStorage.removeItem('oqlive.host'); }catch(e){}
+        try{ localStorage.removeItem('oqlive.quiz.'+code); }catch(e){}
+        forgetRoom(code);
         var r=document.getElementById('createretry');
         if(r)r.onclick=function(){state.relay=null;state.room={};state.rev=0;startRoom(state.pendingQuiz);};
         var b=document.getElementById('createback');
@@ -800,6 +890,7 @@ header.site-header .nav a{color:var(--ink-soft)}
   }
   function resumeRoom(code){
     if(!code)return;
+    var readOk=false, readGone=false;
     var list=loadQuizzes();
     state.code=code;state.resuming=true;state.phase='pick';
     app.innerHTML='<div class="panel"><h1>Room '+esc(code)+'</h1><p class="small">Reading the room ...</p></div>';
@@ -809,11 +900,24 @@ header.site-header .nav a{color:var(--ink-soft)}
          an answer we already hold, not wait on a stream that may be a moment
          behind. The interval below stays as the fallback. */
       try{
-        var t0=oqAuth.token();
+        waitToken().then(function(t0){
         var u0=String(liveDb()).replace(/\/+$/,'')+'/liveQuiz/'+code+'.json'+(t0?('?auth='+encodeURIComponent(t0)):'');
-        fetch(u0,{cache:'no-store'}).then(function(r){return r.ok?r.json().catch(function(){return null}):null}).then(function(j){
+        fetch(u0,{cache:'no-store'}).then(function(r){
+          /* A 200 is the room. A 401 or 403 is the database refusing this
+             account a room that is not there or no longer his - the rules answer
+             that way for a room that has ended. A network failure is neither:
+             that is "could not ask", and it must not be read as "gone". */
+          if(r.status===401||r.status===403){if(t0)readGone=true;return undefined}
+          if(r.status!==200)return undefined;
+          readOk=true;
+          return r.json().catch(function(){return undefined});
+        }).then(function(j){
+          if(typeof j==='undefined')return;
           /* the room is nested: public.meta, not a flat 'public/meta' key */
-          if(j&&typeof j==='object'&&j['public']&&j['public'].meta){state.room=j;onRoom(j);}
+          if(j&&typeof j==='object'&&j['public']&&j['public'].meta){state.room=j;onRoom(j);return}
+          /* An answer that carries no room means the room is gone. */
+          if(readOk&&!j)readGone=true;
+        }).catch(function(){});
         }).catch(function(){});
       }catch(e){}
       var tries=0;
@@ -824,20 +928,94 @@ header.site-header .nav a{color:var(--ink-soft)}
           clearInterval(wait);
           var q=null;
           for(var i=0;i<list.length;i++){if(list[i].title===m.title){q=list[i];break}}
+          /* A room opened on ANOTHER device: this one never stored the quiz, but
+             the room names the quiz it is running, and a catalog quiz can be
+             rebuilt from that name. Only a quiz that exists nowhere on this
+             device and not in the catalog is a real dead end. */
+          if(!q&&m.quizId&&catalog){
+            for(var ci=0;ci<catalog.length;ci++){if(catalog[ci]&&catalog[ci].id===m.quizId){q=catalog[ci];break}}
+          }
+          if(!q&&m.quizId&&!catalog&&!catalogAsked){
+            loadCatalog().then(function(){resumeRoom(code);});
+          }
+          if(!q){
+            try{
+              var savedQ=JSON.parse(localStorage.getItem('oqlive.quiz.'+code)||'null');
+              if(savedQ&&savedQ.qs&&savedQ.qs.length&&(!m.title||savedQ.title===m.title)){
+                q={id:savedQ.id,title:savedQ.title,n:savedQ.qs.length,qs:savedQ.qs};
+              }
+            }catch(e){}
+          }
           if(q){state.quiz=q;state.answersKey=q.qs.map(function(x){return x.a});}
           state.qIndex=(typeof m.qIndex==='number')?m.qIndex:-1;
           if(m.advanceMode==='auto'||m.advanceMode==='manual')state.advanceMode=m.advanceMode;
           if(typeof m.autoSeconds==='number'&&m.autoSeconds>0)state.autoSeconds=m.autoSeconds;
-          state.rev=m.revision||0;state.runId=m.runId||null;state.resuming=false;
+          state.rev=m.revision||0;state.runId=m.runId||null;state.resuming=false;state.resumeFailed=null;
           if(m.phase==='lobby'){state.phase='lobby';screenLobby();}
           else if(m.phase==='question'){state.phase='question';screenQuestion(m);}
           else if(m.phase==='reveal'){renderRevealFromRoom(m);}
           else if(m.phase==='end'){renderEndFromRoom();}
           else {state.phase='lobby';screenLobby();}
-        }else if(tries>40){
+        }else if(readGone||tries>40){
           clearInterval(wait);state.resuming=false;
-          app.innerHTML='<div class="panel"><h1>Room '+esc(code)+'</h1><p class="err">That room is no longer open. Nothing was resumed.</p><div><button class="go" id="back">Back</button></div></div>';
-          var bk=document.getElementById('back');if(bk)bk.onclick=function(){try{localStorage.removeItem('oqlive.host')}catch(e){}screenPick();};
+          if(!readGone){
+            /* No answer at all: the room is not known to be over, so do not say
+               it is. Keep the code and offer another go. */
+            app.innerHTML='<div class="panel" data-testid="room-unreachable"><h1>Room '+esc(code)+'</h1>'+
+              '<p class="err">The room did not answer, so it could not be reopened. Nothing was created, and your students are still in that room.</p>'+
+              '<div><button class="go" id="tryagain">Try again</button> <button id="back">Back to the quiz list</button></div></div>';
+            state.resumeFailed=code;
+            /* Keep trying on our own: the room is not gone, it is unreachable, and
+               a teacher should not have to press anything when the connection
+               comes back. The panel stays put until a read succeeds. */
+            (function pollRoom(){
+              setTimeout(function(){
+                if(state.resumeFailed!==code)return;
+                waitToken().then(function(t){
+                  if(!t){
+                    /* No session yet: the reload happened while the network was
+                       down, so the account never restored. Ask it to restore
+                       again now that we are back, then look once more. */
+                    if(state.resumeFailed!==code)return;
+                    useSiteSession().then(function(){ if(state.resumeFailed===code)pollRoom(); },
+                                         function(){ if(state.resumeFailed===code)pollRoom(); });
+                    return;
+                  }
+                  var u=String(liveDb()).replace(/\/+$/,'')+'/liveQuiz/'+code+'/public/meta.json?auth='+encodeURIComponent(t);
+                  fetch(u,{cache:'no-store'}).then(function(r){
+                    if(r.status===401||r.status===403){
+                      /* With a token in hand, a refusal means the room is not open
+                         to this account any more: it has ended. */
+                      if(state.resumeFailed===code){state.resumeFailed=null;
+                        try{localStorage.removeItem('oqlive.host')}catch(e){}
+                        app.innerHTML='<div class="panel" data-testid="room-ended"><h1>Room '+esc(code)+' is no longer open</h1>'+
+                          '<p>There is nothing to resume: the room has ended or is closed. Nothing was created, and no student can join it.</p>'+
+                          '<div><button class="go" id="back">Back to the quiz list</button></div></div>';
+                        var bk=document.getElementById('back');if(bk)bk.onclick=function(){screenPick();};
+                      }
+                      return undefined;
+                    }
+                    return r.status===200?r.json().catch(function(){return null}):undefined;
+                  })
+                  .then(function(m){
+                    if(state.resumeFailed!==code)return;
+                    if(m&&typeof m==='object'&&m.phase){state.resumeFailed=null;resumeRoom(code);return}
+                    pollRoom();
+                  }).catch(function(){ if(state.resumeFailed===code)pollRoom(); });
+                });
+              },5000);
+            })();
+            var ta=document.getElementById('tryagain');if(ta)ta.onclick=function(){state.resumeFailed=null;resumeRoom(code);};
+            var bk2=document.getElementById('back');if(bk2)bk2.onclick=function(){screenPick();};
+            return;
+          }
+          /* A read answered and the room was not there: it has ended. Forget it,
+             so a reload does not keep looking for a dead room. */
+          try{localStorage.removeItem('oqlive.host')}catch(e){}
+          app.innerHTML='<div class="panel" data-testid="room-ended"><h1>Room '+esc(code)+' is no longer open</h1>'+
+            '<p>There is nothing to resume: the room has ended or is closed. Nothing was created, and no student can join it.</p>'+
+            '<div><button class="go" id="back">Back to the quiz list</button></div></div>';
+          var bk=document.getElementById('back');if(bk)bk.onclick=function(){screenPick();};
         }
       },250);
     }).catch(function(){
@@ -927,7 +1105,56 @@ header.site-header .nav a{color:var(--ink-soft)}
     var n=m.qIndex+1, of=(typeof m.total==='number')?m.total:null;
     return 'Question '+n+(of?' of '+of:'');
   }
+  function screenQuizMissing(){
+    app.innerHTML='<div class="panel" data-testid="quiz-missing"><h1>Room '+esc(state.code||'')+'</h1>'+
+      '<p class="err">This room was opened on another device, and only that device has the quiz. The students are still in the room with the code above, and nothing has changed for them.</p>'+
+      '<p class="small">Go back to the device that opened the room and carry on there. A quiz made in the Quiz Maker can also be reopened on this device from its own page.</p>'+
+      '<div><button class="go" id="back">Back to the quiz list</button></div></div>';
+    var bk=document.getElementById('back');if(bk)bk.onclick=function(){screenPick();};
+  }
+  function rosterSize(m,players){
+    if(m&&typeof m.count==='number')return m.count;
+    if(m&&Array.isArray(m.roster))return m.roster.length;
+    return Object.keys(players||{}).length;
+  }
+  function refreshAnswered(m){
+    var el=document.getElementById('answeredcount');
+    if(!el)return;
+    var mm=m||getPath(state.room,'public/meta')||{};
+    if(mm.phase!=='question')return;
+    var players=getPath(state.room,'public/players')||{};
+    var n=rosterSize(mm,players);
+    var a=Math.min(answeredCount(mm.questionId),n);
+    el.textContent=counter(mm)+' · '+a+' of '+n+' answered';
+  }
+
+  /* Projector mode: the same screen, sized for a room and nothing else. It is a
+     mode the host turns on and off, never something the page decides, and it
+     changes only size and layout - no data, no order, no timing. The room code
+     stays on screen in a corner so a late joiner can still get in, and the host's
+     controls stay where they were, pinned along the bottom so they are reachable
+     without hunting. */
+  function setProjector(on){
+    state.projector=!!on;
+    try{ document.body.classList.toggle('projector',!!on); }catch(e){}
+    try{
+      if(on){
+        var de=document.documentElement;
+        if(de.requestFullscreen&&!document.fullscreenElement){var pr=de.requestFullscreen();if(pr&&pr.catch)pr.catch(function(){});}
+      }else if(document.fullscreenElement&&document.exitFullscreen){
+        var ex=document.exitFullscreen();if(ex&&ex.catch)ex.catch(function(){});
+      }
+    }catch(e){}
+    var chip=document.getElementById('projcode');
+    if(on){
+      if(!chip){chip=document.createElement('div');chip.id='projcode';chip.setAttribute('data-testid','projector-code');document.body.appendChild(chip);}
+      chip.textContent='Room '+String(state.code||'');
+    }else if(chip&&chip.parentNode){chip.parentNode.removeChild(chip);}
+    try{localStorage.setItem('oqlive.projector',on?'1':'0')}catch(e){}
+    var b=document.getElementById('proj'); if(b)b.textContent=on?'Exit projector':'Projector';
+  }
   function screenLobby(){
+    if(!state.quiz||!state.quiz.qs||!state.quiz.qs.length){state.busy=false;screenQuizMissing();return}
     state.phase='lobby';
     var players=getPath(state.room,'public/players')||{};
     var dn=uniqueNames(players);
@@ -1046,7 +1273,7 @@ header.site-header .nav a{color:var(--ink-soft)}
   function nextQuestion(){
     clearAuto();
     state.qIndex++;
-    if(state.qIndex>=state.quiz.qs.length){endGame();return}
+    if(state.qIndex>=state.quiz.qs.length){archiveRoom('finished');endGame();return}
     var q=state.quiz.qs[state.qIndex];
     /* Every question gets its own id, so
        an answer or a reveal can never be read against a different question. */
@@ -1118,7 +1345,8 @@ header.site-header .nav a{color:var(--ink-soft)}
       '<div style="margin-top:1rem"><button class="go" id="reveal">Show the answer now</button>'+
       '<button class="ghost" id="skipq">Skip question</button>'+
       '<button class="ghost" id="pause">'+(m.pausedAt?'Resume':'Pause')+'</button>'+
-      '<button class="ghost" id="add10">+10 seconds</button></div>'+
+      '<button class="ghost" id="add10">+10 seconds</button>'+
+      '<button class="ghost" id="proj" data-testid="projector">'+(state.projector?'Exit projector':'Projector')+'</button></div>'+
       '<p class="small" style="margin-top:.4rem">Skip cancels this question: no points, no deduction, and it does not count towards accuracy.</p></div>';
     arm(document.getElementById('reveal'),reveal);
     arm(document.getElementById('skipq'),skipQuestion);
@@ -1251,6 +1479,7 @@ header.site-header .nav a{color:var(--ink-soft)}
     if(state.busy)return;state.busy=true;
     clearInterval(state.tick);
     var m=getPath(state.room,'public/meta')||{};var q=m.q;
+    if(!state.quiz||!state.quiz.qs||!state.quiz.qs.length){state.busy=false;screenQuizMissing();return}
     /* A reveal belongs to one question only. If the room has moved on, drop it. */
     if(!q||!state.questionId||m.questionId!==state.questionId){state.busy=false;return}
     var qi=state.qIndex;
@@ -1415,6 +1644,57 @@ header.site-header .nav a{color:var(--ink-soft)}
       b.textContent='The quiz server is full, so some students are not connected ('+n+' in the room). Do not move to the next question yet.';
     }catch(e){}
   }
+  /* The end-of-room record. The room itself is deleted when a class ends, so the
+     results have to be written somewhere that outlives it: one compact record per
+     room, holding the code, the quiz, when and why it ended, and each student's
+     correct count and points. It goes to the device first (always, so the teacher
+     can get at it whatever the network did) and then to liveQuizArchive/<code>,
+     which the rules must allow the host to create - the write failing never stops
+     the room from closing. Retention: the site's privacy page keeps a student's
+     data until the end of the school year or until deletion is asked for, so
+     nothing here expires on its own; the record is removed with the account. */
+  function roomRecord(reason){
+    var m=getPath(state.room,'public/meta')||{};
+    var players=getPath(state.room,'public/players')||{};
+    var rows=computeBoard();
+    var names={};rows.forEach(function(r){names[r.pid]=r});
+    var students=Object.keys(players).map(function(pid){
+      var r=names[pid]||{};
+      return {name:(r.name||(players[pid]||{}).name||''),correct:(typeof r.correct==='number'?r.correct:0),score:(typeof r.score==='number'?r.score:0)};
+    });
+    /* hostUid is the only key the archive rule reads: a record is readable by the
+       account that ran the room and by nobody else. Students never read it. */
+    /* The room's own meta already names the host, and it is the value the room was
+       created with - more reliable here than the page's auth handle, which can be a
+       moment behind. RTDB drops nulls, so a null hostUid would silently vanish and
+       the archive rule would then deny every read. */
+    var hostUid=(m.hostUid||((window.oqAuth&&oqAuth.uid&&oqAuth.uid())||null));
+    return {code:String(state.code||''),hostUid:hostUid,
+            quiz:{id:m.quizId||null,title:m.title||'',total:(typeof m.total==='number'?m.total:null)},
+            endedAt:Date.now(),reason:reason||'finished',students:students,
+            rulesVersion:(m.rulesVersion!=null?m.rulesVersion:null)};
+  }
+  function archiveRoom(reason){
+    if(!state.code)return;
+    var rec=null;
+    try{rec=roomRecord(reason)}catch(e){return}
+    if(!rec)return;
+    /* The device copy first: it cannot fail for want of a rule. */
+    try{
+      localStorage.setItem('oqlive.archive.'+rec.code,JSON.stringify(rec));
+      var list=JSON.parse(localStorage.getItem('oqlive.archives')||'[]');
+      if(!Array.isArray(list))list=[];
+      list=list.filter(function(c){return c!==rec.code});
+      list.unshift(rec.code);
+      localStorage.setItem('oqlive.archives',JSON.stringify(list.slice(0,40)));
+    }catch(e){}
+    /* Then the durable node. One write per room end. */
+    try{
+      var t=(window.oqAuth&&oqAuth.token)?oqAuth.token():null;
+      var u=String(liveDb()).replace(/\/+$/,'')+'/liveQuizArchive/'+rec.code+'.json'+(t?('?auth='+encodeURIComponent(t)):'');
+      fetch(u,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)}).catch(function(){});
+    }catch(e){}
+  }
   function closeRoom(){
     clearInterval(state.tick);
     if(state.watchTimer){clearInterval(state.watchTimer);state.watchTimer=null}
@@ -1435,6 +1715,7 @@ header.site-header .nav a{color:var(--ink-soft)}
         state.relay.put(LR.path.meta,closing);
       }
     }catch(e){}
+    archiveRoom('host');
     var relayToClose=state.relay;
     setTimeout(function(){
       try{ if(relayToClose&&relayToClose.remove) relayToClose.remove(); }catch(e){}
@@ -1458,6 +1739,134 @@ header.site-header .nav a{color:var(--ink-soft)}
     var keys=Object.keys(pls);
     if(Number(m.count)===keys.length&&Array.isArray(m.roster)&&m.roster.length===keys.length)return;
     var dnames=uniqueNames(pls);
+    var next={};
+    Object.keys(m).forEach(function(k){next[k]=m[k]});
+    next.count=keys.length;
+    next.roster=keys.map(function(k){return dnames[k]||(pls[k]&&pls[k].name)||''});
+    state.countBusy=true;
+    save(LR.path.meta,next,function(){state.countBusy=false;});
+    setTimeout(function(){state.countBusy=false;},4000);
+  }
+  /* A player who is gone from the lobby is a ghost: their record would sit in the
+     roster and could push the room to its start count with nobody behind it.
+     Only the lobby, only with evidence, and never after the first question - the
+     record is then a seat and a score, and a student who loses connection must
+     come back to both. The evidence is a presence record whose last-seen is older
+     than the window; a record with no presence at all is left alone, because
+     there is nothing to judge it by. */
+  var GHOST_MS=150000;
+  function pruneGhosts(m){
+    if(!LR||!LR.path||!state.relay||!state.relay.delPath)return;
+    if(!m||m.phase!=='lobby')return;
+    if(state.pruneBusy)return;
+    var pls=getPath(state.room,'public/players')||{};
+    var pres=getPath(state.room,'presence')||{};
+    var now=Date.now(), doomed=[];
+    Object.keys(pls).forEach(function(uid){
+      var p=pres[uid]||{};
+      var seen=Number(p.seen||0);
+      if(!seen)return;
+      if(now-seen<GHOST_MS)return;
+      doomed.push(uid);
+    });
+    if(!doomed.length)return;
+    state.pruneBusy=true;
+    var jobs=doomed.map(function(uid){
+      try{ return state.relay.delPath(LR.path.player(uid)); }catch(e){ return null; }
+    });
+    Promise.all(jobs).then(function(){state.pruneBusy=false;},function(){state.pruneBusy=false;});
+  }
+  /* The room's own connection, said plainly to the teacher. The player page has
+     told students this for a while; the host had nothing, so a dropped stream
+     looked like a frozen board. It is driven by the stream's own state, waits a
+     moment before speaking (so a question transition never flashes it), and goes
+     the instant a frame arrives again. */
+  var connBar=null, connTimer=null;
+  function showConnBar(){
+    if(connBar)return;
+    connBar=document.createElement('div');
+    connBar.id='hostconn';
+    connBar.setAttribute('data-testid','host-conn');
+    connBar.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:9998;background:#8a3b12;color:#fff;padding:.55rem 1rem;font-weight:700;text-align:center;font-size:.95rem';
+    connBar.textContent='Room connection lost. Reconnecting…';
+    document.body.appendChild(connBar);
+  }
+  function hideConnBar(){
+    if(connTimer){clearTimeout(connTimer);connTimer=null}
+    if(connBar&&connBar.parentNode)connBar.parentNode.removeChild(connBar);
+    connBar=null;
+  }
+  function connDown(){
+    if(connBar||connTimer)return;
+    connTimer=setTimeout(function(){connTimer=null;showConnBar();},2500);
+  }
+  /* A page reloaded while the network was down cannot restore the account
+     session, and nothing inside the page can force it back: the sign-in SDK
+     restores from storage at load, and it has already tried. So when the
+     connection returns while we are stuck outside a room, reload once - the
+     session restores normally then - and never more than once, so a page whose
+     session is genuinely gone cannot loop. */
+  window.addEventListener('online', function () {
+    if (!state.resumeFailed) return;
+    var tried=0; try{tried=parseInt(sessionStorage.getItem('oqlive.reloadextried')||'0',10)||0}catch(e){}
+    if (tried>0) return;
+    try{sessionStorage.setItem('oqlive.reloadextried','1')}catch(e){}
+    location.reload();
+  });
+  function connUp(){
+    hideConnBar();
+    /* The connection came back while we were stuck on "the room did not answer":
+       go back in on our own, without making the teacher press anything. */
+    if(state.resumeFailed){var c=state.resumeFailed;state.resumeFailed=null;resumeRoom(c);}
+  }
+  /* The lobby is quiet between joins, so the prune needs its own beat rather
+     than waiting for a stream event that may never come. */
+  setInterval(function(){
+    try{
+      var m=getPath(state.room||{},'public/meta')||{};
+      if(m&&m.phase==='lobby')pruneGhosts(m);
+    }catch(e){}
+  },30000);
+  /* What renews the room's three hours, and what must not. A join or an answer is
+     real activity; the room's own clock is renewed by a host meta write, which is
+     the only write the rules accept as activity. A page being open, or the
+     presence ping that keeps a student listed, changes neither count and so cannot
+     keep an abandoned room alive. Debounced, and never while a host action is in
+     flight, so it cannot race a reveal. */
+  function noteActivity(r){
+    var pls=getPath(r||{},'public/players')||{};
+    var ans=getPath(r||{},'answers')||{};
+    var joins=Object.keys(pls).length, answers=0;
+    Object.keys(ans).forEach(function(q){var o=ans[q]||{};answers+=Object.keys(o).length});
+    var sig=joins+':'+answers;
+    if(state.actSig===undefined){state.actSig=sig;return}
+    if(sig===state.actSig)return;
+    state.actSig=sig;
+    if(state.busy)return;
+    if(Date.now()-(state.actAt||0)<30000)return;
+    state.actAt=Date.now();
+    var m=getPath(state.room,'public/meta')||{};
+    if(!m||!m.phase||m.phase==='end')return;
+    save(LR.path.meta,Object.assign({},m));
+  }
+  /* The count is the room's own truth: the number of player records present at
+     this moment, recomputed whenever that set changes - a join, a leave, a
+     rejoin - rather than a running total that can drift or a number written once
+     at creation and never again. It rides on meta because meta is the one node
+     every player and the host already read. Nothing here sets a cap: maxPlayers
+     stays whatever the room was created with, so no room that never asked for a
+     limit can refuse a student. */
+    syncCount(m);
+    pruneGhosts(m);
+    try{noteActivity(r)}catch(e){}
+  function syncCount(m){
+    if(!LR||!LR.path||!m||!state.relay)return;
+    if(state.countBusy)return;
+    var pls=getPath(state.room,'public/players')||{};
+    var keys=Object.keys(pls);
+    if(Number(m.count)===keys.length&&Array.isArray(m.roster)&&m.roster.length===keys.length)return;
+    var dnames=uniqueNames(pls);
+    if(state.phase==='question'){refreshAnswered(m);}
     var next={};
     Object.keys(m).forEach(function(k){next[k]=m[k]});
     next.count=keys.length;
@@ -1550,7 +1959,11 @@ header.site-header .nav a{color:var(--ink-soft)}
   }
   function renderEndFromRoom(){
     var board=Array.isArray(getPath(state.room,'public/board'))?getPath(state.room,'public/board'):computeBoard();
-    app.innerHTML='<div class="panel">'+bar('Finished')+'<h1>Final board</h1>'+boardTable(board,true)+
+    /* The same line the live final board shows: "Finished · 30 questions". The
+       total comes from the room, so a reload restores it exactly as it was. */
+    var mt=(getPath(state.room,'public/meta')||{}).total;
+    var nq=(typeof mt==='number')?mt:((state.quiz&&state.quiz.qs&&state.quiz.qs.length)||0);
+    app.innerHTML='<div class="panel">'+bar('Finished'+(nq?' · '+nq+' questions':''))+'<h1>Final board</h1>'+boardTable(board,true)+
       '<div style="margin-top:1rem"><button class="go" id="again">Play again (new room)</button>'+
       '<button class="ghost" id="export">Export results (CSV)</button>'+
       '<button class="warn" id="close">Close the room</button></div></div>';
@@ -1601,6 +2014,16 @@ header.site-header .nav a{color:var(--ink-soft)}
           useSiteSession().then(function(){
             liveRoomHere().then(function(ex){
               if(!ex){loadHandoff(id);return}
+              if(ex.unknown){
+                /* Same rule here: no room is opened while the check is blind. */
+                app.innerHTML='<div class="panel" data-testid="room-unknown"><h1>Could not check your room</h1>'+
+                  '<p class="err">This laptop may already be running room '+esc(ex.code)+', but the room server did not answer, so I could not find out. Nothing was created and no new code was handed out.</p>'+
+                  '<p class="small">If your class is in room '+esc(ex.code)+', it is still there and still works. Try again when the connection is back.</p>'+
+                  '<div style="margin-top:.8rem"><button class="go" id="recheck">Try again</button></div></div>';
+                var rc=document.getElementById('recheck');
+                if(rc)rc.onclick=function(){rc.disabled=true;rc.textContent='Checking ...';location.reload();};
+                return;
+              }
               offerChoice(ex,function(){loadHandoff(id)});
             },function(){loadHandoff(id)});
           },function(){loadHandoff(id)});
@@ -1610,7 +2033,29 @@ header.site-header .nav a{color:var(--ink-soft)}
       }
     }catch(e){}
     freshConfig(function(ok){
-      if(ok&&liveDb()){screenPick();return}
+      if(ok&&liveDb()){
+        var heldRoom=null;try{heldRoom=localStorage.getItem('oqlive.host')}catch(e){}
+        /* The reload case: a host who reloads, or whose page reloads itself,
+           comes back into the room he was running instead of starting an empty
+           one and stranding the class. */
+        if(heldRoom){resumeRoom(heldRoom);return}
+        /* ?quiz=<id> comes from the "Host a live quiz" button on My Quizzes. The
+           parameter used to be ignored, so the button appeared to do nothing. The
+           quiz is rebuilt from this device's saved copy, then from the catalog. */
+        var wanted=null;try{wanted=new URLSearchParams(location.search).get('quiz')}catch(e){}
+        if(wanted){
+          var found=null, local=loadQuizzes();
+          for(var wi=0;wi<local.length;wi++){if(String(local[wi].id)===String(wanted)){found=local[wi];break}}
+          if(found){openRoom(found);return}
+          loadCatalog().then(function(){
+            var cat=catalog||[];
+            for(var ci=0;ci<cat.length;ci++){if(String(cat[ci].id)===String(wanted)){openRoom(cat[ci]);return}}
+            screenPick();
+          });
+          return;
+        }
+        screenPick();return
+      }
       app.innerHTML='<div class="panel"><h1>Host a live quiz</h1>'+
         '<p class="err">This page could not load the room server, so it cannot open a room. Nothing was created.</p>'+
         '<p class="small">Reload the page. If it says this again, tell Mr. Ahmed Oqab.</p>'+
@@ -1618,6 +2063,31 @@ header.site-header .nav a{color:var(--ink-soft)}
       var rb=document.getElementById('dbretry'); if(rb)rb.onclick=function(){location.reload()};
     });
   })();
+  /* The host's projector choice survives a reload: a teacher who put the board
+     on the projector should not have to find the button again after a refresh. */
+  try{ if(localStorage.getItem('oqlive.projector')==='1'){ state.projector=true; } }catch(e){}
+  /* Test hook, and nothing else: ?projtest=1 draws the question screen with a
+     made-up room so the projector layout can be photographed where the data
+     services are not reachable. It creates nothing, writes nothing, and never
+     runs without the parameter. */
+  var pt=location.search.match(/[?&]projtest=([a-z]+)/);
+  if(pt){
+    state.code='482913';
+    var fq={text:'Which sentence uses the past perfect correctly?',options:['She had finished her homework before dinner.','She has finished her homework before dinner.','She finished her homework before dinner.','She was finishing her homework before dinner.']};
+    var fake={title:'Unit 8 vocabulary',total:10,qIndex:2,limit:20,qStart:Date.now(),questionId:'q3',q:fq,why:'The past perfect is had + past participle, used for the earlier of two past actions.'};
+    state.room={public:{meta:fake,players:{a:{name:'A'},b:{name:'B'}}},answers:{q3:{a:{v:0},b:{v:1}}},key:{q3:{correct:0}}};
+    state.quiz={title:'Unit 8 vocabulary',qs:[1,2,3,4,5,6,7,8,9,10]};
+    state.qIndex=2;
+    var draw=function(){
+      try{
+        if(pt[1]==='lobby'||pt[1]==='plain'){screenLobby();}
+        else if(pt[1]==='reveal'){screenReveal(0,[3,5,1,2],[{name:'Sara',correct:6,score:820,avg:4200},{name:'Omar',correct:6,score:780,avg:5100},{name:'Lina',correct:5,score:640,avg:3800}]);}
+        else {screenQuestion(fake);}
+        if(pt[1]!=='plain')setProjector(true);
+      }catch(e){}
+    };
+    setTimeout(draw,1200); setTimeout(draw,3000);
+  }
 })();
 </script>
 <script src="/preview/redesign-v3/content-data.js?v=12"></script>

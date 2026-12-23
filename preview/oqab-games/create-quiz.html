@@ -218,8 +218,9 @@ D. playing</pre>
 
 <script src="/preview/shared/firebase-config.js?v=v1.39"></script>
 <script src="/preview/shared/quiz-validate.js?v=v1.39"></script>
-<script src="/preview/shared/quizzes.js?v=v1.39"></script>
+<script src="/preview/quizmaker/quizzes.js?v=v1.39"></script>
 <script src="/preview/shared/account.js?v=v1.39"></script>
+<script src="/preview/shared/teacher.js?v=v1.39"></script>
 <script>
 (function () {
   'use strict';
@@ -236,6 +237,14 @@ D. playing</pre>
       return { q: q.q, c: q.opts, a: q.correct, why: q.why || '', n: q.n, marks: q.marks,
                badMarker: q.badMarker, opts: q.opts };
     });
+  }
+  function refreshCreate(){
+    var btn=document.getElementById('create'); if(!btn||busy)return;
+    var problems=validate(($('title')||{}).value||'',($('subject')||{}).value||'',parse(($('box')||{}).value||''));
+    btn.disabled=problems.length>0;
+    var st=$('state');
+    if(st&&problems.length&&!st.textContent)st.textContent=problems[0];
+    if(st&&!problems.length&&st.textContent&&!st.textContent.match(/Saving|Saved|Creating/))st.textContent='';
   }
   function validate(title, subject, qs) {
     var problems = [];
@@ -463,7 +472,7 @@ D. playing</pre>
       /* Nothing is published yet: this quiz is a link and a draft on this device.
          Saying "Public" here would claim something the page has not done. */
       (acct.account === 'saved' && acct.vis === 'public'
-        ? '<p class="hint" data-testid="account-state" data-testid="waiting-review" style="margin:.5rem 0 0"><b>Waiting for review.</b> Your quiz is saved to your account. It appears in Community Quizzes once the teacher approves it, and the link below works for you now.</p>'
+        ? '<p class="hint" data-testid="account-state" data-testid="published" style="margin:.5rem 0 0"><b>Published.</b> Your quiz is saved to your account and is in Community Quizzes now, for anyone to play.</p>'
         : acct.account === 'saved'
         ? '<p class="hint" data-testid="account-state" style="margin:.5rem 0 0"><b>Saved to your account.</b> It opens on any device you sign in on.</p>'
         : acct.account === 'failed'
@@ -749,8 +758,8 @@ D. playing</pre>
   ['box', 'title', 'subject'].forEach(function (id) {
     var el = $(id);
     if (!el) return;
-    el.addEventListener('input', function () { saveDraft(); paintCheck(); });
-    el.addEventListener('paste', function () { setTimeout(function () { saveDraft(); paintCheck(); }, 30); });
+    el.addEventListener('input', function () { saveDraft(); paintCheck(); try{refreshCreate()}catch(e){} });
+    el.addEventListener('paste', function () { setTimeout(function () { saveDraft(); paintCheck(); try{refreshCreate()}catch(e){} }, 30); });
   });
 
   /* What will happen to this quiz, said at all times. */
@@ -837,7 +846,8 @@ D. playing</pre>
     document.addEventListener('oq:identity', function () { sync(); });
   } catch (e) {}
 })();
+  try{ refreshCreate(); }catch(e){}
+
 </script>
-<script src="/preview/shared/teacher.js?v=v1.39"></script>
 </body>
 </html>
