@@ -22,7 +22,35 @@
   'use strict';
   if (w.OqabMascot) return;
 
-  var VERSION = '1.6.2';
+  /* ======================================================================
+     OFF SWITCH - the character does not show itself anywhere (1.6.3)
+
+     Everything below this flag still works as written: the entry, the
+     reactions, the compression hooks, the visibility guard and its observers.
+     The flag is checked first, before any of it runs: no art is fetched, no
+     entry starts, no guard runs, and the root is left hidden. Turn ENABLED
+     back on when the placement system is designed properly.
+
+     Why it is off - four things measured on the served builds today:
+
+     1. The drawing sits in three different places across three cold loads of
+        the same page at the same window size, so a position is not a property
+        of the page.
+     2. The character's height varies run to run at the same width (--oqm-h
+        118px twice and 104px once on one page at 390), so its size is not
+        stable either.
+     3. The guard's own verdict does not track what is visible: it reports
+        fit=out on a bird that is fully on screen.
+     4. Cold and warm cache differ by up to 330px on the same page, same
+        build, same window.
+
+     Also noted for whoever picks this up: the art's natural size, 459x424, is
+     the OPEN drawing, not a viewport proxy. Do not use it to reason about
+     placement.
+     ====================================================================== */
+  var ENABLED = false;
+
+  var VERSION = '1.6.3';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -242,6 +270,23 @@
     }
     opts = opts || {};
     if (ACTIVE) return ACTIVE;
+    /* the off switch: nothing is fetched, nothing is animated, nothing is
+       measured. A zero-size, hidden root is left in place so a page that
+       looks for it, or calls into the api, cannot throw. */
+    if (!ENABLED) {
+      var offRoot = el('div', 'oqm');
+      offRoot.setAttribute('data-oqm-root', '');
+      offRoot.setAttribute('data-oqm-off', '1');
+      offRoot.setAttribute('aria-hidden', 'true');
+      offRoot.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none';
+      try { (d.body || d.documentElement).appendChild(offRoot); } catch (e) {}
+      var offApi = { version: VERSION, off: true, destroy: function () {} };
+      ['mount', 'open', 'close', 'replay', 'pose', 'encourage', 'oops', 'celebrate', 'say', 'hide', 'show'].forEach(function (k) {
+        offApi[k] = function () { return offApi; };
+      });
+      ACTIVE = offApi;
+      return offApi;
+    }
     injectStyle();
 
     var cfg = {
