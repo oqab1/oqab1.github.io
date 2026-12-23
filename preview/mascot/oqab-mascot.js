@@ -50,7 +50,7 @@
      ====================================================================== */
   var ENABLED = true;
 
-  var VERSION = '1.7.4';
+  var VERSION = '1.8.0';
 
   /* Every pose is described in units where the standing bird is 1000 units
      tall, so one size setting scales the whole character. ax/ay is the anchor:
@@ -87,7 +87,11 @@
   var ACTIVE = null;
   var STYLE_ID = 'oqm-style';
   var CSS = [
-    '.oqm{--oqm-h:132px;--oqm-u:calc(var(--oqm-h)/1200);position:absolute;left:0;top:0;width:0;height:0;z-index:60;pointer-events:none;-webkit-tap-highlight-color:transparent}',
+    /* position:fixed, not absolute: the placement math is written in viewport
+       coordinates, and an absolutely positioned root resolves them against
+       whatever the slot happens to be positioned against (the lesson page pins
+       its slot, which is why the bird landed at 2552 instead of 1255). */
+    '.oqm{--oqm-h:132px;--oqm-u:calc(var(--oqm-h)/1200);position:fixed;left:0;top:0;width:0;height:0;z-index:60;pointer-events:none;-webkit-tap-highlight-color:transparent}',
     '.oqm *{box-sizing:border-box}',
     '.oqm__btn{position:absolute;left:calc(-62*var(--oqm-u));top:calc(-106*var(--oqm-u));width:calc(124*var(--oqm-u));height:calc(106*var(--oqm-u));padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;border-radius:14px;transform-origin:50% 92%}',
     '.oqm__btn:focus-visible{outline:3px solid #ba8033;outline-offset:4px}',
@@ -163,8 +167,19 @@
   }
 
   function injectStyle() {
-    if (d.getElementById(STYLE_ID)) return;
-    var s = el('style'); s.id = STYLE_ID; s.textContent = CSS;
+    /* the id carries the version: a page that already has an older build's
+       stylesheet must get this build's rules too, or a newer component runs
+       against the old geometry (position:absolute instead of fixed, which is
+       what put the bird at 2552 on the lesson page) */
+    var sid = STYLE_ID + '-' + VERSION;
+    if (d.getElementById(sid)) return;
+    /* drop any older build's stylesheet: same specificity, so whichever came
+       last would win, and a stale one carries the wrong geometry */
+    try {
+      var old = d.querySelectorAll('style[id^="' + STYLE_ID + '"]');
+      for (var i = 0; i < old.length; i++) if (old[i].id !== sid) old[i].parentNode.removeChild(old[i]);
+    } catch (e) {}
+    var s = el('style'); s.id = sid; s.textContent = CSS;
     d.head.appendChild(s);
   }
 
@@ -577,11 +592,20 @@
       try { hr = host.getBoundingClientRect(); } catch (e) {}
       var ax = (hr && hr.width > 1) ? hr.right : vw - MARGIN;
       var ay = (hr && hr.height > 1) ? hr.bottom : vh - MARGIN;
-      var wantX = ax - r.width, wantY = ay - r.height;
-      if (r.width + 2 * MARGIN <= vw) wantX = Math.min(Math.max(wantX, MARGIN), vw - r.width - MARGIN);
-      else wantX = (vw - r.width) / 2;
-      if (r.height + 2 * MARGIN <= vh) wantY = Math.min(Math.max(wantY, MARGIN), vh - r.height - MARGIN);
-      else wantY = (vh - r.height) / 2;
+      var spot = chooseSpot(r.width, r.height, vw, vh, ax, ay);
+      if (spot && spot.c.area > 0) {
+        /* one step down the size range before giving up */
+        var hhNow = birdHeight();
+        if (hhNow > 64) {
+          root.style.setProperty('--oqm-h', Math.round(hhNow * 0.82) + 'px', 'important');
+          later(function () { try { settle(attempts + 1); } catch (e) {} }, 220);
+          return;
+        }
+        root.setAttribute('data-oqm-overlap', spot.c.worst || 'yes');
+      } else {
+        root.removeAttribute('data-oqm-overlap');
+      }
+      var wantX = spot ? spot.x : r.left, wantY = spot ? spot.y : r.top;
       var dx = wantX - r.left, dy = wantY - r.top;
       var curL = parseFloat(root.style.left) || 0, curT = parseFloat(root.style.top) || 0;
       root.style.setProperty('left', Math.round(curL + dx) + 'px', 'important');
@@ -636,15 +660,84 @@
       root.style.setProperty('top', Math.round(ct + ey) + 'px', 'important');
       if (n + 1 < 6) later(function () { try { correctOnly(n + 1); } catch (e) {} }, 220);
     }
+    /* ---- what the bird must not cover --------------------------------
+       The test is not "inside the window". It is: does the drawing's box
+       intersect any content block or any interactive element. Those are
+       collected fresh at settle time, from what is actually on screen. */
+    var OBSTACLE_SEL = [
+      'a[href]', 'button', 'input', 'select', 'textarea', 'summary',
+      '[role="button"]', '[role="link"]', '[role="tab"]', '[data-correct]',
+      '[data-badge]', '[data-q]', '.cta', '.btn', '.card', 'h1', 'h2', 'h3',
+      'p', 'li', 'img', 'video', 'table', 'form'
+    ].join(',');
+    function obstacles(excludeRoot) {
+      var out = [];
+      var vw = w.innerWidth || d.documentElement.clientWidth || 0;
+      var vh = w.innerHeight || d.documentElement.clientHeight || 0;
+      var list = [];
+      try { list = d.querySelectorAll(OBSTACLE_SEL); } catch (e) { return out; }
+      for (var i = 0; i < list.length; i++) {
+        var n = list[i];
+        if (excludeRoot && excludeRoot.contains(n)) continue;
+        var r = null;
+        try { r = n.getBoundingClientRect(); } catch (e) { continue; }
+        if (!r || r.width < 6 || r.height < 6) continue;
+        if (r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw) continue;
+        var cs = null;
+        try { cs = getComputedStyle(n); } catch (e) {}
+        if (cs && (cs.visibility === 'hidden' || cs.display === 'none')) continue;
+        out.push({
+          el: n,
+          name: (n.tagName.toLowerCase() + (n.className && typeof n.className === 'string' ? '.' + n.className.split(' ').slice(0, 2).join('.') : '')),
+          r: r
+        });
+      }
+      return out;
+    }
+    function overlapArea(a, b) {
+      var x = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left));
+      var y = Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+      return x * y;
+    }
+    function costAt(x, y, bw, bh) {
+      var box = { left: x, top: y, right: x + bw, bottom: y + bh };
+      var obs = obstacles(root), total = 0, worst = null, worstA = 0;
+      for (var i = 0; i < obs.length; i++) {
+        var a = overlapArea(box, obs[i].r);
+        if (a > 0) {
+          total += a;
+          if (a > worstA) { worstA = a; worst = obs[i].name; }
+        }
+      }
+      return { area: total, worst: worst, worstArea: Math.round(worstA) };
+    }
+    /* try the anchor corner first, then a ring of alternatives; keep the
+       cheapest. If even the cheapest overlaps, step the size down and try
+       again, and if the smallest size still overlaps, do not show at all. */
+    function chooseSpot(bw, bh, vw, vh, ax, ay) {
+      var M = MARGIN;
+      var xs = [ax - bw, vw - bw - M, M, (vw - bw) / 2];
+      var ys = [ay - bh, vh - bh - M, M, (vh - bh) / 2];
+      var best = null;
+      for (var i = 0; i < xs.length; i++) {
+        for (var j = 0; j < ys.length; j++) {
+          var x = Math.min(Math.max(xs[i], M), Math.max(M, vw - bw - M));
+          var y = Math.min(Math.max(ys[j], M), Math.max(M, vh - bh - M));
+          var c = costAt(x, y, bw, bh);
+          if (!best || c.area < best.c.area) best = { x: x, y: y, c: c };
+          if (c.area === 0) return best;
+        }
+      }
+      return best;
+    }
     function placeAt() {
       applySize();
-      var hh = birdHeight();
       var hr = null;
       try { hr = host.getBoundingClientRect(); } catch (e) {}
       var ax = (hr && hr.width > 1) ? hr.right : (w.innerWidth || 0);
       var ay = (hr && hr.height > 1) ? hr.bottom : (w.innerHeight || 0);
-      root.style.setProperty('left', Math.round(ax - hh) + 'px', 'important');
-      root.style.setProperty('top', Math.round(ay - hh) + 'px', 'important');
+      root.style.setProperty('left', Math.round(ax) + 'px', 'important');
+      root.style.setProperty('top', Math.round(ay) + 'px', 'important');
       root.style.setProperty('right', 'auto', 'important');
       root.style.setProperty('bottom', 'auto', 'important');
       try { settle(0); } catch (e) {}
