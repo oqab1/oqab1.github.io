@@ -90,11 +90,60 @@
     screen.innerHTML='<section class="card"><h2>'+s.name+'</h2>'+
       '<div class="stat"><span>Mastery Meter</span><b>'+st.meter+'/100</b></div>'+
       '<div class="stat"><span>Answers so far</span><b>'+st.attempts+'</b></div>'+
-      '<div class="row"><button type="button" class="big" id="go">Start 10 questions</button></div></section>';
+      '<div class="row"><button type="button" class="big" id="go">Start 10 questions</button>' +
+      '<button type="button" class="big" id="go-live" style="background:#1c7d49;color:#fff;border:0;border-radius:10px;font-weight:700;cursor:pointer">Live Quiz</button></div></section>';
     document.getElementById('go').addEventListener('click',start);
+    document.getElementById('go-live').addEventListener('click',startLive);
     /* arriving from the end of a lesson: go straight into the first question */
     if(new URLSearchParams(location.search).get('auto')==='1') start();
   });
+  /* One shared live launcher for the whole site, loaded on demand. */
+  function withLive(cb){
+    if(window.OQLiveModes){cb(window.OQLiveModes);return;}
+    var el=document.getElementById('oq-live-modes-js'),called=false;
+    function ready(){if(called)return;called=true;cb(window.OQLiveModes||null);}
+    if(el){el.addEventListener('load',ready);setTimeout(ready,2500);return;}
+    el=document.createElement('script');el.id='oq-live-modes-js';el.src='/shared/live-modes.js?v=v1.31';
+    el.addEventListener('load',ready);el.addEventListener('error',ready);document.head.appendChild(el);setTimeout(ready,2500);
+  }
+  function liveSay(text){
+    var card=document.querySelector('#screen .card'); if(!card) return;
+    var p=document.getElementById('live-say');
+    if(!p){p=document.createElement('p');p.id='live-say';p.style.cssText='color:#a63512;font-weight:700;margin:.5rem 0 0';card.appendChild(p);}
+    p.textContent=text;
+  }
+  /* The room carries this page's own ten questions: the session already on
+     screen if there is one, otherwise a fresh plan from the same builder.
+     A question that belongs to a passage carries its passage, as it does here. */
+  function startLive(){
+    var btn=document.getElementById('go-live'); if(!btn) return;
+    var label=btn.textContent; btn.disabled=true; btn.textContent='Opening\u2026';
+    function fail(t){ btn.disabled=false; btn.textContent=label; liveSay(t); }
+    var plan=(S.plan&&S.plan.length)?Promise.resolve(S.plan):SP.session.build(id,p);
+    plan.then(function(rows){
+      return Promise.all((rows||[]).map(function(x){
+        var it=(x&&x.item)?x.item:x;
+        if(!it) return null;
+        var getP=it.passage_id?SP.passage(it.passage_id):Promise.resolve(null);
+        return getP.catch(function(){return null;}).then(function(pas){
+          var ex=it.explanation||{};
+          var why=typeof ex==='string'?ex:(ex.evidence_or_rule||ex.answer||'');
+          var stem=String(it.stem||'');
+          var q=(pas&&pas.text)?(pas.text+' \u2014 '+stem):stem;
+          return {q:q,c:(it.options||[]).slice(),a:it.correct_index,w:why};
+        });
+      }));
+    }).then(function(qs){
+      qs=(qs||[]).filter(function(q){return q&&q.q&&q.c.length>=2&&q.a>=0&&q.a<q.c.length;});
+      if(!qs.length) return fail('This skill has no questions the live room can use, so it was not opened.');
+      withLive(function(L){
+        if(!L) return fail('The live quiz could not load. Check the connection and try again.');
+        var title=((cur&&cur.name)||'Skill practice')+' \u00b7 Live';
+        var r=L.host({id:'oq-sp-'+id,title:title,questions:qs});
+        if(!r.ok) return fail(r.why==='storage'?'This browser would not keep the room handoff, so the room was not opened. Allow site storage, then try again.':'This set has no questions the live room can use, so it was not opened.');
+      });
+    }).catch(function(){ fail('This skill could not be prepared for a live room. Try again.'); });
+  }
   function start(){
     SP.session.build(id,p).then(function(plan){
       if(!plan.length){ screen.innerHTML='<section class="card"><p>No questions loaded for this skill yet.</p><p><a href="/skill-practice/map/">Back to the skill map</a></p></section>'; return; }
