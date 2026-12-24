@@ -41,7 +41,12 @@
   function withLive(cb){
     if (window.OQLiveModes) { cb(window.OQLiveModes); return; }
     var s = document.getElementById('oq-live-modes-js');
-    function ready(){ if (window.OQLiveModes) cb(window.OQLiveModes); }
+    var called = false;
+    function ready(){
+      if (called) return;
+      called = true;
+      cb(window.OQLiveModes || null);
+    }
     if (s) { s.addEventListener('load', ready); setTimeout(ready, 1500); return; }
     s = document.createElement('script');
     s.id = 'oq-live-modes-js';
@@ -115,6 +120,13 @@
       if (!game){ return; }
       live.disabled = true; live.textContent = 'Opening\u2026';
       withLive(function (L) {
+        if (!L) {
+          live.disabled = false; live.textContent = 'Live Quiz';
+          var m2 = document.getElementById('oq-tg-say');
+          if (!m2) { m2 = document.createElement('p'); m2.id = 'oq-tg-say'; m2.style.cssText = 'color:#a63512;font-weight:700;margin:0 0 10px'; card.insertBefore(m2, acts); }
+          m2.textContent = 'The live quiz could not load. Check the connection and try again.';
+          return;
+        }
         var r = L.host({ id: 'oq-tg-' + u + '-' + s, title: game.title + ' \u00b7 Vocabulary', questions: game.qs });
         if (!r.ok) {
           live.disabled = false; live.textContent = 'Live Quiz';
