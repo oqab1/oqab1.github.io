@@ -45,7 +45,7 @@ footer{max-width:760px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);f
 <section class="hero">
   <div class="in">
     <h1>Submit a quiz</h1>
-    <p>Seven lines per question. Mr. Ahmed Oqab reads every quiz before it appears on the site.</p>
+    <p>Seven lines per question. It goes on the Community Quizzes page as soon as you send it, with your first name and class.</p>
   </div>
 </section>
 
@@ -80,7 +80,7 @@ footer{max-width:760px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);f
     <p class="hint">One empty line between questions. Between 5 and 30 questions. <a href="/oqab-games/how-to-make-a-quiz.html">How to make a quiz</a></p>
 
     <div id="state"></div>
-    <button class="btn" id="send" type="submit" disabled>Send to Mr. Ahmed Oqab</button>
+    <button class="btn" id="send" type="submit" disabled>Publish my quiz</button>
   </form>
 </main>
 
@@ -141,7 +141,7 @@ footer{max-width:760px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);f
       text: document.getElementById('text').value, questions: res.questions
     }).then(function () {
       st.className = 'state ok';
-      st.innerHTML = '<div><strong>Sent.</strong><div class="hint">Mr. Ahmed Oqab reads it first. When he approves it, it appears on the Community Quizzes page with your first name and class.</div></div>';
+      st.innerHTML = '<div><strong>Published.</strong><div class="hint">It is on the <a href="/quizzes/">Community Quizzes</a> page now, with your first name and class.</div></div>';
       f.reset(); subj.value = 'English'; gr.value = '7';
     }).catch(function (err) {
       st.className = 'state bad';
