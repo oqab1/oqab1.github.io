@@ -47,7 +47,13 @@
     var q = (location.search.match(/[?&]code=(\d{0,6})/) || [])[1] || '';
     c.value = (q || localStorage.getItem(LS_CODE) || '').replace(/[^0-9]/g, '').slice(0, 6);
   } catch (e) {}
-  try { n.value = localStorage.getItem(LS_NAME) || ''; } catch (e) {}
+  /* The name also rides in the address bar: a device that refuses storage
+     loses it on every page, and a student must not be asked for it twice. */
+  try {
+    var hn = (location.hash.match(/[#&]name=([^&]*)/) || [])[1] || '';
+    if (hn) hn = decodeURIComponent(hn);
+    n.value = hn.slice(0, 20) || localStorage.getItem(LS_NAME) || '';
+  } catch (e) {}
   c.addEventListener('input', function () { c.value = c.value.replace(/[^0-9]/g, '').slice(0, 6); err.textContent = ''; });
   document.getElementById('f').addEventListener('submit', function (ev) {
     ev.preventDefault();
@@ -57,7 +63,7 @@
     if (!name) { err.textContent = 'Type your name so your teacher can see you.'; n.focus(); return; }
     try { localStorage.setItem(LS_CODE, code); localStorage.setItem(LS_NAME, name); } catch (e) {}
     go.disabled = true; go.textContent = 'Joining…';
-    location.href = '/oqab-games/live-play.html?code=' + encodeURIComponent(code);
+    location.href = '/oqab-games/live-play.html?code=' + encodeURIComponent(code) + '#name=' + encodeURIComponent(name);
   });
 })();
 </script>
