@@ -655,6 +655,46 @@ function makeQuestion(w,kind,variant){
   return {word:w.word,type,prompt,instruction,explanation,why,whyWrong,options:shuffleArray([w.word,...w.distractors])};
 }
 function buildCompleteQuestionSet(kind,variant,words=vocabData[currentUnit]){return shuffleArray(words.map(w=>makeQuestion(w,kind,variant)));}
+/* Live beside each set: the same questions, in a room every student joins on
+   their own phone. The questions go to the one shared live launcher. */
+function withLiveLauncher(cb){
+  if(window.OQLiveModes){cb(window.OQLiveModes);return;}
+  var el=document.getElementById('oq-live-modes-js'),called=false;
+  function ready(){if(called)return;called=true;cb(window.OQLiveModes||null);}
+  if(el){el.addEventListener('load',ready);setTimeout(ready,2500);return;}
+  el=document.createElement('script');el.id='oq-live-modes-js';el.src='/shared/live-modes.js?v=v1.31';
+  el.addEventListener('load',ready);el.addEventListener('error',ready);document.head.appendChild(el);setTimeout(ready,2500);
+}
+function liveVariantSay(text){
+  var d=document.getElementById('modal-variant');if(!d)return;
+  var p=document.getElementById('oq-live-say');
+  if(!p){p=document.createElement('p');p.id='oq-live-say';p.style.cssText='color:#a63512;font-weight:700';d.appendChild(p);}
+  p.textContent=text;
+}
+function startLiveVariant(variant){
+  if([1,2,3].indexOf(variant)<0)return;
+  var kind=pendingVariantMode||'quiz';
+  var set=buildCompleteQuestionSet(kind,variant);
+  var qs=(set||[]).map(function(q){
+    var opts=(q.options||[]).slice(),at=opts.indexOf(q.word);
+    if(at<0)return null;
+    /* The site's rule is four choices. This set carries the word plus up to
+       four distractors, so keep the word and three distractors and re-shuffle. */
+    if(opts.length>4){
+      opts=[q.word].concat(opts.filter(function(o){return o!==q.word}).slice(0,3));
+      for(var i=opts.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=opts[i];opts[i]=opts[j];opts[j]=t;}
+      at=opts.indexOf(q.word);
+    }
+    return {q:(q.instruction?q.instruction+' ':'')+q.prompt,c:opts,a:at,w:q.why||q.explanation||''};
+  }).filter(Boolean);
+  if(!qs.length){liveVariantSay('This set has no questions the live room can use, so it was not opened.');return;}
+  var label=(kind==='quiz'?'Quiz ':'Context Clues ')+('ABC'[variant-1]);
+  withLiveLauncher(function(L){
+    if(!L){liveVariantSay('The live quiz could not load. Check the connection and try again.');return;}
+    var r=L.host({id:'oq-'+kind+'-'+currentUnit+'-'+variant,title:label+' \u00b7 Unit '+currentUnit+' \u00b7 Vocabulary',questions:qs});
+    if(!r.ok)liveVariantSay(r.why==='storage'?'This browser would not keep the room handoff, so the room was not opened. Allow site storage, then try again.':'This set has no questions the live room can use, so it was not opened.');
+  });
+}
 function openVariantModal(mode){pendingVariantMode=mode;const quiz=mode==='quiz';$('variant-modal-title').textContent=quiz?'Choose a quiz':'Choose a Context Clues set';$('variant-description').textContent=quiz?'Each quiz tests all 20 words. Across A, B, and C, each word is tested through meaning, context, and relationships.':'Each practice tests all 20 words using a different set of new sentences. Read the explanation before moving on.';$('variant-buttons').innerHTML=[1,2,3].map(v=>`<button data-action="variant" data-variant="${v}">${quiz?'Quiz':'Practice'} ${'ABC'[v-1]}<small>${quiz?'20 mixed questions · reviewed distractors':'20 new context sentences · feedback at your pace'}</small></button>`).join('');$('modal-variant').showModal();}
 function startSelectedVariant(variant){if(![1,2,3].includes(variant))return;$('modal-variant').close();startQuestionPractice(pendingVariantMode,variant);}
 function startQuestionPractice(kind,variant=1,words=vocabData[currentUnit]){
@@ -827,7 +867,7 @@ const actions={
   'fc-flip':toggleFlashcard,'fc-prev':()=>moveFlashcard(-1),'fc-next':()=>moveFlashcard(1),'fc-shuffle':shuffleFlashcards,'fc-known':()=>rateFlashcard('known'),'fc-again':()=>rateFlashcard('again'),'fc-finish':finishFlashcards,
   'fc-audio':()=>{if(!$('fc-direction').value.includes('meaning')||fcRun?.flipped)playAudio(currentFlashWord()?.word);},audio:b=>playAudio(b.dataset.word),
   games:()=>{prepareActivity();syncUnitLabels();navigate('games-hub');},match:initMatchingGame,'match-card':b=>handleMatchClick(Number(b.dataset.index)),'match-next':nextMatchRound,
-  'quiz-menu':()=>openVariantModal('quiz'),'context-menu':()=>openVariantModal('context'),variant:b=>startSelectedVariant(Number(b.dataset.variant)),answer:b=>selectQuizOption(Number(b.dataset.index)),'question-next':nextQuizQuestion,
+  'quiz-menu':()=>openVariantModal('quiz'),'context-menu':()=>openVariantModal('context'),variant:b=>startSelectedVariant(Number(b.dataset.variant)),'live-variant':b=>startLiveVariant(Number(b.dataset.variant)),answer:b=>selectQuizOption(Number(b.dataset.index)),'question-next':nextQuizQuestion,
   'ws-menu':openWordSearchSectionModal,'ws-start':b=>startWordSearchSection(Number(b.dataset.section)),'ws-hint':b=>wordSearchHint(Number(b.dataset.index)),'ws-finish':finishWordSearch,
   review:()=>startReview(false),'result-review':()=>startReview(true),progress:()=>navigate('progress'),resume:resumePractice,'result-copy':copyResult,'result-download':downloadResult,
   'export-progress':exportProgress,'export-history':exportHistory,'export-backup':()=>downloadFile('Vocabulary-Progress-Backup.json',JSON.stringify(currentUser,null,2),'application/json'),'history-result':b=>showHistoryResult(Number(b.dataset.index)),
@@ -954,7 +994,7 @@ makeQuestion=function(w,kind,variant){const i=vocabData[w.unit].findIndex(x=>x.w
 makeWordSearchClue=function(w,index,section){const n=(index+w.unit+section)%3;return n===0?'Closest meaning: '+(relationClues[w.word]||cleanRelation(w.synonyms)):n===1&&safeOpposites[w.word]?'Opposite of: '+safeOpposites[w.word]:'Definition: '+w.def;};
 const oldOpenVariant=openVariantModal;
 openVariantModal=function(mode){oldOpenVariant(mode);$('assessment-options').hidden=mode==='context';updateVariants();};
-function updateVariants(){const context=pendingVariantMode==='context',mode=context?'practice':$('quiz-mode').value;$('variant-description').textContent=context?'Three different sets of context practice, with immediate feedback.':mode==='assessment'?'20 questions. New context sentences; feedback only after submission. You can revise choices before submitting.':'20 mixed questions with immediate feedback. Practice as often as you need.';$('variant-buttons').innerHTML=[1,2,3].map(v=>{const first=currentUser.firstAssessments[currentUnit+'-'+v],saved=(findDraft(context?'context':'quiz',{variant:v,mode})||(mode==='assessment'&&currentUser&&currentUser.resume&&currentUser.resume.mode==='assessment'&&currentUser.resume.kind==='quiz'&&currentUser.resume.unit===currentUnit&&currentUser.resume.variant===v?[null,currentUser.resume]:null)),blocked=mode==='assessment'&&!saved&&currentUser.attemptLimit>0&&(first?.attempts||0)>=currentUser.attemptLimit;return `<button data-action="variant" data-variant="${v}" ${blocked?'disabled':''}>${saved?'Continue ':''}${context?'Practice':mode==='assessment'?'Assessment':'Quiz'} ${'ABC'[v-1]}<small>${blocked?'Local attempt limit reached':saved?'Saved session':'20 questions'}${first&&mode==='assessment'?' · First score '+first.correct+'/'+first.total:''}</small></button>`;}).join('');}
+function updateVariants(){const context=pendingVariantMode==='context',mode=context?'practice':$('quiz-mode').value;$('variant-description').textContent=context?'Three different sets of context practice, with immediate feedback.':mode==='assessment'?'20 questions. New context sentences; feedback only after submission. You can revise choices before submitting.':'20 mixed questions with immediate feedback. Practice as often as you need.';$('variant-buttons').innerHTML=[1,2,3].map(v=>{const first=currentUser.firstAssessments[currentUnit+'-'+v],saved=(findDraft(context?'context':'quiz',{variant:v,mode})||(mode==='assessment'&&currentUser&&currentUser.resume&&currentUser.resume.mode==='assessment'&&currentUser.resume.kind==='quiz'&&currentUser.resume.unit===currentUnit&&currentUser.resume.variant===v?[null,currentUser.resume]:null)),blocked=mode==='assessment'&&!saved&&currentUser.attemptLimit>0&&(first?.attempts||0)>=currentUser.attemptLimit;return `<div style="display:flex;gap:8px;align-items:stretch"><button data-action="variant" data-variant="${v}" ${blocked?'disabled':''} style="flex:1">${saved?'Continue ':''}${context?'Practice':mode==='assessment'?'Assessment':'Quiz'} ${'ABC'[v-1]}<small>${blocked?'Local attempt limit reached':saved?'Saved session':'20 questions'}${first&&mode==='assessment'?' · First score '+first.correct+'/'+first.total:''}</small></button><button type="button" data-action="live-variant" data-variant="${v}" aria-label="Open a live room with this set" style="flex:0 0 auto;background:#1c7d49;color:#fff;border:0;border-radius:10px;padding:0 14px;font:700 .95rem/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;cursor:pointer;min-height:46px">Live</button></div>`;}).join('');}
 const oldStartPractice=startQuestionPractice;
 startQuestionPractice=function(kind,variant=1,words=vocabData[currentUnit]){const mode=kind==='quiz'?selectedQuizMode:'practice',old=findDraft(kind,{variant,mode});if(old)return resumeSlot(old[0]);
  const resume=currentUser&&currentUser.resume;
@@ -2624,6 +2664,16 @@ try{
   function boot(){
     try{
       if(currentUser){ if(currentView!=='student-dash') navigate('student-dash'); return; }
+      /* The site account answers about two seconds after load, and this page used
+         to decide who the learner was before that answer arrived: it built a
+         guest profile called "Learner", and the account-follow script below then
+         reloaded the page because the account scope had changed - and the next
+         load made the same early guess, so it reloaded again, for ever. Wait for
+         the account, then decide once. A slow or failed account must never freeze
+         the app, so the wait has a deadline. */
+      var started=false;
+      var start=function(){
+      if(started)return; started=true;
       var KEY='ov5_user_local', saved=null;
       try{ saved=readJSON(KEY,null); }catch(e){}
       var name='Learner';
@@ -2640,6 +2690,12 @@ try{
       currentUnit=currentUser.unit;
       try{ rawWrite('ov5_active_profile',JSON.stringify({key:KEY})); }catch(e){}
       navigate('student-dash');
+      };
+      var go=function(){ try{ start(); }catch(e){ try{ console.error('oq-open-direct',e); }catch(_){} } };
+      if(window.OQAccount&&OQAccount.ready){
+        try{ OQAccount.ready().then(go,go); }catch(e){ go(); }
+        setTimeout(go,8000);
+      } else { go(); }
     }catch(e){ try{ console.error('oq-open-direct',e); }catch(_){} }
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else setTimeout(boot,0);
@@ -2659,6 +2715,12 @@ try{
     if(prev===null){ try{ localStorage.setItem('oq_vocab_acct_scope',sc); }catch(e){} return; }
     if(prev===sc) return;
     try{ localStorage.setItem('oq_vocab_acct_scope',sc); }catch(e){}
+    /* Only a signed-in account reloads this page, and only once per account per
+       session. A guest scope must never reload it: the two scopes then chase each
+       other and the page reloads for ever, which is what a signed-in teacher saw
+       - the app never settled long enough for a picker to open. */
+    if(!sc||sc.indexOf('u-')!==0) return;
+    try{ if(sessionStorage.getItem('oq_vocab_acct_reloaded')===sc) return; sessionStorage.setItem('oq_vocab_acct_reloaded',sc); }catch(e){}
     location.reload();
   }
   document.addEventListener('oq:identity',check);
