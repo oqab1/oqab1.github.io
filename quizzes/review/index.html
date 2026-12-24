@@ -117,7 +117,7 @@ footer{max-width:900px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);f
     var all = OQZ.submissions();
     document.getElementById('pending-count').textContent = pend.length ? '(' + pend.length + ')' : '(none)';
     var p = document.getElementById('pending');
-    if (!pend.length) p.innerHTML = '<div class="empty">Nothing waiting. New submissions appear here.</div>';
+    if (!pend.length) p.innerHTML = '<div class="empty">Nothing waiting. Quizzes publish as soon as they are sent now, so this list stays empty.</div>';
     else p.innerHTML = pend.map(function (s) {
       var parsed = s.questions && s.questions.length ? s.questions : OQZ.parse(s.text).questions;
       var warns = OQZ.lengthWarnings(parsed);
