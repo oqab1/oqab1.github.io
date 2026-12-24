@@ -13,7 +13,7 @@
 
   var KEY = 'oqab.sound.v1';
   var AC = window.AudioContext || window.webkitAudioContext;
-  var ctx = null, master = null, comp = null;
+  var ctx = null, master = null, comp = null, analyser = null, meterBuf = null;
   var muted = false, volume = 0.7, blocked = false, unlocked = false;
   var pending = null, pendingAt = 0, legacyRead = false;
   var ui = null, uiMute = null, uiVol = null, uiTest = null, uiDot = null;
@@ -58,6 +58,13 @@
         comp.attack.value = 0.003; comp.release.value = 0.2;
         master.connect(comp); comp.connect(ctx.destination);
       } catch (e) { master.connect(ctx.destination); }
+      /* A meter on the master bus: lets the control (and a test) see that
+         sound is really leaving the graph, not just that a node was created. */
+      try {
+        analyser = ctx.createAnalyser(); analyser.fftSize = 1024;
+        meterBuf = new Float32Array(analyser.fftSize);
+        master.connect(analyser);
+      } catch (e) { analyser = null; }
       ctx.onstatechange = function () { paint(); };
     } catch (e) { ctx = null; }
     return ctx;
@@ -273,6 +280,16 @@
     volume: function () { return volume; },
     setVolume: setVolume,
     state: function () { return { muted: muted, volume: volume, ctx: ctx ? ctx.state : 'none', blocked: blocked, unlocked: unlocked }; },
+    /* Peak level currently leaving the master bus, 0 when nothing is playing. */
+    level: function () {
+      if (!analyser) return 0;
+      try {
+        analyser.getFloatTimeDomainData(meterBuf);
+        var m = 0;
+        for (var i = 0; i < meterBuf.length; i++) { var v = Math.abs(meterBuf[i]); if (v > m) m = v; }
+        return Math.round(m * 1000) / 1000;
+      } catch (e) { return 0; }
+    },
     cues: Object.keys(CUES)
   };
 })(window, document);
