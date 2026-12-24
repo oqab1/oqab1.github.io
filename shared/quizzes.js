@@ -190,10 +190,17 @@
      a private body or a draft comes from quizPrivate, which only its owner may
      read. Nothing here is ever shown to another account. */
   function readMine() {
-    if (!cache.user) { cache.mine = []; return Promise.resolve([]); }
+    /* The session resolves asynchronously, and a page opened straight from a
+       link asks for its quizzes before that finishes. Answering "nothing" then
+       is what made a saved quiz look missing: the edit page said "not in your
+       account" and My quizzes fell back to the device draft, while the account
+       copy was there the whole time. Wait for the live session instead. */
+    var me = cache.user ? Promise.resolve(cache.user) : whoami().catch(function () { return null; });
+    return me.then(function (user) {
+    if (!user) { cache.mine = []; return []; }
     return load().then(function (a) {
       var dbMod = a.dbMod, db = a.db;
-      var q = dbMod.query(dbMod.collection(db, 'quizOwners'), dbMod.where('ownerUid', '==', cache.user.uid), dbMod.limit(200));
+      var q = dbMod.query(dbMod.collection(db, 'quizOwners'), dbMod.where('ownerUid', '==', user.uid), dbMod.limit(200));
       return dbMod.getDocs(q).then(function (snap) {
         var own = snap.docs.map(function (d) { var o = d.data() || {}; o.id = d.id; return o; });
         var jobs = own.map(function (o) {
@@ -209,6 +216,7 @@
         });
         return Promise.all(jobs).then(function (list) { cache.mine = list; return cache.mine; });
       }).catch(function () { cache.mine = []; return cache.mine; });
+    });
     });
   }
 
