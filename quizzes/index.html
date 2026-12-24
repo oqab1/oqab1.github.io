@@ -47,7 +47,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 .9rem 2.2rem;color:var(--muted);
 <section class="hero">
   <div class="in">
     <h1>Community Quizzes</h1>
-    <p>Quizzes written by students, checked by Mr. Ahmed Oqab. Play on your own or as a team.</p>
+    <p>Quizzes written by students. Play on your own or as a team.</p>
   </div>
 </section>
 
@@ -107,6 +107,10 @@ document.write('<script src="'+(new URLSearchParams(location.search).get('fixtur
         return '<article class="card">' +
           '<h2>' + esc(q.title) + '</h2>' +
           '<div class="tags">' + (q.subject ? '<span class="tag">' + esc(q.subject) + '</span>' : '') + (q.grade ? '<span class="tag grade">Grade ' + esc(q.grade) + '</span>' : '') + (countOf(q) ? '<span class="tag">' + countOf(q) + ' questions</span>' : '') + '</div>' +
+          /* Who wrote it. A quiz that goes up without anyone reading it first
+             has to say whose it is, so the card carries the name and class the
+             submit form collected. */
+          (q.by ? '<div class="by" data-testid="author">by ' + esc(q.by) + (q.byClass ? ' \u00b7 Class ' + esc(q.byClass) : '') + '</div>' : '') +
           '<div class="by">' + [q.subject, q.grade ? 'Grade ' + q.grade : ''].filter(Boolean).map(esc).join(' · ') + '</div>' +
           '<div class="acts">' +
             (window.OQE && OQE.flagOn()
