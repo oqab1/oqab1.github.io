@@ -140,6 +140,7 @@ header.site-header .nav a{color:var(--ink-soft)}
 <script src="/preview/shared/live-room.js?v=v1.39"></script>
 <script src="/preview/shared/teacher.js?v=v1.39"></script>
 
+<script src="/preview/shared/oqab-sound.js?v=1"></script>
 <script>
 /* Live quiz - player page.
    The student types the room code and a name. No account, no login, nothing kept
@@ -629,6 +630,18 @@ header.site-header .nav a{color:var(--ink-soft)}
      off a phone. */
   function titleOf(){
     var m=room&&room.public&&room.public.meta;
+  /* ---- sound: the shared layer (oqab-sound.js). Cues only, no music. ---- */
+  function oqCue(n){ try{ if(window.OqabSound) OqabSound.play(n); }catch(e){} }
+  var __oqSndQ='', __oqSndRev='', __oqSndEnd=0, __oqSndTick=-1;
+  function oqQuestion(qid){ if(!qid||qid===__oqSndQ)return; __oqSndQ=qid; __oqSndTick=-1; oqCue('question'); }
+  function oqReveal(qid){ if(!qid||qid===__oqSndRev)return; __oqSndRev=qid; oqCue('reveal'); }
+  function oqTick(leftMs){ if(leftMs>5000||leftMs<=0)return; var s=Math.ceil(leftMs/1000); if(s===__oqSndTick)return; __oqSndTick=s; oqCue('tick'); }
+  function oqTimeUp(){ oqCue('timeup'); }
+  function oqEnd(){ if(__oqSndEnd)return; __oqSndEnd=1; oqCue('win'); }
+  try{ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){try{OqabSound.mount()}catch(e){}})} else {try{OqabSound.mount()}catch(e){}} }catch(e){}
+
+    if(m&&m.phase==='question'&&m.questionId)oqQuestion(m.questionId);
+    if(m&&m.phase==='end')oqEnd();
     return (m&&m.title)||'';
   }
   function bar(extra){
@@ -681,6 +694,7 @@ header.site-header .nav a{color:var(--ink-soft)}
       '<p class="small" style="margin-top:1rem">Room <b>'+esc(code)+'</b></p></div>';
   }
   function screenClosed(m){
+    oqTimeUp();
     app.innerHTML='<div class="panel wait">'+bar(counter(m))+'<div class="big">Time is up</div>'+
       '<p class="small">Question '+((m&&m.qIndex!=null?m.qIndex:0)+1)+' has closed. Stay on this page for the next one.</p>'+
       '<p class="small" style="margin-top:1rem">Room <b>'+esc(code)+'</b> <span class="dots">...</span></p></div>';
@@ -720,7 +734,7 @@ header.site-header .nav a{color:var(--ink-soft)}
       if(pb)pb.style.width=Math.max(0,Math.min(100,l/total*100))+'%';
       var sec=document.getElementById('qsec');
       if(sec)sec.textContent=Math.ceil(l/1000)+'s';
-      if(l<=0)clearInterval(tick);
+      if(l<=0)clearInterval(tick); else oqTick(l);
     }
     draw();
     tick=setInterval(draw,100);
@@ -735,6 +749,7 @@ header.site-header .nav a{color:var(--ink-soft)}
     app.innerHTML=h;
   }
   function screenResult(m,q,mine){
+    try{var __ci=answerIndex(m,mine),__r=mine&&__ci===m.correct;if(m.questionId!==__oqSndRev){__oqSndRev=m.questionId;oqCue(mine?(__r?'correct':'wrong'):'reveal')}}catch(e){}
     var ci=answerIndex(m,mine);
     var right=mine&&ci===m.correct;
     var h='<div class="panel">'+bar(counter(m))+
@@ -1130,6 +1145,7 @@ header.site-header .nav a{color:var(--ink-soft)}
     var b=document.getElementById('retry');if(b)b.onclick=function(){join();};
   }
   function answer(choice){
+    oqCue('pick');
     if(!room||!getPath(room,'public/meta')||getPath(room,'public/meta').phase!=='question')return;
     var m=getPath(room,'public/meta');
     /* Only answer the question this page is actually showing: the question id

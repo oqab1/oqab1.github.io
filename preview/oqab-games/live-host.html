@@ -193,6 +193,7 @@ header.site-header .nav a{color:var(--ink-soft)}
 <script src="/preview/shared/live-room.js?v=v1.39"></script>
 <script src="/preview/shared/teacher.js?v=v1.39"></script>
 
+<script src="/preview/shared/oqab-sound.js?v=1"></script>
 <script>
 /* Live quiz - host page.
    Opens a room with a six-letter code, lists who joins, runs the questions and
@@ -1387,8 +1388,19 @@ header.site-header .nav a{color:var(--ink-soft)}
   }
 
   function screenQuestion(fresh){
+  /* ---- sound: the shared layer (oqab-sound.js). Cues only, no music. ---- */
+  function oqCue(n){ try{ if(window.OqabSound) OqabSound.play(n); }catch(e){} }
+  var __oqSndQ='', __oqSndRev='', __oqSndEnd=0, __oqSndTick=-1;
+  function oqQuestion(qid){ if(!qid||qid===__oqSndQ)return; __oqSndQ=qid; __oqSndTick=-1; oqCue('question'); }
+  function oqReveal(qid){ if(!qid||qid===__oqSndRev)return; __oqSndRev=qid; oqCue('reveal'); }
+  function oqTick(leftMs){ if(leftMs>5000||leftMs<=0)return; var s=Math.ceil(leftMs/1000); if(s===__oqSndTick)return; __oqSndTick=s; oqCue('tick'); }
+  function oqTimeUp(){ oqCue('timeup'); }
+  function oqEnd(){ if(__oqSndEnd)return; __oqSndEnd=1; oqCue('win'); }
+  try{ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){try{OqabSound.mount()}catch(e){}})} else {try{OqabSound.mount()}catch(e){}} }catch(e){}
+
     state.phase='question';
     var m=fresh||getPath(state.room,'public/meta')||{};var q=m.q;
+    oqQuestion(m.questionId);
     if(!q){return}
     var players=getPath(state.room,'public/players')||{};
     var answered=answeredCount(m.questionId);
@@ -1559,6 +1571,7 @@ header.site-header .nav a{color:var(--ink-soft)}
   }
   function screenReveal(correct,counts,board){
     state.phase='reveal';
+    oqReveal(state.questionId);
     var m=getPath(state.room,'public/meta')||{};var q=m.q;
     app.innerHTML='<div class="panel">'+bar(counter(m))+
       '<div class="q">'+esc(q.text)+'</div>'+
@@ -1668,6 +1681,7 @@ header.site-header .nav a{color:var(--ink-soft)}
   }
   function endGame(){
     clearInterval(state.tick);clearAuto();
+    oqEnd();
     var board=computeBoard();
     state.rev=(state.rev||0)+1;
     save(LR.path.board,publicBoard(board));
