@@ -678,6 +678,13 @@ function startLiveVariant(variant){
   var qs=(set||[]).map(function(q){
     var opts=(q.options||[]).slice(),at=opts.indexOf(q.word);
     if(at<0)return null;
+    /* The site's rule is four choices. This set carries the word plus up to
+       four distractors, so keep the word and three distractors and re-shuffle. */
+    if(opts.length>4){
+      opts=[q.word].concat(opts.filter(function(o){return o!==q.word}).slice(0,3));
+      for(var i=opts.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=opts[i];opts[i]=opts[j];opts[j]=t;}
+      at=opts.indexOf(q.word);
+    }
     return {q:(q.instruction?q.instruction+' ':'')+q.prompt,c:opts,a:at,w:q.why||q.explanation||''};
   }).filter(Boolean);
   if(!qs.length){liveVariantSay('This set has no questions the live room can use, so it was not opened.');return;}
