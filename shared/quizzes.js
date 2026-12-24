@@ -465,6 +465,10 @@
         title: sub.title, subject: sub.subject, grade: String(sub.grade),
         count: sub.questions.length, questions: sub.questions
       };
+      /* The body carries the name and class the form collected. A quiz that
+         goes up without anyone reading it first has to say whose it is. */
+      body.by = String(sub.firstName || '').slice(0, 40);
+      body.byClass = String(sub.className || '').slice(0, 20);
       return self.publish(body, 'public').then(function (id) {
         var rec = {
           uid: cache.user.uid, title: sub.title, subject: sub.subject, grade: String(sub.grade),
@@ -472,9 +476,12 @@
           text: sub.text, count: sub.questions.length, questions: sub.questions,
           status: 'published', quizId: id, submittedAt: new Date().toISOString()
         };
+        /* The moderation row is a nicety, not the publish. The rules refuse
+           quizSubmissions to an ordinary account, and that refusal used to turn
+           a quiz which had already gone public into "Not sent." on screen. */
         return load().then(function (a) {
-          return a.dbMod.addDoc(a.dbMod.collection(a.db, 'quizSubmissions'), rec);
-        }).then(function (ref) { rec.id = ref.id; return rec; });
+          return a.dbMod.addDoc(a.dbMod.collection(a.db, 'quizSubmissions'), rec).catch(function () { return null; });
+        }).then(function (ref) { if (ref) rec.id = ref.id; return rec; });
       });
     },
 
