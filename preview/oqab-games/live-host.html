@@ -819,7 +819,17 @@ header.site-header .nav a{color:var(--ink-soft)}
          skewed, and the three-hour expiry rule has to compare against server
          time. createdAt stays as the human-facing creation time. */
       var meta={startedAt:{'.sv':'timestamp'},createdAt:Date.now(),hostUid:oqAuth.uid(),title:quiz.title,quizId:quiz.id||null,total:quiz.qs.length,phase:'lobby',qIndex:-1,questionId:'lobby-'+Math.random().toString(36).slice(2,8),openedAt:Date.now(),schema:(window.OQLiveRoom?OQLiveRoom.SCHEMA:1),points:state.points,limit:state.limit,runId:state.runId,revision:0,rulesVersion:state.rulesVersion||null};
-      state.relay=makeRelay(code,onRoom);
+      /* Only the relay this page is currently using may write into the room
+         state. The relay of a room that was just closed keeps streaming for a
+         few seconds, and its frames used to repopulate state.room with the OLD
+         room: the next room was then stamped with the old revision number, the
+         database refused the create (401), and the page showed a code with no
+         room behind it. A relay that is no longer current is ignored. */
+      var myRelay=null;
+      myRelay=makeRelay(code,function(s){ if(state.relay!==myRelay)return; onRoom(s); });
+      state.relay=myRelay;
+      /* A new room starts from nothing, never from what the old one left. */
+      state.room={}; state.rev=0; state.lobbySig='';
       /* The identity is settled BEFORE the room is written. The create used to be
          sent while the page still held the anonymous identity and the site
          session was swapped in afterwards, so the room could be stamped with one
@@ -980,7 +990,9 @@ header.site-header .nav a{color:var(--ink-soft)}
     state.code=code;state.resuming=true;state.phase='pick';
     app.innerHTML='<div class="panel"><h1>Room '+esc(code)+'</h1><p class="small">Reading the room ...</p></div>';
     useSiteSession().then(function(){
-      state.relay=makeRelay(code,onRoom);
+      var myRelay=null;
+      myRelay=makeRelay(code,function(s){ if(state.relay!==myRelay)return; onRoom(s); });
+      state.relay=myRelay;
       /* One explicit read as well as the stream: a resumed room must draw from
          an answer we already hold, not wait on a stream that may be a moment
          behind. The interval below stays as the fallback. */
