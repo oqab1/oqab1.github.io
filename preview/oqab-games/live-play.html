@@ -1418,14 +1418,13 @@ header.site-header .nav a{color:var(--ink-soft)}
       if(m.questionId&&relay&&relay.setQuestion)relay.setQuestion(m.questionId);
       var mine=getPath(room,'answers/'+m.questionId+'/'+pid);
       if(mine){screenAnswered(q,answerIndex(m,mine));return}
-      var left=(m.limit||20)*1000-(Date.now()-m.qStart);
-      if(left<=0&&!(typeof m.pausedAt==='number'&&m.pausedAt>0)){
-        /* The page's own clock ran out. While the connection is down that clock
-           is the only thing talking, and it cannot know whether the room closed
-           the question - so it must not say so. Say what is true: the connection
-           dropped, it is being restored, and their answers are safe. */
-        if(connLost){screenOffline(m);return}
-        screenClosed(m);return}
+      /* The question is drawn whenever the room says one is open. It used to be
+         hidden the moment the STUDENT'S clock said the window had passed - and a
+         page that learns of the question a few seconds late (a poll, a slow
+         phone, a clock a little fast) therefore hid the question it had just been
+         given and showed the connection screen instead. That is the "kicked out at
+         every question change" a class saw. The room owns the window: it moves to
+         reveal on its own, and the page follows. */
       screenQuestion(m,q);return;
     }
     if(m.phase==='reveal'&&q){
