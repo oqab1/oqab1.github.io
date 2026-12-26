@@ -1468,7 +1468,7 @@ header.site-header .nav a{color:var(--ink-soft)}
 
   function screenQuestion(fresh){
 
-    state.phase='question';
+    state.phase='question';try{startRoomTimer();}catch(e){}
     var m=fresh||getPath(state.room,'public/meta')||{};var q=m.q;
     oqQuestion(m.questionId);
     if(!q){return}
@@ -1610,8 +1610,43 @@ header.site-header .nav a{color:var(--ink-soft)}
     if(m.autoPaused){clearAuto();paintAuto();}
     else startAuto();
   }
+  /* The stream is not a reliable source for the answer and key nodes: it was
+     measured on the preview carrying meta and presence and nothing else, while a
+     plain GET of the same room returned all of it. So the host reads the room it
+     scores from with its own GET - before a reveal, before the final board, and
+     on a two-second beat while a question is live. A failed GET keeps what the
+     page already has rather than blanking the board. */
+  var __roomTimer=null;
+  function roomRootUrl(){
+    if(!state.code||!liveDb())return null;
+    var t='';try{t=oqAuth.token()}catch(e){}
+    return String(liveDb()).replace(/\/+$/,'')+'/liveQuiz/'+state.code+'.json'+(t?('?auth='+encodeURIComponent(t)):'');
+  }
+  function refreshRoom(cb){
+    var u=roomRootUrl();
+    if(!u){cb&&cb();return}
+    fetch(u,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+      if(j&&typeof j==='object')state.room=j;
+      cb&&cb();
+    },function(){cb&&cb()});
+  }
+  function startRoomTimer(){
+    if(__roomTimer)return;
+    __roomTimer=setInterval(function(){
+      try{
+        if(state.phase!=='question'&&state.phase!=='reveal')return;
+        refreshRoom(function(){
+          try{var m=getPath(state.room,'public/meta')||{};if(state.phase==='question')refreshAnswered(m);}catch(e){}
+        });
+      }catch(e){}
+    },2000);
+  }
   function reveal(){
     if(state.busy)return;state.busy=true;
+    startRoomTimer();
+    refreshRoom(function(){revealNow()});
+  }
+  function revealNow(){
     clearInterval(state.tick);
     var m=getPath(state.room,'public/meta')||{};var q=m.q;
     if(!state.quiz||!state.quiz.qs||!state.quiz.qs.length){state.busy=false;screenQuizMissing();return}
@@ -1751,6 +1786,9 @@ header.site-header .nav a{color:var(--ink-soft)}
   }
   function endGame(){
     clearInterval(state.tick);clearAuto();
+    refreshRoom(function(){endGameNow()});
+  }
+  function endGameNow(){
     try{oqEnd();}catch(e){}
     var board=computeBoard();
     state.rev=(state.rev||0)+1;
@@ -2091,6 +2129,9 @@ header.site-header .nav a{color:var(--ink-soft)}
     }
   }
   function renderRevealFromRoom(m){
+    refreshRoom(function(){renderRevealNow(m)});
+  }
+  function renderRevealNow(m){
     var players=getPath(state.room,'public/players')||{};
     var counts=(m.q.options||[]).map(function(){return 0});
     var ans=answersFor(m.questionId);
@@ -2101,6 +2142,9 @@ header.site-header .nav a{color:var(--ink-soft)}
     screenReveal(typeof m.correct==='number'?m.correct:state.answersKey[m.qIndex],counts,board);
   }
   function renderEndFromRoom(){
+    refreshRoom(function(){renderEndNow()});
+  }
+  function renderEndNow(){
     var board=Array.isArray(getPath(state.room,'public/board'))?getPath(state.room,'public/board'):computeBoard();
     /* The same line the live final board shows: "Finished · 30 questions". The
        total comes from the room, so a reload restores it exactly as it was. */
