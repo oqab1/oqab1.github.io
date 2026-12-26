@@ -909,12 +909,25 @@ header.site-header .nav a{color:var(--ink-soft)}
          idle expiry cannot be dodged or faked by a client clock. */
       value.activityAt={'.sv':'timestamp'};
     }
+    var isMeta=(LR&&LR.path&&path===LR.path.meta&&value);
+    /* The page keeps its own copy of meta, and the next write is stamped from
+       that copy. Leaving it untouched after a write meant two writes in a row
+       both asked for the same revision and the second was refused - which is
+       how a pause followed by a reveal stalled the room. So a write that lands
+       updates the copy, and a write that fails re-reads the room instead of
+       leaving the page stamping ahead of the server forever. */
     var pr=state.relay.put(path,value);
     if(!pr||!pr.then)return true;
     pr.then(function(res){
-      if(res&&res.ok===false){showWriteError();if(onFail)onFail();}
-    }).catch(function(){showWriteError();if(onFail)onFail();});
+      if(res&&res.ok===false){showWriteError();try{refreshRoom();}catch(e){}if(onFail)onFail();return}
+      clearWriteError();
+      if(isMeta){try{state.room=state.room||{};state.room['public']=state.room['public']||{};state.room['public'].meta=value;}catch(e){}}
+    }).catch(function(){showWriteError();try{refreshRoom();}catch(e){}if(onFail)onFail();});
     return true;
+  }
+  function clearWriteError(){
+    var el=document.getElementById('writeerr');
+    if(el&&el.parentNode)el.parentNode.removeChild(el);
   }
   function showWriteError(){
     var el=document.getElementById('writeerr');
