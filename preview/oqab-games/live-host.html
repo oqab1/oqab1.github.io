@@ -1290,6 +1290,12 @@ header.site-header .nav a{color:var(--ink-soft)}
   }
   function screenLobby(){
     if(!state.quiz||!state.quiz.qs||!state.quiz.qs.length){state.busy=false;screenQuizMissing();return}
+    /* The code is shown only once the room exists on the server. A code on screen
+       with no room behind it is a class typing six digits into nothing. */
+    if(!getPath(state.room||{},'public/meta')){
+      app.innerHTML='<div class="panel"><h1>'+esc(state.quiz.title)+'</h1><p class="small">Opening the room ...</p></div>';
+      return;
+    }
     state.phase='lobby';
     var players=getPath(state.room,'public/players')||{};
     var dn=uniqueNames(players);
@@ -1958,14 +1964,23 @@ header.site-header .nav a{color:var(--ink-soft)}
      stays whatever the room was created with, so no room that never asked for a
      limit can refuse a student. */
   function syncCount(m){
-    if(!LR||!LR.path||!m||!state.relay)return;
+    if(!LR||!LR.path||!state.relay)return;
     if(state.countBusy)return;
     var pls=getPath(state.room,'public/players')||{};
     var keys=Object.keys(pls);
-    if(Number(m.count)===keys.length&&Array.isArray(m.roster)&&m.roster.length===keys.length)return;
+    /* The meta this writes must be the room's CURRENT one, never the copy this
+       function was handed. A players change can arrive before the new question's
+       meta reaches the page, and writing that older copy back reverted phase and
+       questionId - the room fell back to the previous question and every answer
+       in that window was refused. Build from the room as it stands right now. */
+    var live=getPath(state.room,'public/meta');
+    if(!live||typeof live!=='object')live=(m&&typeof m==='object')?m:{};
+    if(Number(live.count)===keys.length&&Array.isArray(live.roster)&&live.roster.length===keys.length)return;
     var dnames=uniqueNames(pls);
     var next={};
-    Object.keys(m).forEach(function(k){next[k]=m[k]});
+    Object.keys(live).forEach(function(k){next[k]=live[k]});
+    /* and never carry a question field across from the handed-in copy */
+    if(m&&m.questionId&&live.questionId&&m.questionId!==live.questionId)delete m.questionId;
     next.count=keys.length;
     next.roster=keys.map(function(k){return dnames[k]||(pls[k]&&pls[k].name)||''});
     state.countBusy=true;

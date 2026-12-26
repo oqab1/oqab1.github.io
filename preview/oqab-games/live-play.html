@@ -261,7 +261,7 @@ header.site-header .nav a{color:var(--ink-soft)}
   var code=(params.get('code')||localStorage.getItem(LS_CODE)||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
   var name=localStorage.getItem(LS_NAME)||'';
   var pid=null;   /* set from the silent sign-in: a student owns the entry carrying their id */
-  var room=null, relay=null, joined=false, tick=null, sentQ=-1, shownQid=null, repaired=0, answeredN=0;
+  var room=null, relay=null, joined=false, tick=null, sentQ=-1, shownQid=null, repaired=0, answeredN=0, pendingTap=null;
   var DEBUG=/[?&]debug=1/.test(location.search);
   function noteRepair(){
     if(!DEBUG)return;
@@ -1181,10 +1181,18 @@ header.site-header .nav a{color:var(--ink-soft)}
     var m=getPath(room,'public/meta');
     /* Only answer the question this page is actually showing: the question id
        arrives in the same write as the index, so they can never disagree. */
-    if(!m.questionId||m.questionId!==shownQid)return;
+    if(!m.questionId||m.questionId!==shownQid){
+      /* The question is live in the room but this page has not drawn it yet - the
+         tap arrived a moment early. Hold it and send it when the id lands rather
+         than dropping it without a word. */
+      pendingTap=choice;return;
+    }
     if(getPath(room,'answers/'+m.questionId+'/'+pid))return;
-    var ms=Date.now()-m.qStart;
-    if(ms>((m.limit||20)*1000))return;
+    /* The window is the server's to judge, not this phone's. A clock two seconds
+       fast used to lose the last two seconds of every question in silence, so the
+       answer is always sent and the rule decides. The clock is kept only for the
+       time the answer reports. */
+    var ms=Math.max(0,Date.now()-m.qStart);
     var ids=(m.q&&m.q.optionIds)||null;
     var oid=(ids&&ids[choice])?String(ids[choice]):'ABCD'[choice];
     /* The rules want a plain number here, not a server timestamp, and the
@@ -1207,7 +1215,9 @@ header.site-header .nav a{color:var(--ink-soft)}
           ask.then(function(res){
             var v=(res&&res.ok)?res.value:(res&&res.value!==undefined?res.value:null);
             if(v){render();return}
-            if(res&&res.ok===false&&(res.status===401||res.status===403)){render();return}  /* the rules say it is there */
+            /* A refusal is not proof the answer is there: only a value read back
+               is. Claiming saved on a 401 told a student their answer went through
+               when the database had refused it. */
             showAnswerFailed('refused');
           },function(){ showAnswerFailed('offline'); });
         }
@@ -1224,7 +1234,7 @@ header.site-header .nav a{color:var(--ink-soft)}
      deleted room can simply stop answering - so while a student is in a room
      the page asks whether it still exists, slowly, and says so when it does
      not. Two misses in a row, so one slow answer is not an accusation. */
-  var watchTimer=null, watchMisses=0;
+  var watchTimer=null, watchMisses=0, goneMisses=0;
   /* A stream can go silent without ever erroring - the browser keeps the socket
      open while nothing arrives. That is the connection a student actually loses,
      so silence is checked: after 18 seconds with no frame the page asks the room
@@ -1261,11 +1271,21 @@ header.site-header .nav a{color:var(--ink-soft)}
     if(watchTimer)return;
     watchTimer=setInterval(function(){
       if(!joined){return}
-      metaNow().then(function(mm){
-        if(mm){watchMisses=0;noteRead({public:{meta:mm}});return}
+      /* A read that fails is not a room that is gone. Keep the last state on
+         screen, count the miss, and ask again; only a room that answers with
+         nothing, twice, is treated as removed. */
+      var pr=(relay&&relay.node)?relay.node('public/meta'):null;
+      if(!pr||!pr.then)return;
+      pr.then(function(res){
+        if(res&&res.ok){
+          watchMisses=0;
+          if(res.value&&typeof res.value==='object'){noteRead({public:{meta:res.value}});return}
+          goneMisses++;
+          if(goneMisses>=2){try{clearInterval(watchTimer)}catch(e){}watchTimer=null;screenFinished();}
+          return;
+        }
         watchMisses++;
-        if(watchMisses>=2){try{clearInterval(watchTimer)}catch(e){}watchTimer=null;screenFinished();}
-      },function(){});
+      },function(){watchMisses++;});
     },5000);
   }
   var hadRoom=false, goneCheck=false;
@@ -1349,6 +1369,10 @@ header.site-header .nav a{color:var(--ink-soft)}
     var q=m.q;
     if(m.phase==='question'&&q){
       shownQid=m.questionId||null;
+      if(pendingTap!=null){
+        var _pt=pendingTap;pendingTap=null;
+        setTimeout(function(){try{answer(_pt)}catch(e){}},0);
+      }
       /* The reveal and answer paths are keyed by the question, so the player
          subscribes to this question's two paths the moment it knows the id. */
       if(m.questionId&&relay&&relay.setQuestion)relay.setQuestion(m.questionId);
