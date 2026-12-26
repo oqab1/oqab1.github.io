@@ -771,13 +771,20 @@ header.site-header .nav a{color:var(--ink-soft)}
     h+='<p class="small dots">Waiting for the next question ...</p></div>';
     app.innerHTML=h;
   }
+  /* 41st, 42nd, 43rd, 44th - not 41th. */
+  function ordinal(n){
+    var v=n%100;
+    if(v>=11&&v<=13)return 'th';
+    var l=n%10;
+    return l===1?'st':l===2?'nd':l===3?'rd':'th';
+  }
   function screenEnd(){
     /* The game finished normally: the results stay, and the message says so. */
     var my=myRow();
     var shown=(my&&my.name)?my.name:name;
     app.innerHTML='<div class="panel wait">'+bar('Finished · '+(typeof (room&&room.public&&room.public.meta&&room.public.meta.total)==='number'?room.public.meta.total:'')+' questions')+'<div class="big">Finished</div>'+
       '<div class="big">Game completed! Here are your results.</div>'+
-      (my?'<p class="big" style="font-size:1.6rem">'+my.rank+(my.rank===1?'st':my.rank===2?'nd':my.rank===3?'rd':'th')+' place</p>'+
+      (my?'<p class="big" style="font-size:1.6rem">'+my.rank+ordinal(my.rank)+' place</p>'+
       '<p><b>'+my.correct+'</b> correct · <b>'+my.score+'</b> points</p>':'')+
       '<p class="small">Well done, '+esc(shown)+'. Nothing is saved about this game.</p>'+
       (shown!==name?'<p class="small">You appear as <b>'+esc(shown)+'</b> on the board because another student used that name.</p>':'')+'</div>';
