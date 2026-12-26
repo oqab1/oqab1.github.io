@@ -290,6 +290,9 @@ header.site-header .nav a{color:var(--ink-soft)}
         var node=s;
         for(var i=0;i<segs.length-1&&node;i++){node=node[segs[i]];}
         if(node&&segs.length){try{delete node[segs[segs.length-1]]}catch(e){}}
+        /* The whole room removed: clear it, or the page keeps drawing a room
+           the server has already deleted. */
+        if(!segs.length){try{Object.keys(s).forEach(function(k){delete s[k]})}catch(e){}}
         onRoom(s);
         return;
       }
@@ -323,7 +326,7 @@ header.site-header .nav a{color:var(--ink-soft)}
   var state={quiz:null,code:null,relay:null,room:{},answersKey:[],qIndex:-1,questionId:null,tick:null,phase:'pick',busy:false,runId:null,rev:0,resuming:false,clockOffset:0,advanceMode:'manual',autoSeconds:8,autoTimer:null,autoLeft:0,extrasEnabled:false,limit:LIMIT_DEFAULT,points:P_DEFAULT,bonus:false,settingsNote:''};
 
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-  function setPath(o,p,v){var k=p.split('/').filter(Boolean),t=o;for(var i=0;i<k.length-1;i++){t[k[i]]=t[k[i]]||{};t=t[k[i]]}t[k[k.length-1]]=v}
+  function setPath(o,p,v){var k=String(p==null?'':p).split('/').filter(Boolean),t=o;if(!k.length){if(v&&typeof v==='object'){Object.keys(o).forEach(function(x){delete o[x]});Object.keys(v).forEach(function(x){o[x]=v[x]})}return;}for(var i=0;i<k.length-1;i++){t[k[i]]=t[k[i]]||{};t=t[k[i]]}t[k[k.length-1]]=v}
   function getPath(o,p){var k=p.split('/').filter(Boolean),t=o;for(var i=0;i<k.length;i++){if(!t)return null;t=t[k[i]]}return t}
   /* Six digits: a teacher reads them out loud and a student types them on a
      phone. Leading zeros are kept - the code is text everywhere, never a number. */
@@ -382,12 +385,21 @@ header.site-header .nav a{color:var(--ink-soft)}
         var node=s;
         for(var i=0;i<segs.length-1&&node;i++){node=node[segs[i]];}
         if(node&&segs.length){try{delete node[segs[segs.length-1]]}catch(e){}}
+        /* The whole room removed: clear it, or the page keeps drawing a room
+           the server has already deleted. */
+        if(!segs.length){try{Object.keys(s).forEach(function(k){delete s[k]})}catch(e){}}
         onRoom(s);
         return;
       }
       /* note: no bare "/" literal here - the preview build rewrites that string
          to "/preview/" and the branch would never match */
-      if(d.path==='/preview/'||d.path===''||d.path==null){s=d.data||{}}
+      /* The root path is a single slash. Written as a char code because a build
+         that rewrote the bare slash literal to "/preview/" once made this branch
+         unreachable, and a room that never applies its first snapshot shows an
+         empty class. Both spellings are accepted now. */
+      var __dp=String(d.path==null?'':d.path), __sl=String.fromCharCode(47);
+      var __root=(__dp===''||__dp===__sl||__dp===__sl+'preview'||__dp===__sl+'preview'+__sl);
+      if(__root){s=d.data||{}}
       else if(merge&&d.data&&typeof d.data==='object'&&!Array.isArray(d.data)){
         var cur=getPath(s,d.path);
         if(!cur||typeof cur!=='object'||Array.isArray(cur)){setPath(s,d.path,d.data)}
