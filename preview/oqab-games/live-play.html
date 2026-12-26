@@ -52,6 +52,37 @@ button:disabled{opacity:.5}
 <script src="/preview/shared/count-guard.js?v=v1.39"></script>
 </head>
 <body>
+<script>
+/* Diagnostics: an uncaught error or an unhandled rejection is written on the
+   page itself, not only in the console, so a frozen screen says why instead of
+   just stopping. Hidden until something actually throws. */
+(function(){
+  function strip(kind,msg,src,line,col){
+    try{
+      var el=document.getElementById('oqerr');
+      if(!el){
+        el=document.createElement('div');
+        el.id='oqerr';
+        el.setAttribute('data-testid','page-error');
+        el.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:100000;background:#7a1010;color:#fff;font:12px/1.35 monospace;padding:.5rem .7rem;max-height:40vh;overflow:auto;white-space:pre-wrap';
+        (document.body||document.documentElement).appendChild(el);
+      }
+      var where=src?(' @ '+String(src).replace(location.origin,'')+':'+line+(col?':'+col:'')):'';
+      el.textContent=el.textContent+(el.textContent?'\n':'')+kind+': '+msg+where;
+      el.hidden=false;
+    }catch(e){}
+    try{console.error('[oq-page-error]',kind,msg,src,line,col);}catch(e){}
+  }
+  window.addEventListener('error',function(e){
+    if(e&&e.target&&e.target!==window&&e.target.tagName&&!e.message)return;
+    strip('error',(e&&e.message)||String((e&&e.error)||'unknown'),(e&&e.filename)||'',(e&&e.lineno)||0,(e&&e.colno)||0);
+  },true);
+  window.addEventListener('unhandledrejection',function(e){
+    var r=e&&e.reason;
+    strip('promise',(r&&(r.message||String(r)))||'unknown rejection','',0,0);
+  });
+})();
+</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m16 16 4 4"/></symbol>
   <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></symbol>
@@ -636,8 +667,6 @@ header.site-header .nav a{color:var(--ink-soft)}
      then the counter, the score so far and the seconds left. Long names are cut
      with an ellipsis by the CSS, so a 70-character title cannot push the question
      off a phone. */
-  function titleOf(){
-    var m=room&&room.public&&room.public.meta;
   /* ---- sound: the shared layer (oqab-sound.js). Cues only, no music. ---- */
   function oqCue(n){ try{ if(window.OqabSound) OqabSound.play(n); }catch(e){} }
   var __oqSndQ='', __oqSndRev='', __oqSndEnd=0, __oqSndTick=-1;
@@ -647,7 +676,8 @@ header.site-header .nav a{color:var(--ink-soft)}
   function oqTimeUp(){ oqCue('timeup'); }
   function oqEnd(){ if(__oqSndEnd)return; __oqSndEnd=1; oqCue('win'); }
   try{ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){try{OqabSound.mount()}catch(e){}})} else {try{OqabSound.mount()}catch(e){}} }catch(e){}
-
+  function titleOf(){
+    var m=room&&room.public&&room.public.meta;
     if(m&&m.phase==='question'&&m.questionId)oqQuestion(m.questionId);
     if(m&&m.phase==='end')oqEnd();
     return (m&&m.title)||'';
