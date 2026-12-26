@@ -1515,6 +1515,20 @@ header.site-header .nav a{color:var(--ink-soft)}
          other route; a class where everyone answers early keeps its window. */
       if(left<=0){clearInterval(state.tick);reveal();}
     },150);
+    /* A question that comes back from a pause, a reload or a lost page with its
+       window already gone must finish by itself. The tick above only acts when
+       the page's own question id matches the room's, and on a resume that check
+       can never pass - the room then sits open until a teacher presses Reveal,
+       which is exactly the stall a class would hit. This is the floor under it. */
+    setTimeout(function(){
+      try{
+        if(state.phase!=='question')return;
+        var mm=getPath(state.room,'public/meta')||{};
+        if(!mm.qStart||mm.pausedAt)return;
+        var T2=(mm.limit||LIMIT_DEFAULT)*1000;
+        if((Date.now()-(state.clockOffset||0))-mm.qStart>=T2){clearInterval(state.tick);reveal();}
+      }catch(e){}
+    },1500);
   }
   /* Teacher controls. Pause freezes the clock for everyone by moving the room's
      opening time forward by however long the pause lasted; +10 seconds extends
