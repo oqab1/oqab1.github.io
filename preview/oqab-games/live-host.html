@@ -1234,8 +1234,18 @@ header.site-header .nav a{color:var(--ink-soft)}
     var t='';try{t=oqAuth.token()}catch(e){}
     return String(liveDb()).replace(/\/+$/,'')+'/liveQuiz/'+state.code+'/public/players.json'+(t?('?auth='+encodeURIComponent(t)):'');
   }
+  /* One signature for the lobby: the names, plus who is currently connected.
+     A returning heartbeat clears the grey dot, and nothing else redraws the
+     list - a lobby that rebuilds on every presence write detaches the Start
+     button under the teacher's finger. */
+  function liveOf(uid){
+    var pr=getPath(state.room||{},'presence/'+uid)||{};
+    var seen=Number(pr.seen||0);
+    if(!seen)return true;
+    return ((Date.now()-(state.clockOffset||0))-seen)<150000;
+  }
   function rosterSig(pl){
-    return Object.keys(pl||{}).map(function(k){return k+':'+((pl[k]||{}).name||'')}).sort().join('|');
+    return Object.keys(pl||{}).map(function(k){return k+':'+((pl[k]||{}).name||'')+':'+(liveOf(k)?'1':'0')}).sort().join('|');
   }
   function fetchRoster(){
     var u=rosterUrl();
@@ -2067,7 +2077,7 @@ header.site-header .nav a{color:var(--ink-soft)}
          arrive constantly, and rebuilding on every one of them detached the
          Start button under the teacher's finger. */
       var pls=getPath(state.room||{},'public/players')||{};
-      var sig=Object.keys(pls).map(function(k){return k+':'+((pls[k]||{}).name||'')}).sort().join('|');
+      var sig=rosterSig(pls);
       if(sig!==state.lobbySig){state.lobbySig=sig;screenLobby();}
       return;
     }
