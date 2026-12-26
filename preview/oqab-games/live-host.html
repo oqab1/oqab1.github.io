@@ -1626,7 +1626,14 @@ header.site-header .nav a{color:var(--ink-soft)}
     var u=roomRootUrl();
     if(!u){cb&&cb();return}
     fetch(u,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
-      if(j&&typeof j==='object')state.room=j;
+      if(j&&typeof j==='object'){
+        state.room=j;
+        /* The room's own revision is the only writer's ticket. A GET that
+           replaces the local copy without taking that number with it leaves
+           the next write stamped behind the server and refused - the page
+           then says "Not saved to the room" and the game stops advancing. */
+        try{var mm=getPath(j,'public/meta')||{};if(typeof mm.revision==='number'&&mm.revision>(state.rev||0))state.rev=mm.revision;}catch(e){}
+      }
       cb&&cb();
     },function(){cb&&cb()});
   }
