@@ -1221,6 +1221,48 @@ header.site-header .nav a{color:var(--ink-soft)}
     try{localStorage.setItem('oqlive.projector',on?'1':'0')}catch(e){}
     var b=document.getElementById('proj'); if(b)b.textContent=on?'Exit projector':'Projector';
   }
+  /* The roster comes from a plain GET of public/players, not from the stream.
+     The streamed walk of the room root is answered node by node, and a narrower
+     read rule on public/players/$uid leaves the whole collection out of it - so
+     a host can hold a healthy stream and still be handed a room with no players
+     in it. A single GET of the same node returns the class. The stream keeps
+     meta and presence; this keeps the list, and a failure keeps the last good
+     list on screen with a line saying it is not refreshing. */
+  var __rosterBusy=false, __rosterNote='', __rosterTimer=null;
+  function rosterUrl(){
+    if(!state.code||!liveDb())return null;
+    var t='';try{t=oqAuth.token()}catch(e){}
+    return String(liveDb()).replace(/\/+$/,'')+'/liveQuiz/'+state.code+'/public/players.json'+(t?('?auth='+encodeURIComponent(t)):'');
+  }
+  function rosterSig(pl){
+    return Object.keys(pl||{}).map(function(k){return k+':'+((pl[k]||{}).name||'')}).sort().join('|');
+  }
+  function fetchRoster(){
+    var u=rosterUrl();
+    if(!u||__rosterBusy)return;
+    __rosterBusy=true;
+    fetch(u,{cache:'no-store'}).then(function(r){
+      if(!r.ok)throw new Error('roster '+r.status);
+      return r.json();
+    }).then(function(j){
+      __rosterBusy=false;
+      if(j===null||typeof j!=='object'){throw new Error('roster empty answer')}
+      state.room=state.room||{};
+      state.room['public']=state.room['public']||{};
+      state.room['public'].players=j;
+      __rosterNote='';
+      var sig=rosterSig(j);
+      if(sig!==state.lobbySig){state.lobbySig=sig;if(state.phase==='lobby')screenLobby();}
+    }).catch(function(){
+      __rosterBusy=false;
+      __rosterNote='The list is not refreshing - the room is not answering. The count below is the last one that came back.';
+      if(state.phase==='lobby')screenLobby();
+    });
+  }
+  function startRosterTimer(){
+    if(__rosterTimer)return;
+    __rosterTimer=setInterval(function(){try{if(state.phase==='lobby'||state.phase==='question'||state.phase==='reveal')fetchRoster()}catch(e){}},4000);
+  }
   function screenLobby(){
     if(!state.quiz||!state.quiz.qs||!state.quiz.qs.length){state.busy=false;screenQuizMissing();return}
     state.phase='lobby';
@@ -1234,7 +1276,9 @@ header.site-header .nav a{color:var(--ink-soft)}
       '<button class="ghost" id="copylink" type="button">Copy link</button></div></div>'+
       '<div class="qr" id="qr"></div></div>'+
       (state.streamNote?'<p class="err" data-testid="lobby-stream" style="margin:.6rem 0">'+esc(state.streamNote)+'</p>':'')+
-      '<h2>Who is in ('+names.length+')</h2><div class="players" id="pl">'+
+      '<h2>Who is in ('+names.length+')</h2>'+
+      (__rosterNote?'<p class="err" data-testid="roster-note" style="margin:.3rem 0">'+esc(__rosterNote)+'</p>':'')+
+      '<div class="players" id="pl">'+
       (names.length?names.map(function(p){
         var pl=players[p.pid]||{};
         /* last-seen lives in presence/<uid>, which only the host reads; older
@@ -1265,6 +1309,7 @@ header.site-header .nav a{color:var(--ink-soft)}
       '<div style="margin-top:1rem"><button class="go" id="start" '+(names.length?'':'disabled')+'>Start the game</button> '+
       '<button class="warn" id="lobbyclose" type="button">Close the room</button></div></div>';
     drawQR(playerUrl());
+    try{startRosterTimer();fetchRoster();}catch(e){}
     /* No kick control is rendered, so nothing is wired for one. */
     document.getElementById('start').onclick=function(){startGame();};
     var mm=document.getElementById('mode-manual'), ma=document.getElementById('mode-auto');
@@ -2007,6 +2052,7 @@ header.site-header .nav a{color:var(--ink-soft)}
     }
     if(state.phase==='question'){refreshAnswered(m);}
     if(state.phase==='lobby'){
+      try{fetchRoster();}catch(e){}
       /* Rebuild the lobby only when the roster itself changes. Presence writes
          arrive constantly, and rebuilding on every one of them detached the
          Start button under the teacher's finger. */
