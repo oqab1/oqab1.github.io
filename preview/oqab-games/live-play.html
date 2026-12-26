@@ -1279,7 +1279,22 @@ header.site-header .nav a{color:var(--ink-soft)}
       pr.then(function(res){
         if(res&&res.ok){
           watchMisses=0;
-          if(res.value&&typeof res.value==='object'){noteRead({public:{meta:res.value}});return}
+          if(res.value&&typeof res.value==='object'){
+            noteRead({public:{meta:res.value}});
+            /* A page whose stream has gone silent still gets these reads. Without
+               this it kept drawing the question it last heard about while the room
+               had already moved on - a frozen clock and a dead tap, with the room
+               answering every five seconds. Draw what the read actually says. */
+            try{
+              var cur=getPath(room||{},'public/meta')||{};
+              var nv=res.value;
+              if(cur.phase!==nv.phase||cur.questionId!==nv.questionId||cur.pausedAt!==nv.pausedAt){
+                setPath(room,'public/meta',nv);
+                render();
+              }else{setPath(room,'public/meta',nv);}
+            }catch(e){}
+            return;
+          }
           goneMisses++;
           if(goneMisses>=2){try{clearInterval(watchTimer)}catch(e){}watchTimer=null;screenFinished();}
           return;
