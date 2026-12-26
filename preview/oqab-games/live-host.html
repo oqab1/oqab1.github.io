@@ -1246,7 +1246,9 @@ header.site-header .nav a{color:var(--ink-soft)}
       return r.json();
     }).then(function(j){
       __rosterBusy=false;
-      if(j===null||typeof j!=='object'){throw new Error('roster empty answer')}
+      /* A null answer is an empty roster, not a broken read: the room may
+         genuinely have nobody in it, and that must read as 0, not as an error. */
+      if(j===null||typeof j!=='undefined'&&j!==null&&typeof j!=='object'){j={}}
       state.room=state.room||{};
       state.room['public']=state.room['public']||{};
       state.room['public'].players=j;
@@ -1949,7 +1951,11 @@ header.site-header .nav a{color:var(--ink-soft)}
   setInterval(function(){
     try{
       var m=getPath(state.room||{},'public/meta')||{};
-      if(m&&m.phase==='lobby')pruneGhosts(m);
+      /* Deletion is off. A player record is the only proof a student is in the
+         room, and a host that deletes one because a phone slept for 2.5 minutes
+         empties its own class. Presence is shown as connected/not connected on
+         the roster instead. */
+      if(false&&m&&m.phase==='lobby')pruneGhosts(m);
     }catch(e){}
   },30000);
   /* What renews the room's three hours, and what must not. A join or an answer is
@@ -2031,7 +2037,11 @@ header.site-header .nav a{color:var(--ink-soft)}
   setInterval(function(){
     try{
       var m=getPath(state.room||{},'public/meta')||{};
-      if(m&&m.phase==='lobby')pruneGhosts(m);
+      /* Deletion is off. A player record is the only proof a student is in the
+         room, and a host that deletes one because a phone slept for 2.5 minutes
+         empties its own class. Presence is shown as connected/not connected on
+         the roster instead. */
+      if(false&&m&&m.phase==='lobby')pruneGhosts(m);
     }catch(e){}
   },30000);
   function onRoom(r){
@@ -2042,7 +2052,7 @@ header.site-header .nav a{color:var(--ink-soft)}
        rebuilt from the wrong source and the reveal button was re-armed. */
     var m=getPath(r||{},'public/meta')||{};
     syncCount(m);
-    pruneGhosts(m);
+    /* pruneGhosts(m) is deliberately not called: see the note at its timer. */
     if(state.resuming){
       if(m.phase==='lobby'){state.phase='lobby';screenLobby();return}
       if(m.phase==='question'){screenQuestion(m);return}
