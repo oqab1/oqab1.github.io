@@ -1335,6 +1335,23 @@ header.site-header .nav a{color:var(--ink-soft)}
      one who has dropped. It writes only the presence field, and it is the one
      write a player makes while idle, so it is slow on purpose: once a minute,
      not every fifteen seconds. The host's liveness window is set from this. */
+  /* The identity can be re-issued under the page: a failed token refresh falls
+     back to a new anonymous sign-in, and every path built from the old uid is then
+     refused for ever while the page looks healthy. Check it against the live auth
+     object, and if it moved, register under the new one and carry on. */
+  setInterval(function(){
+    try{
+      if(!joined||!relay||!pid)return;
+      var u=oqAuth.uid();
+      if(u&&u!==pid){
+        pid=u;
+        try{relay.put(LR.path.player(pid),LR.playerRecord(name))}catch(e){}
+        try{relay.put(LR.path.playerSeen(pid),Date.now())}catch(e){}
+        try{if(shownQid&&relay.setQuestion)relay.setQuestion(shownQid)}catch(e){}
+        try{render()}catch(e){}
+      }
+    }catch(e){}
+  },10000);
   setInterval(function(){
     if(joined&&relay&&pid){try{relay.put(LR.path.playerSeen(pid),Date.now())}catch(e){}}
   },60000);
