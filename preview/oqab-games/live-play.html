@@ -1018,6 +1018,30 @@ header.site-header .nav a{color:var(--ink-soft)}
      'closed'), which is screenFinished('host'). */
   function screenConnEnded(){
     if(finishedShown||refusedShown)return;
+    /* A dropped stream is not proof the quiz broke. If the room has ended, the
+       result wins: a student who finished must see their place, not a prompt to
+       rejoin a room that is over. One read decides it before anything is drawn. */
+    if(!screenConnEnded.checked){
+      screenConnEnded.checked=true;
+      var draw=function(){screenConnEnded.checked=false;screenConnEndedNow()};
+      try{
+        if(relay&&relay.snapshot){
+          relay.snapshot().then(function(r){
+            var mm=(r&&r.public&&r.public.meta)||(r&&r.meta)||null;
+            if(mm&&mm.phase==='end'){screenConnEnded.checked=false;screenEnd();return}
+            if(mm&&(mm.phase==='closed'||mm.phase==='finished')){screenConnEnded.checked=false;screenFinished('host');return}
+            draw();
+          },draw);
+          return;
+        }
+      }catch(e){}
+      draw();
+      return;
+    }
+    screenConnEndedNow();
+  }
+  function screenConnEndedNow(){
+    if(finishedShown||refusedShown)return;
     finishedShown=true;refusedShown=true;
     try{clearInterval(tick)}catch(e){}
     try{if(relay&&relay.close)relay.close()}catch(e){}

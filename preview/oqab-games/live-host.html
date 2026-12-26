@@ -1575,7 +1575,18 @@ header.site-header .nav a{color:var(--ink-soft)}
     if(state.busy)return;
     var m=getPath(state.room,'public/meta')||{};
     if(!m.q||m.phase!=='question'||!state.questionId||m.questionId!==state.questionId)return;
-    if(!window.confirm('Cancel this question? No points are given, nothing is deducted, and it does not count towards accuracy.'))return;
+    /* Two taps on the button instead of a native confirm(): a browser dialog
+       blocks the page and some browsers dismiss it without asking, which left
+       the button looking dead - eight presses and the question played on. */
+    var nowMs=Date.now();
+    if(!(state.skipArmed&&nowMs-(state.skipAt||0)<5000)){
+      state.skipArmed=true;state.skipAt=nowMs;
+      var sb=document.getElementById('skipq');
+      if(sb)sb.textContent='Tap again to cancel this question';
+      setTimeout(function(){state.skipArmed=false;var b2=document.getElementById('skipq');if(b2&&state.phase==='question')b2.textContent='Skip question';},5000);
+      return;
+    }
+    state.skipArmed=false;
     state.busy=true;clearInterval(state.tick);clearAuto();
     var qid=m.questionId;
     try{ if(state.relay.delPath) state.relay.delPath(LR.path.keyFor(qid)); }catch(e){}
