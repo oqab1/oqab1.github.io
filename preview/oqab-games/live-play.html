@@ -1213,6 +1213,28 @@ header.site-header .nav a{color:var(--ink-soft)}
       '<button class="go" id="retry">Try again</button></div>';
     var b=document.getElementById('retry');if(b)b.onclick=function(){join();};
   }
+  /* This player's own answer, per question. The room copy the page holds is the
+     `public` stream, which carries the meta, the board and the reveals but never
+     the answers node, so the answer this page just wrote is not in it. Without a
+     copy kept here, a tap showed nothing ("Locked in" never came) and the reveal
+     said "No answer" to a student whose answer had been scored. */
+  var myAns={}, askedMyAns={};
+  function noteMyAnswer(qid,val){ if(qid&&val&&typeof val==='object')myAns[qid]=val; }
+  function myAnswerOf(qid){
+    if(!qid)return null;
+    if(myAns[qid])return myAns[qid];
+    return getPath(room||{},'answers/'+qid+'/'+pid)||null;
+  }
+  function askMyAnswer(qid){
+    if(!qid||askedMyAns[qid]||!relay||!relay.node)return;
+    askedMyAns[qid]=1;
+    relay.node(LR.path.answer(qid,pid)).then(function(res){
+      if(!res||!res.ok||!res.value)return;
+      noteMyAnswer(qid,res.value);
+      var m=getPath(room||{},'public/meta');
+      if(m&&m.questionId===qid)render();
+    },function(){});
+  }
   function answer(choice){
     oqCue('pick');
     if(!room||!getPath(room,'public/meta')||getPath(room,'public/meta').phase!=='question')return;
@@ -1225,7 +1247,7 @@ header.site-header .nav a{color:var(--ink-soft)}
          than dropping it without a word. */
       pendingTap=choice;return;
     }
-    if(getPath(room,'answers/'+m.questionId+'/'+pid))return;
+    if(myAnswerOf(m.questionId))return;
     /* The window is the server's to judge, not this phone's. A clock two seconds
        fast used to lose the last two seconds of every question in silence, so the
        answer is always sent and the rule decides. The clock is kept only for the
@@ -1237,9 +1259,14 @@ header.site-header .nav a{color:var(--ink-soft)}
        option id is capped at 8 characters: a longer id is written as its letter
        so the answer is never refused for its shape. */
     answeredN++;
-    var pr=relay.put(LR.path.answer(m.questionId,pid),LR.answer(oid,ms));
+    var payload=LR.answer(oid,ms);
+    var pr=relay.put(LR.path.answer(m.questionId,pid),payload);
     if(pr&&pr.then){
       pr.then(function(res){
+        if(!res||res.ok!==false){
+          /* The write landed: keep it and show the student it landed. */
+          noteMyAnswer(m.questionId,payload);render();return;
+        }
         if(res&&res.ok===false){
           /* One answer per player per question, enforced by the database, so a
              refusal usually means the FIRST tap already landed. The local copy of
@@ -1252,7 +1279,7 @@ header.site-header .nav a{color:var(--ink-soft)}
           var ask=(relay&&relay.node)?relay.node(path):Promise.resolve(null);
           ask.then(function(res){
             var v=(res&&res.ok)?res.value:(res&&res.value!==undefined?res.value:null);
-            if(v){render();return}
+            if(v){noteMyAnswer(m.questionId,v);render();return}
             /* A refusal is not proof the answer is there: only a value read back
                is. Claiming saved on a 401 told a student their answer went through
                when the database had refused it. */
@@ -1446,8 +1473,13 @@ header.site-header .nav a{color:var(--ink-soft)}
       /* The reveal and answer paths are keyed by the question, so the player
          subscribes to this question's two paths the moment it knows the id. */
       if(m.questionId&&relay&&relay.setQuestion)relay.setQuestion(m.questionId);
-      var mine=getPath(room,'answers/'+m.questionId+'/'+pid);
+      var mine=myAnswerOf(m.questionId);
       if(mine){screenAnswered(q,answerIndex(m,mine));return}
+      /* A player holds one stream (the room's `public` node) and no stream on
+         its own answer, so the copy of the room it reads never contains what it
+         just sent. Ask the server once for this one path, so a page that was
+         reloaded mid-question still knows its answer. */
+      askMyAnswer(m.questionId);
       /* The question is drawn whenever the room says one is open. It used to be
          hidden the moment the STUDENT'S clock said the window had passed - and a
          page that learns of the question a few seconds late (a poll, a slow
@@ -1462,7 +1494,7 @@ header.site-header .nav a{color:var(--ink-soft)}
       if(m.questionId&&shownQid&&m.questionId!==shownQid){return}
       if(m.questionId&&relay&&relay.setQuestion)relay.setQuestion(m.questionId);
       var rv=revealOf(m);
-      screenResult(Object.assign({},m,{correct:rv.correct,why:rv.why}),q,getPath(room,'answers/'+m.questionId+'/'+pid));return;
+      screenResult(Object.assign({},m,{correct:rv.correct,why:rv.why}),q,myAnswerOf(m.questionId));return;
     }
     if(m.phase==='skipped'){
       /* The teacher cancelled this question: nothing was scored, so nothing is
