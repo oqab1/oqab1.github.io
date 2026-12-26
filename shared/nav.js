@@ -154,7 +154,7 @@
   var inline = document.createElement('nav');
   inline.className = 'oqhead-inline';
   inline.setAttribute('aria-label', 'Main sections');
-  ['Home|/', 'Quiz Sets|/oqab-games/', 'Vocabulary|/oqab-games/#vocab-teams', 'MAP|/map-training/', 'Grammar|/grammar-grade-7/'].forEach(function (pair) {
+  ['Home|/', 'Quiz Sets|/oqab-games/', 'Vocabulary|/english-vocabulary/', 'MAP|/map-training/', 'Grammar|/grammar-grade-7/'].forEach(function (pair) {
     var bits = pair.split('|');
     var a = document.createElement('a');
     a.href = bits[1];
