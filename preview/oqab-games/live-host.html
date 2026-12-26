@@ -1483,6 +1483,10 @@ header.site-header .nav a{color:var(--ink-soft)}
 
     state.phase='question';try{startRoomTimer();}catch(e){}
     var m=fresh||getPath(state.room,'public/meta')||{};var q=m.q;
+    /* Adopt the room's own question as this page's current one. On a resume
+       nothing else sets it, and reveal() then refuses the reveal as stale -
+       so the room sits on its question until a teacher presses the button. */
+    if(m&&m.questionId){state.questionId=m.questionId;if(typeof m.qIndex==='number')state.qIndex=m.qIndex;}
     oqQuestion(m.questionId);
     if(!q){return}
     var players=getPath(state.room,'public/players')||{};
