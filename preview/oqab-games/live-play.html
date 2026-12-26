@@ -408,6 +408,14 @@ header.site-header .nav a{color:var(--ink-soft)}
               return;
             }
             if(!rec.stop){
+              /* A path that belongs to ONE question is not the room. At every
+                 question change the previous question's answer path stops being
+                 readable, its stream errors, and this page used to call that a
+                 refused room - the student was thrown out at every transition,
+                 five times in two rooms, with nothing wrong. Close that stream
+                 and carry on; only the room's own paths can end the page. */
+              var qScoped=(String(sub).indexOf('answers/')===0||String(sub).indexOf('public/reveal/')===0||String(sub).indexOf('answers')===0);
+              if(qScoped){ try{unsub(sub)}catch(e){} return; }
               /* Before any end screen: one forced token refresh and one more go.
                  The token lives an hour; a page whose refresh timer was throttled
                  in a background tab is refused exactly like a room that is gone,
