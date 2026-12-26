@@ -820,31 +820,68 @@ header.site-header .nav a{color:var(--ink-soft)}
          time. createdAt stays as the human-facing creation time. */
       var meta={startedAt:{'.sv':'timestamp'},createdAt:Date.now(),hostUid:oqAuth.uid(),title:quiz.title,quizId:quiz.id||null,total:quiz.qs.length,phase:'lobby',qIndex:-1,questionId:'lobby-'+Math.random().toString(36).slice(2,8),openedAt:Date.now(),schema:(window.OQLiveRoom?OQLiveRoom.SCHEMA:1),points:state.points,limit:state.limit,runId:state.runId,revision:0,rulesVersion:state.rulesVersion||null};
       state.relay=makeRelay(code,onRoom);
-      save(LR.path.meta,meta,function(){
-        /* A failed create must say so and offer the way forward: a plain message
-           with a retry, never a screen that just sits there. */
-        app.innerHTML='<div class="panel"><h1>Host a live quiz</h1>'+
-          '<p class="err">The room could not be created on the server, so it would not have been real. Nothing was started.</p>'+
-          '<div style="margin-top:.8rem"><button class="go" id="createretry">Try again</button> '+
-          '<button class="warn" id="createback">Back to the quizzes</button></div></div>';
-        /* A create that did not land must not leave this laptop remembering a
-           room that does not exist: that would forget the class's real room. */
-        try{ if(prevHeld)localStorage.setItem('oqlive.host',prevHeld); else localStorage.removeItem('oqlive.host'); }catch(e){}
-        try{ localStorage.removeItem('oqlive.quiz.'+code); }catch(e){}
-        forgetRoom(code);
-        var r=document.getElementById('createretry');
-        if(r)r.onclick=function(){state.relay=null;state.room={};state.rev=0;startRoom(state.pendingQuiz);};
-        var b=document.getElementById('createback');
-        if(b)b.onclick=function(){location.href='live-host.html';};
-        return false;
+      /* The identity is settled BEFORE the room is written. The create used to be
+         sent while the page still held the anonymous identity and the site
+         session was swapped in afterwards, so the room could be stamped with one
+         uid and read back with another: the host's own reads came back 401, the
+         lobby sat on "the room is not answering", and a code was already on the
+         screen. A room nobody can read is not a room. */
+      useSiteSession().then(function(){
+        meta.hostUid=oqAuth.uid();
+        save(LR.path.meta,meta);
+        /* The code is shown only after the room has answered a read of its own
+           meta. A create the database did not keep must never look like a room. */
+        confirmCreated(code,function(ok){
+          if(!ok){createFailed(code,prevHeld);return}
+          screenLobby();
+          attachStream();
+        });
+      },function(){createFailed(code,prevHeld)});
       });
-      screenLobby();
-      /* The stream goes up only once the site session is in place: the first
-         root read is what the rules judge, and an anonymous identity is
-         refused. Then the lobby watches for a stream that never answers, so a
-         broken connection can never look like an empty room. */
-      useSiteSession().then(attachStream,attachStream);
+  }
+  /* A room is real when its own meta can be read back. Retried, because the
+     token and the session settle a moment after the write. */
+  function confirmCreated(code,done){
+    var tries=0, want=String(state.runId||'');
+    (function attempt(){
+      tries++;
+      var t=null;try{t=oqAuth.token()}catch(e){}
+      var u=String(liveDb()).replace(/\/+$/,'')+'/liveQuiz/'+code+'/public/meta.json'+(t?('?auth='+encodeURIComponent(t)):'');
+      fetch(u,{cache:'no-store'}).then(function(r){
+        if(r.status!==200)return null;
+        return r.json().catch(function(){return null});
+      }).then(function(m){
+        if(m&&typeof m==='object'&&(m.revision!=null||m.phase)&&(!want||!m.runId||String(m.runId)===want))return done(true);
+        if(tries>=8)return done(false);
+        setTimeout(attempt,600);
+      }).catch(function(){
+        if(tries>=8)return done(false);
+        setTimeout(attempt,600);
       });
+    })();
+  }
+  /* Nothing on the screen may claim a room that does not exist: say it plainly,
+     take the dead code out of the database, and offer the way forward. */
+  function createFailed(code,prevHeld){
+    try{
+      var t=oqAuth.token();
+      var u=String(liveDb()).replace(/\/+$/,'')+'/liveQuiz/'+code+'.json'+(t?('?auth='+encodeURIComponent(t)):'');
+      fetch(u,{method:'DELETE'}).catch(function(){});
+    }catch(e){}
+    app.innerHTML='<div class="panel" data-testid="create-failed"><h1>Host a live quiz</h1>'+
+      '<p class="err">The room could not be created on the server, so no code was handed out and nothing was started.</p>'+
+      '<div style="margin-top:.8rem"><button class="go" id="createretry">Try again</button> '+
+      '<button class="warn" id="createback">Back to the quizzes</button></div></div>';
+    /* A create that did not land must not leave this laptop remembering a room
+       that does not exist: that would forget the class's real room. */
+    try{ if(prevHeld)localStorage.setItem('oqlive.host',prevHeld); else localStorage.removeItem('oqlive.host'); }catch(e){}
+    try{ localStorage.removeItem('oqlive.quiz.'+code); }catch(e){}
+    forgetRoom(code);
+    state.code=null;state.relay=null;state.room={};state.rev=0;
+    var r=document.getElementById('createretry');
+    if(r)r.onclick=function(){state.relay=null;state.room={};state.rev=0;startRoom(state.pendingQuiz);};
+    var b=document.getElementById('createback');
+    if(b)b.onclick=function(){location.href='live-host.html';};
   }
   function attachStream(){
     try{if(state.relay&&state.relay.attach)state.relay.attach()}catch(e){}
