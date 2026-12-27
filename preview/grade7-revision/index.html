@@ -5,8 +5,8 @@
 <style>
 *{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;background:#eef4fb;color:#123;margin:0;font-size:20px;line-height:1.5}
 header{position:sticky;top:0;background:#0b2545;color:#f6f2e8;padding:10px 18px 9px;z-index:5;border-bottom:2px solid #d9a441;box-shadow:none}
-.hrow{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"mark title btn" "mark credit btn";align-items:center;column-gap:11px}
-.mark{grid-area:mark;height:34px;width:34px;border-radius:50%;background:none;padding:0;flex:none}
+.hrow{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"mark title btn" "mark credit btn";align-items:center;column-gap:14px}
+.mark{grid-area:mark;height:34px;width:34px;border-radius:0;background:none;padding:0;flex:none;object-fit:contain;margin-right:2px}
 .credit{grid-area:credit;font-size:12px;color:#d9a441;line-height:1.15}
 .hmeta{display:flex;align-items:baseline;margin-top:8px}
 .score{display:flex;align-items:baseline;width:100%;font-size:14px;font-weight:600;color:#f6f2e8;line-height:1.2}
@@ -32,24 +32,26 @@ input{font-size:20px;padding:11px;width:100%;border:2px solid #7fb0e0;border-rad
 .check:disabled{background:#999}
 .fb{font-weight:bold;margin-top:11px;display:none}.fb.ok{color:#137a38}.fb.no{color:#c00}
 .progress{font-size:18px;opacity:.95}
-.vis{float:right;display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:400;opacity:.9}
+.vis{float:right;display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:400;opacity:.9;margin-left:auto;padding-left:16px;align-self:center}
 .vis[hidden]{display:none!important}
-.vis svg{opacity:.8;flex:none}
+.vis svg{opacity:.8;flex:none;width:14px;height:14px}
 .vis b{color:#ffd07a;font-weight:600;font-variant-numeric:tabular-nums}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #reset{grid-area:btn;font-size:12px;padding:5px 11px;border:1px solid rgba(246,242,232,.35);border-radius:999px;background:transparent;color:#f6f2e8;cursor:pointer;font-weight:600}
 #reset:hover{background:rgba(246,242,232,.12)}
 @media(max-width:600px){
   body{font-size:17px}
-  header{padding:7px 10px 7px}
-  .hrow{grid-template-columns:auto 1fr auto;grid-template-areas:"title title btn" "mark credit credit";column-gap:7px;row-gap:1px}
-  .mark{height:19px;width:19px;border-radius:50%;padding:0}
+  header{padding:4px 10px 4px}
+  .hrow{grid-template-columns:auto 1fr auto;grid-template-areas:"title title btn" "mark credit credit";column-gap:9px;row-gap:0}
+  .mark{height:28px;width:28px;border-radius:0;padding:0;object-fit:contain;margin-right:2px}
   h1{font-size:12px;line-height:1.2}
   .credit{font-size:9.5px;color:#d9a441}
   #reset{font-size:10.5px;padding:4px 8px}
-  .hmeta{margin-top:4px}
+  .hmeta{margin-top:2px}
   .score{font-size:12px}
-  nav{margin-top:5px;gap:4px}
+  .vis{gap:6px;padding-left:12px}
+  .vis svg{width:12px;height:12px}
+  nav{margin-top:3px;gap:4px}
   nav button{font-size:10.5px;padding:5px 3px;border-radius:6px}
   main{padding:10px}
   .card{padding:11px;margin:10px 0}
